@@ -1,5 +1,6 @@
 import type { Unit } from '../types/army';
-import { isValidQuantity, sanitizeWargear } from './storedArmyShape';
+import { isValidQuantity, sanitizeUnitWargear, sanitizeWargear } from './storedArmyShape';
+import { stripRedundantUnitDefaults } from './unitGear';
 import { compositionsMatch, normalizeModelGroupComposition } from './unitUtils';
 import { stripRedundantDefaults } from './wargearSelection';
 
@@ -24,6 +25,8 @@ export const isUnitChanged = (unit: Unit): boolean => {
     const composition = normalizeModelGroupComposition(unit, unit.composition);
     const sanitizedWargear = sanitizeWargear(unit.wargear).wargear;
     if (stripRedundantDefaults(unit, composition, sanitizedWargear) !== undefined) return true;
+    const sanitizedUnitWargear = sanitizeUnitWargear(unit.unitWargear).wargear;
+    if (stripRedundantUnitDefaults(unit, sanitizedUnitWargear) !== undefined) return true;
     // Both are `{}` for a unit with no `modelGroups`, whose `composition` is not read.
     return !compositionsMatch(composition, normalizeModelGroupComposition(unit, undefined));
   } catch {

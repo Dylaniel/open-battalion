@@ -29,6 +29,7 @@ In `factions-v3`, each unit has:
 - `composition`: only on units inside a saved army, recording the player's current counts.
 - `role`: the army section. `HQ` means the unit or one of its own models is a Character.
 - `wargearPoints`: on the few units with paid items (and [Crucible] characters), the price of one copy by item key (`src/utils/itemPrice.ts`).
+- `unitWargearGroups` / `unitWargearOptions` (task 21.22): unit-level wargear and keyword choice slots directly on a multi-model non-Crucible datasheet (omitted when empty; `min`/`max` and option `max` are per unit, `choiceKind: 'keyword'` marks keyword choices such as Furies' Allegiance). `unitWargear` (`Record<string, number>`, omitted when empty) holds picks beyond defaults on an army unit.
 - `inPlayOnly`: `true` on a datasheet for models that only appear during a game (a launched spore mine). The picker leaves it out (`withoutInPlayOnly`); rosters keep it, so a saved army holding one loads and prices as any other.
 - `weapons`: ids are unique within the unit. A weapon that both shoots and fights is two entries under one name, the second directly after the first with `-melee` or `-ranged` on its id.
 - `abilities`: the unit's own, with no detachment chosen: no enhancements, detachment rules or weapon abilities (`scripts/bsdata/README.md`). A name can appear twice, when two models of the unit have different texts under it, so never key on it.

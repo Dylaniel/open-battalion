@@ -1596,3 +1596,94 @@ describe('a datasheet the picker does not offer (inPlayOnly)', () => {
     expect(toStoredArmy(result.armies[0]).battleline[0]).toEqual(record);
   });
 });
+
+describe('unitWargear hydration, stubs, and choice comparison (task 21.22)', () => {
+  const sheetWithUnitGear: Unit = fixtureUnit({
+    id: 'squad-unit-gear',
+    name: 'Squad Unit Gear',
+    groups: { trooper: [5, 10] },
+    tiers: [
+      { composition: { trooper: 5 }, points: 70 },
+      { composition: { trooper: 10 }, points: 140 },
+    ],
+  });
+  sheetWithUnitGear.unitWargearGroups = [
+    { id: 'token', name: 'Token', min: 0, max: 2, defaultOptionIds: [] },
+    {
+      id: 'allegiance',
+      name: 'Allegiance',
+      min: 1,
+      max: 1,
+      defaultOptionIds: [],
+      choiceKind: 'keyword',
+    },
+  ];
+  sheetWithUnitGear.unitWargearOptions = [
+    { id: 'token', description: 'Wargear: Token', name: 'Token', groupId: 'token' },
+    {
+      id: 'allegiance-alpha',
+      description: 'Allegiance: Alpha',
+      name: 'Alpha',
+      groupId: 'allegiance',
+    },
+  ];
+
+  it('round-trips unitWargear, drops vanished option ids with kind=wargear, keeps over-limit counts, and clears stale state', async () => {
+    const record: StoredUnit = own(
+      storedUnit({
+        datasheetId: 'squad-unit-gear',
+        name: 'Squad Unit Gear',
+        composition: { trooper: 5 },
+        unitWargear: { token: 5, 'allegiance-alpha': 1, vanished: 2 },
+      })
+    );
+    const stored: StoredArmy = storedArmy({ battleline: [record] });
+    const result = await hydrateArmies([stored], fixtureLoad({ Orks: [sheetWithUnitGear] }));
+    const loaded = result.armies[0].battleline[0];
+    // Vanished option dropped silently; over-limit token count (5) preserved.
+    expect(loaded.unitWargear).toEqual({ token: 5, 'allegiance-alpha': 1 });
+    expect(toStoredArmy(result.armies[0]).battleline[0].unitWargear).toEqual({
+      token: 5,
+      'allegiance-alpha': 1,
+    });
+
+    const chosen: Army = {
+      ...result.armies[0],
+      battleline: [{ ...loaded, unitWargear: { token: 5, 'allegiance-alpha': 1, vanished: 2 } }],
+    };
+    expect(compareArmyChoices(chosen, result.armies[0])).toEqual([
+      {
+        armyId: result.armies[0].id,
+        armyName: result.armies[0].armyName,
+        unitName: loaded.name,
+        kind: 'wargear',
+        reason: '1 wargear choice is no longer available and went back to the default',
+      },
+    ]);
+
+    // A sheet without unitWargearOptions deletes unitWargear cleanly.
+    const strippedSheet: Unit = {
+      ...sheetWithUnitGear,
+      unitWargearGroups: undefined,
+      unitWargearOptions: undefined,
+    };
+    const stripped = await hydrateArmies([stored], fixtureLoad({ Orks: [strippedSheet] }));
+    expect(stripped.armies[0].battleline[0].unitWargear).toBeUndefined();
+  });
+
+  it('preserves unitWargear on a missingDatasheet stub and dehydrates identically', async () => {
+    const record: StoredUnit = own(
+      storedUnit({
+        datasheetId: 'missing-unit',
+        name: 'Missing Unit',
+        unitWargear: { token: 2 },
+      })
+    );
+    const stored: StoredArmy = storedArmy({ battleline: [record] });
+    const result = await hydrateArmies([stored], fixtureLoad({ Orks: [] }));
+    const stub = result.armies[0].battleline[0];
+    expect(stub.missingDatasheet).toBe(true);
+    expect(stub.unitWargear).toEqual({ token: 2 });
+    expect(toStoredArmy(result.armies[0]).battleline[0].unitWargear).toEqual({ token: 2 });
+  });
+});

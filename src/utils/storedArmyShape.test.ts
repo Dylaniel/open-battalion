@@ -11,6 +11,7 @@ import {
   sanitizeStoredArmies,
   sanitizeStoredArmy,
   sanitizeStoredUnit,
+  sanitizeUnitWargear,
 } from './storedArmyShape';
 import type { ShapeContext, StoredEnvelopeResult } from './storedArmyShape';
 import { toStoredArmy, toStoredUnit } from './storedArmyHydration';
@@ -82,7 +83,7 @@ describe('real-shaped stored data is not lossy on read (task 6.19e quantity rule
 describe('constants', () => {
   it('names the v2 key and version', () => {
     expect(ARMIES_V2_KEY).toBe('armies-v2');
-    expect(ARMIES_SCHEMA_VERSION).toBe(6);
+    expect(ARMIES_SCHEMA_VERSION).toBe(7);
   });
 });
 
@@ -370,7 +371,7 @@ describe('parseStoredEnvelope', () => {
   });
 
   it('reports a newer version without parsing anything', () => {
-    for (const version of [7, 99, 1_000_000]) {
+    for (const version of [8, 99, 1_000_000]) {
       expect(parseStoredEnvelope(envelope([army()], version))).toEqual({
         status: 'newer',
         schemaVersion: version,
@@ -584,10 +585,10 @@ describe('stored wargear (task 6.9b)', () => {
     expect(v3[0].battleline[0].wargear).toEqual({ g: { a: 1 } });
   });
 
-  it('refuses version 7 as newer, so an older build never drops the choices', () => {
-    expect(parseStoredEnvelope(envelope([army()], 7))).toEqual({
+  it('refuses version 8 as newer, so an older build never drops the choices', () => {
+    expect(parseStoredEnvelope(envelope([army()], 8))).toEqual({
       status: 'newer',
-      schemaVersion: 7,
+      schemaVersion: 8,
     });
   });
 });
@@ -628,7 +629,7 @@ describe('army note (task 9.01)', () => {
     }
   });
 
-  it('reads a v3 envelope losslessly, a v4 envelope with note, and refuses v7 as newer', () => {
+  it('reads a v3 envelope losslessly, a v4 envelope with note, and refuses v8 as newer', () => {
     const v3 = parseStoredEnvelope(envelope([army()], 3));
     expect(v3.status).toBe('ok');
     if (v3.status === 'ok') {
@@ -643,9 +644,9 @@ describe('army note (task 9.01)', () => {
       expect(v4.armies[0].note).toBe('Grand Tournament');
     }
 
-    expect(parseStoredEnvelope(envelope([army()], 7))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 8))).toEqual({
       status: 'newer',
-      schemaVersion: 7,
+      schemaVersion: 8,
     });
   });
 
@@ -735,5 +736,45 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
     } finally {
       restore();
     }
+  });
+});
+
+describe('stored unitWargear (schema version 7, task 21.22)', () => {
+  it('sanitizeUnitWargear keeps positive integers, drops 0 silently, and rejects non-records and prototype keys', () => {
+    expect(sanitizeUnitWargear(undefined)).toEqual({ wargear: undefined, dropped: 0 });
+    expect(sanitizeUnitWargear([])).toEqual({ wargear: undefined, dropped: 1 });
+    expect(sanitizeUnitWargear('bad')).toEqual({ wargear: undefined, dropped: 1 });
+    expect(sanitizeUnitWargear({ banner: 1, zero: 0, neg: -1, frac: 1.5, text: '1' })).toEqual({
+      wargear: { banner: 1 },
+      dropped: 3,
+    });
+    const hostile: unknown = JSON.parse('{"__proto__":1,"constructor":2,"prototype":3,"ok":2}');
+    const sanitized = sanitizeUnitWargear(hostile);
+    expect(sanitized).toEqual({ wargear: { ok: 2 }, dropped: 3 });
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+
+  it('reads v1-v6 envelopes cleanly with unitWargear undefined and refuses schemaVersion 8', () => {
+    for (const v of [1, 2, 3, 4, 5, 6]) {
+      const res = parseStoredEnvelope(envelope([army()], v));
+      expect(res.status).toBe('ok');
+      if (res.status === 'ok') expect(res.armies[0].battleline[0].unitWargear).toBeUndefined();
+    }
+    expect(parseStoredEnvelope(envelope([army()], 8))).toEqual({
+      status: 'newer',
+      schemaVersion: 8,
+    });
+  });
+
+  it('drops non-record and invalid unitWargear entries in sanitizeStoredUnit as lossy', () => {
+    const ctx1 = newShapeContext();
+    const u1 = sanitizeStoredUnit(unit({ unitWargear: ['bad'] }), ctx1);
+    expect(u1?.unitWargear).toBeUndefined();
+    expect(ctx1.lossy).toBe(1);
+
+    const ctx2 = newShapeContext();
+    const u2 = sanitizeStoredUnit(unit({ unitWargear: { banner: 2, bad: -1, zero: 0 } }), ctx2);
+    expect(u2?.unitWargear).toEqual({ banner: 2 });
+    expect(ctx2.lossy).toBe(1);
   });
 });

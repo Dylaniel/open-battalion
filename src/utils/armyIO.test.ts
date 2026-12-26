@@ -232,7 +232,7 @@ describe('parseAndValidateArmyJson: a file with no format (task 15.01)', () => {
 
 describe('parseAndValidateArmyJson: the file format and version (task 6.19e)', () => {
   it('refuses a schemaVersion above the known one as made by a newer version', () => {
-    for (const schemaVersion of [7, 99, 2.5e9]) {
+    for (const schemaVersion of [8, 99, 2.5e9]) {
       expectRejected(
         parse(referenceFile({ schemaVersion })),
         'made by a newer version of OpenForge'
@@ -256,8 +256,8 @@ describe('parseAndValidateArmyJson: the file format and version (task 6.19e)', (
     expectRejected(parseAndValidateArmyJson(infinite), '"schemaVersion" must be');
   });
 
-  it('reads schemaVersion 1 to 6', () => {
-    for (const schemaVersion of [1, 2, 3, 4, 5, 6]) {
+  it('reads schemaVersion 1 to 7', () => {
+    for (const schemaVersion of [1, 2, 3, 4, 5, 6, 7]) {
       expect(parse(referenceFile({ schemaVersion })).ok).toBe(true);
     }
   });
@@ -554,7 +554,7 @@ describe('serializeArmy (task 6.19e)', () => {
     const army = fullArmy();
     const text = serializeArmy(army);
     expect(text).toBe(
-      JSON.stringify({ format: 'openforge-army', schemaVersion: 6, ...toStoredArmy(army) }, null, 2)
+      JSON.stringify({ format: 'openforge-army', schemaVersion: 7, ...toStoredArmy(army) }, null, 2)
     );
     expect(Object.keys(JSON.parse(text)).slice(0, 2)).toEqual(['format', 'schemaVersion']);
     expect(text).toContain('\n  "format"');
@@ -588,7 +588,7 @@ describe('serializeArmy (task 6.19e)', () => {
     const army = { ...makeArmy(), format: 'hacked', schemaVersion: 99, extra: 'x' } as Army;
     const parsed = JSON.parse(serializeArmy(army));
     expect(parsed.format).toBe('openforge-army');
-    expect(parsed.schemaVersion).toBe(6);
+    expect(parsed.schemaVersion).toBe(7);
     expect('extra' in parsed).toBe(false);
   });
 
@@ -658,9 +658,9 @@ describe('wargear in export and import files (task 6.9b)', () => {
       ],
     });
 
-  it('writes schemaVersion 6 and a unit’s wargear, and leaves the field out of a unit without', () => {
+  it('writes schemaVersion 7 and a unit’s wargear, and leaves the field out of a unit without', () => {
     const parsed = JSON.parse(serializeArmy(withWargear()));
-    expect(parsed.schemaVersion).toBe(6);
+    expect(parsed.schemaVersion).toBe(7);
     expect(parsed.battleline[0].wargear).toEqual({
       boss: { 'weapon-fist': 1 },
       grunt: { 'weapon-axe': 2 },
@@ -712,9 +712,9 @@ describe('wargear in export and import files (task 6.9b)', () => {
     expect(expectOk(hostile).battleline[0].wargear).toEqual({ constructor: { ok: 1 } });
   });
 
-  it('refuses version 7 as made by a newer version, so no choice is dropped silently', () => {
+  it('refuses version 8 as made by a newer version, so no choice is dropped silently', () => {
     expectRejected(
-      parse(referenceFile({ schemaVersion: 7 })),
+      parse(referenceFile({ schemaVersion: 8 })),
       'made by a newer version of OpenForge'
     );
   });
@@ -753,7 +753,7 @@ describe('army note in export and import (task 9.01)', () => {
     const first = serializeArmy(makeArmy({ note: 'Regional GT' }));
     const parsed = expectOk(parseAndValidateArmyJson(first));
     const reExported = JSON.stringify(
-      { format: 'openforge-army', schemaVersion: 6, ...parsed },
+      { format: 'openforge-army', schemaVersion: 7, ...parsed },
       null,
       2
     );
@@ -781,10 +781,10 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
     ...extra,
   });
 
-  it('serializeAllArmies writes openforge-armies header, schemaVersion 6, known fields, note and empty list', () => {
+  it('serializeAllArmies writes openforge-armies header, schemaVersion 7, known fields, note and empty list', () => {
     expect(JSON.parse(serializeAllArmies([]))).toEqual({
       format: ARMIES_FILE_FORMAT,
-      schemaVersion: 6,
+      schemaVersion: 7,
       armies: [],
     });
 
@@ -811,7 +811,7 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
     const text = serializeAllArmies([dirty, second]);
     const parsed = JSON.parse(text);
     expect(parsed.format).toBe('openforge-armies');
-    expect(parsed.schemaVersion).toBe(6);
+    expect(parsed.schemaVersion).toBe(7);
     expect(parsed.armies).toHaveLength(2);
     expect(parsed.armies[0].note).toBe('GT Heat 1');
     expect(parsed.armies[0].battleline[0].wargear).toEqual({ boss: { 'weapon-fist': 1 } });
@@ -882,7 +882,7 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
 
   it('refuses newer or invalid schemaVersion and gives clear cross-format errors', () => {
     const newer = parseAndValidateArmiesJson(
-      JSON.stringify(armiesEnvelope(undefined, { schemaVersion: 7 }))
+      JSON.stringify(armiesEnvelope(undefined, { schemaVersion: 8 }))
     );
     expect(newer.ok).toBe(false);
     if (!newer.ok) expect(newer.error).toContain('made by a newer version of OpenForge');
@@ -991,7 +991,7 @@ describe('the trimmed file format (schema version 5, task 15.10)', () => {
     const first = serializeArmy(mixedArmy());
     const read = expectOk(parseAndValidateArmyJson(first));
     const second = JSON.stringify(
-      { format: ARMY_FILE_FORMAT, schemaVersion: 6, ...read, id: 'id-in-the-file' },
+      { format: ARMY_FILE_FORMAT, schemaVersion: 7, ...read, id: 'id-in-the-file' },
       null,
       2
     );
@@ -1137,5 +1137,33 @@ describe('the edition of an imported army (task 11.02)', () => {
     expect(expectOk(foreign).subFaction).toBeUndefined();
     expect(warningOf(foreign)).toContain("isn't a known sub-faction");
     expect(parseAndValidateArmiesJson(allFile('10th', '11th', undefined)).ok).toBe(true);
+  });
+});
+
+describe('unitWargear in export and import files (task 21.22)', () => {
+  it('exports schemaVersion 7 with unitWargear, round-trips cleanly, and drops hostile/invalid counts', () => {
+    const army = makeArmy({
+      battleline: [
+        squad('u-1', {
+          datasheetId: 'squad-1',
+          roster: 'Orks',
+          unitWargear: { banner: 1 },
+        }),
+      ],
+    });
+    const text = serializeArmy(army);
+    const parsed = JSON.parse(text);
+    expect(parsed.schemaVersion).toBe(7);
+    expect(parsed.battleline[0].unitWargear).toEqual({ banner: 1 });
+    const imported = expectOk(parseAndValidateArmyJson(text));
+    expect(imported.battleline[0].unitWargear).toEqual({ banner: 1 });
+
+    const hostile = parseAndValidateArmyJson(
+      '{"format":"openforge-army","schemaVersion":7,"armyName":"A","faction":"Orks","detachment":"","points":10,' +
+        '"battleline":[{"instanceId":"u","datasheetId":"d","roster":"Orks","name":"U",' +
+        '"unitWargear":{"__proto__":1,"constructor":2,"prototype":3,"ok":1,"bad":-1}}]}'
+    );
+    expect(expectOk(hostile).battleline[0].unitWargear).toEqual({ ok: 1 });
+    expect(warningOf(hostile)).toContain('invalid unit wargear count');
   });
 });

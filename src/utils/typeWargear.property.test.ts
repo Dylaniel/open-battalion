@@ -6,6 +6,7 @@ import type { Unit } from '@/types/army';
 import { findModelType, getModelTypes, isPlainMember } from './modelTypes';
 import { sanitizeWargear } from './storedArmyShape';
 import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
+import { getUnitGearWarnings } from './unitGear';
 import { buildItems, countItem } from './typeItems';
 import type { ItemModel } from './typeItems';
 import type { ItemEffect, TypeView } from './typeWargear';
@@ -730,7 +731,10 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
             }
 
             // The type warnings are the same rules in other words.
-            const afterNew = getUnitTypeWarnings(unit);
+            const unitGearW = new Set(
+              getUnitGearWarnings(unit, normal, effectiveWargear(unit, normal, unit.wargear))
+            );
+            const afterNew = getUnitTypeWarnings(unit).filter((w) => !unitGearW.has(w));
             const typeChoose = /^(?:Vector \d+: )?Choose/;
             const limitsOld = afterWarnings.filter((w) => !w.startsWith('Choose')).length;
             const limitsNew = afterNew.filter((w) => !typeChoose.test(w)).length;

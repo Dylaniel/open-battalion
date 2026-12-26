@@ -285,3 +285,35 @@ describe("validateUnit: tiers and the unit's own limits (task 21.00)", () => {
     ]);
   });
 });
+
+describe('validateUnit: unitWargearGroups and unitWargearOptions (task 21.22)', () => {
+  it('accepts valid unit-level groups and flags bad groupId, min > max, unreachable min, and bad wargearPoints key', () => {
+    const valid = fixtureUnit();
+    valid.unitWargearGroups = [
+      { id: 'banner', name: 'Banner', min: 0, max: 1, defaultOptionIds: [] },
+      { id: 'allegiance', name: 'Allegiance', min: 1, max: 1, defaultOptionIds: [], choiceKind: 'keyword' },
+    ];
+    valid.unitWargearOptions = [
+      { id: 'banner', description: 'Wargear: Banner', name: 'Banner', groupId: 'banner' },
+      { id: 'allegiance-alpha', description: 'Allegiance: Alpha', name: 'Alpha', groupId: 'allegiance', exclusiveWith: ['allegiance-beta'] },
+      { id: 'allegiance-beta', description: 'Allegiance: Beta', name: 'Beta', groupId: 'allegiance', exclusiveWith: ['allegiance-alpha'] },
+    ];
+    valid.wargearPoints = { banner: 10 };
+    expect(errorsOf(valid)).toEqual([]);
+
+    const bad = fixtureUnit();
+    bad.unitWargearGroups = [{ id: 'g1', name: 'G1', min: 2, max: 1, defaultOptionIds: ['missing'] }];
+    bad.unitWargearOptions = [{ id: 'o1', description: 'O1', name: 'O1', groupId: 'no-group' }];
+    bad.wargearPoints = { 'no-item': 5 };
+    const errs = errorsOf(bad);
+    expect(errs).toEqual(
+      expect.arrayContaining([
+        WHERE + 'wargearPoints key no-item is no item key of the unit',
+        WHERE + 'option o1 has unresolved groupId',
+        WHERE + 'group g1 min > max',
+        WHERE + 'group g1 min 2 exceeds option caps 0',
+        WHERE + 'group g1 default is not an option',
+      ])
+    );
+  });
+});

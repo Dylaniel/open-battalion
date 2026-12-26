@@ -5,9 +5,11 @@ import { describe, expect, it } from 'vitest';
 import type { Unit } from '@/types/army';
 import { collectFindings } from './typeFindings';
 import type { Finding } from './typeFindings';
+import { getUnitGearWarnings } from './unitGear';
 import { getUnitTypeWarnings } from './unitTypeWargear';
 import { createArmyUnit, normalizeModelGroupComposition } from './unitUtils';
 import { getUnitWarnings } from './unitWarnings';
+import { effectiveWargear } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
 
@@ -133,6 +135,10 @@ describe.runIf(HAS_REAL_DATA)(
               const normal = normalizeModelGroupComposition(unit, composition);
               const oldW = getUnitWarnings(unit);
               const typeW = getUnitTypeWarnings(unit);
+              const unitGearW = new Set(
+                getUnitGearWarnings(unit, normal, effectiveWargear(unit, normal, wargear))
+              );
+              const scopedTypeW = typeW.filter((w) => !unitGearW.has(w));
               const found = findingNumbers(collectFindings(unit, normal, wargear));
               const old = oldNumbers(oldW);
               states += 1;
@@ -149,13 +155,13 @@ describe.runIf(HAS_REAL_DATA)(
                 failures.push(`${where}: missing ${found.missing} vs ${old.missing}`);
               }
               const typeChoose = /^(?:Vector \d+: )?Choose/;
-              const typeLimits = typeW.filter(
+              const typeLimits = scopedTypeW.filter(
                 (w) => !typeChoose.test(w) && !w.startsWith('Unit: ')
               ).length;
               if (typeLimits !== old.limits) {
                 failures.push(`${where}: limit sentences ${typeLimits} vs ${old.limits}`);
               }
-              if (typeW.some((w) => typeChoose.test(w)) !== old.missing > 0) {
+              if (scopedTypeW.some((w) => typeChoose.test(w)) !== old.missing > 0) {
                 failures.push(`${where}: Choose presence differs`);
               }
             }

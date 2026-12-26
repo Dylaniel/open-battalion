@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import type { HeaderReasons } from '../utils/typeReasons';
 import type { TypeView } from '../utils/typeWargear';
+import type { UnitGearGroupView } from '../utils/unitGear';
 import type { WargearAction } from '../utils/wargearSelection';
 import AccordionCard from './AccordionCard';
 import PointsBadge from './PointsBadge';
+import UnitWargearBlock from './UnitWargearBlock';
 import WargearTypeBlock from './WargearTypeBlock';
 
 interface UnitModelsSectionProps {
@@ -17,10 +19,12 @@ interface UnitModelsSectionProps {
   warnings: string[];
   /** The line naming the picks the last click took off (`describeRemovedPicks`), or `null`. */
   notice: string | null;
+  unitGearViews: UnitGearGroupView[];
   totalPoints: number;
   onItemChange: (typeId: string, itemKey: string, action: 'add' | 'remove') => void;
   onCountChange: (typeId: string, delta: number) => void;
   onGroupChange: (typeId: string, optionId: string, action: WargearAction) => void;
+  onUnitGearChange: (optionId: string, action: WargearAction) => void;
 }
 
 /**
@@ -34,10 +38,12 @@ export default function UnitModelsSection({
   reasons,
   warnings,
   notice,
+  unitGearViews,
   totalPoints,
   onItemChange,
   onCountChange,
   onGroupChange,
+  onUnitGearChange,
 }: UnitModelsSectionProps) {
   const [isOpen, setIsOpen] = useState(true);
 
@@ -70,6 +76,7 @@ export default function UnitModelsSection({
             onGroupChange={onGroupChange}
           />
         ))}
+        <UnitWargearBlock groups={unitGearViews} onChange={onUnitGearChange} />
         <div className="flex items-center justify-between border-t border-of-border pt-3 text-sm text-of-muted dark:border-of-border-dark dark:text-of-muted-dark">
           <span>Total unit cost:</span>
           <PointsBadge label={`${totalPoints} pts`} isZero={totalPoints === 0} size="sm" />

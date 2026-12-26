@@ -91,13 +91,14 @@ describe.runIf(HAS_REAL_DATA)('fresh units with warnings', () => {
       't-au-empire/commander-in-crisis-battlesuit-legends',
       't-au-empire/commander-in-enforcer-battlesuit',
       't-au-empire/crisis-battlesuits-legends',
-      // The player must pick an Allegiance: a required choice with no default (owner decision, 18.00).
+      // The player must pick an Allegiance: a required choice with no default (owner decision, 18.00; Furies in 21.22).
       'chaos-daemons/daemon-prince-of-chaos',
       'chaos-daemons/daemon-prince-of-chaos-with-wings',
+      'chaos-daemons/furies-legends',
       'chaos-daemons/giant-chaos-spawn-legends',
       'chaos-daemons/spined-chaos-beast-legends',
     ].sort());
-    expect(warned.reduce((total, w) => total + w.warnings.length, 0)).toBe(11);
+    expect(warned.reduce((total, w) => total + w.warnings.length, 0)).toBe(12);
   });
 
   it('asks a fresh [Crucible] character only for its required picks (20.30)', () => {

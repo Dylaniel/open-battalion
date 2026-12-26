@@ -32,6 +32,8 @@
           "type": "object",
           "additionalProperties": { "$ref": "#/definitions/count" }
         },
+        "unitWargearGroups": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/choiceGroup" } },
+        "unitWargearOptions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/wargearOption" } },
         "crucible": { "type": "boolean" },
         "inPlayOnly": { "type": "boolean" }
       }
@@ -159,7 +161,8 @@
         "defaultOptionIds": { "$ref": "#/definitions/idList" },
         "replaces": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
         "perModels": { "type": "integer", "minimum": 1 },
-        "limitModifiers": { "$ref": "#/definitions/limitModifierList" }
+        "limitModifiers": { "$ref": "#/definitions/limitModifierList" },
+        "choiceKind": { "enum": ["gear", "keyword"] }
       }
     },
     "limitModifier": {

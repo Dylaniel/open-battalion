@@ -9,7 +9,7 @@ import type { IndexedNode, RunDiagnostics, SourceIndex, XmlNode } from './common
 import { attachLimits } from './limits';
 import { attachSharedUnitCaps, unusedDirectOptions, unusedModelGroupLinks } from './modelGroupLinks';
 import type { ModelGroupLink } from './modelGroupLinks';
-import { buildWargear, optionPointsOf } from './wargear';
+import { buildUnitWargear, buildWargear, classifyContainerEntry, optionPointsOf } from './wargear';
 import type { WargearBuild } from './wargear';
 import { unusedStartingLoadouts } from './startingLoadouts';
 import type { StartingLoadout } from './startingLoadouts';
@@ -1224,5 +1224,151 @@ describe('buildWargear: task 21.21 missing weapon rules', () => {
       '</selectionEntry>';
     const { result } = build(body, 'm');
     expect(result.equipped).toEqual(['light-carbine']);
+  });
+});
+
+describe('buildWargear: DIRECT_OPTION_ENTRIES with unitMax only (task 21.22)', () => {
+  it('classifies listed unitMax-only direct entries as options with choiceGroup.max=1 and unitMax', () => {
+    const body =
+      '<sharedSelectionEntries>' +
+      '<selectionEntry type="upgrade" id="shared-beacon" name="Signal Beacon">' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="unit" shared="true" id="c-u"/></constraints>' +
+      '</selectionEntry>' +
+      '</sharedSelectionEntries>' +
+      '<selectionEntry type="model" id="m" name="Scout">' +
+      '<entryLinks><entryLink id="link-beacon" name="Signal Beacon" type="selectionEntry" targetId="shared-beacon"/></entryLinks>' +
+      '</selectionEntry>';
+    const index = indexOf(body);
+    const model = index.byId.get('m')?.node as XmlNode;
+    const link = index.byId.get('link-beacon')?.node as XmlNode;
+    expect(classifyContainerEntry(index, link)).toBe('skip');
+    expect(classifyContainerEntry(index, link, { allowUnitMax: true })).toBe('option');
+
+    const diagnostics = newDiagnostics();
+    const result = buildWargear(index, model, diagnostics, 'Test unit', 'u1', [], [], ['link-beacon']);
+    expect(result.groups).toHaveLength(1);
+    expect(result.groups[0]).toMatchObject({ id: 'signal-beacon', min: 0, max: 1 });
+    expect(result.options).toHaveLength(1);
+    expect(result.options[0]).toMatchObject({ id: 'signal-beacon', unitMax: 1 });
+    expect(diagnostics.directOptions.has('link-beacon')).toBe(true);
+  });
+});
+
+describe('buildUnitWargear (task 21.22)', () => {
+  it('extracts direct upgrades, uncapped containers, capped keyword groups, and excludes non-gear', () => {
+    const body =
+      '<forceEntries><forceEntry id="f-std" name="Standard"/></forceEntries>' +
+      '<sharedSelectionEntries>' +
+      '<selectionEntry type="upgrade" id="sh-hidden" name="Secret Ace" hidden="true">' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c-sh"/></constraints>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="sh-helper" name="Ammo Helper">' +
+      '<constraints><constraint type="max" value="2" field="selections" scope="parent" shared="true" id="c-ah"/></constraints>' +
+      '</selectionEntry>' +
+      '</sharedSelectionEntries>' +
+      '<selectionEntry type="unit" id="u1" name="Test Squad">' +
+      '<selectionEntries>' +
+      '<selectionEntry type="model" id="m-trooper" name="Trooper"></selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-banner" name="Unit Banner">' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c-ub"/></constraints>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-wpn-opt" name="Unit Gun">' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c-ug"/></constraints>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-weapon-profile" name="Heavy Launcher">' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c-hl"/></constraints>' +
+      '<profiles><profile name="Heavy Launcher" typeName="Ranged Weapons" id="p-hl"><characteristics><characteristic name="Range">12"</characteristic></characteristics></profile></profiles>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-warlord" name="Warlord">' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c-wl"/></constraints>' +
+      '</selectionEntry>' +
+      '</selectionEntries>' +
+      '<entryLinks>' +
+      '<entryLink id="l-hidden" name="Secret Ace" type="selectionEntry" targetId="sh-hidden"/>' +
+      '</entryLinks>' +
+      '<selectionEntryGroups>' +
+      '<selectionEntryGroup id="g-crusade" name="Crusade">' +
+      '<selectionEntries>' + upgrade('cr-1', 'Crusade Token', 1) + '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '<selectionEntryGroup id="g-enh" name="Chapter Enhancements">' +
+      '<selectionEntries>' + upgrade('enh-1', 'Relic', 1) + '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '<selectionEntryGroup id="g-mark" name="Mark of Chaos">' +
+      '<selectionEntries>' + upgrade('mk-1', 'Mark A', 1) + '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '<selectionEntryGroup id="g-det" name="Detachment">' +
+      '<selectionEntries>' + upgrade('det-1', 'Det A', 1) + '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '<selectionEntryGroup id="g-comp" name="Unit Composition">' +
+      '<selectionEntries><selectionEntry type="model" id="m-nested" name="Follower"></selectionEntry></selectionEntries>' +
+      '<entryLinks><entryLink id="l-helper" name="Ammo Helper" type="selectionEntry" targetId="sh-helper"/></entryLinks>' +
+      '</selectionEntryGroup>' +
+      '<selectionEntryGroup id="g-wargear" name="Wargear Options">' +
+      '<selectionEntries>' +
+      '<selectionEntry type="upgrade" id="u-grot" name="Field Helper">' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c-fg"/></constraints>' +
+      '<modifiers><modifier type="set" value="true" field="hidden">' +
+      '<conditions><condition type="equalTo" value="1" field="forces" scope="roster" childId="f-other"/></conditions>' +
+      '</modifier></modifiers>' +
+      '</selectionEntry>' +
+      '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '<selectionEntryGroup id="g-allegiance" name="Allegiance" defaultSelectionEntryId="none">' +
+      limits(1, 1) +
+      '<selectionEntries>' +
+      '<selectionEntry type="upgrade" id="alg-a" name="Alpha"></selectionEntry>' +
+      '<selectionEntry type="upgrade" id="alg-b" name="Beta"></selectionEntry>' +
+      '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '</selectionEntryGroups>' +
+      '</selectionEntry>';
+    const index = indexOf(body);
+    const sheet = index.byId.get('u1')?.node as XmlNode;
+    const diagnostics = newDiagnostics();
+    const res = buildUnitWargear(
+      index,
+      sheet,
+      diagnostics,
+      'Test / Test Squad',
+      'u1',
+      { catalogueIds: ['cat'], forces: { ids: new Set(['f-std', 'f-other']), chosen: 'f-std' } },
+      [{ entryId: 'u-wpn-opt', modelId: 'm-trooper' }]
+    );
+
+    expect(res.groups.map((g) => g.id)).toEqual(['unit-banner', 'ammo-helper', 'field-helper', 'allegiance']);
+    expect(res.groups.find((g) => g.id === 'unit-banner')).toMatchObject({ min: 0, max: 1 });
+    expect(res.groups.find((g) => g.id === 'ammo-helper')).toMatchObject({ min: 0, max: 2 });
+    expect(res.groups.find((g) => g.id === 'field-helper')).toMatchObject({ min: 0, max: 1 });
+    expect(res.groups.find((g) => g.id === 'allegiance')).toMatchObject({
+      min: 1,
+      max: 1,
+      defaultOptionIds: [],
+      choiceKind: 'keyword',
+    });
+    expect(res.options.map((o) => o.id)).toEqual([
+      'unit-banner',
+      'ammo-helper',
+      'field-helper',
+      'allegiance-alpha',
+      'allegiance-beta',
+    ]);
+    expect(res.options.find((o) => o.id === 'allegiance-alpha')?.exclusiveWith).toEqual(['allegiance-beta']);
+    expect(res.options.every((o) => o.unitMax === undefined)).toBe(true);
+  });
+
+  it('prices unit-level options in optionPointsOf', () => {
+    const body =
+      '<selectionEntry type="unit" id="u1" name="Test Squad">' +
+      '<selectionEntries>' +
+      '<selectionEntry type="upgrade" id="u-paid" name="Paid Charm">' +
+      '<costs><cost name="pts" value="15"/></costs>' +
+      '<constraints><constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c-p"/></constraints>' +
+      '</selectionEntry>' +
+      '</selectionEntries>' +
+      '</selectionEntry>';
+    const index = indexOf(body);
+    const sheet = index.byId.get('u1')?.node as XmlNode;
+    const unitBuild = buildUnitWargear(index, sheet, newDiagnostics(), 'Test / Squad', 'u1');
+    expect(optionPointsOf([], 'Test / Squad', unitBuild)).toEqual({ 'paid charm': 15 });
   });
 });

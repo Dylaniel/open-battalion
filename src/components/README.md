@@ -25,9 +25,11 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
       ArmyTopBar, ArmyHeaderCard (ExportArmyControl, DownloadArmyButton), WarlordWarningBanner, CeilingAlert
       CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
       UnitDetailTab          one unit; draws `resolveUnit(unit)`, its clicks change the stored unit
+        MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
         UnitStatsCard        StatGrid per model type (`changed` highlights [Crucible] changes), WeaponRows (both also used by AvailableUnitRow); StatCell is one labelled value of a statline or a weapon
-        UnitModelsSection    "Models and Wargear": a WargearTypeBlock per model type
+        UnitModelsSection    "Models and Wargear": a WargearTypeBlock per model type, then UnitWargearBlock
           WargearTypeBlock   WargearItemRow per item; a one-model type adds a WargearGroupBlock per choice group; WargearEffectNote
+          UnitWargearBlock   unit-level keyword and gear choices (WargearGroupBlock)
         CrucibleChoiceSections   [Crucible] unit screen: warnings, one closed AccordionCard per choice group (WargearGroupBlock + pick details / step footer), Total unit cost card
         CrucibleNoticeBanner     persistent `role="status"` / `aria-live="polite"` sticky notice for removed [Crucible] picks
         UnitCompositionSection   units with no modelGroups
@@ -77,8 +79,8 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 ## Before you change the unit screen (task 8.04)
 
 - **Drawn and stored unit.** Stats, weapons and abilities are drawn from `resolveUnit` (`utils/resolveUnit.ts`: a [Crucible] character's follow its picks), here, in the picker row and in Battle Mode. Never hand its result to a handler.
-- **One view per render.** `UnitDetailTab` builds `getUnitTypeView`, `getTypeLabels`, `getHeaderReasons` and `getUnitTypeWarnings` once (`useMemo` on the unit) and passes slices down. A view can take about 11 ms, so a block or row must never build its own.
-- **Clicks derive from `prevUnit`** inside `onUpdate((prevUnit) => ...)`, through `applyTypeCountChange`, `applyTypeItemChange` or `applyTypeWargearChange`. They set `totalPoints` themselves: a header click changes the tier, and any click can add or take a paid item.
+- **One view per render.** `UnitDetailTab` builds `getUnitTypeView`, `getUnitGearView`, `getTypeLabels`, `getHeaderReasons` and `getUnitTypeWarnings` once (`useMemo` on the unit) and passes slices down. A view can take about 11 ms, so a block or row must never build its own.
+- **Clicks derive from `prevUnit`** inside `onUpdate((prevUnit) => ...)`, through `applyTypeCountChange`, `applyTypeItemChange`, `applyTypeWargearChange` or `applyUnitGearChange`. They set `totalPoints` themselves: a header click changes the tier, and any click can add or take a paid item.
 - **Paid items:** `WargearItemRow` and `WargearGroupBlock` show the view's `points` with `WargearPriceChip`, on items that can't be changed too. What a one-model type lists: `.claude/rules/points-and-unit-size.md`.
 - **Characteristics:** show a statline or weapon value only through `formatCharacteristic` (`src/utils/characteristics.ts`): 11th data holds `null` for unknown, text, and rolls without their "+". A weapon's skill goes through `formatHitRoll`. A weapon with no `type` is 11th data.
 - **A button draws a flag the view computed by running the click** (`canIncrease`, `canDecrease`, `canAdd`, `canRemove`), so the two never disagree.

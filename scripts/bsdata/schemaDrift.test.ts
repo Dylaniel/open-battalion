@@ -186,6 +186,9 @@ const unit: Fields<TenthUnit> = {
   composition: 'army',
   isWarlord: 'army',
   wargear: 'army',
+  unitWargearGroups: 'optional',
+  unitWargearOptions: 'optional',
+  unitWargear: 'army',
   datasheetId: 'army',
   roster: 'army',
   missingDatasheet: 'army',
@@ -264,6 +267,7 @@ const choiceGroup: Fields<WargearChoiceGroup> = {
   replaces: 'optional',
   perModels: 'optional',
   limitModifiers: 'optional',
+  choiceKind: 'optional',
 };
 const pointTier: Fields<UnitPointTier> = {
   composition: 'required',
@@ -408,6 +412,8 @@ const unitTypes = {
   modelGroups: sRecord(sRef('modelGroup')),
   pointTiers: sArray(sRef('pointTier')),
   wargearPoints: sRecord(sInt),
+  unitWargearGroups: sArray(sRef('choiceGroup')),
+  unitWargearOptions: sArray(sRef('wargearOption')),
   crucible: sBool,
   inPlayOnly: sBool,
 } as const satisfies ValueMap<
@@ -418,6 +424,7 @@ const unitTypes = {
   | 'composition'
   | 'isWarlord'
   | 'wargear'
+  | 'unitWargear'
   | 'datasheetId'
   | 'roster'
   | 'missingDatasheet'
@@ -499,6 +506,7 @@ const choiceGroupTypes = {
   replaces: sArray(sString),
   perModels: sInt,
   limitModifiers: sArray(sRef('limitModifier')),
+  choiceKind: sEnum(['gear', 'keyword']),
 } as const satisfies ValueMap<WargearChoiceGroup>;
 
 const limitModifierTypes = {
@@ -625,6 +633,7 @@ const _verifyTypes: [
       | 'composition'
       | 'isWarlord'
       | 'wargear'
+      | 'unitWargear'
       | 'datasheetId'
       | 'roster'
       | 'missingDatasheet',

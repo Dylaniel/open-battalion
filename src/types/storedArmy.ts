@@ -16,9 +16,11 @@ import type { ArmyEdition } from './army';
  * is optional on read); the next save/export writes 5, so an older build refuses it instead of
  * dropping units with no `roster`; 6 (task 11.02) adds an army's `edition`. An army with none is
  * 10th edition, so versions 1–5 read as they are too, and an older build refuses 6 instead of
- * reading an 11th army as 10th.
+ * reading an 11th army as 10th; 7 (task 21.22) adds a unit's `unitWargear` (unit-level gear and
+ * allegiance picks beyond defaults). Versions 1–6 read as they are (with `unitWargear` undefined),
+ * and the next save/export writes 7.
  */
-export const ARMIES_SCHEMA_VERSION = 6;
+export const ARMIES_SCHEMA_VERSION = 7;
 
 /** The `localStorage` key of the saved armies, in the reference format. */
 export const ARMIES_V2_KEY = 'armies-v2';
@@ -52,6 +54,11 @@ export interface StoredUnit {
    * load (the choice goes back to the default, or to unpicked).
    */
   wargear?: Record<string, Record<string, number>>;
+  /**
+   * Unit-level wargear/keyword picks beyond defaults (task 21.22): option id -> count >= 1.
+   * Defaults are never stored. An id the datasheet no longer has is dropped at load.
+   */
+  unitWargear?: Record<string, number>;
   /** The count of a unit with no `modelGroups`; stored only when defined and not 1. */
   quantity?: number;
   /** Stored only when true. */

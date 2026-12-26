@@ -22,6 +22,8 @@ import {
   ownEntry,
 } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
+import { collectUnitGearFindings } from './unitGear';
+import type { UnitGearFinding } from './unitGear';
 import { countAt, effectiveWargear, modelsOf } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 
@@ -34,7 +36,8 @@ export type Finding =
   | { kind: 'choose'; groupId: string; choiceGroupId: string; missing: number }
   | { kind: 'groupOver'; groupId: string; choiceGroupId: string; total: number; limit: number }
   | { kind: 'optionOver'; groupId: string; optionId: string; count: number; limit: number }
-  | { kind: 'unitOptionOver'; optionId: string; count: number; limit: number };
+  | { kind: 'unitOptionOver'; optionId: string; count: number; limit: number }
+  | UnitGearFinding;
 
 const groupList = (unit: Pick<Unit, 'modelGroups'>): ModelGroup[] =>
   unit.modelGroups === undefined ? [] : Object.values(unit.modelGroups);
@@ -116,7 +119,8 @@ export const collectFindings = (
   unit: Unit,
   composition: Record<string, number>,
   picks: WargearCounts | undefined,
-  effective: WargearCounts = effectiveWargear(unit, composition, picks)
+  effective: WargearCounts = effectiveWargear(unit, composition, picks),
+  unitPicks: Record<string, number> | undefined = unit.unitWargear
 ): Finding[] => {
   const ctx: LimitContext = { composition, wargear: effective };
   const findings: Finding[] = [];
@@ -188,6 +192,7 @@ export const collectFindings = (
       }
     });
   });
+  findings.push(...collectUnitGearFindings(unit, composition, effective, unitPicks));
   return findings;
 };
 
@@ -205,6 +210,11 @@ const keyOf = (f: Finding): string => {
       return `${f.kind}|${f.groupId}|${f.optionId}`;
     case 'unitOptionOver':
       return `${f.kind}|${f.optionId}`;
+    case 'unitGearChoose':
+    case 'unitGearGroupOver':
+      return `${f.kind}|${f.choiceGroupId}`;
+    case 'unitGearOptionOver':
+      return `${f.kind}|${f.optionId}`;
   }
 };
 
@@ -215,12 +225,15 @@ const excessOf = (f: Finding): number => {
     case 'modelsOver':
     case 'optionOver':
     case 'unitOptionOver':
+    case 'unitGearOptionOver':
       return f.count - f.limit;
     case 'modelsUnder':
       return f.limit - f.count;
     case 'groupOver':
+    case 'unitGearGroupOver':
       return f.total - f.limit;
     case 'choose':
+    case 'unitGearChoose':
       return f.missing;
   }
 };
@@ -228,8 +241,9 @@ const excessOf = (f: Finding): number => {
 const excessByKey = (findings: Finding[], withChoose: boolean): Map<string, number> => {
   const map = new Map<string, number>();
   findings.forEach((f) => {
-    if (f.kind === 'choose' && !withChoose) return;
-    if (f.kind !== 'choose' && withChoose) return;
+    const isChoose = f.kind === 'choose' || f.kind === 'unitGearChoose';
+    if (isChoose && !withChoose) return;
+    if (!isChoose && withChoose) return;
     map.set(keyOf(f), excessOf(f));
   });
   return map;

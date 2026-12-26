@@ -12,6 +12,7 @@ import { getModelTypes } from './modelTypes';
 import type { ModelType } from './modelTypes';
 import { loadoutTail } from './typeItems';
 import { collectFindings, optionLabel } from './typeFindings';
+import { formatUnitGearWarning } from './unitGear';
 import type { WargearCounts } from './wargearSelection';
 
 /** "Weapon" -> "a weapon"; a plural name ("Arm Weapons") -> "arm weapons". */
@@ -124,6 +125,11 @@ export const getTypeWarnings = (
         );
         break;
       }
+      case 'unitGearChoose':
+      case 'unitGearGroupOver':
+      case 'unitGearOptionOver':
+        lines.push(formatUnitGearWarning(unit, f));
+        break;
     }
   });
   return lines.map((line) =>
