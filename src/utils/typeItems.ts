@@ -57,10 +57,23 @@ const unreplacedEquipped = (group: ModelGroup): string[] => {
   return group.equippedWargear.filter((id) => !replaced.has(id));
 };
 
+const isDefaultOptionById = (
+  group: ModelGroup,
+  optionId: string,
+  seen: Set<string> = new Set()
+): boolean => {
+  if (seen.has(optionId)) return false;
+  const option = group.availableOptions.find((o) => o.id === optionId);
+  if (option === undefined) return false;
+  const cg = (group.wargearGroups ?? []).find((g) => g.id === option.groupId);
+  if (cg === undefined || !cg.defaultOptionIds.includes(option.id)) return false;
+  if (cg.parentOptionId === undefined) return true;
+  seen.add(optionId);
+  return isDefaultOptionById(group, cg.parentOptionId, seen);
+};
+
 const isDefaultOption = (group: ModelGroup, option: WargearOption): boolean =>
-  (group.wargearGroups ?? []).some(
-    (g) => g.id === option.groupId && g.defaultOptionIds.includes(option.id)
-  );
+  isDefaultOptionById(group, option.id);
 
 const optionDisplayName = (option: WargearOption): string => option.name ?? option.description;
 

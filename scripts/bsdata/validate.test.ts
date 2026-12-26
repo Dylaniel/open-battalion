@@ -291,18 +291,39 @@ describe('validateUnit: unitWargearGroups and unitWargearOptions (task 21.22)', 
     const valid = fixtureUnit();
     valid.unitWargearGroups = [
       { id: 'banner', name: 'Banner', min: 0, max: 1, defaultOptionIds: [] },
-      { id: 'allegiance', name: 'Allegiance', min: 1, max: 1, defaultOptionIds: [], choiceKind: 'keyword' },
+      {
+        id: 'allegiance',
+        name: 'Allegiance',
+        min: 1,
+        max: 1,
+        defaultOptionIds: [],
+        choiceKind: 'keyword',
+      },
     ];
     valid.unitWargearOptions = [
       { id: 'banner', description: 'Wargear: Banner', name: 'Banner', groupId: 'banner' },
-      { id: 'allegiance-alpha', description: 'Allegiance: Alpha', name: 'Alpha', groupId: 'allegiance', exclusiveWith: ['allegiance-beta'] },
-      { id: 'allegiance-beta', description: 'Allegiance: Beta', name: 'Beta', groupId: 'allegiance', exclusiveWith: ['allegiance-alpha'] },
+      {
+        id: 'allegiance-alpha',
+        description: 'Allegiance: Alpha',
+        name: 'Alpha',
+        groupId: 'allegiance',
+        exclusiveWith: ['allegiance-beta'],
+      },
+      {
+        id: 'allegiance-beta',
+        description: 'Allegiance: Beta',
+        name: 'Beta',
+        groupId: 'allegiance',
+        exclusiveWith: ['allegiance-alpha'],
+      },
     ];
     valid.wargearPoints = { banner: 10 };
     expect(errorsOf(valid)).toEqual([]);
 
     const bad = fixtureUnit();
-    bad.unitWargearGroups = [{ id: 'g1', name: 'G1', min: 2, max: 1, defaultOptionIds: ['missing'] }];
+    bad.unitWargearGroups = [
+      { id: 'g1', name: 'G1', min: 2, max: 1, defaultOptionIds: ['missing'] },
+    ];
     bad.unitWargearOptions = [{ id: 'o1', description: 'O1', name: 'O1', groupId: 'no-group' }];
     bad.wargearPoints = { 'no-item': 5 };
     const errs = errorsOf(bad);
@@ -315,5 +336,51 @@ describe('validateUnit: unitWargearGroups and unitWargearOptions (task 21.22)', 
         WHERE + 'group g1 default is not an option',
       ])
     );
+  });
+});
+
+describe('validateUnit: choiceGroup parentOptionId (task 21.23)', () => {
+  it('accepts valid parentOptionId and rejects missing, same-group, or cyclic parentOptionId', () => {
+    const valid = fixtureUnit();
+    const mg = valid.modelGroups!.trooper;
+    mg.wargearGroups!.push({
+      id: 'sub',
+      name: 'Sub',
+      min: 1,
+      max: 1,
+      defaultOptionIds: ['sub-a'],
+      parentOptionId: 'gun-big-gun',
+    });
+    mg.availableOptions.push({ id: 'sub-a', description: 'Sub: A', name: 'A', groupId: 'sub' });
+    expect(errorsOf(valid)).toEqual([]);
+
+    const missing = fixtureUnit();
+    missing.modelGroups!.trooper.wargearGroups![0].parentOptionId = 'no-such-option';
+    expect(errorsOf(missing)).toEqual([
+      WHERE + 'group gun parentOptionId no-such-option is not an option',
+    ]);
+
+    const sameGroup = fixtureUnit();
+    sameGroup.modelGroups!.trooper.wargearGroups![0].parentOptionId = 'gun-big-gun';
+    expect(errorsOf(sameGroup)).toEqual([
+      WHERE + 'group gun parentOptionId gun-big-gun belongs to the same group',
+    ]);
+
+    const cyclic = fixtureUnit();
+    const cmg = cyclic.modelGroups!.trooper;
+    cmg.wargearGroups!.push({
+      id: 'sub',
+      name: 'Sub',
+      min: 1,
+      max: 1,
+      defaultOptionIds: ['sub-a'],
+      parentOptionId: 'gun-big-gun',
+    });
+    cmg.wargearGroups![0].parentOptionId = 'sub-a';
+    cmg.availableOptions.push({ id: 'sub-a', description: 'Sub: A', name: 'A', groupId: 'sub' });
+    expect(errorsOf(cyclic)).toEqual([
+      WHERE + 'group gun parentOptionId forms a cycle',
+      WHERE + 'group sub parentOptionId forms a cycle',
+    ]);
   });
 });

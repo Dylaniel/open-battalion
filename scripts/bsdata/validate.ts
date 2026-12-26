@@ -130,6 +130,8 @@ const checkChoiceLayer = (
   if (groupIds.size !== choiceGroups.length) errors.push(where + ownerLabel + ' has duplicate wargear group ids');
   const optionIds = new Set<string>(availableOptions.map((o) => o.id));
   if (optionIds.size !== availableOptions.length) errors.push(where + ownerLabel + ' has duplicate option ids');
+  const groupById = new Map(choiceGroups.map((w) => [w.id, w]));
+  const optionById = new Map(availableOptions.map((o) => [o.id, o]));
   for (let o = 0; o < availableOptions.length; o += 1) {
     const option = availableOptions[o];
     if (option.name === undefined || option.name === '') errors.push(where + 'option ' + option.id + ' has no name');
@@ -148,6 +150,29 @@ const checkChoiceLayer = (
     // A group's min must be reachable: its options' caps (own max, else the group's) must sum to it.
     // An option whose max a modifier can raise (limitModifiers) counts at the group's cap: its own max is only the base.
     const cg = choiceGroups[w];
+    if (cg.parentOptionId !== undefined) {
+      const parentOpt = optionById.get(cg.parentOptionId);
+      if (parentOpt === undefined) {
+        errors.push(where + 'group ' + cg.id + ' parentOptionId ' + cg.parentOptionId + ' is not an option');
+      } else if (parentOpt.groupId === cg.id) {
+        errors.push(where + 'group ' + cg.id + ' parentOptionId ' + cg.parentOptionId + ' belongs to the same group');
+      } else {
+        const seen = new Set<string>([cg.id]);
+        let cur: (typeof choiceGroups)[number] | undefined = cg;
+        while (cur !== undefined && cur.parentOptionId !== undefined) {
+          const opt = optionById.get(cur.parentOptionId);
+          if (opt === undefined || opt.groupId === undefined || opt.groupId === cur.id) break;
+          const next = groupById.get(opt.groupId);
+          if (next === undefined) break;
+          if (seen.has(next.id)) {
+            errors.push(where + 'group ' + cg.id + ' parentOptionId forms a cycle');
+            break;
+          }
+          seen.add(next.id);
+          cur = next;
+        }
+      }
+    }
     if (typeof cg.max === 'number' && Number.isFinite(cg.max) && cg.min > cg.max) {
       errors.push(where + 'group ' + cg.id + ' min > max');
     }

@@ -209,6 +209,8 @@ export interface WargearChoiceGroup {
   limitModifiers?: LimitModifier[]; // Modifiers of this group's `min` / `max`; omitted when none
   /** Unit-level choice kind (`keyword` e.g. Allegiance; omitted or `gear` for equipment). */
   choiceKind?: 'gear' | 'keyword';
+  /** Parent option id in the same ModelGroup when this group is nested inside a bundle option (task 21.23). */
+  parentOptionId?: string;
 }
 
 /**

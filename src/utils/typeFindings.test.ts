@@ -279,4 +279,52 @@ describe('tiers and the size ceiling (task 21.00)', () => {
     expect(introducesViolation([totalOver(12)], [totalOver(13)])).toBe(true);
     expect(introducesViolation([totalOver(12)], [totalOver(11)])).toBe(false);
   });
+
+  it('uses carrierCount for child groups (parentOptionId) in choose, groupOver, and optionOver', () => {
+    const sheet: Unit = {
+      id: 'bundle-findings',
+      name: 'Bundle Findings',
+      faction: 'Test',
+      role: 'TROOPS',
+      basePoints: 50,
+      stats: STATS,
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        m: {
+          id: 'm',
+          name: 'Trooper',
+          category: 'follower',
+          stats: STATS,
+          minQuantity: 1,
+          maxQuantity: 5,
+          equippedWargear: ['b1'],
+          wargearGroups: [
+            { id: 'outer', name: 'Outer', min: 1, max: 1, defaultOptionIds: ['b1'] },
+            { id: 'sub', name: 'Sub', min: 1, max: 1, defaultOptionIds: [], parentOptionId: 'b2' },
+          ],
+          availableOptions: [
+            { id: 'b1', name: 'B1', groupId: 'outer', description: 'B1' },
+            { id: 'b2', name: 'B2', groupId: 'outer', description: 'B2' },
+            { id: 'c1', name: 'C1', groupId: 'sub', description: 'C1', max: 1 },
+          ],
+          typeId: 'm',
+          typeName: 'Trooper',
+        },
+      },
+      pointTiers: [{ composition: { m: 2 }, points: 50 }],
+    };
+    // Inactive child group (carriers = 0) produces no choose warning even at 2 models.
+    expect(collectFindings(sheet, { m: 2 }, undefined)).toEqual([]);
+    // Picking 1 b2 -> carriers = 1 -> requires 1 pick in sub.
+    expect(collectFindings(sheet, { m: 2 }, { m: { b2: 1 } })).toEqual([
+      { kind: 'choose', groupId: 'm', choiceGroupId: 'sub', missing: 1 },
+    ]);
+    // 2 copies of c1 with only 1 b2 -> groupOver and optionOver at limit 1 (not 2 models).
+    expect(collectFindings(sheet, { m: 2 }, { m: { b2: 1, c1: 2 } })).toEqual([
+      { kind: 'groupOver', groupId: 'm', choiceGroupId: 'sub', total: 2, limit: 1 },
+      { kind: 'optionOver', groupId: 'm', optionId: 'c1', count: 2, limit: 1 },
+    ]);
+  });
 });

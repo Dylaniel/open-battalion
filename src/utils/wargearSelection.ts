@@ -59,6 +59,55 @@ const totalModels = (unit: WargearSheet, composition: Record<string, number>): n
 const optionsOf = (modelGroup: ModelGroup, group: WargearChoiceGroup): WargearOption[] =>
   modelGroup.availableOptions.filter((option) => option.groupId === group.id);
 
+/** Choice groups ordered topologically: top-level (`parentOptionId === undefined`) first, then children by depth. */
+const orderedGroups = (modelGroup: ModelGroup): WargearChoiceGroup[] => {
+  const groups = modelGroup.wargearGroups ?? [];
+  if (!groups.some((g) => g.parentOptionId !== undefined)) return groups;
+  const optToGroup = new Map<string, string>();
+  modelGroup.availableOptions.forEach((o) => {
+    if (o.groupId !== undefined) optToGroup.set(o.id, o.groupId);
+  });
+  const groupById = new Map(groups.map((g) => [g.id, g]));
+  const depthOf = new Map<string, number>();
+  const getDepth = (g: WargearChoiceGroup, visiting: Set<string>): number => {
+    const cached = depthOf.get(g.id);
+    if (cached !== undefined) return cached;
+    if (g.parentOptionId === undefined || visiting.has(g.id)) {
+      depthOf.set(g.id, 0);
+      return 0;
+    }
+    const parentGroupId = optToGroup.get(g.parentOptionId);
+    const parent = parentGroupId === undefined ? undefined : groupById.get(parentGroupId);
+    if (parent === undefined) {
+      depthOf.set(g.id, 0);
+      return 0;
+    }
+    visiting.add(g.id);
+    const d = getDepth(parent, visiting) + 1;
+    visiting.delete(g.id);
+    depthOf.set(g.id, d);
+    return d;
+  };
+  return groups
+    .map((g, i) => ({ g, i, d: getDepth(g, new Set()) }))
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .map(({ g }) => g);
+};
+
+/**
+ * How many models carry `group`: the model group's count for top-level groups, or the effective
+ * count of its `parentOptionId` for child groups inside a bundle.
+ */
+export const carrierCount = (
+  group: WargearChoiceGroup,
+  models: number,
+  effective: WargearCounts,
+  modelGroupId: string
+): number =>
+  group.parentOptionId === undefined
+    ? models
+    : countAt(effective, modelGroupId, group.parentOptionId);
+
 const optionName = (option: WargearOption): string => option.name ?? option.description;
 
 /** The count stored under a ModelGroup and option id (0 for anything that is not a count). */
@@ -120,17 +169,18 @@ interface DefaultSlot {
   picked: number;
 }
 
-/** The defaults of one choice group of a ModelGroup with `models` models, after the stored picks. */
+/** The defaults of one choice group of a ModelGroup with `carriers` carrying models, after the stored picks. */
 const defaultSlots = (
   group: WargearChoiceGroup,
   options: WargearOption[],
-  models: number,
+  carriers: number,
   picks: WargearCounts | undefined,
   modelGroupId: string
 ): DefaultSlot[] => {
+  if (carriers <= 0) return [];
   const slots: DefaultSlot[] = [];
   defaultsPerModel(group, options).forEach((each, id) => {
-    slots.push({ id, derived: each * models, picked: countAt(picks, modelGroupId, id) });
+    slots.push({ id, derived: each * carriers, picked: countAt(picks, modelGroupId, id) });
   });
   // Picks swapped in for the defaults: every stored pick of the group that is not a default.
   let displaced = options
@@ -138,7 +188,7 @@ const defaultSlots = (
     .reduce((sum, option) => sum + countAt(picks, modelGroupId, option.id), 0);
   const filled = isFilledByDefaults(group, options);
   if (filled) {
-    let free = Math.max(0, (group.max ?? 0) * models - displaced);
+    let free = Math.max(0, (group.max ?? 0) * carriers - displaced);
     slots.forEach((slot) => {
       slot.picked = Math.min(slot.picked, free);
       free -= slot.picked;
@@ -175,6 +225,47 @@ const choiceCounts = (
   return counts;
 };
 
+const computeModelGroupWargear = (
+  modelGroup: ModelGroup,
+  modelGroupId: string,
+  models: number,
+  picks: WargearCounts | undefined
+): { defaults: Record<string, number>; effective: Record<string, number> } => {
+  const defaults: Record<string, number> = {};
+  const effective: Record<string, number> = {};
+  const groupedOptionIds = new Set<string>();
+  orderedGroups(modelGroup).forEach((group) => {
+    const options = optionsOf(modelGroup, group);
+    options.forEach((o) => groupedOptionIds.add(o.id));
+    const carriers =
+      group.parentOptionId === undefined
+        ? models
+        : Math.floor(countValue(ownEntry(effective, group.parentOptionId)));
+    const picked = new Map<string, number>();
+    if (carriers > 0) {
+      defaultSlots(group, options, carriers, picks, modelGroupId).forEach((slot) => {
+        if (slot.derived > 0) defaults[slot.id] = (defaults[slot.id] ?? 0) + slot.derived;
+        picked.set(slot.id, slot.picked);
+      });
+    }
+    options.forEach((option) => {
+      const derived = defaults[option.id] ?? 0;
+      const stored =
+        carriers > 0
+          ? (picked.get(option.id) ?? countAt(picks, modelGroupId, option.id))
+          : countAt(picks, modelGroupId, option.id);
+      const total = derived + stored;
+      if (total > 0) effective[option.id] = total;
+    });
+  });
+  modelGroup.availableOptions.forEach((option) => {
+    if (groupedOptionIds.has(option.id)) return;
+    const stored = countAt(picks, modelGroupId, option.id);
+    if (stored > 0) effective[option.id] = stored;
+  });
+  return { defaults, effective };
+};
+
 /** Copies of each default of each choice group: the carried loadout of the models now in the unit. */
 export const derivedDefaults = (
   unit: WargearSheet,
@@ -185,14 +276,8 @@ export const derivedDefaults = (
   groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
     const models = modelsOf(composition, modelGroupId);
     if (models <= 0 || modelGroup.wargearGroups === undefined) return;
-    const counts: Record<string, number> = {};
-    modelGroup.wargearGroups.forEach((group) => {
-      const options = optionsOf(modelGroup, group);
-      defaultSlots(group, options, models, picks, modelGroupId).forEach((slot) => {
-        if (slot.derived > 0) counts[slot.id] = (counts[slot.id] ?? 0) + slot.derived;
-      });
-    });
-    if (Object.keys(counts).length > 0) result[modelGroupId] = counts;
+    const { defaults } = computeModelGroupWargear(modelGroup, modelGroupId, models, picks);
+    if (Object.keys(defaults).length > 0) result[modelGroupId] = defaults;
   });
   return result;
 };
@@ -204,24 +289,11 @@ export const effectiveWargear = (
   picks: WargearCounts | undefined
 ): WargearCounts => {
   const result: WargearCounts = {};
-  const defaults = derivedDefaults(unit, composition, picks);
   groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
     const models = modelsOf(composition, modelGroupId);
     if (models <= 0) return;
-    const counts: Record<string, number> = { ...ownEntry(defaults, modelGroupId) };
-    // Stored picks on a default, as far as they count (`defaultSlots`).
-    const picked = new Map<string, number>();
-    (modelGroup.wargearGroups ?? []).forEach((group) => {
-      const options = optionsOf(modelGroup, group);
-      defaultSlots(group, options, models, picks, modelGroupId).forEach((slot) =>
-        picked.set(slot.id, slot.picked)
-      );
-    });
-    modelGroup.availableOptions.forEach((option) => {
-      const stored = picked.get(option.id) ?? countAt(picks, modelGroupId, option.id);
-      if (stored > 0) counts[option.id] = (counts[option.id] ?? 0) + stored;
-    });
-    if (Object.keys(counts).length > 0) result[modelGroupId] = counts;
+    const { effective } = computeModelGroupWargear(modelGroup, modelGroupId, models, picks);
+    if (Object.keys(effective).length > 0) result[modelGroupId] = effective;
   });
   return result;
 };
@@ -241,7 +313,7 @@ const groupTotal = (
   options: WargearOption[]
 ): number => options.reduce((sum, option) => sum + countAt(effective, modelGroupId, option.id), 0);
 
-/** The most picks the group allows now (`null`: no cap): `max` per model, or per block with `perModels`. */
+/** The most picks the group allows now (`null`: no cap): `max` per carrier, or per block with `perModels`. */
 const groupCap = (
   unit: WargearSheet,
   modelGroupId: string,
@@ -253,10 +325,13 @@ const groupCap = (
   if (typeof group.perModels === 'number' && group.perModels > 0) {
     return bounds.max * Math.floor(totalModels(unit, ctx.composition) / group.perModels);
   }
-  return bounds.max * modelsOf(ctx.composition, modelGroupId);
+  return (
+    bounds.max *
+    carrierCount(group, modelsOf(ctx.composition, modelGroupId), ctx.wargear, modelGroupId)
+  );
 };
 
-/** The picks the group requires now: its effective `min` per model. */
+/** The picks the group requires now: its effective `min` per carrier. */
 const groupRequired = (
   unit: WargearSheet,
   modelGroupId: string,
@@ -264,10 +339,13 @@ const groupRequired = (
   ctx: LimitContext
 ): number => {
   const bounds = effectiveGroupBounds(unit, modelGroupId, group.id, ctx);
-  return bounds === undefined ? 0 : bounds.min * modelsOf(ctx.composition, modelGroupId);
+  return bounds === undefined
+    ? 0
+    : bounds.min *
+        carrierCount(group, modelsOf(ctx.composition, modelGroupId), ctx.wargear, modelGroupId);
 };
 
-/** The option's own cap now (`null`: none beyond its group's): its effective `max` per model. */
+/** The option's own cap now (`null`: none beyond its group's): its effective `max` per carrier. */
 const optionCap = (
   unit: WargearSheet,
   modelGroupId: string,
@@ -275,9 +353,13 @@ const optionCap = (
   ctx: LimitContext
 ): number | null => {
   const limits = effectiveOptionLimits(unit, modelGroupId, option.id, ctx);
-  return limits === undefined || limits.max === null
-    ? null
-    : limits.max * modelsOf(ctx.composition, modelGroupId);
+  if (limits === undefined || limits.max === null) return null;
+  const modelGroup = ownEntry(unit.modelGroups, modelGroupId);
+  const group = modelGroup?.wargearGroups?.find((g) => g.id === option.groupId);
+  const models = modelsOf(ctx.composition, modelGroupId);
+  const carriers =
+    group === undefined ? models : carrierCount(group, models, ctx.wargear, modelGroupId);
+  return limits.max * carriers;
 };
 
 const optionUnitMax = (
@@ -403,10 +485,17 @@ export const stripRedundantDefaults = (
   groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
     const models = modelsOf(composition, modelGroupId);
     if (models <= 0 || modelGroup.wargearGroups === undefined) return;
-    modelGroup.wargearGroups.forEach((group) => {
+    orderedGroups(modelGroup).forEach((group) => {
       const options = optionsOf(modelGroup, group);
-      if (isFilledByDefaults(group, options)) {
-        result = leanDefaults(group, options, models, result, modelGroupId);
+      if (!isFilledByDefaults(group, options)) return;
+      const carriers = carrierCount(
+        group,
+        models,
+        effectiveWargear(unit, composition, result),
+        modelGroupId
+      );
+      if (carriers > 0) {
+        result = leanDefaults(group, options, carriers, result, modelGroupId);
       }
     });
   });
@@ -426,6 +515,43 @@ export type WargearAction =
   | 'select';
 
 /**
+ * After a change inside `modelGroup`, trims stored picks in any child group (`parentOptionId !== undefined`)
+ * whose effective cap dropped below what it was before the click (last option in data order first), down
+ * to the new cap. Child groups whose cap did not drop are left alone so unrelated over-limit saves keep.
+ */
+const trimDescendantPicks = (
+  unit: WargearSheet,
+  modelGroup: ModelGroup,
+  modelGroupId: string,
+  composition: Record<string, number>,
+  picks: WargearCounts | undefined,
+  oldCtx: LimitContext
+): WargearCounts | undefined => {
+  if (picks === undefined || modelGroup.wargearGroups === undefined) return picks;
+  let result: WargearCounts | undefined = picks;
+  for (const child of orderedGroups(modelGroup)) {
+    if (child.parentOptionId === undefined) continue;
+    const oldCap = groupCap(unit, modelGroupId, child, oldCtx);
+    const curEffective = effectiveWargear(unit, composition, result);
+    const curCtx = ctxOf(composition, curEffective);
+    const newCap = groupCap(unit, modelGroupId, child, curCtx);
+    if (newCap === null || (oldCap !== null && newCap >= oldCap)) continue;
+    const childOptions = optionsOf(modelGroup, child);
+    let over = groupTotal(curEffective, modelGroupId, childOptions) - newCap;
+    if (over <= 0) continue;
+    for (let i = childOptions.length - 1; i >= 0 && over > 0; i -= 1) {
+      const optId = childOptions[i].id;
+      const storedCount = countAt(result, modelGroupId, optId);
+      if (storedCount <= 0) continue;
+      const take = Math.min(storedCount, over);
+      result = withCount(result, modelGroupId, optId, storedCount - take);
+      over -= take;
+    }
+  }
+  return result;
+};
+
+/**
  * The stored picks after one change, or `picks` itself when the change is not possible (an
  * unknown id, no models in the group, nothing stored to remove, or a limit it would break; the
  * limits are those of the state the click starts from). Never throws.
@@ -441,13 +567,16 @@ export const changeWargear = (
   const modelGroup = ownEntry(unit.modelGroups, modelGroupId);
   const option = modelGroup?.availableOptions.find((o) => o.id === optionId);
   if (modelGroup === undefined || option === undefined) return picks;
-  if (modelsOf(composition, modelGroupId) <= 0) return picks;
+  const models = modelsOf(composition, modelGroupId);
+  if (models <= 0) return picks;
   const stored = countAt(picks, modelGroupId, optionId);
   const group = modelGroup.wargearGroups?.find((g) => g.id === option.groupId);
 
-  const models = modelsOf(composition, modelGroupId);
+  const ctx = ctxOf(composition, effectiveWargear(unit, composition, picks));
+  const carriers =
+    group === undefined ? models : carrierCount(group, models, ctx.wargear, modelGroupId);
   const options = group === undefined ? [] : optionsOf(modelGroup, group);
-  const filled = group !== undefined && isFilledByDefaults(group, options);
+  const filled = group !== undefined && carriers > 0 && isFilledByDefaults(group, options);
 
   let next: WargearCounts | undefined;
   if (action === 'remove') {
@@ -455,7 +584,7 @@ export const changeWargear = (
     next = withCount(picks, modelGroupId, optionId, stored - 1);
   } else if (action === 'select' && group !== undefined) {
     let cleared = picks;
-    optionsOf(modelGroup, group).forEach((o) => {
+    options.forEach((o) => {
       cleared = withCount(cleared, modelGroupId, o.id, 0);
     });
     next = group.defaultOptionIds.includes(optionId)
@@ -467,9 +596,9 @@ export const changeWargear = (
     next = withCount(picks, modelGroupId, optionId, stored + 1);
     if (filled && group !== undefined && group.defaultOptionIds.includes(optionId)) {
       const count = (p: WargearCounts | undefined): number =>
-        choiceCounts(group, options, models, p, modelGroupId).get(optionId) ?? 0;
+        choiceCounts(group, options, carriers, p, modelGroupId).get(optionId) ?? 0;
       if (count(next) <= count(picks)) {
-        next = raiseDefault(group, options, models, picks, modelGroupId, optionId);
+        next = raiseDefault(group, options, carriers, picks, modelGroupId, optionId);
       }
     }
   }
@@ -479,21 +608,25 @@ export const changeWargear = (
     filled &&
     group !== undefined &&
     sameChoice(
-      choiceCounts(group, options, models, picks, modelGroupId),
-      choiceCounts(group, options, models, next, modelGroupId)
+      choiceCounts(group, options, carriers, picks, modelGroupId),
+      choiceCounts(group, options, carriers, next, modelGroupId)
     )
   ) {
     return picks;
   }
-  const result = (): WargearCounts | undefined =>
-    filled && group !== undefined ? leanDefaults(group, options, models, next, modelGroupId) : next;
-  if (action === 'remove') return result();
+  const finalize = (candidate: WargearCounts | undefined): WargearCounts | undefined => {
+    const leaned =
+      filled && group !== undefined
+        ? leanDefaults(group, options, carriers, candidate, modelGroupId)
+        : candidate;
+    return trimDescendantPicks(unit, modelGroup, modelGroupId, composition, leaned, ctx);
+  };
+  if (action === 'remove') return finalize(next);
 
-  const ctx = ctxOf(composition, effectiveWargear(unit, composition, picks));
   const after = effectiveWargear(unit, composition, next);
   if (group !== undefined) {
     const cap = groupCap(unit, modelGroupId, group, ctx);
-    if (cap !== null && groupTotal(after, modelGroupId, optionsOf(modelGroup, group)) > cap) {
+    if (cap !== null && groupTotal(after, modelGroupId, options) > cap) {
       return picks;
     }
   }
@@ -501,7 +634,7 @@ export const changeWargear = (
   if (own !== null && countAt(after, modelGroupId, optionId) > own) return picks;
   const unitCap = optionUnitMax(unit, modelGroupId, option, ctx);
   if (unitCap !== null && unitTotal(unit, after, optionId) > unitCap) return picks;
-  return result();
+  return finalize(next);
 };
 
 // ---------------------------------------------------------------------------
@@ -641,6 +774,8 @@ export interface WargearGroupView {
   required: number;
   /** The group could be chosen from but its effective `max` is 0 now (a limit rule switched it off). */
   unavailable: boolean;
+  /** Parent option id in the same ModelGroup when this group is nested inside a bundle option (task 21.23). */
+  parentOptionId?: string;
 }
 
 export interface ModelGroupWargearView {
@@ -687,7 +822,15 @@ export const getWargearView = (
       const options = optionsOf(modelGroup, group);
       const total = groupTotal(effective, modelGroupId, options);
       const limit = groupCap(unit, modelGroupId, group, ctx);
-      if (options.length === 0 || (limit === 0 && total === 0 && group.max === 0)) return;
+      const carriers = carrierCount(group, models, effective, modelGroupId);
+      if (
+        options.length === 0 ||
+        (group.parentOptionId !== undefined && carriers === 0 && total === 0) ||
+        (limit === 0 && total === 0 && group.max === 0)
+      ) {
+        return;
+      }
+      const selecting = group.max === 1 && carriers === 1;
       const views = options
         .filter(
           (option) =>
@@ -700,7 +843,6 @@ export const getWargearView = (
               changeWargear(unit, composition, picks, modelGroupId, option.id, action),
               picks
             );
-          const selecting = group.max === 1 && models === 1;
           const price = getItemPrice(unit, itemKeyOf(optionName(option)));
           return {
             id: option.id,
@@ -715,12 +857,13 @@ export const getWargearView = (
       groups.push({
         id: group.id,
         name: group.name,
-        kind: group.max === 1 && models === 1 ? 'select' : 'counter',
+        kind: selecting ? 'select' : 'counter',
         options: views,
         total,
         limit,
         required: groupRequired(unit, modelGroupId, group, ctx),
         unavailable: limit === 0 && total === 0,
+        ...(group.parentOptionId === undefined ? {} : { parentOptionId: group.parentOptionId }),
       });
     });
     if (groups.length === 0) return;

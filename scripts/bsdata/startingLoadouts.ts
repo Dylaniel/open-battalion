@@ -134,6 +134,13 @@ export const STARTING_LOADOUTS: readonly StartingLoadout[] = [
   // model is optional and the app cannot yet pick an optional model's default, so a BSData
   // default could be neither picked nor given back. Remove this entry when it can (task 21.20).
   { groupId: '0f18-c0f1-993a-ae14', optionIds: [] },
+  // Ancient in Terminator Armor: inner Melee Weapon (dangling default id)
+  { groupId: 'e265-27f8-eedb-1e6', optionIds: ['3512-1f5a-010d-a51f'] },
+  // Furioso Dreadnought [Legends]: inner Underslung Weapons (BSData default gives only 1 Storm bolter)
+  { groupId: 'd9c1-a524-2dae-d8d8', optionIds: ['fa86-4631-b0dc-edfb', '63b8-2670-2ea8-fcb3'] },
+  { groupId: 'c91e-8c98-c270-48c9', optionIds: ['46c7-1b00-3027-c45e', '9108-e325-d982-a7e9'] },
+  // Venerable Dreadnought (Space Wolves): inner Ranged Weapon (no BSData default)
+  { groupId: 'a99e-6644-d9a1-5546', optionIds: ['9c25-05e4-1b71-854e'] },
 ];
 
 /** The entry for a group, or undefined. Two entries matching one group is an error. */

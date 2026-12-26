@@ -1601,3 +1601,194 @@ describe.runIf(HAS_REAL_DATA)(
     });
   }
 );
+
+describe('pool bundle choices: chained addVia and removeOne (task 21.23)', () => {
+  const bundleStats = {
+    movement: 6,
+    toughness: 4,
+    save: '3+',
+    wounds: 1,
+    leadership: '6+',
+    objectiveControl: 1,
+  };
+  const poolBundleSheet: Unit = {
+    id: 'pool-bundle',
+    name: 'Pool Bundle',
+    faction: 'Test',
+    role: 'TROOPS',
+    basePoints: 100,
+    stats: bundleStats,
+    options: [],
+    weapons: [],
+    abilities: [],
+    modelGroups: {
+      marine: {
+        id: 'marine',
+        name: 'Trooper',
+        category: 'follower',
+        stats: bundleStats,
+        minQuantity: 5,
+        maxQuantity: 5,
+        equippedWargear: ['rifle-kit'],
+        wargearGroups: [
+          { id: 'kit', name: 'Kit', min: 1, max: 1, defaultOptionIds: ['rifle-kit'] },
+          {
+            id: 'melee',
+            name: 'Melee',
+            min: 1,
+            max: 1,
+            defaultOptionIds: ['sword'],
+            parentOptionId: 'combo-kit',
+          },
+          {
+            id: 'pistol',
+            name: 'Pistol',
+            min: 1,
+            max: 1,
+            defaultOptionIds: ['bolt-pistol'],
+            parentOptionId: 'combo-kit',
+          },
+        ],
+        availableOptions: [
+          { id: 'rifle-kit', name: 'Rifle Kit', groupId: 'kit', description: 'Rifle Kit' },
+          { id: 'combo-kit', name: 'Combo Kit', groupId: 'kit', description: 'Combo Kit' },
+          { id: 'sword', name: 'Sword', groupId: 'melee', description: 'Sword' },
+          { id: 'fist', name: 'Fist', groupId: 'melee', description: 'Fist' },
+          { id: 'bolt-pistol', name: 'Bolt pistol', groupId: 'pistol', description: 'Bolt pistol' },
+          { id: 'plasma', name: 'Plasma', groupId: 'pistol', description: 'Plasma' },
+        ],
+        typeId: 'marine',
+        typeName: 'Trooper',
+      },
+    },
+    pointTiers: [{ composition: { marine: 5 }, points: 100 }],
+  };
+
+  it('treats defaulted child options of a non-default bundle as option items and chains parent on + and -', () => {
+    const fresh = createArmyUnit(poolBundleSheet);
+    const v0 = getUnitTypeView(fresh)[0];
+    // Default child options of non-default bundle must be itemClass 'option' and addable.
+    expect(v0.items.find((i) => i.key === 'sword')?.itemClass).toBe('option');
+    expect(v0.items.find((i) => i.key === 'sword')?.canAdd).toBe(true);
+    expect(v0.items.find((i) => i.key === 'fist')?.canAdd).toBe(true);
+
+    // Clicking + on non-default child Fist chains Combo Kit + Fist and derives Bolt pistol.
+    const withFist = applyTypeItemChange(fresh, 'marine', 'fist', 'add');
+    expect(withFist.wargear).toEqual({ marine: { 'combo-kit': 1, fist: 1 } });
+    const v1 = getUnitTypeView(withFist)[0];
+    expect(v1.items.find((i) => i.key === 'combo kit')?.count).toBe(1);
+    expect(v1.items.find((i) => i.key === 'bolt pistol')?.count).toBe(1);
+
+    // Clicking + on default child Sword chains Combo Kit (deriving Sword and Bolt pistol).
+    const withSword = applyTypeItemChange(fresh, 'marine', 'sword', 'add');
+    expect(withSword.wargear).toEqual({ marine: { 'combo-kit': 1 } });
+
+    // Clicking - on derived child default Bolt pistol removes parent Combo Kit and cascade-trims Fist.
+    const removed = applyTypeItemChange(withFist, 'marine', 'bolt pistol', 'remove');
+    expect(removed.wargear).toBeUndefined();
+    expect(isUnitChanged(removed)).toBe(false);
+  });
+
+  it('Watchmaster 1..2 bundle: refuses outer swap while child option is held, allows once child is removed', () => {
+    const watchSheet: Unit = {
+      id: 'watch-bundle',
+      name: 'Watch Bundle',
+      faction: 'Test',
+      role: 'TROOPS',
+      basePoints: 65,
+      stats: bundleStats,
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        leader: {
+          id: 'leader',
+          name: 'Leader',
+          category: 'leader',
+          stats: bundleStats,
+          minQuantity: 1,
+          maxQuantity: 2,
+          equippedWargear: ['pistol-sword'],
+          wargearGroups: [
+            { id: 'kit', name: 'Kit', min: 1, max: 1, defaultOptionIds: ['pistol-sword'] },
+            {
+              id: 'gun',
+              name: 'Gun',
+              min: 1,
+              max: 1,
+              defaultOptionIds: ['laspistol'],
+              parentOptionId: 'pistol-sword',
+            },
+          ],
+          availableOptions: [
+            {
+              id: 'pistol-sword',
+              name: 'Pistol and sword',
+              groupId: 'kit',
+              description: 'Pistol and sword',
+            },
+            {
+              id: 'boltgun-ccw',
+              name: 'Boltgun and ccw',
+              groupId: 'kit',
+              description: 'Boltgun and ccw',
+            },
+            { id: 'laspistol', name: 'Laspistol', groupId: 'gun', description: 'Laspistol' },
+            { id: 'plasma', name: 'Plasma', groupId: 'gun', description: 'Plasma' },
+          ],
+          typeId: 'leader',
+          typeName: 'Leader',
+        },
+      },
+      pointTiers: [
+        { composition: { leader: 1 }, points: 65 },
+        { composition: { leader: 2 }, points: 130 },
+      ],
+    };
+    const fresh = createArmyUnit(watchSheet);
+    const withPlasma = applyTypeItemChange(fresh, 'leader', 'plasma', 'add');
+    expect(withPlasma.wargear).toEqual({ leader: { plasma: 1 } });
+    // Refuses swapping to Boltgun and ccw while Plasma is held.
+    expect(applyTypeItemChange(withPlasma, 'leader', 'boltgun and ccw', 'add')).toBe(withPlasma);
+    // Remove Plasma, then swap succeeds cleanly.
+    const back = applyTypeItemChange(withPlasma, 'leader', 'plasma', 'remove');
+    const swapped = applyTypeItemChange(back, 'leader', 'boltgun and ccw', 'add');
+    expect(swapped.wargear).toEqual({ leader: { 'boltgun-ccw': 1 } });
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('real-data bundle choices (task 21.23)', { timeout: 30_000 }, () => {
+  it('Death Company Marines with Boltguns [Legends]: + on Power fist and + / - on Bolt pistol / Astartes Chainsword', () => {
+    const sheet = realUnit(
+      loadRealFactionSync('blood-angels'),
+      'death-company-marines-with-boltguns-legends'
+    );
+    const fresh = createArmyUnit(sheet);
+    const typeId = getUnitTypeView(fresh)[0].id;
+    const withFist = applyTypeItemChange(fresh, typeId, 'power fist', 'add');
+    expect(withFist).not.toBe(fresh);
+    const v1 = getUnitTypeView(withFist, typeId)[0];
+    expect(v1.items.find((i) => i.key === 'melee and pistol')?.count).toBe(1);
+    expect(v1.items.find((i) => i.key === 'bolt pistol')?.count).toBe(1);
+    expect(getUnitTypeWarnings(withFist)).toEqual([]);
+
+    const back = applyTypeItemChange(withFist, typeId, 'bolt pistol', 'remove');
+    expect(back.wargear).toBeUndefined();
+    expect(getUnitTypeWarnings(back)).toEqual([]);
+  });
+
+  it('Death Korps of Krieg: Watchmaster swaps cleanly after removing child option', () => {
+    const sheet = realUnit(astraMilitarum, 'death-korps-of-krieg');
+    const fresh = createArmyUnit(sheet);
+    const wmType = getUnitTypeView(fresh).find((t) => /watchmaster/i.test(t.name))!.id;
+    const withPlasma = applyTypeItemChange(fresh, wmType, 'plasma pistol', 'add');
+    expect(withPlasma).not.toBe(fresh);
+    expect(applyTypeItemChange(withPlasma, wmType, 'boltgun and close combat weapon', 'add')).toBe(
+      withPlasma
+    );
+    const cleared = applyTypeItemChange(withPlasma, wmType, 'plasma pistol', 'remove');
+    const swapped = applyTypeItemChange(cleared, wmType, 'boltgun and close combat weapon', 'add');
+    expect(swapped).not.toBe(cleared);
+    expect(getUnitTypeWarnings(swapped)).toEqual([]);
+  });
+});
