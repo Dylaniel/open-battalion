@@ -22,7 +22,7 @@ import type {
 import { effectiveLimit } from '../../src/utils/wargearLimits';
 import { attr, listOf, toNumber } from './common';
 import type { Bounds, LimitStat, RunDiagnostics, SourceIndex, XmlNode } from './common';
-import type { WargearBuild } from './wargear';
+import type { WargearBuild, UnitWargearBuild } from './wargear';
 
 /* ------------------------------------------------------------------ */
 /* A model group's limits in one composition                           */
@@ -186,7 +186,7 @@ const worse = (a: Reason, b: Reason): Reason => (REASON_RANK[a] >= REASON_RANK[b
 
 type Outcome<T> = { ok: true; value: T } | { ok: false; reason: Reason };
 
-type HostKind = 'unit' | 'wrapper' | 'model' | 'group' | 'option' | 'loadout';
+type HostKind = 'unit' | 'wrapper' | 'model' | 'group' | 'option' | 'loadout' | 'unitGroup' | 'unitOption';
 interface HostRef {
   modelGroupId: string;
   kind: HostKind;
@@ -196,7 +196,7 @@ interface HostRef {
 /** A constraint that a modifier may change, and where its value ends up. */
 interface Slot {
   modelGroupId: string;
-  kind: 'model' | 'group' | 'option' | 'loadout' | 'pool' | 'other';
+  kind: 'model' | 'group' | 'option' | 'unitGroup' | 'unitOption' | 'loadout' | 'pool' | 'other';
   field?: Field;
   groupId?: string;
   optionId?: string;
@@ -240,7 +240,13 @@ const scopeModels = (
   if (ARMY_SCOPES.indexOf(scope) !== -1) return { ok: false, reason: 'army' };
   if (scope === 'unit' || scope === 'root-entry' || scope === ctx.datasheetId) return { ok: true, value: undefined };
   if (scope === 'parent') {
-    if (host.kind === 'unit' || host.kind === 'wrapper' || (host.kind === 'option' && host.unitScoped)) {
+    if (
+      host.kind === 'unit' ||
+      host.kind === 'wrapper' ||
+      host.kind === 'unitGroup' ||
+      host.kind === 'unitOption' ||
+      (host.kind === 'option' && host.unitScoped)
+    ) {
       return { ok: true, value: undefined };
     }
     if (host.kind === 'model') {
@@ -251,7 +257,9 @@ const scopeModels = (
     return { ok: true, value: [host.modelGroupId] };
   }
   if (scope === 'self' || scope === 'model' || scope === 'model-or-unit') {
-    if (host.kind === 'unit' || host.kind === 'wrapper') return { ok: true, value: undefined };
+    if (host.kind === 'unit' || host.kind === 'wrapper' || host.kind === 'unitGroup' || host.kind === 'unitOption') {
+      return { ok: true, value: undefined };
+    }
     return { ok: true, value: [host.modelGroupId] };
   }
   const named = ctx.models.filter((m) => m.ids.indexOf(scope) !== -1 || m.wrapperPath.indexOf(scope) !== -1);
@@ -419,7 +427,8 @@ export const attachLimits = (
   unit: { name: string; faction: string },
   models: LimitModelInput[],
   diagnostics: RunDiagnostics,
-  branchUpgradeMins?: ReadonlyMap<string, number>
+  branchUpgradeMins?: ReadonlyMap<string, number>,
+  unitBuild?: UnitWargearBuild
 ): void => {
   const unitInfo = { key: unit.faction + ' / ' + unit.name, faction: unit.faction };
   const datasheetId = attr(datasheet, 'id');
@@ -465,6 +474,22 @@ export const attachLimits = (
       sources.groups[groupId].refIds.forEach((ref) => {
         const list = ctx.groups.get(ref) || [];
         list.push({ modelGroupId: models[m].group.id, groupId });
+        ctx.groups.set(ref, list);
+      });
+    });
+  }
+  if (unitBuild !== undefined) {
+    Object.keys(unitBuild.sources.options).forEach((optionId) => {
+      unitBuild.sources.options[optionId].refIds.forEach((ref) => {
+        const list = ctx.options.get(ref) || [];
+        list.push({ modelGroupId: '', optionId });
+        ctx.options.set(ref, list);
+      });
+    });
+    Object.keys(unitBuild.sources.groups).forEach((groupId) => {
+      unitBuild.sources.groups[groupId].refIds.forEach((ref) => {
+        const list = ctx.groups.get(ref) || [];
+        list.push({ modelGroupId: '', groupId });
         ctx.groups.set(ref, list);
       });
     });
@@ -565,6 +590,34 @@ export const attachLimits = (
       });
     });
   }
+  if (unitBuild !== undefined) {
+    Object.keys(unitBuild.sources.groups).forEach((groupId) => {
+      const source = unitBuild.sources.groups[groupId];
+      source.nodes.forEach((n) => addHost('', n, source.addition ? 'unitOption' : 'unitGroup', true));
+      constraintsOf(source.nodes).forEach((c) => {
+        if (c.field !== 'selections' || (c.type !== 'min' && c.type !== 'max')) return;
+        if (c.scope === 'parent' || c.scope === 'self' || isUnitScope(c.scope)) {
+          addSlot(c.id, { modelGroupId: '', kind: 'unitGroup', field: c.type, groupId });
+        } else {
+          addSlot(c.id, { modelGroupId: '', kind: 'other', note: 'constraint scope not expressed (' + c.scope + ')' });
+        }
+      });
+    });
+    Object.keys(unitBuild.sources.options).forEach((optionId) => {
+      const source = unitBuild.sources.options[optionId];
+      if (source.addition) return;
+      source.nodes.forEach((n) => addHost('', n, 'unitOption', true));
+      const groupId = unitBuild.options.filter((o) => o.id === optionId).map((o) => o.groupId)[0];
+      constraintsOf(source.nodes).forEach((c) => {
+        if (c.field !== 'selections' || (c.type !== 'min' && c.type !== 'max')) return;
+        if (c.scope === 'parent' || c.scope === 'self' || isUnitScope(c.scope)) {
+          addSlot(c.id, { modelGroupId: '', kind: 'unitOption', field: c.type, optionId, groupId, base: c.value });
+        } else {
+          addSlot(c.id, { modelGroupId: '', kind: 'other', note: 'constraint scope not expressed (' + c.scope + ')' });
+        }
+      });
+    });
+  }
 
   // --- emission ---------------------------------------------------------------
   const push = (list: LimitModifier[] | undefined, mod: LimitModifier): LimitModifier[] => {
@@ -573,8 +626,21 @@ export const attachLimits = (
     return next;
   };
   const emit = (slot: Slot, mod: LimitModifier): void => {
+    if (slot.field === undefined) return;
+    if (slot.kind === 'unitGroup') {
+      const group = unitBuild?.groups.find((g) => g.id === slot.groupId);
+      if (group !== undefined) group.limitModifiers = push(group.limitModifiers, mod);
+      return;
+    }
+    if (slot.kind === 'unitOption') {
+      const option = unitBuild?.options.find((o) => o.id === slot.optionId);
+      if (option === undefined) return;
+      if (mod.field === 'max' && option.max === undefined && slot.base !== undefined && slot.base >= 0) option.max = slot.base;
+      option.limitModifiers = push(option.limitModifiers, mod);
+      return;
+    }
     const input = models.find((m) => m.group.id === slot.modelGroupId);
-    if (input === undefined || slot.field === undefined) return;
+    if (input === undefined) return;
     if (slot.kind === 'model') {
       input.group.limitModifiers = push(input.group.limitModifiers, mod);
     } else if (slot.kind === 'group') {
@@ -590,6 +656,15 @@ export const attachLimits = (
     }
   };
   const baseOf = (slot: Slot): number | undefined => {
+    if (slot.kind === 'unitGroup') {
+      const group = unitBuild?.groups.find((g) => g.id === slot.groupId);
+      if (group === undefined) return undefined;
+      return slot.field === 'min' ? group.min : group.max === null ? undefined : group.max;
+    }
+    if (slot.kind === 'unitOption') {
+      const option = unitBuild?.options.find((o) => o.id === slot.optionId);
+      return option === undefined ? undefined : option.max;
+    }
     const input = models.find((m) => m.group.id === slot.modelGroupId);
     if (input === undefined) return undefined;
     if (slot.kind === 'model') return slot.field === 'min' ? input.group.minQuantity : input.group.maxQuantity;
@@ -604,13 +679,19 @@ export const attachLimits = (
   };
   const baked = new Set<XmlNode>();
   models.forEach((m) => m.build.baked.forEach((b) => baked.add(b)));
+  if (unitBuild !== undefined) unitBuild.baked.forEach((b) => baked.add(b));
 
   // --- walk the modifiers ---------------------------------------------------------
   /** Per modifier, what it was already read for: a shared entry is visited once per model group. */
   const seenPairs = new Map<XmlNode, Set<string>>();
   const NUMERIC = ['set', 'increment', 'decrement'];
-  for (let m = 0; m < models.length; m += 1) {
-    const mg = models[m].group.id;
+  const hostWalks: { mg: string; build: Pick<WargearBuild, 'groups' | 'options' | 'sources'> }[] = models.map((m) => ({
+    mg: m.group.id,
+    build: m.build,
+  }));
+  if (unitBuild !== undefined) hostWalks.push({ mg: '', build: unitBuild });
+  for (let m = 0; m < hostWalks.length; m += 1) {
+    const { mg, build } = hostWalks[m];
     const list = hosts.get(mg) || [];
     for (let h = 0; h < list.length; h += 1) {
       const host: HostRef = { modelGroupId: mg, kind: list[h].kind, ...(list[h].unitScoped ? { unitScoped: true } : {}) };
@@ -623,7 +704,7 @@ export const attachLimits = (
           continue;
         }
         if (mod.field === 'hidden') {
-          readHidden(mod, host, list[h].node, models[m]);
+          readHidden(mod, host, list[h].node, build);
           continue;
         }
         const targets = (slots.get(mod.field) || []).filter((s) => s.modelGroupId === mg);
@@ -740,7 +821,12 @@ export const attachLimits = (
     return 'condition or repeat not expressed';
   }
 
-  function readHidden(mod: RawModifier, host: HostRef, node: XmlNode, input: LimitModelInput): void {
+  function readHidden(
+    mod: RawModifier,
+    host: HostRef,
+    node: XmlNode,
+    build: Pick<WargearBuild, 'groups' | 'options' | 'sources'>
+  ): void {
     if (node === datasheet) return;
     if (host.kind === 'unit' || host.kind === 'wrapper') return;
     if (host.kind === 'model' || host.kind === 'loadout') {
@@ -758,19 +844,21 @@ export const attachLimits = (
       return;
     }
     // Find what the host is: a pick-group's group, an option, or an addition (its group).
-    const build = input.build;
     let owner: Slot | undefined;
+    const isUnitLevel = host.kind === 'unitGroup' || host.kind === 'unitOption';
+    const groupKind: Slot['kind'] = isUnitLevel ? 'unitGroup' : 'group';
+    const optionKind: Slot['kind'] = isUnitLevel ? 'unitOption' : 'option';
     const groupId = Object.keys(build.sources.groups).find((g) => build.sources.groups[g].nodes.indexOf(node) !== -1);
     const optionId = Object.keys(build.sources.options).find((o) => build.sources.options[o].nodes.indexOf(node) !== -1);
     const sourceNodes: XmlNode[] =
       optionId !== undefined ? build.sources.options[optionId].nodes : groupId !== undefined ? build.sources.groups[groupId].nodes : [node];
     const hiddenByDefault = sourceNodes.some((n) => attr(n, 'hidden') === 'true');
     if (optionId !== undefined && !build.sources.options[optionId].addition) {
-      owner = { modelGroupId: host.modelGroupId, kind: 'option', field: 'max', optionId, groupId: build.options.filter((o) => o.id === optionId).map((o) => o.groupId)[0] };
+      owner = { modelGroupId: host.modelGroupId, kind: optionKind, field: 'max', optionId, groupId: build.options.filter((o) => o.id === optionId).map((o) => o.groupId)[0] };
     } else if (groupId !== undefined) {
-      owner = { modelGroupId: host.modelGroupId, kind: 'group', field: 'max', groupId };
+      owner = { modelGroupId: host.modelGroupId, kind: groupKind, field: 'max', groupId };
     } else if (optionId !== undefined) {
-      owner = { modelGroupId: host.modelGroupId, kind: 'group', field: 'max', groupId: build.options.filter((o) => o.id === optionId).map((o) => o.groupId)[0] };
+      owner = { modelGroupId: host.modelGroupId, kind: groupKind, field: 'max', groupId: build.options.filter((o) => o.id === optionId).map((o) => o.groupId)[0] };
     }
     if (owner === undefined) {
       dropped('hidden on an entry that is not an emitted option or group', mod.node);
@@ -832,7 +920,19 @@ export const attachLimits = (
     const targetsOf = (count: LimitCount): Slot[] => {
       const out: Slot[] = [];
       if (count.kind === 'option') {
-        count.refs.forEach((r) => out.push({ modelGroupId: r.modelGroupId, kind: 'option', field: 'unitMax', optionId: r.optionId }));
+        count.refs.forEach((r) => {
+          if (r.modelGroupId === '' && unitBuild !== undefined) {
+            const option = unitBuild.options.find((o) => o.id === r.optionId);
+            const isAddition = unitBuild.sources.options[r.optionId]?.addition === true;
+            if (isAddition && option?.groupId !== undefined) {
+              out.push({ modelGroupId: '', kind: 'unitGroup', field: 'max', groupId: option.groupId });
+            } else {
+              out.push({ modelGroupId: '', kind: 'unitOption', field: 'max', optionId: r.optionId, groupId: option?.groupId });
+            }
+          } else {
+            out.push({ modelGroupId: r.modelGroupId, kind: 'option', field: 'unitMax', optionId: r.optionId });
+          }
+        });
       } else if (count.kind === 'models' && count.modelGroupIds !== undefined && count.modelGroupIds.length === 1) {
         count.modelGroupIds.forEach((id) => out.push({ modelGroupId: id, kind: 'model', field: 'max' }));
       }

@@ -82,6 +82,34 @@ export const DIRECT_OPTION_ENTRIES: readonly string[] = [
   'a886-4848-eb-9959',
   // Reiver Squad (Space Marines): Reiver Sergeant's Bolt Carbine (renamed via OPTION_NAME_OVERRIDES)
   '51b8-ba4a-c6e6-e111',
+  // Task 21.22: model-attached non-weapon optional gear
+  // Zephyrim Squad (Adepta Sororitas): Zephyrim Superior's Sacred Banner
+  '61c9-69db-dd50-cb26',
+  // Corsair Voidreavers (Aeldari, Drukhari): Voidreaver Felarch's Mistshield
+  'e33b-918f-dca2-2327',
+  // Corsair Voidscarred (Aeldari, Drukhari): Voidscarred Felarch's Mistshield
+  '91cf-e52b-cd9a-c580',
+  // Shining Spears (Aeldari): Shining Spear Exarch's Shimmershield
+  'f853-f354-6b8c-daa6',
+  // Ynnari Kabalite Warriors (Aeldari): Sybarite's Phantasm Grenade Launcher
+  'f8b3-e437-5f03-76a0',
+  // Exaction Squad (Agents of the Imperium): Proctor-Exactant's Nuncio-aquila
+  '820b-3f84-8b58-6840',
+  // Subductor Squad (Agents of the Imperium): Proctor Subductor's Nuncio-aquila
+  '81d-c9f1-22f2-4f2e',
+  // Vigilant Squad (Agents of the Imperium): Proctor-Vigilant's Nuncio-aquila
+  'c589-e799-649a-4bfd',
+  // Grey Knights Terminator Squad (Agents of the Imperium): Terminator's Ancient's Banner
+  'a2c8-0e06-97cd-c79d',
+  // Deathshroud Terminators (Death Guard): Deathshroud Terminator Champion's Icon of Despair
+  '3af8-7504-2515-9f16',
+  // Hellions (Drukhari): Heliarch's Phantasm Grenade Launcher
+  '80d5-318f-4ee9-9304',
+  // Tomb Blades (Necrons): Tomb Blade's Shieldvanes
+  '98c5-a18b-a66-f2d5',
+  // Stealth Battlesuits (T'au Empire): Stealth Shas'ui's Homing beacon
+  'b63d-8730-94c2-1d0d',
+  '31d5-a576-0462-f9ee',
 ];
 
 /** The listed ids no model offered. */

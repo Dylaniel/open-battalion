@@ -6,7 +6,7 @@ import { attr, isNode, newDiagnostics } from './common';
 import type { IndexedNode, RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { attachLimits, modelBoundsAt } from './limits';
 import type { LimitModelInput } from './limits';
-import { buildWargear } from './wargear';
+import { buildUnitWargear, buildWargear } from './wargear';
 import type { WargearBuild } from './wargear';
 
 /* Small hand-written BSData fragments, parsed with the parser's own XML settings. */
@@ -675,6 +675,101 @@ describe('attachLimits: unitScoped UNIT_WEAPON_OPTIONS with scope="parent"', () 
     );
     expect(trooperGroup.availableOptions[0].limitModifiers).toEqual([
       { field: 'unitMax', op: 'add', value: 1, when: { count: { kind: 'models' }, op: 'atLeast', value: 10 } },
+    ]);
+  });
+});
+
+describe('attachLimits: unitBuild (task 21.22)', () => {
+  it('attaches error caps, set 0, decrement, increment on wrapper, and set 2 to unitWargearGroups', () => {
+    const body =
+      '<selectionEntry type="unit" id="a000-unit" name="Unit">' +
+      '<selectionEntryGroups>' +
+      '<selectionEntryGroup id="a001-wrap" name="Soldiers">' +
+      '<selectionEntries>' +
+      '<selectionEntry type="model" id="a002-mod" name="Soldier A">' + cons('ca-min', 'min', 5) + cons('ca-max', 'max', 20) + '</selectionEntry>' +
+      '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '</selectionEntryGroups>' +
+      '<selectionEntries>' +
+      '<selectionEntry type="upgrade" id="e001-tok" name="Token">' +
+      '<constraints>' + cons('c-err', 'max', 2) + '</constraints>' +
+      '<modifiers>' +
+      '<modifier type="add" value="Max 1 {this} per 5 models" field="error">' +
+      '<conditionGroups><conditionGroup type="and"><conditions>' +
+      '<condition type="lessThan" value="10" field="selections" scope="a000-unit" childId="a001-wrap"/>' +
+      '<condition type="greaterThan" value="1" field="selections" scope="a000-unit" childId="e001-tok"/>' +
+      '</conditions></conditionGroup></conditionGroups>' +
+      '</modifier>' +
+      '</modifiers>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-set0" name="Gear">' +
+      '<constraints>' + cons('c-set0', 'max', 1) + '</constraints>' +
+      '<modifiers><modifier type="set" value="0" field="c-set0">' +
+      '<conditions><condition type="lessThan" value="10" field="selections" scope="unit" childId="model"/></conditions>' +
+      '</modifier></modifiers>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-dec" name="Helper">' +
+      '<constraints>' + cons('c-dec', 'max', 2) + '</constraints>' +
+      '<modifiers><modifier type="decrement" value="1" field="c-dec">' +
+      '<conditions><condition type="lessThan" value="10" field="selections" scope="unit" childId="model"/></conditions>' +
+      '</modifier></modifiers>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-inc" name="Harness">' +
+      '<constraints>' + cons('c-inc', 'max', 1) + '</constraints>' +
+      '<modifiers><modifier type="increment" value="1" field="c-inc">' +
+      '<conditions><condition type="equalTo" value="10" field="selections" scope="a000-unit" childId="a001-wrap"/></conditions>' +
+      '</modifier></modifiers>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="u-set2" name="Icon">' +
+      '<constraints>' + cons('c-set2', 'max', 1) + '</constraints>' +
+      '<modifiers><modifier type="set" value="2" field="c-set2">' +
+      '<conditions><condition type="atLeast" value="20" field="selections" scope="unit" childId="model"/></conditions>' +
+      '</modifier></modifiers>' +
+      '</selectionEntry>' +
+      '</selectionEntries>' +
+      '</selectionEntry>';
+
+    const index = indexOf(body);
+    const datasheet = index.byId.get('a000-unit')?.node as XmlNode;
+    const modelNode = index.byId.get('a002-mod')?.node as XmlNode;
+    const diagnostics = newDiagnostics();
+    const modelBuild = buildWargear(index, modelNode, diagnostics, 'Test / Soldier A', 'a000-unit');
+    const unitBuild = buildUnitWargear(index, datasheet, diagnostics, 'Test / Unit', 'a000-unit');
+    const group: ModelGroup = {
+      id: 'soldier-a',
+      name: 'Soldier A',
+      category: 'follower',
+      stats: STATS,
+      minQuantity: 5,
+      maxQuantity: 20,
+      availableOptions: modelBuild.options,
+      equippedWargear: modelBuild.equipped,
+    };
+    attachLimits(
+      index,
+      datasheet,
+      { name: 'Unit', faction: 'Test' },
+      [{ group, node: modelNode, wrapperId: 'a001-wrap', wrapperPath: ['a001-wrap'], build: modelBuild }],
+      diagnostics,
+      undefined,
+      unitBuild
+    );
+
+    const byId = (id: string) => unitBuild.groups.find((g) => g.id === id)?.limitModifiers;
+    expect(byId('token')).toEqual([
+      { field: 'max', op: 'set', value: 1, when: { count: { kind: 'models' }, op: 'lessThan', value: 10 } },
+    ]);
+    expect(byId('gear')).toEqual([
+      { field: 'max', op: 'set', value: 0, when: { count: { kind: 'models' }, op: 'lessThan', value: 10 } },
+    ]);
+    expect(byId('helper')).toEqual([
+      { field: 'max', op: 'add', value: -1, when: { count: { kind: 'models' }, op: 'lessThan', value: 10 } },
+    ]);
+    expect(byId('harness')).toEqual([
+      { field: 'max', op: 'add', value: 1, when: { count: { kind: 'models' }, op: 'equalTo', value: 10 } },
+    ]);
+    expect(byId('icon')).toEqual([
+      { field: 'max', op: 'set', value: 2, when: { count: { kind: 'models' }, op: 'atLeast', value: 20 } },
     ]);
   });
 });

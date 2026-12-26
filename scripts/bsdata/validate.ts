@@ -92,9 +92,11 @@ const checkPickReferences = (unit: Unit, where: string, errors: string[]): void 
     }
   }
   // The app looks a price up by item key (`itemKeyOf`), so any other spelling is never charged.
+  const unitOptions = unit.unitWargearOptions ?? [];
   const itemKeys = new Set(
     [
       ...options.map((o) => o.name ?? ''),
+      ...unitOptions.map((o) => o.name ?? ''),
       ...groups.flatMap((g) => Object.values(g.wargearNames ?? {})),
     ].map(itemKey)
   );
@@ -106,6 +108,69 @@ const checkPickReferences = (unit: Unit, where: string, errors: string[]): void 
       if (!(group.wargearGroups ?? []).some((w) => w.id === id)) {
         errors.push(where + 'modelGroup ' + group.id + ' weaponStep names unknown group ' + id);
       }
+    }
+  }
+};
+
+const checkChoiceLayer = (
+  availableOptions: NonNullable<Unit['unitWargearOptions']>,
+  choiceGroups: NonNullable<Unit['unitWargearGroups']>,
+  equippedWargear: readonly string[],
+  ownerLabel: string,
+  where: string,
+  errors: string[],
+  wrapperNames?: Set<string>
+): void => {
+  choiceGroups.forEach((w) => {
+    if (typeof w.max === 'number' && !Number.isFinite(w.max)) {
+      errors.push(where + 'group ' + w.id + ' max is ' + String(w.max) + ', not null or a finite number');
+    }
+  });
+  const groupIds = new Set<string>(choiceGroups.map((w) => w.id));
+  if (groupIds.size !== choiceGroups.length) errors.push(where + ownerLabel + ' has duplicate wargear group ids');
+  const optionIds = new Set<string>(availableOptions.map((o) => o.id));
+  if (optionIds.size !== availableOptions.length) errors.push(where + ownerLabel + ' has duplicate option ids');
+  for (let o = 0; o < availableOptions.length; o += 1) {
+    const option = availableOptions[o];
+    if (option.name === undefined || option.name === '') errors.push(where + 'option ' + option.id + ' has no name');
+    if (wrapperNames !== undefined && option.name !== undefined && wrapperNames.has(option.name)) {
+      errors.push(where + 'option ' + option.id + ' is named like a wrapper group (' + option.name + ')');
+    }
+    const excl = option.exclusiveWith || [];
+    for (let x = 0; x < excl.length; x += 1) {
+      if (!optionIds.has(excl[x])) errors.push(where + 'option ' + option.id + ' exclusiveWith dangling ' + excl[x]);
+    }
+    if (option.groupId === undefined || !groupIds.has(option.groupId)) {
+      errors.push(where + 'option ' + option.id + ' has unresolved groupId');
+    }
+  }
+  for (let w = 0; w < choiceGroups.length; w += 1) {
+    // A group's min must be reachable: its options' caps (own max, else the group's) must sum to it.
+    // An option whose max a modifier can raise (limitModifiers) counts at the group's cap: its own max is only the base.
+    const cg = choiceGroups[w];
+    if (typeof cg.max === 'number' && Number.isFinite(cg.max) && cg.min > cg.max) {
+      errors.push(where + 'group ' + cg.id + ' min > max');
+    }
+    if (cg.min > 0 && cg.max !== null) {
+      let capSum = 0;
+      for (let o = 0; o < availableOptions.length; o += 1) {
+        if (availableOptions[o].groupId !== cg.id) continue;
+        const own = availableOptions[o].max;
+        const raised = (availableOptions[o].limitModifiers || []).some(
+          (m) => m.field === 'max' && m.value > 0
+        );
+        capSum += own !== undefined && !raised ? own : cg.max;
+      }
+      if (cg.min > capSum) errors.push(where + 'group ' + cg.id + ' min ' + String(cg.min) + ' exceeds option caps ' + String(capSum));
+    }
+    for (let d = 0; d < cg.defaultOptionIds.length; d += 1) {
+      const hit = availableOptions.filter((o) => o.id === cg.defaultOptionIds[d]);
+      if (hit.length === 0) errors.push(where + 'group ' + cg.id + ' default is not an option');
+      else if (hit[0].groupId !== cg.id) errors.push(where + 'group ' + cg.id + ' default belongs to another group');
+    }
+    const replaced = cg.replaces || [];
+    for (let r = 0; r < replaced.length; r += 1) {
+      if (equippedWargear.indexOf(replaced[r]) === -1) errors.push(where + 'group ' + cg.id + ' replaces ' + replaced[r] + ' which is not equipped');
     }
   }
 };
@@ -123,62 +188,16 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
       if (g.minQuantity > g.maxQuantity) {
         errors.push(where + 'modelGroup ' + g.id + ' min > max');
       }
-      // Serialising turns NaN and Infinity into null, which the schema reads as "no cap".
-      (Array.isArray(g.wargearGroups) ? g.wargearGroups : []).forEach((w) => {
-        if (typeof w.max === 'number' && !Number.isFinite(w.max)) {
-          errors.push(where + 'group ' + w.id + ' max is ' + String(w.max) + ', not null or a finite number');
-        }
-      });
       if (Array.isArray(g.availableOptions) && Array.isArray(g.equippedWargear)) {
-        const groupIds = new Set<string>((g.wargearGroups || []).map((w) => w.id));
-        if (groupIds.size !== (g.wargearGroups || []).length) errors.push(where + 'modelGroup ' + g.id + ' has duplicate wargear group ids');
-        const optionIds = new Set<string>(g.availableOptions.map((o) => o.id));
-        if (optionIds.size !== g.availableOptions.length) errors.push(where + 'modelGroup ' + g.id + ' has duplicate option ids');
-        const wrappers = wrapperNames;
-        for (let o = 0; o < g.availableOptions.length; o += 1) {
-          const option = g.availableOptions[o];
-          if (option.name === undefined || option.name === '') errors.push(where + 'option ' + option.id + ' has no name');
-          if (wrappers !== undefined && option.name !== undefined && wrappers.has(option.name)) {
-            errors.push(where + 'option ' + option.id + ' is named like a wrapper group (' + option.name + ')');
-          }
-          const excl = option.exclusiveWith || [];
-          for (let x = 0; x < excl.length; x += 1) {
-            if (!optionIds.has(excl[x])) errors.push(where + 'option ' + option.id + ' exclusiveWith dangling ' + excl[x]);
-          }
-          if (option.groupId === undefined || !groupIds.has(option.groupId)) {
-            errors.push(where + 'option ' + option.id + ' has unresolved groupId');
-          }
-        }
-        const choiceGroups = g.wargearGroups || [];
-        for (let w = 0; w < choiceGroups.length; w += 1) {
-          // A group's min must be reachable: its options' caps (own max, else the group's) must sum to it.
-          // An option whose max a modifier can raise (limitModifiers) counts at the group's cap: its own max is only the base.
-          const cg = choiceGroups[w];
-          if (typeof cg.max === 'number' && Number.isFinite(cg.max) && cg.min > cg.max) {
-            errors.push(where + 'group ' + cg.id + ' min > max');
-          }
-          if (cg.min > 0 && cg.max !== null) {
-            let capSum = 0;
-            for (let o = 0; o < g.availableOptions.length; o += 1) {
-              if (g.availableOptions[o].groupId !== cg.id) continue;
-              const own = g.availableOptions[o].max;
-              const raised = (g.availableOptions[o].limitModifiers || []).some(
-                (m) => m.field === 'max' && m.value > 0
-              );
-              capSum += own !== undefined && !raised ? own : cg.max;
-            }
-            if (cg.min > capSum) errors.push(where + 'group ' + cg.id + ' min ' + String(cg.min) + ' exceeds option caps ' + String(capSum));
-          }
-          for (let d = 0; d < cg.defaultOptionIds.length; d += 1) {
-            const hit = g.availableOptions.filter((o) => o.id === cg.defaultOptionIds[d]);
-            if (hit.length === 0) errors.push(where + 'group ' + cg.id + ' default is not an option');
-            else if (hit[0].groupId !== cg.id) errors.push(where + 'group ' + cg.id + ' default belongs to another group');
-          }
-          const replaced = cg.replaces || [];
-          for (let r = 0; r < replaced.length; r += 1) {
-            if (g.equippedWargear.indexOf(replaced[r]) === -1) errors.push(where + 'group ' + cg.id + ' replaces ' + replaced[r] + ' which is not equipped');
-          }
-        }
+        checkChoiceLayer(
+          g.availableOptions,
+          Array.isArray(g.wargearGroups) ? g.wargearGroups : [],
+          g.equippedWargear,
+          'modelGroup ' + g.id,
+          where,
+          errors,
+          wrapperNames
+        );
         for (let e = 0; e < g.equippedWargear.length; e += 1) {
           if (g.wargearNames === undefined || g.wargearNames[g.equippedWargear[e]] === undefined) {
             errors.push(where + 'equipped ' + g.equippedWargear[e] + ' has no wargearNames entry');
@@ -186,6 +205,17 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
         }
       }
     }
+  }
+  if (unit.unitWargearGroups !== undefined || unit.unitWargearOptions !== undefined) {
+    checkChoiceLayer(
+      Array.isArray(unit.unitWargearOptions) ? unit.unitWargearOptions : [],
+      Array.isArray(unit.unitWargearGroups) ? unit.unitWargearGroups : [],
+      [],
+      'unitWargear',
+      where,
+      errors,
+      wrapperNames
+    );
   }
 
   const tiers = unit.pointTiers;

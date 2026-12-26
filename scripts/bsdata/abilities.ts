@@ -382,7 +382,7 @@ const hasProfile = (index: SourceIndex, holders: XmlNode[], typeNames: readonly 
   );
 
 /** A model entry, or an entry or group that has model entries beneath it. */
-const holdsModels = (index: SourceIndex, node: XmlNode, seen: Set<XmlNode> = new Set()): boolean => {
+export const holdsModels = (index: SourceIndex, node: XmlNode, seen: Set<XmlNode> = new Set()): boolean => {
   const type = attr(node, 'type');
   if (type === 'model' || type === 'unit' || hasProfile(index, [node], [UNIT_PROFILE])) return true;
   if (seen.has(node)) return false;
@@ -395,7 +395,7 @@ const holdsModels = (index: SourceIndex, node: XmlNode, seen: Set<XmlNode> = new
     .some((child) => META_SUBTREES.indexOf(attr(child, 'name') ?? '') === -1 && holdsModels(index, child, seen));
 };
 
-const pathStepOf = (node: XmlNode, links: XmlNode[]): PathStep => {
+export const pathStepOf = (node: XmlNode, links: XmlNode[]): PathStep => {
   const holders = [node].concat(links);
   const of = (read: (holder: XmlNode) => (string | undefined)[]): string[] =>
     holders.reduce<string[]>((out, holder) => out.concat(read(holder).filter((v): v is string => v !== undefined)), []);
