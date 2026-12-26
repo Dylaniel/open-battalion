@@ -627,8 +627,8 @@ const isOverSize = (unit: Unit, composition: Record<string, number>): boolean =>
  * choice's maximum down takes the picks over it off (a Sternguard Sergeant's combi-weapon drops a
  * held melee pick; task 21.24); one that makes a choice required that is not yet picked (a
  * conditional minimum) is taken and the warnings say so; only `changeWargear`'s own limits
- * refuse. The type's stale
- * picks are pruned first (design section 3.5). `state` itself when refused.
+ * refuse. The type's stale picks are pruned first (design section 3.5). `state` itself when
+ * refused.
  */
 export const changeTypeWargear = (
   unit: Unit,

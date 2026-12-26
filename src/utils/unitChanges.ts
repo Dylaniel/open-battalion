@@ -22,9 +22,9 @@ const samePicks = (a: WargearCounts | undefined, b: WargearCounts | undefined): 
  * Whether an army unit holds choices that deleting it would lose (task 22.20; owner decision
  * 2026-12-23: a unit asks before it is deleted only then). True when it differs from what
  * `createArmyUnit` gives a freshly added one: model counts, wargear picks (compared with its
- * starting picks, `startingWargear`), a selected option,
- * the Warlord, a `quantity` other than 1; and always for a `missingDatasheet` stand-in, which
- * could not be added again. Picks and quantities are read as storage reads them.
+ * starting picks, `startingWargear`), a selected option, the Warlord, a `quantity` other than 1;
+ * and always for a `missingDatasheet` stand-in, which could not be added again. Picks and
+ * quantities are read as storage reads them.
  *
  * Model counts are compared per ModelGroup, not per model type: two groups of one type are
  * different loadouts, so a "+" then "-" that leaves a model on another group counts as changed.

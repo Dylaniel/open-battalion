@@ -39,7 +39,8 @@
  *   the group over its effective `max` (per model, times the models; or, with `perModels`,
  *   `max` times the whole unit's models divided by `perModels`), the option over its own
  *   effective `max` (per model) or `unitMax` (whole unit, over every model group), judged in the
- *   state the click starts from, after the clearing above. A default cannot be removed, only swapped for another option.
+ *   state the click starts from, after the clearing above. A default cannot be removed, only
+ *   swapped for another option.
  * - **Never block, warn**: counts that another change pushed over a limit are kept, and
  *   `getWargearWarnings` names them, with every required choice still unpicked.
  *
