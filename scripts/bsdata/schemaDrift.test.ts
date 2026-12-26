@@ -209,6 +209,7 @@ const modelGroup: Fields<ModelGroup> = {
   equippedWargear: 'required',
   wargearGroups: 'optional',
   wargearNames: 'optional',
+  equippedCounts: 'optional',
   limitModifiers: 'optional',
   typeId: 'optional',
   typeName: 'optional',
@@ -269,6 +270,7 @@ const choiceGroup: Fields<WargearChoiceGroup> = {
   limitModifiers: 'optional',
   choiceKind: 'optional',
   parentOptionId: 'optional',
+  startOptionIds: 'optional',
 };
 const pointTier: Fields<UnitPointTier> = {
   composition: 'required',
@@ -442,6 +444,7 @@ const modelGroupTypes = {
   equippedWargear: sArray(sString),
   wargearGroups: sArray(sRef('choiceGroup')),
   wargearNames: sRecord(sString),
+  equippedCounts: sRecord(sInt),
   limitModifiers: sArray(sRef('limitModifier')),
   typeId: sString,
   typeName: sString,
@@ -509,6 +512,7 @@ const choiceGroupTypes = {
   limitModifiers: sArray(sRef('limitModifier')),
   choiceKind: sEnum(['gear', 'keyword']),
   parentOptionId: sString,
+  startOptionIds: sArray(sString),
 } as const satisfies ValueMap<WargearChoiceGroup>;
 
 const limitModifierTypes = {
