@@ -207,6 +207,8 @@ export interface WargearChoiceGroup {
   replaces?: string[]; // equippedWargear ids this group's default option(s) stand in for; set whenever the group has a known default, including a group with one option (a counter)
   perModels?: number; // when set, `max` applies once per this many models in the unit
   limitModifiers?: LimitModifier[]; // Modifiers of this group's `min` / `max`; omitted when none
+  /** Unit-level choice kind (`keyword` e.g. Allegiance; omitted or `gear` for equipment). */
+  choiceKind?: 'gear' | 'keyword';
 }
 
 /**
@@ -290,6 +292,17 @@ interface Unit {
    * `src/utils/wargearSelection.ts`).
    */
   wargear?: Record<string, Record<string, number>>;
+  /**
+   * Unit-level wargear choice slots and options (task 21.22): datasheet only, never stored.
+   * `min`/`max` on `unitWargearGroups` and `max` on `unitWargearOptions` are per unit.
+   */
+  unitWargearGroups?: WargearChoiceGroup[];
+  unitWargearOptions?: WargearOption[];
+  /**
+   * Army units only (task 21.22): unit-level wargear/keyword picks beyond defaults, optionId ->
+   * whole count >= 1. Omitted when empty; zero counts are not kept.
+   */
+  unitWargear?: Record<string, number>;
   /**
    * Army units only (task 6.19a): the catalogue datasheet id this unit was created from. `id`
    * is replaced by a fresh instance id when a unit joins an army, so this keeps the original.
