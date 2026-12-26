@@ -2,12 +2,27 @@ import type { Unit } from '../types/army';
 import { isValidQuantity, sanitizeUnitWargear, sanitizeWargear } from './storedArmyShape';
 import { stripRedundantUnitDefaults } from './unitGear';
 import { compositionsMatch, normalizeModelGroupComposition } from './unitUtils';
-import { stripRedundantDefaults } from './wargearSelection';
+import { startingWargear, stripRedundantDefaults } from './wargearSelection';
+import type { WargearCounts } from './wargearSelection';
+
+/** Whether two sets of picks are the same counts, whatever order their keys are in. */
+const samePicks = (a: WargearCounts | undefined, b: WargearCounts | undefined): boolean => {
+  const entries = (picks: WargearCounts | undefined): string =>
+    JSON.stringify(
+      Object.entries(picks ?? {})
+        .flatMap(([groupId, counts]) =>
+          Object.entries(counts).map(([optionId, n]) => JSON.stringify([groupId, optionId, n]))
+        )
+        .sort()
+    );
+  return entries(a) === entries(b);
+};
 
 /**
  * Whether an army unit holds choices that deleting it would lose (task 22.20; owner decision
  * 2026-12-23: a unit asks before it is deleted only then). True when it differs from what
- * `createArmyUnit` gives a freshly added one: model counts, wargear picks, a selected option,
+ * `createArmyUnit` gives a freshly added one: model counts, wargear picks (compared with its
+ * starting picks, `startingWargear`), a selected option,
  * the Warlord, a `quantity` other than 1; and always for a `missingDatasheet` stand-in, which
  * could not be added again. Picks and quantities are read as storage reads them.
  *
@@ -24,11 +39,13 @@ export const isUnitChanged = (unit: Unit): boolean => {
     if (Array.isArray(options) && options.some((id) => typeof id === 'string')) return true;
     const composition = normalizeModelGroupComposition(unit, unit.composition);
     const sanitizedWargear = sanitizeWargear(unit.wargear).wargear;
-    if (stripRedundantDefaults(unit, composition, sanitizedWargear) !== undefined) return true;
+    const fresh = normalizeModelGroupComposition(unit, undefined);
+    const picks = stripRedundantDefaults(unit, composition, sanitizedWargear);
+    if (!samePicks(picks, startingWargear(unit, fresh))) return true;
     const sanitizedUnitWargear = sanitizeUnitWargear(unit.unitWargear).wargear;
     if (stripRedundantUnitDefaults(unit, sanitizedUnitWargear) !== undefined) return true;
     // Both are `{}` for a unit with no `modelGroups`, whose `composition` is not read.
-    return !compositionsMatch(composition, normalizeModelGroupComposition(unit, undefined));
+    return !compositionsMatch(composition, fresh);
   } catch {
     return true;
   }

@@ -1354,13 +1354,14 @@ describe('buildWargear: an optional weapon placed directly on a model', () => {
     expect(maxWith('weapon-short-gun')).toBe(0);
   });
 
-  it('is warned about when the gun is swapped away, and refused beside the other gun', () => {
+  it('is taken off when the gun is swapped away, and refused beside the other gun', () => {
     const { unit } = builtWith(['censer']);
     const swap = (u: Unit): Unit =>
       applyTypeWargearChange(u, 'preacher', 'weapon-short-gun', 'select');
     const add = (u: Unit): Unit => applyTypeWargearChange(u, 'preacher', 'blaze-censer', 'add');
     expect(getUnitTypeWarnings(add(unit))).toEqual([]);
-    expect(getUnitTypeWarnings(swap(add(unit))).join(' ')).toContain('Blaze censer');
+    expect(swap(add(unit)).wargear).toEqual({ preacher: { 'weapon-short-gun': 1 } });
+    expect(getUnitTypeWarnings(swap(add(unit)))).toEqual([]);
     const swapped = swap(unit);
     expect(add(swapped)).toBe(swapped);
   });

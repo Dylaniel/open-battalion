@@ -1,7 +1,7 @@
 import { Army, ModelGroup, Unit, UnitPointTier, UnitStats } from '../types/army';
 import { countValue, effectiveLimit, limitEnvOf, ownEntry } from './wargearLimits';
 import { effectiveUnitWargear } from './unitGear';
-import { countAt, effectiveWargear, modelsOf } from './wargearSelection';
+import { countAt, effectiveWargear, modelsOf, startingWargear } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 import { isValidPoints } from './armyDefinitions';
 import { getItemPrice, itemKeyOf } from './itemPrice';
@@ -399,19 +399,15 @@ export const getDisplayStats = (unit: Unit): UnitStats => {
  * never be treated as "missing".
  *
  * A unit with paid items is priced as `createArmyUnit` adds it (`calculateUnitPoints` over its
- * default composition), so the copies it carries by default are in the picker's price too.
+ * default composition and starting picks), so the copies it carries from the start are in the
+ * picker's price too.
  */
 export const getUnitPickerPrice = (unit: Unit): number => {
   if (!unit || typeof unit !== 'object') return 0;
   if (unit.wargearPoints && unit.modelGroups && Object.keys(unit.modelGroups).length > 0) {
-    return (
-      toFinitePoints(
-        calculateUnitPoints({
-          ...unit,
-          composition: normalizeModelGroupComposition(unit, undefined),
-        })
-      ) ?? 0
-    );
+    const composition = normalizeModelGroupComposition(unit, undefined);
+    const wargear = startingWargear(unit, composition);
+    return toFinitePoints(calculateUnitPoints({ ...unit, composition, wargear })) ?? 0;
   }
   const tiers = getUsableTiers(unit);
   if (tiers.length > 0) {
@@ -598,7 +594,13 @@ export const createArmyUnit = (
     ? normalizeModelGroupComposition(unit, undefined)
     : unit.composition;
 
-  const unitWithComposition: Unit = { ...unit, composition: initialComposition };
+  // The picks a new unit starts with (`startOptionIds`) are stored like any other pick.
+  const wargear = startingWargear(unit, initialComposition ?? {});
+  const unitWithComposition: Unit = {
+    ...unit,
+    composition: initialComposition,
+    ...(wargear === undefined ? {} : { wargear }),
+  };
   const totalPoints = calculateUnitPoints(unitWithComposition, selectedOptionIds);
 
   return {

@@ -1191,3 +1191,41 @@ describe('getUsableTiers and getUnitPickerPrice (malformed tier guards)', () => 
     expect(calculateUnitPoints(unit)).toBe(70);
   });
 });
+
+describe('starting picks of a new unit (task 21.24)', () => {
+  /** Two models that start with a paid gun, two of one item each, and a price for it. */
+  const sheet = (): Unit =>
+    makeUnit({
+      wargearPoints: { gun: 5 },
+      modelGroups: {
+        gunner: {
+          ...group('gunner', 2, 2),
+          wargearGroups: [
+            {
+              id: 'extra',
+              name: 'Extra',
+              min: 0,
+              max: 1,
+              defaultOptionIds: [],
+              startOptionIds: ['extra-gun'],
+            },
+          ],
+          availableOptions: [
+            { id: 'extra-gun', name: 'Gun', description: 'Gun', groupId: 'extra' },
+          ],
+        },
+      },
+      pointTiers: [{ composition: { gunner: 2 }, points: 40 }],
+    });
+
+  it('are stored on the unit, and are in its price and the picker price', () => {
+    const unit = createArmyUnit(sheet());
+    expect(unit.wargear).toEqual({ gunner: { 'extra-gun': 2 } });
+    expect(unit.totalPoints).toBe(50);
+    expect(getUnitPickerPrice(sheet())).toBe(50);
+  });
+
+  it('leave a unit without them with no wargear field', () => {
+    expect('wargear' in createArmyUnit(squad())).toBe(false);
+  });
+});

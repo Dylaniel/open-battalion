@@ -20,6 +20,18 @@
  *   traded for another copy of the other (two different weapons, taken as two of one). Stored
  *   default picks past what the group holds are not counted. Groups with room beyond their
  *   defaults are not affected: there a default pick is an extra copy.
+ * - **Derived defaults yield** (task 21.24). Where a rule has taken a defaulted group's `max` below
+ *   its own (a two-handed weapon closing the slot it replaces), the derived copies are trimmed to
+ *   the room the cap leaves after the stored picks, last default first, so they come back by
+ *   themselves when the pick goes. Caps are read from the counts before trimming (two passes):
+ *   no rule that caps a defaulted group reads a default that can itself be capped (a test over
+ *   every unit holds that). Option caps don't trim.
+ * - **A click clears what it closes** (task 21.24): where an "add" or "select" lowers a group or
+ *   option cap of its ModelGroup, stored picks of other options are taken off down to it
+ *   (`trimToLoweredCaps`). "remove" never does, nor does a [Crucible] character
+ *   (`dropImpossiblePicks` takes its picks off and names them).
+ * - **Starting picks** (`startOptionIds`) are stored picks a new model is given, not defaults
+ *   (`startingWargear`, `shiftStartPicks`).
  * - **Effective state** = derived defaults + stored picks, only for ModelGroups that currently
  *   have models (a group at 0 models counts nothing, but its stored picks stay for later). This
  *   is the `wargear` handed to `wargearLimits.ts`, so conditions count default picks too.
@@ -27,7 +39,7 @@
  *   the group over its effective `max` (per model, times the models; or, with `perModels`,
  *   `max` times the whole unit's models divided by `perModels`), the option over its own
  *   effective `max` (per model) or `unitMax` (whole unit, over every model group), judged in the
- *   state the click starts from. A default cannot be removed, only swapped for another option.
+ *   state the click starts from, after the clearing above. A default cannot be removed, only swapped for another option.
  * - **Never block, warn**: counts that another change pushed over a limit are kept, and
  *   `getWargearWarnings` names them, with every required choice still unpicked.
  *
@@ -35,7 +47,13 @@
  * squad weapons, which their group's default and minimum already cover).
  */
 
-import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
+import type {
+  LimitModifier,
+  ModelGroup,
+  Unit,
+  WargearChoiceGroup,
+  WargearOption,
+} from '@/types/army';
 import { getItemPrice, itemKeyOf } from './itemPrice';
 import { countValue, effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
@@ -209,6 +227,27 @@ const defaultSlots = (
   return slots;
 };
 
+/** Whether a rule can change the `max`: only such a cap can end up below the one in the data. */
+const hasMaxModifier = (limitModifiers: LimitModifier[] | undefined): boolean =>
+  limitModifiers !== undefined && limitModifiers.some((m) => m.field === 'max');
+
+/** Whether the group's derived defaults can have to yield to a lowered cap (task 21.24). */
+const canYield = (group: WargearChoiceGroup): boolean =>
+  group.defaultOptionIds.length > 0 && hasMaxModifier(group.limitModifiers);
+
+/** The most derived copies a choice group with `carriers` models may hold (`null`: as many as it has). */
+type DerivedRoom = (group: WargearChoiceGroup, carriers: number) => number | null;
+
+/** Takes derived copies off, last default first, until no more than `room` are left. */
+const trimSlots = (slots: DefaultSlot[], room: number): void => {
+  let over = slots.reduce((sum, slot) => sum + slot.derived, 0) - room;
+  for (let i = slots.length - 1; i >= 0 && over > 0; i -= 1) {
+    const taken = Math.min(slots[i].derived, over);
+    slots[i].derived -= taken;
+    over -= taken;
+  }
+};
+
 /** Effective copies of each option of one choice group, by option id. */
 const choiceCounts = (
   group: WargearChoiceGroup,
@@ -229,7 +268,8 @@ const computeModelGroupWargear = (
   modelGroup: ModelGroup,
   modelGroupId: string,
   models: number,
-  picks: WargearCounts | undefined
+  picks: WargearCounts | undefined,
+  derivedRoom?: DerivedRoom
 ): { defaults: Record<string, number>; effective: Record<string, number> } => {
   const defaults: Record<string, number> = {};
   const effective: Record<string, number> = {};
@@ -243,7 +283,10 @@ const computeModelGroupWargear = (
         : Math.floor(countValue(ownEntry(effective, group.parentOptionId)));
     const picked = new Map<string, number>();
     if (carriers > 0) {
-      defaultSlots(group, options, carriers, picks, modelGroupId).forEach((slot) => {
+      const slots = defaultSlots(group, options, carriers, picks, modelGroupId);
+      const room = derivedRoom === undefined ? null : derivedRoom(group, carriers);
+      if (room !== null) trimSlots(slots, room);
+      slots.forEach((slot) => {
         if (slot.derived > 0) defaults[slot.id] = (defaults[slot.id] ?? 0) + slot.derived;
         picked.set(slot.id, slot.picked);
       });
@@ -266,6 +309,81 @@ const computeModelGroupWargear = (
   return { defaults, effective };
 };
 
+/**
+ * The room a lowered cap leaves the derived defaults of one ModelGroup: the cap, read in `ctx`,
+ * less the group's stored picks. `null` for a group no rule has taken below its own `max`.
+ */
+const roomUnderCaps =
+  (
+    unit: WargearSheet,
+    modelGroupId: string,
+    modelGroup: ModelGroup,
+    picks: WargearCounts | undefined,
+    ctx: LimitContext
+  ): DerivedRoom =>
+  (group, carriers) => {
+    if (!canYield(group)) return null;
+    const bounds = effectiveGroupBounds(unit, modelGroupId, group.id, ctx);
+    if (bounds === undefined || bounds.max === null) return null;
+    if (group.max !== null && bounds.max >= group.max) return null;
+    const blocks =
+      typeof group.perModels === 'number' && group.perModels > 0
+        ? Math.floor(totalModels(unit, ctx.composition) / group.perModels)
+        : carriers;
+    const stored = groupTotal(picks ?? {}, modelGroupId, optionsOf(modelGroup, group));
+    return Math.max(0, bounds.max * blocks - stored);
+  };
+
+interface ModelGroupWargear {
+  modelGroupId: string;
+  modelGroup: ModelGroup;
+  models: number;
+  defaults: Record<string, number>;
+  effective: Record<string, number>;
+}
+
+/**
+ * The defaults and effective counts of every ModelGroup with models. A second pass, only where a
+ * group can have to yield, reads the caps in the first pass's counts and trims the derived copies.
+ */
+const computeUnitWargear = (
+  unit: WargearSheet,
+  composition: Record<string, number>,
+  picks: WargearCounts | undefined
+): ModelGroupWargear[] => {
+  const first: ModelGroupWargear[] = [];
+  let yields = false;
+  groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
+    const models = modelsOf(composition, modelGroupId);
+    if (models <= 0) return;
+    if (!yields && modelGroup.wargearGroups?.some(canYield) === true) yields = true;
+    first.push({
+      modelGroupId,
+      modelGroup,
+      models,
+      ...computeModelGroupWargear(modelGroup, modelGroupId, models, picks),
+    });
+  });
+  if (!yields) return first;
+  const counts: WargearCounts = {};
+  first.forEach((m) => (counts[m.modelGroupId] = m.effective));
+  const ctx = ctxOf(composition, counts);
+  return first.map((m) =>
+    m.modelGroup.wargearGroups?.some(canYield) !== true
+      ? m
+      : {
+          ...m,
+          ...computeModelGroupWargear(
+            m.modelGroup,
+            m.modelGroupId,
+            m.models,
+            picks,
+            roomUnderCaps(unit, m.modelGroupId, m.modelGroup, picks, ctx)
+          ),
+        }
+  );
+};
+
 /** Copies of each default of each choice group: the carried loadout of the models now in the unit. */
 export const derivedDefaults = (
   unit: WargearSheet,
@@ -273,10 +391,7 @@ export const derivedDefaults = (
   picks: WargearCounts | undefined
 ): WargearCounts => {
   const result: WargearCounts = {};
-  groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
-    const models = modelsOf(composition, modelGroupId);
-    if (models <= 0 || modelGroup.wargearGroups === undefined) return;
-    const { defaults } = computeModelGroupWargear(modelGroup, modelGroupId, models, picks);
+  computeUnitWargear(unit, composition, picks).forEach(({ modelGroupId, defaults }) => {
     if (Object.keys(defaults).length > 0) result[modelGroupId] = defaults;
   });
   return result;
@@ -289,10 +404,7 @@ export const effectiveWargear = (
   picks: WargearCounts | undefined
 ): WargearCounts => {
   const result: WargearCounts = {};
-  groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
-    const models = modelsOf(composition, modelGroupId);
-    if (models <= 0) return;
-    const { effective } = computeModelGroupWargear(modelGroup, modelGroupId, models, picks);
+  computeUnitWargear(unit, composition, picks).forEach(({ modelGroupId, effective }) => {
     if (Object.keys(effective).length > 0) result[modelGroupId] = effective;
   });
   return result;
@@ -506,6 +618,54 @@ export const stripRedundantDefaults = (
 export const sameWargear = (a: WargearCounts | undefined, b: WargearCounts | undefined): boolean =>
   JSON.stringify(a ?? {}) === JSON.stringify(b ?? {});
 
+/**
+ * The picks a new unit starts with (task 21.24): for each choice group with `startOptionIds`, one
+ * copy of each per model. Ordinary stored picks: `createArmyUnit` stores them and the user can
+ * take them off.
+ */
+export const startingWargear = (
+  unit: WargearSheet,
+  composition: Record<string, number>
+): WargearCounts | undefined => {
+  const result: WargearCounts = {};
+  groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
+    const models = modelsOf(composition, modelGroupId);
+    (modelGroup.wargearGroups ?? []).forEach((group) => {
+      const options = optionsOf(modelGroup, group);
+      (group.startOptionIds ?? []).forEach((id) => {
+        if (!options.some((option) => option.id === id)) return;
+        result[modelGroupId] = { ...ownEntry(result, modelGroupId), [id]: models };
+      });
+    });
+  });
+  return pruned(result);
+};
+
+/**
+ * `picks` after one model was added to `modelGroup` or removed from it, which now has `models`:
+ * an added model brings its starting picks; a removal lowers one only when more are stored than
+ * models are left.
+ */
+export const shiftStartPicks = (
+  modelGroup: ModelGroup,
+  models: number,
+  picks: WargearCounts | undefined,
+  delta: 1 | -1
+): WargearCounts | undefined => {
+  let result = picks;
+  (modelGroup.wargearGroups ?? []).forEach((group) => {
+    const options = optionsOf(modelGroup, group);
+    (group.startOptionIds ?? []).forEach((id) => {
+      if (!options.some((option) => option.id === id)) return;
+      const stored = countAt(result, modelGroup.id, id);
+      if (delta > 0 || stored > models) {
+        result = withCount(result, modelGroup.id, id, stored + delta);
+      }
+    });
+  });
+  return result;
+};
+
 export type WargearAction =
   /** One more copy of the option (a counter's "+"). */
   | 'add'
@@ -552,12 +712,68 @@ const trimDescendantPicks = (
 };
 
 /**
+ * `picks` (the state a click would give) without the stored picks it pushed over a cap it lowered:
+ * every group and option cap of `modelGroup` that is lower than in `before` takes picks off, last
+ * in data order first, never the `clicked` option, and no more than the excess the click made (an
+ * excess `before` already had stays). A [Crucible] character is left alone (`dropImpossiblePicks`).
+ */
+const trimToLoweredCaps = (
+  unit: WargearSheet & Pick<Unit, 'crucible'>,
+  modelGroup: ModelGroup,
+  modelGroupId: string,
+  composition: Record<string, number>,
+  picks: WargearCounts | undefined,
+  before: LimitContext,
+  clicked: string
+): WargearCounts | undefined => {
+  if (unit.crucible === true) return picks;
+  const limits: {
+    cap: (ctx: LimitContext) => number | null;
+    options: WargearOption[];
+  }[] = [];
+  (modelGroup.wargearGroups ?? []).forEach((group) => {
+    if (!hasMaxModifier(group.limitModifiers)) return;
+    limits.push({
+      cap: (ctx) => groupCap(unit, modelGroupId, group, ctx),
+      options: optionsOf(modelGroup, group),
+    });
+  });
+  modelGroup.availableOptions.forEach((option) => {
+    if (!hasMaxModifier(option.limitModifiers)) return;
+    limits.push({
+      cap: (ctx) => optionCap(unit, modelGroupId, option, ctx),
+      options: [option],
+    });
+  });
+  let result = picks;
+  limits.forEach(({ cap, options }) => {
+    const was = cap(before);
+    const overBefore =
+      was === null ? 0 : Math.max(0, groupTotal(before.wargear, modelGroupId, options) - was);
+    // Each turn takes one stored copy off, so this ends.
+    for (;;) {
+      const effective = effectiveWargear(unit, composition, result);
+      const now = cap(ctxOf(composition, effective));
+      if (now === null || (was !== null && now >= was)) return;
+      if (groupTotal(effective, modelGroupId, options) - now <= overBefore) return;
+      const last = [...options]
+        .reverse()
+        .find((o) => o.id !== clicked && countAt(result, modelGroupId, o.id) > 0);
+      if (last === undefined) return;
+      result = withCount(result, modelGroupId, last.id, countAt(result, modelGroupId, last.id) - 1);
+    }
+  });
+  return result;
+};
+
+/**
  * The stored picks after one change, or `picks` itself when the change is not possible (an
  * unknown id, no models in the group, nothing stored to remove, or a limit it would break; the
- * limits are those of the state the click starts from). Never throws.
+ * limits are those of the state the click starts from). An "add" or "select" also takes off the
+ * other picks it closed (`trimToLoweredCaps`). Never throws.
  */
 export const changeWargear = (
-  unit: WargearSheet,
+  unit: WargearSheet & Pick<Unit, 'crucible'>,
   composition: Record<string, number>,
   picks: WargearCounts | undefined,
   modelGroupId: string,
@@ -623,6 +839,7 @@ export const changeWargear = (
   };
   if (action === 'remove') return finalize(next);
 
+  next = trimToLoweredCaps(unit, modelGroup, modelGroupId, composition, next, ctx, optionId);
   const after = effectiveWargear(unit, composition, next);
   if (group !== undefined) {
     const cap = groupCap(unit, modelGroupId, group, ctx);
@@ -787,6 +1004,12 @@ export interface ModelGroupWargearView {
   groups: WargearGroupView[];
 }
 
+/** Copies of an equipped id one model of the group carries (`equippedCounts`, else 1). */
+export const equippedCopies = (modelGroup: ModelGroup, id: string): number => {
+  const n = ownEntry(modelGroup.equippedCounts, id);
+  return n !== undefined && Number.isSafeInteger(n) && n >= 2 ? n : 1;
+};
+
 const loadoutNames = (modelGroup: ModelGroup): string[] => {
   const replaced = new Set<string>();
   (modelGroup.wargearGroups ?? []).forEach((group) =>
@@ -794,7 +1017,11 @@ const loadoutNames = (modelGroup: ModelGroup): string[] => {
   );
   return modelGroup.equippedWargear
     .filter((id) => !replaced.has(id))
-    .map((id) => ownEntry(modelGroup.wargearNames, id) ?? id.replace(/-/g, ' '));
+    .map((id) => {
+      const name = ownEntry(modelGroup.wargearNames, id) ?? id.replace(/-/g, ' ');
+      const copies = equippedCopies(modelGroup, id);
+      return copies > 1 ? `${copies}x ${name}` : name;
+    });
 };
 
 /**

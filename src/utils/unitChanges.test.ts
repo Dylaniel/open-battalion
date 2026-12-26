@@ -286,3 +286,41 @@ describe('isUnitChanged with unitWargear (task 21.22)', () => {
     expect(isUnitChanged({ ...base, unitWargear: { 'stance-b': 1 } })).toBe(true);
   });
 });
+
+describe('isUnitChanged with starting picks (task 21.24)', () => {
+  const extra = (id: string): ModelGroup =>
+    group(id, 1, 1, {
+      wargearGroups: [
+        {
+          id: 'extra',
+          name: 'Extra',
+          min: 0,
+          max: 2,
+          defaultOptionIds: [],
+          startOptionIds: ['gun', 'blade'],
+        },
+      ],
+      availableOptions: [
+        { id: 'gun', name: 'Gun', description: 'Gun', groupId: 'extra' },
+        { id: 'blade', name: 'Blade', description: 'Blade', groupId: 'extra' },
+      ],
+    });
+  const sheetWithStarts: Unit = {
+    ...sheet,
+    modelGroups: { one: extra('one'), two: extra('two') },
+    pointTiers: [{ composition: { one: 1, two: 1 }, points: 10 }],
+  };
+
+  it('is false for a new unit, whatever order its picks are in', () => {
+    const unit = createArmyUnit(sheetWithStarts);
+    expect(isUnitChanged(unit)).toBe(false);
+    const reordered = { two: { blade: 1, gun: 1 }, one: { blade: 1, gun: 1 } };
+    expect(isUnitChanged({ ...unit, wargear: reordered })).toBe(false);
+  });
+
+  it('is true once a starting pick is taken off', () => {
+    const unit = createArmyUnit(sheetWithStarts);
+    expect(isUnitChanged({ ...unit, wargear: { one: { gun: 1, blade: 1 } } })).toBe(true);
+    expect(isUnitChanged({ ...unit, wargear: undefined })).toBe(true);
+  });
+});

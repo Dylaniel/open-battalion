@@ -1,6 +1,14 @@
+import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
+import type {
+  LimitModifier,
+  LimitWhen,
+  ModelGroup,
+  Unit,
+  WargearChoiceGroup,
+  WargearOption,
+} from '@/types/army';
 import {
   changeWargear,
   defaultCopies,
@@ -9,11 +17,13 @@ import {
   getWargearView,
   getWargearWarnings,
   isFilledByDefaults,
+  shiftStartPicks,
+  startingWargear,
 } from './wargearSelection';
 import type { WargearCounts, WargearSheet } from './wargearSelection';
 import { buildRosterIndex, hydrateUnit, toStoredUnit } from './storedArmyHydration';
 import { newShapeContext, sanitizeStoredUnit } from './storedArmyShape';
-import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
+import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 
 const STATS = {
   movement: 6,
@@ -258,10 +268,13 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad', () => {
     expect(free?.options.every((o) => o.canAdd)).toBe(true);
   });
 
-  it('warns, and keeps the pick, when a combi-weapon follows a melee option', () => {
+  it('takes a held melee option off when a combi-weapon follows it, and warns for a saved one', () => {
     const melee: WargearCounts = { [SERGEANT]: { [POWER_FIST]: 1 } };
-    const both = changeWargear(sternguard, sternguardAt(5), melee, SERGEANT, COMBI, 'select');
-    expect(both).toEqual({ [SERGEANT]: { [POWER_FIST]: 1, [COMBI]: 1 } });
+    const taken = changeWargear(sternguard, sternguardAt(5), melee, SERGEANT, COMBI, 'select');
+    expect(taken).toEqual({ [SERGEANT]: { [COMBI]: 1 } });
+    expect(getWargearWarnings(sternguard, sternguardAt(5), taken)).toEqual([]);
+    // A saved army that holds both loads as it is, and is warned about.
+    const both: WargearCounts = { [SERGEANT]: { [POWER_FIST]: 1, [COMBI]: 1 } };
     expect(getWargearWarnings(sternguard, sternguardAt(5), both)).toEqual([
       'Sternguard Veteran Sergeant: Melee Option has 1 chosen, over its limit of 0',
     ]);
@@ -826,5 +839,325 @@ describe('bundle choices (parentOptionId, task 21.23)', () => {
     // Removing shield trims flamer to 0 via action === 'remove' cascade trim.
     const removed = changeWargear(walker, { w: 1 }, picks, 'w', 'shield', 'remove');
     expect(removed).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Derived defaults yield, and a click clears what it closes (task 21.24)
+// ---------------------------------------------------------------------------
+
+/** A made-up one-model group: the groups, and each option by the group it belongs to. */
+const character = (
+  groups: WargearChoiceGroup[],
+  options: Record<string, Partial<WargearOption>[]>,
+  extra: Partial<ModelGroup> = {}
+): Unit =>
+  fixtureUnit({}, [], {
+    maxQuantity: 1,
+    wargearGroups: groups,
+    availableOptions: Object.entries(options).flatMap(([groupId, list]) =>
+      list.map((o) => ({ id: 'x', description: o.id ?? 'x', name: o.id, groupId, ...o }))
+    ),
+    ...extra,
+  });
+
+const pickOne = (
+  id: string,
+  defaultId: string,
+  extra: Partial<WargearChoiceGroup> = {}
+): WargearChoiceGroup => ({
+  id,
+  name: id,
+  min: 1,
+  max: 1,
+  defaultOptionIds: [defaultId],
+  ...extra,
+});
+
+const held = (optionId: string): LimitWhen => ({
+  count: { kind: 'option', refs: [{ modelGroupId: 'm', optionId }] },
+  op: 'atLeast',
+  value: 1,
+});
+
+/** "No pick and none needed while `optionId` is held", as BSData writes a two-handed weapon. */
+const closedBy = (optionId: string): LimitModifier[] => [
+  { field: 'min', op: 'set', value: 0, when: held(optionId) },
+  { field: 'max', op: 'set', value: 0, when: held(optionId) },
+];
+
+/** Claws are a melee pick that closes the pistol slot. */
+const clawsLord = (): Unit =>
+  character(
+    [pickOne('melee', 'sword'), pickOne('pistol', 'pistol', { limitModifiers: closedBy('claws') })],
+    {
+      melee: [{ id: 'sword' }, { id: 'claws' }],
+      pistol: [{ id: 'pistol' }, { id: 'plasma' }],
+    }
+  );
+
+const ONE = { m: 1 };
+
+describe('derived defaults yield to a lowered cap (task 21.24)', () => {
+  const click = (
+    unit: Unit,
+    picks: WargearCounts | undefined,
+    id: string,
+    action: 'add' | 'remove' | 'select'
+  ): WargearCounts | undefined => changeWargear(unit, ONE, picks, 'm', id, action);
+
+  it('takes the default out of the closed slot, and brings it back when the pick goes', () => {
+    const unit = clawsLord();
+    const claws = click(unit, undefined, 'claws', 'select');
+    expect(claws).toEqual({ m: { claws: 1 } });
+    expect(effectiveWargear(unit, ONE, claws)).toEqual({ m: { claws: 1 } });
+    expect(derivedDefaults(unit, ONE, claws)).toEqual({});
+    expect(getWargearWarnings(unit, ONE, claws)).toEqual([]);
+    expect(click(unit, claws, 'claws', 'remove')).toBeUndefined();
+    expect(effectiveWargear(unit, ONE, undefined)).toEqual({ m: { sword: 1, pistol: 1 } });
+  });
+
+  it('takes a stored pick out of the closed slot, which does not come back, and keeps it closed', () => {
+    const unit = clawsLord();
+    const plasma = click(unit, undefined, 'plasma', 'select');
+    const claws = click(unit, plasma, 'claws', 'select');
+    expect(claws).toEqual({ m: { claws: 1 } });
+    expect(click(unit, claws, 'plasma', 'select')).toBe(claws);
+    expect(click(unit, claws, 'claws', 'remove')).toBeUndefined();
+  });
+
+  it('trims from the last default backwards, leaving the picks alone', () => {
+    const unit = character(
+      [
+        pickOne('arms', 'a', {
+          min: 2,
+          max: 2,
+          defaultOptionIds: ['a', 'b'],
+          limitModifiers: [{ field: 'max', op: 'set', value: 1, when: held('x') }],
+        }),
+        pickOne('gear', 'none'),
+      ],
+      { arms: [{ id: 'a' }, { id: 'b' }], gear: [{ id: 'none' }, { id: 'x' }] }
+    );
+    expect(effectiveWargear(unit, ONE, { m: { x: 1 } })).toEqual({ m: { a: 1, x: 1 } });
+    expect(effectiveWargear(unit, ONE, undefined)).toEqual({ m: { a: 1, b: 1, none: 1 } });
+  });
+
+  it('leaves the options of a bundle that yielded away without their defaults', () => {
+    const unit = character(
+      [
+        pickOne('gear', 'none'),
+        pickOne('kit', 'pack', { limitModifiers: closedBy('x') }),
+        pickOne('inside', 'knife', { parentOptionId: 'pack' }),
+      ],
+      {
+        gear: [{ id: 'none' }, { id: 'x' }],
+        kit: [{ id: 'pack' }],
+        inside: [{ id: 'knife' }],
+      }
+    );
+    expect(effectiveWargear(unit, ONE, undefined).m).toEqual({ none: 1, pack: 1, knife: 1 });
+    expect(effectiveWargear(unit, ONE, { m: { x: 1 } })).toEqual({ m: { x: 1 } });
+  });
+
+  /** Two copies of a gun by default; claws take one place and allow only one more. */
+  const walker = (): Unit => {
+    const one: LimitModifier = { field: 'max', op: 'set', value: 1, when: held('claws') };
+    return character(
+      [
+        pickOne('arms', 'gun', {
+          min: 2,
+          max: 2,
+          limitModifiers: [{ field: 'min', op: 'set', value: 1, when: held('claws') }, one],
+        }),
+      ],
+      {
+        arms: [
+          { id: 'gun', max: 2, limitModifiers: [one] },
+          { id: 'beam' },
+          { id: 'laser' },
+          { id: 'claws', max: 1 },
+        ],
+      }
+    );
+  };
+
+  it('clears the other picks of the same group the click closed (two guns, then claws)', () => {
+    const unit = walker();
+    const beam = click(unit, undefined, 'beam', 'add');
+    const both = click(unit, beam, 'laser', 'add');
+    expect(effectiveWargear(unit, ONE, both)).toEqual({ m: { beam: 1, laser: 1 } });
+    const claws = click(unit, both, 'claws', 'add');
+    expect(claws).toEqual({ m: { claws: 1 } });
+    expect(effectiveWargear(unit, ONE, claws)).toEqual({ m: { claws: 1 } });
+    expect(getWargearWarnings(unit, ONE, claws)).toEqual([]);
+    // From the start, the two default guns go too.
+    expect(effectiveWargear(unit, ONE, click(unit, undefined, 'claws', 'add'))).toEqual({
+      m: { claws: 1 },
+    });
+  });
+
+  /** A force weapon allowed only while the gifts are taken (an option cap). */
+  const inquisitor = (): Unit =>
+    character([pickOne('melee', 'blade'), pickOne('gear', 'wards')], {
+      melee: [
+        { id: 'blade' },
+        {
+          id: 'force',
+          max: 0,
+          limitModifiers: [{ field: 'max', op: 'set', value: 1, when: held('gifts') }],
+        },
+      ],
+      gear: [{ id: 'wards' }, { id: 'gifts' }],
+    });
+
+  it('clears a pick over an option cap the click lowered, and never on a remove', () => {
+    const unit = inquisitor();
+    const gifts = click(unit, undefined, 'gifts', 'select');
+    const force = click(unit, gifts, 'force', 'select');
+    expect(force).toEqual({ m: { gifts: 1, force: 1 } });
+    expect(click(unit, force, 'wards', 'select')).toBeUndefined();
+    // Unticking the gifts is a remove: the force weapon stays, and is warned about.
+    const unticked = click(unit, force, 'gifts', 'remove');
+    expect(unticked).toEqual({ m: { force: 1 } });
+    expect(getWargearWarnings(unit, ONE, unticked)).toEqual([
+      'Model: force 1, over its limit of 0',
+    ]);
+  });
+
+  it('keeps an excess that was there before the click, and takes only the one it made', () => {
+    const unit = character(
+      [
+        {
+          id: 'arms',
+          name: 'arms',
+          min: 0,
+          max: 3,
+          defaultOptionIds: [],
+          limitModifiers: [{ field: 'max', op: 'add', value: -1, when: held('x') }],
+        },
+        pickOne('gear', 'none'),
+      ],
+      { arms: [{ id: 'a' }, { id: 'b' }], gear: [{ id: 'none' }, { id: 'x' }] }
+    );
+    // A saved unit one over its limit of 3; the click lowers the limit to 2.
+    const after = click(unit, { m: { a: 3, b: 1 } }, 'x', 'select');
+    expect(after).toEqual({ m: { a: 3, x: 1 } });
+  });
+
+  it('leaves a [Crucible] character to dropImpossiblePicks', () => {
+    const unit: Unit = { ...clawsLord(), crucible: true };
+    const plasma = click(unit, undefined, 'plasma', 'select');
+    expect(click(unit, plasma, 'claws', 'select')).toEqual({ m: { plasma: 1, claws: 1 } });
+  });
+});
+
+/** Every `option` / `group` count a condition reads. */
+const refsOf = (
+  when: LimitWhen | undefined
+): { modelGroupId: string; optionId?: string; groupId?: string }[] => {
+  if (when === undefined) return [];
+  if ('all' in when) return when.all.flatMap(refsOf);
+  if ('any' in when) return when.any.flatMap(refsOf);
+  return when.count.kind === 'models' ? [] : when.count.refs;
+};
+
+describe.runIf(HAS_REAL_DATA)('two passes are enough for the yield (task 21.24)', () => {
+  it('no rule that caps a defaulted group reads a default that can itself be capped', () => {
+    const broken: string[] = [];
+    let capped = 0;
+    fs.readdirSync(REAL_DATA_DIR)
+      .filter((file) => file.endsWith('.json'))
+      .forEach((file) => {
+        loadRealFactionSync(file.replace(/\.json$/, '')).forEach((unit) => {
+          const groups = Object.values(unit.modelGroups ?? {});
+          const capsOf = (g: WargearChoiceGroup): LimitModifier[] =>
+            (g.limitModifiers ?? []).filter((m) => m.field === 'max');
+          /** `modelGroupId|optionId` of every default a lowered cap could trim. */
+          const trimmable = new Set<string>();
+          /** `modelGroupId|groupId` of the choice groups holding one. */
+          const trimmableGroups = new Set<string>();
+          groups.forEach((mg) => {
+            const choices = mg.wargearGroups ?? [];
+            let grew = true;
+            while (grew) {
+              grew = false;
+              choices.forEach((g) => {
+                const under =
+                  g.parentOptionId !== undefined && trimmable.has(`${mg.id}|${g.parentOptionId}`);
+                if (capsOf(g).length === 0 && !under) return;
+                g.defaultOptionIds.forEach((id) => {
+                  if (trimmable.has(`${mg.id}|${id}`)) return;
+                  trimmable.add(`${mg.id}|${id}`);
+                  trimmableGroups.add(`${mg.id}|${g.id}`);
+                  grew = true;
+                });
+              });
+            }
+          });
+          groups.forEach((mg) => {
+            (mg.wargearGroups ?? []).forEach((g) => {
+              if (g.defaultOptionIds.length === 0 || capsOf(g).length === 0) return;
+              capped += 1;
+              capsOf(g).forEach((m) => {
+                const counts =
+                  m.perCount === undefined || m.perCount.kind === 'models' ? [] : m.perCount.refs;
+                [...refsOf(m.when), ...counts].forEach((ref) => {
+                  const read =
+                    'optionId' in ref
+                      ? trimmable.has(`${ref.modelGroupId}|${ref.optionId}`)
+                      : trimmableGroups.has(`${ref.modelGroupId}|${ref.groupId}`);
+                  if (read) broken.push(`${file} ${unit.id} ${mg.id} ${g.id}`);
+                });
+              });
+            });
+          });
+        });
+      });
+    expect(capped).toBeGreaterThan(20);
+    expect(broken).toEqual([]);
+  }, 60_000);
+});
+
+// ---------------------------------------------------------------------------
+// Starting picks and copies of fixed gear (task 21.24)
+// ---------------------------------------------------------------------------
+
+describe('starting picks (task 21.24)', () => {
+  const unit = fixtureUnit({ min: 0, max: 1, startOptionIds: ['a'] }, [opt('a'), opt('b')]);
+
+  it('gives each model of the group one copy, as stored picks', () => {
+    expect(startingWargear(unit, { m: 3 })).toEqual({ m: { a: 3 } });
+    expect(startingWargear(unit, { m: 0 })).toBeUndefined();
+    expect(startingWargear(fixtureUnit({ min: 0 }, [opt('a')]), { m: 3 })).toBeUndefined();
+    const stale = fixtureUnit({ min: 0, startOptionIds: ['gone'] }, [opt('a')]);
+    expect(startingWargear(stale, { m: 3 })).toBeUndefined();
+  });
+
+  it('is taken off like any pick', () => {
+    const picks = startingWargear(unit, { m: 1 });
+    expect(changeWargear(unit, { m: 1 }, picks, 'm', 'a', 'remove')).toBeUndefined();
+  });
+
+  it('follows a model added, and a model removed only when more are stored than are left', () => {
+    const group = unit.modelGroups!.m;
+    expect(shiftStartPicks(group, 3, { m: { a: 2 } }, 1)).toEqual({ m: { a: 3 } });
+    expect(shiftStartPicks(group, 2, { m: { a: 3 } }, -1)).toEqual({ m: { a: 2 } });
+    expect(shiftStartPicks(group, 2, { m: { a: 1 } }, -1)).toEqual({ m: { a: 1 } });
+    expect(shiftStartPicks(group, 0, undefined, -1)).toBeUndefined();
+  });
+});
+
+describe('copies of fixed gear (task 21.24)', () => {
+  it('names an equipped item with its count', () => {
+    const unit = fixtureUnit({ min: 0 }, [opt('a')], {
+      equippedWargear: ['twin', 'single'],
+      wargearNames: { twin: 'Twin thing', single: 'Single thing' },
+      equippedCounts: { twin: 2 },
+    });
+    expect(getWargearView(unit, { m: 1 }, undefined)[0].defaultWargear).toEqual([
+      '2x Twin thing',
+      'Single thing',
+    ]);
   });
 });

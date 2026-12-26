@@ -29,9 +29,10 @@
  *
  * A one-model type (min = max = 1, or an optional single, with one member) is drawn with
  * checkboxes: its view carries the per-group choice view (`getWargearView`) and its clicks are
- * `changeWargear` (`changeTypeWargear`), with no extra refusal: a cascade is warned, not
- * prevented, as today. Its item rows are the `fixed` items, plus the equipped copies of a paid
- * item that a group offers too (shown as `fixed`; the group shows the picked copies). Pure, no React.
+ * `changeWargear` (`changeTypeWargear`), with no extra refusal: the picks a choice closes are
+ * taken off by it, and whatever else it leaves over a limit is warned, not prevented. Its item
+ * rows are the `fixed` items, plus the equipped copies of an item that a group offers too (shown
+ * as `fixed`; the group shows the picked copies). Pure, no React.
  */
 
 import type { ModelGroup, Unit } from '@/types/army';
@@ -67,6 +68,7 @@ import {
   effectiveWargear,
   getWargearView,
   sameWargear,
+  shiftStartPicks,
   stripRedundantDefaults,
 } from './wargearSelection';
 import type {
@@ -584,7 +586,9 @@ const applyCount = (
   const tryMember = (member: ModelGroup): TypeState | null => {
     const composition = applyModelGroupDelta(asUnit(unit, start), member, delta);
     if (composition[member.id] === start.composition[member.id]) return null;
-    const next = normalizeTypeState(unit, { composition, wargear: start.wargear }, type);
+    // A new model brings its starting picks, a removed one takes a surplus one with it.
+    const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
+    const next = normalizeTypeState(unit, { composition, wargear }, type);
     return passes(judge, next, !isPlainMember(member)) ? next : null;
   };
   for (let i = 0; i < candidates.length; i += 1) {
@@ -618,11 +622,12 @@ const isOverSize = (unit: Unit, composition: Record<string, number>): boolean =>
 // ---------------------------------------------------------------------------
 
 /**
- * A pick on a one-model type's ModelGroup: exactly what `changeWargear` returns for that group,
- * as on today's screen (design section 4, "a cascade is warned, not prevented"; section 10). A
- * pick that takes another choice's maximum to 0 (a Sternguard Sergeant's combi-weapon while a
- * melee pick is held) or makes a choice required that is not yet picked (a conditional minimum)
- * is taken and the warnings say so; only `changeWargear`'s own limits refuse. The type's stale
+ * A pick on a one-model type's ModelGroup: exactly what `changeWargear` returns for that group
+ * (design section 4, "a cascade is warned, not prevented"; section 10). A pick that takes another
+ * choice's maximum down takes the picks over it off (a Sternguard Sergeant's combi-weapon drops a
+ * held melee pick; task 21.24); one that makes a choice required that is not yet picked (a
+ * conditional minimum) is taken and the warnings say so; only `changeWargear`'s own limits
+ * refuse. The type's stale
  * picks are pruned first (design section 3.5). `state` itself when refused.
  */
 export const changeTypeWargear = (
@@ -699,13 +704,10 @@ const typeViewOf = (
   items.forEach((item) => {
     const price = getItemPrice(unit, item.key);
     // A one-model type's picks show in its groups, so its rows are what no pick changes: the fixed
-    // items, and the equipped copies of a paid item that a group offers too (they are charged,
-    // and an untaken choice does not show them). Such a row counts equipped copies only.
+    // items, and the equipped copies of an item that a group offers too (they are carried whatever
+    // is chosen, and an untaken choice does not show them). Such a row counts equipped copies only.
     const equippedRow = single && item.itemClass !== 'fixed';
-    if (
-      equippedRow &&
-      (unit.crucible === true || price === undefined || item.equippedBy.length === 0)
-    ) {
+    if (equippedRow && (unit.crucible === true || item.equippedBy.length === 0)) {
       return;
     }
     const counted = equippedRow ? { ...item, options: [] } : item;
