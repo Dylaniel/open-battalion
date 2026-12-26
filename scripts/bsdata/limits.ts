@@ -971,4 +971,35 @@ export const attachLimits = (
     if (any) carried('error message read as a cap (per N models)', mod.node);
     else dropped('error message: cap is not tighter than the base limit', mod.node);
   }
+
+  // Chosen Champion power-fist exception (task 21.23): when an option A inside a 1..1
+  // same-model group receives `set min 1` conditioned on option X of the same modelGroupId,
+  // lock out siblings B != A when X >= 1 and lock out X when B >= 1. Cross-modelGroupId mins
+  // stay untouched.
+  for (let m = 0; m < models.length; m += 1) {
+    const mg = models[m].group.id;
+    const build = models[m].build;
+    for (let o = 0; o < build.options.length; o += 1) {
+      const optA = build.options[o];
+      const grpA = build.groups.find((g) => g.id === optA.groupId);
+      if (grpA === undefined || grpA.min !== 1 || grpA.max !== 1) continue;
+      for (const mMin of optA.limitModifiers ?? []) {
+        if (mMin.field !== 'min' || mMin.op !== 'set' || mMin.value !== 1 || mMin.when === undefined) continue;
+        if (!('count' in mMin.when) || mMin.when.count.kind !== 'option' || mMin.when.count.refs.length !== 1) continue;
+        const holdsX = (mMin.when.op === 'atLeast' && mMin.when.value === 1) || (mMin.when.op === 'greaterThan' && mMin.when.value === 0);
+        if (!holdsX) continue;
+        const refX = mMin.when.count.refs[0];
+        if (refX.modelGroupId !== mg) continue;
+        const optX = build.options.find((x) => x.id === refX.optionId);
+        if (optX === undefined || optX.groupId === grpA.id) continue;
+        const condX: LimitWhen = { count: { kind: 'option', refs: [{ modelGroupId: mg, optionId: optX.id }] }, op: 'atLeast', value: 1 };
+        const siblings = build.options.filter((b) => b.groupId === grpA.id && b.id !== optA.id);
+        for (const optB of siblings) {
+          optB.limitModifiers = push(optB.limitModifiers, { field: 'max', op: 'set', value: 0, when: condX });
+          const condB: LimitWhen = { count: { kind: 'option', refs: [{ modelGroupId: mg, optionId: optB.id }] }, op: 'atLeast', value: 1 };
+          optX.limitModifiers = push(optX.limitModifiers, { field: 'max', op: 'set', value: 0, when: condB });
+        }
+      }
+    }
+  }
 };

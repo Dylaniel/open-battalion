@@ -268,6 +268,7 @@ const choiceGroup: Fields<WargearChoiceGroup> = {
   perModels: 'optional',
   limitModifiers: 'optional',
   choiceKind: 'optional',
+  parentOptionId: 'optional',
 };
 const pointTier: Fields<UnitPointTier> = {
   composition: 'required',
@@ -507,6 +508,7 @@ const choiceGroupTypes = {
   perModels: sInt,
   limitModifiers: sArray(sRef('limitModifier')),
   choiceKind: sEnum(['gear', 'keyword']),
+  parentOptionId: sString,
 } as const satisfies ValueMap<WargearChoiceGroup>;
 
 const limitModifierTypes = {

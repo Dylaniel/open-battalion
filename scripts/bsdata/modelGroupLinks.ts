@@ -184,6 +184,14 @@ export const OPTION_NAME_OVERRIDES: readonly OptionNameOverride[] = [
   { entryId: '51b8-ba4a-c6e6-e111', name: 'Bolt Carbine and Close Combat Weapon' },
   // Ynnari Reavers (Arena Champion): print spells it Agoniser
   { entryId: 'a7ec-99d1-aa29-7918', name: 'Agoniser' },
+  // Captain with Jump Pack: Chainsword and Relic Shield omits Heavy Bolt Pistol
+  { entryId: '9d64-0d7a-5f47-1926', name: 'Astartes Chainsword, Heavy Bolt Pistol and Relic Shield' },
+  // Lieutenant: Neo-volkite pistol, Master-crafted Power Sword & Storm Shield spells Power Weapon
+  { entryId: 'a1f2-12d9-5a4c-a524', name: 'Neo-volkite Pistol, Master-crafted Power Weapon and Storm Shield' },
+  // Captain in Gravis Armour: Boltstorm Gauntlet, Powerfist typo
+  { entryId: 'dc86-5f80-455a-b73c', name: 'Boltstorm Gauntlet, Power fist and Relic weapon' },
+  // Inquisitor: Psychic gifts includes Psychic Shock Wave
+  { entryId: 'f6fb-daea-6116-f221', name: 'Psychic gifts and psychic shock wave' },
 ];
 
 export const unusedOptionNameOverrides = (table: readonly OptionNameOverride[], used: ReadonlySet<string>): OptionNameOverride[] =>

@@ -555,7 +555,14 @@ export const buildWargear = (
    * An optional addition: a one-option group of its own. `ref` is the container it sits in; a
    * listed entry placed directly on the model has none, and is never a default.
    */
-  const addAddition = (entry: XmlNode, name: string, groupName: string, ref?: number, unitScoped = false): void => {
+  const addAddition = (
+    entry: XmlNode,
+    name: string,
+    groupName: string,
+    ref?: number,
+    unitScoped = false,
+    parentOptionId?: string
+  ): void => {
     // The id is the item's own slug, not prefixed with the container's name
     // (`hunter-killer-missile`, not `wargear-hunter-killer-missile`). When another option
     // of this model group already has it, the container's name goes back in front.
@@ -578,6 +585,7 @@ export const buildWargear = (
             ? additionUnitMax
             : null,
       defaultOptionIds: [],
+      ...(parentOptionId === undefined ? {} : { parentOptionId }),
     };
     applyPerModels(choiceGroup, perModelsOf(entryNodesOf(index, entry)), groupName + ' / ' + name);
     const addition: WargearOption = {
@@ -587,8 +595,6 @@ export const buildWargear = (
       name,
       groupId: choiceGroup.id,
     };
-    const additionNested = nestedNote(entry, groupName + ' / ' + name);
-    if (additionNested !== '') diagnostics.nestedChoiceOptions.push(additionNested);
     if (unitScoped) {
       if (bounds.max !== undefined && bounds.max > 0) addition.unitMax = bounds.max;
     } else if (additionUnitMax !== undefined) {
@@ -596,14 +602,18 @@ export const buildWargear = (
     }
     if (isCounter) {
       choiceGroup.defaultOptionIds.push(optionId);
-      choiceGroup.replaces = [slug(name)];
-      add(name);
+      if (parentOptionId === undefined) {
+        choiceGroup.replaces = [slug(name)];
+        add(name);
+      }
     } else if (ref !== undefined) {
       const groupDefaultId = attr(refs[ref].node, 'defaultSelectionEntryId');
       if (groupDefaultId !== undefined && (attr(entry, 'id') === groupDefaultId || attr(entry, 'targetId') === groupDefaultId)) {
         choiceGroup.defaultOptionIds.push(optionId);
-        choiceGroup.replaces = [slug(name)];
-        add(name);
+        if (parentOptionId === undefined) {
+          choiceGroup.replaces = [slug(name)];
+          add(name);
+        }
       }
     }
     // BSData's defaultAmount: an addition that is on by default is part of the loadout.
@@ -613,8 +623,10 @@ export const buildWargear = (
         diagnostics.defaultsOverMax.push(context + ' / ' + groupName + ' / ' + name + ' (' + String(additionDefault) + ' > ' + String(choiceGroup.max) + ', ignored)');
       } else if (ref !== undefined && additionDefault !== undefined && additionDefault >= 1) {
         choiceGroup.defaultOptionIds.push(optionId);
-        choiceGroup.replaces = [slug(name)];
-        noteAmountDefault(ref, name);
+        if (parentOptionId === undefined) {
+          choiceGroup.replaces = [slug(name)];
+          noteAmountDefault(ref, name);
+        }
         diagnostics.defaultAmountOptions.total += 1;
         const label = context + ' / ' + groupName + ' / ' + name + ' x' + String(additionDefault);
         diagnostics.defaultAmountOptions.list.push(label);
@@ -629,11 +641,86 @@ export const buildWargear = (
       : { nodes: additionNodes, refIds: idsOf(additionNodes), addition: true };
     sources.groups[choiceGroup.id] = source;
     sources.options[optionId] = source;
+    if (unitScoped) {
+      const additionNested = nestedNote(entry, groupName + ' / ' + name);
+      if (additionNested !== '') diagnostics.nestedChoiceOptions.push(additionNested);
+    } else {
+      emitNestedGroups(additionNodes, optionId, groupName + ' / ' + name, 1);
+    }
   };
 
-  // --- options and groups ---------------------------------------------
-  for (let g = 0; g < refs.length; g += 1) {
-    const group = refs[g].node;
+  const hasOffers = (group: XmlNode): boolean =>
+    listOf(group, 'entryLinks', 'entryLink').some((l) => attr(l, 'type') !== 'selectionEntryGroup') ||
+    listOf(group, 'selectionEntries', 'selectionEntry').length > 0 ||
+    listOf(group, 'selectionEntryGroups', 'selectionEntryGroup').length > 0;
+
+  /**
+   * Emits non-meta nested selectionEntryGroups sitting directly on an emitted option's nodes
+   * (`entryNodesOf(index, entry)`). Mandatory sub-entries with nested groups (unemitted depth > 1)
+   * are reported in `diagnostics.nestedChoiceOptions`.
+   */
+  const emitNestedGroups = (
+    nodes: XmlNode[],
+    parentOptionId: string,
+    parentLabel: string,
+    depth: number
+  ): void => {
+    const seenIds = new Set<string>();
+    const emitSub = (subGroup: XmlNode, bounds: Bounds, via?: XmlNode): void => {
+      if (!hasOffers(subGroup)) return;
+      const gid = attr(subGroup, 'id');
+      if (gid !== undefined) {
+        if (seenIds.has(gid)) return;
+        seenIds.add(gid);
+      }
+      if (depth > 4) {
+        const subName = attr(subGroup, 'name') || '?';
+        diagnostics.nestedChoiceOptions.push(context + ' / ' + parentLabel + ' -> ' + subName);
+        return;
+      }
+      emitGroup(subGroup, bounds, via, undefined, parentOptionId, depth);
+    };
+    for (let n = 0; n < nodes.length; n += 1) {
+      const node = nodes[n];
+      const inline = listOf(node, 'selectionEntryGroups', 'selectionEntryGroup');
+      for (let i = 0; i < inline.length; i += 1) {
+        const name = attr(inline[i], 'name');
+        if (name !== undefined && META_SUBTREES.indexOf(name) !== -1) continue;
+        emitSub(inline[i], selectionBounds(inline[i]));
+      }
+      const links = listOf(node, 'entryLinks', 'entryLink');
+      for (let i = 0; i < links.length; i += 1) {
+        const linkName = attr(links[i], 'name');
+        if (linkName !== undefined && META_SUBTREES.indexOf(linkName) !== -1) continue;
+        if (attr(links[i], 'type') === 'selectionEntryGroup') {
+          const target = resolve(index, attr(links[i], 'targetId'));
+          if (target === undefined) continue;
+          const targetName = attr(target, 'name');
+          if (targetName !== undefined && META_SUBTREES.indexOf(targetName) !== -1) continue;
+          emitSub(target, mergeBounds(selectionBounds(links[i]), selectionBounds(target)), links[i]);
+        } else {
+          const subNested = nestedNote(links[i], parentLabel + ' / ' + (linkName || '?'));
+          if (subNested !== '') diagnostics.nestedChoiceOptions.push(subNested);
+        }
+      }
+      const subEntries = listOf(node, 'selectionEntries', 'selectionEntry');
+      for (let i = 0; i < subEntries.length; i += 1) {
+        const subName = attr(subEntries[i], 'name') || '?';
+        const subNested = nestedNote(subEntries[i], parentLabel + ' / ' + subName);
+        if (subNested !== '') diagnostics.nestedChoiceOptions.push(subNested);
+      }
+    }
+  };
+
+  /** Emits one selectionEntryGroup (top-level or nested under `parentOptionId`). */
+  const emitGroup = (
+    group: XmlNode,
+    groupBounds: Bounds,
+    via: XmlNode | undefined,
+    refIndex: number | undefined,
+    parentOptionId: string | undefined,
+    depth: number
+  ): void => {
     const groupName = attr(group, 'name') || 'Options';
     // A group that nests other groups and has one direct entry, with a cap above 1, is a
     // container whose min/max span the nested groups (Wolf Guard Pack Leader "Loadout":
@@ -641,7 +728,7 @@ export const buildWargear = (
     // for that entry. The entry is judged on its own limits, like the entries of a group
     // with no cap. With a cap of 1 (Wracks "Weapon Options": the default torturer's
     // tools or one of the nested groups) it stays a skipped single choice.
-    if (entriesAreIndependent(group, refs[g].bounds)) {
+    if (entriesAreIndependent(group, groupBounds)) {
       // Entries of a group with no cap of its own are not alternatives to one another (see
       // classifyContainerEntry): only the optional ones become options, with
       // nothing excluded.
@@ -650,9 +737,10 @@ export const buildWargear = (
         const name = attr(entries[i], 'name');
         if (name === undefined || META_SUBTREES.indexOf(name) !== -1) continue;
         if (classifyContainerEntry(index, entries[i]) !== 'option') continue;
-        addAddition(entries[i], name, groupName, g);
+        addAddition(entries[i], name, groupName, refIndex, false, parentOptionId);
       }
-      continue;
+      if (parentOptionId !== undefined) emitNestedGroups([group], parentOptionId, groupName, depth);
+      return;
     }
 
     interface Choice {
@@ -662,9 +750,10 @@ export const buildWargear = (
       bounds: Bounds;
       defaultAmount?: number;
       unitMax?: number;
-      nested: string;
       /** The entry (a link before its target) that carries the choice's constraints and modifiers. */
       nodes: XmlNode[];
+      /** Entry nodes searched for nested selectionEntryGroups (`entryNodesOf`). */
+      nestedNodes: XmlNode[];
     }
     const choices: Choice[] = [];
     // A link to another group inside a capped group ("Weapon" -> "Special Weapons" and
@@ -691,11 +780,12 @@ export const buildWargear = (
           continue;
         }
         const refIds = [attr(links[i], 'id'), attr(links[i], 'targetId')].filter((v): v is string => v !== undefined);
+        const nodes = entryNodesOf(index, links[i]);
         choices.push({
-          nested: nestedNote(links[i], groupName + ' / ' + linkName),
           name: linkName,
           refIds,
-          nodes: entryNodesOf(index, links[i]),
+          nodes,
+          nestedNodes: nodes,
           bounds: entryBoundsOf(index, links[i]),
           defaultAmount: defaultAmountOf(index, links[i]),
           unitMax: unitMaxOf(index, links[i], diagnostics, 'option', unitId),
@@ -707,10 +797,10 @@ export const buildWargear = (
         if (inlineName === undefined) continue;
         const inlineId = attr(inline[i], 'id');
         choices.push({
-          nested: nestedNote(inline[i], groupName + ' / ' + inlineName),
           name: inlineName,
           refIds: inlineId === undefined ? [] : [inlineId],
           nodes: [inline[i]],
+          nestedNodes: [inline[i]],
           bounds: selectionBounds(inline[i]),
           defaultAmount: defaultAmountOf(index, inline[i]),
           unitMax: unitMaxOf(index, inline[i], diagnostics, 'option', unitId),
@@ -733,10 +823,10 @@ export const buildWargear = (
               '@_type': 'selectionEntry',
             };
             choices.push({
-              nested: nestedNote(target, groupName + ' / ' + opt.name),
               name: opt.name,
               refIds: [opt.targetId],
               nodes: [syntheticLink],
+              nestedNodes: [syntheticLink, target],
               bounds: {},
             });
           }
@@ -753,7 +843,7 @@ export const buildWargear = (
     }
     const loadout = findStartingLoadout(
       loadouts,
-      [refs[g].via, group].map((node) => (node === undefined ? undefined : attr(node, 'id'))).filter((id): id is string => id !== undefined),
+      [via, group].map((node) => (node === undefined ? undefined : attr(node, 'id'))).filter((id): id is string => id !== undefined),
       unitId,
       attr(modelNode, 'id')
     );
@@ -761,11 +851,11 @@ export const buildWargear = (
     if (loadout !== undefined) {
       const fixed = choicesNamed(loadout, loadout.fixedIds || [], choices.map((c) => c.refIds));
       fixed.sort((a, b) => b - a).forEach((i) => fixedNames.push(...choices.splice(i, 1).map((c) => c.name)));
-      tableNames.set(g, fixedNames.slice());
+      if (refIndex !== undefined) tableNames.set(refIndex, fixedNames.slice());
     }
     unitMaxOf(index, group, diagnostics, 'group', unitId);
-    const groupNodesForBounds = refs[g].via === undefined ? [group] : [refs[g].via as XmlNode, group];
-    const bakedBounds = bakeStaticBounds(groupNodesForBounds, refs[g].bounds, diagnostics, context + ' / ' + groupName);
+    const groupNodesForBounds = via === undefined ? [group] : [via, group];
+    const bakedBounds = bakeStaticBounds(groupNodesForBounds, groupBounds, diagnostics, context + ' / ' + groupName);
     baked.push(...bakedBounds.baked);
     const groupMin = bakedBounds.bounds.min;
     const min = groupMin !== undefined && groupMin > 0 ? groupMin : 0;
@@ -780,13 +870,17 @@ export const buildWargear = (
       (max > 1 ||
         fixedNames.length > 0 ||
         (min < max && (choices[0].bounds.min === undefined || choices[0].bounds.min < max)));
-    if (choices.length < 2 && !singleOptional) continue;
+    if (choices.length < 2 && !singleOptional) {
+      if (choices.length === 0 && parentOptionId !== undefined) emitNestedGroups([group], parentOptionId, groupName, depth);
+      return;
+    }
     const choiceGroup: WargearChoiceGroup = {
       id: uniqueId(slug(groupName), usedGroupIds),
       name: groupName,
       min,
       max,
       defaultOptionIds: [],
+      ...(parentOptionId === undefined ? {} : { parentOptionId }),
     };
     const ids = choices.map((c) => uniqueId(slug(groupName + '-' + c.name), usedOptionIds));
     // A starting loadout replaces whatever BSData says about this group's default.
@@ -831,7 +925,7 @@ export const buildWargear = (
       for (let i = 0; i < choices.length; i += 1) {
         const amount = choices[i].defaultAmount;
         if (amount === undefined || amount < 1) continue;
-        noteAmountDefault(g, choices[i].name);
+        if (refIndex !== undefined) noteAmountDefault(refIndex, choices[i].name);
         const label = context + ' / ' + groupName + ' / ' + choices[i].name + ' x' + String(amount);
         diagnostics.defaultAmountOptions.total += 1;
         diagnostics.defaultAmountOptions.list.push(label);
@@ -881,7 +975,7 @@ export const buildWargear = (
       if (named.length === 1) {
         choiceGroup.defaultOptionIds.push(ids[named[0]]);
         nameDefault = choices[named[0]].name;
-        nameDefaults.set(g, nameDefault);
+        if (refIndex !== undefined) nameDefaults.set(refIndex, nameDefault);
         diagnostics.defaultsMatchedByGroupName += 1;
         if (unusableAt !== -1) diagnostics.unusableDefaults[unusableAt] += ' -> default by group name: ' + nameDefault;
       }
@@ -900,14 +994,16 @@ export const buildWargear = (
         throw new Error('starting loadouts: ' + String(started.length) + ' copies in wargear group ' + loadout.groupId + ', which holds ' + String(min) + ' to ' + String(max));
       }
       choiceGroup.defaultOptionIds = started.map((i) => ids[i]);
-      tableStarts.add(g);
+      if (refIndex !== undefined) tableStarts.add(refIndex);
       const startNames = started.map((i) => choices[i].name).filter((name, at, all) => all.indexOf(name) === at);
-      if (startNames.length > 0) choiceGroup.replaces = startNames.map(slug);
-      tableNames.set(g, fixedNames.concat(startNames));
+      if (refIndex !== undefined) {
+        if (startNames.length > 0) choiceGroup.replaces = startNames.map(slug);
+        tableNames.set(refIndex, fixedNames.concat(startNames));
+      }
     }
     // The equipped items this group's default stands in for, also in a group with a single
     // choice (Dakkajet's counter): the id default's resolved name, plus defaultAmount choices.
-    if (choiceGroup.defaultOptionIds.length > 0 && startIds === undefined) {
+    if (refIndex !== undefined && choiceGroup.defaultOptionIds.length > 0 && startIds === undefined) {
       const replaced: string[] = [];
       if (defaultId !== undefined) {
         const defaultName = defaultEntryName(index, group);
@@ -920,15 +1016,21 @@ export const buildWargear = (
     }
     applyPerModels(choiceGroup, perModelsOf([group]), groupName);
     groups.push(choiceGroup);
-    emittedRefs.set(g, choiceGroup);
-    const groupNodes = refs[g].via === undefined ? [group] : [refs[g].via as XmlNode, group];
-    sources.groups[choiceGroup.id] = { nodes: groupNodes, refIds: idsOf(groupNodes), addition: false };
-    for (let i = 0; i < choices.length; i += 1) if (choices[i].nested !== '') diagnostics.nestedChoiceOptions.push(choices[i].nested);
+    if (refIndex !== undefined) emittedRefs.set(refIndex, choiceGroup);
+    sources.groups[choiceGroup.id] = { nodes: groupNodesForBounds, refIds: idsOf(groupNodesForBounds), addition: false };
+    for (let i = 0; i < choices.length; i += 1) {
+      emitNestedGroups(choices[i].nestedNodes, ids[i], groupName + ' / ' + choices[i].name, depth + 1);
+    }
     if (loadout !== undefined) {
       const uses = diagnostics.startingLoadouts.get(loadout) || [];
       uses.push(context + ' / ' + groupName);
       diagnostics.startingLoadouts.set(loadout, uses);
     }
+  };
+
+  // --- options and groups ---------------------------------------------
+  for (let g = 0; g < refs.length; g += 1) {
+    emitGroup(refs[g].node, refs[g].bounds, refs[g].via, g, undefined, 0);
   }
 
   // Listed optional weapons placed directly on the model (`modelGroupLinks.ts`), plus any
