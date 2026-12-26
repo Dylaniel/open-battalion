@@ -1,13 +1,14 @@
 import React, { useId } from 'react';
 import type { WargearAction, WargearGroupView, WargearOptionView } from '../utils/wargearSelection';
-import StepperButton from './StepperButton';
-import WargearPriceChip from './WargearPriceChip';
+import WargearGroupOptionRow from './WargearGroupOptionRow';
 
 interface WargearGroupBlockProps {
   group: WargearGroupView;
   /** The model type the group belongs to, named in the buttons' accessible labels. */
   ownerLabel: string;
   onChange: (optionId: string, action: WargearAction) => void;
+  /** Child choice groups nested inside bundle options (`parentOptionId` matches an option id). */
+  childGroups?: WargearGroupView[];
   /** Omits the group's own name-and-count header when a parent card header already shows both. */
   hideHeader?: boolean;
   /** Optional extra detail rendered beneath each option's name (used on [Crucible] picks). */
@@ -23,6 +24,7 @@ export default function WargearGroupBlock({
   group,
   ownerLabel,
   onChange,
+  childGroups,
   hideHeader = false,
   renderOptionDetail,
 }: WargearGroupBlockProps) {
@@ -60,95 +62,23 @@ export default function WargearGroupBlock({
         </p>
       )}
       <ul className="space-y-1">
-        {group.options.map((option) => {
-          const selectDisabled = option.count === 0 && !option.canAdd;
-          const selectReasonId = `${baseId}-${option.id}-sel-reason`;
-          const addReasonId = `${baseId}-${option.id}-add-reason`;
-          return group.kind === 'select' ? (
-            <li key={option.id}>
-              <label
-                className={`flex ${renderOptionDetail ? 'items-start' : 'items-center'} gap-2 rounded-control border border-of-border bg-of-inset px-2.5 py-1.5 dark:border-of-border-dark dark:bg-of-inset-dark ${selectDisabled ? 'cursor-not-allowed text-of-disabled-ink dark:text-of-disabled-ink-dark' : 'cursor-pointer text-of-ink dark:text-of-ink-dark'}`}
-              >
-                <input
-                  type={group.options.length > 1 ? 'radio' : 'checkbox'}
-                  name={radioName}
-                  checked={option.count > 0}
-                  disabled={selectDisabled}
-                  title={selectDisabled ? disabledReason : undefined}
-                  aria-describedby={
-                    selectDisabled
-                      ? group.unavailable
-                        ? unavailableId
-                        : selectReasonId
-                      : undefined
-                  }
-                  onClick={() => {
-                    if (option.count > 0 && option.canRemove) onChange(option.id, 'remove');
-                  }}
-                  onChange={() => {
-                    if (option.count === 0) onChange(option.id, 'select');
-                  }}
-                  className={`${renderOptionDetail ? 'mt-0.5 ' : ''}h-4 w-4 shrink-0 accent-of-primary dark:accent-of-primary-dark`}
-                />
-                {selectDisabled && !group.unavailable && (
-                  <span id={selectReasonId} className="sr-only">
-                    {disabledReason}
-                  </span>
-                )}
-                <div className="min-w-0 flex-1">
-                  <span className="break-words text-sm">
-                    {option.name}
-                    {option.points !== undefined && <WargearPriceChip points={option.points} />}
-                  </span>
-                  {renderOptionDetail?.(option)}
-                </div>
-              </label>
-            </li>
-          ) : (
-            <li
-              key={option.id}
-              className="flex items-center justify-between gap-2 rounded-control border border-of-border bg-of-inset px-2.5 py-1.5 dark:border-of-border-dark dark:bg-of-inset-dark"
-            >
-              <div className="min-w-0 flex-1">
-                <span className="break-words text-sm text-of-ink dark:text-of-ink-dark">
-                  {option.name}
-                  {option.points !== undefined && <WargearPriceChip points={option.points} />}
-                </span>
-                {renderOptionDetail?.(option)}
-              </div>
-              <div className="flex shrink-0 items-center space-x-3">
-                <StepperButton
-                  variant="secondary"
-                  aria-label={`Remove ${option.name} from ${ownerLabel}`}
-                  onClick={() => onChange(option.id, 'remove')}
-                  disabled={!option.canRemove}
-                >
-                  -
-                </StepperButton>
-                <span className="min-w-[2ch] text-center text-base font-bold tabular-nums text-of-ink dark:text-of-ink-dark">
-                  {option.count}
-                </span>
-                <StepperButton
-                  variant="primary"
-                  aria-label={`Add ${option.name} to ${ownerLabel}`}
-                  title={!option.canAdd ? disabledReason : undefined}
-                  aria-describedby={
-                    !option.canAdd ? (group.unavailable ? unavailableId : addReasonId) : undefined
-                  }
-                  onClick={() => onChange(option.id, 'add')}
-                  disabled={!option.canAdd}
-                >
-                  +
-                </StepperButton>
-                {!option.canAdd && !group.unavailable && (
-                  <span id={addReasonId} className="sr-only">
-                    {disabledReason}
-                  </span>
-                )}
-              </div>
-            </li>
-          );
-        })}
+        {group.options.map((option) => (
+          <WargearGroupOptionRow
+            key={option.id}
+            kind={group.kind}
+            option={option}
+            optionCount={group.options.length}
+            ownerLabel={ownerLabel}
+            radioName={radioName}
+            unavailable={group.unavailable}
+            unavailableId={unavailableId}
+            disabledReason={disabledReason}
+            baseId={baseId}
+            childGroups={childGroups}
+            onChange={onChange}
+            renderOptionDetail={renderOptionDetail}
+          />
+        ))}
       </ul>
     </div>
   );

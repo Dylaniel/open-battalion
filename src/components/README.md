@@ -28,7 +28,8 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
         MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
         UnitStatsCard        StatGrid per model type (`changed` highlights [Crucible] changes), WeaponRows (both also used by AvailableUnitRow); StatCell is one labelled value of a statline or a weapon
         UnitModelsSection    "Models and Wargear": a WargearTypeBlock per model type, then UnitWargearBlock
-          WargearTypeBlock   WargearItemRow per item; a one-model type adds a WargearGroupBlock per choice group; WargearEffectNote
+          WargearTypeBlock   WargearItemRow per item; a one-model type adds a WargearGroupBlock per top-level choice group; WargearEffectNote
+            WargearGroupBlock  WargearGroupOptionRow per option; WargearChildGroups renders nested bundle choice groups (`parentOptionId`) indented below the option row
           UnitWargearBlock   unit-level keyword and gear choices (WargearGroupBlock)
         CrucibleChoiceSections   [Crucible] unit screen: warnings, one closed AccordionCard per choice group (WargearGroupBlock + pick details / step footer), Total unit cost card
         CrucibleNoticeBanner     persistent `role="status"` / `aria-live="polite"` sticky notice for removed [Crucible] picks

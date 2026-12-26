@@ -10,7 +10,7 @@ import {
   getWargearWarnings,
   isFilledByDefaults,
 } from './wargearSelection';
-import type { WargearCounts } from './wargearSelection';
+import type { WargearCounts, WargearSheet } from './wargearSelection';
 import { buildRosterIndex, hydrateUnit, toStoredUnit } from './storedArmyHydration';
 import { newShapeContext, sanitizeStoredUnit } from './storedArmyShape';
 import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
@@ -682,5 +682,149 @@ describe('a group its defaults fill', () => {
   it('leaves a group with room beyond its default alone: a stored pick is an extra copy', () => {
     const unit = fixtureUnit({ min: 1, max: 4, defaultOptionIds: ['a'] }, [opt('a'), opt('b')]);
     expect(effectiveWargear(unit, one, { m: { a: 1 } })).toEqual({ m: { a: 2 } });
+  });
+});
+
+describe('bundle choices (parentOptionId, task 21.23)', () => {
+  const bOpt = (id: string, groupId: string): WargearOption => ({
+    id,
+    description: id,
+    name: id,
+    groupId,
+  });
+  const bundleUnit = (): WargearSheet => ({
+    modelGroups: {
+      m: {
+        id: 'm',
+        name: 'Trooper',
+        category: 'leader',
+        stats: STATS,
+        minQuantity: 1,
+        maxQuantity: 1,
+        equippedWargear: ['b1'],
+        wargearGroups: [
+          { id: 'outer', name: 'Loadout', min: 1, max: 1, defaultOptionIds: ['b1'] },
+          {
+            id: 'inner-def',
+            name: 'Melee',
+            min: 1,
+            max: 1,
+            defaultOptionIds: ['m1'],
+            parentOptionId: 'b1',
+          },
+          {
+            id: 'inner-alt',
+            name: 'Sidearm',
+            min: 1,
+            max: 1,
+            defaultOptionIds: [],
+            parentOptionId: 'b2',
+          },
+        ],
+        availableOptions: [
+          bOpt('b1', 'outer'),
+          bOpt('b2', 'outer'),
+          bOpt('m1', 'inner-def'),
+          bOpt('m2', 'inner-def'),
+          bOpt('s1', 'inner-alt'),
+          bOpt('s2', 'inner-alt'),
+        ],
+      },
+    },
+  });
+
+  it('derives defaults only when the parent option is active and hides inactive child groups in getWargearView', () => {
+    const unit = bundleUnit();
+    expect(derivedDefaults(unit, { m: 1 }, undefined)).toEqual({ m: { b1: 1, m1: 1 } });
+    expect(getWargearWarnings(unit, { m: 1 }, undefined)).toEqual([]);
+
+    const view0 = getWargearView(unit, { m: 1 }, undefined);
+    expect(view0[0].groups.map((g) => g.id)).toEqual(['outer', 'inner-def']);
+    expect(view0[0].groups.every((g) => g.kind === 'select')).toBe(true);
+
+    // Switching to b2 drops inner-def default (m1) and exposes inner-alt (unpicked -> choose warning).
+    const picks = changeWargear(unit, { m: 1 }, undefined, 'm', 'b2', 'select');
+    expect(derivedDefaults(unit, { m: 1 }, picks)).toEqual({});
+    expect(effectiveWargear(unit, { m: 1 }, picks)).toEqual({ m: { b2: 1 } });
+    expect(getWargearWarnings(unit, { m: 1 }, picks)).toEqual(['Choose a sidearm for Trooper']);
+    const view1 = getWargearView(unit, { m: 1 }, picks);
+    expect(view1[0].groups.map((g) => g.id)).toEqual(['outer', 'inner-alt']);
+    expect(view1[0].groups[1].parentOptionId).toBe('b2');
+  });
+
+  it('cascade-trims child picks on parent switch, parent remove, and lowered count, while preserving unrelated over-limit picks', () => {
+    const unit = bundleUnit();
+    // Pick b1's m2, then switch outer to b2 -> m2 is trimmed to 0.
+    const withM2 = changeWargear(unit, { m: 1 }, undefined, 'm', 'm2', 'select');
+    expect(withM2).toEqual({ m: { m2: 1 } });
+    const switched = changeWargear(unit, { m: 1 }, withM2, 'm', 'b2', 'select');
+    expect(switched).toEqual({ m: { b2: 1 } });
+
+    // Pick s1 under b2, then switch back to default b1 -> s1 is trimmed to 0.
+    const withS1 = changeWargear(unit, { m: 1 }, switched, 'm', 's1', 'select');
+    expect(withS1).toEqual({ m: { b2: 1, s1: 1 } });
+    const back = changeWargear(unit, { m: 1 }, withS1, 'm', 'b1', 'select');
+    expect(back).toBeUndefined();
+
+    // Unrelated over-limit loaded pick in inactive child group warns, stays visible, and can be removed;
+    // clicking something else that doesn't lower that child's cap preserves it.
+    const broken = { m: { m2: 2, s1: 1 } }; // b1 is active (cap 1, m2=2 over limit), b2 is inactive (cap 0, s1=1 over limit)
+    expect(getWargearWarnings(unit, { m: 1 }, broken)).toEqual(
+      expect.arrayContaining([
+        'Trooper: Melee has 2 chosen, over its limit of 1',
+        'Trooper: Sidearm has 1 chosen, over its limit of 0',
+      ])
+    );
+    const viewBroken = getWargearView(unit, { m: 1 }, broken);
+    expect(viewBroken[0].groups.map((g) => g.id)).toEqual(['outer', 'inner-def', 'inner-alt']);
+    // Removing one m2 (cap stays 1) must NOT touch orphan s1 in inactive inner-alt (cap stayed 0).
+    const afterRemoveM2 = changeWargear(unit, { m: 1 }, broken, 'm', 'm2', 'remove');
+    expect(afterRemoveM2).toEqual({ m: { m2: 1, s1: 1 } });
+    // Removing s1 cleans up the orphan.
+    const afterRemoveS1 = changeWargear(unit, { m: 1 }, afterRemoveM2, 'm', 's1', 'remove');
+    expect(afterRemoveS1).toEqual({ m: { m2: 1 } });
+  });
+
+  it('handles 2..2 counter parent with 1..1 select child (Wulfen Dreadnought shape) and trims on parent remove', () => {
+    const walker: WargearSheet = {
+      modelGroups: {
+        w: {
+          id: 'w',
+          name: 'Brawler',
+          category: 'leader',
+          stats: STATS,
+          minQuantity: 1,
+          maxQuantity: 1,
+          equippedWargear: [],
+          wargearGroups: [
+            { id: 'arms', name: 'Arms', min: 2, max: 2, defaultOptionIds: [] },
+            {
+              id: 'gun',
+              name: 'Side Gun',
+              min: 1,
+              max: 1,
+              defaultOptionIds: [],
+              parentOptionId: 'shield',
+            },
+          ],
+          availableOptions: [
+            bOpt('shield', 'arms'),
+            bOpt('claw', 'arms'),
+            bOpt('flamer', 'gun'),
+            bOpt('bolter', 'gun'),
+          ],
+        },
+      },
+    };
+    let picks = changeWargear(walker, { w: 1 }, undefined, 'w', 'shield', 'add');
+    const view1 = getWargearView(walker, { w: 1 }, picks);
+    expect(view1[0].groups.find((g) => g.id === 'arms')?.kind).toBe('counter');
+    expect(view1[0].groups.find((g) => g.id === 'gun')?.kind).toBe('select');
+    picks = changeWargear(walker, { w: 1 }, picks, 'w', 'flamer', 'select');
+    expect(picks).toEqual({ w: { shield: 1, flamer: 1 } });
+    expect(getWargearWarnings(walker, { w: 1 }, picks)).toEqual(['Choose arms for Brawler']);
+    // Removing shield trims flamer to 0 via action === 'remove' cascade trim.
+    const removed = changeWargear(walker, { w: 1 }, picks, 'w', 'shield', 'remove');
+    expect(removed).toBeUndefined();
   });
 });

@@ -280,6 +280,30 @@ const moveInto = (
   return null;
 };
 
+/** Picks `p.option` on `s0`, chaining its bundle parent option(s) when direct picking fails. */
+const pickWithParent = (
+  c: ItemClick,
+  s0: TypeState,
+  member: ModelGroup,
+  optionId: string,
+  depth = 0
+): TypeState | null => {
+  const direct = stepPick(c.unit, s0, member, optionId, 'add');
+  if (direct !== null && legal(c, direct, 1)) return direct;
+  if (depth > 4) return null;
+  const opt = member.availableOptions.find((o) => o.id === optionId);
+  const grp =
+    opt === undefined ? undefined : (member.wargearGroups ?? []).find((g) => g.id === opt.groupId);
+  if (grp?.parentOptionId === undefined) return null;
+  const withParent =
+    stepPick(c.unit, s0, member, grp.parentOptionId, 'add') ??
+    pickWithParent(c, s0, member, grp.parentOptionId, depth + 1);
+  if (withParent === null) return null;
+  if (legal(c, withParent, 1)) return withParent;
+  const picked = stepPick(c.unit, withParent, member, optionId, 'add');
+  return picked !== null && legal(c, picked, 1) ? picked : null;
+};
+
 /** The first legal way to take one more copy of the item from one provider, from state `s`. */
 const addVia = (c: ItemClick, s: TypeState, p: ItemProvider): TypeState | null => {
   if (p.kind === 'move') {
@@ -287,14 +311,11 @@ const addVia = (c: ItemClick, s: TypeState, p: ItemProvider): TypeState | null =
   }
   // The member has models: a pick onto one of them (a default swapped, or an unpicked slot).
   if (modelsOf(s.composition, p.member.id) > 0) {
-    const direct = stepPick(c.unit, s, p.member, p.option.id, 'add');
-    if (direct !== null && legal(c, direct, 1)) return direct;
+    const picked = pickWithParent(c, s, p.member, p.option.id);
+    if (picked !== null) return picked;
   }
   // Otherwise a model comes from the base first (then from another member), and takes the pick.
-  return moveInto(c, s, p.member, (moved) => {
-    const picked = stepPick(c.unit, moved, p.member, p.option.id, 'add');
-    return picked !== null && legal(c, picked, 1) ? picked : null;
-  });
+  return moveInto(c, s, p.member, (moved) => pickWithParent(c, moved, p.member, p.option.id));
 };
 
 const addFromProviders = (c: ItemClick, s: TypeState): TypeState | null => {
@@ -359,8 +380,20 @@ const removeOne = (c: ItemClick): TypeState | null => {
     const p = c.item.providers[i];
     let next: TypeState | null = null;
     if (p.kind === 'option') {
-      if (countAt(c.start.wargear, p.member.id, p.option.id) < 1) continue;
-      next = stepPick(c.unit, c.start, p.member, p.option.id, 'remove');
+      if (countAt(c.start.wargear, p.member.id, p.option.id) >= 1) {
+        next = stepPick(c.unit, c.start, p.member, p.option.id, 'remove');
+      } else {
+        const grp = (p.member.wargearGroups ?? []).find((g) => g.id === p.option.groupId);
+        if (
+          grp?.parentOptionId !== undefined &&
+          grp.defaultOptionIds.includes(p.option.id) &&
+          countAt(c.start.wargear, p.member.id, grp.parentOptionId) >= 1
+        ) {
+          next = stepPick(c.unit, c.start, p.member, grp.parentOptionId, 'remove');
+        } else {
+          continue;
+        }
+      }
       if (next !== null && p.member !== c.base && hasUnpickedModel(c.unit, next, p.member)) {
         next = stepMove(c.unit, next, p.member, c.base);
       }

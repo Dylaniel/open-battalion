@@ -43,6 +43,8 @@ export default function WargearTypeBlock({
   const decreaseId = `${baseId}-dec`;
   const items = view.items.filter((item) => isItemShown(item.itemClass));
   const groups = view.groups ?? [];
+  const topGroups = groups.filter((group) => group.parentOptionId === undefined);
+  const childGroups = groups.filter((group) => group.parentOptionId !== undefined);
   // An optional single that is off, or a variant with no models, has nothing to show beneath it.
   const hasBody = view.models > 0 || view.items.some((item) => item.count > 0);
   const increaseNote = view.canIncrease && view.increaseEffects.length > 0;
@@ -174,10 +176,11 @@ export default function WargearTypeBlock({
               ))}
             </ul>
           )}
-          {groups.map((group) => (
+          {topGroups.map((group) => (
             <WargearGroupBlock
               key={group.id}
               group={group}
+              childGroups={childGroups}
               ownerLabel={label}
               onChange={(optionId, action) => onGroupChange(view.id, optionId, action)}
             />

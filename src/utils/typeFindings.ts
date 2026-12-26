@@ -24,7 +24,7 @@ import {
 import type { LimitContext } from './wargearLimits';
 import { collectUnitGearFindings } from './unitGear';
 import type { UnitGearFinding } from './unitGear';
-import { countAt, effectiveWargear, modelsOf } from './wargearSelection';
+import { carrierCount, countAt, effectiveWargear, modelsOf } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 
 export { countAt, modelsOf };
@@ -58,7 +58,7 @@ export const groupPicks = (
   options: WargearOption[]
 ): number => options.reduce((sum, o) => sum + countAt(effective, modelGroupId, o.id), 0);
 
-/** The most picks the choice group allows now (`null`: no cap): `max` per model, or per block with `perModels`. */
+/** The most picks the choice group allows now (`null`: no cap): `max` per carrier, or per block with `perModels`. */
 export const groupCap = (
   unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
@@ -70,10 +70,13 @@ export const groupCap = (
   if (typeof group.perModels === 'number' && group.perModels > 0) {
     return bounds.max * Math.floor(totalModelsOf(unit, ctx.composition) / group.perModels);
   }
-  return bounds.max * modelsOf(ctx.composition, modelGroupId);
+  return (
+    bounds.max *
+    carrierCount(group, modelsOf(ctx.composition, modelGroupId), ctx.wargear, modelGroupId)
+  );
 };
 
-/** The picks the choice group requires now: its effective `min` per model. */
+/** The picks the choice group requires now: its effective `min` per carrier. */
 export const groupRequired = (
   unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
@@ -81,10 +84,13 @@ export const groupRequired = (
   ctx: LimitContext
 ): number => {
   const bounds = effectiveGroupBounds(unit, modelGroupId, group.id, ctx);
-  return bounds === undefined ? 0 : bounds.min * modelsOf(ctx.composition, modelGroupId);
+  return bounds === undefined
+    ? 0
+    : bounds.min *
+        carrierCount(group, modelsOf(ctx.composition, modelGroupId), ctx.wargear, modelGroupId);
 };
 
-/** The option's own cap now (`null`: none beyond its group's): its effective `max` per model. */
+/** The option's own cap now (`null`: none beyond its group's): its effective `max` per carrier. */
 export const optionCap = (
   unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
@@ -92,9 +98,13 @@ export const optionCap = (
   ctx: LimitContext
 ): number | null => {
   const limits = effectiveOptionLimits(unit, modelGroupId, option.id, ctx);
-  return limits === undefined || limits.max === null
-    ? null
-    : limits.max * modelsOf(ctx.composition, modelGroupId);
+  if (limits === undefined || limits.max === null) return null;
+  const modelGroup = ownEntry(unit.modelGroups, modelGroupId);
+  const group = modelGroup?.wargearGroups?.find((g) => g.id === option.groupId);
+  const models = modelsOf(ctx.composition, modelGroupId);
+  const carriers =
+    group === undefined ? models : carrierCount(group, models, ctx.wargear, modelGroupId);
+  return limits.max * carriers;
 };
 
 export const optionUnitCap = (
