@@ -1011,17 +1011,38 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
       gear: [{ id: 'wards' }, { id: 'gifts' }],
     });
 
-  it('clears a pick over an option cap the click lowered, and never on a remove', () => {
+  it('clears a pick over an option cap the click lowered, by a swap or a remove', () => {
     const unit = inquisitor();
     const gifts = click(unit, undefined, 'gifts', 'select');
     const force = click(unit, gifts, 'force', 'select');
     expect(force).toEqual({ m: { gifts: 1, force: 1 } });
     expect(click(unit, force, 'wards', 'select')).toBeUndefined();
-    // Unticking the gifts is a remove: the force weapon stays, and is warned about.
+    // Unticking the gifts is a remove, and clears the same way.
     const unticked = click(unit, force, 'gifts', 'remove');
-    expect(unticked).toEqual({ m: { force: 1 } });
-    expect(getWargearWarnings(unit, ONE, unticked)).toEqual([
-      'Model: force 1, over its limit of 0',
+    expect(unticked).toBeUndefined();
+    expect(getWargearWarnings(unit, ONE, unticked)).toEqual([]);
+  });
+
+  it('takes on a remove only the excess it made, and leaves the one that was there', () => {
+    const unit = character(
+      [
+        {
+          id: 'arms',
+          name: 'arms',
+          min: 0,
+          max: 2,
+          defaultOptionIds: [],
+          limitModifiers: [{ field: 'max', op: 'add', value: 1, when: held('x') }],
+        },
+        pickOne('gear', 'none'),
+      ],
+      { arms: [{ id: 'a' }, { id: 'b' }], gear: [{ id: 'none' }, { id: 'x' }] }
+    );
+    // A saved unit one over its raised limit of 3; unticking x lowers the limit to 2.
+    const after = click(unit, { m: { x: 1, a: 3, b: 1 } }, 'x', 'remove');
+    expect(after).toEqual({ m: { a: 3 } });
+    expect(getWargearWarnings(unit, ONE, after)).toEqual([
+      'Model: arms has 3 chosen, over its limit of 2',
     ]);
   });
 

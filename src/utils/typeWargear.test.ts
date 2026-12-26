@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import type {
   Army,
+  LimitModifier,
   LimitWhen,
   ModelGroup,
   Unit,
@@ -1873,6 +1874,17 @@ const pairUnit = (): Unit =>
     [{ suit: 2 }]
   );
 
+const twice: LimitModifier = {
+  field: 'max',
+  op: 'set',
+  value: 2,
+  when: {
+    count: { kind: 'option', refs: [{ modelGroupId: 'suit', optionId: 'pack' }] },
+    op: 'atLeast',
+    value: 1,
+  },
+};
+
 describe('two defaults of one group are traded with the item buttons', () => {
   const unit = createArmyUnit(pairUnit());
 
@@ -1897,6 +1909,37 @@ describe('two defaults of one group are traded with the item buttons', () => {
     const third = add(unit, 'suit', 'third');
     expect(counts(third, 'suit')).toEqual({ left: 1, right: 2, third: 1 });
     expect(counts(remove(third, 'suit', 'third'), 'suit')).toEqual({ left: 2, right: 2, third: 0 });
+  });
+
+  it('refuses a “-” that would undo a trade without listing it', () => {
+    // The pack is what lets a model carry the left gun twice.
+    const [suit] = Object.values(pairUnit().modelGroups ?? {});
+    const packed = createArmyUnit(
+      madeUp(
+        [
+          {
+            ...suit,
+            wargearGroups: [
+              ...(suit.wargearGroups ?? []),
+              { id: 'kit', name: 'Kit', min: 0, max: 1, defaultOptionIds: [] },
+            ],
+            availableOptions: [
+              { ...gear('arms', 'left'), max: 1, limitModifiers: [twice] },
+              gear('arms', 'right'),
+              gear('kit', 'pack'),
+            ],
+          },
+        ],
+        [{ suit: 2 }]
+      )
+    );
+    const traded = add(add(packed, 'suit', 'pack'), 'suit', 'left');
+    expect(counts(traded, 'suit')).toMatchObject({ left: 3, right: 1 });
+    expect(itemOf(traded, 'suit', 'pack').canRemove).toBe(false);
+    expect(remove(traded, 'suit', 'pack')).toBe(traded);
+    // With the trade undone first, the pack comes off.
+    const back = remove(remove(traded, 'suit', 'left'), 'suit', 'pack');
+    expect(back.wargear).toBeUndefined();
   });
 
   it('a header click on the type says nothing about the traded defaults', () => {
@@ -2021,6 +2064,12 @@ describe.runIf(HAS_REAL_DATA)('buttons on real units', { timeout: 30_000 }, () =
     });
   });
 
+  /** The clicks of a one-model unit's screen, in turn. */
+  const click = (unit: Unit, action: 'add' | 'remove' | 'select', ...ids: string[]): Unit => {
+    const typeId = getUnitTypeView(unit)[0].id;
+    return ids.reduce((u, id) => applyTypeWargearChange(u, typeId, id, action), unit);
+  };
+
   it('takes the force weapon off with the choice that allowed it (Inquisitor)', () => {
     const agents = loadRealFactionSync('agents-of-the-imperium');
     let unit = createArmyUnit(realUnit(agents, 'inquisitor'));
@@ -2032,6 +2081,66 @@ describe.runIf(HAS_REAL_DATA)('buttons on real units', { timeout: 30_000 }, () =
     pick('wargear-blessed-wardings');
     expect(unit.wargear).toBeUndefined();
     expect(getUnitTypeWarnings(unit)).toEqual([]);
+  });
+
+  it.each([
+    ['inquisitor', 'wargear-psychic-gifts-and-psychic-shock-wave', ['melee-weapon-force-weapon']],
+    [
+      'inquisitor-in-terminator-armour-legends',
+      'wargear-psychic-gifts',
+      ['psychic-shock-wave', 'melee-weapon-force-weapon', 'ranged-weapon-psycannon'],
+    ],
+  ])('leaves no warning when the gifts of %s are unticked', (unitId, gifts, unlocked) => {
+    const agents = loadRealFactionSync('agents-of-the-imperium');
+    const held = click(createArmyUnit(realUnit(agents, unitId)), 'select', gifts, ...unlocked);
+    expect(Object.values(held.wargear ?? {})[0]).toEqual(
+      Object.fromEntries([gifts, ...unlocked].map((id) => [id, 1]))
+    );
+    const unticked = click(held, 'remove', gifts);
+    expect(unticked.wargear).toBeUndefined();
+    expect(getUnitTypeWarnings(unticked)).toEqual([]);
+  });
+
+  it('takes the fist weapons off with their arm weapons (Relic Contemptor)', () => {
+    const unit = createArmyUnit(realUnit(spaceMarines, 'relic-contemptor-dreadnought-legends'));
+    const chainfist = 'arm-weapons-dreadnought-chainfist';
+    const fists = ['fist-weapons-combi-bolter', 'fist-weapons-plasma-blaster'];
+    const held = click(unit, 'add', chainfist, chainfist, ...fists);
+    expect(Object.values(held.wargear ?? {})[0]).toEqual({
+      [chainfist]: 2,
+      [fists[0]]: 1,
+      [fists[1]]: 1,
+    });
+    const one = click(held, 'remove', chainfist);
+    expect(Object.values(one.wargear ?? {})[0]).toEqual({ [chainfist]: 1, [fists[0]]: 1 });
+    expect(getUnitTypeWarnings(one)).toEqual([]);
+    const none = click(one, 'remove', chainfist);
+    expect(none.wargear).toBeUndefined();
+    expect(getUnitTypeWarnings(none)).toEqual([]);
+  });
+
+  it.each([
+    ['may-have-null-rod', [], 'select', 'melee-weapon-power-weapon'],
+    ['may-have-brazier-of-holy-fire', [], 'select', 'melee-weapon-blessed-blade'],
+    [
+      'may-have-rod-of-office',
+      ['ranged-weapon-plasma-pistol', 'melee-weapon-power-weapon'],
+      'remove',
+      'melee-weapon-power-weapon',
+    ],
+    [
+      'may-have-rod-of-office',
+      ['ranged-weapon-plasma-pistol', 'melee-weapon-power-weapon'],
+      'remove',
+      'ranged-weapon-plasma-pistol',
+    ],
+  ] as const)('takes %s off a Canoness without its weapon', (choice, weapons, action, id) => {
+    const unit = createArmyUnit(realUnit(adeptaSororitas, 'canoness'));
+    const held = click(unit, 'select', ...weapons, choice);
+    expect(Object.values(held.wargear ?? {})[0]).toHaveProperty(choice, 1);
+    const after = click(held, action, id);
+    expect(Object.values(after.wargear ?? {})[0] ?? {}).not.toHaveProperty(choice);
+    expect(getUnitTypeWarnings(after)).toEqual([]);
   });
 
   it('adds and removes every special model of a full Wolf Scouts pack', () => {

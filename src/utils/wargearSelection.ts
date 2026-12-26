@@ -26,9 +26,9 @@
  *   themselves when the pick goes. Caps are read from the counts before trimming (two passes):
  *   no rule that caps a defaulted group reads a default that can itself be capped (a test over
  *   every unit holds that). Option caps don't trim.
- * - **A click clears what it closes** (task 21.24): where an "add" or "select" lowers a group or
- *   option cap of its ModelGroup, stored picks of other options are taken off down to it
- *   (`trimToLoweredCaps`). "remove" never does, nor does a [Crucible] character
+ * - **A click clears what it closes** (task 21.24): where a click lowers a group or option cap of
+ *   its ModelGroup, stored picks are taken off down to it (`trimToLoweredCaps`); an "add" or
+ *   "select" never takes the option it was for. Not for a [Crucible] character
  *   (`dropImpossiblePicks` takes its picks off and names them).
  * - **Starting picks** (`startOptionIds`) are stored picks a new model is given, not defaults
  *   (`startingWargear`, `shiftStartPicks`).
@@ -715,8 +715,9 @@ const trimDescendantPicks = (
 /**
  * `picks` (the state a click would give) without the stored picks it pushed over a cap it lowered:
  * every group and option cap of `modelGroup` that is lower than in `before` takes picks off, last
- * in data order first, never the `clicked` option, and no more than the excess the click made (an
- * excess `before` already had stays). A [Crucible] character is left alone (`dropImpossiblePicks`).
+ * in data order first, never the `kept` option (the one an "add" or "select" was for), and no more
+ * than the excess the click made (an excess `before` already had stays). A [Crucible] character is
+ * left alone (`dropImpossiblePicks`).
  */
 const trimToLoweredCaps = (
   unit: WargearSheet & Pick<Unit, 'crucible'>,
@@ -725,7 +726,7 @@ const trimToLoweredCaps = (
   composition: Record<string, number>,
   picks: WargearCounts | undefined,
   before: LimitContext,
-  clicked: string
+  kept: string | undefined
 ): WargearCounts | undefined => {
   if (unit.crucible === true) return picks;
   const limits: {
@@ -759,7 +760,7 @@ const trimToLoweredCaps = (
       if (groupTotal(effective, modelGroupId, options) - now <= overBefore) return;
       const last = [...options]
         .reverse()
-        .find((o) => o.id !== clicked && countAt(result, modelGroupId, o.id) > 0);
+        .find((o) => o.id !== kept && countAt(result, modelGroupId, o.id) > 0);
       if (last === undefined) return;
       result = withCount(result, modelGroupId, last.id, countAt(result, modelGroupId, last.id) - 1);
     }
@@ -770,8 +771,8 @@ const trimToLoweredCaps = (
 /**
  * The stored picks after one change, or `picks` itself when the change is not possible (an
  * unknown id, no models in the group, nothing stored to remove, or a limit it would break; the
- * limits are those of the state the click starts from). An "add" or "select" also takes off the
- * other picks it closed (`trimToLoweredCaps`). Never throws.
+ * limits are those of the state the click starts from). Any change also takes off the picks it
+ * closed (`trimToLoweredCaps`). Never throws.
  */
 export const changeWargear = (
   unit: WargearSheet & Pick<Unit, 'crucible'>,
@@ -838,9 +839,10 @@ export const changeWargear = (
         : candidate;
     return trimDescendantPicks(unit, modelGroup, modelGroupId, composition, leaned, ctx);
   };
+  const kept = action === 'remove' ? undefined : optionId;
+  next = trimToLoweredCaps(unit, modelGroup, modelGroupId, composition, next, ctx, kept);
   if (action === 'remove') return finalize(next);
 
-  next = trimToLoweredCaps(unit, modelGroup, modelGroupId, composition, next, ctx, optionId);
   const after = effectiveWargear(unit, composition, next);
   if (group !== undefined) {
     const cap = groupCap(unit, modelGroupId, group, ctx);

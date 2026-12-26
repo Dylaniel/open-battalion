@@ -20,7 +20,8 @@
  *   item) that changes no other option or label item; only when the data allows nothing else
  *   does it bundle (a "+" may bring another item along but never takes one away; a "-" may
  *   take the model's other equipment with it). The view lists those side effects (`addEffects`,
- *   `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show them.
+ *   `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show them, and a
+ *   "-" that would undo a trade, which no effect names, is refused (`takesUnlisted`).
  * - **Stale picks are pruned.** Picks stored on a member that has no models are invisible in
  *   the type view. Before any click on a type, the picks on its 0-model members are dropped
  *   (never on other types), so a model moved into an empty "w/ Special Weapon" group takes the
@@ -288,11 +289,29 @@ interface ItemClick {
   strict: boolean;
 }
 
+/**
+ * Whether the candidate takes copies of an item no effect would name (a traded default: only option
+ * and label items are listed) by losing a stored pick of it, as clearing what a "-" closes can. A
+ * pick dropped because the defaults now give the same copies takes nothing.
+ */
+const takesUnlisted = (c: ItemClick, s: TypeState, effective: WargearCounts): boolean =>
+  c.items.some(
+    (item, i) =>
+      item !== c.item &&
+      item.itemClass === 'default' &&
+      countItem(item, s.composition, effective) < c.allBefore[i] &&
+      item.options.some(
+        ({ member, option }) =>
+          countAt(s.wargear, member.id, option.id) < countAt(c.start.wargear, member.id, option.id)
+      )
+  );
+
 /** Whether the candidate is a legal outcome of the click: item moved the right way, nothing worse. */
 const legal = (c: ItemClick, s: TypeState, direction: 1 | -1): boolean => {
   const effective = effectiveWargear(c.unit, s.composition, s.wargear);
   const now = countItem(c.item, s.composition, effective);
   if (now !== c.countBefore + direction) return false;
+  if (direction < 0 && takesUnlisted(c, s, effective)) return false;
   // The clean pass takes a way that changes no other option or label item. The fallback pass
   // (only when the data allows nothing clean) never takes a copy of another such item away on a
   // "+" (a swap that drops a visible weapon is not an add); on a "-" the bundle is allowed.
