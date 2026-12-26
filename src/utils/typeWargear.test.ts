@@ -1,6 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import type { Army, ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
+import type {
+  Army,
+  LimitWhen,
+  ModelGroup,
+  Unit,
+  WargearChoiceGroup,
+  WargearOption,
+} from '@/types/army';
 import { getArmyTotalPoints, getCeilingGrowthError, keepWithinCeiling } from './armyLimits';
 import { buildRosterIndex, hydrateUnit, toStoredArmy, toStoredUnit } from './storedArmyHydration';
 import { CHIEF, HOOK, paidUnit, WALKER } from './testPaidUnit';
@@ -2041,5 +2048,87 @@ describe.runIf(HAS_REAL_DATA)('buttons on real units', { timeout: 30_000 }, () =
         expect(back.composition).toEqual(full.composition);
       }
     );
+  });
+});
+
+/** While a model of the squad's `memberId` loadout is in the unit. */
+const anyOf = (memberId: string): LimitWhen => ({
+  count: { kind: 'models', modelGroupIds: [memberId] },
+  op: 'atLeast',
+  value: 1,
+});
+
+/**
+ * A squad of nine and a leader who must carry what they carry: the leader's two weapons are each
+ * forced (`min`) by the squad's matching loadout and barred (`max` 0) by the other. The banner is
+ * barred by the second loadout with no `min` rule, so it is an ordinary limit.
+ */
+const matchingUnit = (): Unit => {
+  const match = (id: string, name: string, own: string, other: string): WargearOption => ({
+    ...gear('arm', id),
+    name,
+    limitModifiers: [
+      { field: 'min', op: 'set', value: 1, when: anyOf(own) },
+      { field: 'max', op: 'set', value: 0, when: anyOf(other) },
+    ],
+  });
+  const loadout = (id: string, weapon: string): ModelGroup =>
+    madeUpGroup(id, 0, 9, {
+      typeId: 'squad',
+      typeName: 'Squad',
+      equippedWargear: [weapon],
+      wargearNames: { [weapon]: weapon },
+    });
+  return madeUp(
+    [
+      loadout('long', 'shotgun'),
+      loadout('short', 'revolver'),
+      madeUpGroup('boss', 1, 1, {
+        wargearGroups: [
+          { id: 'arm', name: 'Arm', min: 1, max: 1, defaultOptionIds: ['boss-long'] },
+          { id: 'flag', name: 'Flag', min: 0, max: 1, defaultOptionIds: [] },
+        ],
+        availableOptions: [
+          match('boss-long', 'Shotgun', 'long', 'short'),
+          match('boss-short', 'Revolver', 'short', 'long'),
+          {
+            ...gear('flag', 'banner'),
+            limitModifiers: [{ field: 'max', op: 'set', value: 0, when: anyOf('short') }],
+          },
+        ],
+      }),
+    ],
+    [{ long: 9, boss: 1 }]
+  );
+};
+
+describe('a squad swaps ahead of the model that has to match it', () => {
+  const arm = (unit: Unit, id: string): Unit => applyTypeWargearChange(unit, 'boss', id, 'select');
+
+  it('swaps one model at a time, warned while mixed, then the leader, and the same back', () => {
+    let unit = createArmyUnit(matchingUnit());
+    for (let n = 1; n <= 9; n += 1) {
+      unit = add(unit, 'squad', 'revolver');
+      expect(itemOf(unit, 'squad', 'revolver').count).toBe(n);
+      expect(getUnitTypeWarnings(unit).join()).toContain('over its limit of 0');
+      // The leader cannot go first: the squad still carries the other weapon.
+      if (n < 9) expect(arm(unit, 'boss-short')).toBe(unit);
+    }
+    unit = arm(unit, 'boss-short');
+    expect(getUnitTypeWarnings(unit)).toEqual([]);
+    for (let n = 8; n >= 0; n -= 1) {
+      unit = remove(unit, 'squad', 'revolver');
+      expect(itemOf(unit, 'squad', 'revolver').count).toBe(n);
+      expect(getUnitTypeWarnings(unit).join()).toContain('over its limit of 0');
+    }
+    unit = arm(unit, 'boss-long');
+    expect(getUnitTypeWarnings(unit)).toEqual([]);
+  });
+
+  it('is still refused when the move breaks any other limit', () => {
+    const unit = arm(createArmyUnit(matchingUnit()), 'banner');
+    expect(unit.wargear).toEqual({ boss: { banner: 1 } });
+    expect(itemOf(unit, 'squad', 'revolver').canAdd).toBe(false);
+    expect(add(unit, 'squad', 'revolver')).toBe(unit);
   });
 });
