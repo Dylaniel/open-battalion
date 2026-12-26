@@ -7,7 +7,9 @@ import {
   applyTypeCountChange,
   applyTypeItemChange,
   applyTypeWargearChange,
+  applyUnitGearChange,
   describeRemovedPicks,
+  getUnitGearView,
   getUnitTypeView,
   getUnitTypeWarnings,
 } from '../utils/unitTypeWargear';
@@ -17,8 +19,8 @@ import type { WargearAction } from '../utils/wargearSelection';
 import ActionButton from './ActionButton';
 import CrucibleChoiceSections from './CrucibleChoiceSections';
 import CrucibleNoticeBanner from './CrucibleNoticeBanner';
+import MissingDatasheetView from './MissingDatasheetView';
 import PointsBadge from './PointsBadge';
-import SurfaceCard from './SurfaceCard';
 import UnitAbilitiesSection from './UnitAbilitiesSection';
 import UnitCompositionSection from './UnitCompositionSection';
 import UnitModelsSection from './UnitModelsSection';
@@ -40,6 +42,7 @@ export default function UnitDetailTab({
   otherArmyItemCounts,
 }: UnitDetailTabProps) {
   const typeViews = useMemo(() => getUnitTypeView(unit), [unit]);
+  const unitGearViews = useMemo(() => getUnitGearView(unit), [unit]);
   const typeLabels = useMemo(() => getTypeLabels(unit), [unit]);
   const typeWarnings = useMemo(() => getUnitTypeWarnings(unit), [unit]);
   const typeReasons = useMemo(() => getHeaderReasons(unit, typeViews), [unit, typeViews]);
@@ -48,23 +51,7 @@ export default function UnitDetailTab({
   const [removedPicks, setRemovedPicks] = useState<string[]>([]);
 
   if (unit.missingDatasheet === true) {
-    return (
-      <div className="px-4 py-3 space-y-4">
-        <ActionButton variant="secondary" size="sm" onClick={onBack}>
-          Back to Roster
-        </ActionButton>
-        <SurfaceCard>
-          <div role="status" className="text-sm text-of-ink dark:text-of-ink-dark">
-            <p className="font-bold mb-2">{unit.name}</p>
-            <p className="text-of-muted dark:text-of-muted-dark">
-              Datasheet unavailable; not counted in points. This unit&apos;s datasheet could not be
-              found in the current data, so its stats and composition can&apos;t be shown. Your
-              choices for it are kept. If the data failed to load, reload the page to try again.
-            </p>
-          </div>
-        </SurfaceCard>
-      </div>
-    );
+    return <MissingDatasheetView name={unit.name} onBack={onBack} />;
   }
 
   const modelGroups =
@@ -81,6 +68,8 @@ export default function UnitDetailTab({
     change((from, onRemoved) => applyTypeCountChange(from, typeId, delta, onRemoved));
   const handleGroupChange = (typeId: string, optionId: string, action: WargearAction) =>
     change((from, onRemoved) => applyTypeWargearChange(from, typeId, optionId, action, onRemoved));
+  const handleUnitGearChange = (optionId: string, action: WargearAction) =>
+    onUpdate((prevUnit) => applyUnitGearChange(prevUnit, optionId, action));
 
   const handleQuantityChange = (delta: number) => {
     onUpdate((prevUnit) => {
@@ -133,10 +122,12 @@ export default function UnitDetailTab({
               reasons={typeReasons}
               warnings={typeWarnings}
               notice={removedNotice}
+              unitGearViews={unitGearViews}
               totalPoints={unitPoints}
               onItemChange={handleItemChange}
               onCountChange={handleCountChange}
               onGroupChange={handleGroupChange}
+              onUnitGearChange={handleUnitGearChange}
             />
           )
         ) : (

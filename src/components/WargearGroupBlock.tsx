@@ -29,7 +29,12 @@ export default function WargearGroupBlock({
   const over = group.limit !== null && group.total > group.limit;
   // One radio name per rendered choice group: group ids repeat across model groups (`weapon-option`
   // on two veteran rows), and a shared name makes the browser uncheck the other group's pick.
-  const radioName = `${useId()}-${group.id}`;
+  const baseId = useId();
+  const radioName = `${baseId}-${group.id}`;
+  const unavailableId = `${baseId}-unavailable`;
+  const disabledReason = group.unavailable
+    ? 'Not available with the current choices'
+    : 'At its limit';
   return (
     <div className={group.unavailable ? 'opacity-60' : undefined}>
       {!hideHeader && (
@@ -50,22 +55,33 @@ export default function WargearGroupBlock({
         </div>
       )}
       {group.unavailable && (
-        <p className="mb-1 text-xs text-of-subtle dark:text-of-subtle-dark">
+        <p id={unavailableId} className="mb-1 text-xs text-of-subtle dark:text-of-subtle-dark">
           Not available with the current choices.
         </p>
       )}
       <ul className="space-y-1">
-        {group.options.map((option) =>
-          group.kind === 'select' ? (
+        {group.options.map((option) => {
+          const selectDisabled = option.count === 0 && !option.canAdd;
+          const selectReasonId = `${baseId}-${option.id}-sel-reason`;
+          const addReasonId = `${baseId}-${option.id}-add-reason`;
+          return group.kind === 'select' ? (
             <li key={option.id}>
               <label
-                className={`flex ${renderOptionDetail ? 'items-start' : 'items-center'} gap-2 rounded-control border border-of-border bg-of-inset px-2.5 py-1.5 dark:border-of-border-dark dark:bg-of-inset-dark ${option.count === 0 && !option.canAdd ? 'cursor-not-allowed text-of-disabled-ink dark:text-of-disabled-ink-dark' : 'cursor-pointer text-of-ink dark:text-of-ink-dark'}`}
+                className={`flex ${renderOptionDetail ? 'items-start' : 'items-center'} gap-2 rounded-control border border-of-border bg-of-inset px-2.5 py-1.5 dark:border-of-border-dark dark:bg-of-inset-dark ${selectDisabled ? 'cursor-not-allowed text-of-disabled-ink dark:text-of-disabled-ink-dark' : 'cursor-pointer text-of-ink dark:text-of-ink-dark'}`}
               >
                 <input
                   type={group.options.length > 1 ? 'radio' : 'checkbox'}
                   name={radioName}
                   checked={option.count > 0}
-                  disabled={option.count === 0 && !option.canAdd}
+                  disabled={selectDisabled}
+                  title={selectDisabled ? disabledReason : undefined}
+                  aria-describedby={
+                    selectDisabled
+                      ? group.unavailable
+                        ? unavailableId
+                        : selectReasonId
+                      : undefined
+                  }
                   onClick={() => {
                     if (option.count > 0 && option.canRemove) onChange(option.id, 'remove');
                   }}
@@ -74,6 +90,11 @@ export default function WargearGroupBlock({
                   }}
                   className={`${renderOptionDetail ? 'mt-0.5 ' : ''}h-4 w-4 shrink-0 accent-of-primary dark:accent-of-primary-dark`}
                 />
+                {selectDisabled && !group.unavailable && (
+                  <span id={selectReasonId} className="sr-only">
+                    {disabledReason}
+                  </span>
+                )}
                 <div className="min-w-0 flex-1">
                   <span className="break-words text-sm">
                     {option.name}
@@ -110,15 +131,24 @@ export default function WargearGroupBlock({
                 <StepperButton
                   variant="primary"
                   aria-label={`Add ${option.name} to ${ownerLabel}`}
+                  title={!option.canAdd ? disabledReason : undefined}
+                  aria-describedby={
+                    !option.canAdd ? (group.unavailable ? unavailableId : addReasonId) : undefined
+                  }
                   onClick={() => onChange(option.id, 'add')}
                   disabled={!option.canAdd}
                 >
                   +
                 </StepperButton>
+                {!option.canAdd && !group.unavailable && (
+                  <span id={addReasonId} className="sr-only">
+                    {disabledReason}
+                  </span>
+                )}
               </div>
             </li>
-          )
-        )}
+          );
+        })}
       </ul>
     </div>
   );
