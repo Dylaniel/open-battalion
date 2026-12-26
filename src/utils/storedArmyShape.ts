@@ -78,6 +78,32 @@ export const sanitizeWargear = (
   return { wargear: Object.keys(wargear).length > 0 ? wargear : undefined, dropped };
 };
 
+/** Rejects prototype-polluting keys (`__proto__`, `constructor`, `prototype`). */
+const isSafeKey = (key: string): boolean =>
+  key !== '__proto__' && key !== 'constructor' && key !== 'prototype';
+
+/**
+ * A stored `unitWargear` read from untrusted text (task 21.22): per option id, a whole number of
+ * at least 1. Rejects non-records and prototype keys (`__proto__`, `constructor`, `prototype`),
+ * keeps `isValidQuantity`, drops `0` silently, and counts bad entries in `dropped`.
+ */
+export const sanitizeUnitWargear = (
+  value: unknown
+): { wargear: Record<string, number> | undefined; dropped: number } => {
+  if (!isRecord(value)) return { wargear: undefined, dropped: value === undefined ? 0 : 1 };
+  const wargear: Record<string, number> = {};
+  let dropped = 0;
+  for (const [optionId, count] of Object.entries(value)) {
+    if (!isSafeKey(optionId)) {
+      dropped += 1;
+      continue;
+    }
+    if (isValidQuantity(count)) wargear[optionId] = count;
+    else if (count !== 0) dropped += 1;
+  }
+  return { wargear: Object.keys(wargear).length > 0 ? wargear : undefined, dropped };
+};
+
 /** The fields a stored unit may have; anything else is unknown. */
 const STORED_UNIT_FIELDS: readonly string[] = [
   'instanceId',
@@ -87,6 +113,7 @@ const STORED_UNIT_FIELDS: readonly string[] = [
   'composition',
   'selectedOptions',
   'wargear',
+  'unitWargear',
   'quantity',
   'isWarlord',
 ];
@@ -206,6 +233,17 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
       if (read.dropped > 0)
         noteLoss(ctx, `${label}: dropped ${read.dropped} invalid wargear count(s).`);
       if (read.wargear !== undefined) unit.wargear = read.wargear;
+    }
+  }
+
+  if (value.unitWargear !== undefined) {
+    if (!isRecord(value.unitWargear)) {
+      noteLoss(ctx, `${label}: unit wargear was not a record and was dropped.`);
+    } else {
+      const read = sanitizeUnitWargear(value.unitWargear);
+      if (read.dropped > 0)
+        noteLoss(ctx, `${label}: dropped ${read.dropped} invalid unit wargear count(s).`);
+      if (read.wargear !== undefined) unit.unitWargear = read.wargear;
     }
   }
 
@@ -377,9 +415,9 @@ export const readStoredEnvelope = (
 
 /**
  * Parses envelope text into a result. Never throws. There are no per-version steps for lower
- * versions: what 3 and 4 added (`wargear`, `note`) is optional, what 5 leaves out (`roster`,
- * empty `selectedOptions`) is still read when an earlier version wrote it, and a missing `edition`
- * (added by 6) is read by `readArmyEdition`.
+ * versions: what 3, 4 and 7 added (`wargear`, `note`, `unitWargear`) is optional, what 5 leaves out
+ * (`roster`, empty `selectedOptions`) is still read when an earlier version wrote it, and a
+ * missing `edition` (added by 6) is read by `readArmyEdition`.
  */
 export const parseStoredEnvelope = (raw: string, assignIds?: AssignIds): StoredEnvelopeResult => {
   let parsed: unknown;

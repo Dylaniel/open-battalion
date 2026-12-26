@@ -3,8 +3,10 @@ import { isResolvedUnit } from './resolveUnit';
 import { getTypeWarnings } from './typeWarnings';
 import { changeTypeCount, changeTypeItem, changeTypeWargear, getTypeViews } from './typeWargear';
 import type { TypeState, TypeView } from './typeWargear';
+import { buildUnitGearView, changeUnitWargear } from './unitGear';
+import type { UnitGearGroupView } from './unitGear';
 import { calculateUnitPoints, normalizeModelGroupComposition } from './unitUtils';
-import { dropImpossiblePicks, sameWargear } from './wargearSelection';
+import { dropImpossiblePicks, effectiveWargear, sameWargear } from './wargearSelection';
 import type { WargearAction } from './wargearSelection';
 
 /**
@@ -113,4 +115,32 @@ export const applyTypeWargearChange = (
   const before = stateOf(unit);
   const after = changeTypeWargear(unit, before, typeId, optionId, action);
   return withState(unit, before, after, onRemoved);
+};
+
+/** Unit-level gear and keyword choice views (`buildUnitGearView`); empty for a stand-in or unit without modelGroups. */
+export const getUnitGearView = (unit: Unit): UnitGearGroupView[] => {
+  if (!usable(unit)) return [];
+  const composition = stateOf(unit).composition;
+  return buildUnitGearView(unit, composition, effectiveWargear(unit, composition, unit.wargear));
+};
+
+/** Applies one unit-level gear or keyword pick (`changeUnitWargear`), repricing `totalPoints`. */
+export const applyUnitGearChange = (unit: Unit, optionId: string, action: WargearAction): Unit => {
+  if (!writable(unit)) return unit;
+  const composition = stateOf(unit).composition;
+  const modelWargear = effectiveWargear(unit, composition, unit.wargear);
+  const next = changeUnitWargear(
+    unit,
+    composition,
+    unit.unitWargear,
+    optionId,
+    action,
+    modelWargear
+  );
+  if (next === unit.unitWargear) return unit;
+  const updated: Unit = { ...unit };
+  if (next === undefined) delete updated.unitWargear;
+  else updated.unitWargear = next;
+  updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
+  return updated;
 };

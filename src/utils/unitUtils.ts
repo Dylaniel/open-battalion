@@ -1,5 +1,6 @@
 import { Army, ModelGroup, Unit, UnitPointTier, UnitStats } from '../types/army';
-import { effectiveLimit, limitEnvOf } from './wargearLimits';
+import { countValue, effectiveLimit, limitEnvOf, ownEntry } from './wargearLimits';
+import { effectiveUnitWargear } from './unitGear';
 import { countAt, effectiveWargear, modelsOf } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 import { isValidPoints } from './armyDefinitions';
@@ -512,6 +513,15 @@ export const calculateUnitWargearPoints = (unit: Unit): number => {
   countUnitItems(unit, composition, effective).forEach((count, key) => {
     total += count * (getItemPrice(unit, key) ?? 0);
   });
+  if (unit.wargearPoints && unit.unitWargearOptions) {
+    const effectiveUnit = effectiveUnitWargear(unit, unit.unitWargear);
+    for (const option of unit.unitWargearOptions) {
+      const count = countValue(ownEntry(effectiveUnit, option.id));
+      if (count <= 0) continue;
+      const price = getItemPrice(unit, itemKeyOf(option.name ?? option.description));
+      if (price !== undefined) total += count * price;
+    }
+  }
   return total;
 };
 

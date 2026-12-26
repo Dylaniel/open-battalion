@@ -262,3 +262,27 @@ describe.skipIf(!HAS_REAL_DATA)('isUnitChanged on real data', () => {
     expect(changed).toEqual([]);
   }, 60_000);
 });
+
+describe('isUnitChanged with unitWargear (task 21.22)', () => {
+  it('returns true when unitWargear holds a real pick, and false for empty or redundant defaults', () => {
+    const withUnitGear: Unit = {
+      ...sheet,
+      unitWargearGroups: [
+        { id: 'token', name: 'Token', min: 0, max: 1, defaultOptionIds: [] },
+        { id: 'stance', name: 'Stance', min: 1, max: 1, defaultOptionIds: ['stance-a'] },
+      ],
+      unitWargearOptions: [
+        { id: 'token', description: 'Wargear: Token', name: 'Token', groupId: 'token' },
+        { id: 'stance-a', description: 'Stance: A', name: 'A', groupId: 'stance' },
+        { id: 'stance-b', description: 'Stance: B', name: 'B', groupId: 'stance' },
+      ],
+    };
+    const base = createArmyUnit(withUnitGear);
+    expect(isUnitChanged(base)).toBe(false);
+    expect(isUnitChanged({ ...base, unitWargear: {} })).toBe(false);
+    expect(isUnitChanged({ ...base, unitWargear: { token: 0 } })).toBe(false);
+    expect(isUnitChanged({ ...base, unitWargear: { 'stance-a': 1 } })).toBe(false);
+    expect(isUnitChanged({ ...base, unitWargear: { token: 1 } })).toBe(true);
+    expect(isUnitChanged({ ...base, unitWargear: { 'stance-b': 1 } })).toBe(true);
+  });
+});

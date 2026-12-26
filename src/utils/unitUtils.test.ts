@@ -1155,4 +1155,39 @@ describe('getUsableTiers and getUnitPickerPrice (malformed tier guards)', () => 
       expect(price).toBe(expected);
     }
   });
+
+  it('prices unitWargear selections via wargearPoints in calculateUnitWargearPoints and calculateUnitPoints', () => {
+    const unit = makeUnit({
+      basePoints: 50,
+      pointTiers: [{ composition: { a: 5 }, points: 50 }],
+      modelGroups: {
+        a: {
+          id: 'a',
+          name: 'A',
+          category: 'follower',
+          stats: {
+            movement: 6,
+            toughness: 4,
+            save: '4+',
+            wounds: 1,
+            leadership: '7+',
+            objectiveControl: 1,
+          },
+          minQuantity: 5,
+          maxQuantity: 5,
+          availableOptions: [],
+          equippedWargear: [],
+        },
+      },
+      unitWargearGroups: [{ id: 'charm', name: 'Charm', min: 0, max: 2, defaultOptionIds: [] }],
+      unitWargearOptions: [
+        { id: 'charm', description: 'Wargear: Charm', name: 'Charm', groupId: 'charm' },
+      ],
+      wargearPoints: { charm: 10 },
+      composition: { a: 5 },
+      unitWargear: { charm: 2 },
+    });
+    expect(calculateUnitWargearPoints(unit)).toBe(20);
+    expect(calculateUnitPoints(unit)).toBe(70);
+  });
 });

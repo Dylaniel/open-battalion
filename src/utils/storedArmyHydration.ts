@@ -9,6 +9,7 @@ import {
   KNOWN_ARMY_FIELDS,
   isValidQuantity,
   sanitizeArmyNote,
+  sanitizeUnitWargear,
   sanitizeWargear,
 } from './storedArmyShape';
 import { getStoredRosterName } from './subFactions';
@@ -63,6 +64,8 @@ const buildStoredUnit = (
   // Same rule as `sanitizeStoredUnit`: wargear it would drop is not stored (task 6.9b).
   const wargear = sanitizeWargear(unit.wargear).wargear;
   if (wargear !== undefined) stored.wargear = wargear;
+  const unitWargear = sanitizeUnitWargear(unit.unitWargear).wargear;
+  if (unitWargear !== undefined) stored.unitWargear = unitWargear;
   // Same rule as `sanitizeStoredUnit`: a quantity it would drop is not stored (it reads as 1).
   if (isValidQuantity(unit.quantity) && unit.quantity !== 1) stored.quantity = unit.quantity;
   if (unit.isWarlord === true) stored.isWarlord = true;
@@ -221,6 +224,7 @@ const buildStub = (stored: RosteredUnit, category: UnitCategory): Unit => {
   };
   if (stored.composition !== undefined) stub.composition = { ...stored.composition };
   if (stored.wargear !== undefined) stub.wargear = structuredClone(stored.wargear);
+  if (stored.unitWargear !== undefined) stub.unitWargear = { ...stored.unitWargear };
   if (stored.quantity !== undefined) stub.quantity = stored.quantity;
   if (stored.isWarlord === true) stub.isWarlord = true;
   return stub;
@@ -244,6 +248,7 @@ const applyStoredState = (stored: RosteredUnit, sheet: Unit): Unit => {
   delete unit.composition;
   delete unit.selectedOptions;
   delete unit.wargear;
+  delete unit.unitWargear;
   delete unit.totalPoints;
   delete unit.quantity;
   delete unit.isWarlord;
@@ -277,6 +282,16 @@ const applyStoredState = (stored: RosteredUnit, sheet: Unit): Unit => {
       if (Object.keys(present).length > 0) kept[groupId] = present;
     });
     if (Object.keys(kept).length > 0) unit.wargear = kept;
+  }
+  if (stored.unitWargear !== undefined) {
+    const knownUnit = new Set<string>(
+      (Array.isArray(sheet.unitWargearOptions) ? sheet.unitWargearOptions : []).map((o) => o.id)
+    );
+    const keptUnit: Record<string, number> = {};
+    Object.entries(stored.unitWargear).forEach(([optionId, count]) => {
+      if (knownUnit.has(optionId)) keptUnit[optionId] = count;
+    });
+    if (Object.keys(keptUnit).length > 0) unit.unitWargear = keptUnit;
   }
   unit.quantity = stored.quantity ?? 1;
   if (stored.isWarlord === true) unit.isWarlord = true;
@@ -493,6 +508,17 @@ const countLostWargear = (before: unknown, after: unknown): number => {
   return lost;
 };
 
+/** How many `unitWargear` picks `before` has that `after` lacks (counts are not compared). */
+const countLostUnitWargear = (before: unknown, after: unknown): number => {
+  if (!isRecord(before)) return 0;
+  let lost = 0;
+  Object.keys(before).forEach((optionId: string) => {
+    const found = isRecord(after) && Object.prototype.hasOwnProperty.call(after, optionId);
+    if (!found) lost += 1;
+  });
+  return lost;
+};
+
 /** Compares one unit's choices with its hydrated counterpart. Prices are not choices and are not compared. */
 const compareUnitChoices = (
   chosen: Unit,
@@ -539,7 +565,9 @@ const compareUnitChoices = (
     .filter((id: unknown): id is string => typeof id === 'string' && !kept.has(id))
     .map((id: string) => optionName(chosen, id));
   if (gone.length > 0) losses.push(loss('options', `no longer available: ${gone.join(', ')}`));
-  const goneWargear: number = countLostWargear(chosen.wargear, hydrated.wargear);
+  const goneWargear: number =
+    countLostWargear(chosen.wargear, hydrated.wargear) +
+    countLostUnitWargear(chosen.unitWargear, hydrated.unitWargear);
   if (goneWargear > 0) {
     losses.push(
       loss(
