@@ -1,13 +1,14 @@
 /**
  * Hand fixes to a datasheet's gear where BSData differs from print and no parser rule can tell
  * (task 21.24). Keyed by the datasheet's BSData id; each entry says why. Every id and name below
- * must still be found, or the parse fails (`unusedGearFixes`).
+ * must still be found where the fix uses it, or the parse fails (`applyGearPatches`,
+ * `unusedGearFixes`).
  *
  * `patches` change the datasheet's own BSData nodes before anything reads them; a shared node is
  * changed for that datasheet only. The other fields are read by `buildWargear` and `buildUnit`.
  */
 import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '../../src/types/army';
-import { attr, isNode, listOf } from './common';
+import { attr, isNode, listOf, resolve } from './common';
 import type { IndexedNode, SourceIndex, XmlNode } from './common';
 
 export type NodePatch = { id: string } & (
@@ -355,6 +356,71 @@ const withBounds = (node: XmlNode, id: string, min: number | undefined, max: num
   return { ...node, constraints: { constraint: constraints } };
 };
 
+/** Whether the node has the entry or link itself, as BSData names a group's default. */
+const holds = (node: XmlNode, id: string): boolean =>
+  listOf(node, 'selectionEntries', 'selectionEntry')
+    .concat(listOf(node, 'entryLinks', 'entryLink'))
+    .some((child) => attr(child, 'id') === id);
+
+/**
+ * What `root` reaches, itself included: its own tree and, through links, their targets. `nodes` is
+ * every node by id; `linked` the ids a link leads to, the only shared nodes a reader gets by id.
+ */
+const reachedFrom = (index: SourceIndex, root: XmlNode): { nodes: Map<string, XmlNode>; linked: Set<string> } => {
+  const nodes = new Map<string, XmlNode>();
+  const linked = new Set<string>();
+  const seen = new Set<XmlNode>();
+  const walk = (node: XmlNode): void => {
+    if (seen.has(node)) return;
+    seen.add(node);
+    const id = attr(node, 'id');
+    if (id !== undefined && !nodes.has(id)) nodes.set(id, node);
+    const targetId = attr(node, 'targetId');
+    const target = resolve(index, targetId);
+    if (targetId !== undefined && target !== undefined) {
+      linked.add(targetId);
+      walk(target);
+    }
+    CHILD_LISTS.forEach(([wrapper, item]) => listOf(node, wrapper, item).forEach(walk));
+  };
+  walk(root);
+  return { nodes, linked };
+};
+
+/** Throws where an appended node links to nothing, or a group defaults to what it does not hold. */
+const checkAppended = (index: SourceIndex, value: unknown, fail: (what: string) => never): void => {
+  if (Array.isArray(value)) value.forEach((item) => checkAppended(index, item, fail));
+  if (Array.isArray(value) || !isNode(value)) return;
+  const targetId = attr(value, 'targetId');
+  if (targetId !== undefined && !index.byId.has(targetId)) fail('links to missing ' + targetId);
+  const fallback = attr(value, 'defaultSelectionEntryId');
+  if (fallback !== undefined && !holds(value, fallback)) fail('holds no entry ' + fallback);
+  Object.values(value).forEach((child) => checkAppended(index, child, fail));
+};
+
+/** Throws where a patch names an id that is not where the patch needs it. */
+const checkPatch = (index: SourceIndex, sheet: XmlNode, fix: GearFix, patch: NodePatch): void => {
+  const fail = (what: string): never => {
+    throw new Error('gear fix: ' + fix.unit + ': ' + patch.id + ' ' + what);
+  };
+  if (patch.op === 'append') {
+    checkAppended(index, [patch.links ?? [], patch.entries ?? [], patch.groups ?? []], fail);
+    return;
+  }
+  if (patch.op !== 'default' && patch.op !== 'closedWhile') return;
+  const { nodes } = reachedFrom(index, sheet);
+  if (patch.op === 'default') {
+    const node = nodes.get(patch.id);
+    if (node === undefined || !holds(node, patch.entryId)) fail('holds no entry ' + patch.entryId);
+    return;
+  }
+  const scope = patch.scope === fix.datasheetId ? sheet : nodes.get(patch.scope);
+  if (scope === undefined) fail('has a scope the datasheet does not hold: ' + patch.scope);
+  else if (!reachedFrom(index, scope).nodes.has(patch.childId)) {
+    fail('closes on an entry its scope does not reach: ' + patch.childId);
+  }
+};
+
 const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   if (patch.op === 'bounds') return withBounds(node, patch.id, patch.min, patch.max);
   if (patch.op === 'default') return { ...node, '@_defaultSelectionEntryId': patch.entryId };
@@ -378,7 +444,7 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
       if (kept.length !== children.length) copy[wrapper] = { [item]: kept };
     });
     const missing = patch.childIds.filter((id) => !found.has(id));
-    if (missing.length > 0) throw new Error('gear fix: ' + patch.id + ' holds no entry ' + missing.join(', '));
+    if (missing.length > 0) throw new Error(patch.id + ' holds no entry ' + missing.join(', '));
     return copy;
   }
   if (patch.op === 'append') {
@@ -396,7 +462,7 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   }
   const cap = listOf(node, 'constraints', 'constraint').find((c) => attr(c, 'type') === 'max');
   const field = cap === undefined ? undefined : attr(cap, 'id');
-  if (field === undefined) throw new Error('gear fix: no maximum to close on ' + patch.id);
+  if (field === undefined) throw new Error(patch.id + ' has no maximum to close');
   const closing: XmlNode = {
     '@_type': 'set',
     '@_value': '0',
@@ -437,7 +503,11 @@ export const applyGearPatches = (
       .filter(({ patch }) => patch.id === id)
       .reduce((next, { patch, at }) => {
         used.add(gearFixKey(fix, 'patch', String(at)));
-        return patched(next, patch);
+        try {
+          return patched(next, patch);
+        } catch (error) {
+          throw new Error('gear fix: ' + fix.unit + ': ' + (error instanceof Error ? error.message : String(error)));
+        }
       }, node);
   const rewrite = (node: XmlNode): XmlNode => {
     const id = attr(node, 'id');
@@ -456,15 +526,22 @@ export const applyGearPatches = (
   const nextSheet = rewrite(sheet);
   // A shared node sits outside the datasheet's own tree: change it in a copy of the index.
   let byId: Map<string, IndexedNode> | undefined;
+  // Only one a link of this datasheet leads to: a change anywhere else would never be read.
   patches.forEach((patch) => {
     if (inline.has(patch.id)) return;
     const hit = index.byId.get(patch.id);
     if (hit === undefined) return;
+    const current = byId === undefined ? index : { ...index, byId };
+    if (!reachedFrom(current, nextSheet).linked.has(patch.id)) return;
     if (byId === undefined) byId = new Map(index.byId);
     byId.set(patch.id, { ...hit, node: apply(hit.node, patch.id) });
     inline.add(patch.id);
   });
-  return { index: byId === undefined ? index : { ...index, byId }, sheet: nextSheet };
+  const result = { index: byId === undefined ? index : { ...index, byId }, sheet: nextSheet };
+  patches.forEach((patch, at) => {
+    if (used.has(gearFixKey(fix, 'patch', String(at)))) checkPatch(result.index, result.sheet, fix, patch);
+  });
+  return result;
 };
 
 /**
@@ -494,7 +571,7 @@ export const applyGearRenames = (
     const { wargearGroups, wargearNames } = modelGroups[rename.modelGroupId];
     const carried = (wargearGroups ?? []).find((w) => (w.defaultOptionIds ?? []).includes(rename.optionId))?.replaces;
     if (carried?.length === 1 && wargearNames?.[carried[0]] !== undefined) wargearNames[carried[0]] = rename.name;
-    used.add(gearFixKey(fix, 'rename', rename.optionId));
+    used.add(gearFixKey(fix, 'rename', rename.modelGroupId + '/' + rename.optionId));
   });
 };
 
@@ -529,16 +606,17 @@ export const applyNotOffered = (
 export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<string>): string[] =>
   fixes.flatMap((fix) => {
     if (!used.has(fix.datasheetId)) return [fix.unit + ': datasheet ' + fix.datasheetId];
-    const expected: [string, string][] = [
-      ...(fix.patches ?? []).map((_, at): [string, string] => ['patch', String(at)]),
+    /** Kind, the id in the key, and the words for the message where they differ from it. */
+    const expected: [string, string, string?][] = [
+      ...(fix.patches ?? []).map((p, at): [string, string, string] => ['patch', String(at), at + ' on ' + p.id]),
       ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
       ...(fix.optional ?? []).map((id): [string, string] => ['optional', id]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
-      ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.optionId]),
+      ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.modelGroupId + '/' + r.optionId]),
       ...(fix.notOffered?.options ?? []).map((id): [string, string] => ['notOffered', id]),
       ...(fix.notOffered?.weapons ?? []).map((id): [string, string] => ['weapon', id]),
     ];
     return expected
       .filter(([kind, id]) => !used.has(gearFixKey(fix, kind, id)))
-      .map(([kind, id]) => fix.unit + ': ' + kind + ' ' + id);
+      .map(([kind, id, words]) => fix.unit + ': ' + kind + ' ' + (words ?? id));
   });

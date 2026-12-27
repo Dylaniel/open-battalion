@@ -602,12 +602,9 @@ export const buildWargear = (
   const noteFix = (kind: string, id: string): void => {
     if (fix !== undefined) diagnostics.gearFixes.add(gearFixKey(fix, kind, id));
   };
-  /** Whether the fix lists the entry (by its own id or its target's) as `optional`; a hit is noted. */
-  const isFixOptional = (entry: XmlNode): boolean => {
-    const id = (fix?.optional ?? []).find((listed) => listed === attr(entry, 'id') || listed === attr(entry, 'targetId'));
-    if (id !== undefined) noteFix('optional', id);
-    return id !== undefined;
-  };
+  /** The id by which the fix lists the entry (its own or its target's) as `optional`. */
+  const fixOptionalId = (entry: XmlNode): string | undefined =>
+    (fix?.optional ?? []).find((listed) => listed === attr(entry, 'id') || listed === attr(entry, 'targetId'));
   const options: WargearOption[] = [];
   const groups: WargearChoiceGroup[] = [];
   const usedOptionIds = new Set<string>();
@@ -1225,7 +1222,8 @@ export const buildWargear = (
     const id = attr(entry, 'id');
     const rawName = attr(entry, 'name');
     if (id === undefined || rawName === undefined) continue;
-    const isListed = directOptions.includes(id) || isFixOptional(entry);
+    const optionalId = fixOptionalId(entry);
+    const isListed = directOptions.includes(id) || optionalId !== undefined;
     const bakedBounds = bakeStaticBounds(entryNodesOf(index, entry), entryBoundsOf(index, entry), newDiagnostics(), '');
     const isCounter =
       bakedBounds.bounds.min !== undefined &&
@@ -1237,6 +1235,7 @@ export const buildWargear = (
     const override = optionNameOverrides.find((o) => o.entryId === id || o.entryId === attr(entry, 'targetId'));
     if (override !== undefined) diagnostics.optionNameOverrides.add(override.entryId);
     addAddition(entry, override === undefined ? rawName : override.name, 'Wargear');
+    if (optionalId !== undefined) noteFix('optional', optionalId);
     if (directOptions.includes(id)) diagnostics.directOptions.add(id);
   }
 
