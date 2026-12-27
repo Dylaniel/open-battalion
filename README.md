@@ -8,19 +8,19 @@ Everything runs in the browser: armies are saved to `localStorage`, and there is
 
 ```bash
 npm install
-npm run link:data   # optional: link local warhammerEditionData/10th/ for full faction data
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000). The UI is designed around a 390×844 phone shell.
+A clean clone runs wholly standalone using the committed prose-free 10th-edition dataset in `src/data/public/` (stats, points, composition/wargear rules, chapter overlays, and full ability name lists — zero verbatim GW rules prose). Then open [http://localhost:3000](http://localhost:3000). The UI is designed around a 390×844 phone shell.
 
 | Script | Does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build and server |
+| `npm run build` / `npm start` | Production build and server (binds `0.0.0.0`, honors `$PORT`) |
 | `npm run lint` | ESLint with Prettier (auto-fix) |
-| `npm run link:data` | Link local `warhammerEditionData/10th/` into gitignored `src/data/` and `raw-data/` |
-| `npm run parse:bsdata` | Regenerate unit data from BattleScribe catalogues (see `scripts/README.md`) |
+| `npm run export:public-data` | Export canonical prose-free JSON from the private `warhammerEditionData` library into `src/data/public/` |
+| `npm run link:data` | Optional: link local `warhammerEditionData/10th/` into gitignored `src/data/` and `raw-data/` (parser, `data-audit`, private-only tests) |
+| `npm run parse:bsdata` | Regenerate full verbatim unit data in the private library from BattleScribe catalogues (see `scripts/README.md`) |
 | `npm test` | Unit tests (Vitest) |
 | `npm run verify` | Every local check at once: type-check, lint, tests, doc checks, no-game-data (`-- --data` adds the data audit) |
 
@@ -38,7 +38,7 @@ Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3.
 | `src/editions/` | What differs between 10th and 11th edition: factions, faction files, totals, warnings. See its README |
 | `src/data/` | Faction unit data and detachments; read its README first |
 | `scripts/` | Data pipeline scripts |
-| `designs/` | Why the app is built the way it is, for parts that exist today (saved armies, wargear by model type) |
+| `designs/` | Why the app is built the way it is, for parts that exist today (saved armies, wargear by model type, Crucible characters, prose-free public data) |
 | `tasks/` | `tasks.md` (open work and decisions), a plan per large batch, `taskImplDesign/` (designs for work not built yet) and `TASKS_ARCHIVE.md` (completed work) |
 | `.agents/` | `AGENTS.md` (engineering rules for every agent), `ORCHESTRATOR.md` (the orchestrator's role and policy), `RUNBOOK.md` (running and testing the app), `TABLETOP_RULES.md` (10th edition domain rules) |
 | `.claude/` | Agent roles (`agents/`), procedures as skills (`skills/`), and rules for the files listed in each one's `paths:` (`rules/`). Claude Code reads these natively; `.agents/skills/` holds discovery stubs for Codex and Antigravity |
