@@ -71,6 +71,12 @@ describe('keyword and removed-ability lines', () => {
         abilities: [{ name: 'Leader', description: 'New text' }],
       })
     ).toBeNull();
+    expect(
+      formatRemovedAbilities({
+        removeAbilities: ['Leader', 'Old Rule'],
+        abilities: [{ name: 'Leader' }],
+      })
+    ).toBe('Removes: Old Rule.');
   });
 });
 
@@ -329,6 +335,16 @@ describe('getCrucibleSections', () => {
     ]);
     expect(sections[1].optionDetails['ab-1'].abilities).toEqual([
       { name: 'Test Ability', description: 'Invented.' },
+    ]);
+
+    // A pick of the public prose-free data names its rules without text.
+    unit.modelGroups![HERO].availableOptions[1].effect = {
+      abilities: [{ name: 'Bare Ability' }, { name: 'Timed Ability', phase: ['Fight'] }],
+    };
+    const prose = getCrucibleSections(unit, getUnitTypeView(unit), otherCounts);
+    expect(prose[1].optionDetails['ab-1'].abilities).toEqual([
+      { name: 'Bare Ability' },
+      { name: 'Timed Ability', phase: ['Fight'] },
     ]);
     const relicOpt = sections[2].groupView!.options.find((o) => o.id === 'mw-1');
     expect(relicOpt?.canAdd).toBe(false);

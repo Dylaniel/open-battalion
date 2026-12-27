@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { Army, DetachmentBonus, GamePhase, Unit } from '../types/army';
 import { getBattleModeRules, type BattleModeRule } from './battleModeRules';
+import { HERO, heroWith } from './testCrucibleUnit';
 
 // Every name and text here is invented.
 const unit = (name: string, extra: Partial<Unit> = {}): Unit => ({
@@ -118,17 +119,91 @@ describe('getBattleModeRules by phase', () => {
   it('shows a string ability as one with no phase', () => {
     const porters = unit('Porters', { abilities: ['Heavy Lifting'] });
     const [rule] = getBattleModeRules(army([porters]), 'Movement').noPhase;
-    expect(rule).toMatchObject({
-      ruleName: 'Heavy Lifting',
-      description: 'See datasheet for details.',
-      phases: [],
-    });
+    expect(rule).toMatchObject({ ruleName: 'Heavy Lifting', phases: [] });
+    expect('description' in rule).toBe(false);
   });
 
   it('shows nothing for a unit whose datasheet is missing', () => {
     const stub = unit('Lost Crew', { abilities: ['Old'], missingDatasheet: true });
     const result = getBattleModeRules(army([stub]), 'All');
     expect(result.forPhase).toEqual([]);
+  });
+});
+
+describe('getBattleModeRules with prose-free rules', () => {
+  const allText = (rules: BattleModeRule[]): string[] =>
+    rules.flatMap((rule) => (rule.description === undefined ? [] : [rule.description]));
+
+  it('puts a rule with a phase and no text in that phase only', () => {
+    const gunners = unit('Gunners', {
+      abilities: [{ name: 'Volley', phase: ['Shooting'] }, 'Steady'],
+    });
+    const shooting = getBattleModeRules(army([gunners]), 'Shooting');
+    expect(names(shooting.forPhase)).toEqual(['Volley']);
+    expect(names(shooting.noPhase)).toEqual(['Steady']);
+    const fight = getBattleModeRules(army([gunners]), 'Fight');
+    expect(fight.forPhase).toEqual([]);
+    expect(names(fight.noPhase)).toEqual(['Steady']);
+    expect(shooting.forPhase[0].phases).toEqual(['Shooting']);
+    expect('description' in shooting.forPhase[0]).toBe(false);
+  });
+
+  it('lists a rule with no phase and no text under every phase and "All"', () => {
+    const porters = unit('Porters', { abilities: [{ name: 'Carry' }, 'Haul'] });
+    for (const phase of ['Command', 'Movement', 'Shooting', 'Charge', 'Fight'] as const) {
+      expect(names(getBattleModeRules(army([porters]), phase).noPhase)).toEqual(['Carry', 'Haul']);
+    }
+    const all = getBattleModeRules(army([porters]), 'All');
+    expect(names(all.forPhase)).toEqual(['Carry', 'Haul']);
+    expect(all.noPhase).toEqual([]);
+  });
+
+  it('never makes up text for a bare string or a rule without any', () => {
+    const porters = unit('Porters', {
+      abilities: ['Haul', { name: 'Carry' }, { name: 'Blank', description: '  ' }],
+    });
+    const rules = getBattleModeRules(army([porters]), 'All').forPhase;
+    expect(allText(rules)).toEqual([]);
+    expect(JSON.stringify(rules)).not.toContain('See datasheet');
+  });
+
+  it('treats an explicit "Any" as no phase when there is no text', () => {
+    const any = ['Any'] as unknown as GamePhase[];
+    const clerks = unit('Clerks', { abilities: [{ name: 'Seal', phase: any }] });
+    const result = getBattleModeRules(army([clerks]), 'Shooting');
+    expect(result.forPhase).toEqual([]);
+    expect(names(result.noPhase)).toEqual(['Seal']);
+  });
+
+  it('still reads the text for an empty phase list', () => {
+    const cooks2 = unit('Stewards', {
+      abilities: [{ name: 'Ladle', description: 'In your Shooting phase, serve soup.', phase: [] }],
+    });
+    const result = getBattleModeRules(army([cooks2]), 'Shooting');
+    expect(names(result.forPhase)).toEqual(['Ladle']);
+    expect(result.forPhase[0].description).toBe('In your Shooting phase, serve soup.');
+  });
+
+  it('keeps the phase of a detachment bonus that has no text', () => {
+    const smiths = unit('Smiths', {
+      detachmentBonuses: [{ validationKeys: ['Bakers'], name: 'Anvil', phase: ['Fight'] }],
+    });
+    const fight = getBattleModeRules(army([smiths]), 'Fight');
+    expect(names(fight.forPhase)).toEqual(['Anvil']);
+    expect('description' in fight.forPhase[0]).toBe(false);
+    expect(getBattleModeRules(army([smiths]), 'Shooting').forPhase).toEqual([]);
+    expect(getBattleModeRules(army([smiths]), 'Shooting').noPhase).toEqual([]);
+  });
+
+  it('lists a [Crucible] pick ability with only a name and phase, once resolved', () => {
+    const hero = heroWith('sky');
+    hero.modelGroups![HERO].availableOptions.find((o) => o.id === 'sky')!.effect = {
+      abilities: [{ name: 'Swoop', phase: ['Charge'] }],
+    };
+    const result = getBattleModeRules(army([hero]), 'Charge');
+    expect(names(result.forPhase)).toEqual(['Swoop']);
+    expect(names(result.noPhase)).toEqual(['Leader', 'Born Here']);
+    expect('description' in result.forPhase[0]).toBe(false);
   });
 });
 

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import type { Unit } from '../types/army';
+import { abilityParts } from '../utils/abilityDisplay';
 import { getCrucibleSections } from '../utils/crucibleView';
 import type { CrucibleOptionDetail } from '../utils/crucibleView';
 import type { TypeView } from '../utils/typeWargear';
@@ -40,14 +41,20 @@ function OptionDetail({ detail }: { detail: CrucibleOptionDetail | undefined }) 
           {line}
         </p>
       ))}
-      {detail.abilities.map((ability, i) => (
-        <p
-          key={`${ability.name}-${i}`}
-          className="break-words text-of-muted dark:text-of-muted-dark"
-        >
-          <span className="font-semibold">{ability.name}:</span> {ability.description}
-        </p>
-      ))}
+      {detail.abilities.map((ability, i) => {
+        const { name, description } = abilityParts(ability);
+        return (
+          <p key={`${name}-${i}`} className="break-words text-of-muted dark:text-of-muted-dark">
+            {description === undefined ? (
+              <span className="font-semibold">{name}</span>
+            ) : (
+              <>
+                <span className="font-semibold">{name}:</span> {description}
+              </>
+            )}
+          </p>
+        );
+      })}
       {detail.blockedReason !== null && (
         <p className="font-medium text-of-warning-ink dark:text-of-warning-ink-dark">
           {detail.blockedReason}

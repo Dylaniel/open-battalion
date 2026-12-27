@@ -260,7 +260,7 @@ describe.runIf(HAS_REAL_DATA)(
         for (const unit of loadRealFactionSync(file.replace(/\.json$/, ''))) {
           for (const ability of unit.abilities) {
             abilityCount += 1;
-            const description = typeof ability === 'string' ? ability : ability.description;
+            const description = typeof ability === 'string' ? ability : (ability.description ?? '');
             const abilityName = typeof ability === 'string' ? ability : ability.name;
             const reading = readPhases(description);
             if (reading.phases.length > 0 && unguardedLasting.some((p) => p.test(description))) {
