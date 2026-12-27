@@ -1806,3 +1806,28 @@ describe('entryLink[type="selectionEntryGroup"] and branch group caps (task 21.2
     expect(modelBoundsAt(modelGroups['trooper-a'], { 'base-trooper': 15, sergeant: 2, 'trooper-a': 1, 'trooper-b': 1, 'trooper-c': 1 }).max).toBe(1);
   });
 });
+
+describe("compositionFor and BSData's defaultAmount (task 21.24)", () => {
+  const groups = ['boss', 'alpha', 'beta', 'gamma'].map((id) => ({ id }) as ModelGroup);
+  const model = (groupId: string, max: number, defaultAmount?: number): SquadNode => ({
+    kind: 'model',
+    groupId,
+    min: 0,
+    max,
+    sourceIds: [groupId],
+    ...(defaultAmount === undefined ? {} : { defaultAmount }),
+  });
+  const tree = (children: SquadNode[]): SquadTree => ({
+    children: [{ kind: 'group', id: 'squad', bounds: { min: 0, max: 4 }, sourceIds: [], branchModifiers: [], children }],
+  });
+
+  it('gives each kind the number it starts with before filling the rest', () => {
+    const squad = tree([model('alpha', 4, 2), model('beta', 4, 2), model('gamma', 4)]);
+    expect(compositionFor(groups, 4, squad)).toEqual({ boss: 0, alpha: 2, beta: 2, gamma: 0 });
+  });
+
+  it('never gives more than the unit size or the own maximum', () => {
+    const squad = tree([model('alpha', 1, 3), model('beta', 4, 2), model('gamma', 4)]);
+    expect(compositionFor(groups, 2, squad)).toEqual({ boss: 0, alpha: 1, beta: 1, gamma: 0 });
+  });
+});

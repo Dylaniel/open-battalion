@@ -283,6 +283,8 @@ export type DraftSquadNode =
       min: number;
       max: number;
       sourceIds: string[];
+      /** BSData's `defaultAmount`: how many of these a new unit starts with. */
+      defaultAmount?: number;
     }
   | {
       kind: 'group';
@@ -317,6 +319,7 @@ export type SquadNode =
       min: number;
       max: number;
       sourceIds: string[];
+      defaultAmount?: number;
     }
   | {
       kind: 'group';
@@ -392,7 +395,7 @@ interface DraftItemRef {
 }
 
 type TempNode =
-  | { kind: 'model'; itemRef: DraftItemRef; sourceIds: string[] }
+  | { kind: 'model'; itemRef: DraftItemRef; sourceIds: string[]; defaultAmount?: number }
   | { kind: 'group'; id: string; groupNode: XmlNode; bounds: Bounds; defaultChildId?: string; children: TempNode[] }
   | { kind: 'choice'; id: string; defaultBranchId?: string; branches: TempBranch[] };
 
@@ -1007,7 +1010,15 @@ export const collectSquadLayout = (
       target.kind === 'top'
         ? { kind: 'top', itemIndex }
         : { kind: 'branch', branchKey: target.branchKey, itemIndex };
-    return [{ kind: 'model', itemRef: ref, sourceIds: entrySourceIds(node, linkNode) }];
+    const amount = toNumber((linkNode === undefined ? undefined : attr(linkNode, 'defaultAmount')) ?? attr(node, 'defaultAmount'));
+    return [
+      {
+        kind: 'model',
+        itemRef: ref,
+        sourceIds: entrySourceIds(node, linkNode),
+        ...(amount === undefined ? {} : { defaultAmount: amount }),
+      },
+    ];
   };
 
   const rootNodes: TempNode[] = [];
@@ -1304,6 +1315,7 @@ export const collectSquadLayout = (
             min: b.min,
             max: b.max,
             sourceIds: n.sourceIds,
+            defaultAmount: n.defaultAmount,
           });
         } else if (n.itemRef.branchKey !== undefined) {
           const finalIdx = branchRefToFinal.get(n.itemRef.branchKey + '|' + String(n.itemRef.itemIndex));
@@ -1318,6 +1330,7 @@ export const collectSquadLayout = (
             min: b.min,
             max: b.max,
             sourceIds: n.sourceIds,
+            defaultAmount: n.defaultAmount,
           });
         }
       } else if (n.kind === 'group') {
@@ -1433,6 +1446,7 @@ export const bindSquadTree = (
           min,
           max: Math.max(min, max),
           sourceIds: n.sourceIds,
+          defaultAmount: n.defaultAmount,
         });
       } else if (n.kind === 'group') {
         const boundGroup: SquadNode = {
@@ -1482,6 +1496,7 @@ interface ResolvedNode {
   min: number;
   max: number;
   siblingCap?: { cap: number; siblingGroupIds: string[] };
+  defaultAmount?: number;
   children: ResolvedNode[];
 }
 
@@ -1531,6 +1546,7 @@ const resolveScenarioNode = (
         sourceIds: n.sourceIds,
         min: n.min,
         max: n.max,
+        defaultAmount: n.defaultAmount,
         children: [],
       });
     } else if (n.kind === 'group') {
@@ -2011,6 +2027,15 @@ const allocateResolvedNode = (
     void siblingCapUsed;
     return capMax;
   };
+
+  // Each kind of model first gets the number it starts with (`defaultAmount`).
+  children.forEach((child, idx) => {
+    const wanted = (child.defaultAmount ?? 0) - alloc[idx];
+    if (wanted <= 0 || remaining <= 0) return;
+    const take = Math.min(wanted, remaining, Math.max(0, effectiveMaxForChild(idx) - alloc[idx]));
+    alloc[idx] += take;
+    remaining -= take;
+  });
 
   if (remaining > 0) {
     const order = children
