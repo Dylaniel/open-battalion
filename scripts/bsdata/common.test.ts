@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { attr, newDiagnostics, profilesOf, MELEE_PROFILE, RANGED_PROFILE } from './common';
+import { attr, newDiagnostics, profilesOf, walkSubtree, MELEE_PROFILE, RANGED_PROFILE } from './common';
 import type { IndexedNode, SourceIndex, XmlNode } from './common';
 import { collectWeapons } from './weapons';
 
@@ -161,5 +161,31 @@ describe('weapons held in an infoGroup', () => {
     });
     const weapons = collectWeapons(indexOf([]), sheet, newDiagnostics());
     expect(weapons.map((w) => w.name)).toEqual(['Test gun - low', 'Test gun - high']);
+  });
+});
+
+describe('walkSubtree and what is written on an entryLink (task 21.24)', () => {
+  const target: XmlNode = { '@_id': 't', '@_name': 'Test shield' };
+  const root = (link: XmlNode): XmlNode => ({ '@_id': 'r', '@_name': 'Root', ...many('entryLinks', 'entryLink', [link]) });
+  const linkNode: XmlNode = {
+    '@_id': 'l',
+    '@_name': 'Test shield',
+    '@_targetId': 't',
+    ...many('selectionEntryGroups', 'selectionEntryGroup', [{ '@_id': 'g', '@_name': 'Ranged' }]),
+    ...many('selectionEntries', 'selectionEntry', [{ '@_id': 'e', '@_name': 'Test flamer' }]),
+  };
+  const walked = (maxDepth: number): string[] => {
+    const seen: string[] = [];
+    walkSubtree(indexOf([target]), root(linkNode), newDiagnostics(), maxDepth, (node) => seen.push(String(node['@_id'])));
+    return seen.sort();
+  };
+
+  it('visits the groups and entries written on a link, beside the link target', () => {
+    expect(walked(4)).toEqual(['e', 'g', 'r', 't']);
+  });
+
+  it('counts them one level below the target, within the depth limit', () => {
+    expect(walked(1)).toEqual(['r', 't']);
+    expect(walked(0)).toEqual(['r']);
   });
 });
