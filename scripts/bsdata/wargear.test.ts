@@ -2136,3 +2136,40 @@ describe('buildWargear: a default id of another entry is not carried (task 21.24
     expect(result.equipped).toEqual(['test-blade']);
   });
 });
+
+describe('buildWargear: copies of a mandatory item (task 21.24)', () => {
+  const shared = sharedWeapons([['g', 'Test gun']]);
+  const two = (inner = ''): string =>
+    modelOf('', '<entryLinks>' + link('lg', 'Test gun', 'g', limits(2, 2) + inner) + '</entryLinks>');
+
+  it('counts a minimum of 2 or more', () => {
+    const { result } = build(shared + two(), 'm');
+    expect(result.equipped).toEqual(['test-gun']);
+    expect(result.counts).toEqual({ 'test-gun': 2 });
+  });
+
+  it('counts nothing where a condition can change the minimum', () => {
+    const conditional =
+      '<modifiers><modifier type="set" field="c-min2" value="1"><conditions>' +
+      '<condition type="atLeast" value="1" field="selections" scope="unit" childId="x"/>' +
+      '</conditions></modifier></modifiers>';
+    expect(build(shared + two(conditional), 'm').result.counts).toEqual({});
+  });
+
+  it('takes the minimum an unconditional modifier leaves', () => {
+    const set = '<modifiers><modifier type="set" field="c-min2" value="3"/></modifiers>';
+    expect(build(shared + two(set), 'm').result.counts).toEqual({ 'test-gun': 3 });
+  });
+
+  it('gives no count to an item a choice group replaces', () => {
+    const { result } = build(
+      shared +
+        sharedWeapons([['b', 'Test blade']]) +
+        modelOf(
+          pickGroup('pg', 'Arms', limits(1, 1), link('pa', 'Test gun', 'g', limits(2, 2)) + link('pb', 'Test blade', 'b'), 'pa')
+        ),
+      'm'
+    );
+    expect(result.counts).toEqual({});
+  });
+});

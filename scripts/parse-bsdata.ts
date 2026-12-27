@@ -331,7 +331,7 @@ const buildUnit = (
             undefined,
             sheet
           )
-        : { options: [], equipped: [], groups: [], names: {}, followed: [], baked: [], sources: { options: {}, groups: {} } };
+        : { options: [], equipped: [], groups: [], names: {}, counts: {}, followed: [], baked: [], sources: { options: {}, groups: {} } };
     const group: ModelGroup = {
       id,
       name: groupName,
@@ -344,6 +344,7 @@ const buildUnit = (
     };
     if (wargear.groups.length > 0) group.wargearGroups = wargear.groups;
     if (wargear.equipped.length > 0) group.wargearNames = wargear.names;
+    if (Object.keys(wargear.counts).length > 0) group.equippedCounts = wargear.counts;
     modelGroups[id] = group;
     orderedGroups.push(group);
     const limitInput: LimitModelInput = { group, node: entry.node, wrapperId: entry.wrapperId, wrapperPath: entry.wrapperPath, build: wargear };

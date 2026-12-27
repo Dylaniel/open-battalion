@@ -409,6 +409,8 @@ export interface WargearBuild {
   groups: WargearChoiceGroup[];
   equipped: string[];
   names: Record<string, string>;
+  /** Copies per model of an equipped id (`ModelGroup.equippedCounts`), only where 2 or more. */
+  counts: Record<string, number>;
   /** Source nodes by emitted option id and by emitted group id. */
   sources: { options: Record<string, WargearSource>; groups: Record<string, WargearSource> };
   /** Unconditional modifiers already applied to group bounds (`bakeStaticBounds`); the limits step skips them. */
@@ -463,6 +465,28 @@ const defaultEntryName = (index: SourceIndex, group: XmlNode): string | undefine
   if (defaultId === undefined) return undefined;
   const target = resolve(index, defaultId);
   return target === undefined ? undefined : attr(target, 'name');
+};
+
+/**
+ * Copies of a mandatory item each model carries: its minimum after the unconditional modifiers
+ * (a link's own wins over its target's), or 1 where a condition can change that minimum.
+ */
+const copiesOf = (index: SourceIndex, entry: XmlNode): number => {
+  const nodes = entryNodesOf(index, entry);
+  const baked = bakeStaticBounds(nodes, entryBoundsOf(index, entry), newDiagnostics(), '');
+  const min = baked.bounds.min ?? 0;
+  if (min < 2) return 1;
+  const minIds = new Set(
+    nodes.flatMap((node) =>
+      listOf(node, 'constraints', 'constraint')
+        .filter((c) => attr(c, 'type') === 'min')
+        .map((c) => attr(c, 'id'))
+    )
+  );
+  const conditional = nodes
+    .flatMap(modifiersOf)
+    .some((mod) => minIds.has(attr(mod, 'field')) && baked.baked.indexOf(mod) === -1);
+  return conditional ? 1 : min;
 };
 
 /**
@@ -545,12 +569,16 @@ export const buildWargear = (
 
   const equipped: string[] = [];
   const names: Record<string, string> = {};
-  const add = (name: string): void => {
+  const counts: Record<string, number> = {};
+  const add = (name: string, copies = 1): void => {
     const id = slug(name);
+    if (copies > 1) counts[id] = Math.max(counts[id] ?? 1, copies);
     if (equipped.indexOf(id) !== -1) return;
     equipped.push(id);
     names[id] = name;
   };
+  /** Per fixed choice of a starting loadout entry that a model carries two or more of: its copies. */
+  const tableCounts = new Map<string, number>();
 
   /** Applies a detected per-N rule to a group, or records why it could not be used. */
   const applyPerModels = (
@@ -867,7 +895,16 @@ export const buildWargear = (
     const fixedNames: string[] = [];
     if (loadout !== undefined) {
       const fixed = choicesNamed(loadout, loadout.fixedIds || [], choices.map((c) => c.refIds));
-      fixed.sort((a, b) => b - a).forEach((i) => fixedNames.push(...choices.splice(i, 1).map((c) => c.name)));
+      fixed
+        .sort((a, b) => b - a)
+        .forEach((i) =>
+          fixedNames.push(
+            ...choices.splice(i, 1).map((c) => {
+              if ((c.bounds.min ?? 0) > 1) tableCounts.set(c.name, c.bounds.min as number);
+              return c.name;
+            })
+          )
+        );
       if (refIndex !== undefined) tableNames.set(refIndex, fixedNames.slice());
     }
     unitMaxOf(index, group, diagnostics, 'group', unitId);
@@ -1133,7 +1170,7 @@ export const buildWargear = (
           continue;
         }
       }
-      add(name);
+      add(name, copiesOf(index, link));
     }
   };
   /** Inline entries that must be taken at least once and carry a weapon profile. */
@@ -1144,7 +1181,7 @@ export const buildWargear = (
       if (name === undefined || META_SUBTREES.indexOf(name) !== -1) continue;
       const bounds = selectionBounds(entries[i]);
       if (bounds.min === undefined || bounds.min < 1) continue;
-      if (hasWeaponProfile(index, entries[i])) add(name);
+      if (hasWeaponProfile(index, entries[i])) add(name, copiesOf(index, entries[i]));
     }
   };
   /**
@@ -1188,7 +1225,7 @@ export const buildWargear = (
       for (let i = 0; i < entries.length; i += 1) {
         const name = attr(entries[i], 'name');
         if (name === undefined || META_SUBTREES.indexOf(name) !== -1) continue;
-        if (classifyContainerEntry(index, entries[i]) === 'equipped') add(name);
+        if (classifyContainerEntry(index, entries[i]) === 'equipped') add(name, copiesOf(index, entries[i]));
       }
     } else {
       // A group with its own max is a pick-one choice: only its links that are
@@ -1205,7 +1242,7 @@ export const buildWargear = (
     ) {
       add(defaultName);
     }
-    (tableNames.get(g) || []).forEach(add);
+    (tableNames.get(g) || []).forEach((name) => add(name, tableCounts.get(name)));
     const byName = nameDefaults.get(g);
     if (byName !== undefined) add(byName);
     const byAmount = amountDefaults.get(g);
@@ -1240,7 +1277,9 @@ export const buildWargear = (
     followed.push({ entry: ref.listed, link: ref.via, ...(emitted === undefined ? {} : { groupId: emitted.id }) });
   });
 
-  return { options, groups, equipped, names, sources, baked, followed };
+  // A replaced id is carried by its group's default option, not as fixed gear.
+  groups.forEach((group) => (group.replaces ?? []).forEach((id) => delete counts[id]));
+  return { options, groups, equipped, names, counts, sources, baked, followed };
 };
 
 export interface UnitWargearContext {
