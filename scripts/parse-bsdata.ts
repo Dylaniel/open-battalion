@@ -95,6 +95,13 @@ import {
   readCostModifiers,
   sharedMaxLimits,
 } from './bsdata/modelEntries';
+import {
+  applyGearPatches,
+  applyGearRenames,
+  GEAR_FIXES,
+  openLockedWhereClosed,
+  unusedGearFixes,
+} from './bsdata/gearFixes';
 import { assignModelTypes, MODEL_TYPE_OVERRIDES, unusedModelTypeOverrides } from './bsdata/modelTypes';
 import type { ModelProfile } from './bsdata/modelTypes';
 import { loadSchemaCheck } from './bsdata/schema';
@@ -273,7 +280,7 @@ const modelProfileOf = (profile: XmlNode): ModelProfile => {
 };
 
 const buildUnit = (
-  index: SourceIndex,
+  source: SourceIndex,
   datasheet: XmlNode,
   faction: string,
   catalogueId: string,
@@ -289,7 +296,13 @@ const buildUnit = (
 
   // What the unit's models, gear and points are read from. Abilities are read from the whole
   // datasheet: an entry left out as a model can still hold one of the unit's abilities.
-  const sheet = withoutExcludedModels(datasheet, diagnostics.excludedModels);
+  const gearFix = GEAR_FIXES.find((fix) => fix.datasheetId === attr(datasheet, 'id'));
+  const { index, sheet } = applyGearPatches(
+    source,
+    withoutExcludedModels(datasheet, diagnostics.excludedModels),
+    gearFix,
+    diagnostics.gearFixes
+  );
   const squadLayout = collectSquadLayout(index, sheet, diagnostics);
   const modelEntries = squadLayout.entries;
   const usedGroupIds = new Set<string>();
@@ -331,7 +344,7 @@ const buildUnit = (
             undefined,
             sheet
           )
-        : { options: [], equipped: [], groups: [], names: {}, counts: {}, followed: [], baked: [], sources: { options: {}, groups: {} } };
+        : { options: [], equipped: [], groups: [], names: {}, counts: {}, locked: [], followed: [], baked: [], sources: { options: {}, groups: {} } };
     const group: ModelGroup = {
       id,
       name: groupName,
@@ -364,6 +377,9 @@ const buildUnit = (
   if (crucible === undefined) {
     attachLimits(index, sheet, { name, faction }, limitInputs, diagnostics, squadLayout.branchUpgradeMins, unitWargear);
   }
+  limitInputs.forEach(({ group, build }) =>
+    (group.wargearGroups ?? []).filter((g) => build.locked.includes(g.id)).forEach(openLockedWhereClosed)
+  );
   attachSharedUnitCaps(cappedModels, attr(datasheet, 'id'));
   const optionPoints = crucible === undefined ? optionPointsOf(limitInputs, faction + ' / ' + name, unitWargear) : undefined;
 
@@ -532,6 +548,7 @@ const buildUnit = (
   if (unitWargear !== undefined && unitWargear.groups.length > 0) unit.unitWargearGroups = unitWargear.groups;
   if (unitWargear !== undefined && unitWargear.options.length > 0) unit.unitWargearOptions = unitWargear.options;
   if (crucible !== undefined) unit.crucible = true;
+  applyGearRenames(unit.modelGroups ?? {}, gearFix, diagnostics.gearFixes);
   markInPlayOnly(unit, datasheetId);
   return unit;
 };
@@ -1117,6 +1134,13 @@ const run = (): void => {
   if (unusedOverrides.length > 0) {
     console.error('Model type overrides that match no datasheet (nothing written):');
     unusedOverrides.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedFixes = unusedGearFixes(GEAR_FIXES, diagnostics.gearFixes);
+  if (unusedFixes.length > 0) {
+    console.error('Gear fixes that match nothing (nothing written):');
+    unusedFixes.forEach((what) => console.error('  - ' + what));
     process.exitCode = 1;
     return;
   }

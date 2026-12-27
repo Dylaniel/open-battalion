@@ -8,6 +8,8 @@ import type { LimitModifier, ModelGroup, WargearChoiceGroup, WargearOption } fro
 import { holdsModels, isEnhancementGroup, pathStepOf } from './abilities';
 import { hiddenState } from './hidden';
 import type { Forces, PathStep } from './hidden';
+import { GEAR_FIXES, gearFixKey } from './gearFixes';
+import type { GearFix } from './gearFixes';
 import { bakeStaticBounds } from './limits';
 import {
   META_SUBTREES,
@@ -411,6 +413,8 @@ export interface WargearBuild {
   names: Record<string, string>;
   /** Copies per model of an equipped id (`ModelGroup.equippedCounts`), only where 2 or more. */
   counts: Record<string, number>;
+  /** Ids of the groups a gear fix locked (`gearFixes.ts`). */
+  locked: string[];
   /** Source nodes by emitted option id and by emitted group id. */
   sources: { options: Record<string, WargearSource>; groups: Record<string, WargearSource> };
   /** Unconditional modifiers already applied to group bounds (`bakeStaticBounds`); the limits step skips them. */
@@ -585,8 +589,19 @@ export const buildWargear = (
   unitNode?: XmlNode,
   unitWeaponOptions: readonly UnitWeaponOption[] = UNIT_WEAPON_OPTIONS,
   addedGroupOptions: readonly AddedGroupOption[] = ADDED_GROUP_OPTIONS,
-  optionNameOverrides: readonly OptionNameOverride[] = OPTION_NAME_OVERRIDES
+  optionNameOverrides: readonly OptionNameOverride[] = OPTION_NAME_OVERRIDES,
+  gearFixes: readonly GearFix[] = GEAR_FIXES
 ): WargearBuild => {
+  const fix = gearFixes.find((entry) => entry.datasheetId === unitId);
+  const noteFix = (kind: string, id: string): void => {
+    if (fix !== undefined) diagnostics.gearFixes.add(gearFixKey(fix, kind, id));
+  };
+  /** Whether the fix lists the entry (by its own id or its target's) under `kind`; a hit is noted. */
+  const fixLists = (kind: 'notCarried' | 'optional', entry: XmlNode): boolean => {
+    const id = (fix?.[kind] ?? []).find((listed) => listed === attr(entry, 'id') || listed === attr(entry, 'targetId'));
+    if (id !== undefined) noteFix(kind, id);
+    return id !== undefined;
+  };
   const options: WargearOption[] = [];
   const groups: WargearChoiceGroup[] = [];
   const usedOptionIds = new Set<string>();
@@ -1182,7 +1197,7 @@ export const buildWargear = (
     const id = attr(entry, 'id');
     const rawName = attr(entry, 'name');
     if (id === undefined || rawName === undefined) continue;
-    const isListed = directOptions.includes(id);
+    const isListed = directOptions.includes(id) || fixLists('optional', entry);
     const bakedBounds = bakeStaticBounds(entryNodesOf(index, entry), entryBoundsOf(index, entry), newDiagnostics(), '');
     const isCounter =
       bakedBounds.bounds.min !== undefined &&
@@ -1194,7 +1209,7 @@ export const buildWargear = (
     const override = optionNameOverrides.find((o) => o.entryId === id || o.entryId === attr(entry, 'targetId'));
     if (override !== undefined) diagnostics.optionNameOverrides.add(override.entryId);
     addAddition(entry, override === undefined ? rawName : override.name, 'Wargear');
-    if (isListed) diagnostics.directOptions.add(id);
+    if (directOptions.includes(id)) diagnostics.directOptions.add(id);
   }
 
   // Unit-level optional weapons placed directly on the datasheet (`UNIT_WEAPON_OPTIONS`).
@@ -1246,6 +1261,7 @@ export const buildWargear = (
       const own = selectionBounds(link);
       const min = own.min !== undefined ? own.min : selectionBounds(target).min;
       if (min === undefined || min < 1) continue;
+      if (fixLists('notCarried', link)) continue;
       if (ref !== undefined) {
         const nodes = entryNodesOf(index, link);
         const cancelled = bakeStaticBounds(nodes, entryBoundsOf(index, link), newDiagnostics(), name).bounds.min;
@@ -1313,7 +1329,7 @@ export const buildWargear = (
       for (let i = 0; i < entries.length; i += 1) {
         const name = attr(entries[i], 'name');
         if (name === undefined || META_SUBTREES.indexOf(name) !== -1) continue;
-        if (classifyContainerEntry(index, entries[i]) !== 'equipped') continue;
+        if (classifyContainerEntry(index, entries[i]) !== 'equipped' || fixLists('notCarried', entries[i])) continue;
         add(name, copiesOf(index, entries[i]));
         addNestedGear(entries[i]);
       }
@@ -1369,7 +1385,26 @@ export const buildWargear = (
 
   // A replaced id is carried by its group's default option, not as fixed gear.
   groups.forEach((group) => (group.replaces ?? []).forEach((id) => delete counts[id]));
-  return { options, groups, equipped, names, counts, sources, baked, followed };
+  for (const carried of fix?.carried ?? []) {
+    if (carried.modelId !== attr(modelNode, 'id')) continue;
+    carried.items.forEach((item) => add(item));
+    noteFix('carried', carried.modelId);
+  }
+  // A locked item's group takes it: one of it, always, and it is what the model starts with.
+  const locked: string[] = [];
+  for (const id of fix?.locked ?? []) {
+    for (const group of groups) {
+      const own = options.filter((o) => o.groupId === group.id);
+      if (own.length !== 1 || !sources.options[own[0].id]?.refIds.includes(id)) continue;
+      group.min = 1;
+      group.defaultOptionIds = [own[0].id];
+      group.replaces = [slug(own[0].name ?? own[0].id)];
+      add(own[0].name ?? own[0].id);
+      locked.push(group.id);
+      noteFix('locked', id);
+    }
+  }
+  return { options, groups, equipped, names, counts, locked, sources, baked, followed };
 };
 
 export interface UnitWargearContext {

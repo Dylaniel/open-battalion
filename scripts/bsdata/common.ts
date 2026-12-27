@@ -203,6 +203,8 @@ export interface RunDiagnostics {
   startingLoadouts: Map<StartingLoadout, string[]>;
   /** Ids of the datasheets parsed into a unit, to catch a model type override that matches none. */
   datasheetIds: Set<string>;
+  /** Datasheets and ids of `gearFixes.ts` the run has applied. */
+  gearFixes: Set<string>;
   /** Ids of the listed model entries a datasheet held and was built without (`excludedModels.ts`). */
   excludedModels: Set<string>;
   /** Ids of the listed `upgrade` datasheets a catalogue reached (`datasheets.ts`). */
@@ -284,6 +286,7 @@ export const newDiagnostics = (): RunDiagnostics => ({
   carriedItemDefaults: [],
   startingLoadouts: new Map<StartingLoadout, string[]>(),
   datasheetIds: new Set<string>(),
+  gearFixes: new Set<string>(),
   excludedModels: new Set<string>(),
   upgradeDatasheets: new Set<string>(),
   directOptions: new Set<string>(),

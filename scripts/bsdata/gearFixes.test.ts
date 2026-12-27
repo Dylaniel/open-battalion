@@ -1,0 +1,214 @@
+import { describe, expect, it } from 'vitest';
+
+import type { ModelGroup, WargearChoiceGroup } from '../../src/types/army';
+import { attr, listOf, newDiagnostics } from './common';
+import type { IndexedNode, SourceIndex, XmlNode } from './common';
+import {
+  applyGearPatches,
+  applyGearRenames,
+  GEAR_FIXES,
+  gearFixKey,
+  openLockedWhereClosed,
+  unusedGearFixes,
+} from './gearFixes';
+import type { GearFix } from './gearFixes';
+import { buildWargear } from './wargear';
+
+/* Invented data in BSData's shape. */
+
+const many = (wrapper: string, item: string, list: XmlNode[]): XmlNode => ({ [wrapper]: { [item]: list } });
+
+const limit = (type: 'min' | 'max', value: number, id = 'c-' + type): XmlNode => ({
+  '@_id': id,
+  '@_type': type,
+  '@_value': String(value),
+  '@_field': 'selections',
+  '@_scope': 'parent',
+});
+
+const gun = (id: string, name: string, constraints: XmlNode[] = []): XmlNode => ({
+  '@_id': id,
+  '@_name': name,
+  '@_type': 'upgrade',
+  ...many('constraints', 'constraint', constraints),
+  ...many('profiles', 'profile', [{ '@_id': 'p-' + id, '@_name': name, '@_typeName': 'Ranged Weapons' }]),
+});
+
+const linkTo = (id: string, name: string, targetId: string, constraints: XmlNode[] = []): XmlNode => ({
+  '@_id': id,
+  '@_name': name,
+  '@_type': 'selectionEntry',
+  '@_targetId': targetId,
+  ...many('constraints', 'constraint', constraints),
+});
+
+const indexOf = (nodes: XmlNode[]): SourceIndex => ({
+  byId: new Map<string, IndexedNode>(nodes.map((node) => [String(node['@_id']), { node, file: 'x' }])),
+  catalogues: new Map(),
+  ptsTypeId: 'pts',
+});
+
+const fixOf = (rest: Partial<GearFix>): GearFix => ({ datasheetId: 'sheet', unit: 'Test unit', why: 'test', ...rest });
+
+const constraintsOn = (node: XmlNode): [string | undefined, string | undefined][] =>
+  listOf(node, 'constraints', 'constraint').map((c) => [attr(c, 'type'), attr(c, 'value')]);
+
+describe('applyGearPatches', () => {
+  const group: XmlNode = {
+    '@_id': 'g',
+    '@_name': 'Group',
+    ...many('constraints', 'constraint', [limit('max', 1)]),
+    ...many('modifiers', 'modifier', [{ '@_type': 'set', '@_field': 'c-max', '@_value': '0' }]),
+  };
+  const shared: XmlNode = { '@_id': 'lib', '@_name': 'Library', ...many('constraints', 'constraint', [limit('max', 1)]) };
+  const sheet: XmlNode = { '@_id': 'sheet', ...many('selectionEntryGroups', 'selectionEntryGroup', [group]) };
+  const patchedGroup = (node: XmlNode): XmlNode => listOf(node, 'selectionEntryGroups', 'selectionEntryGroup')[0];
+
+  it('changes a node of the datasheet in a copy, leaving the source untouched', () => {
+    const used = new Set<string>();
+    const fix = fixOf({
+      patches: [
+        { id: 'g', op: 'bounds', min: 2, max: 2 },
+        { id: 'g', op: 'default', entryId: 'e' },
+      ],
+    });
+    const out = applyGearPatches(indexOf([]), sheet, fix, used);
+    expect(constraintsOn(patchedGroup(out.sheet))).toEqual([
+      ['max', '2'],
+      ['min', '2'],
+    ]);
+    expect(attr(patchedGroup(out.sheet), 'defaultSelectionEntryId')).toBe('e');
+    expect(constraintsOn(group)).toEqual([['max', '1']]);
+    expect(unusedGearFixes([fix], used)).toEqual([]);
+  });
+
+  it('drops the modifiers, appends links and groups, and closes a node while an entry is taken', () => {
+    const fix = fixOf({
+      patches: [
+        { id: 'g', op: 'dropModifiers' },
+        { id: 'g', op: 'append', links: [linkTo('l', 'Test gun', 't')], groups: [{ '@_id': 'n' }] },
+        { id: 'g', op: 'closedWhile', childId: 'trade', scope: 'sheet' },
+      ],
+    });
+    const node = patchedGroup(applyGearPatches(indexOf([]), sheet, fix, new Set()).sheet);
+    const modifiers = listOf(node, 'modifiers', 'modifier');
+    expect(modifiers).toHaveLength(1);
+    expect(attr(modifiers[0], 'field')).toBe('c-max');
+    expect(listOf(modifiers[0], 'conditions', 'condition').map((c) => attr(c, 'childId'))).toEqual(['trade']);
+    expect(listOf(node, 'entryLinks', 'entryLink')).toHaveLength(1);
+    expect(listOf(node, 'selectionEntryGroups', 'selectionEntryGroup')).toHaveLength(1);
+  });
+
+  it('changes a shared node for this datasheet only', () => {
+    const index = indexOf([shared]);
+    const out = applyGearPatches(index, sheet, fixOf({ patches: [{ id: 'lib', op: 'bounds', max: 2 }] }), new Set());
+    expect(constraintsOn(out.index.byId.get('lib')!.node)).toEqual([['max', '2']]);
+    expect(constraintsOn(index.byId.get('lib')!.node)).toEqual([['max', '1']]);
+  });
+
+  it('reports a patch, an id and a datasheet the run never found', () => {
+    const fix = fixOf({ patches: [{ id: 'gone', op: 'dropModifiers' }], locked: ['stale'] });
+    const used = new Set<string>();
+    applyGearPatches(indexOf([]), sheet, fix, used);
+    expect(unusedGearFixes([fix], used)).toEqual(['Test unit: patch 0', 'Test unit: locked stale']);
+    expect(unusedGearFixes([fix], new Set())).toEqual(['Test unit: datasheet sheet']);
+  });
+});
+
+describe('gear fixes read by buildWargear', () => {
+  const shared = [gun('pistol', 'Test pistol'), gun('claw', 'Test claws', [limit('max', 1)]), gun('bolter', 'Test bolter', [limit('max', 1)])];
+  const model: XmlNode = {
+    '@_id': 'm',
+    '@_name': 'Model',
+    '@_type': 'model',
+    ...many('entryLinks', 'entryLink', [
+      linkTo('lp', 'Test pistol', 'pistol', [limit('min', 1), limit('max', 1)]),
+      linkTo('lc', 'Test claws', 'claw', [limit('max', 1)]),
+      linkTo('lb', 'Test bolter', 'bolter', [limit('max', 1)]),
+    ]),
+  };
+  const run = (fix: GearFix) => {
+    const diagnostics = newDiagnostics();
+    const result = buildWargear(
+      indexOf(shared),
+      model,
+      diagnostics,
+      'Test unit',
+      'sheet',
+      [],
+      [],
+      [],
+      undefined,
+      [],
+      [],
+      [],
+      [fix]
+    );
+    return { result, used: diagnostics.gearFixes };
+  };
+
+  it('adds carried items to the named model and drops the ones print does not give it', () => {
+    const fix = fixOf({ carried: [{ modelId: 'm', items: ['Test hull'] }], notCarried: ['lp'] });
+    const { result, used } = run(fix);
+    expect(result.equipped).toEqual(['test-hull']);
+    expect(used).toContain(gearFixKey(fix, 'carried', 'm'));
+    expect(used).toContain(gearFixKey(fix, 'notCarried', 'lp'));
+  });
+
+  it('offers an optional item as a choice of one', () => {
+    const { result } = run(fixOf({ optional: ['lc'] }));
+    expect(result.options.map((o) => o.name)).toEqual(['Test claws']);
+    expect(result.equipped).toEqual(['test-pistol']);
+  });
+
+  it('locks a choice of one: a minimum of 1, taken and carried', () => {
+    const { result, used } = run(fixOf({ optional: ['lc'], locked: ['lc'] }));
+    expect(result.groups[0]).toMatchObject({ min: 1, max: 1, defaultOptionIds: ['test-claws'], replaces: ['test-claws'] });
+    expect(result.equipped).toContain('test-claws');
+    expect(result.locked).toEqual([result.groups[0].id]);
+    expect(used).toContain('sheet/locked/lc');
+  });
+
+  it('leaves another datasheet alone', () => {
+    const { result } = run(fixOf({ datasheetId: 'other', notCarried: ['lp'] }));
+    expect(result.equipped).toEqual(['test-pistol']);
+  });
+});
+
+describe('what a fix does to built groups', () => {
+  it('takes the minimum off a locked group wherever its cap is 0', () => {
+    const when = { count: { kind: 'option' as const, refs: [] }, op: 'atLeast' as const, value: 1 };
+    const group: WargearChoiceGroup = {
+      id: 'g',
+      name: 'G',
+      min: 1,
+      max: 1,
+      defaultOptionIds: [],
+      limitModifiers: [{ field: 'max', op: 'set', value: 0, when }],
+    };
+    openLockedWhereClosed(group);
+    expect(group.limitModifiers).toEqual([
+      { field: 'max', op: 'set', value: 0, when },
+      { field: 'min', op: 'set', value: 0, when },
+    ]);
+  });
+
+  it('renames an option and keeps its id', () => {
+    const fix = fixOf({ renames: [{ modelGroupId: 'm', optionId: 'w-a', name: 'A & B' }] });
+    const groups = {
+      m: { availableOptions: [{ id: 'w-a', name: 'A', description: 'W: A', exclusiveWith: [] }] },
+    } as unknown as Record<string, ModelGroup>;
+    const used = new Set<string>(['sheet']);
+    applyGearRenames(groups, fix, used);
+    expect(groups.m.availableOptions[0]).toMatchObject({ id: 'w-a', name: 'A & B', description: 'W: A & B' });
+    expect(unusedGearFixes([fix], used)).toEqual([]);
+  });
+});
+
+describe('the table', () => {
+  it('has one entry per datasheet, each saying why', () => {
+    const ids = GEAR_FIXES.map((fix) => fix.datasheetId);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(GEAR_FIXES.filter((fix) => fix.why === '' || fix.unit === '')).toEqual([]);
+  });
+});

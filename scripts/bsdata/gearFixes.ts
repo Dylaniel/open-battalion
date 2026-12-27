@@ -1,0 +1,392 @@
+/**
+ * Hand fixes to a datasheet's gear where BSData differs from print and no parser rule can tell
+ * (task 21.24). Keyed by the datasheet's BSData id; each entry says why. Every id and name below
+ * must still be found, or the parse fails (`unusedGearFixes`).
+ *
+ * `patches` change the datasheet's own BSData nodes before anything reads them; a shared node is
+ * changed for that datasheet only. The other fields are read by `buildWargear` and `buildUnit`.
+ */
+import type { ModelGroup, WargearChoiceGroup, WargearOption } from '../../src/types/army';
+import { attr, isNode, listOf } from './common';
+import type { IndexedNode, SourceIndex, XmlNode } from './common';
+
+export type NodePatch = { id: string } & (
+  | /** The node's `selections` minimum and maximum in its parent. */ {
+      op: 'bounds';
+      min?: number;
+      max?: number;
+    }
+  | /** The model or choice a group starts with. */ { op: 'default'; entryId: string }
+  | /** The node allows none while the named entry is taken (`scope`: the datasheet's id). */ {
+      op: 'closedWhile';
+      childId: string;
+      scope: string;
+    }
+  | /** The node's modifiers are wrong as a whole. */ { op: 'dropModifiers' }
+  | /** Links and groups BSData leaves out of the node. */ {
+      op: 'append';
+      links?: XmlNode[];
+      groups?: XmlNode[];
+    }
+);
+
+export interface GearFix {
+  datasheetId: string;
+  /** For messages only. */
+  unit: string;
+  why: string;
+  /** Items a model carries that BSData gives it nowhere: model entry id and item names. */
+  carried?: { modelId: string; items: string[] }[];
+  /** Mandatory items (link or entry id) print does not give the model. */
+  notCarried?: string[];
+  /** Items (link or entry id) read as carried gear that are one optional item. */
+  optional?: string[];
+  /** Optional items (link or entry id) every such model has: their group takes a minimum of 1. */
+  locked?: string[];
+  patches?: NodePatch[];
+  /** Built options renamed, keeping their ids: a default bundle that holds one item more. */
+  renames?: { modelGroupId: string; optionId: string; name: string }[];
+}
+
+const link = (id: string, name: string, targetId: string, extra: XmlNode = {}): XmlNode => ({
+  '@_id': id,
+  '@_name': name,
+  '@_type': 'selectionEntry',
+  '@_targetId': targetId,
+  ...extra,
+});
+
+const bound = (id: string, type: 'min' | 'max', value: number): XmlNode => ({
+  '@_id': id,
+  '@_type': type,
+  '@_value': String(value),
+  '@_field': 'selections',
+  '@_scope': 'parent',
+});
+
+/** A BSData list wrapper (`{ constraints: { constraint: [...] } }`). */
+const list = (wrapper: string, item: string, nodes: XmlNode[]): XmlNode => ({ [wrapper]: { [item]: nodes } });
+
+export const GEAR_FIXES: readonly GearFix[] = [
+  {
+    datasheetId: '4b94-c22e-84f9-8d32',
+    unit: 'Aestred Thurga and Agathae Dolan',
+    why: 'BSData gives Agathae Dolan no pistol',
+    carried: [{ modelId: '2ac6-3fa1-5a7e-73d8', items: ['Bolt pistol'] }],
+  },
+  {
+    datasheetId: '551b-900c-3681-8f11',
+    unit: 'Hemlock Wraithfighter',
+    why: 'the hull is a weapon of the unit that no entry of BSData carries',
+    carried: [{ modelId: '551b-900c-3681-8f11', items: ['Wraithbone Hull'] }],
+  },
+  {
+    datasheetId: '1224-8735-46d-1919',
+    unit: 'Hornet [Legends]',
+    why: 'the hull is a weapon of the unit that no entry of BSData carries',
+    carried: [{ modelId: '1224-8735-46d-1919', items: ['Wraithbone Hull'] }],
+  },
+  {
+    datasheetId: '4269-a229-1461-67d0',
+    unit: 'Sisters Novitiate Squad',
+    why: 'BSData gives the Superior no close combat weapon',
+    carried: [{ modelId: '18ec-e67b-f093-e599', items: ['Close combat weapon'] }],
+  },
+  {
+    datasheetId: '4681-2af4-acf9-2bce',
+    unit: 'Proteus Kill Team [Legends]',
+    why:
+      'BSData gives a Kill Team Veteran no close combat weapon; other bundles of its group ' +
+      'already hold one, so it goes into the bundles that lack it, not beside them',
+    carried: [{ modelId: '64ea-9061-6196-a72b', items: ['Close combat weapon'] }],
+    renames: [
+      {
+        modelGroupId: 'kill-team-veteran',
+        optionId: 'veteran-weapons-boltgun-long-vigil-melee-weapon',
+        name: 'Boltgun, Long Vigil melee weapon & close combat weapon',
+      },
+      {
+        modelGroupId: 'kill-team-veteran',
+        optionId: 'veteran-weapons-astartes-shield-long-vigil-melee-weapon',
+        name: 'Astartes shield, Long Vigil melee weapon & close combat weapon',
+      },
+    ],
+  },
+  {
+    datasheetId: '2da2-ad08-6057-5a1c',
+    unit: 'Crusader Squad [Legends]',
+    why: 'BSData gives an Initiate no close combat weapon',
+    carried: ['9c32-3649-fecb-f0e5', 'a2f6-3946-52df-35f5', '91ac-edc7-b6b0-a0cb', '12dc-5d6c-abcf-1fd'].map(
+      (modelId) => ({ modelId, items: ['Close combat weapon'] })
+    ),
+  },
+  {
+    datasheetId: '78ae-14b4-56d0-cc9d',
+    unit: 'Command Squad [Legends]',
+    why:
+      "BSData's claws link has no limits, so it read as carried gear (it is a choice that " +
+      "closes both of a veteran's weapon groups), and the veterans lack a close combat weapon",
+    carried: [{ modelId: '7fda-f23f-c551-4bfd', items: ['Close combat weapon'] }],
+    optional: ['7285-2871-2264-e8f1'],
+    patches: [{ id: '7285-2871-2264-e8f1', op: 'bounds', max: 1 }],
+  },
+  {
+    datasheetId: '699f-a59e-baa6-ba8b',
+    unit: 'Scout Bike Squad [Legends]',
+    why: 'BSData gives only the Sergeant a bolt pistol',
+    carried: ['81cb-dfdf-f1fe-9501', '6c92-6680-fbe1-642f'].map((modelId) => ({ modelId, items: ['Bolt pistol'] })),
+  },
+  {
+    datasheetId: '128d-5011-8e6-45a6',
+    unit: 'Vindicator Laser Destroyer [Legends]',
+    why: 'the storm bolter is carried gear, optional in BSData',
+    locked: ['2385-ccf2-8f52-769c'],
+  },
+  {
+    datasheetId: 'b899-92e2-693a-975f',
+    unit: 'Chaos Rhino (Death Guard)',
+    why: 'the combi weapon the Rhino starts with is carried gear, optional in BSData',
+    locked: ['89f5-6acd-ac06-573'],
+  },
+  {
+    datasheetId: 'e849-ce40-ee43-7623',
+    unit: 'Chaos Rhino (World Eaters)',
+    why: 'the combi weapon the Rhino starts with is carried gear, optional in BSData',
+    locked: ['39ae-e537-ab68-108f'],
+  },
+  {
+    datasheetId: '91fa-49ac-5b0a-c155',
+    unit: 'Wulfen Dreadnought',
+    why:
+      'the storm bolter BSData hangs under the great wolf claw is one the model starts with and ' +
+      'gives up with the blizzard shield',
+    locked: ['fix-wulfen-storm-bolter-link'],
+    patches: [
+      {
+        id: '91fa-49ac-5b0a-c155',
+        op: 'append',
+        groups: [
+          {
+            '@_id': 'fix-wulfen-storm-bolter',
+            '@_name': 'Storm bolter',
+            '@_defaultSelectionEntryId': 'fix-wulfen-storm-bolter-link',
+            ...list('constraints', 'constraint', [bound('fix-wulfen-storm-bolter-max', 'max', 1)]),
+            ...list('entryLinks', 'entryLink', [
+              link('fix-wulfen-storm-bolter-link', 'Storm bolter', '2fb0-97d5-262d-b992'),
+            ]),
+          },
+        ],
+      },
+      {
+        id: 'fix-wulfen-storm-bolter',
+        op: 'closedWhile',
+        childId: 'e49d-8428-8127-abac',
+        scope: '91fa-49ac-5b0a-c155',
+      },
+    ],
+  },
+  {
+    datasheetId: 'faf9-bf62-8eb5-a3cb',
+    unit: 'Captain on Bike [Legends]',
+    why:
+      "BSData's claws link allows none while either group it replaces is filled, which is " +
+      'always; the groups it replaces close instead',
+    patches: [
+      { id: '648f-ecc6-5e0b-3018', op: 'dropModifiers' },
+      { id: 'ff9b-7d31-69e6-1ef0', op: 'closedWhile', childId: 'fd43-829-68bc-b28f', scope: 'faf9-bf62-8eb5-a3cb' },
+      { id: '9024-1cd9-2377-3627', op: 'closedWhile', childId: 'fd43-829-68bc-b28f', scope: 'faf9-bf62-8eb5-a3cb' },
+    ],
+  },
+  {
+    datasheetId: '3f4c-1e67-66dc-ffa5',
+    unit: 'Devastator Squad',
+    why: 'a new squad starts with boltguns; BSData fills the heavy weapon model first',
+    patches: [{ id: '2cdd-be22-d95d-aacb', op: 'default', entryId: '9724-313-f5d0-e06c' }],
+  },
+  {
+    datasheetId: '66ab-476a-134e-ec7b',
+    unit: 'Deathwatch Veterans',
+    why: 'the unit has exactly one Sergeant; BSData leaves the Sergeant group unbounded',
+    patches: [{ id: '544d-f8d0-c66e-c1ea', op: 'bounds', min: 1, max: 1 }],
+  },
+  {
+    datasheetId: '6c50-7486-7c0d-52d0',
+    unit: 'Wasp Assault Walker [Legends]',
+    why: 'the walker carries two heavy weapons; the shared group allows one',
+    patches: [{ id: 'b2d3-242d-968b-12c9', op: 'bounds', min: 2, max: 2 }],
+  },
+  {
+    datasheetId: '2a2b-643e-860e-b524',
+    unit: 'Helbrute (Death Guard)',
+    why: 'the fist can be had without a combi weapon; BSData offers it only inside the two bundles',
+    patches: [
+      {
+        id: '72f-ccf8-308d-8c94',
+        op: 'append',
+        links: [link('fix-helbrute-fist', 'Helbrute fist', '081b-f5d1-3eec-f58b')],
+      },
+    ],
+  },
+  {
+    datasheetId: 'a60f-7d3a-d2f8-60cd',
+    unit: 'Wolf Guard Pack Leader with Jump Pack [Legends]',
+    why: 'BSData gives the Pack Leader a close combat weapon print does not',
+    notCarried: ['e34e-ce3a-7eec-aa5b'],
+  },
+];
+
+const CHILD_LISTS: readonly (readonly [string, string])[] = [
+  ['selectionEntries', 'selectionEntry'],
+  ['selectionEntryGroups', 'selectionEntryGroup'],
+  ['entryLinks', 'entryLink'],
+];
+
+const withBounds = (node: XmlNode, id: string, min: number | undefined, max: number | undefined): XmlNode => {
+  let constraints = listOf(node, 'constraints', 'constraint');
+  (['min', 'max'] as const).forEach((type) => {
+    const value = type === 'min' ? min : max;
+    if (value === undefined) return;
+    const own = (c: XmlNode): boolean =>
+      attr(c, 'type') === type && attr(c, 'field') === 'selections' && attr(c, 'scope') === 'parent';
+    constraints = constraints.some(own)
+      ? constraints.map((c) => (own(c) ? { ...c, '@_value': String(value) } : c))
+      : constraints.concat(bound('fix-' + id + '-' + type, type, value));
+  });
+  return { ...node, constraints: { constraint: constraints } };
+};
+
+const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
+  if (patch.op === 'bounds') return withBounds(node, patch.id, patch.min, patch.max);
+  if (patch.op === 'default') return { ...node, '@_defaultSelectionEntryId': patch.entryId };
+  if (patch.op === 'dropModifiers') {
+    const copy = { ...node };
+    delete copy.modifiers;
+    delete copy.modifierGroups;
+    return copy;
+  }
+  if (patch.op === 'append') {
+    const copy = { ...node };
+    if (patch.links !== undefined) copy.entryLinks = { entryLink: listOf(node, 'entryLinks', 'entryLink').concat(patch.links) };
+    if (patch.groups !== undefined) {
+      copy.selectionEntryGroups = {
+        selectionEntryGroup: listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').concat(patch.groups),
+      };
+    }
+    return copy;
+  }
+  const cap = listOf(node, 'constraints', 'constraint').find((c) => attr(c, 'type') === 'max');
+  const field = cap === undefined ? undefined : attr(cap, 'id');
+  if (field === undefined) throw new Error('gear fix: no maximum to close on ' + patch.id);
+  const closing: XmlNode = {
+    '@_type': 'set',
+    '@_value': '0',
+    '@_field': field,
+    ...list('conditions', 'condition', [
+      {
+        '@_type': 'atLeast',
+        '@_value': '1',
+        '@_field': 'selections',
+        '@_scope': patch.scope,
+        '@_childId': patch.childId,
+        '@_shared': 'true',
+      },
+    ]),
+  };
+  return { ...node, modifiers: { modifier: listOf(node, 'modifiers', 'modifier').concat(closing) } };
+};
+
+export const gearFixKey = (fix: GearFix, kind: string, id: string): string => fix.datasheetId + '/' + kind + '/' + id;
+
+/**
+ * The datasheet (and the index, where a shared node changes) with the fix's patches applied.
+ * Each patch applied is noted in `used`; several patches on one node apply in order.
+ */
+export const applyGearPatches = (
+  index: SourceIndex,
+  sheet: XmlNode,
+  fix: GearFix | undefined,
+  used: Set<string>
+): { index: SourceIndex; sheet: XmlNode } => {
+  if (fix === undefined) return { index, sheet };
+  used.add(fix.datasheetId);
+  const patches = fix.patches ?? [];
+  const inline = new Set<string>();
+  const apply = (node: XmlNode, id: string | undefined): XmlNode =>
+    patches
+      .map((patch, at) => ({ patch, at }))
+      .filter(({ patch }) => patch.id === id)
+      .reduce((next, { patch, at }) => {
+        used.add(gearFixKey(fix, 'patch', String(at)));
+        return patched(next, patch);
+      }, node);
+  const rewrite = (node: XmlNode): XmlNode => {
+    const id = attr(node, 'id');
+    if (id !== undefined && patches.some((patch) => patch.id === id)) inline.add(id);
+    const next = apply(node, id);
+    let copy = next;
+    CHILD_LISTS.forEach(([wrapper, item]) => {
+      const children = listOf(next, wrapper, item);
+      const rewritten = children.map(rewrite);
+      if (rewritten.every((child, i) => child === children[i])) return;
+      const holder = next[wrapper];
+      copy = { ...copy, [wrapper]: { ...(isNode(holder) ? holder : {}), [item]: rewritten } };
+    });
+    return copy;
+  };
+  const nextSheet = rewrite(sheet);
+  // A shared node sits outside the datasheet's own tree: change it in a copy of the index.
+  let byId: Map<string, IndexedNode> | undefined;
+  patches.forEach((patch) => {
+    if (inline.has(patch.id)) return;
+    const hit = index.byId.get(patch.id);
+    if (hit === undefined) return;
+    if (byId === undefined) byId = new Map(index.byId);
+    byId.set(patch.id, { ...hit, node: apply(hit.node, patch.id) });
+    inline.add(patch.id);
+  });
+  return { index: byId === undefined ? index : { ...index, byId }, sheet: nextSheet };
+};
+
+/**
+ * A locked item's group takes no minimum where its cap is 0: BSData-shaped caps say when the
+ * item goes, and the minimum goes with it.
+ */
+export const openLockedWhereClosed = (group: WargearChoiceGroup): void => {
+  const closing = (group.limitModifiers ?? []).filter((m) => m.field === 'max' && m.op === 'set' && m.value === 0);
+  if (closing.length === 0) return;
+  group.limitModifiers = (group.limitModifiers ?? []).concat(closing.map((m) => ({ ...m, field: 'min' as const })));
+};
+
+/** Renames the fix's options on the built model groups, keeping their ids. */
+export const applyGearRenames = (
+  modelGroups: Record<string, ModelGroup>,
+  fix: GearFix | undefined,
+  used: Set<string>
+): void => {
+  (fix?.renames ?? []).forEach((rename) => {
+    const option: WargearOption | undefined = modelGroups[rename.modelGroupId]?.availableOptions.find(
+      (o) => o.id === rename.optionId
+    );
+    if (fix === undefined || option === undefined) return;
+    option.description = option.description.replace(option.name ?? '', rename.name);
+    option.name = rename.name;
+    used.add(gearFixKey(fix, 'rename', rename.optionId));
+  });
+};
+
+/** Every datasheet and every id of the table that the run never found, as `unit: kind id`. */
+export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<string>): string[] =>
+  fixes.flatMap((fix) => {
+    if (!used.has(fix.datasheetId)) return [fix.unit + ': datasheet ' + fix.datasheetId];
+    const expected: [string, string][] = [
+      ...(fix.patches ?? []).map((_, at): [string, string] => ['patch', String(at)]),
+      ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
+      ...(fix.notCarried ?? []).map((id): [string, string] => ['notCarried', id]),
+      ...(fix.optional ?? []).map((id): [string, string] => ['optional', id]),
+      ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
+      ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.optionId]),
+    ];
+    return expected
+      .filter(([kind, id]) => !used.has(gearFixKey(fix, kind, id)))
+      .map(([kind, id]) => fix.unit + ': ' + kind + ' ' + id);
+  });
