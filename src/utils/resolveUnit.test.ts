@@ -37,6 +37,26 @@ describe('resolveUnit', () => {
     });
   });
 
+  it('removes and replaces abilities by name when they have no text', () => {
+    const bare = (...optionIds: string[]): Unit => {
+      const unit = heroWith(...optionIds);
+      unit.abilities = ['Leader', 'Born Here', { name: 'Plain' }];
+      const options = unit.modelGroups![HERO].availableOptions;
+      options.find((o) => o.id === 'sky')!.effect!.abilities = [{ name: 'Leader' }];
+      options.find((o) => o.id === 'stone')!.effect!.abilities = [
+        { name: 'Still', phase: ['Movement'] },
+      ];
+      options.find((o) => o.id === 'stone')!.effect!.removeAbilities = ['Plain', 'Leader'];
+      return unit;
+    };
+    const replaced = resolveUnit(bare('sky'));
+    expect(names(replaced)).toEqual(['Leader', 'Born Here', 'Plain']);
+    expect(replaced.abilities[0]).toEqual({ name: 'Leader' });
+    const removed = resolveUnit(bare('stone'));
+    expect(names(removed)).toEqual(['Born Here', 'Still']);
+    expect(removed.abilities[1]).toEqual({ name: 'Still', phase: ['Movement'] });
+  });
+
   it('takes away the abilities a pick removes, then adds its own', () => {
     expect(names(resolveUnit(heroWith('stone')))).toEqual(['Born Here', 'Still']);
   });

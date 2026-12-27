@@ -71,7 +71,7 @@ const CASES: [string, string, string, string, [string, unknown] | null][] = [
   ['condition', CONDITION, 'op', 'value', ['op', 'atleast']],
   ['pointTier', 'pointTiers.0', 'composition', 'points', null],
   ['weapon', 'weapons.0', 'damage', 'strength', ['type', 'Sniper']],
-  ['ability', 'abilities.0', 'description', 'name', null],
+  ['ability', 'abilities.0', 'name', 'name', null],
   ['stats', `${GROUP}.stats`, 'wounds', 'toughness', null],
   ['weaponStep', `${GROUP}.weaponStep`, 'free', 'points', null],
 ];

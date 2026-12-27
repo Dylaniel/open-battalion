@@ -32,7 +32,8 @@ import type {
   WargearOption,
   WeaponStep,
 } from '../../src/types/army';
-import { SCHEMA_FILE } from './schema';
+import { loadSchemaCheck, SCHEMA_FILE } from './schema';
+import { fixturePublicUnit, fixtureUnit } from './schemaFixture';
 
 /** Every key of every member of a union (`keyof` alone gives only the shared ones). */
 type AllKeys<T> = T extends unknown ? keyof T : never;
@@ -320,12 +321,12 @@ const unitOption: Fields<UnitOption> = {
 const detachmentBonus: Fields<DetachmentBonus> = {
   validationKeys: 'required',
   name: 'required',
-  description: 'required',
+  description: 'optional',
   phase: 'required',
 };
 const abilityObject: Fields<Ability> = {
   name: 'required',
-  description: 'required',
+  description: 'optional',
   phase: 'optional',
 };
 const modelsCount: Fields<ModelsCount> = {
@@ -950,5 +951,43 @@ describe('the unit schema matches the types', () => {
     const drift = findSchemaDrift(typeMutated);
     expect(drift).toContainEqual(expect.stringContaining('unit.basePoints: type/enum mismatch'));
     expect(drift).toContainEqual(expect.stringContaining('choiceGroup.max: type/enum mismatch'));
+  });
+});
+
+describe('the unit schema and prose-free rules', () => {
+  const check = loadSchemaCheck();
+  const withAbilities = (abilities: unknown[]): unknown => ({ ...fixtureUnit(), abilities });
+  const withBonuses = (detachmentBonuses: unknown[]): unknown => ({
+    ...fixtureUnit(),
+    detachmentBonuses,
+  });
+
+  it('accepts the full and the prose-free fixture units', () => {
+    expect(check(fixtureUnit())).toEqual([]);
+    expect(check(fixturePublicUnit())).toEqual([]);
+  });
+
+  it('accepts a rule as a bare string, a name, a name with a phase, or a full object', () => {
+    expect(check(withAbilities(['Bare']))).toEqual([]);
+    expect(check(withAbilities([{ name: 'Named' }]))).toEqual([]);
+    expect(check(withAbilities([{ name: 'Timed', phase: ['Charge'] }]))).toEqual([]);
+    expect(
+      check(withAbilities([{ name: 'Full', description: 'Invented.', phase: ['Fight'] }]))
+    ).toEqual([]);
+  });
+
+  it('rejects a rule without a name, or with a key the schema lacks', () => {
+    expect(check(withAbilities([{ description: 'x' }])).length).toBeGreaterThan(0);
+    expect(check(withAbilities([{ name: 'Rule', extra: 1 }])).length).toBeGreaterThan(0);
+  });
+
+  it('lets a detachment bonus omit its text but not its name or phase', () => {
+    const base = { validationKeys: ['Test Detachment'], name: 'Bonus', phase: [] };
+    expect(check(withBonuses([base]))).toEqual([]);
+    expect(check(withBonuses([{ ...base, description: 'Invented.' }]))).toEqual([]);
+    expect(check(withBonuses([{ validationKeys: ['k'], name: 'Bonus' }])).length).toBeGreaterThan(
+      0
+    );
+    expect(check(withBonuses([{ validationKeys: ['k'], phase: [] }])).length).toBeGreaterThan(0);
   });
 });
