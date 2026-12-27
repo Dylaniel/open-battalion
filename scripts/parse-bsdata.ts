@@ -120,6 +120,7 @@ import {
   unusedModelGroupLinks,
   unusedOptionNameOverrides,
   unusedUnitWeaponOptions,
+  withoutLeftOutGroups,
 } from './bsdata/modelGroupLinks';
 import type { CappedModel, ModelGroupLink } from './bsdata/modelGroupLinks';
 import { buildUnitWargear, buildWargear, optionPointsOf } from './bsdata/wargear';
@@ -477,7 +478,11 @@ const buildUnit = (
   const corrected = { run: corrections, unit: faction + ' / ' + name };
   const reading: CrucibleWeapons =
     crucible === undefined ? {} : { datasheetId, read: crucibleProfileReader(index, sheet, faction + ' / ' + name) };
-  let weapons = collectWeapons(index, sheet, diagnostics, corrected, built.added, reading);
+  const weaponIndex = withoutLeftOutGroups(
+    index,
+    cappedModels.flatMap((model) => model.build.followed.map((followed) => followed.entry))
+  );
+  let weapons = collectWeapons(weaponIndex, sheet, diagnostics, corrected, built.added, reading);
   if (weapons.length === 0) diagnostics.datasheetsWithoutWeapons.push(faction + ' / ' + name);
 
   let finished: FinishedUnit | undefined;
@@ -498,7 +503,7 @@ const buildUnit = (
       weapons,
       ruleCatalogueIds: abilityContext.ruleCatalogueIds,
       weaponsOf: (part) =>
-        collectWeapons(index, part.node, newDiagnostics(), corrected, part.link ? [part.link] : [], reading),
+        collectWeapons(weaponIndex, part.node, newDiagnostics(), corrected, part.link ? [part.link] : [], reading),
     });
     abilities = finished.abilities;
     weapons = finished.weapons;

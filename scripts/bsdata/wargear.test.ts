@@ -11,6 +11,7 @@ import {
   attachSharedUnitCaps,
   unusedDirectOptions,
   unusedModelGroupLinks,
+  withoutLeftOutGroups,
 } from './modelGroupLinks';
 import type { ModelGroupLink } from './modelGroupLinks';
 import { buildUnitWargear, buildWargear, classifyContainerEntry, optionPointsOf } from './wargear';
@@ -1153,6 +1154,18 @@ describe('buildWargear: a listed group linked on the model (task 20.10)', () => 
       { groupId: 'gear', leftOut: ['whistle'] },
     ]);
     expect(names(result)).toEqual(['Lantern']);
+  });
+
+  // 21.24: the weapon walk reads the same list, or a left-out entry's weapon stays listed.
+  it('takes the listed entries out of the index the weapon walk reads', () => {
+    const index = indexOf(gadgets + modelWith(groupLink('l', 'gear')));
+    const followed = { groupId: 'gear', leftOut: ['whistle'] };
+    const held = (from: SourceIndex) =>
+      listOf(from.byId.get('gear')?.node as XmlNode, 'entryLinks', 'entryLink').length +
+      listOf(from.byId.get('gear')?.node as XmlNode, 'selectionEntries', 'selectionEntry').length;
+    // Two models of a datasheet follow the same group.
+    expect(held(withoutLeftOutGroups(index, [followed, followed]))).toBe(held(index) - 1);
+    expect(withoutLeftOutGroups(index, [])).toBe(index);
   });
 
   it('fails on a left-out id the group does not hold', () => {
