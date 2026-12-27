@@ -86,7 +86,7 @@ describe('applyGearPatches', () => {
     const fix = fixOf({
       patches: [
         { id: 'g', op: 'dropModifiers' },
-        { id: 'g', op: 'append', links: [linkTo('l', 'Test gun', 't')], groups: [{ '@_id': 'n' }] },
+        { id: 'g', op: 'append', links: [linkTo('l', 'Test gun', 't')], entries: [{ '@_id': 'e' }], groups: [{ '@_id': 'n' }] },
         { id: 'g', op: 'closedWhile', childId: 'trade', scope: 'sheet' },
       ],
     });
@@ -94,6 +94,7 @@ describe('applyGearPatches', () => {
     const modifiers = listOf(node, 'modifiers', 'modifier');
     expect(modifiers).toHaveLength(1);
     expect(attr(modifiers[0], 'field')).toBe('c-max');
+    expect(listOf(node, 'selectionEntries', 'selectionEntry').map((e) => attr(e, 'id'))).toContain('e');
     expect(listOf(modifiers[0], 'conditions', 'condition').map((c) => attr(c, 'childId'))).toEqual(['trade']);
     expect(listOf(node, 'entryLinks', 'entryLink')).toHaveLength(1);
     expect(listOf(node, 'selectionEntryGroups', 'selectionEntryGroup')).toHaveLength(1);

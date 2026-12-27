@@ -23,9 +23,10 @@ export type NodePatch = { id: string } & (
       scope: string;
     }
   | /** The node's modifiers are wrong as a whole. */ { op: 'dropModifiers' }
-  | /** Links and groups BSData leaves out of the node. */ {
+  | /** Links, entries and groups BSData leaves out of the node. */ {
       op: 'append';
       links?: XmlNode[];
+      entries?: XmlNode[];
       groups?: XmlNode[];
     }
 );
@@ -66,6 +67,31 @@ const bound = (id: string, type: 'min' | 'max', value: number): XmlNode => ({
 
 /** A BSData list wrapper (`{ constraints: { constraint: [...] } }`). */
 const list = (wrapper: string, item: string, nodes: XmlNode[]): XmlNode => ({ [wrapper]: { [item]: nodes } });
+
+/**
+ * The Deathwatch Sergeant as print starts him: BSData has only the loadouts that change something.
+ * The weapons, category and statline are the ones its other Sergeant entries use.
+ */
+const plainSergeant: XmlNode = {
+  '@_id': 'fix-deathwatch-sergeant',
+  '@_type': 'model',
+  '@_name': 'Sgt w/ boltgun and power weapon',
+  ...list('entryLinks', 'entryLink', [
+    link('fix-deathwatch-sergeant-gun', 'Boltgun', '4d-5d79-b348-19ee', list('constraints', 'constraint', [bound('fix-deathwatch-sergeant-gun-min', 'min', 1)])),
+    link('fix-deathwatch-sergeant-blade', 'Power weapon', 'eca6-624b-8c87-5d69', list('constraints', 'constraint', [bound('fix-deathwatch-sergeant-blade-min', 'min', 1)])),
+  ]),
+  ...list('constraints', 'constraint', [bound('fix-deathwatch-sergeant-max', 'max', 1)]),
+  ...list('categoryLinks', 'categoryLink', [{ '@_id': 'fix-deathwatch-sergeant-category', '@_targetId': 'ecbb-2557-ffeb-7a49' }]),
+  ...list('infoLinks', 'infoLink', [
+    {
+      '@_id': 'fix-deathwatch-sergeant-profile',
+      '@_name': 'Deathwatch Veterans',
+      '@_type': 'profile',
+      '@_targetId': '8cfe-ed9f-bf3e-4335',
+      ...list('modifiers', 'modifier', [{ '@_type': 'set', '@_field': 'name', '@_value': 'Watch Sergeant' }]),
+    },
+  ]),
+};
 
 export const GEAR_FIXES: readonly GearFix[] = [
   {
@@ -236,8 +262,14 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: '66ab-476a-134e-ec7b',
     unit: 'Deathwatch Veterans',
-    why: 'the unit has exactly one Sergeant; BSData leaves the Sergeant group unbounded',
-    patches: [{ id: '544d-f8d0-c66e-c1ea', op: 'bounds', min: 1, max: 1 }],
+    why:
+      'the unit has exactly one Sergeant, who starts with the squad weapons; BSData leaves the ' +
+      'Sergeant group unbounded and has no such loadout',
+    patches: [
+      { id: '544d-f8d0-c66e-c1ea', op: 'bounds', min: 1, max: 1 },
+      { id: '544d-f8d0-c66e-c1ea', op: 'append', entries: [plainSergeant] },
+      { id: '544d-f8d0-c66e-c1ea', op: 'default', entryId: 'fix-deathwatch-sergeant' },
+    ],
   },
   {
     datasheetId: '6c50-7486-7c0d-52d0',
@@ -297,6 +329,9 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   if (patch.op === 'append') {
     const copy = { ...node };
     if (patch.links !== undefined) copy.entryLinks = { entryLink: listOf(node, 'entryLinks', 'entryLink').concat(patch.links) };
+    if (patch.entries !== undefined) {
+      copy.selectionEntries = { selectionEntry: listOf(node, 'selectionEntries', 'selectionEntry').concat(patch.entries) };
+    }
     if (patch.groups !== undefined) {
       copy.selectionEntryGroups = {
         selectionEntryGroup: listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').concat(patch.groups),
