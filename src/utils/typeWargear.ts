@@ -49,6 +49,7 @@ import {
   getModelTypeTotals,
   getModelTypes,
   isPlainMember,
+  isRequiredSplitModel,
   isSingleModelType,
 } from './modelTypes';
 import type { ModelType, ModelTypeKind } from './modelTypes';
@@ -140,7 +141,8 @@ export interface TypeView {
   /**
    * Whether the header has its "-" / number / "+" counter: every `pool` type, and a `fixed` or
    * `oneModel` type only while it holds more than its number (a saved unit above its size), so it
-   * can be brought down.
+   * can be brought down, or while a required split model is missing (`isRequiredSplitModel`), so
+   * it can be added.
    */
   showsCounter: boolean;
   /** Whether the header "+" / "-" would change the unit. */
@@ -897,7 +899,8 @@ const typeViewOf = (
     models,
     showsCounter:
       kind === 'pool' ||
-      ((kind === 'fixed' || kind === 'oneModel') && models > getModelTypeTotals(unit, type).max),
+      ((kind === 'fixed' || kind === 'oneModel') && models > getModelTypeTotals(unit, type).max) ||
+      (models === 0 && isRequiredSplitModel(unit, type)),
     canIncrease: up !== state,
     canDecrease: down !== state,
     increaseEffects: up === state ? [] : effectsBetween(unit, items, before, up),

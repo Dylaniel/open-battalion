@@ -5,8 +5,9 @@
  * section 3.5, "no new violation"). The rules are those of `getUnitWarnings` and
  * `getWargearWarnings` (a model count over its effective maximum or below its minimum; a required
  * choice unpicked; a group, option or unit-wide option cap over its effective limit; only
- * ModelGroups with models read for wargear), plus one of its own: more models in the unit than its
- * largest priced size (`getUnitModelCeiling`), which only a stored army can hold.
+ * ModelGroups with models read for wargear), plus two of its own, which only a stored army can
+ * hold: more models in the unit than its largest priced size (`getUnitModelCeiling`), and a
+ * required model missing from a type of several loadouts (`isRequiredSplitModel`).
  * `typeFindings.parity.test.ts` checks the findings and the type warnings against
  * the per-group engine's numbers over 50,000 random over-limit states of every real unit. The limit
  * helpers repeat the private ones of `wargearSelection.ts` on purpose: that file is the
@@ -14,6 +15,7 @@
  */
 
 import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
+import { getModelTypes, isRequiredSplitModel } from './modelTypes';
 import { getUnitModelCeiling } from './unitUtils';
 import {
   effectiveGroupBounds,
@@ -33,6 +35,7 @@ export type Finding =
   | { kind: 'totalOver'; count: number; limit: number }
   | { kind: 'modelsOver'; groupId: string; count: number; limit: number }
   | { kind: 'modelsUnder'; groupId: string; count: number; limit: number }
+  | { kind: 'typeUnder'; typeId: string; count: number; limit: number }
   | { kind: 'choose'; groupId: string; choiceGroupId: string; missing: number }
   | { kind: 'groupOver'; groupId: string; choiceGroupId: string; total: number; limit: number }
   | { kind: 'optionOver'; groupId: string; optionId: string; count: number; limit: number }
@@ -149,6 +152,12 @@ export const collectFindings = (
       findings.push({ kind: 'modelsUnder', groupId: group.id, count, limit: bounds.min });
     }
   });
+  getModelTypes(unit).forEach((type) => {
+    if (!isRequiredSplitModel(unit, type)) return;
+    if (type.members.every((m) => modelsOf(composition, m.id) === 0)) {
+      findings.push({ kind: 'typeUnder', typeId: type.id, count: 0, limit: 1 });
+    }
+  });
   const unitWide = new Set<string>();
   groupList(unit).forEach((modelGroup) => {
     if (modelsOf(composition, modelGroup.id) <= 0) return;
@@ -213,6 +222,8 @@ const keyOf = (f: Finding): string => {
     case 'modelsOver':
     case 'modelsUnder':
       return `${f.kind}|${f.groupId}`;
+    case 'typeUnder':
+      return `${f.kind}|${f.typeId}`;
     case 'choose':
     case 'groupOver':
       return `${f.kind}|${f.groupId}|${f.choiceGroupId}`;
@@ -238,6 +249,7 @@ const excessOf = (f: Finding): number => {
     case 'unitGearOptionOver':
       return f.count - f.limit;
     case 'modelsUnder':
+    case 'typeUnder':
       return f.limit - f.count;
     case 'groupOver':
     case 'unitGearGroupOver':
