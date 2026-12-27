@@ -82,6 +82,14 @@ describe('applyGearPatches', () => {
     expect(unusedGearFixes([fix], used)).toEqual([]);
   });
 
+  it('drops the named children of a node, and fails on one it does not hold', () => {
+    const fix = fixOf({ patches: [{ id: 'g', op: 'append', entries: [{ '@_id': 'e' }] }, { id: 'g', op: 'drop', childIds: ['e'] }] });
+    const node = patchedGroup(applyGearPatches(indexOf([]), sheet, fix, new Set()).sheet);
+    expect(listOf(node, 'selectionEntries', 'selectionEntry').map((e) => attr(e, 'id'))).not.toContain('e');
+    const stale = fixOf({ patches: [{ id: 'g', op: 'drop', childIds: ['nothing'] }] });
+    expect(() => applyGearPatches(indexOf([]), sheet, stale, new Set())).toThrow(/holds no entry nothing/);
+  });
+
   it('drops the modifiers, appends links and groups, and closes a node while an entry is taken', () => {
     const fix = fixOf({
       patches: [
@@ -148,12 +156,11 @@ describe('gear fixes read by buildWargear', () => {
     return { result, used: diagnostics.gearFixes };
   };
 
-  it('adds carried items to the named model and drops the ones print does not give it', () => {
-    const fix = fixOf({ carried: [{ modelId: 'm', items: ['Test hull'] }], notCarried: ['lp'] });
+  it('adds carried items to the named model', () => {
+    const fix = fixOf({ carried: [{ modelId: 'm', items: ['Test hull'] }] });
     const { result, used } = run(fix);
-    expect(result.equipped).toEqual(['test-hull']);
+    expect(result.equipped).toContain('test-hull');
     expect(used).toContain(gearFixKey(fix, 'carried', 'm'));
-    expect(used).toContain(gearFixKey(fix, 'notCarried', 'lp'));
   });
 
   it('offers an optional item as a choice of one', () => {
@@ -171,7 +178,7 @@ describe('gear fixes read by buildWargear', () => {
   });
 
   it('leaves another datasheet alone', () => {
-    const { result } = run(fixOf({ datasheetId: 'other', notCarried: ['lp'] }));
+    const { result } = run(fixOf({ datasheetId: 'other', carried: [{ modelId: 'm', items: ['Test hull'] }] }));
     expect(result.equipped).toEqual(['test-pistol']);
   });
 });

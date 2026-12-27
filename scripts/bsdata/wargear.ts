@@ -602,10 +602,10 @@ export const buildWargear = (
   const noteFix = (kind: string, id: string): void => {
     if (fix !== undefined) diagnostics.gearFixes.add(gearFixKey(fix, kind, id));
   };
-  /** Whether the fix lists the entry (by its own id or its target's) under `kind`; a hit is noted. */
-  const fixLists = (kind: 'notCarried' | 'optional', entry: XmlNode): boolean => {
-    const id = (fix?.[kind] ?? []).find((listed) => listed === attr(entry, 'id') || listed === attr(entry, 'targetId'));
-    if (id !== undefined) noteFix(kind, id);
+  /** Whether the fix lists the entry (by its own id or its target's) as `optional`; a hit is noted. */
+  const isFixOptional = (entry: XmlNode): boolean => {
+    const id = (fix?.optional ?? []).find((listed) => listed === attr(entry, 'id') || listed === attr(entry, 'targetId'));
+    if (id !== undefined) noteFix('optional', id);
     return id !== undefined;
   };
   const options: WargearOption[] = [];
@@ -1225,7 +1225,7 @@ export const buildWargear = (
     const id = attr(entry, 'id');
     const rawName = attr(entry, 'name');
     if (id === undefined || rawName === undefined) continue;
-    const isListed = directOptions.includes(id) || fixLists('optional', entry);
+    const isListed = directOptions.includes(id) || isFixOptional(entry);
     const bakedBounds = bakeStaticBounds(entryNodesOf(index, entry), entryBoundsOf(index, entry), newDiagnostics(), '');
     const isCounter =
       bakedBounds.bounds.min !== undefined &&
@@ -1289,7 +1289,6 @@ export const buildWargear = (
       const own = selectionBounds(link);
       const min = own.min !== undefined ? own.min : selectionBounds(target).min;
       if (min === undefined || min < 1) continue;
-      if (fixLists('notCarried', link)) continue;
       if (ref !== undefined) {
         const nodes = entryNodesOf(index, link);
         const cancelled = bakeStaticBounds(nodes, entryBoundsOf(index, link), newDiagnostics(), name).bounds.min;
@@ -1357,7 +1356,7 @@ export const buildWargear = (
       for (let i = 0; i < entries.length; i += 1) {
         const name = attr(entries[i], 'name');
         if (name === undefined || META_SUBTREES.indexOf(name) !== -1) continue;
-        if (classifyContainerEntry(index, entries[i]) !== 'equipped' || fixLists('notCarried', entries[i])) continue;
+        if (classifyContainerEntry(index, entries[i]) !== 'equipped') continue;
         add(name, copiesOf(index, entries[i]));
         addNestedGear(entries[i]);
       }

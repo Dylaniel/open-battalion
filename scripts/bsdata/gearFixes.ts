@@ -23,6 +23,10 @@ export type NodePatch = { id: string } & (
       scope: string;
     }
   | /** The node's modifiers are wrong as a whole. */ { op: 'dropModifiers' }
+  | /** Links and entries of the node print does not give: neither gear nor weapon. */ {
+      op: 'drop';
+      childIds: string[];
+    }
   | /** Links, entries and groups BSData leaves out of the node. */ {
       op: 'append';
       links?: XmlNode[];
@@ -38,8 +42,6 @@ export interface GearFix {
   why: string;
   /** Items a model carries that BSData gives it nowhere: model entry id and item names. */
   carried?: { modelId: string; items: string[] }[];
-  /** Mandatory items (link or entry id) print does not give the model. */
-  notCarried?: string[];
   /** Items (link or entry id) read as carried gear that are one optional item. */
   optional?: string[];
   /** Optional items (link or entry id) every such model has: their group takes a minimum of 1. */
@@ -293,7 +295,7 @@ export const GEAR_FIXES: readonly GearFix[] = [
     datasheetId: 'a60f-7d3a-d2f8-60cd',
     unit: 'Wolf Guard Pack Leader with Jump Pack [Legends]',
     why: 'BSData gives the Pack Leader a close combat weapon print does not',
-    notCarried: ['e34e-ce3a-7eec-aa5b'],
+    patches: [{ id: '9667-cfaf-767f-1cee', op: 'drop', childIds: ['e34e-ce3a-7eec-aa5b'] }],
   },
 ];
 
@@ -324,6 +326,23 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
     const copy = { ...node };
     delete copy.modifiers;
     delete copy.modifierGroups;
+    return copy;
+  }
+  if (patch.op === 'drop') {
+    const copy = { ...node };
+    const found = new Set<string>();
+    CHILD_LISTS.forEach(([wrapper, item]) => {
+      const children = listOf(node, wrapper, item);
+      const kept = children.filter((child) => {
+        const id = attr(child, 'id');
+        if (id === undefined || !patch.childIds.includes(id)) return true;
+        found.add(id);
+        return false;
+      });
+      if (kept.length !== children.length) copy[wrapper] = { [item]: kept };
+    });
+    const missing = patch.childIds.filter((id) => !found.has(id));
+    if (missing.length > 0) throw new Error('gear fix: ' + patch.id + ' holds no entry ' + missing.join(', '));
     return copy;
   }
   if (patch.op === 'append') {
@@ -450,7 +469,6 @@ export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<str
     const expected: [string, string][] = [
       ...(fix.patches ?? []).map((_, at): [string, string] => ['patch', String(at)]),
       ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
-      ...(fix.notCarried ?? []).map((id): [string, string] => ['notCarried', id]),
       ...(fix.optional ?? []).map((id): [string, string] => ['optional', id]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
       ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.optionId]),
