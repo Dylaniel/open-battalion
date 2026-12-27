@@ -435,6 +435,10 @@ export const applyGearRenames = (
     if (fix === undefined || option === undefined) return;
     option.description = option.description.replace(option.name ?? '', rename.name);
     option.name = rename.name;
+    // Where the option is its group's default, the carried item is the same thing under the same name.
+    const { wargearGroups, wargearNames } = modelGroups[rename.modelGroupId];
+    const carried = (wargearGroups ?? []).find((w) => (w.defaultOptionIds ?? []).includes(rename.optionId))?.replaces;
+    if (carried?.length === 1 && wargearNames?.[carried[0]] !== undefined) wargearNames[carried[0]] = rename.name;
     used.add(gearFixKey(fix, 'rename', rename.optionId));
   });
 };

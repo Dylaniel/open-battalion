@@ -204,6 +204,19 @@ describe('what a fix does to built groups', () => {
     expect(groups.m.availableOptions[0]).toMatchObject({ id: 'w-a', name: 'A & B', description: 'W: A & B' });
     expect(unusedGearFixes([fix], used)).toEqual([]);
   });
+
+  it('renames the carried item of a renamed default with it, so the two stay one item', () => {
+    const fix = fixOf({ renames: [{ modelGroupId: 'm', optionId: 'w-a', name: 'A & B' }] });
+    const groups = {
+      m: {
+        availableOptions: [{ id: 'w-a', name: 'A', description: 'W: A', exclusiveWith: [] }],
+        wargearGroups: [{ id: 'w', defaultOptionIds: ['w-a'], replaces: ['a'] }],
+        wargearNames: { a: 'A', other: 'Other' },
+      },
+    } as unknown as Record<string, ModelGroup>;
+    applyGearRenames(groups, fix, new Set());
+    expect(groups.m.wargearNames).toEqual({ a: 'A & B', other: 'Other' });
+  });
 });
 
 describe('the table', () => {
