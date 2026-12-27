@@ -1,0 +1,254 @@
+[
+  {
+    "id": "darnath-lysander",
+    "name": "Darnath Lysander",
+    "faction": "Imperial Fists",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": "2+",
+      "wounds": 7,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "fist-of-dorn",
+        "name": "Fist of Dorn",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Icon of Obstinacy",
+      "Rampart",
+      "Leader",
+      "Inspiring Commander",
+      "Invulnerable Save",
+      "Deep Strike",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "darnath-lysander": {
+        "id": "darnath-lysander",
+        "name": "Darnath Lysander",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "2+",
+          "wounds": 7,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "fist-of-dorn"
+        ],
+        "wargearNames": {
+          "fist-of-dorn": "Fist of Dorn"
+        },
+        "typeId": "darnath-lysander",
+        "typeName": "Darnath Lysander"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "darnath-lysander": 1
+        },
+        "points": 100
+      }
+    ]
+  },
+  {
+    "id": "pedro-kantor",
+    "name": "Pedro Kantor",
+    "faction": "Imperial Fists",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dorns-arrow",
+        "name": "Dorn's Arrow",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "fist-of-retribution",
+        "name": "Fist of Retribution",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Oath of Rynn",
+      "To the Last",
+      "Leader",
+      "Inspiring Commander",
+      "Invulnerable Save",
+      "Feel No Pain",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "pedro-kantor": {
+        "id": "pedro-kantor",
+        "name": "Pedro Kantor",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "dorns-arrow",
+          "fist-of-retribution"
+        ],
+        "wargearNames": {
+          "dorns-arrow": "Dorn's Arrow",
+          "fist-of-retribution": "Fist of Retribution"
+        },
+        "typeId": "pedro-kantor",
+        "typeName": "Pedro Kantor"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pedro-kantor": 1
+        },
+        "points": 90
+      }
+    ]
+  },
+  {
+    "id": "tor-garadon",
+    "name": "Tor Garadon",
+    "faction": "Imperial Fists",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": "3+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "artificer-grav-gun",
+        "name": "Artificer Grav Gun",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-vehicle 2+"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "hand-of-defiance",
+        "name": "Hand of Defiance",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Signum Array",
+      "Siege Captain",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "tor-garadon": {
+        "id": "tor-garadon",
+        "name": "Tor Garadon",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "artificer-grav-gun",
+          "hand-of-defiance"
+        ],
+        "wargearNames": {
+          "artificer-grav-gun": "Artificer Grav Gun",
+          "hand-of-defiance": "Hand of Defiance"
+        },
+        "typeId": "tor-garadon",
+        "typeName": "Tor Garadon"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tor-garadon": 1
+        },
+        "points": 90
+      }
+    ]
+  }
+]

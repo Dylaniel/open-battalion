@@ -28,7 +28,6 @@ const BLOCKED_FOLDER =
 const FOLDER_EXEMPT = new Set([
   'src/data/editions/10th/reference.ts',
   'src/data/editions/11th/reference.ts',
-  'src/data/fallback/factions-v3/space-marines.json',
 ]);
 const DATA_KEYS = /^(pointTiers|modelGroups)$/;
 // The data files without either of those, by keys that one object of theirs has together.
@@ -70,7 +69,7 @@ const isSourceObject = (value) =>
   hasShape(value, SOURCE_SHAPES) ||
   (typeof value.$id === 'string' && value.$id.startsWith(SOURCE_SCHEMA_ID));
 
-// chapterOverlays.json lists the units a chapter lacks; the app's fallback copy lists none.
+// chapterOverlays.json lists the units a chapter lacks.
 const isDataObject = (value) =>
   hasShape(value, DATA_SHAPES) ||
   (Object.hasOwn(value, 'baseFaction') && value.excludedBaseUnitIds?.length > 0);

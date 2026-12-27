@@ -27,67 +27,26 @@ afterEach(() => {
 });
 
 describe('resolveDataDirs', () => {
-  it('prefers src/data/public when both public files exist (even if linked also exists)', () => {
-    const root = makeRepo();
-    writePair(path.join(root, 'src', 'data', 'public'));
-    writePair(path.join(root, 'src', 'data'));
-
-    expect(resolveDataDirs(root)).toEqual({
-      dir: path.join(root, 'src', 'data', 'public'),
+  it('unconditionally resolves src/data/public whether public, linked, or neither exists', () => {
+    const emptyRoot = makeRepo();
+    expect(resolveDataDirs(emptyRoot)).toEqual({
+      dir: path.join(emptyRoot, 'src', 'data', 'public'),
       source: 'public',
     });
-  });
 
-  it('falls back to linked src/data when public data is absent or partial', () => {
-    const root = makeRepo();
-    writePair(path.join(root, 'src', 'data'));
-
-    expect(resolveDataDirs(root)).toEqual({
-      dir: path.join(root, 'src', 'data'),
-      source: 'linked',
+    const linkedOnly = makeRepo();
+    writePair(path.join(linkedOnly, 'src', 'data'));
+    expect(resolveDataDirs(linkedOnly)).toEqual({
+      dir: path.join(linkedOnly, 'src', 'data', 'public'),
+      source: 'public',
     });
 
-    // Partial public: only space-marines.json without chapterOverlays.json.
-    fs.mkdirSync(path.join(root, 'src', 'data', 'public', 'factions-v3'), { recursive: true });
-    fs.writeFileSync(
-      path.join(root, 'src', 'data', 'public', 'factions-v3', 'space-marines.json'),
-      '[]'
-    );
-    expect(resolveDataDirs(root)).toEqual({
-      dir: path.join(root, 'src', 'data'),
-      source: 'linked',
-    });
-
-    // Partial public: only chapterOverlays.json without space-marines.json.
-    fs.rmSync(path.join(root, 'src', 'data', 'public', 'factions-v3', 'space-marines.json'));
-    fs.writeFileSync(path.join(root, 'src', 'data', 'public', 'chapterOverlays.json'), '{}');
-    expect(resolveDataDirs(root)).toEqual({
-      dir: path.join(root, 'src', 'data'),
-      source: 'linked',
-    });
-  });
-
-  it('falls back to src/data/fallback when neither public nor linked has both files', () => {
-    const root = makeRepo();
-    expect(resolveDataDirs(root)).toEqual({
-      dir: path.join(root, 'src', 'data', 'fallback'),
-      source: 'fallback',
-    });
-
-    // Partial linked: only space-marines.json.
-    fs.mkdirSync(path.join(root, 'src', 'data', 'factions-v3'), { recursive: true });
-    fs.writeFileSync(path.join(root, 'src', 'data', 'factions-v3', 'space-marines.json'), '[]');
-    expect(resolveDataDirs(root)).toEqual({
-      dir: path.join(root, 'src', 'data', 'fallback'),
-      source: 'fallback',
-    });
-
-    // Partial linked: only chapterOverlays.json.
-    fs.rmSync(path.join(root, 'src', 'data', 'factions-v3', 'space-marines.json'));
-    fs.writeFileSync(path.join(root, 'src', 'data', 'chapterOverlays.json'), '{}');
-    expect(resolveDataDirs(root)).toEqual({
-      dir: path.join(root, 'src', 'data', 'fallback'),
-      source: 'fallback',
+    const both = makeRepo();
+    writePair(path.join(both, 'src', 'data', 'public'));
+    writePair(path.join(both, 'src', 'data'));
+    expect(resolveDataDirs(both)).toEqual({
+      dir: path.join(both, 'src', 'data', 'public'),
+      source: 'public',
     });
   });
 });

@@ -28,20 +28,15 @@ const jsonFiles = (dir: string): string[] =>
 const dataDir = path.resolve(process.cwd(), 'src', 'data');
 
 describe('the unit schema over the catalogue files', () => {
-  it('accepts the public fallback data and units.json', () => {
-    const files = [
-      ...jsonFiles(path.join(dataDir, 'fallback', 'factions-v3')),
-      path.join(dataDir, 'units.json'),
-    ];
-    expect(files.length).toBeGreaterThan(1);
-    for (const file of files) expect(firstError(readJson(file)), file).toBeNull();
+  it('accepts units.json', () => {
+    expect(firstError(readJson(path.join(dataDir, 'units.json')))).toBeNull();
   });
 
   it.skipIf(!HAS_REAL_DATA)(
     'accepts every real unit',
     () => {
       const files = jsonFiles(REAL_DATA_DIR);
-      expect(files.length).toBeGreaterThan(0);
+      expect(files.length).toBe(34);
       for (const file of files) expect(firstError(readJson(file)), file).toBeNull();
     },
     60_000

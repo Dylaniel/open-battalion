@@ -5,7 +5,6 @@ import { createRosterLoader, type RosterLoader } from './rosterLoader';
 
 const PUBLIC_ROOT: string = path.resolve(process.cwd(), 'src', 'data', 'public');
 const PRIVATE_ROOT: string = path.resolve(process.cwd(), 'src', 'data');
-const FALLBACK_ROOT: string = path.resolve(process.cwd(), 'src', 'data', 'fallback');
 
 const hasPair = (dir: string): boolean =>
   fs.existsSync(path.join(dir, 'factions-v3', 'space-marines.json')) &&
@@ -15,19 +14,12 @@ export const PUBLIC_DATA_DIR: string = path.join(PUBLIC_ROOT, 'factions-v3');
 export const PRIVATE_DATA_DIR: string = path.join(PRIVATE_ROOT, 'factions-v3');
 export const HAS_PRIVATE_DATA: boolean = hasPair(PRIVATE_ROOT);
 
-// Mirrors scripts/dataDirs.mjs resolution order: public -> linked -> fallback.
-const resolvedRoot: string = hasPair(PUBLIC_ROOT)
-  ? PUBLIC_ROOT
-  : HAS_PRIVATE_DATA
-    ? PRIVATE_ROOT
-    : FALLBACK_ROOT;
+export const REAL_DATA_DIR: string = PUBLIC_DATA_DIR;
+export const REAL_OVERLAYS_FILE: string = path.join(PUBLIC_ROOT, 'chapterOverlays.json');
 
-export const REAL_DATA_DIR: string = path.join(resolvedRoot, 'factions-v3');
-export const REAL_OVERLAYS_FILE: string = path.join(resolvedRoot, 'chapterOverlays.json');
+export const HAS_REAL_DATA: boolean = hasPair(PUBLIC_ROOT);
 
-export const HAS_REAL_DATA: boolean = resolvedRoot !== FALLBACK_ROOT;
-
-/** Reads one faction JSON from `REAL_DATA_DIR` (public or linked), or returns `[]` when unavailable. */
+/** Reads one faction JSON from `REAL_DATA_DIR` (`src/data/public/factions-v3`), or returns `[]` when unavailable. */
 export const loadRealFactionSync = (slug: string): Unit[] => {
   if (!HAS_REAL_DATA) return [];
   const filePath = path.join(REAL_DATA_DIR, `${slug}.json`);
