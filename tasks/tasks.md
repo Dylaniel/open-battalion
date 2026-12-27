@@ -17,18 +17,17 @@
 
 ## Start here
 
-State on 2026-12-26: **Batch 23 (immediate priority) is approved to plan/execute ahead of Batch 18.** The owner ruled that a clean `git clone` of the public repo must run wholly out of the box with **prose-free playable data** (stats, points, wargear/composition rules, unit names, and full ability name lists — zero verbatim GW rules prose), while `warhammerEditionData` serves as the private library of original data rather than a runtime dependency. **21.24 is parked clean and pushed** on `task-21.24-data` in both repos (app `c0ec53b`, 24 ahead / 1 behind `origin/main`; data `e69aea7` in `warhammerEditionData-wt10`; **zero uncommitted changes anywhere, so no `git stash` was needed**) while Batch 23 runs first. 21.00 and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
+State on 2026-12-26: **Batch 23 (`25.00`–`25.50`) is complete, merged, archived, and pushed.** A clean `git clone` of `Dylaniel/warhammer-army-builder` now runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 1,778 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. **21.24 is parked clean and pushed** on `task-21.24-data` in both repos (app `c0ec53b`; data `e69aea7` in `warhammerEditionData-wt10`; zero uncommitted changes) and is ready to resume next (re-exporting `src/data/public/` when `task-21.24-data` merges). 21.00 and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
 
 **Batch 17 is done** and its walkthrough of [`known-issues.md`](known-issues.md) held (owner, 2026-12-24): the faction change is on hold there as provisional; the two notes on the [Crucible] rules page stay until someone can look in the book. **Batch 21 is done and archived** (`23.00`–`23.40`, including `23.30`, `23.31`, and `23.32`; `23.40` stays on `task-11.56-all-factions` until 11.56 finishes): summary in [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md). **Batch 18 is paused at `21.24`:** 21.00 and 21.21 to 21.23 are done, `task-21.24-data` is parked clean and pushed; its other tasks wait for the owner's go-ahead after Batch 23. The 21 faults 21.70 found are in the tasks of Batch 18 (owner, 2026-12-24). That batch comes from the full audit against print (21.60): findings in [`21.60-audit-log.md`](21.60-audit-log.md), values in the data repo, `docs/21.60-print-audit.md`.
 
 **Order of work**
 
-1. **Batch 23 (immediate priority, owner 2026-12-26):** standalone public repo with prose-free playable data from `git clone` (`25.00`–`25.50`). Plan: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md).
-2. **Batch 18 (paused at `21.24`):** resume `task-21.24-data` (app `c0ec53b`, data `e69aea7`), then `21.10`, `21.80`, `21.30`, `21.40`, `21.90`. Plan: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md). Read its section "Code this batch makes obsolete" first.
-3. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
-4. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
+1. **Batch 18 (paused at `21.24`, next up):** resume `task-21.24-data` (app `c0ec53b`, data `e69aea7`), then `21.10`, `21.80`, `21.30`, `21.40`, `21.90` (re-running `npm run export:public-data` after each 10th data merge). Plan: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md). Read its section "Code this batch makes obsolete" first.
+2. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
+3. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
 
-The order of 2 to 3 is the owner's (2026-12-22, 23 and 24); Batch 23 moved to #1 on 2026-12-26. **Batch 21** is done and archived: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
+The order of 1 to 2 is the owner's (2026-12-22, 23 and 24); **Batch 23** (`25.00`–`25.50`) is done and archived: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md). **Batch 21** is done and archived: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
 
 **Where things are** (live branches and free/dirty state: run `node .claude/skills/orchestrator-merge/scripts/of-git.mjs status` and, in the data repo, `git worktree list`; static link notes below, folders in `C:/Users/xboxl/projects/warhammerProject/`):
 
@@ -36,7 +35,7 @@ The order of 2 to 3 is the owner's (2026-12-22, 23 and 24); Batch 23 moved to #1
 |---|---|
 | `warhammer-army-builder` | App main checkout (on `main`; local `src/data/factions-v3` junction currently points to `warhammerEditionData-wt10/10th/factions-v3`, which is on parked `task-21.24-data`) |
 | `openforge-wt` | Paused 11th edition work until `23.40`; relink data after merging `main` |
-| `openforge-wt2`, `openforge-wt3` | Free clean worktrees (`openforge-wt2` detached at `c0ec53b`, `openforge-wt3` at `9c72ea5`). Their data links may point at the main data folder, where a parser run would write into the 11.56 branch: check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
+| `openforge-wt2`, `openforge-wt3` | Free clean detached worktrees (`openforge-wt2` at `029acaf`, `openforge-wt3` at `3a7b348`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
 | `warhammerEditionData/warhammerEditionData` | Private data repo; app reads 10th data from its branch `task-11.56-all-factions` (merge data `main` into it after every data merge) |
 | `warhammerEditionData-wt10` | Data worktree for 10th parser work — holds parked clean `task-21.24-data` (`e69aea7`); agent guard blocks deleting it |
 | `warhammerEditionData-wt` | Paused 11th edition checker until `23.40` |
@@ -57,16 +56,6 @@ These block nothing.
 ## Open work, by batch
 
 Tasks run in the order listed; numbering is in Process decisions.
-
-## Batch 23 — standalone public repo (prose-free playable data)
-
-**Immediate priority (owner, 2026-12-26).** Full spec, parked-state inventory, and task breakdown: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md). Done when a clean `git clone` of the public repo runs wholly out of the box with all 34 10th-edition factions, full ability name lists, full wargear/composition rules enforced, zero verbatim GW rules prose, and zero runtime dependency on `warhammerEditionData`.
-
-- [ ] **25.50 Production launch hygiene & standalone docs sync** *(Medium tier; review, then QA; design: [`25.00-public-prose-free-data.md`](taskImplDesign/25.00-public-prose-free-data.md))*. Gate `Max Point Tester` behind `process.env.NODE_ENV !== 'production'`, verify clean-clone `npm run build && npm start` binds `0.0.0.0:$PORT`, remove stray empty local `src/data/units/`, graduate/clear `25.00` design, and update `README.md`, `src/data/README.md`, `scripts/README.md`, `.agents/RUNBOOK.md`, and `.agents/AGENTS.md`.
-
----
-
-**Batch 23 (end)**
 
 ## Batch 18 — where 10th edition differs from print
 
@@ -179,7 +168,7 @@ Context that shapes decisions but isn't a task. Keep it current.
 
 - **The GitHub repository is public** (`Dylaniel/warhammer-army-builder`). Anything committed, including these docs, is world-readable.
 - **Licensed under GPLv3 or later** (owner's choice, 2026-12-13; text in `LICENSE`, notice in `README.md`). Anyone may reuse and change the code, but what they distribute from it must be GPL too. It covers only the project's own code, never Games Workshop material or BSData-derived data.
-- **10th-edition data moved to private `Dylaniel/warhammerEditionData` (2026-12-21); prose-free public export planned in Batch 23 (2026-12-26).** Currently the tracked working tree still holds zero GW/BSData unit data (local dev links `warhammerEditionData/10th/` via `npm run link:data` and public CI uses `src/data/fallback/`); Batch 23 (`25.00`–`25.50`) will commit prose-free playable data so `git clone` runs wholly standalone while keeping raw sources and verbatim rules prose private. Older public git commits still retain historical `factions-v3/` unless history is rewritten with explicit owner approval. Its `10th/raw-data/` may be the only usable BSData copy left (the November 2026 DMCA notice removed the originals), so never run `scripts/fetch-data.js`.
+- **Prose-free playable 10th-edition data committed in `src/data/public/` (Batch 23, 2026-12-26); original sources & verbatim output live in private `Dylaniel/warhammerEditionData`.** A clean `git clone` runs wholly standalone using the 34 canonical prose-free faction JSON files and `chapterOverlays.json` (zero verbatim GW rules prose, enforced by `scripts/check-no-game-data.mjs` and `scripts/publicDataShape.mjs`); `npm run link:data` is optional and used only for `parse:bsdata`, `data-audit` repro, `print-check`, and `HAS_PRIVATE_DATA` tests. Older public git commits still retain historical `factions-v3/` unless history is rewritten with explicit owner approval. The private repo's `10th/raw-data/` may be the only usable BSData copy left (the November 2026 DMCA notice removed the originals), so never run `scripts/fetch-data.js`.
 - **Not yet deployed.** Vercel isn't connected (low priority, owner 2026-12-16). The app is static, with no backend or environment variables, so it needs no special configuration when it is. Vercel's free Hobby plan is for non-commercial use only.
 - **10th edition data is final.** The game has moved to 11th edition, so 10th-edition points and stats no longer change upstream. The 11th-edition plan is `batch-8-11th-edition.md`.
 - **No accounts or server.** Armies live in each user's browser `localStorage`; moving between devices relies on 6.7's import and export.
