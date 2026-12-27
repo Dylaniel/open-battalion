@@ -6,6 +6,7 @@ import type { IndexedNode, SourceIndex, XmlNode } from './common';
 import {
   applyGearPatches,
   applyGearRenames,
+  applyNotOffered,
   GEAR_FIXES,
   gearFixKey,
   openLockedWhereClosed,
@@ -223,6 +224,42 @@ describe('what a fix does to built groups', () => {
     } as unknown as Record<string, ModelGroup>;
     applyGearRenames(groups, fix, new Set());
     expect(groups.m.wargearNames).toEqual({ a: 'A & B', other: 'Other' });
+  });
+});
+
+describe('what print does not give (notOffered)', () => {
+  const unitOf = (extra: object = {}) =>
+    ({
+      modelGroups: {
+        a: { availableOptions: [{ id: 'x', max: 1 }, { id: 'y' }] },
+        b: { availableOptions: [{ id: 'x', ...extra }] },
+      },
+      weapons: [{ id: 'pod' }, { id: 'gun' }],
+    }) as unknown as Parameters<typeof applyNotOffered>[0];
+  const fix = fixOf({ notOffered: { options: ['x'], weapons: ['pod'] } });
+
+  it('caps the option at 0 on every model group, keeping its id, and drops the weapon', () => {
+    const unit = unitOf();
+    const used = new Set<string>(['sheet']);
+    applyNotOffered(unit, fix, used);
+    expect(Object.values(unit.modelGroups ?? {}).map((g) => g.availableOptions)).toEqual([
+      [{ id: 'x', max: 0 }, { id: 'y' }],
+      [{ id: 'x', max: 0 }],
+    ]);
+    expect(unit.weapons.map((w) => w.id)).toEqual(['gun']);
+    expect(unusedGearFixes([fix], used)).toEqual([]);
+  });
+
+  it('reports an option or weapon the datasheet does not have, so the parse fails', () => {
+    const stale = fixOf({ notOffered: { options: ['gone'], weapons: ['lost'] } });
+    const used = new Set<string>(['sheet']);
+    applyNotOffered(unitOf(), stale, used);
+    expect(unusedGearFixes([stale], used)).toEqual(['Test unit: notOffered gone', 'Test unit: weapon lost']);
+  });
+
+  it('refuses an option whose cap a rule changes: it would not stay at 0', () => {
+    const limitModifiers = [{ field: 'max', op: 'set', value: 1 }];
+    expect(() => applyNotOffered(unitOf({ limitModifiers }), fix, new Set())).toThrow(/a cap a rule changes/);
   });
 });
 

@@ -6,7 +6,7 @@
  * `patches` change the datasheet's own BSData nodes before anything reads them; a shared node is
  * changed for that datasheet only. The other fields are read by `buildWargear` and `buildUnit`.
  */
-import type { ModelGroup, WargearChoiceGroup, WargearOption } from '../../src/types/army';
+import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '../../src/types/army';
 import { attr, isNode, listOf } from './common';
 import type { IndexedNode, SourceIndex, XmlNode } from './common';
 
@@ -49,6 +49,12 @@ export interface GearFix {
   patches?: NodePatch[];
   /** Built options renamed, keeping their ids: a default bundle that holds one item more. */
   renames?: { modelGroupId: string; optionId: string; name: string }[];
+  /**
+   * What print does not give the datasheet. An option (by built id, on every model group that has it)
+   * keeps its id with `max: 0`: not offered, while a pick saved earlier stays and is warned about.
+   * Deleting it would drop that pick on load. `weapons` are the profiles only such an option brought.
+   */
+  notOffered?: { options: string[]; weapons?: string[] };
 }
 
 const link = (id: string, name: string, targetId: string, extra: XmlNode = {}): XmlNode => ({
@@ -95,7 +101,37 @@ const plainSergeant: XmlNode = {
   ]),
 };
 
+/** A T'au datasheet print gives fewer drones than BSData. `losesPod`: the Missile Drone's weapon goes too. */
+const fewerDrones = (
+  datasheetId: string,
+  unit: string,
+  drones: readonly ('guardian' | 'missile' | 'shield')[],
+  losesPod = false
+): GearFix => ({
+  datasheetId,
+  unit,
+  why: "print's option list does not have these drones",
+  notOffered: {
+    options: drones.map((drone) => 'drones-0-2-' + drone + '-drone'),
+    ...(losesPod ? { weapons: ['missile-pod'] } : {}),
+  },
+});
+
 export const GEAR_FIXES: readonly GearFix[] = [
+  fewerDrones('de16-2476-9749-b603', 'Crisis Battlesuits [Legends]', ['guardian', 'missile']),
+  fewerDrones('9373-d0b3-94c9-e47', 'Crisis Fireknife Battlesuits', ['guardian', 'missile']),
+  fewerDrones('fb32-c683-b38f-d339', 'Crisis Starscythe Battlesuits', ['guardian', 'missile'], true),
+  fewerDrones('e88f-bc7a-c3f5-8e47', 'Crisis Sunforge Battlesuits', ['guardian', 'missile'], true),
+  fewerDrones('afc0-2b21-8ddc-3b2a', 'Breacher Team', ['missile'], true),
+  fewerDrones('a594-317-b90a-a226', 'Broadside Battlesuits', ['guardian']),
+  fewerDrones('8f32-9697-ed41-6e3', 'Cadre Fireblade', ['guardian', 'missile'], true),
+  fewerDrones('3a73-7255-c639-e89e', 'Commander in Coldstar Battlesuit', ['guardian', 'missile']),
+  fewerDrones('6de0-279f-b471-65ca', 'Commander in Crisis Battlesuit [Legends]', ['guardian', 'missile']),
+  fewerDrones('99fa-35-ba6e-5354', 'Commander in Enforcer Battlesuit', ['guardian', 'missile']),
+  fewerDrones('5e66-6f0-a181-cc4d', 'Ethereal', ['guardian', 'missile'], true),
+  fewerDrones('2598-d700-9952-e439', 'Pathfinder Team', ['guardian', 'missile'], true),
+  fewerDrones('5d3a-803e-7cbc-b2f1', 'Stealth Battlesuits', ['guardian', 'missile', 'shield'], true),
+  fewerDrones('acdd-2901-1a75-99f4', 'Strike Team', ['missile'], true),
   {
     datasheetId: '4b94-c22e-84f9-8d32',
     unit: 'Aestred Thurga and Agathae Dolan',
@@ -462,6 +498,33 @@ export const applyGearRenames = (
   });
 };
 
+/** Applies the fix's `notOffered` to the built unit. A cap a rule could raise can't be locked. */
+export const applyNotOffered = (
+  unit: Pick<Unit, 'modelGroups' | 'weapons'>,
+  fix: GearFix | undefined,
+  used: Set<string>
+): void => {
+  if (fix?.notOffered === undefined) return;
+  const groups = Object.values(unit.modelGroups ?? {});
+  fix.notOffered.options.forEach((optionId) => {
+    groups.forEach((group) => {
+      const option = group.availableOptions.find((o) => o.id === optionId);
+      if (option === undefined) return;
+      if ((option.limitModifiers ?? []).some((m) => m.field !== 'min')) {
+        throw new Error('gear fix: ' + fix.unit + ': ' + optionId + ' has a cap a rule changes');
+      }
+      option.max = 0;
+      used.add(gearFixKey(fix, 'notOffered', optionId));
+    });
+  });
+  (fix.notOffered.weapons ?? []).forEach((weaponId) => {
+    const kept = unit.weapons.filter((w) => w.id !== weaponId);
+    if (kept.length === unit.weapons.length) return;
+    unit.weapons = kept;
+    used.add(gearFixKey(fix, 'weapon', weaponId));
+  });
+};
+
 /** Every datasheet and every id of the table that the run never found, as `unit: kind id`. */
 export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<string>): string[] =>
   fixes.flatMap((fix) => {
@@ -472,6 +535,8 @@ export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<str
       ...(fix.optional ?? []).map((id): [string, string] => ['optional', id]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
       ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.optionId]),
+      ...(fix.notOffered?.options ?? []).map((id): [string, string] => ['notOffered', id]),
+      ...(fix.notOffered?.weapons ?? []).map((id): [string, string] => ['weapon', id]),
     ];
     return expected
       .filter(([kind, id]) => !used.has(gearFixKey(fix, kind, id)))

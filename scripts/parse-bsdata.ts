@@ -98,6 +98,7 @@ import {
 import {
   applyGearPatches,
   applyGearRenames,
+  applyNotOffered,
   GEAR_FIXES,
   openLockedWhereClosed,
   unusedGearFixes,
@@ -554,6 +555,7 @@ const buildUnit = (
   if (unitWargear !== undefined && unitWargear.options.length > 0) unit.unitWargearOptions = unitWargear.options;
   if (crucible !== undefined) unit.crucible = true;
   applyGearRenames(unit.modelGroups ?? {}, gearFix, diagnostics.gearFixes);
+  applyNotOffered(unit, gearFix, diagnostics.gearFixes);
   markInPlayOnly(unit, datasheetId);
   return unit;
 };
