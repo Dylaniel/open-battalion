@@ -4,7 +4,7 @@ import { XMLParser } from 'fast-xml-parser';
 import type { ModelGroup, Unit } from '../../src/types/army';
 import { applyTypeWargearChange, getUnitTypeWarnings } from '../../src/utils/unitTypeWargear';
 import { effectiveGroupBounds, effectiveOptionLimits } from '../../src/utils/wargearLimits';
-import { attr, isNode, newDiagnostics } from './common';
+import { attr, isNode, listOf, newDiagnostics } from './common';
 import type { IndexedNode, RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { attachLimits } from './limits';
 import {
@@ -2216,5 +2216,46 @@ describe('buildWargear: the gear a mandatory wrapper brings (task 21.24)', () =>
       'm'
     );
     expect(result.equipped).toEqual([]);
+  });
+});
+
+describe('buildWargear: a choice group on a mandatory item (task 21.24)', () => {
+  const shared = sharedWeapons([
+    ['a', 'Test flamer'],
+    ['b', 'Test bolter'],
+    ['f', 'Test fist'],
+  ]);
+  // Its own constraint ids, so a modifier moved onto the group's cap is visible.
+  const inner = pickGroup(
+    'inner',
+    'Ranged',
+    limits(1, 1).split('id="c-').join('id="g-'),
+    link('ia', 'Test flamer', 'a') + link('ib', 'Test bolter', 'b'),
+    'ib'
+  );
+  const cancel =
+    '<modifiers><modifier type="set" value="0" field="c-max1"><conditions>' +
+    '<condition type="atLeast" value="1" field="selections" scope="unit" childId="x"/>' +
+    '</conditions></modifier></modifiers>';
+  const model = (itemExtra: string): string =>
+    modelOf(
+      '<selectionEntryGroup id="wargear" name="Wargear"><entryLinks>' +
+        link('lf', 'Test fist', 'f', limits(1, 1) + itemExtra + '<selectionEntryGroups>' + inner + '</selectionEntryGroups>') +
+        '</entryLinks></selectionEntryGroup>'
+    );
+
+  it('emits the group, with its default carried and replaced', () => {
+    const { result } = build(shared + model(''), 'm');
+    expect(result.equipped).toEqual(['test-fist', 'test-bolter']);
+    expect(groupOf(result, 'ranged')).toMatchObject({ min: 1, max: 1, replaces: ['test-bolter'] });
+  });
+
+  it("closes the group together with the item it sits on", () => {
+    const { result } = build(shared + model(cancel), 'm');
+    const source = result.sources.groups['ranged'];
+    const fields = source.nodes.flatMap((node) =>
+      listOf(node, 'modifiers', 'modifier').map((mod) => attr(mod, 'field'))
+    );
+    expect(fields).toContain('g-max1');
   });
 });

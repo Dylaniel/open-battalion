@@ -489,6 +489,56 @@ const copiesOf = (index: SourceIndex, entry: XmlNode): number => {
   return conditional ? 1 : min;
 };
 
+/**
+ * The group with the "no more than 0" modifiers of the item around it moved onto its own cap: a
+ * choice on an item the unit has traded away is closed with it.
+ */
+const withItemCancellations = (group: XmlNode, item: XmlNode): XmlNode => {
+  const capOf = (node: XmlNode): string[] =>
+    listOf(node, 'constraints', 'constraint')
+      .filter((constraint) => attr(constraint, 'type') === 'max')
+      .map((constraint) => attr(constraint, 'id'))
+      .filter((id): id is string => id !== undefined);
+  const groupCap = capOf(group)[0];
+  const itemCaps = new Set(capOf(item));
+  const cancelling = listOf(item, 'modifiers', 'modifier').filter(
+    (mod) => attr(mod, 'type') === 'set' && toNumber(attr(mod, 'value')) === 0 && itemCaps.has(attr(mod, 'field') ?? '')
+  );
+  if (groupCap === undefined || cancelling.length === 0) return group;
+  return {
+    ...group,
+    modifiers: {
+      modifier: listOf(group, 'modifiers', 'modifier').concat(cancelling.map((mod) => ({ ...mod, '@_field': groupCap }))),
+    },
+  };
+};
+
+/**
+ * The choice groups sitting on a mandatory item of a container (a Dreadnought combat weapon's
+ * built-in ranged weapon). The caller appends them after the model's own groups, so no existing
+ * group id moves.
+ */
+const mandatoryItemGroups = (index: SourceIndex, refs: readonly WargearGroupRef[]): WargearGroupRef[] => {
+  const found: WargearGroupRef[] = [];
+  const seen = new Set(refs.map((ref) => attr(ref.node, 'id')));
+  for (const ref of refs) {
+    if (!entriesAreIndependent(ref.node, ref.bounds)) continue;
+    for (const entry of containerEntriesOf(ref.node)) {
+      if (classifyContainerEntry(index, entry) !== 'equipped') continue;
+      for (const node of entryNodesOf(index, entry)) {
+        for (const inner of listOf(node, 'selectionEntryGroups', 'selectionEntryGroup')) {
+          const name = attr(inner, 'name');
+          const id = attr(inner, 'id');
+          if ((name !== undefined && META_SUBTREES.indexOf(name) !== -1) || seen.has(id)) continue;
+          seen.add(id);
+          found.push({ node: withItemCancellations(inner, entry), bounds: selectionBounds(inner) });
+        }
+      }
+    }
+  }
+  return found;
+};
+
 /** Whether neither the entry nor its link target has a profile: it only holds other entries. */
 const isWrapperItem = (index: SourceIndex, entry: XmlNode): boolean =>
   entryNodesOf(index, entry).every(
@@ -553,7 +603,8 @@ export const buildWargear = (
     }
     return ids;
   };
-  const refs = wargearGroupsOf(index, modelNode, listedLinks);
+  const ownRefs = wargearGroupsOf(index, modelNode, listedLinks);
+  const refs = ownRefs.concat(mandatoryItemGroups(index, ownRefs));
   /** The choice group each ref became, by index into `refs` (an entry inside one may be carried by its default, see addMandatoryLinks). */
   const emittedRefs = new Map<number, WargearChoiceGroup>();
   /** Names of options that defaultAmount selects by default, per ref: they join the loadout. */
