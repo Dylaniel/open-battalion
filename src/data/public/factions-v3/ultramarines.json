@@ -1,0 +1,2010 @@
+[
+  {
+    "id": "captain-sicarius",
+    "name": "Captain Sicarius",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "artisan-plasma-pistol",
+        "name": "Artisan Plasma Pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "talassarian-tempest-blade",
+        "name": "Talassarian Tempest Blade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Lead From the Front",
+      "Knight Champion of Macragge",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "captain-sicarius": {
+        "id": "captain-sicarius",
+        "name": "Captain Sicarius",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "artisan-plasma-pistol",
+          "talassarian-tempest-blade"
+        ],
+        "wargearNames": {
+          "artisan-plasma-pistol": "Artisan Plasma Pistol",
+          "talassarian-tempest-blade": "Talassarian Tempest Blade"
+        },
+        "typeId": "captain-sicarius",
+        "typeName": "Captain Sicarius"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "captain-sicarius": 1
+        },
+        "points": 85
+      }
+    ]
+  },
+  {
+    "id": "captain-titus",
+    "name": "Captain Titus",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-chainsword",
+        "name": "Master-crafted Chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-infantry 2+"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-bolter",
+        "name": "Master-crafted Bolter",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Heavy"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Press the Attack",
+      "Honour of Ultramar",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment",
+      "Feel No Pain"
+    ],
+    "modelGroups": {
+      "captain-titus": {
+        "id": "captain-titus",
+        "name": "Captain Titus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "master-crafted-chainsword",
+          "master-crafted-bolter"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "master-crafted-chainsword": "Master-crafted Chainsword",
+          "master-crafted-bolter": "Master-crafted Bolter"
+        },
+        "typeId": "captain-titus",
+        "typeName": "Captain Titus"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "captain-titus": 1
+        },
+        "points": 90
+      }
+    ]
+  },
+  {
+    "id": "cato-sicarius",
+    "name": "Cato Sicarius",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "artisan-plasma-pistol",
+        "name": "Artisan Plasma Pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "talassarian-tempest-blade-strike",
+        "name": "➤ Talassarian Tempest Blade - Strike",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "talassarian-tempest-blade-coup-de-grace",
+        "name": "➤ Talassarian Tempest Blade - Coup de Grace",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "talassarian-tempest-blade-sweep",
+        "name": "➤ Talassarian Tempest Blade - Sweep",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Knight Champion of Macragge",
+      "Honour or Death",
+      "Leader",
+      "Invulnerable Save (4+)",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "cato-sicarius": {
+        "id": "cato-sicarius",
+        "name": "Cato Sicarius",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "artisan-plasma-pistol",
+          "talassarian-tempest-blade"
+        ],
+        "wargearNames": {
+          "artisan-plasma-pistol": "Artisan Plasma Pistol",
+          "talassarian-tempest-blade": "Talassarian Tempest Blade"
+        },
+        "typeId": "cato-sicarius",
+        "typeName": "Cato Sicarius"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cato-sicarius": 1
+        },
+        "points": 95
+      }
+    ]
+  },
+  {
+    "id": "chaplain-cassius-legends",
+    "name": "Chaplain Cassius [Legends]",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "5+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "infernus",
+        "name": "Infernus",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "artificer-crozius",
+        "name": "Artificer Crozius",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Catechism of Death",
+      "Inspired Retribution",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "chaplain-cassius-legends": {
+        "id": "chaplain-cassius-legends",
+        "name": "Chaplain Cassius [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "5+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "infernus",
+          "artificer-crozius"
+        ],
+        "wargearNames": {
+          "infernus": "Infernus",
+          "artificer-crozius": "Artificer Crozius"
+        },
+        "typeId": "chaplain-cassius-legends",
+        "typeName": "Chaplain Cassius [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaplain-cassius-legends": 1
+        },
+        "points": 80
+      }
+    ]
+  },
+  {
+    "id": "chief-librarian-tigurius",
+    "name": "Chief Librarian Tigurius",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "storm-of-the-emperors-wrath-witchfire",
+        "name": "➤ Storm of the Emperor’s Wrath - Witchfire",
+        "type": "Assault",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Psychic"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "storm-of-the-emperors-wrath-focused-witchfire",
+        "name": "➤ Storm of the Emperor’s Wrath - Focused Witchfire",
+        "type": "Assault",
+        "range": 18,
+        "attacks": "2D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Hazardous",
+          "Psychic"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "rod-of-tigurius",
+        "name": "Rod of Tigurius",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Hood of Hellfire",
+      "Master of Prescience (Psychic)",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "chief-librarian-tigurius": {
+        "id": "chief-librarian-tigurius",
+        "name": "Chief Librarian Tigurius",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "storm-of-the-emperors-wrath",
+          "rod-of-tigurius"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "storm-of-the-emperors-wrath": "Storm of the Emperor’s Wrath",
+          "rod-of-tigurius": "Rod of Tigurius"
+        },
+        "typeId": "chief-librarian-tigurius",
+        "typeName": "Chief Librarian Tigurius"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chief-librarian-tigurius": 1
+        },
+        "points": 75
+      }
+    ]
+  },
+  {
+    "id": "lieutenant-titus",
+    "name": "Lieutenant Titus",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes Chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Press the Attack",
+      "Honour of the Chapter",
+      "Leader",
+      "Feel No Pain",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "lieutenant-titus": {
+        "id": "lieutenant-titus",
+        "name": "Lieutenant Titus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "astartes-chainsword"
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy Bolt Pistol",
+          "astartes-chainsword": "Astartes Chainsword"
+        },
+        "typeId": "lieutenant-titus",
+        "typeName": "Lieutenant Titus"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lieutenant-titus": 1
+        },
+        "points": 70
+      }
+    ]
+  },
+  {
+    "id": "marneus-calgar",
+    "name": "Marneus Calgar",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 200,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gauntlets-of-ultramar",
+        "name": "Gauntlets of Ultramar",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Pistol",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "gauntlets-of-ultramar-melee",
+        "name": "Gauntlets of Ultramar",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "victrix-power-sword",
+        "name": "Victrix Power Sword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Inspiring Leader",
+      {
+        "name": "Master Tactician",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Honour Guard of Macragge",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "marneus-calgar": {
+        "id": "marneus-calgar",
+        "name": "Marneus Calgar",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "gauntlets-of-ultramar"
+        ],
+        "wargearNames": {
+          "gauntlets-of-ultramar": "Gauntlets of Ultramar"
+        },
+        "typeId": "marneus-calgar",
+        "typeName": "Marneus Calgar"
+      },
+      "victrix-honour-guard": {
+        "id": "victrix-honour-guard",
+        "name": "Victrix Honour Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "victrix-power-sword"
+        ],
+        "wargearNames": {
+          "victrix-power-sword": "Victrix Power Sword"
+        },
+        "typeId": "victrix-honour-guard",
+        "typeName": "Victrix Honour Guard"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "marneus-calgar": 1,
+          "victrix-honour-guard": 2
+        },
+        "points": 200
+      }
+    ]
+  },
+  {
+    "id": "marneus-calgar-in-armour-of-antilochus",
+    "name": "Marneus Calgar in Armour of Antilochus",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 140,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gauntlets-of-ultramar",
+        "name": "Gauntlets of Ultramar",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Pistol",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "gauntlets-of-ultramar-melee",
+        "name": "Gauntlets of Ultramar",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Inspiring Leader",
+      {
+        "name": "Master Tactician",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Leader",
+      "Invulnerable Save (4+)",
+      "Deep Strike",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "marneus-calgar-in-armour-of-antilochus": {
+        "id": "marneus-calgar-in-armour-of-antilochus",
+        "name": "Marneus Calgar in Armour of Antilochus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "gauntlets-of-ultramar"
+        ],
+        "wargearNames": {
+          "gauntlets-of-ultramar": "Gauntlets of Ultramar"
+        },
+        "typeId": "marneus-calgar-in-armour-of-antilochus",
+        "typeName": "Marneus Calgar in Armour of Antilochus"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "marneus-calgar-in-armour-of-antilochus": 1
+        },
+        "points": 140
+      }
+    ]
+  },
+  {
+    "id": "roboute-guilliman",
+    "name": "Roboute Guilliman",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 340,
+    "stats": {
+      "movement": 8,
+      "toughness": 9,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "5+",
+      "objectiveControl": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hand-of-dominion",
+        "name": "Hand of Dominion",
+        "type": "Rapid Fire",
+        "range": 30,
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "hand-of-dominion-melee",
+        "name": "Hand of Dominion",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 4,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "the-emperors-sword",
+        "name": "The Emperor's Sword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Author of the Codex",
+      "Ultramarines Bodyguard",
+      "Armour of Fate",
+      "Supreme Commander",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "roboute-guilliman": {
+        "id": "roboute-guilliman",
+        "name": "Roboute Guilliman",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 9,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "5+",
+          "objectiveControl": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "warlord",
+          "hand-of-dominion",
+          "the-emperors-sword"
+        ],
+        "wargearNames": {
+          "warlord": "Warlord",
+          "hand-of-dominion": "Hand of Dominion",
+          "the-emperors-sword": "The Emperor's Sword"
+        },
+        "typeId": "roboute-guilliman",
+        "typeName": "Roboute Guilliman"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "roboute-guilliman": 1
+        },
+        "points": 340
+      }
+    ]
+  },
+  {
+    "id": "sergeant-chronus-legends",
+    "name": "Sergeant Chronus [Legends]",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chronus-servo-arm",
+        "name": "Chronus' Servo-Arm",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Tank Commander",
+      "Chronus",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "sergeant-chronus-legends": {
+        "id": "sergeant-chronus-legends",
+        "name": "Sergeant Chronus [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "chronus-servo-arm"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "chronus-servo-arm": "Chronus' Servo-Arm"
+        },
+        "typeId": "sergeant-chronus-legends",
+        "typeName": "Sergeant Chronus [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sergeant-chronus-legends": 1
+        },
+        "points": 75
+      }
+    ]
+  },
+  {
+    "id": "sergeant-telion-legends",
+    "name": "Sergeant Telion [Legends]",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "4+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "combat-knife",
+        "name": "Combat Knife",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "quietus",
+        "name": "Quietus",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Precision"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Voice of Experience",
+      "Guiding Hand",
+      "Leader",
+      "Stealth",
+      "Scouts",
+      "Infiltrators",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "sergeant-telion-legends": {
+        "id": "sergeant-telion-legends",
+        "name": "Sergeant Telion [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "4+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "combat-knife",
+          "quietus"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "combat-knife": "Combat Knife",
+          "quietus": "Quietus"
+        },
+        "typeId": "sergeant-telion-legends",
+        "typeName": "Sergeant Telion [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sergeant-telion-legends": 1
+        },
+        "points": 70
+      }
+    ]
+  },
+  {
+    "id": "tyrannic-war-veterans-legends",
+    "name": "Tyrannic War Veterans [Legends]",
+    "faction": "Ultramarines",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Tyranids 4+",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Tyranids 4+"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close Combat Weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Tyranids 4+"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Tyrannic War Veterans",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "tyrannic-war-veteran": {
+        "id": "tyrannic-war-veteran",
+        "name": "Tyrannic War Veteran",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "boltgun",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt Pistol",
+          "boltgun": "Boltgun",
+          "close-combat-weapon": "Close Combat Weapon"
+        },
+        "typeId": "tyrannic-war-veteran",
+        "typeName": "Tyrannic War Veteran"
+      },
+      "veteran-sergeant": {
+        "id": "veteran-sergeant",
+        "name": "Veteran Sergeant",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "boltgun",
+          "bolt-pistol"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close Combat Weapon",
+          "boltgun": "Boltgun",
+          "bolt-pistol": "Bolt Pistol"
+        },
+        "typeId": "veteran-sergeant",
+        "typeName": "Veteran Sergeant"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tyrannic-war-veteran": 4,
+          "veteran-sergeant": 1
+        },
+        "points": 85
+      }
+    ]
+  },
+  {
+    "id": "ultramarines-honour-guard-legends",
+    "name": "Ultramarines Honour Guard [Legends]",
+    "faction": "Ultramarines",
+    "role": "ELITES",
+    "basePoints": 155,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Honour Guard",
+      "Honour Guard of Macragge",
+      "Astartes Banner",
+      "Honour or Death",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "company-ancient": {
+        "id": "company-ancient",
+        "name": "Company Ancient",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "boltgun",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "boltgun": "Boltgun",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "company-ancient",
+        "typeName": "Company Ancient"
+      },
+      "company-champion": {
+        "id": "company-champion",
+        "name": "Company Champion",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "boltgun",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "boltgun": "Boltgun",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "company-champion",
+        "typeName": "Company Champion"
+      },
+      "honour-guard": {
+        "id": "honour-guard",
+        "name": "Honour Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "boltgun",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "boltgun": "Boltgun",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "honour-guard",
+        "typeName": "Honour Guard"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "company-ancient": 1,
+          "company-champion": 1,
+          "honour-guard": 2
+        },
+        "points": 155
+      }
+    ]
+  },
+  {
+    "id": "uriel-ventris",
+    "name": "Uriel Ventris",
+    "faction": "Ultramarines",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "invictus",
+        "name": "Invictus",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "sword-of-idaeus",
+        "name": "Sword of Idaeus",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Unorthodox Strategist [Aura]",
+      "Master of the Fleet",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "uriel-ventris": {
+        "id": "uriel-ventris",
+        "name": "Uriel Ventris",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "invictus",
+          "sword-of-idaeus"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "invictus": "Invictus",
+          "sword-of-idaeus": "Sword of Idaeus"
+        },
+        "typeId": "uriel-ventris",
+        "typeName": "Uriel Ventris"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "uriel-ventris": 1
+        },
+        "points": 95
+      }
+    ]
+  },
+  {
+    "id": "victrix-honour-guard",
+    "name": "Victrix Honour Guard",
+    "faction": "Ultramarines",
+    "role": "ELITES",
+    "basePoints": 110,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-bolt-carbine",
+        "name": "Master-crafted Bolt Carbine",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "blades-of-honour",
+        "name": "Blades of Honour",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision",
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Ultramarines Honour Guard",
+      {
+        "name": "Glory of Ultramar",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Attached Unit",
+      {
+        "name": "Banner of Macragge",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "victrix-honour-guard": {
+        "id": "victrix-honour-guard",
+        "name": "Victrix Honour Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "master-crafted-power-weapon",
+          "master-crafted-bolt-carbine"
+        ],
+        "wargearNames": {
+          "master-crafted-power-weapon": "Master-crafted power weapon",
+          "master-crafted-bolt-carbine": "Master-crafted Bolt Carbine"
+        },
+        "typeId": "victrix-honour-guard",
+        "typeName": "Victrix Honour Guard"
+      },
+      "chapter-champion": {
+        "id": "chapter-champion",
+        "name": "Chapter Champion",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "blades-of-honour"
+        ],
+        "wargearNames": {
+          "blades-of-honour": "Blades of Honour"
+        },
+        "typeId": "chapter-champion",
+        "typeName": "Chapter Champion"
+      },
+      "chapter-ancient": {
+        "id": "chapter-ancient",
+        "name": "Chapter Ancient",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "master-crafted-power-weapon"
+        ],
+        "wargearNames": {
+          "master-crafted-power-weapon": "Master-crafted power weapon"
+        },
+        "typeId": "chapter-ancient",
+        "typeName": "Chapter Ancient"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "victrix-honour-guard": 1,
+          "chapter-champion": 0,
+          "chapter-ancient": 0
+        },
+        "points": 110
+      },
+      {
+        "composition": {
+          "victrix-honour-guard": 3,
+          "chapter-champion": 0,
+          "chapter-ancient": 0
+        },
+        "points": 110
+      },
+      {
+        "composition": {
+          "victrix-honour-guard": 6,
+          "chapter-champion": 0,
+          "chapter-ancient": 0
+        },
+        "points": 220
+      }
+    ]
+  },
+  {
+    "id": "wardens-of-ultramar",
+    "name": "Wardens of Ultramar",
+    "faction": "Ultramarines",
+    "role": "ELITES",
+    "basePoints": 105,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-rifle",
+        "name": "Bolt Rifle",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "archeotech-laspistol",
+        "name": "Archeotech Laspistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "astropathic-blast",
+        "name": "Astropathic Blast",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "force-stave",
+        "name": "Force Stave",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Second Company Banner",
+      "Strategium Command",
+      "Heroes of Ultramar",
+      "Storm Shield",
+      "Refractor Field"
+    ],
+    "modelGroups": {
+      "ancient-gadriel": {
+        "id": "ancient-gadriel",
+        "name": "Ancient Gadriel",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-rifle",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "bolt-rifle": "Bolt Rifle",
+          "close-combat-weapon": "Close Combat Weapon"
+        },
+        "typeId": "ancient-gadriel",
+        "typeName": "Ancient Gadriel"
+      },
+      "veteran-sergeant-metaurus": {
+        "id": "veteran-sergeant-metaurus",
+        "name": "Veteran Sergeant Metaurus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "master-crafted-power-weapon"
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy Bolt Pistol",
+          "master-crafted-power-weapon": "Master-crafted power weapon"
+        },
+        "typeId": "veteran-sergeant-metaurus",
+        "typeName": "Veteran Sergeant Metaurus"
+      },
+      "gaius-silva": {
+        "id": "gaius-silva",
+        "name": "Gaius Silva",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "4+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "archeotech-laspistol",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "archeotech-laspistol": "Archeotech Laspistol",
+          "power-weapon": "Power Weapon"
+        },
+        "typeId": "gaius-silva",
+        "typeName": "Gaius Silva"
+      },
+      "aemelia-minervas": {
+        "id": "aemelia-minervas",
+        "name": "Aemelia Minervas",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "4+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "archeotech-laspistol",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "archeotech-laspistol": "Archeotech Laspistol",
+          "power-weapon": "Power Weapon"
+        },
+        "typeId": "aemelia-minervas",
+        "typeName": "Aemelia Minervas"
+      },
+      "dainal-kornelius": {
+        "id": "dainal-kornelius",
+        "name": "Dainal Kornelius",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "4+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "astropathic-blast",
+          "force-stave"
+        ],
+        "wargearNames": {
+          "astropathic-blast": "Astropathic Blast",
+          "force-stave": "Force Stave"
+        },
+        "typeId": "dainal-kornelius",
+        "typeName": "Dainal Kornelius"
+      },
+      "lucia-vestha": {
+        "id": "lucia-vestha",
+        "name": "Lucia Vestha",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "4+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "archeotech-laspistol",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "archeotech-laspistol": "Archeotech Laspistol",
+          "close-combat-weapon": "Close Combat Weapon"
+        },
+        "typeId": "lucia-vestha",
+        "typeName": "Lucia Vestha"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ancient-gadriel": 1,
+          "veteran-sergeant-metaurus": 1,
+          "gaius-silva": 1,
+          "aemelia-minervas": 1,
+          "dainal-kornelius": 1,
+          "lucia-vestha": 1
+        },
+        "points": 105
+      }
+    ]
+  }
+]

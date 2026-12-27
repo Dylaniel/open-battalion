@@ -139,6 +139,7 @@ describe('classify', () => {
     'copy/src/data/editions/10th/reference.ts',
     'SRC/data/editions/11th/reference.ts',
     'src/data/fallback/factions-v3/orks.json',
+    'src/data/fallback/factions-v3/space-marines.json',
     'src/data/fallback/factions-v3/space-marines.json.bak',
   ])('blocks %s by its folder', (file) => {
     expect(blocked(file)).toBe(true);
@@ -148,7 +149,6 @@ describe('classify', () => {
     'src/data/editions/10th/reference.ts',
     'src/data/editions/11th/reference.ts',
     'src\\data\\editions\\11th\\reference.ts',
-    'src/data/fallback/factions-v3/space-marines.json',
     'docs/10thing/notes.txt',
     'docs/raw-data-notes.md',
     'src/data/editions/10th.ts',
@@ -228,9 +228,9 @@ describe('classify', () => {
   it('decides other JSON by its keys, at any depth', () => {
     expect(blocked('a/b.json', UNIT_JSON)).toBe(true);
     expect(blocked('a\\b.json', '{"u":{"modelGroups":[]}}')).toBe(true);
-    // The one fallback file is exempt from the folder rule, not from the keys.
-    expect(blocked('src/data/fallback/factions-v3/space-marines.json', UNIT_JSON)).toBe(true);
-    expect(blocked('src/data/fallback/factions-v3/space-marines.json', '[{"id":"x"}]')).toBe(false);
+    // Fallback is no longer exempt from the folder rule; reference.ts is exempt from folder, not keys.
+    expect(blocked('src/data/fallback/factions-v3/space-marines.json', '[{"id":"x"}]')).toBe(true);
+    expect(blocked('src/data/editions/10th/reference.ts', UNIT_JSON)).toBe(true);
     expect(blocked('package.json', '{"name":"pointTiers"}')).toBe(false);
     expect(blocked('src/data/units.json', UNIT_JSON)).toBe(false);
     // Code that only holds such a value is not a copy of the data.

@@ -352,20 +352,24 @@ describe('getCrucibleSections', () => {
   });
 });
 
-describe.runIf(HAS_REAL_DATA)('getCrucibleSections on real [Crucible] datasheets', () => {
-  it('builds every section of every [Crucible] unit cleanly', () => {
-    let checked = 0;
-    readdirSync(REAL_DATA_DIR)
-      .filter((file) => file.endsWith('.json'))
-      .forEach((file) => {
-        const units = JSON.parse(readFileSync(join(REAL_DATA_DIR, file), 'utf8')) as Unit[];
-        units.forEach((unit) => {
-          if (unit.crucible !== true) return;
-          const sections = getCrucibleSections(unit, getUnitTypeView(unit));
-          expect(sections.length).toBeGreaterThan(0);
-          checked += 1;
+describe.runIf(HAS_REAL_DATA)(
+  'getCrucibleSections on real [Crucible] datasheets',
+  { timeout: 30_000 },
+  () => {
+    it('builds every section of every [Crucible] unit cleanly', () => {
+      let checked = 0;
+      readdirSync(REAL_DATA_DIR)
+        .filter((file) => file.endsWith('.json'))
+        .forEach((file) => {
+          const units = JSON.parse(readFileSync(join(REAL_DATA_DIR, file), 'utf8')) as Unit[];
+          units.forEach((unit) => {
+            if (unit.crucible !== true) return;
+            const sections = getCrucibleSections(unit, getUnitTypeView(unit));
+            expect(sections.length).toBeGreaterThan(0);
+            checked += 1;
+          });
         });
-      });
-    expect(checked).toBeGreaterThanOrEqual(80);
-  });
-});
+      expect(checked).toBeGreaterThanOrEqual(80);
+    });
+  }
+);

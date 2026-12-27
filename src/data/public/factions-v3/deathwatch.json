@@ -1,0 +1,5832 @@
+[
+  {
+    "id": "corvus-blackstar",
+    "name": "Corvus Blackstar",
+    "faction": "Deathwatch",
+    "role": "FLYER",
+    "basePoints": 180,
+    "stats": {
+      "movement": 20,
+      "toughness": 10,
+      "save": "3+",
+      "wounds": 14,
+      "leadership": "6+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hurricane-bolter",
+        "name": "Hurricane bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 6",
+          "Twin-Linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-assault-cannon",
+        "name": "Twin assault cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Twin-Linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-lascannon",
+        "name": "Twin lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Twin-Linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blackstar-rocket-launcher",
+        "name": "Blackstar rocket launcher",
+        "type": "Assault",
+        "range": 30,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stormstrike-missile-launcher",
+        "name": "Stormstrike missile launcher",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Blackstar Cluster Launcher",
+      "Damaged: 1-5 Wounds Remaining",
+      "Transport",
+      "Auspex Array",
+      "Infernum Halo-launcher",
+      "Deadly Demise",
+      "Hover",
+      "Stealth",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "corvus-blackstar": {
+        "id": "corvus-blackstar",
+        "name": "Corvus Blackstar",
+        "category": "follower",
+        "stats": {
+          "movement": 20,
+          "toughness": 10,
+          "save": "3+",
+          "wounds": 14,
+          "leadership": "6+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "hurricane-bolter",
+            "description": "Wargear: Hurricane bolter",
+            "exclusiveWith": [],
+            "name": "Hurricane bolter",
+            "groupId": "hurricane-bolter"
+          },
+          {
+            "id": "centreline-weapon-twin-assault-cannon",
+            "description": "Centreline weapon: Twin assault cannon",
+            "exclusiveWith": [
+              "centreline-weapon-twin-lascannon"
+            ],
+            "name": "Twin assault cannon",
+            "groupId": "centreline-weapon"
+          },
+          {
+            "id": "centreline-weapon-twin-lascannon",
+            "description": "Centreline weapon: Twin lascannon",
+            "exclusiveWith": [
+              "centreline-weapon-twin-assault-cannon"
+            ],
+            "name": "Twin lascannon",
+            "groupId": "centreline-weapon"
+          },
+          {
+            "id": "missile-choice-2-blackstar-rocket-launchers",
+            "description": "Missile choice: 2 Blackstar rocket launchers",
+            "exclusiveWith": [
+              "missile-choice-2-stormstrike-missile-launchers"
+            ],
+            "name": "2 Blackstar rocket launchers",
+            "groupId": "missile-choice"
+          },
+          {
+            "id": "missile-choice-2-stormstrike-missile-launchers",
+            "description": "Missile choice: 2 Stormstrike missile launchers",
+            "exclusiveWith": [
+              "missile-choice-2-blackstar-rocket-launchers"
+            ],
+            "name": "2 Stormstrike missile launchers",
+            "groupId": "missile-choice"
+          },
+          {
+            "id": "wargear-options-auspex-array",
+            "description": "Wargear Options: Auspex array",
+            "exclusiveWith": [
+              "wargear-options-infernum-halo-launcher"
+            ],
+            "name": "Auspex array",
+            "groupId": "wargear-options"
+          },
+          {
+            "id": "wargear-options-infernum-halo-launcher",
+            "description": "Wargear Options: Infernum halo-launcher",
+            "exclusiveWith": [
+              "wargear-options-auspex-array"
+            ],
+            "name": "Infernum halo-launcher",
+            "groupId": "wargear-options"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull",
+          "twin-assault-cannon",
+          "2-blackstar-rocket-launchers"
+        ],
+        "wargearGroups": [
+          {
+            "id": "hurricane-bolter",
+            "name": "Hurricane bolter",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "centreline-weapon",
+            "name": "Centreline weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "centreline-weapon-twin-assault-cannon"
+            ],
+            "replaces": [
+              "twin-assault-cannon"
+            ]
+          },
+          {
+            "id": "missile-choice",
+            "name": "Missile choice",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "missile-choice-2-blackstar-rocket-launchers"
+            ],
+            "replaces": [
+              "2-blackstar-rocket-launchers"
+            ]
+          },
+          {
+            "id": "wargear-options",
+            "name": "Wargear Options",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "twin-assault-cannon": "Twin assault cannon",
+          "2-blackstar-rocket-launchers": "2 Blackstar rocket launchers"
+        },
+        "typeId": "corvus-blackstar",
+        "typeName": "Corvus Blackstar"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "corvus-blackstar": 1
+        },
+        "points": 180
+      }
+    ]
+  },
+  {
+    "id": "deathwatch-terminator-squad",
+    "name": "Deathwatch Terminator Squad",
+    "faction": "Deathwatch",
+    "role": "ELITES",
+    "basePoints": 190,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault Cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "plasma-cannon-standard",
+        "name": "➤ Plasma cannon - standard",
+        "type": "Assault",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-cannon-supercharge",
+        "name": "➤ Plasma cannon - supercharge",
+        "type": "Assault",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-frag",
+        "name": "➤ Cyclone missile launcher - frag",
+        "type": "Assault",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-krak",
+        "name": "➤ Cyclone missile launcher - krak",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Terminatus Assault",
+      "Teleport Homer",
+      "Invulnerable Save",
+      "Attached Unit",
+      "Storm Shield",
+      "Deep Strike",
+      "Oath of Moment",
+      "Mission Tactics"
+    ],
+    "modelGroups": {
+      "deathwatch-terminator": {
+        "id": "deathwatch-terminator",
+        "name": "Deathwatch Terminator",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "terminator-weapons-twin-lightning-claws",
+            "description": "Terminator Weapons: Twin Lightning Claws",
+            "exclusiveWith": [
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-thunder-hammer-storm-shield",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Twin Lightning Claws",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-power-fist-storm-bolter",
+            "description": "Terminator Weapons: Power Fist & Storm Bolter",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-thunder-hammer-storm-shield",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Power Fist & Storm Bolter",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-storm-bolter-power-weapon",
+            "description": "Terminator Weapons: Storm Bolter & Power Weapon",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-thunder-hammer-storm-shield",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Storm Bolter & Power Weapon",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-thunder-hammer-storm-shield",
+            "description": "Terminator Weapons: Thunder Hammer & Storm Shield",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Thunder Hammer & Storm Shield",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-storm-bolter-chainfist",
+            "description": "Terminator Weapons: Storm Bolter & Chainfist",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-thunder-hammer-storm-shield"
+            ],
+            "name": "Storm Bolter & Chainfist",
+            "groupId": "terminator-weapons"
+          }
+        ],
+        "equippedWargear": [
+          "power-fist-storm-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "terminator-weapons",
+            "name": "Terminator Weapons",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "terminator-weapons-power-fist-storm-bolter"
+            ],
+            "replaces": [
+              "power-fist-storm-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "power-fist-storm-bolter": "Power Fist & Storm Bolter"
+        },
+        "typeId": "deathwatch-terminator",
+        "typeName": "Deathwatch Terminator"
+      },
+      "deathwatch-terminator-w-heavy-weapon": {
+        "id": "deathwatch-terminator-w-heavy-weapon",
+        "name": "Deathwatch Terminator w/ Heavy Weapon",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "terminator-heavy-weapons-assault-cannon-power-fist",
+            "description": "Terminator Heavy Weapons: Assault Cannon & Power fist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Assault Cannon & Power fist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-heavy-flamer-power-fist",
+            "description": "Terminator Heavy Weapons: Heavy Flamer & Power Fist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Heavy Flamer & Power Fist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-plasma-cannon-power-fist",
+            "description": "Terminator Heavy Weapons: Plasma Cannon & Power Fist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Plasma Cannon & Power Fist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+            "description": "Terminator Heavy Weapons: Cyclone Missile Launcher, Storm Bolter & Power Fist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Cyclone Missile Launcher, Storm Bolter & Power Fist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-assault-cannon-chainfist",
+            "description": "Terminator Heavy Weapons: Assault Cannon & Chainfist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Assault Cannon & Chainfist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-assault-cannon-power-weapon",
+            "description": "Terminator Heavy Weapons: Assault Cannon & Power Weapon",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Assault Cannon & Power Weapon",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-heavy-flamer-chainfist",
+            "description": "Terminator Heavy Weapons: Heavy Flamer & Chainfist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Heavy Flamer & Chainfist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-heavy-flamer-power-weapon",
+            "description": "Terminator Heavy Weapons: Heavy Flamer & Power Weapon",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Heavy Flamer & Power Weapon",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-plasma-cannon-power-weapon",
+            "description": "Terminator Heavy Weapons: Plasma Cannon & Power Weapon",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Plasma Cannon & Power Weapon",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-plasma-cannon-chainfist",
+            "description": "Terminator Heavy Weapons: Plasma Cannon & Chainfist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Plasma Cannon & Chainfist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist",
+            "description": "Terminator Heavy Weapons: Cyclone Missile Launcher, Storm Bolter & Chainfist",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon"
+            ],
+            "name": "Cyclone Missile Launcher, Storm Bolter & Chainfist",
+            "groupId": "terminator-heavy-weapons"
+          },
+          {
+            "id": "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-weapon",
+            "description": "Terminator Heavy Weapons: Cyclone Missile Launcher, Storm Bolter & Power Weapon",
+            "exclusiveWith": [
+              "terminator-heavy-weapons-assault-cannon-power-fist",
+              "terminator-heavy-weapons-heavy-flamer-power-fist",
+              "terminator-heavy-weapons-plasma-cannon-power-fist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-power-fist",
+              "terminator-heavy-weapons-assault-cannon-chainfist",
+              "terminator-heavy-weapons-assault-cannon-power-weapon",
+              "terminator-heavy-weapons-heavy-flamer-chainfist",
+              "terminator-heavy-weapons-heavy-flamer-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-power-weapon",
+              "terminator-heavy-weapons-plasma-cannon-chainfist",
+              "terminator-heavy-weapons-cyclone-missile-launcher-storm-bolter-chainfist"
+            ],
+            "name": "Cyclone Missile Launcher, Storm Bolter & Power Weapon",
+            "groupId": "terminator-heavy-weapons"
+          }
+        ],
+        "equippedWargear": [
+          "assault-cannon-power-fist"
+        ],
+        "wargearGroups": [
+          {
+            "id": "terminator-heavy-weapons",
+            "name": "Terminator Heavy Weapons",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "terminator-heavy-weapons-assault-cannon-power-fist"
+            ],
+            "replaces": [
+              "assault-cannon-power-fist"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "assault-cannon-power-fist": "Assault Cannon & Power fist"
+        },
+        "typeId": "deathwatch-terminator",
+        "typeName": "Deathwatch Terminator"
+      },
+      "deathwatch-terminator-sergeant": {
+        "id": "deathwatch-terminator-sergeant",
+        "name": "Deathwatch Terminator Sergeant",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "terminator-weapons-twin-lightning-claws",
+            "description": "Terminator Weapons: Twin Lightning Claws",
+            "exclusiveWith": [
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-thunder-hammer-storm-shield",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Twin Lightning Claws",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-power-fist-storm-bolter",
+            "description": "Terminator Weapons: Power Fist & Storm Bolter",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-thunder-hammer-storm-shield",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Power Fist & Storm Bolter",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-storm-bolter-power-weapon",
+            "description": "Terminator Weapons: Storm Bolter & Power Weapon",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-thunder-hammer-storm-shield",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Storm Bolter & Power Weapon",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-thunder-hammer-storm-shield",
+            "description": "Terminator Weapons: Thunder Hammer & Storm Shield",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-storm-bolter-chainfist"
+            ],
+            "name": "Thunder Hammer & Storm Shield",
+            "groupId": "terminator-weapons"
+          },
+          {
+            "id": "terminator-weapons-storm-bolter-chainfist",
+            "description": "Terminator Weapons: Storm Bolter & Chainfist",
+            "exclusiveWith": [
+              "terminator-weapons-twin-lightning-claws",
+              "terminator-weapons-power-fist-storm-bolter",
+              "terminator-weapons-storm-bolter-power-weapon",
+              "terminator-weapons-thunder-hammer-storm-shield"
+            ],
+            "name": "Storm Bolter & Chainfist",
+            "groupId": "terminator-weapons"
+          }
+        ],
+        "equippedWargear": [
+          "power-fist-storm-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "terminator-weapons",
+            "name": "Terminator Weapons",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "terminator-weapons-power-fist-storm-bolter"
+            ],
+            "replaces": [
+              "power-fist-storm-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "power-fist-storm-bolter": "Power Fist & Storm Bolter"
+        },
+        "typeId": "deathwatch-terminator-sergeant",
+        "typeName": "Deathwatch Terminator Sergeant"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "deathwatch-terminator": 4,
+          "deathwatch-terminator-w-heavy-weapon": 0,
+          "deathwatch-terminator-sergeant": 1
+        },
+        "points": 190
+      },
+      {
+        "composition": {
+          "deathwatch-terminator": 9,
+          "deathwatch-terminator-w-heavy-weapon": 0,
+          "deathwatch-terminator-sergeant": 1
+        },
+        "points": 350
+      }
+    ]
+  },
+  {
+    "id": "deathwatch-veterans",
+    "name": "Deathwatch Veterans",
+    "faction": "Deathwatch",
+    "role": "TROOPS",
+    "basePoints": 100,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "deathwatch-thunder-hammer",
+        "name": "Deathwatch thunder hammer",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "frag-cannon",
+        "name": "Frag cannon",
+        "type": "Rapid Fire",
+        "range": 18,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Heavy",
+          "Rapid Fire D3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "infernus-heavy-bolter-heavy-bolter",
+        "name": "➤ Infernus heavy bolter - heavy bolter",
+        "type": "Heavy",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "infernus-heavy-bolter-heavy-flamer",
+        "name": "➤ Infernus heavy bolter - heavy flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "stalker-pattern-boltgun",
+        "name": "Stalker-pattern boltgun",
+        "type": "Heavy",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "deathwatch-shotgun",
+        "name": "Deathwatch shotgun",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blackshield-blades",
+        "name": "Blackshield blades",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "xenophase-blade",
+        "name": "Xenophase blade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Death to the Alien",
+      "Attached Unit",
+      "Astartes shield",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "veteran-w-boltgun-and-power-weapon": {
+        "id": "veteran-w-boltgun-and-power-weapon",
+        "name": "Veteran w/ boltgun and power weapon",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-deathwatch-thunder-hammer": {
+        "id": "veteran-w-deathwatch-thunder-hammer",
+        "name": "Veteran w/ Deathwatch thunder hammer",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "deathwatch-thunder-hammer"
+        ],
+        "wargearNames": {
+          "deathwatch-thunder-hammer": "Deathwatch thunder hammer"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-frag-cannon-and-ccw": {
+        "id": "veteran-w-frag-cannon-and-ccw",
+        "name": "Veteran w/ frag cannon and CCW",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "frag-cannon"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "frag-cannon": "Frag cannon"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-infernus-heavy-bolter-and-ccw": {
+        "id": "veteran-w-infernus-heavy-bolter-and-ccw",
+        "name": "Veteran w/ infernus heavy bolter and CCW",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "infernus-heavy-bolter"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "infernus-heavy-bolter": "Infernus heavy bolter"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-astartes-shield-and-boltgun": {
+        "id": "veteran-w-astartes-shield-and-boltgun",
+        "name": "Veteran w/ Astartes shield and boltgun",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "astartes-shield",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "astartes-shield": "Astartes shield",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-astartes-shield-and-power-weapon": {
+        "id": "veteran-w-astartes-shield-and-power-weapon",
+        "name": "Veteran w/ Astartes shield and power weapon",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "power-weapon",
+          "astartes-shield"
+        ],
+        "wargearNames": {
+          "power-weapon": "Power weapon",
+          "astartes-shield": "Astartes shield"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-stalker-pattern-boltgun-and-ccw": {
+        "id": "veteran-w-stalker-pattern-boltgun-and-ccw",
+        "name": "Veteran w/ stalker-pattern boltgun and CCW",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "stalker-pattern-boltgun"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "stalker-pattern-boltgun": "Stalker-pattern boltgun"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-deathwatch-shotgun-and-ccw": {
+        "id": "veteran-w-deathwatch-shotgun-and-ccw",
+        "name": "Veteran w/ Deathwatch shotgun and CCW",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "deathwatch-shotgun"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "deathwatch-shotgun": "Deathwatch shotgun"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "veteran-w-black-shield-blades": {
+        "id": "veteran-w-black-shield-blades",
+        "name": "Veteran w/ Black Shield blades",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "black-shield-blades"
+        ],
+        "wargearNames": {
+          "black-shield-blades": "Black Shield blades"
+        },
+        "typeId": "veteran",
+        "typeName": "Veteran"
+      },
+      "sgt-w-astartes-shield-and-xenophase-blade": {
+        "id": "sgt-w-astartes-shield-and-xenophase-blade",
+        "name": "Sgt w/ Astartes shield and xenophase blade",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "xenophase-blade",
+          "astartes-shield"
+        ],
+        "wargearNames": {
+          "xenophase-blade": "Xenophase blade",
+          "astartes-shield": "Astartes shield"
+        },
+        "typeId": "sgt",
+        "typeName": "Sgt"
+      },
+      "sgt-w-boltgun-and-xenophase-blade": {
+        "id": "sgt-w-boltgun-and-xenophase-blade",
+        "name": "Sgt w/ boltgun and xenophase blade",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "xenophase-blade"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "xenophase-blade": "Xenophase blade"
+        },
+        "typeId": "sgt",
+        "typeName": "Sgt"
+      },
+      "sgt-w-combi-weapon-and-power-weapon": {
+        "id": "sgt-w-combi-weapon-and-power-weapon",
+        "name": "Sgt w/ combi-weapon and power weapon",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "power-weapon",
+          "combi-weapon"
+        ],
+        "wargearNames": {
+          "power-weapon": "Power weapon",
+          "combi-weapon": "Combi-weapon"
+        },
+        "typeId": "sgt",
+        "typeName": "Sgt"
+      },
+      "sgt-w-combi-weapon-and-xenophase-blade": {
+        "id": "sgt-w-combi-weapon-and-xenophase-blade",
+        "name": "Sgt w/ combi-weapon and xenophase blade",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "xenophase-blade",
+          "combi-weapon"
+        ],
+        "wargearNames": {
+          "xenophase-blade": "Xenophase blade",
+          "combi-weapon": "Combi-weapon"
+        },
+        "typeId": "sgt",
+        "typeName": "Sgt"
+      },
+      "sgt-w-astartes-shield-and-combi-weapon": {
+        "id": "sgt-w-astartes-shield-and-combi-weapon",
+        "name": "Sgt w/ Astartes shield and combi-weapon",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "combi-weapon",
+          "astartes-shield"
+        ],
+        "wargearNames": {
+          "combi-weapon": "Combi-weapon",
+          "astartes-shield": "Astartes shield"
+        },
+        "typeId": "sgt",
+        "typeName": "Sgt"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "veteran-w-boltgun-and-power-weapon": 5,
+          "veteran-w-deathwatch-thunder-hammer": 0,
+          "veteran-w-frag-cannon-and-ccw": 0,
+          "veteran-w-infernus-heavy-bolter-and-ccw": 0,
+          "veteran-w-astartes-shield-and-boltgun": 0,
+          "veteran-w-astartes-shield-and-power-weapon": 0,
+          "veteran-w-stalker-pattern-boltgun-and-ccw": 0,
+          "veteran-w-deathwatch-shotgun-and-ccw": 0,
+          "veteran-w-black-shield-blades": 0,
+          "sgt-w-astartes-shield-and-xenophase-blade": 0,
+          "sgt-w-boltgun-and-xenophase-blade": 0,
+          "sgt-w-combi-weapon-and-power-weapon": 0,
+          "sgt-w-combi-weapon-and-xenophase-blade": 0,
+          "sgt-w-astartes-shield-and-combi-weapon": 0
+        },
+        "points": 100
+      },
+      {
+        "composition": {
+          "veteran-w-boltgun-and-power-weapon": 10,
+          "veteran-w-deathwatch-thunder-hammer": 0,
+          "veteran-w-frag-cannon-and-ccw": 0,
+          "veteran-w-infernus-heavy-bolter-and-ccw": 0,
+          "veteran-w-astartes-shield-and-boltgun": 0,
+          "veteran-w-astartes-shield-and-power-weapon": 0,
+          "veteran-w-stalker-pattern-boltgun-and-ccw": 0,
+          "veteran-w-deathwatch-shotgun-and-ccw": 0,
+          "veteran-w-black-shield-blades": 0,
+          "sgt-w-astartes-shield-and-xenophase-blade": 0,
+          "sgt-w-boltgun-and-xenophase-blade": 0,
+          "sgt-w-combi-weapon-and-power-weapon": 0,
+          "sgt-w-combi-weapon-and-xenophase-blade": 0,
+          "sgt-w-astartes-shield-and-combi-weapon": 0
+        },
+        "points": 190
+      }
+    ]
+  },
+  {
+    "id": "decimus-kill-team",
+    "name": "Decimus Kill Team",
+    "faction": "Deathwatch",
+    "role": "TROOPS",
+    "basePoints": 100,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - Standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - Supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "stalker-bolt-rifle",
+        "name": "Stalker bolt rifle",
+        "type": "Heavy",
+        "range": 30,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Lethal Hits",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-incinerator-standard",
+        "name": "➤ Plasma incinerator - Standard",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-incinerator-supercharge",
+        "name": "➤ Plasma incinerator - Supercharge",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Hazardous",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "heavy-thunder-hammer",
+        "name": "Heavy thunder hammer",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "deathwatch-marksman-bolt-carbine",
+        "name": "Deathwatch marksman bolt carbine",
+        "type": "Heavy",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Heavy",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combat-knife",
+        "name": "Combat knife",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "special-issue-bolt-pistol",
+        "name": "Special-issue bolt pistol",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Precision",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "frag-cannon",
+        "name": "Frag cannon",
+        "type": "Rapid Fire",
+        "range": 18,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Heavy",
+          "Lethal Hits",
+          "Rapid Fire D3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hellstorm-bolt-rifle",
+        "name": "Hellstorm bolt rifle",
+        "type": "Assault",
+        "range": 30,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Heavy",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "astartes-grenade-launcher-frag",
+        "name": "➤ Astartes grenade launcher - frag",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "astartes-grenade-launcher-krak",
+        "name": "➤ Astartes grenade launcher - krak",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "infernus-heavy-bolter-heavy-bolter",
+        "name": "➤ Infernus heavy bolter - heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "infernus-heavy-bolter-heavy-flamer",
+        "name": "➤ Infernus heavy bolter - heavy flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "xenophase-blade",
+        "name": "Xenophase blade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Death to the Alien",
+      "Attached Unit",
+      "Astartes shield",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "kill-team-sergeant": {
+        "id": "kill-team-sergeant",
+        "name": "Kill Team Sergeant",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "plasma-pistol",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "plasma-pistol": "Plasma pistol",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "kill-team-sergeant",
+        "typeName": "Kill Team Sergeant"
+      },
+      "deathwatch-veteran-w-stalker-bolt-rifle": {
+        "id": "deathwatch-veteran-w-stalker-bolt-rifle",
+        "name": "Deathwatch Veteran w/ stalker bolt rifle",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "exchange-rifle-plasma-incinerator",
+            "description": "Exchange rifle: Plasma incinerator",
+            "exclusiveWith": [
+              "exchange-rifle-stalker-bolt-rifle"
+            ],
+            "name": "Plasma incinerator",
+            "groupId": "exchange-rifle"
+          },
+          {
+            "id": "exchange-rifle-stalker-bolt-rifle",
+            "description": "Exchange rifle: Stalker bolt rifle",
+            "exclusiveWith": [
+              "exchange-rifle-plasma-incinerator"
+            ],
+            "name": "Stalker bolt rifle",
+            "groupId": "exchange-rifle"
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "stalker-bolt-rifle"
+        ],
+        "wargearGroups": [
+          {
+            "id": "exchange-rifle",
+            "name": "Exchange rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "exchange-rifle-stalker-bolt-rifle"
+            ],
+            "replaces": [
+              "stalker-bolt-rifle"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "stalker-bolt-rifle": "Stalker bolt rifle"
+        },
+        "typeId": "deathwatch-veteran-w-stalker-bolt-rifle",
+        "typeName": "Deathwatch Veteran w/ stalker bolt rifle"
+      },
+      "deathwatch-veteran-w-heavy-thunder-hammer": {
+        "id": "deathwatch-veteran-w-heavy-thunder-hammer",
+        "name": "Deathwatch Veteran w/ heavy thunder hammer",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "exchange-hammer-power-weapon-and-astartes-shield",
+            "description": "Exchange hammer: Power weapon and Astartes shield",
+            "exclusiveWith": [
+              "exchange-hammer-heavy-thunder-hammer"
+            ],
+            "name": "Power weapon and Astartes shield",
+            "groupId": "exchange-hammer"
+          },
+          {
+            "id": "exchange-hammer-heavy-thunder-hammer",
+            "description": "Exchange hammer: Heavy thunder hammer",
+            "exclusiveWith": [
+              "exchange-hammer-power-weapon-and-astartes-shield"
+            ],
+            "name": "Heavy thunder hammer",
+            "groupId": "exchange-hammer"
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "heavy-thunder-hammer"
+        ],
+        "wargearGroups": [
+          {
+            "id": "exchange-hammer",
+            "name": "Exchange hammer",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "exchange-hammer-heavy-thunder-hammer"
+            ],
+            "replaces": [
+              "heavy-thunder-hammer"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "heavy-thunder-hammer": "Heavy thunder hammer"
+        },
+        "typeId": "deathwatch-veteran-w-heavy-thunder-hammer",
+        "typeName": "Deathwatch Veteran w/ heavy thunder hammer"
+      },
+      "deathwatch-veteran-w-carbine": {
+        "id": "deathwatch-veteran-w-carbine",
+        "name": "Deathwatch Veteran w/ carbine",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "exchange-carbine-deathwatch-marksman-bolt-carbine",
+            "description": "Exchange carbine: Deathwatch marksman bolt carbine",
+            "exclusiveWith": [
+              "exchange-carbine-combat-knife"
+            ],
+            "name": "Deathwatch marksman bolt carbine",
+            "groupId": "exchange-carbine"
+          },
+          {
+            "id": "exchange-carbine-combat-knife",
+            "description": "Exchange carbine: Combat knife",
+            "exclusiveWith": [
+              "exchange-carbine-deathwatch-marksman-bolt-carbine"
+            ],
+            "name": "Combat knife",
+            "groupId": "exchange-carbine"
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "special-issue-bolt-pistol",
+          "deathwatch-marksman-bolt-carbine"
+        ],
+        "wargearGroups": [
+          {
+            "id": "exchange-carbine",
+            "name": "Exchange carbine",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "exchange-carbine-deathwatch-marksman-bolt-carbine"
+            ],
+            "replaces": [
+              "deathwatch-marksman-bolt-carbine"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "special-issue-bolt-pistol": "Special-issue bolt pistol",
+          "deathwatch-marksman-bolt-carbine": "Deathwatch marksman bolt carbine"
+        },
+        "typeId": "deathwatch-veteran-w-carbine",
+        "typeName": "Deathwatch Veteran w/ carbine"
+      },
+      "gravis-veteran-w-infernus-heavy-bolter": {
+        "id": "gravis-veteran-w-infernus-heavy-bolter",
+        "name": "Gravis Veteran w/ infernus heavy bolter",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "weapon-frag-cannon",
+            "description": "Weapon: Frag cannon",
+            "exclusiveWith": [
+              "weapon-hellstorm-bolt-rifle-and-grenade-launcher",
+              "weapon-infernus-heavy-bolter"
+            ],
+            "name": "Frag cannon",
+            "groupId": "weapon"
+          },
+          {
+            "id": "weapon-hellstorm-bolt-rifle-and-grenade-launcher",
+            "description": "Weapon: Hellstorm bolt rifle and grenade launcher",
+            "exclusiveWith": [
+              "weapon-frag-cannon",
+              "weapon-infernus-heavy-bolter"
+            ],
+            "name": "Hellstorm bolt rifle and grenade launcher",
+            "groupId": "weapon"
+          },
+          {
+            "id": "weapon-infernus-heavy-bolter",
+            "description": "Weapon: Infernus heavy bolter",
+            "exclusiveWith": [
+              "weapon-frag-cannon",
+              "weapon-hellstorm-bolt-rifle-and-grenade-launcher"
+            ],
+            "name": "Infernus heavy bolter",
+            "groupId": "weapon"
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "infernus-heavy-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "weapon",
+            "name": "Weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "weapon-infernus-heavy-bolter"
+            ],
+            "replaces": [
+              "infernus-heavy-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "infernus-heavy-bolter": "Infernus heavy bolter"
+        },
+        "typeId": "gravis-veteran",
+        "typeName": "Gravis Veteran"
+      },
+      "deathwatch-veteran-w-xenophase-blade": {
+        "id": "deathwatch-veteran-w-xenophase-blade",
+        "name": "Deathwatch Veteran w/ xenophase blade",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "special-issue-bolt-pistol",
+          "xenophase-blade"
+        ],
+        "wargearNames": {
+          "special-issue-bolt-pistol": "Special-issue bolt pistol",
+          "xenophase-blade": "Xenophase blade"
+        },
+        "typeId": "deathwatch-veteran-w-xenophase-blade",
+        "typeName": "Deathwatch Veteran w/ xenophase blade"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kill-team-sergeant": 1,
+          "deathwatch-veteran-w-stalker-bolt-rifle": 1,
+          "deathwatch-veteran-w-heavy-thunder-hammer": 1,
+          "deathwatch-veteran-w-carbine": 1,
+          "gravis-veteran-w-infernus-heavy-bolter": 1,
+          "deathwatch-veteran-w-xenophase-blade": 0
+        },
+        "points": 100
+      },
+      {
+        "composition": {
+          "kill-team-sergeant": 1,
+          "deathwatch-veteran-w-stalker-bolt-rifle": 2,
+          "deathwatch-veteran-w-heavy-thunder-hammer": 2,
+          "deathwatch-veteran-w-carbine": 2,
+          "gravis-veteran-w-infernus-heavy-bolter": 2,
+          "deathwatch-veteran-w-xenophase-blade": 1
+        },
+        "points": 200
+      }
+    ]
+  },
+  {
+    "id": "fortis-kill-team",
+    "name": "Fortis Kill Team",
+    "faction": "Deathwatch",
+    "role": "ELITES",
+    "basePoints": 180,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes Chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "deathwatch-bolt-rifle",
+        "name": "Deathwatch bolt rifle",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Heavy",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand flamer",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "astartes-grenade-launcher-krak",
+        "name": "➤ Astartes grenade launcher - krak",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "astartes-grenade-launcher-frag",
+        "name": "➤ Astartes grenade launcher - frag",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "pyreblaster",
+        "name": "Pyreblaster",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "plasma-incinerator-standard",
+        "name": "➤ Plasma incinerator - Standard",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-incinerator-supercharge",
+        "name": "➤ Plasma incinerator - Supercharge",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Hazardous",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "castellan-launcher",
+        "name": "Castellan Launcher",
+        "type": "Assault",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "vengor-launcher",
+        "name": "Vengor launcher",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "superfrag-missile-launcher",
+        "name": "Superfrag missile launcher",
+        "type": "Heavy",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "superkrak-missile-launcher",
+        "name": "Superkrak missile launcher",
+        "type": "Heavy",
+        "range": 48,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D6+1",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Fortis Doctrines",
+      "Attached Unit",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "kill-team-sergeant": {
+        "id": "kill-team-sergeant",
+        "name": "Kill Team Sergeant",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "replace-bolt-rifle-astartes-chainsword",
+            "description": "Replace bolt rifle: Astartes Chainsword",
+            "exclusiveWith": [
+              "replace-bolt-rifle-deathwatch-bolt-rifle",
+              "replace-bolt-rifle-power-weapon",
+              "replace-bolt-rifle-hand-flamer",
+              "replace-bolt-rifle-plasma-pistol"
+            ],
+            "name": "Astartes Chainsword",
+            "groupId": "replace-bolt-rifle"
+          },
+          {
+            "id": "replace-bolt-rifle-deathwatch-bolt-rifle",
+            "description": "Replace bolt rifle: Deathwatch bolt rifle",
+            "exclusiveWith": [
+              "replace-bolt-rifle-astartes-chainsword",
+              "replace-bolt-rifle-power-weapon",
+              "replace-bolt-rifle-hand-flamer",
+              "replace-bolt-rifle-plasma-pistol"
+            ],
+            "name": "Deathwatch bolt rifle",
+            "groupId": "replace-bolt-rifle"
+          },
+          {
+            "id": "replace-bolt-rifle-power-weapon",
+            "description": "Replace bolt rifle: Power Weapon",
+            "exclusiveWith": [
+              "replace-bolt-rifle-astartes-chainsword",
+              "replace-bolt-rifle-deathwatch-bolt-rifle",
+              "replace-bolt-rifle-hand-flamer",
+              "replace-bolt-rifle-plasma-pistol"
+            ],
+            "name": "Power Weapon",
+            "groupId": "replace-bolt-rifle"
+          },
+          {
+            "id": "replace-bolt-rifle-hand-flamer",
+            "description": "Replace bolt rifle: Hand Flamer",
+            "exclusiveWith": [
+              "replace-bolt-rifle-astartes-chainsword",
+              "replace-bolt-rifle-deathwatch-bolt-rifle",
+              "replace-bolt-rifle-power-weapon",
+              "replace-bolt-rifle-plasma-pistol"
+            ],
+            "name": "Hand Flamer",
+            "groupId": "replace-bolt-rifle"
+          },
+          {
+            "id": "replace-bolt-rifle-plasma-pistol",
+            "description": "Replace bolt rifle: Plasma Pistol",
+            "exclusiveWith": [
+              "replace-bolt-rifle-astartes-chainsword",
+              "replace-bolt-rifle-deathwatch-bolt-rifle",
+              "replace-bolt-rifle-power-weapon",
+              "replace-bolt-rifle-hand-flamer"
+            ],
+            "name": "Plasma Pistol",
+            "groupId": "replace-bolt-rifle"
+          },
+          {
+            "id": "replace-ccw-close-combat-weapon",
+            "description": "Replace CCW: Close combat weapon",
+            "exclusiveWith": [
+              "replace-ccw-power-weapon",
+              "replace-ccw-power-fist",
+              "replace-ccw-thunder-hammer",
+              "replace-ccw-astartes-chainsword"
+            ],
+            "name": "Close combat weapon",
+            "groupId": "replace-ccw"
+          },
+          {
+            "id": "replace-ccw-power-weapon",
+            "description": "Replace CCW: Power Weapon",
+            "exclusiveWith": [
+              "replace-ccw-close-combat-weapon",
+              "replace-ccw-power-fist",
+              "replace-ccw-thunder-hammer",
+              "replace-ccw-astartes-chainsword"
+            ],
+            "name": "Power Weapon",
+            "groupId": "replace-ccw"
+          },
+          {
+            "id": "replace-ccw-power-fist",
+            "description": "Replace CCW: Power Fist",
+            "exclusiveWith": [
+              "replace-ccw-close-combat-weapon",
+              "replace-ccw-power-weapon",
+              "replace-ccw-thunder-hammer",
+              "replace-ccw-astartes-chainsword"
+            ],
+            "name": "Power Fist",
+            "groupId": "replace-ccw"
+          },
+          {
+            "id": "replace-ccw-thunder-hammer",
+            "description": "Replace CCW: Thunder Hammer",
+            "exclusiveWith": [
+              "replace-ccw-close-combat-weapon",
+              "replace-ccw-power-weapon",
+              "replace-ccw-power-fist",
+              "replace-ccw-astartes-chainsword"
+            ],
+            "name": "Thunder Hammer",
+            "groupId": "replace-ccw"
+          },
+          {
+            "id": "replace-ccw-astartes-chainsword",
+            "description": "Replace CCW: Astartes Chainsword",
+            "exclusiveWith": [
+              "replace-ccw-close-combat-weapon",
+              "replace-ccw-power-weapon",
+              "replace-ccw-power-fist",
+              "replace-ccw-thunder-hammer"
+            ],
+            "name": "Astartes Chainsword",
+            "groupId": "replace-ccw"
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "deathwatch-bolt-rifle",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "replace-bolt-rifle",
+            "name": "Replace bolt rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "replace-bolt-rifle-deathwatch-bolt-rifle"
+            ],
+            "replaces": [
+              "deathwatch-bolt-rifle"
+            ]
+          },
+          {
+            "id": "replace-ccw",
+            "name": "Replace CCW",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "replace-ccw-close-combat-weapon"
+            ],
+            "replaces": [
+              "close-combat-weapon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "deathwatch-bolt-rifle": "Deathwatch bolt rifle",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "kill-team-sergeant",
+        "typeName": "Kill Team Sergeant"
+      },
+      "kill-team-intercessor": {
+        "id": "kill-team-intercessor",
+        "name": "Kill Team Intercessor",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 2,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "deathwatch-bolt-rifle"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "deathwatch-bolt-rifle": "Deathwatch bolt rifle"
+        },
+        "limitModifiers": [
+          {
+            "field": "min",
+            "op": "add",
+            "value": -1,
+            "perCount": {
+              "kind": "models",
+              "modelGroupIds": [
+                "kill-team-intercessor-w-grenade-launcher"
+              ]
+            }
+          }
+        ],
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-grenade-launcher": {
+        "id": "kill-team-intercessor-w-grenade-launcher",
+        "name": "Kill Team Intercessor w/ grenade launcher",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "deathwatch-bolt-rifle",
+          "astartes-grenade-launcher"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "deathwatch-bolt-rifle": "Deathwatch bolt rifle",
+          "astartes-grenade-launcher": "Astartes grenade launcher"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-heavy-bolt-pistol": {
+        "id": "kill-team-intercessor-w-heavy-bolt-pistol",
+        "name": "Kill Team Intercessor w/ heavy bolt pistol",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "astartes-chainsword",
+          "heavy-bolt-pistol"
+        ],
+        "wargearNames": {
+          "astartes-chainsword": "Astartes Chainsword",
+          "heavy-bolt-pistol": "Heavy bolt pistol"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-pyreblaster": {
+        "id": "kill-team-intercessor-w-pyreblaster",
+        "name": "Kill Team Intercessor w/ pyreblaster",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "pyreblaster"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "pyreblaster": "Pyreblaster"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-plasma-pistol-and-incinerator": {
+        "id": "kill-team-intercessor-w-plasma-pistol-and-incinerator",
+        "name": "Kill Team Intercessor w/ plasma pistol and incinerator",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "plasma-pistol",
+          "plasma-incinerator"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "plasma-pistol": "Plasma pistol",
+          "plasma-incinerator": "Plasma incinerator"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-bolt-pistol-and-incinerator": {
+        "id": "kill-team-intercessor-w-bolt-pistol-and-incinerator",
+        "name": "Kill Team Intercessor w/ bolt pistol and incinerator",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "bolt-pistol",
+          "plasma-incinerator"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "bolt-pistol": "Bolt pistol",
+          "plasma-incinerator": "Plasma incinerator"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-vengor-launcher": {
+        "id": "kill-team-intercessor-w-vengor-launcher",
+        "name": "Kill Team Intercessor w/ vengor launcher",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "bolt-pistol",
+          "castellan-launcher",
+          "vengor-launcher"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "bolt-pistol": "Bolt pistol",
+          "castellan-launcher": "Castellan Launcher",
+          "vengor-launcher": "Vengor Launcher"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-superfrag-missile-launcher": {
+        "id": "kill-team-intercessor-w-superfrag-missile-launcher",
+        "name": "Kill Team Intercessor w/ superfrag missile launcher",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "bolt-pistol",
+          "castellan-launcher",
+          "superfrag-missile-launcher"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "bolt-pistol": "Bolt pistol",
+          "castellan-launcher": "Castellan Launcher",
+          "superfrag-missile-launcher": "Superfrag missile launcher"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      },
+      "kill-team-intercessor-w-superkrak-missile-launcher": {
+        "id": "kill-team-intercessor-w-superkrak-missile-launcher",
+        "name": "Kill Team Intercessor w/ superkrak missile launcher",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "bolt-pistol",
+          "castellan-launcher",
+          "superkrak-missile-launcher"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "bolt-pistol": "Bolt pistol",
+          "castellan-launcher": "Castellan Launcher",
+          "superkrak-missile-launcher": "Superkrak missile launcher"
+        },
+        "typeId": "kill-team-intercessor",
+        "typeName": "Kill Team Intercessor"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kill-team-sergeant": 1,
+          "kill-team-intercessor": 2,
+          "kill-team-intercessor-w-grenade-launcher": 0,
+          "kill-team-intercessor-w-heavy-bolt-pistol": 0,
+          "kill-team-intercessor-w-pyreblaster": 0,
+          "kill-team-intercessor-w-plasma-pistol-and-incinerator": 0,
+          "kill-team-intercessor-w-bolt-pistol-and-incinerator": 0,
+          "kill-team-intercessor-w-vengor-launcher": 0,
+          "kill-team-intercessor-w-superfrag-missile-launcher": 0,
+          "kill-team-intercessor-w-superkrak-missile-launcher": 0
+        },
+        "points": 180
+      },
+      {
+        "composition": {
+          "kill-team-sergeant": 1,
+          "kill-team-intercessor": 9,
+          "kill-team-intercessor-w-grenade-launcher": 0,
+          "kill-team-intercessor-w-heavy-bolt-pistol": 0,
+          "kill-team-intercessor-w-pyreblaster": 0,
+          "kill-team-intercessor-w-plasma-pistol-and-incinerator": 0,
+          "kill-team-intercessor-w-bolt-pistol-and-incinerator": 0,
+          "kill-team-intercessor-w-vengor-launcher": 0,
+          "kill-team-intercessor-w-superfrag-missile-launcher": 0,
+          "kill-team-intercessor-w-superkrak-missile-launcher": 0
+        },
+        "points": 180
+      }
+    ]
+  },
+  {
+    "id": "indomitor-kill-team",
+    "name": "Indomitor Kill Team",
+    "faction": "Deathwatch",
+    "role": "ELITES",
+    "basePoints": 265,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": "3+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "melta-rifle",
+        "name": "Melta rifle",
+        "type": "Heavy",
+        "range": 18,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Heavy",
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "type": "Heavy",
+        "range": 18,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Heavy",
+          "Melta 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "auto-boltstorm-gauntlets",
+        "name": "Auto boltstorm gauntlets",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-power-fists",
+        "name": "Twin power fists",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "fragstorm-grenade-launcher",
+        "name": "Fragstorm grenade launcher",
+        "type": "Assault",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "flamestorm-gauntlets",
+        "name": "Flamestorm gauntlets",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6+1",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      },
+      {
+        "id": "deathwatch-heavy-bolt-rifle",
+        "name": "Deathwatch heavy bolt rifle",
+        "type": "Assault",
+        "range": 30,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Heavy",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "deathwatch-heavy-bolter",
+        "name": "Deathwatch heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Assault",
+          "Heavy",
+          "Lethal Hits",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Indomitor Doctrines",
+      "Attached Unit",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "kill-team-heavy-intercessor-w-melta-rifle": {
+        "id": "kill-team-heavy-intercessor-w-melta-rifle",
+        "name": "Kill Team Heavy Intercessor w/ melta rifle",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "melta-rifle"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "melta-rifle": "Melta rifle"
+        },
+        "typeId": "kill-team-heavy-intercessor",
+        "typeName": "Kill Team Heavy Intercessor"
+      },
+      "kill-team-heavy-intercessor-w-multi-melta": {
+        "id": "kill-team-heavy-intercessor-w-multi-melta",
+        "name": "Kill Team Heavy Intercessor w/ multi-melta",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "multi-melta"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "multi-melta": "Multi-melta"
+        },
+        "typeId": "kill-team-heavy-intercessor",
+        "typeName": "Kill Team Heavy Intercessor"
+      },
+      "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets": {
+        "id": "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets",
+        "name": "Kill Team Heavy Intercessor w/ power fists & auto boltstorm gauntlets",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "fragstorm-grenade-launcher",
+          "auto-boltstorm-gauntlets",
+          "twin-power-fists"
+        ],
+        "wargearNames": {
+          "fragstorm-grenade-launcher": "Fragstorm grenade launcher",
+          "auto-boltstorm-gauntlets": "Auto boltstorm gauntlets",
+          "twin-power-fists": "Twin power fists"
+        },
+        "typeId": "kill-team-heavy-intercessor",
+        "typeName": "Kill Team Heavy Intercessor"
+      },
+      "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets": {
+        "id": "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets",
+        "name": "Kill Team Heavy Intercessor w/ power fists & flamestorm gauntlets",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "flamestorm-gauntlets",
+          "twin-power-fists"
+        ],
+        "wargearNames": {
+          "flamestorm-gauntlets": "Flamestorm gauntlets",
+          "twin-power-fists": "Twin power fists"
+        },
+        "typeId": "kill-team-heavy-intercessor",
+        "typeName": "Kill Team Heavy Intercessor"
+      },
+      "kill-team-heavy-intercessor": {
+        "id": "kill-team-heavy-intercessor",
+        "name": "Kill Team Heavy Intercessor",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 2,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "deathwatch-heavy-bolt-rifle"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "deathwatch-heavy-bolt-rifle": "Deathwatch heavy bolt rifle"
+        },
+        "typeId": "kill-team-heavy-intercessor",
+        "typeName": "Kill Team Heavy Intercessor"
+      },
+      "kill-team-heavy-intercessor-w-heavy-bolter": {
+        "id": "kill-team-heavy-intercessor-w-heavy-bolter",
+        "name": "Kill Team Heavy Intercessor w/ heavy bolter",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "deathwatch-heavy-bolter"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "deathwatch-heavy-bolter": "Deathwatch heavy bolter"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "kill-team-heavy-intercessor-w-heavy-bolter",
+        "typeName": "Kill Team Heavy Intercessor w/ heavy bolter"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kill-team-heavy-intercessor-w-melta-rifle": 0,
+          "kill-team-heavy-intercessor-w-multi-melta": 0,
+          "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets": 0,
+          "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets": 0,
+          "kill-team-heavy-intercessor": 3,
+          "kill-team-heavy-intercessor-w-heavy-bolter": 0
+        },
+        "points": 265
+      },
+      {
+        "composition": {
+          "kill-team-heavy-intercessor-w-melta-rifle": 0,
+          "kill-team-heavy-intercessor-w-multi-melta": 0,
+          "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets": 0,
+          "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets": 0,
+          "kill-team-heavy-intercessor": 10,
+          "kill-team-heavy-intercessor-w-heavy-bolter": 0
+        },
+        "points": 265
+      }
+    ]
+  },
+  {
+    "id": "kill-team-cassius-legends",
+    "name": "Kill Team Cassius [Legends]",
+    "faction": "Deathwatch",
+    "role": "HQ",
+    "basePoints": 220,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "5+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "artificer-crozius",
+        "name": "Artificer crozius",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "long-vigil-ranged-weapon",
+        "name": "Long Vigil ranged weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "long-vigil-melee-weapon",
+        "name": "Long Vigil melee weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "frag-cannon",
+        "name": "Frag cannon",
+        "type": "Rapid Fire",
+        "range": 18,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Heavy",
+          "Rapid Fire D3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-Linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "psychic-cleanse",
+        "name": "Psychic Cleanse",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "force-weapon",
+        "name": "Force weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -3,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "deathwatch-twin-boltgun",
+        "name": "Deathwatch twin boltgun",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Catechism of Death",
+      "Unflinching",
+      "Invulnerable Save",
+      "Jump Pack",
+      "Psychic Hood",
+      "Invulnerable Save",
+      "Deep Strike",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "chaplain-cassius": {
+        "id": "chaplain-cassius",
+        "name": "Chaplain Cassius",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "5+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "artificer-crozius"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "artificer-crozius": "Artificer crozius"
+        },
+        "typeId": "chaplain-cassius",
+        "typeName": "Chaplain Cassius"
+      },
+      "vael-donatus": {
+        "id": "vael-donatus",
+        "name": "Vael Donatus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "boltgun",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "boltgun": "Boltgun",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "vael-donatus",
+        "typeName": "Vael Donatus"
+      },
+      "zameon-gydrael": {
+        "id": "zameon-gydrael",
+        "name": "Zameon Gydrael",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "long-vigil-ranged-weapon",
+          "long-vigil-melee-weapon"
+        ],
+        "wargearNames": {
+          "long-vigil-ranged-weapon": "Long Vigil ranged weapon",
+          "long-vigil-melee-weapon": "Long Vigil melee weapon"
+        },
+        "typeId": "zameon-gydrael",
+        "typeName": "Zameon Gydrael"
+      },
+      "rodricus-grytt": {
+        "id": "rodricus-grytt",
+        "name": "Rodricus Grytt",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "frag-cannon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "frag-cannon": "Frag cannon"
+        },
+        "typeId": "rodricus-grytt",
+        "typeName": "Rodricus Grytt"
+      },
+      "antor-delassio": {
+        "id": "antor-delassio",
+        "name": "Antor Delassio",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "long-vigil-ranged-weapon",
+          "long-vigil-melee-weapon"
+        ],
+        "wargearNames": {
+          "long-vigil-ranged-weapon": "Long Vigil ranged weapon",
+          "long-vigil-melee-weapon": "Long Vigil melee weapon"
+        },
+        "typeId": "antor-delassio",
+        "typeName": "Antor Delassio"
+      },
+      "edryc-setorax": {
+        "id": "edryc-setorax",
+        "name": "Edryc Setorax",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "twin-lightning-claws"
+        ],
+        "wargearNames": {
+          "twin-lightning-claws": "Twin lightning claws"
+        },
+        "typeId": "edryc-setorax",
+        "typeName": "Edryc Setorax"
+      },
+      "jensus-natorian": {
+        "id": "jensus-natorian",
+        "name": "Jensus Natorian",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "psychic-cleanse",
+          "force-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "psychic-cleanse": "Psychic Cleanse",
+          "force-weapon": "Force weapon"
+        },
+        "typeId": "jensus-natorian",
+        "typeName": "Jensus Natorian"
+      },
+      "drenn-redblade": {
+        "id": "drenn-redblade",
+        "name": "Drenn Redblade",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "long-vigil-melee-weapon"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "long-vigil-melee-weapon": "Long Vigil melee weapon"
+        },
+        "typeId": "drenn-redblade",
+        "typeName": "Drenn Redblade"
+      },
+      "garran-branatar": {
+        "id": "garran-branatar",
+        "name": "Garran Branatar",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "long-vigil-ranged-weapon",
+          "heavy-flamer",
+          "power-fist"
+        ],
+        "wargearNames": {
+          "long-vigil-ranged-weapon": "Long Vigil ranged weapon",
+          "heavy-flamer": "Heavy Flamer",
+          "power-fist": "Power fist"
+        },
+        "typeId": "garran-branatar",
+        "typeName": "Garran Branatar"
+      },
+      "ennox-sorrlock": {
+        "id": "ennox-sorrlock",
+        "name": "Ennox Sorrlock",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "long-vigil-ranged-weapon",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "long-vigil-ranged-weapon": "Long Vigil ranged weapon",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "ennox-sorrlock",
+        "typeName": "Ennox Sorrlock"
+      },
+      "jetek-suberei": {
+        "id": "jetek-suberei",
+        "name": "Jetek Suberei",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "long-vigil-melee-weapon",
+          "deathwatch-twin-boltgun"
+        ],
+        "wargearNames": {
+          "long-vigil-melee-weapon": "Long Vigil melee weapon",
+          "deathwatch-twin-boltgun": "Deathwatch twin boltgun"
+        },
+        "typeId": "jetek-suberei",
+        "typeName": "Jetek Suberei"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaplain-cassius": 1,
+          "vael-donatus": 1,
+          "zameon-gydrael": 1,
+          "rodricus-grytt": 1,
+          "antor-delassio": 1,
+          "edryc-setorax": 1,
+          "jensus-natorian": 1,
+          "drenn-redblade": 1,
+          "garran-branatar": 1,
+          "ennox-sorrlock": 1,
+          "jetek-suberei": 1
+        },
+        "points": 220
+      }
+    ]
+  },
+  {
+    "id": "spectrus-kill-team",
+    "name": "Spectrus Kill Team",
+    "faction": "Deathwatch",
+    "role": "ELITES",
+    "basePoints": 180,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "deathwatch-marksman-bolt-carbine",
+        "name": "Deathwatch marksman bolt carbine",
+        "type": "Heavy",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Heavy",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "deathwatch-occulus-bolt-carbine",
+        "name": "Deathwatch occulus bolt carbine",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Ignores Cover",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "paired-combat-blades",
+        "name": "Paired combat blades",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "special-issue-bolt-pistol",
+        "name": "Special-issue bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combat-knife",
+        "name": "Combat knife",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "deathwatch-bolt-carbine",
+        "name": "Deathwatch Bolt carbine",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "instigator-bolt-carbine",
+        "name": "Instigator bolt carbine",
+        "type": "Heavy",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "las-fusil",
+        "name": "Las fusil",
+        "type": "Heavy",
+        "range": 36,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": "D6",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-sniper-rifle",
+        "name": "Bolt sniper rifle",
+        "type": "Heavy",
+        "range": 36,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Attached Unit",
+      "Spectrus Doctrines",
+      "Helix Gauntlet",
+      "Infiltrator Comms Array",
+      "Instigator Bolt Carbine",
+      "Scouts",
+      "Infiltrators",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "kill-team-infiltrator": {
+        "id": "kill-team-infiltrator",
+        "name": "Kill Team Infiltrator",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 3,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "deathwatch-marksman-bolt-carbine"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "deathwatch-marksman-bolt-carbine": "Deathwatch marksman bolt carbine"
+        },
+        "limitModifiers": [
+          {
+            "field": "min",
+            "op": "add",
+            "value": -1,
+            "when": {
+              "count": {
+                "kind": "models",
+                "modelGroupIds": [
+                  "kill-team-infiltrator-w-wargear"
+                ]
+              },
+              "op": "atLeast",
+              "value": 1
+            }
+          }
+        ],
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      },
+      "kill-team-infiltrator-w-occulus-bolt-carbine": {
+        "id": "kill-team-infiltrator-w-occulus-bolt-carbine",
+        "name": "Kill Team Infiltrator w/ occulus bolt carbine",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "deathwatch-occulus-bolt-carbine",
+          "paired-combat-blades"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "deathwatch-occulus-bolt-carbine": "Deathwatch occulus bolt carbine",
+          "paired-combat-blades": "Paired combat blades"
+        },
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      },
+      "kill-team-infiltrator-w-wargear": {
+        "id": "kill-team-infiltrator-w-wargear",
+        "name": "Kill Team Infiltrator w/ wargear",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "equipment-helix-gauntlet",
+            "description": "Equipment: Helix Gauntlet",
+            "exclusiveWith": [
+              "equipment-infiltrator-comms-array"
+            ],
+            "name": "Helix Gauntlet",
+            "groupId": "equipment",
+            "unitMax": 1
+          },
+          {
+            "id": "equipment-infiltrator-comms-array",
+            "description": "Equipment: Infiltrator Comms Array",
+            "exclusiveWith": [
+              "equipment-helix-gauntlet"
+            ],
+            "name": "Infiltrator Comms Array",
+            "groupId": "equipment",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "deathwatch-marksman-bolt-carbine"
+        ],
+        "wargearGroups": [
+          {
+            "id": "equipment",
+            "name": "Equipment",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "deathwatch-marksman-bolt-carbine": "Deathwatch marksman bolt carbine"
+        },
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      },
+      "kill-team-infiltrator-w-combat-knife": {
+        "id": "kill-team-infiltrator-w-combat-knife",
+        "name": "Kill Team Infiltrator w/ combat knife",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "special-issue-bolt-pistol",
+          "combat-knife"
+        ],
+        "wargearNames": {
+          "special-issue-bolt-pistol": "Special-issue bolt pistol",
+          "combat-knife": "Combat knife"
+        },
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      },
+      "kill-team-infiltrator-w-bolt-carbine": {
+        "id": "kill-team-infiltrator-w-bolt-carbine",
+        "name": "Kill Team Infiltrator w/ bolt carbine",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "special-issue-bolt-pistol",
+          "deathwatch-bolt-carbine"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "special-issue-bolt-pistol": "Special-issue bolt pistol",
+          "deathwatch-bolt-carbine": "Deathwatch bolt carbine"
+        },
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      },
+      "kill-team-infiltrator-w-instigator-bolt-carbine": {
+        "id": "kill-team-infiltrator-w-instigator-bolt-carbine",
+        "name": "Kill Team Infiltrator w/ instigator bolt carbine",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "instigator-bolt-carbine"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "instigator-bolt-carbine": "Instigator bolt carbine"
+        },
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      },
+      "kill-team-infiltrator-w-las-fusil": {
+        "id": "kill-team-infiltrator-w-las-fusil",
+        "name": "Kill Team Infiltrator w/ las fusil",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "las-fusil"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "las-fusil": "Las fusil"
+        },
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      },
+      "kill-team-infiltrator-w-bolt-sniper-rifle": {
+        "id": "kill-team-infiltrator-w-bolt-sniper-rifle",
+        "name": "Kill Team Infiltrator w/ bolt sniper rifle",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "close-combat-weapon",
+          "bolt-sniper-rifle"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon",
+          "bolt-sniper-rifle": "Bolt sniper rifle"
+        },
+        "typeId": "kill-team-infiltrator",
+        "typeName": "Kill Team Infiltrator"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kill-team-infiltrator": 3,
+          "kill-team-infiltrator-w-occulus-bolt-carbine": 0,
+          "kill-team-infiltrator-w-wargear": 0,
+          "kill-team-infiltrator-w-combat-knife": 0,
+          "kill-team-infiltrator-w-bolt-carbine": 0,
+          "kill-team-infiltrator-w-instigator-bolt-carbine": 0,
+          "kill-team-infiltrator-w-las-fusil": 0,
+          "kill-team-infiltrator-w-bolt-sniper-rifle": 0
+        },
+        "points": 180
+      },
+      {
+        "composition": {
+          "kill-team-infiltrator": 10,
+          "kill-team-infiltrator-w-occulus-bolt-carbine": 0,
+          "kill-team-infiltrator-w-wargear": 0,
+          "kill-team-infiltrator-w-combat-knife": 0,
+          "kill-team-infiltrator-w-bolt-carbine": 0,
+          "kill-team-infiltrator-w-instigator-bolt-carbine": 0,
+          "kill-team-infiltrator-w-las-fusil": 0,
+          "kill-team-infiltrator-w-bolt-sniper-rifle": 0
+        },
+        "points": 180
+      }
+    ]
+  },
+  {
+    "id": "talonstrike-kill-team",
+    "name": "Talonstrike Kill Team",
+    "faction": "Deathwatch",
+    "role": "ELITES",
+    "basePoints": 275,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand flamer",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - Standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - Supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes Chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "assault-bolters",
+        "name": "Assault bolters",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Pistol",
+          "Sustained Hits 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-exterminators-standard",
+        "name": "➤ Plasma exterminators - standard",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Pistol",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-exterminators-supercharge",
+        "name": "➤ Plasma exterminators - supercharge",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Assault",
+          "Hazardous",
+          "Pistol",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Talonstrike Doctrines",
+      "Attached Unit",
+      "Oath of Moment",
+      "Deep Strike",
+      "Mission Tactics"
+    ],
+    "modelGroups": {
+      "kill-team-sergeant-w-jump-pack": {
+        "id": "kill-team-sergeant-w-jump-pack",
+        "name": "Kill Team Sergeant w/ Jump Pack",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "pistol-option-heavy-bolt-pistol",
+            "description": "Pistol option: Heavy Bolt Pistol",
+            "exclusiveWith": [
+              "pistol-option-hand-flamer",
+              "pistol-option-plasma-pistol"
+            ],
+            "name": "Heavy Bolt Pistol",
+            "groupId": "pistol-option"
+          },
+          {
+            "id": "pistol-option-hand-flamer",
+            "description": "Pistol option: Hand Flamer",
+            "exclusiveWith": [
+              "pistol-option-heavy-bolt-pistol",
+              "pistol-option-plasma-pistol"
+            ],
+            "name": "Hand Flamer",
+            "groupId": "pistol-option"
+          },
+          {
+            "id": "pistol-option-plasma-pistol",
+            "description": "Pistol option: Plasma pistol",
+            "exclusiveWith": [
+              "pistol-option-heavy-bolt-pistol",
+              "pistol-option-hand-flamer"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "pistol-option"
+          },
+          {
+            "id": "melee-option-astartes-chainsword",
+            "description": "Melee option: Astartes Chainsword",
+            "exclusiveWith": [
+              "melee-option-power-fist",
+              "melee-option-power-weapon"
+            ],
+            "name": "Astartes Chainsword",
+            "groupId": "melee-option"
+          },
+          {
+            "id": "melee-option-power-fist",
+            "description": "Melee option: Power Fist",
+            "exclusiveWith": [
+              "melee-option-astartes-chainsword",
+              "melee-option-power-weapon"
+            ],
+            "name": "Power Fist",
+            "groupId": "melee-option"
+          },
+          {
+            "id": "melee-option-power-weapon",
+            "description": "Melee option: Power weapon",
+            "exclusiveWith": [
+              "melee-option-astartes-chainsword",
+              "melee-option-power-fist"
+            ],
+            "name": "Power weapon",
+            "groupId": "melee-option"
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "astartes-chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "pistol-option",
+            "name": "Pistol option",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "pistol-option-heavy-bolt-pistol"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol"
+            ]
+          },
+          {
+            "id": "melee-option",
+            "name": "Melee option",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "melee-option-astartes-chainsword"
+            ],
+            "replaces": [
+              "astartes-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy Bolt Pistol",
+          "astartes-chainsword": "Astartes Chainsword"
+        },
+        "typeId": "kill-team-sergeant",
+        "typeName": "Kill Team Sergeant"
+      },
+      "intercessor-w-heavy-bolt-pistol-and-jump-pack": {
+        "id": "intercessor-w-heavy-bolt-pistol-and-jump-pack",
+        "name": "Intercessor w/ heavy bolt pistol and Jump Pack",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 2,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "astartes-chainsword",
+          "heavy-bolt-pistol"
+        ],
+        "wargearNames": {
+          "astartes-chainsword": "Astartes Chainsword",
+          "heavy-bolt-pistol": "Heavy Bolt Pistol"
+        },
+        "limitModifiers": [
+          {
+            "field": "min",
+            "op": "add",
+            "value": -1,
+            "perCount": {
+              "kind": "models",
+              "modelGroupIds": [
+                "intercessor-w-plasma-pistol-and-jump-pack"
+              ]
+            }
+          }
+        ],
+        "typeId": "intercessor",
+        "typeName": "Intercessor"
+      },
+      "heavy-intercessor-w-jump-pack": {
+        "id": "heavy-intercessor-w-jump-pack",
+        "name": "Heavy Intercessor w/ Jump Pack",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "weapons-assault-bolters",
+            "description": "Weapons: Assault bolters",
+            "exclusiveWith": [
+              "weapons-plasma-exterminators"
+            ],
+            "name": "Assault bolters",
+            "groupId": "weapons"
+          },
+          {
+            "id": "weapons-plasma-exterminators",
+            "description": "Weapons: Plasma exterminators",
+            "exclusiveWith": [
+              "weapons-assault-bolters"
+            ],
+            "name": "Plasma exterminators",
+            "groupId": "weapons"
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "assault-bolters"
+        ],
+        "wargearGroups": [
+          {
+            "id": "weapons",
+            "name": "Weapons",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "weapons-assault-bolters"
+            ],
+            "replaces": [
+              "assault-bolters"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "assault-bolters": "Assault bolters"
+        },
+        "typeId": "heavy-intercessor",
+        "typeName": "Heavy Intercessor"
+      },
+      "intercessor-w-plasma-pistol-and-jump-pack": {
+        "id": "intercessor-w-plasma-pistol-and-jump-pack",
+        "name": "Intercessor w/ plasma pistol and Jump Pack",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "astartes-chainsword",
+          "plasma-pistol"
+        ],
+        "wargearNames": {
+          "astartes-chainsword": "Astartes Chainsword",
+          "plasma-pistol": "Plasma pistol"
+        },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ],
+        "typeId": "intercessor",
+        "typeName": "Intercessor"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kill-team-sergeant-w-jump-pack": 1,
+          "intercessor-w-heavy-bolt-pistol-and-jump-pack": 2,
+          "heavy-intercessor-w-jump-pack": 0,
+          "intercessor-w-plasma-pistol-and-jump-pack": 0
+        },
+        "points": 275
+      },
+      {
+        "composition": {
+          "kill-team-sergeant-w-jump-pack": 1,
+          "intercessor-w-heavy-bolt-pistol-and-jump-pack": 9,
+          "heavy-intercessor-w-jump-pack": 0,
+          "intercessor-w-plasma-pistol-and-jump-pack": 0
+        },
+        "points": 275
+      }
+    ]
+  },
+  {
+    "id": "watch-captain-artemis",
+    "name": "Watch Captain Artemis",
+    "faction": "Deathwatch",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellfire-extremis",
+        "name": "Hellfire Extremis",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Invulnerable Save",
+      "Tactical Instinct",
+      "Unstoppable Champion",
+      "Leader",
+      "Feel No Pain",
+      "Mission Tactics",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "watch-captain-artemis": {
+        "id": "watch-captain-artemis",
+        "name": "Watch Captain Artemis",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hellfire-extremis",
+          "master-crafted-power-weapon"
+        ],
+        "wargearNames": {
+          "hellfire-extremis": "Hellfire Extremis",
+          "master-crafted-power-weapon": "Master-crafted power weapon"
+        },
+        "typeId": "watch-captain-artemis",
+        "typeName": "Watch Captain Artemis"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "watch-captain-artemis": 1
+        },
+        "points": 65
+      }
+    ]
+  },
+  {
+    "id": "watch-master",
+    "name": "Watch Master",
+    "faction": "Deathwatch",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [
+      {
+        "id": "artificer-armour",
+        "name": "Artificer Armour",
+        "points": 10
+      },
+      {
+        "id": "the-honour-vehement",
+        "name": "The Honour Vehement",
+        "points": 15
+      },
+      {
+        "id": "adept-of-the-codex",
+        "name": "Adept of the Codex",
+        "points": 20
+      },
+      {
+        "id": "fire-discipline",
+        "name": "Fire Discipline",
+        "points": 25
+      },
+      {
+        "id": "icon-of-the-angel",
+        "name": "Icon of the Angel",
+        "points": 20
+      },
+      {
+        "id": "speed-of-the-primarch",
+        "name": "Speed of the Primarch",
+        "points": 25
+      },
+      {
+        "id": "rage-fuelled-warrior",
+        "name": "Rage-Fuelled Warrior",
+        "points": 35
+      },
+      {
+        "id": "gift-of-foresight",
+        "name": "Gift of Foresight",
+        "points": 15
+      },
+      {
+        "id": "thief-of-secrets",
+        "name": "Thief of Secrets",
+        "points": 25
+      },
+      {
+        "id": "beacon-angelis",
+        "name": "Beacon Angelis",
+        "points": 25
+      },
+      {
+        "id": "osseus-key",
+        "name": "Osseus Key",
+        "points": 15
+      },
+      {
+        "id": "the-tome-of-ectoclades",
+        "name": "The Tome of Ectoclades",
+        "points": 30
+      },
+      {
+        "id": "shroud-of-heroes",
+        "name": "Shroud of Heroes",
+        "points": 25
+      },
+      {
+        "id": "stubborn-tenacity",
+        "name": "Stubborn Tenacity",
+        "points": 15
+      },
+      {
+        "id": "weapons-of-the-first-legion",
+        "name": "Weapons of the First Legion",
+        "points": 15
+      },
+      {
+        "id": "pennant-of-remembrance",
+        "name": "Pennant of Remembrance",
+        "points": 10
+      },
+      {
+        "id": "execute-and-redeploy",
+        "name": "Execute and Redeploy",
+        "points": 20
+      },
+      {
+        "id": "ghostweave-cloak",
+        "name": "Ghostweave Cloak",
+        "points": 15
+      },
+      {
+        "id": "shadow-war-veteran",
+        "name": "Shadow War Veteran",
+        "points": 30
+      },
+      {
+        "id": "the-blade-driven-deep",
+        "name": "The Blade Driven Deep",
+        "points": 25
+      },
+      {
+        "id": "feinting-withdrawal",
+        "name": "Feinting Withdrawal",
+        "points": 10
+      },
+      {
+        "id": "fury-of-the-storm",
+        "name": "Fury of the Storm",
+        "points": 25
+      },
+      {
+        "id": "portents-of-wisdom",
+        "name": "Portents of Wisdom",
+        "points": 15
+      },
+      {
+        "id": "hunters-instincts",
+        "name": "Hunter's Instincts",
+        "points": 25
+      },
+      {
+        "id": "adept-of-the-omnissiah",
+        "name": "Adept of the Omnissiah",
+        "points": 35
+      },
+      {
+        "id": "master-of-the-machine-war",
+        "name": "Master of the Machine War",
+        "points": 20
+      },
+      {
+        "id": "target-augury-web",
+        "name": "Target Augury Web",
+        "points": 30
+      },
+      {
+        "id": "the-flesh-is-weak",
+        "name": "The Flesh is Weak",
+        "points": 10
+      },
+      {
+        "id": "adamantine-mantle",
+        "name": "Adamantine Mantle",
+        "points": 20
+      },
+      {
+        "id": "champion-of-humanity",
+        "name": "Champion of Humanity",
+        "points": 10
+      },
+      {
+        "id": "forged-in-battle",
+        "name": "Forged in Battle",
+        "points": 15
+      },
+      {
+        "id": "war-tempered-artifice",
+        "name": "War-tempered Artifice",
+        "points": 25
+      },
+      {
+        "id": "architect-of-war",
+        "name": "Architect of War",
+        "points": 25
+      },
+      {
+        "id": "fleet-commander",
+        "name": "Fleet Commander",
+        "points": 15
+      },
+      {
+        "id": "indomitable-fury",
+        "name": "Indomitable Fury",
+        "points": 20
+      },
+      {
+        "id": "stoic-defender",
+        "name": "Stoic Defender",
+        "points": 15
+      },
+      {
+        "id": "fear-made-manifest-aura",
+        "name": "Fear Made Manifest [Aura]",
+        "points": 30
+      },
+      {
+        "id": "iron-resolve",
+        "name": "Iron Resolve",
+        "points": 15
+      },
+      {
+        "id": "rites-of-war",
+        "name": "Rites of War",
+        "points": 10
+      },
+      {
+        "id": "the-imperiums-sword",
+        "name": "The Imperium's Sword",
+        "points": 25
+      },
+      {
+        "id": "master-crafted-weapon",
+        "name": "Master-crafted Weapon",
+        "points": 10
+      },
+      {
+        "id": "mounted-strategist",
+        "name": "Mounted Strategist",
+        "points": 30
+      },
+      {
+        "id": "master-of-manoeuvre",
+        "name": "Master of Manoeuvre",
+        "points": 15
+      },
+      {
+        "id": "recon-hunter",
+        "name": "Recon Hunter",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-unseen",
+        "name": "Eye of the Unseen",
+        "points": 10
+      },
+      {
+        "id": "champion-of-the-deathwing",
+        "name": "Champion of the Deathwing",
+        "points": 15
+      },
+      {
+        "id": "singular-will",
+        "name": "Singular Will",
+        "points": 20
+      },
+      {
+        "id": "deathwing-assault",
+        "name": "Deathwing Assault",
+        "points": 30
+      },
+      {
+        "id": "archangels-shard",
+        "name": "Archangel's Shard",
+        "points": 15
+      },
+      {
+        "id": "artisan-of-war",
+        "name": "Artisan of War",
+        "points": 20
+      },
+      {
+        "id": "gleaming-pinions",
+        "name": "Gleaming Pinions",
+        "points": 25
+      },
+      {
+        "id": "visage-of-death",
+        "name": "Visage of Death",
+        "points": 15
+      },
+      {
+        "id": "blood-shard",
+        "name": "Blood Shard",
+        "points": 25
+      },
+      {
+        "id": "sanguinius-grace",
+        "name": "Sanguinius' Grace",
+        "points": 20
+      },
+      {
+        "id": "to-slay-the-warmaster",
+        "name": "To Slay the Warmaster",
+        "points": 15
+      },
+      {
+        "id": "vengeful-onslaught",
+        "name": "Vengeful Onslaught",
+        "points": 10
+      },
+      {
+        "id": "calibanite-armaments",
+        "name": "Calibanite Armaments",
+        "points": 15
+      },
+      {
+        "id": "lord-of-the-hunt",
+        "name": "Lord of the Hunt",
+        "points": 15
+      },
+      {
+        "id": "stalwart-champion",
+        "name": "Stalwart Champion",
+        "points": 25
+      },
+      {
+        "id": "fulgus-magna",
+        "name": "Fulgus Magna",
+        "points": 20
+      },
+      {
+        "id": "prescience",
+        "name": "Prescience",
+        "points": 25
+      },
+      {
+        "id": "celerity",
+        "name": "Celerity",
+        "points": 30
+      },
+      {
+        "id": "obfuscation",
+        "name": "Obfuscation",
+        "points": 20
+      },
+      {
+        "id": "fusillade",
+        "name": "Fusillade",
+        "points": 35
+      },
+      {
+        "id": "pyrebrand",
+        "name": "Pyrebrand",
+        "points": 25
+      },
+      {
+        "id": "sacred-rage",
+        "name": "Sacred Rage",
+        "points": 30
+      },
+      {
+        "id": "taramonds-censer",
+        "name": "Taramond's Censer",
+        "points": 15
+      },
+      {
+        "id": "benediction-of-fury",
+        "name": "Benediction of Fury",
+        "points": 10
+      },
+      {
+        "id": "wolves-wisdom",
+        "name": "Wolves' Wisdom",
+        "points": 30
+      },
+      {
+        "id": "foes-fate",
+        "name": "Foes' Fate",
+        "points": 15
+      },
+      {
+        "id": "fangrune-pendant",
+        "name": "Fangrune Pendant",
+        "points": 15
+      },
+      {
+        "id": "longstrider",
+        "name": "Longstrider",
+        "points": 20
+      },
+      {
+        "id": "prescient-flash",
+        "name": "Prescient Flash",
+        "points": 20
+      },
+      {
+        "id": "troubling-visions",
+        "name": "Troubling Visions",
+        "points": 15
+      },
+      {
+        "id": "blazing-icon",
+        "name": "Blazing Icon",
+        "points": 20
+      },
+      {
+        "id": "ordained-sacrifice",
+        "name": "Ordained Sacrifice",
+        "points": 25
+      },
+      {
+        "id": "deathwing-assault-2",
+        "name": "Deathwing Assault",
+        "points": 15
+      },
+      {
+        "id": "tempered-in-battle-aura",
+        "name": "Tempered in Battle (Aura)",
+        "points": 10
+      },
+      {
+        "id": "lord-of-the-ravenwing",
+        "name": "Lord of the Ravenwing",
+        "points": 10
+      },
+      {
+        "id": "ancient-weapons",
+        "name": "Ancient Weapons",
+        "points": 25
+      },
+      {
+        "id": "swift-hunter",
+        "name": "Swift Hunter",
+        "points": 20
+      },
+      {
+        "id": "fenrisian-grit",
+        "name": "Fenrisian Grit",
+        "points": 15
+      },
+      {
+        "id": "feral-rage",
+        "name": "Feral Rage",
+        "points": 10
+      },
+      {
+        "id": "wolf-master",
+        "name": "Wolf Master",
+        "points": 5
+      },
+      {
+        "id": "braggarts-steel",
+        "name": "Braggart's Steel",
+        "points": 20
+      },
+      {
+        "id": "hordeslayer",
+        "name": "Hordeslayer",
+        "points": 15
+      },
+      {
+        "id": "skjald",
+        "name": "Skjald",
+        "points": 15
+      },
+      {
+        "id": "thunderwolfs-fortitude",
+        "name": "Thunderwolf's Fortitude",
+        "points": 25
+      },
+      {
+        "id": "wolf-touched",
+        "name": "Wolf-Touched",
+        "points": 15
+      },
+      {
+        "id": "hunters-guile",
+        "name": "Hunter's Guile",
+        "points": 20
+      },
+      {
+        "id": "elders-guidance",
+        "name": "Elder's Guidance",
+        "points": 20
+      },
+      {
+        "id": "helm-of-the-beastslayer",
+        "name": "Helm of the Beastslayer",
+        "points": 15
+      },
+      {
+        "id": "incendiary-animus",
+        "name": "Incendiary Animus",
+        "points": 25
+      },
+      {
+        "id": "oathbound-exemplar",
+        "name": "Oathbound Exemplar",
+        "points": 15
+      },
+      {
+        "id": "merciless-denunciation",
+        "name": "Merciless Denunciation",
+        "points": 25
+      },
+      {
+        "id": "zealous-vanguard",
+        "name": "Zealous Vanguard",
+        "points": 20
+      },
+      {
+        "id": "consecrating-aura",
+        "name": "Consecrating Aura",
+        "points": 25
+      },
+      {
+        "id": "imperialis-of-the-eternal-crusade",
+        "name": "Imperialis of the Eternal Crusade",
+        "points": 15
+      },
+      {
+        "id": "warden-of-honour",
+        "name": "Warden of Honour",
+        "points": 20
+      },
+      {
+        "id": "orb-of-the-emperors-aegis",
+        "name": "Orb of the Emperor's Aegis",
+        "points": 10
+      },
+      {
+        "id": "paragon-of-fury",
+        "name": "Paragon of Fury",
+        "points": 25
+      },
+      {
+        "id": "battle-psalm-precentor",
+        "name": "Battle-Psalm Precentor",
+        "points": 10
+      },
+      {
+        "id": "augury-servo-host",
+        "name": "Augury Servo-Host",
+        "points": 15
+      },
+      {
+        "id": "herald-of-the-sacred-slaughter",
+        "name": "Herald of the Sacred Slaughter",
+        "points": 15
+      },
+      {
+        "id": "adamantine-mantle-2",
+        "name": "Adamantine Mantle",
+        "points": 20
+      },
+      {
+        "id": "war-tempered-artifice-2",
+        "name": "War-tempered Artifice",
+        "points": 25
+      },
+      {
+        "id": "forged-in-battle-2",
+        "name": "Forged in Battle",
+        "points": 15
+      },
+      {
+        "id": "immolator",
+        "name": "Immolator",
+        "points": 10
+      },
+      {
+        "id": "champion-of-the-feast",
+        "name": "Champion of the Feast",
+        "points": 25
+      },
+      {
+        "id": "disciple-of-rhetoricus",
+        "name": "Disciple of Rhetoricus",
+        "points": 10
+      },
+      {
+        "id": "indomitable-champion",
+        "name": "Indomitable Champion",
+        "points": 20
+      },
+      {
+        "id": "malodraxian-standard",
+        "name": "Malodraxian Standard",
+        "points": 20
+      },
+      {
+        "id": "blackwing-shroud",
+        "name": "Blackwing Shroud",
+        "points": 25
+      },
+      {
+        "id": "coronal-susurrant",
+        "name": "Coronal Susurrant",
+        "points": 30
+      },
+      {
+        "id": "umbral-raptor",
+        "name": "Umbral Raptor",
+        "points": 15
+      },
+      {
+        "id": "hunters-instincts-2",
+        "name": "Hunter's Instincts",
+        "points": 25
+      },
+      {
+        "id": "spiritus-ferrum",
+        "name": "Spiritus Ferrum",
+        "points": 25
+      },
+      {
+        "id": "medusan-roar-aura",
+        "name": "Medusan Roar [Aura]",
+        "points": 30
+      },
+      {
+        "id": "iron-laurel",
+        "name": "Iron Laurel",
+        "points": 10
+      },
+      {
+        "id": "steel-font",
+        "name": "Steel Font",
+        "points": 15
+      },
+      {
+        "id": "spearpoint-paragon",
+        "name": "Spearpoint Paragon",
+        "points": 25
+      },
+      {
+        "id": "stormseers-wisdom",
+        "name": "Stormseer's Wisdom",
+        "points": 15
+      },
+      {
+        "id": "hunters-eye",
+        "name": "Hunter's Eye",
+        "points": 20
+      },
+      {
+        "id": "chogorian-huntmaster",
+        "name": "Chogorian Huntmaster",
+        "points": 25
+      },
+      {
+        "id": "armour-of-antoninus",
+        "name": "Armour of Antoninus",
+        "points": 10
+      },
+      {
+        "id": "oath-of-macragge",
+        "name": "Oath of Macragge",
+        "points": 15
+      },
+      {
+        "id": "student-of-the-codex",
+        "name": "Student of the Codex",
+        "points": 20
+      },
+      {
+        "id": "veteran-of-behemoth",
+        "name": "Veteran of Behemoth",
+        "points": 25
+      },
+      {
+        "id": "grimnars-mark",
+        "name": "Grimnar's Mark",
+        "points": 20
+      },
+      {
+        "id": "howlmaw",
+        "name": "Howlmaw",
+        "points": 15
+      },
+      {
+        "id": "chariots-of-the-storm",
+        "name": "Chariots of the Storm",
+        "points": 25
+      },
+      {
+        "id": "skjalds-foretelling",
+        "name": "Skjald's Foretelling",
+        "points": 25
+      },
+      {
+        "id": "carmine-reliquary",
+        "name": "Carmine Reliquary",
+        "points": 30
+      },
+      {
+        "id": "master-of-the-red-thirst",
+        "name": "Master of the Red Thirst",
+        "points": 25
+      },
+      {
+        "id": "sanguinary-tear-aura",
+        "name": "Sanguinary Tear (Aura)",
+        "points": 35
+      },
+      {
+        "id": "angels-fang",
+        "name": "Angel's Fang",
+        "points": 25
+      },
+      {
+        "id": "eye-of-the-primarch",
+        "name": "Eye of the Primarch",
+        "points": 10
+      },
+      {
+        "id": "hero-of-the-chapter",
+        "name": "Hero of the Chapter",
+        "points": 20
+      },
+      {
+        "id": "blades-of-valour",
+        "name": "Blades of Valour",
+        "points": 15
+      },
+      {
+        "id": "bombast-omnivox",
+        "name": "Bombast Omnivox",
+        "points": 15
+      },
+      {
+        "id": "laurels-of-thunder",
+        "name": "Laurels of Thunder",
+        "points": 15
+      },
+      {
+        "id": "orbital-uplink-reliquary",
+        "name": "Orbital Uplink Reliquary",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-vanguard",
+        "name": "Veteran of the Vanguard",
+        "points": 20
+      },
+      {
+        "id": "dedicated-gunship",
+        "name": "Dedicated Gunship",
+        "points": 15
+      },
+      {
+        "id": "seals-of-reconquest",
+        "name": "Seals of Reconquest",
+        "points": 20
+      },
+      {
+        "id": "avenging-avatar-aura",
+        "name": "Avenging Avatar (Aura)",
+        "points": 10
+      },
+      {
+        "id": "scroll-of-proclamation",
+        "name": "Scroll of Proclamation",
+        "points": 15
+      },
+      {
+        "id": "liberatum",
+        "name": "Liberatum",
+        "points": 25
+      },
+      {
+        "id": "honour-indefatigable",
+        "name": "Honour Indefatigable",
+        "points": 25
+      },
+      {
+        "id": "castellum-omnivox",
+        "name": "Castellum Omnivox",
+        "points": 20
+      },
+      {
+        "id": "spy-skull-datalink",
+        "name": "Spy-skull Datalink",
+        "points": 15
+      },
+      {
+        "id": "defensive-mastery",
+        "name": "Defensive Mastery",
+        "points": 25
+      },
+      {
+        "id": "liberator",
+        "name": "Liberator",
+        "points": 15
+      },
+      {
+        "id": "tip-of-the-spear",
+        "name": "Tip of the Spear",
+        "points": 40
+      },
+      {
+        "id": "shock-deployment",
+        "name": "Shock Deployment",
+        "points": 20
+      },
+      {
+        "id": "armoured-commander",
+        "name": "Armoured Commander",
+        "points": 25
+      }
+    ],
+    "weapons": [
+      {
+        "id": "vigil-spear",
+        "name": "Vigil spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "vigil-spear-melee",
+        "name": "Vigil spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Invulnerable Save",
+      "Strategic Knowledge",
+      "Watch Master",
+      "Leader",
+      "Oath of Moment",
+      "Mission Tactics"
+    ],
+    "modelGroups": {
+      "watch-master": {
+        "id": "watch-master",
+        "name": "Watch Master",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "vigil-spear"
+        ],
+        "wargearNames": {
+          "vigil-spear": "Vigil spear"
+        },
+        "typeId": "watch-master",
+        "typeName": "Watch Master"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "watch-master": 1
+        },
+        "points": 95
+      }
+    ]
+  }
+]
