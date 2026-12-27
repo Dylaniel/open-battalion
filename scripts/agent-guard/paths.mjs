@@ -20,7 +20,13 @@ const DATA_REPO = [
 /** Of the data repo: every folder in these is one no recursive delete takes, and so is `.git`. */
 const DATA_EDITIONS = ['10th', '11th'];
 /** A checkout of this app. chapterOverlays.json is a hard link, so it is matched by path. */
-const APP_REPO = ['src/data/factions-v3', 'src/data/chapterOverlays.json', 'raw-data'];
+const APP_REPO = [
+  'src/data/factions-v3',
+  'src/data/chapterOverlays.json',
+  'src/data/public/factions-v3',
+  'src/data/public/chapterOverlays.json',
+  'raw-data',
+];
 /**
  * Files kept by hand: a file-edit tool changes them, but no shell command overwrites or deletes
  * them. stat-corrections.json is one file under a name in each repository, hard linked.

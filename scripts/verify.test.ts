@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   buildChecks,
+  hasPrivateData,
   hasRealData,
   parseSkippedTests,
   runChecks,
@@ -94,9 +95,17 @@ describe('buildChecks', () => {
     expect(text).toContain('not linked');
   });
 
-  it('adds the data checks only with --data', () => {
+  it('adds the data checks only with --data, and splits repro from round-trip when public-only', () => {
     expect(buildChecks({ root: '.', linked: true })).toHaveLength(7);
     expect(buildChecks({ root: '.', data: true, linked: true })).toHaveLength(9);
+
+    const publicOnly = buildChecks({ root: '.', data: true, linked: true, privateLinked: false });
+    expect(publicOnly.find((c) => c.name === 'data repro')).toMatchObject({
+      error: expect.stringContaining('not linked'),
+    });
+    expect(publicOnly.find((c) => c.name === 'data round-trip')).toMatchObject({
+      args: expect.arrayContaining([expect.stringContaining('import-roundtrip.ts')]),
+    });
   });
 });
 
@@ -107,15 +116,25 @@ describe('helpers', () => {
     if (dir) fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  it('counts the data as linked only with both the factions and the overlays', () => {
+  it('counts the data as real when public or linked has both factions and overlays', () => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-verify-'));
     const data = path.join(dir, 'src', 'data');
     fs.mkdirSync(path.join(data, 'factions-v3'), { recursive: true });
     fs.writeFileSync(path.join(data, 'factions-v3', 'space-marines.json'), '[]');
     expect(hasRealData(dir)).toBe(false);
+    expect(hasPrivateData(dir)).toBe(false);
 
     fs.writeFileSync(path.join(data, 'chapterOverlays.json'), '{}');
     expect(hasRealData(dir)).toBe(true);
+    expect(hasPrivateData(dir)).toBe(true);
+
+    // Public-only: hasRealData is true, hasPrivateData is false.
+    fs.rmSync(path.join(data, 'chapterOverlays.json'));
+    fs.mkdirSync(path.join(data, 'public', 'factions-v3'), { recursive: true });
+    fs.writeFileSync(path.join(data, 'public', 'factions-v3', 'space-marines.json'), '[]');
+    fs.writeFileSync(path.join(data, 'public', 'chapterOverlays.json'), '{}');
+    expect(hasRealData(dir)).toBe(true);
+    expect(hasPrivateData(dir)).toBe(false);
   });
 
   it('keeps only the end of a long output', () => {

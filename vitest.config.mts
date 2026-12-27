@@ -1,13 +1,9 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
+import { resolveDataDirs } from './scripts/dataDirs.mjs';
 
 const root = process.cwd();
-const dataDir = path.join(root, 'src', 'data');
-const fallbackDir = path.join(dataDir, 'fallback');
-const hasRealData =
-  fs.existsSync(path.join(dataDir, 'factions-v3', 'space-marines.json')) &&
-  fs.existsSync(path.join(dataDir, 'chapterOverlays.json'));
+const { dir: dataDir } = resolveDataDirs(root);
 
 export default defineConfig({
   oxc: {
@@ -18,7 +14,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(root, 'src'),
-      '@openforge-data': hasRealData ? dataDir : fallbackDir,
+      '@openforge-data': dataDir,
     },
   },
   test: {

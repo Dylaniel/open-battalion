@@ -8,6 +8,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const COMMIT_MSG_HOOK = path.join(REPO_ROOT, '.githooks', 'commit-msg');
 const PRE_COMMIT_HOOK = path.join(REPO_ROOT, '.githooks', 'pre-commit');
 const NO_GAME_DATA_SCRIPT = path.join(REPO_ROOT, 'scripts', 'check-no-game-data.mjs');
+const PUBLIC_DATA_SHAPE_SCRIPT = path.join(REPO_ROOT, 'scripts', 'publicDataShape.mjs');
 
 interface TempRepo {
   dir: string;
@@ -31,6 +32,7 @@ function makeTempRepo(): TempRepo {
     [COMMIT_MSG_HOOK, path.join(dir, '.githooks', 'commit-msg')],
     [PRE_COMMIT_HOOK, path.join(dir, '.githooks', 'pre-commit')],
     [NO_GAME_DATA_SCRIPT, path.join(dir, 'scripts', 'check-no-game-data.mjs')],
+    [PUBLIC_DATA_SHAPE_SCRIPT, path.join(dir, 'scripts', 'publicDataShape.mjs')],
   ]) {
     const content = fs.readFileSync(src, 'utf8').replace(/\r\n/g, '\n');
     fs.writeFileSync(dst, content, 'utf8');
