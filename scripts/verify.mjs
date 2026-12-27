@@ -7,14 +7,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { resolveDataDirs } from './dataDirs.mjs';
+
 const TAIL_LINES = 30;
 
 export const SKIPPED_NOTICE =
   'NOTE: private game data is not linked, so the real-data tests were SKIPPED. ' +
   'This is not a full check (link with `npm run link:data`).';
 
-/** The same test as HAS_REAL_DATA in src/utils/testRealData.ts. */
-export function hasRealData(root) {
+/** Whether the linked private game data is present (for `repro-check.mjs`). */
+export function hasPrivateData(root) {
   const data = path.join(root, 'src', 'data');
   return (
     fs.existsSync(path.join(data, 'factions-v3', 'space-marines.json')) &&
@@ -22,8 +24,13 @@ export function hasRealData(root) {
   );
 }
 
+/** The same test as HAS_REAL_DATA in src/utils/testRealData.ts. */
+export function hasRealData(root) {
+  return resolveDataDirs(root).source !== 'fallback';
+}
+
 /** A check is { name, args } (arguments to node), or { name, error } for one that cannot run. */
-export function buildChecks({ root, data = false, linked }) {
+export function buildChecks({ root, data = false, linked, privateLinked = linked }) {
   const docCheck = '.claude/skills/orchestrator-doc-sync/scripts/doc-check.mjs';
   const tsx = 'node_modules/tsx/dist/cli.mjs';
   const audit = '.claude/skills/data-audit/scripts';
@@ -37,12 +44,15 @@ export function buildChecks({ root, data = false, linked }) {
     { name: 'no game data', args: ['scripts/check-no-game-data.mjs', '--all'] },
   ];
   if (!data) return checks;
-  const dataChecks = [
-    { name: 'data repro', args: [`${audit}/repro-check.mjs`, '--repo', root] },
-    { name: 'data round-trip', args: [tsx, `${audit}/import-roundtrip.ts`, '--repo', root] },
-  ];
-  const error = '--data needs the private game data, which is not linked (`npm run link:data`).';
-  return [...checks, ...dataChecks.map((c) => (linked ? c : { name: c.name, error }))];
+  const privateError = '--data needs the private game data, which is not linked (`npm run link:data`).';
+  const roundTripError = '--data round-trip needs public or linked game data.';
+  const repro = privateLinked
+    ? { name: 'data repro', args: [`${audit}/repro-check.mjs`, '--repo', root] }
+    : { name: 'data repro', error: privateError };
+  const roundTrip = linked
+    ? { name: 'data round-trip', args: [tsx, `${audit}/import-roundtrip.ts`, '--repo', root] }
+    : { name: 'data round-trip', error: roundTripError };
+  return [...checks, repro, roundTrip];
 }
 
 function runNode(root, args) {
@@ -113,9 +123,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const linked = hasRealData(root);
-  process.exitCode = await runChecks(buildChecks({ root, data: args.includes('--data'), linked }), {
-    run: (nodeArgs) => runNode(root, nodeArgs),
-    log: (line) => console.log(line),
-    linked,
-  });
+  const privateLinked = hasPrivateData(root);
+  process.exitCode = await runChecks(
+    buildChecks({ root, data: args.includes('--data'), linked, privateLinked }),
+    {
+      run: (nodeArgs) => runNode(root, nodeArgs),
+      log: (line) => console.log(line),
+      linked,
+    }
+  );
 }

@@ -1,4 +1,7 @@
-/** Warhammer 40,000 10th edition: its tables, faction files, points total and warnings. */
+/**
+ * Warhammer 40,000 10th edition: its tables, faction files, points total and warnings.
+ * `@openforge-data` resolves via `scripts/dataDirs.mjs` (`src/data/public/` -> `src/data/` -> `src/data/fallback/`).
+ */
 import type { Unit } from '../types/army';
 import chapterOverlaysJson from '@openforge-data/chapterOverlays.json';
 import { FACTION_DETACHMENTS } from '../data/detachments';
