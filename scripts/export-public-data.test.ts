@@ -153,6 +153,23 @@ describe('export-public-data CLI', () => {
     expect(fs.existsSync(topFile)).toBe(true);
   });
 
+  it('unlinks a mis-cased stale file before writing the correctly cased output', () => {
+    const source = makeTempDir();
+    writeSource(source, 'space-marines', [sampleUnit('intercessor', 'In your Shooting phase, shoot.')]);
+    const out = makeTempDir();
+    const factionsDir = path.join(out, 'factions-v3');
+    fs.mkdirSync(factionsDir, { recursive: true });
+    fs.writeFileSync(path.join(factionsDir, 'Space-Marines.json'), '[]\n', 'utf8');
+
+    expect(runExport(['--source', source, '--out', out], captureIo().io, { check: passSchema })).toBe(
+      0
+    );
+    expect(fs.readdirSync(factionsDir)).toEqual(['space-marines.json']);
+    expect(
+      runExport(['--source', source, '--out', out, '--check'], captureIo().io, { check: passSchema })
+    ).toBe(0);
+  });
+
   it('writes nothing when validation fails (exit 1)', () => {
     const source = makeTempDir();
     writeSource(source);

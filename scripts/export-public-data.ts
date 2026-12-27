@@ -232,8 +232,8 @@ export const runExport = (argv: string[], io: CliIo, options: CliOptions = {}): 
     }
 
     fs.mkdirSync(path.join(out, FACTIONS), { recursive: true });
-    for (const file of files) fs.writeFileSync(path.join(out, file.path), file.text, 'utf8');
     for (const name of stale) fs.unlinkSync(path.join(out, name));
+    for (const file of files) fs.writeFileSync(path.join(out, file.path), file.text, 'utf8');
     io.stdout(`Wrote ${out}: ${describeReport(report)}.\n`);
     if (stale.length > 0) io.stdout(`Deleted ${stale.length} stale file(s): ${stale.join(', ')}\n`);
     return 0;

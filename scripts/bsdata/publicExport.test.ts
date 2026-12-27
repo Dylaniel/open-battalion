@@ -387,6 +387,39 @@ describe('toPublicUnit & buildPublicExport', () => {
     ).toThrow(PublicExportError);
   });
 
+  it('keeps __proto__ as an own property so validation rejects it instead of polluting prototypes', () => {
+    const polluted = JSON.parse(
+      `${JSON.stringify(fullPrivateUnit()).slice(0, -1)},"__proto__":{"text":"SECRET"}}`
+    ) as Unit;
+
+    const converted = toPublicUnit(polluted, newReport()) as unknown as Record<string, unknown>;
+    expect(Object.getPrototypeOf(converted)).toBe(Object.prototype);
+    expect(Object.hasOwn(converted, '__proto__')).toBe(true);
+
+    let caught: PublicExportError | undefined;
+    try {
+      buildPublicExport({ factions: [{ slug: 'orks', units: [polluted] }], overlays: {} }, passSchema);
+    } catch (err) {
+      caught = err as PublicExportError;
+    }
+    expect(caught).toBeInstanceOf(PublicExportError);
+    expect(caught?.problems).toContain('orks | captain-test: prose: [0].__proto__: not a unit field');
+  });
+
+  it('reports the real unit id on nested findProse messages prefixed with $[i]', () => {
+    const badUnit = fullPrivateUnit();
+    Object.assign(badUnit.stats, { text: 'SECRET PROSE' });
+
+    let caught: PublicExportError | undefined;
+    try {
+      buildPublicExport({ factions: [{ slug: 'orks', units: [badUnit] }], overlays: {} }, passSchema);
+    } catch (err) {
+      caught = err as PublicExportError;
+    }
+    expect(caught).toBeInstanceOf(PublicExportError);
+    expect(caught?.problems).toContain('orks | captain-test: prose: $[0].stats.text: a prose key');
+  });
+
   it('caps reported problems at MAX_PROBLEMS', () => {
     const units = Array.from({ length: 60 }, (_, i) => ({
       ...fullPrivateUnit(),

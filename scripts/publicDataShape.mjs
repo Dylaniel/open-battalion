@@ -89,7 +89,7 @@ export function findProse(kind, value) {
     if (text.length > MAX_OPTION_DESCRIPTION) {
       add(where + '.description', `longer than ${MAX_OPTION_DESCRIPTION} characters`);
     }
-    if ('name' in option) {
+    if (Object.hasOwn(option, 'name')) {
       if (typeof option.name !== 'string' || !text.includes(option.name)) {
         add(where + '.description', 'does not contain the option name');
       }

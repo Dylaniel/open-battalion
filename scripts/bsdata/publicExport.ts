@@ -163,6 +163,15 @@ const phasesOf = (entry: JsonObject, where: string, problems: string[]): GamePha
 const unknownKeys = (entry: JsonObject, allowed: readonly string[]): string[] =>
   Object.keys(entry).filter((key) => !allowed.includes(key));
 
+const setOwn = (target: JsonObject, key: string, value: JsonValue): void => {
+  Object.defineProperty(target, key, {
+    value,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
+};
+
 /** Applies the transform to one unit, recording problems instead of throwing. */
 const transformUnit = (
   unit: JsonObject,
@@ -222,9 +231,9 @@ const transformUnit = (
       const bonus: JsonObject = {};
       for (const [key, value] of Object.entries(entry)) {
         if (key === 'description') continue;
-        bonus[key] = key === 'phase' ? phase : value;
+        setOwn(bonus, key, key === 'phase' ? phase : value);
       }
-      if (!('phase' in bonus)) bonus.phase = phase;
+      if (!Object.hasOwn(bonus, 'phase')) setOwn(bonus, 'phase', phase);
       return bonus;
     });
   };
@@ -240,13 +249,13 @@ const transformUnit = (
       if (name === 'invulnerableSaveCondition') {
         report.conditionsStripped += 1;
       } else if (name === 'abilities' && isUnit) {
-        out[name] = mapAbilities(child, at, false);
+        setOwn(out, name, mapAbilities(child, at, false));
       } else if (name === 'abilities' && key === 'effect') {
-        out[name] = mapAbilities(child, at, true);
+        setOwn(out, name, mapAbilities(child, at, true));
       } else if (name === 'detachmentBonuses') {
-        out[name] = mapBonuses(child, at);
+        setOwn(out, name, mapBonuses(child, at));
       } else {
-        out[name] = walk(child, at, name, false);
+        setOwn(out, name, walk(child, at, name, false));
       }
     }
     return out;
@@ -322,7 +331,7 @@ export const buildPublicExport = (
     });
 
     for (const message of findProse('faction', units)) {
-      const at = /^\[(\d+)\]/.exec(message);
+      const at = /^\$?\[(\d+)\]/.exec(message);
       const unit = at === null ? undefined : units[Number(at[1])];
       const id = unit !== undefined && typeof unit.id === 'string' ? unit.id : '-';
       problems.push(`${slug} | ${id}: prose: ${message}`);

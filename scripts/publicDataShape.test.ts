@@ -169,6 +169,14 @@ describe('findProse', () => {
     validEdge.modelGroups.trooper.availableOptions[0].description = 'v1.2 Big gun';
     validEdge.unitWargearOptions[0] = { id: 'no-name', description: 'Unnamed option' } as never;
     expect(findProse('faction', [validEdge])).toEqual([]);
+
+    // Inherited `name` on prototype must not be treated as an own option name.
+    const inheritedName = cleanUnit();
+    inheritedName.unitWargearOptions[0] = Object.assign(Object.create({ name: 'Inherited' }), {
+      id: 'no-name',
+      description: 'Unnamed option',
+    }) as never;
+    expect(findProse('faction', [inheritedName])).toEqual([]);
   });
 
   it('rule 3: rejects every prose key regardless of case', () => {
