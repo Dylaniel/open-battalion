@@ -28,6 +28,7 @@ Business logic lives here, not in components. Components render and call these f
 | `armyForm.ts` | Army form checks, `buildNewArmy`, `applyArmyEdit` (keeps the id and the edition), reading typed points (digits only, never rounded) |
 | `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, Rule of 3 / 6, and loaded/imported armies over 3 [Crucible] units or `armyMax` |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |
+| `abilityDisplay.ts` | `abilityParts`: a rule's name and trimmed text, omitting text when absent or blank so views print `Name:` only when text exists and never invent filler |
 | `battleModeRules.ts`, `rulePhases.ts` | What Battle Mode lists in a phase (unit rules and detachment bonuses, the no-phase group, 11th Core Stratagems); which phases a rule's text says it is used in |
 | `editionView.ts` | The edition toggle: which armies show and can be opened, what an import does to it, the Reference tab's own choice, the header pill, the hidden-armies line |
 | `referenceData.ts` | `getReferenceGuide(edition)` (guides in `../data/editions/`), the search inside its cards, and the note shown above either guide |

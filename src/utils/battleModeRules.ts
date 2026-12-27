@@ -2,11 +2,12 @@
  * What Battle Mode lists for an army in a phase. Pure: no I/O, no React.
  *
  * A rule's phases are its own `phase` field when the data has one, else what its text says
- * (`readPhases`, deliberately narrow). A rule with neither belongs to no phase and is listed in
- * every one. "All" lists everything in one group, in the army's order.
+ * (`readPhases`, deliberately narrow; a rule without text has none to read). A rule with neither
+ * belongs to no phase and is listed in every one. A rule without text lists its name alone. "All" lists everything in one group, in the army's order.
  */
 import type { Army, DetachmentBonus, GamePhase, Unit } from '../types/army';
 import type { StratagemEntry } from '../types/reference';
+import { abilityParts } from './abilityDisplay';
 import { getArmyUnits } from './armyDefinitions';
 import { getReferenceGuide } from './referenceData';
 import { resolveUnit } from './resolveUnit';
@@ -17,7 +18,8 @@ export type RuleSource = 'Ability' | 'Unit Detachment Bonus' | 'Weapon Detachmen
 export interface BattleModeRule {
   unitName: string;
   ruleName: string;
-  description: string;
+  /** Absent for a rule the data gives no text (the public prose-free data). */
+  description?: string;
   source: RuleSource;
   weaponName?: string;
   /** Empty when the rule is tied to no phase. */
@@ -34,8 +36,10 @@ export interface BattleModeRules {
 }
 
 /** An explicit phase wins over the text. "Any" in the data is no phase. */
-const resolvePhases = (explicit: readonly string[] | undefined, text: string): GamePhase[] => {
-  if (explicit === undefined || explicit.length === 0) return readPhases(text).phases;
+const resolvePhases = (explicit: readonly string[] | undefined, text?: string): GamePhase[] => {
+  if (explicit === undefined || explicit.length === 0) {
+    return text === undefined ? [] : readPhases(text).phases;
+  }
   return explicit.includes('Any') ? [] : explicit.filter(isGamePhase);
 };
 
@@ -48,14 +52,17 @@ const bonusRules = (
 ): BattleModeRule[] =>
   (bonuses ?? [])
     .filter((bonus) => bonus.validationKeys.some((key) => keys.includes(key)))
-    .map((bonus) => ({
-      unitName,
-      ruleName: bonus.name,
-      description: bonus.description,
-      source,
-      ...(weaponName === undefined ? {} : { weaponName }),
-      phases: resolvePhases(bonus.phase, bonus.description),
-    }));
+    .map((bonus) => {
+      const { name, description } = abilityParts(bonus);
+      return {
+        unitName,
+        ruleName: name,
+        ...(description === undefined ? {} : { description }),
+        source,
+        ...(weaponName === undefined ? {} : { weaponName }),
+        phases: resolvePhases(bonus.phase, description),
+      };
+    });
 
 const unitRules = (stored: Unit, keys: readonly string[]): BattleModeRule[] => {
   // A stand-in for a datasheet that wasn't found has no rules to show.
@@ -63,16 +70,13 @@ const unitRules = (stored: Unit, keys: readonly string[]): BattleModeRule[] => {
   // A [Crucible] character's abilities and weapons are the ones its picks give it.
   const unit = resolveUnit(stored);
   const abilities: BattleModeRule[] = (unit.abilities ?? []).map((ability) => {
-    const { name, description, phase } =
-      typeof ability === 'string'
-        ? { name: ability, description: 'See datasheet for details.', phase: undefined }
-        : ability;
+    const { name, description } = abilityParts(ability);
     return {
       unitName: unit.name,
       ruleName: name,
-      description,
+      ...(description === undefined ? {} : { description }),
       source: 'Ability',
-      phases: resolvePhases(phase, description),
+      phases: resolvePhases(typeof ability === 'string' ? undefined : ability.phase, description),
     };
   });
   return [

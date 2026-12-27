@@ -86,3 +86,30 @@ export const fixtureUnit = (): Unit => ({
   },
   pointTiers: [{ composition: { trooper: 5 }, points: 100 }],
 });
+
+/** A small invented unit as the public prose-free data has it: rules are names, never text (tests only). */
+export const fixturePublicUnit = (): Unit => {
+  const unit = fixtureUnit();
+  const publicStats = { ...unit.stats };
+  delete publicStats.invulnerableSaveCondition;
+  const group = unit.modelGroups!.trooper;
+  return {
+    ...unit,
+    stats: publicStats,
+    abilities: ['Test rule', { name: 'Timed rule', phase: ['Shooting'] }],
+    detachmentBonuses: [{ validationKeys: ['Test Detachment'], name: 'Test bonus', phase: [] }],
+    modelGroups: {
+      trooper: {
+        ...group,
+        availableOptions: group.availableOptions.map((option) => ({
+          ...option,
+          description: `Gun: ${option.name}`,
+          effect: {
+            ...option.effect,
+            abilities: [{ name: 'Picked rule' }, { name: 'Timed pick', phase: ['Fight'] }],
+          },
+        })),
+      },
+    },
+  };
+};
