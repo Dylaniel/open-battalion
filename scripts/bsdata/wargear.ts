@@ -466,6 +466,23 @@ const defaultEntryName = (index: SourceIndex, group: XmlNode): string | undefine
 };
 
 /**
+ * Whether the id is one of the group's entries: an entry or link of its own, of a linked library
+ * group inside it, or of a group nested in it.
+ */
+const isEntryOf = (index: SourceIndex, group: XmlNode, id: string, seen: Set<XmlNode> = new Set()): boolean => {
+  if (seen.has(group)) return false;
+  seen.add(group);
+  return (
+    containerEntriesOf(group).some((entry) => {
+      if (attr(entry, 'id') === id || attr(entry, 'targetId') === id) return true;
+      const target = attr(entry, 'type') === 'selectionEntryGroup' ? resolve(index, attr(entry, 'targetId')) : undefined;
+      return target !== undefined && isEntryOf(index, target, id, seen);
+    }) ||
+    listOf(group, 'selectionEntryGroups', 'selectionEntryGroup').some((nested) => isEntryOf(index, nested, id, seen))
+  );
+};
+
+/**
  * Options, choice groups and default loadout of one model entry. Options keep the
  * ids earlier versions produced; groups and names are the additive 6.9a layer.
  *  - A group with its own max is a pick-one (max 1) or pick-N (max > 1) choice and
@@ -1179,7 +1196,15 @@ export const buildWargear = (
       addMandatoryLinks(refs[g].node, g);
     }
     const defaultName = tableStarts.has(g) ? undefined : defaultEntryName(index, refs[g].node);
-    if (defaultName !== undefined) add(defaultName);
+    // A default id of another unit's entry is carried only where the group found a choice of
+    // that name (`defaultsMatchedByName`).
+    if (
+      defaultName !== undefined &&
+      (isEntryOf(index, refs[g].node, attr(refs[g].node, 'defaultSelectionEntryId') as string) ||
+        emittedRefs.get(g)?.replaces?.includes(slug(defaultName)) === true)
+    ) {
+      add(defaultName);
+    }
     (tableNames.get(g) || []).forEach(add);
     const byName = nameDefaults.get(g);
     if (byName !== undefined) add(byName);

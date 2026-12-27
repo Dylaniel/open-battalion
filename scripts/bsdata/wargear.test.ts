@@ -2116,3 +2116,23 @@ describe('buildWargear: "Warlord" is no gear (task 21.24)', () => {
     expect(result.equipped).toEqual(['test-sword']);
   });
 });
+
+describe('buildWargear: a default id of another entry is not carried (task 21.24)', () => {
+  const shared = sharedWeapons([
+    ['a', 'Test axe'],
+    ['b', 'Test blade'],
+    ['f', 'Foreign fist'],
+  ]);
+  const links = link('la', 'Test axe', 'a') + link('lb', 'Test blade', 'b');
+
+  it('carries nothing for a default that is no entry of the group', () => {
+    const { result } = build(shared + modelOf(pickGroup('g', 'Melee', limits(1, 1), links, 'f')), 'm');
+    expect(result.equipped).toEqual([]);
+    expect(groupOf(result, 'melee').defaultOptionIds).toEqual([]);
+  });
+
+  it('still carries the default of the group itself', () => {
+    const { result } = build(shared + modelOf(pickGroup('g', 'Melee', limits(1, 1), links, 'lb')), 'm');
+    expect(result.equipped).toEqual(['test-blade']);
+  });
+});
