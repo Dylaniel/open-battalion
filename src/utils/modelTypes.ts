@@ -104,6 +104,15 @@ export const getModelTypeKind = (unit: Unit, type: ModelType): ModelTypeKind => 
 };
 
 /**
+ * Whether a type is drawn by its one ModelGroup's choice groups (checkboxes) and not by items: one
+ * model, or an optional one, with a single loadout.
+ */
+export const isSingleModelType = (unit: Unit, type: ModelType): boolean => {
+  const kind = getModelTypeKind(unit, type);
+  return (kind === 'oneModel' || kind === 'optionalOne') && type.members.length === 1;
+};
+
+/**
  * A member with nothing it must be asked: no choice group that is required (`min` of 1 or more)
  * and has no default. A plain member can hold models without the user choosing anything.
  */

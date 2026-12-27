@@ -18,10 +18,12 @@
  *   unpicked. An item click is **clean first**: it tries every way (providers, the base and then
  *   every other member as the donor, the augmenting step; for a "-" every member holding the
  *   item) that changes no other option or label item; only when the data allows nothing else
- *   does it bundle (a "+" may bring another item along but never takes one away; a "-" may
- *   take the model's other equipment with it). The view lists those side effects (`addEffects`,
- *   `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show them, and a
- *   "-" that would undo a trade, which no effect names, is refused (`takesUnlisted`).
+ *   does it bundle (a "+" may bring another item along but never takes away one the type can
+ *   choose; a "-" may take the model's other equipment with it). The view lists those side effects
+ *   (`addEffects`, `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show
+ *   them. Two defaults of one group that are traded for each other (`isTradedDefault`) name each
+ *   other on their own buttons, so a "+" there does take one away. A "-" on another item that
+ *   would undo such a trade, which no effect names, is refused (`takesUnlisted`).
  * - **Stale picks are pruned.** Picks stored on a member that has no models are invisible in
  *   the type view. Before any click on a type, the picks on its 0-model members are dropped
  *   (never on other types), so a model moved into an empty "w/ Special Weapon" group takes the
@@ -47,9 +49,10 @@ import {
   getModelTypeTotals,
   getModelTypes,
   isPlainMember,
+  isSingleModelType,
 } from './modelTypes';
 import type { ModelType, ModelTypeKind } from './modelTypes';
-import { buildItems, countItem, itemKeyOf } from './typeItems';
+import { buildItems, countItem, isTradedDefault, itemKeyOf } from './typeItems';
 import type { ItemModel, ItemProvider, TypeItemClass } from './typeItems';
 import {
   collectFindings,
@@ -111,6 +114,17 @@ export interface TypeItemView {
    */
   addEffects: ItemEffect[];
   removeEffects: ItemEffect[];
+  /**
+   * Only on a default that is traded for another of its group (`isTradedDefault`): its buttons work,
+   * so it takes an item's reasons. `insteadAdd` names the other weapon while its "+" is enabled.
+   */
+  traded?: { insteadAdd?: string };
+  /**
+   * Only on an item the type has none of, whose "+" is refused just because every model it could go
+   * on holds another picked item. `takeOff` names the item whose "-" is enough to free one; absent
+   * when one "-" is not.
+   */
+  heldBy?: { takeOff?: string };
   /** The price of one copy; only on a paid item. */
   points?: number;
 }
@@ -146,12 +160,6 @@ const asUnit = (unit: Unit, s: TypeState): Unit => ({
   composition: s.composition,
   wargear: s.wargear,
 });
-
-/** Whether a type is drawn by its one ModelGroup's choice groups (checkboxes) and not by items. */
-const isSingleModel = (unit: Unit, type: ModelType): boolean => {
-  const kind = getModelTypeKind(unit, type);
-  return (kind === 'oneModel' || kind === 'optionalOne') && type.members.length === 1;
-};
 
 /** `s` without the picks stored on the type's members that have no models. */
 const pruneStale = (s: TypeState, type: ModelType): TypeState => {
@@ -290,9 +298,9 @@ interface ItemClick {
 }
 
 /**
- * Whether the candidate takes copies of an item no effect would name (a traded default: only option
- * and label items are listed) by losing a stored pick of it, as clearing what a "-" closes can. A
- * pick dropped because the defaults now give the same copies takes nothing.
+ * Whether the candidate takes copies of an item no effect would name (a traded default, on another
+ * item's click) by losing a stored pick of it, as clearing what a "-" closes can. A pick dropped
+ * because the defaults now give the same copies takes nothing.
  */
 const takesUnlisted = (c: ItemClick, s: TypeState, effective: WargearCounts): boolean =>
   c.items.some(
@@ -589,7 +597,7 @@ export const changeTypeItem = (
 ): TypeState => {
   if (action !== 'add' && action !== 'remove') return state;
   const type = findModelType(unit, typeId);
-  if (type === undefined || isSingleModel(unit, type)) return state;
+  if (type === undefined || isSingleModelType(unit, type)) return state;
   const items = buildItems(unit, type);
   const item = items.find((it) => it.key === itemKey);
   return item === undefined ? state : applyItem(unit, state, type, items, item, action);
@@ -701,7 +709,7 @@ export const changeTypeWargear = (
   action: WargearAction
 ): TypeState => {
   const type = findModelType(unit, typeId);
-  if (type === undefined || !isSingleModel(unit, type)) return state;
+  if (type === undefined || !isSingleModelType(unit, type)) return state;
   const start = pruneStale(state, type);
   const next = changeWargear(
     unit,
@@ -734,7 +742,10 @@ const itemCounts = (unit: Unit, s: TypeState, items: ItemModel[]): number[] => {
   return items.map((it) => countItem(it, s.composition, effective));
 };
 
-/** The count changes of the option and label items (but `self`) between two states of the type. */
+/**
+ * The count changes of the option and label items (but `self`) between two states of the type, and,
+ * on a traded default's own click, of the defaults it is traded with.
+ */
 const effectsBetween = (
   unit: Unit,
   items: ItemModel[],
@@ -744,12 +755,68 @@ const effectsBetween = (
 ): ItemEffect[] => {
   const now = itemCounts(unit, after, items);
   const effects: ItemEffect[] = [];
+  const trading = self !== undefined && isTradedDefault(self);
   items.forEach((it, i) => {
-    if (it === self || (it.itemClass !== 'option' && it.itemClass !== 'label')) return;
+    if (it === self) return;
+    const listed = it.itemClass === 'option' || it.itemClass === 'label';
+    if (!listed && !(trading && isTradedDefault(it))) return;
     if (now[i] !== before[i])
       effects.push({ key: it.key, name: it.name, delta: now[i] - before[i] });
   });
   return effects;
+};
+
+/**
+ * Whether a model of the type has no picked item: one of the base or another member no option or
+ * label item moves a model into, beyond the picks stored on it.
+ */
+const hasFreeModel = (s: TypeState, type: ModelType, items: ItemModel[]): boolean => {
+  const named = new Set<string>();
+  items.forEach((item) => {
+    if (item.itemClass !== 'option' && item.itemClass !== 'label') return;
+    item.providers.forEach((p) => {
+      if (p.kind === 'move') named.add(p.member.id);
+    });
+  });
+  return type.members.some((member) => {
+    if (named.has(member.id)) return false;
+    const held = Object.values(ownEntry(s.wargear, member.id) ?? {}).reduce((sum, n) => sum + n, 0);
+    return modelsOf(s.composition, member.id) > held;
+  });
+};
+
+/**
+ * Why a "+" on an item the type has none of is refused, when it is only that every model it could
+ * go on holds another picked item: taking items off (one first, if one is enough) lets the "+"
+ * through. `undefined` when something else is in the way.
+ */
+const heldByOthers = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  items: ItemModel[],
+  item: ItemModel
+): { takeOff?: string } | undefined => {
+  if (hasFreeModel(pruneStale(state, type), type, items)) return undefined;
+  const others = items.filter(
+    (it) => it !== item && (it.itemClass === 'option' || it.itemClass === 'label')
+  );
+  const takeOff = (s: TypeState, other: ItemModel): TypeState =>
+    applyItem(unit, s, type, items, other, 'remove');
+  const addable = (s: TypeState): boolean => applyItem(unit, s, type, items, item, 'add') !== s;
+  for (const other of others) {
+    const next = takeOff(state, other);
+    if (next !== state && addable(next)) return { takeOff: other.name };
+  }
+  // One is not enough: take everything off that comes off, one at a time.
+  let s = state;
+  for (const other of others) {
+    for (let next = takeOff(s, other); next !== s; next = takeOff(s, other)) {
+      s = next;
+      if (addable(s)) return {};
+    }
+  }
+  return undefined;
 };
 
 const typeViewOf = (
@@ -759,7 +826,7 @@ const typeViewOf = (
   groupViews: Map<string, WargearGroupView[]>
 ): TypeView => {
   const kind = getModelTypeKind(unit, type);
-  const single = isSingleModel(unit, type);
+  const single = isSingleModelType(unit, type);
   const items = buildItems(unit, type);
   const effective = effectiveWargear(unit, state.composition, state.wargear);
   const itemViews: TypeItemView[] = [];
@@ -792,6 +859,10 @@ const typeViewOf = (
     };
     const add = click('add');
     const remove = click('remove');
+    const heldBy =
+      !single && count === 0 && !add.ok && item.providers.length > 0
+        ? heldByOthers(unit, state, type, items, item)
+        : undefined;
     itemViews.push({
       key: item.key,
       name: item.name,
@@ -801,8 +872,19 @@ const typeViewOf = (
       canRemove: remove.ok,
       addEffects: add.effects,
       removeEffects: remove.effects,
+      ...(heldBy === undefined ? {} : { heldBy }),
       ...(price === undefined ? {} : { points: price }),
     });
+  });
+  // A traded default says which weapon to add when it cannot be removed.
+  items.filter(isTradedDefault).forEach((item) => {
+    const own = itemViews.find((v) => v.key === item.key);
+    if (own === undefined) return;
+    const partner = items
+      .filter((other) => other !== item && isTradedDefault(other))
+      .map((other) => itemViews.find((v) => v.key === other.key))
+      .find((v) => v?.canAdd === true);
+    own.traded = partner === undefined ? {} : { insteadAdd: partner.name };
   });
   const models = type.members.reduce((sum, m) => sum + modelsOf(state.composition, m.id), 0);
   const up = applyCount(unit, state, type, 1, items);

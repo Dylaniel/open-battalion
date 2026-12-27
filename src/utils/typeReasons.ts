@@ -62,13 +62,24 @@ export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, 
 };
 
 /**
- * The reason an `option` or `label` item's button is disabled, or `undefined` when it is enabled,
- * or when none is needed (a "-" at 0). `fixed` and `default` items return `undefined` here.
+ * The reason an `option` or `label` item's button, or a traded default's (`TypeItemView.traded`), is
+ * disabled, or `undefined` when it is enabled, or when none is needed (a "-" at 0). `fixed` items
+ * and other `default` items return `undefined` here.
  */
 export const getItemReason = (item: TypeItemView, button: 'add' | 'remove'): string | undefined => {
-  if (item.itemClass !== 'option' && item.itemClass !== 'label') return undefined;
-  if (button === 'add') return item.canAdd ? undefined : 'At its limit';
+  const { traded, heldBy } = item;
+  if (item.itemClass !== 'option' && item.itemClass !== 'label' && traded === undefined) {
+    return undefined;
+  }
+  if (button === 'add') {
+    if (item.canAdd) return undefined;
+    if (heldBy === undefined) return 'At its limit';
+    return heldBy.takeOff === undefined
+      ? 'Every model it could go on holds another item'
+      : `Press "-" on ${heldBy.takeOff} first`;
+  }
   if (item.canRemove || item.count === 0) return undefined;
+  if (traded?.insteadAdd !== undefined) return `Add 1 ${traded.insteadAdd} instead`;
   return "Can't remove with the current choices";
 };
 
