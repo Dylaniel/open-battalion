@@ -3,7 +3,7 @@
  * what a JSON Schema can't express (ids matching keys, min not above max, points). No side effects.
  */
 import type { Unit, UnitStats } from '../../src/types/army';
-import { isNode } from './common';
+import { isNode, slug } from './common';
 import { modelBoundsAt } from './limits';
 import type { SchemaCheck } from './schema';
 
@@ -201,6 +201,13 @@ const checkChoiceLayer = (
     }
     if (starts.length > 0 && (cg.defaultOptionIds.length > 0 || cg.replaces !== undefined)) {
       errors.push(where + 'group ' + cg.id + ' has startOptionIds beside defaultOptionIds or replaces');
+    }
+    // A starting pick of a carried item would count it twice.
+    for (const option of availableOptions) {
+      if (!starts.includes(option.id) || option.name === undefined) continue;
+      if (equippedWargear.indexOf(slug(option.name)) !== -1) {
+        errors.push(where + 'group ' + cg.id + ' start ' + option.id + ' is also equipped');
+      }
     }
     const replaced = cg.replaces || [];
     for (let r = 0; r < replaced.length; r += 1) {
