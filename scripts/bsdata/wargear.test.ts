@@ -2096,3 +2096,23 @@ describe('buildWargear: choices inside a bundle (task 21.23)', () => {
     });
   });
 });
+
+describe('buildWargear: "Warlord" is no gear (task 21.24)', () => {
+  it('leaves a mandatory Warlord link out and keeps the other mandatory links', () => {
+    const { result } = build(
+      sharedWeapons([
+        ['w', 'Warlord'],
+        ['s', 'Test sword'],
+      ]) +
+        modelOf(
+          '',
+          '<entryLinks>' +
+            link('lw', 'Warlord', 'w', limits(1, 1)) +
+            link('ls', 'Test sword', 's', limits(1, 1)) +
+            '</entryLinks>'
+        ),
+      'm'
+    );
+    expect(result.equipped).toEqual(['test-sword']);
+  });
+});

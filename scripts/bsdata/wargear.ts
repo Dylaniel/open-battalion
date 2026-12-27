@@ -1096,7 +1096,8 @@ export const buildWargear = (
     for (let i = 0; i < links.length; i += 1) {
       const link = links[i];
       const name = attr(link, 'name');
-      if (name === undefined || META_SUBTREES.indexOf(name) !== -1) continue;
+      // "Warlord" is BSData's mark of the army's Warlord, not an item a model carries.
+      if (name === undefined || META_SUBTREES.indexOf(name) !== -1 || name === 'Warlord') continue;
       // A linked selection group is a choice, not an item (see wargearGroupsOf).
       if (attr(link, 'type') === 'selectionEntryGroup') continue;
       const target = resolve(index, attr(link, 'targetId'));
