@@ -609,12 +609,18 @@ describe('a group its defaults fill', () => {
     expect(isFilledByDefaults(group, mg.availableOptions)).toBe(true);
     expect(isFilledByDefaults({ ...group, max: 4 }, mg.availableOptions)).toBe(false);
     expect(isFilledByDefaults({ ...group, defaultOptionIds: [] }, mg.availableOptions)).toBe(false);
-    expect(
+    const filledUnder = (op: 'set' | 'add', value: number): boolean =>
       isFilledByDefaults(
-        { ...group, limitModifiers: [{ field: 'max', op: 'set', value: 3 }] },
+        { ...group, limitModifiers: [{ field: 'max', op, value }] },
         mg.availableOptions
-      )
-    ).toBe(false);
+      );
+    expect([filledUnder('set', 3), filledUnder('add', 1)]).toEqual([false, false]);
+    // A rule that only lowers the max leaves the group full of its defaults.
+    expect([filledUnder('set', 1), filledUnder('set', 2), filledUnder('add', -1)]).toEqual([
+      true,
+      true,
+      true,
+    ]);
   });
 
   it('carries one copy of each default for each model', () => {
@@ -958,6 +964,49 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
     );
     expect(effectiveWargear(unit, ONE, undefined).m).toEqual({ none: 1, pack: 1, knife: 1 });
     expect(effectiveWargear(unit, ONE, { m: { x: 1 } })).toEqual({ m: { x: 1 } });
+  });
+
+  /** `clawsLord` saved with its default pistol stored as a pick, as before it was a default. */
+  it('counts a saved default pick once where a rule can only lower the cap', () => {
+    const unit = clawsLord();
+    expect(effectiveWargear(unit, ONE, { m: { pistol: 1 } }).m).toEqual({ sword: 1, pistol: 1 });
+    expect(getWargearWarnings(unit, ONE, { m: { pistol: 1 } })).toEqual([]);
+    expect(click(unit, { m: { pistol: 1 } }, 'claws', 'select')).toEqual({ m: { claws: 1 } });
+  });
+
+  it('shows and lets go a saved default pick in a slot the cap has closed', () => {
+    const unit = clawsLord();
+    const saved = { m: { claws: 1, pistol: 1 } };
+    expect(effectiveWargear(unit, ONE, saved).m).toEqual({ claws: 1, pistol: 1 });
+    expect(getWargearWarnings(unit, ONE, saved)).toEqual([
+      'Model: pistol has 1 chosen, over its limit of 0',
+    ]);
+    expect(click(unit, saved, 'pistol', 'remove')).toEqual({ m: { claws: 1 } });
+    expect(click(unit, saved, 'pistol', 'add')).toBe(saved);
+  });
+
+  it('counts a saved default pick beside another pick once, with the cap whole or lowered', () => {
+    const unit = character(
+      [
+        pickOne('arms', 'a', {
+          min: 1,
+          max: 2,
+          defaultOptionIds: ['a', 'b'],
+          limitModifiers: [{ field: 'max', op: 'set', value: 1, when: held('x') }],
+        }),
+        pickOne('gear', 'none'),
+      ],
+      { arms: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], gear: [{ id: 'none' }, { id: 'x' }] }
+    );
+    const whole = { m: { c: 1, b: 1 } };
+    expect(effectiveWargear(unit, ONE, whole).m).toEqual({ b: 1, c: 1, none: 1 });
+    expect(getWargearWarnings(unit, ONE, whole)).toEqual([]);
+    const lowered = { m: { c: 1, b: 1, x: 1 } };
+    expect(effectiveWargear(unit, ONE, lowered).m).toEqual({ b: 1, c: 1, x: 1 });
+    expect(getWargearWarnings(unit, ONE, lowered)).toEqual([
+      'Model: arms has 2 chosen, over its limit of 1',
+    ]);
+    expect(click(unit, lowered, 'b', 'remove')).toEqual({ m: { c: 1, x: 1 } });
   });
 
   /** Two copies of a gun by default; claws take one place and allow only one more. */

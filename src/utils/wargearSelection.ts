@@ -14,7 +14,7 @@
  *   default first. So defaults follow the model count by themselves. A group with no default
  *   (Battle Sisters' "Weapon") has none: its required slots stay unpicked.
  * - **A group its defaults fill** (`isFilledByDefaults`: it holds exactly what they come to,
- *   like every pick-one group with a default) has no room for extra copies, so a stored pick of
+ *   like every pick-one group with a default, and no rule can raise that) has no room for extra copies, so a stored pick of
  *   a default option takes a derived copy's place, its own first and then another default's.
  *   That keeps a pick saved before the option was a default at one copy, and lets one default be
  *   traded for another copy of the other (two different weapons, taken as two of one). Stored
@@ -165,17 +165,24 @@ const defaultsPerModel = (
   return result;
 };
 
+/** Whether a rule can take the group's `max` above its own: a `set` above it, or an `add` above 0. */
+export const canRaiseMax = (group: WargearChoiceGroup): boolean =>
+  (group.limitModifiers ?? []).some(
+    (m) => m.field === 'max' && (m.op === 'add' ? m.value > 0 : m.value > (group.max ?? Infinity))
+  );
+
 /**
  * Whether the group's defaults fill it: it holds exactly what they come to per model, so there
- * is no room for a copy that doesn't take a default's place. Never when a rule can change its
- * `max`, or with `perModels`.
+ * is no room for a copy that doesn't take a default's place. Never with `perModels`, or where a
+ * rule can raise its `max` (`canRaiseMax`). A rule that only lowers the `max` leaves it filled:
+ * the derived copies yield to the lower cap.
  */
 export const isFilledByDefaults = (
   group: WargearChoiceGroup,
   options: WargearOption[]
 ): boolean => {
   if (group.defaultOptionIds.length === 0 || group.perModels !== undefined) return false;
-  if ((group.limitModifiers ?? []).some((m) => m.field === 'max')) return false;
+  if (canRaiseMax(group)) return false;
   let held = 0;
   defaultsPerModel(group, options).forEach((n) => (held += n));
   return group.max === held;
@@ -821,16 +828,14 @@ export const changeWargear = (
     }
   }
   if (sameWargear(next, picks)) return picks;
-  // A filled group: a click that would change nothing carried is refused.
-  if (
-    filled &&
-    group !== undefined &&
-    sameChoice(
-      choiceCounts(group, options, carriers, picks, modelGroupId),
-      choiceCounts(group, options, carriers, next, modelGroupId)
-    )
-  ) {
-    return picks;
+  // A filled group: a click that would change nothing carried is refused. Carried is read after a
+  // lowered cap, so a saved default pick a closed group still holds can be taken off.
+  if (filled) {
+    const carried = effectiveWargear(unit, composition, next);
+    const same = options.every(
+      (o) => countAt(carried, modelGroupId, o.id) === countAt(ctx.wargear, modelGroupId, o.id)
+    );
+    if (same) return picks;
   }
   const finalize = (candidate: WargearCounts | undefined): WargearCounts | undefined => {
     const leaned =

@@ -108,6 +108,22 @@ describe.runIf(HAS_REAL_DATA)(
       expect(warningsOf(unit)).toEqual([]);
     });
 
+    it.each([
+      ['space-marines', 'command-squad-legends', 'company-veterans', 'weapon-option-2-boltgun'],
+      [
+        'dark-angels',
+        'deathwing-strikemaster-legends',
+        'deathwing-strikemaster-legends',
+        'wargear-master-crafted-power-weapon',
+      ],
+    ])(
+      'counts a saved pick of a new default once on %s %s',
+      (faction, id, modelGroup, optionId) => {
+        const unit = added(faction, id);
+        expect(warningsOf({ ...unit, wargear: { [modelGroup]: { [optionId]: 1 } } })).toEqual([]);
+      }
+    );
+
     it('starts a Deathwatch Sergeant with the squad weapons and lets him change and return', () => {
       let unit = added('deathwatch', 'deathwatch-veterans');
       expect(unit.composition?.['sgt-w-boltgun-and-power-weapon']).toBe(1);
