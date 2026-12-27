@@ -117,12 +117,14 @@ describe('findProse', () => {
     expect(findProse('faction', [u1]).length).toBeGreaterThan(0);
 
     const u2 = cleanUnit();
-    (u2.modelGroups.trooper.stats as Record<string, unknown>).invulnerableSaveCondition = 'in melee';
+    (u2.modelGroups.trooper.stats as Record<string, unknown>).invulnerableSaveCondition =
+      'in melee';
     expect(findProse('faction', [u2]).length).toBeGreaterThan(0);
 
     const u3 = cleanUnit();
-    (u3.modelGroups.trooper.availableOptions[0].effect.set as Record<string, unknown>).invulnerableSaveCondition =
-      'vs mortal';
+    (
+      u3.modelGroups.trooper.availableOptions[0].effect.set as Record<string, unknown>
+    ).invulnerableSaveCondition = 'vs mortal';
     expect(findProse('faction', [u3]).length).toBeGreaterThan(0);
   });
 
@@ -132,8 +134,9 @@ describe('findProse', () => {
     expect(findProse('faction', [onAbility]).length).toBeGreaterThan(0);
 
     const onEffect = cleanUnit();
-    (onEffect.modelGroups.trooper.availableOptions[0].effect as Record<string, unknown>).description =
-      'Effect text';
+    (
+      onEffect.modelGroups.trooper.availableOptions[0].effect as Record<string, unknown>
+    ).description = 'Effect text';
     expect(findProse('faction', [onEffect]).length).toBeGreaterThan(0);
 
     const onUnit = cleanUnit() as Record<string, unknown>;
@@ -177,6 +180,21 @@ describe('findProse', () => {
       description: 'Unnamed option',
     }) as never;
     expect(findProse('faction', [inheritedName])).toEqual([]);
+  });
+
+  it('rule 2: allows sentence punctuation only inside a trailing own option name', () => {
+    const withDesc = (name: string, description: string) => {
+      const unit = cleanUnit();
+      unit.unitWargearOptions[0] = { id: 'opt', name, description };
+      return findProse('faction', [unit]);
+    };
+
+    expect(withDesc('Blast!', 'Group: Blast!')).toEqual([]);
+    expect(withDesc('Blast!', 'Blast!')).toEqual([]);
+    expect(withDesc('Blast!', 'Group: Blast! Extra words').length).toBeGreaterThan(0);
+    expect(withDesc('Blast!', 'Sentence. Blast!').length).toBeGreaterThan(0);
+    expect(withDesc('Blast', 'Group: Blast.').length).toBeGreaterThan(0);
+    expect(withDesc('Blast!', 'Group: Blast! Other Blast!').length).toBeGreaterThan(0);
   });
 
   it('rule 3: rejects every prose key regardless of case', () => {
@@ -285,8 +303,10 @@ describe('findProse', () => {
       }).length
     ).toBeGreaterThan(0);
 
-    expect(findProse('overlays', { 'Blood Angels': { baseFaction: 1, excludedBaseUnitIds: [] } }).length).toBeGreaterThan(0);
-    expect(findProse('overlays', []) .length).toBeGreaterThan(0);
+    expect(
+      findProse('overlays', { 'Blood Angels': { baseFaction: 1, excludedBaseUnitIds: [] } }).length
+    ).toBeGreaterThan(0);
+    expect(findProse('overlays', []).length).toBeGreaterThan(0);
   });
 
   it('caps violations at MAX_VIOLATIONS', () => {
@@ -311,11 +331,21 @@ describe('isCanonicalJson', () => {
 
   it('rejects BOM, CRLF, UTF-16LE/BE, NUL, tab indent, minified, missing newline, and bad UTF-8', () => {
     // UTF-8 BOM
-    expect(isCanonicalJson(Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(canonicalText, 'utf8')])).ok).toBe(false);
+    expect(
+      isCanonicalJson(
+        Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(canonicalText, 'utf8')])
+      ).ok
+    ).toBe(false);
     // CRLF
-    expect(isCanonicalJson(Buffer.from(canonicalText.replace(/\n/g, '\r\n'), 'utf8')).ok).toBe(false);
+    expect(isCanonicalJson(Buffer.from(canonicalText.replace(/\n/g, '\r\n'), 'utf8')).ok).toBe(
+      false
+    );
     // UTF-16LE with and without BOM
-    expect(isCanonicalJson(Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(canonicalText, 'utf16le')])).ok).toBe(false);
+    expect(
+      isCanonicalJson(
+        Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(canonicalText, 'utf16le')])
+      ).ok
+    ).toBe(false);
     expect(isCanonicalJson(Buffer.from(canonicalText, 'utf16le')).ok).toBe(false);
     // UTF-16BE with BOM
     const le = Buffer.from(canonicalText, 'utf16le');
@@ -328,7 +358,9 @@ describe('isCanonicalJson', () => {
     // NUL byte
     expect(isCanonicalJson(Buffer.from(canonicalText + '\0', 'utf8')).ok).toBe(false);
     // Tab indented
-    expect(isCanonicalJson(Buffer.from(JSON.stringify(sample, null, '\t') + '\n', 'utf8')).ok).toBe(false);
+    expect(isCanonicalJson(Buffer.from(JSON.stringify(sample, null, '\t') + '\n', 'utf8')).ok).toBe(
+      false
+    );
     // Minified
     expect(isCanonicalJson(Buffer.from(JSON.stringify(sample) + '\n', 'utf8')).ok).toBe(false);
     // Missing trailing newline

@@ -89,13 +89,23 @@ export function findProse(kind, value) {
     if (text.length > MAX_OPTION_DESCRIPTION) {
       add(where + '.description', `longer than ${MAX_OPTION_DESCRIPTION} characters`);
     }
-    if (Object.hasOwn(option, 'name')) {
+    const hasOwnName = Object.hasOwn(option, 'name');
+    if (hasOwnName) {
       if (typeof option.name !== 'string' || !text.includes(option.name)) {
         add(where + '.description', 'does not contain the option name');
       }
     }
     if (text.includes('\n')) add(where + '.description', 'has a line break');
-    if (/[.!?](\s|$)/.test(text)) add(where + '.description', 'has sentence punctuation');
+    // Allow sentence punctuation inside the option's own name only when the description ends with
+    // that name and the preceding prefix has no sentence punctuation.
+    const checkTarget =
+      hasOwnName &&
+      typeof option.name === 'string' &&
+      option.name.length > 0 &&
+      text.endsWith(option.name)
+        ? text.slice(0, text.length - option.name.length)
+        : text;
+    if (/[.!?](\s|$)/.test(checkTarget)) add(where + '.description', 'has sentence punctuation');
   };
 
   const checkKeys = (where, entry, allowed, label) => {
