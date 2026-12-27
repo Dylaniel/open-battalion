@@ -81,16 +81,8 @@ describe.runIf(HAS_REAL_DATA)('fresh units with warnings', () => {
     );
   });
 
-  it('left 6 units with 7 warnings (62/68 before task 16.10, 9 and 12 before 20.10), and 4 Daemons with an unpicked god (18.00)', () => {
+  it('left only the Daemons with an unpicked god (62/68 before task 16.10, the last six units in 21.24)', () => {
     expect(warned.map((w) => w.faction + '/' + w.unit.id).sort()).toEqual([
-      // The printed start is not one of the options, or there is no printed datasheet.
-      'blood-angels/death-company-dreadnought',
-      'space-marines/devastator-squad',
-      // A default would be wrong or would change a saved army (task 16.10).
-      'space-marines/command-squad-legends',
-      't-au-empire/commander-in-crisis-battlesuit-legends',
-      't-au-empire/commander-in-enforcer-battlesuit',
-      't-au-empire/crisis-battlesuits-legends',
       // The player must pick an Allegiance: a required choice with no default (owner decision, 18.00; Furies in 21.22).
       'chaos-daemons/daemon-prince-of-chaos',
       'chaos-daemons/daemon-prince-of-chaos-with-wings',
@@ -98,7 +90,7 @@ describe.runIf(HAS_REAL_DATA)('fresh units with warnings', () => {
       'chaos-daemons/giant-chaos-spawn-legends',
       'chaos-daemons/spined-chaos-beast-legends',
     ].sort());
-    expect(warned.reduce((total, w) => total + w.warnings.length, 0)).toBe(12);
+    expect(warned.reduce((total, w) => total + w.warnings.length, 0)).toBe(5);
   });
 
   it('asks a fresh [Crucible] character only for its required picks (20.30)', () => {
@@ -191,11 +183,12 @@ describe.runIf(HAS_REAL_DATA)('the changed defaults on the data', () => {
     });
   });
 
+  // 21.24: the carried combi-bolter is fixed gear, as on the other three Rhinos, so its group is locked.
   it('keeps the combi-bolter addition separate from the pintle weapon group on Death Guard and World Eaters Chaos Rhino (21.21)', () => {
     ['death-guard', 'world-eaters'].forEach((faction) => {
       const group = groupOf(unitOf(faction, 'chaos-rhino'), 'chaos-rhino');
       expect((group.wargearGroups ?? []).find((g) => g.id === 'combi-bolter')).toMatchObject({
-        min: 0,
+        min: 1,
         max: 1,
         defaultOptionIds: ['combi-bolter'],
         replaces: ['combi-bolter'],

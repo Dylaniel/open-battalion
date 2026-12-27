@@ -2259,3 +2259,62 @@ describe('buildWargear: a choice group on a mandatory item (task 21.24)', () => 
     expect(fields).toContain('g-max1');
   });
 });
+
+describe('buildWargear: starting picks (task 21.24)', () => {
+  const model =
+    '<selectionEntry type="model" id="m" name="Leader">' +
+    '<selectionEntryGroups><selectionEntryGroup id="arms" name="Arms" defaultSelectionEntryId="gun">' +
+    '<selectionEntries>' +
+    upgrade('gun', 'Gun', 1) +
+    upgrade('claw', 'Claw', 1) +
+    '</selectionEntries>' +
+    limits(undefined, 1) +
+    '</selectionEntryGroup></selectionEntryGroups></selectionEntry>';
+
+  it('records the pick a new unit has, with no default and nothing carried', () => {
+    const index = indexOf(model);
+    const entry: StartingLoadout = { groupId: 'arms', startPickIds: ['gun'] };
+    const diagnostics = newDiagnostics();
+    const result = buildWargear(index, index.byId.get('m')?.node as XmlNode, diagnostics, 'Test unit', undefined, [entry]);
+    expect(result.groups[0]).toMatchObject({ startOptionIds: ['arms-gun'], defaultOptionIds: [] });
+    expect(result.groups[0]).not.toHaveProperty('replaces');
+    expect(result.equipped).toEqual([]);
+    expect(diagnostics.startingLoadouts.get(entry)).toEqual(['Test unit / Arms']);
+  });
+});
+
+describe('buildWargear: a starting loadout on an optional addition (task 21.24)', () => {
+  // A container with no cap: its one optional entry is an addition, and its default id names it.
+  const model =
+    '<selectionEntry type="model" id="m" name="Carrier">' +
+    '<selectionEntryGroups><selectionEntryGroup id="extra" name="Extra" defaultSelectionEntryId="smoke">' +
+    '<selectionEntries>' +
+    upgrade('smoke', 'Test smoke', 1) +
+    '</selectionEntries></selectionEntryGroup></selectionEntryGroups></selectionEntry>';
+  const withTable = (table: StartingLoadout[]): WargearBuild => {
+    const index = indexOf(model);
+    return buildWargear(index, index.byId.get('m')?.node as XmlNode, newDiagnostics(), 'Test unit', undefined, table);
+  };
+
+  it("takes the default from the entry, not from BSData, for an empty list", () => {
+    expect(withTable([]).equipped).toEqual(['test-smoke']);
+    const result = withTable([{ groupId: 'smoke', optionIds: [] }]);
+    expect(result.equipped).toEqual([]);
+    expect(result.groups[0].defaultOptionIds).toEqual([]);
+    expect(result.groups[0]).not.toHaveProperty('replaces');
+  });
+
+  it('makes the addition the default or the starting pick', () => {
+    expect(withTable([{ groupId: 'smoke', optionIds: ['smoke'] }]).groups[0]).toMatchObject({
+      defaultOptionIds: ['test-smoke'],
+      replaces: ['test-smoke'],
+    });
+    const picked = withTable([{ groupId: 'smoke', startPickIds: ['smoke'] }]);
+    expect(picked.groups[0].startOptionIds).toEqual(['test-smoke']);
+    expect(picked.equipped).toEqual([]);
+  });
+
+  it('fails on an id that is not the item itself', () => {
+    expect(() => withTable([{ groupId: 'smoke', optionIds: ['other'] }])).toThrow('matches 0 options');
+  });
+});

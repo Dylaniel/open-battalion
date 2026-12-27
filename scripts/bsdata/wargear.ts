@@ -746,7 +746,27 @@ export const buildWargear = (
     } else if (additionUnitMax !== undefined) {
       addition.unitMax = additionUnitMax;
     }
-    if (isCounter) {
+    const additionNodes = entryNodesOf(index, entry);
+    const loadout = findStartingLoadout(loadouts, idsOf(additionNodes), unitId, attr(modelNode, 'id'));
+    /** Whether a starting loadout's ids name this item; an id that is not its own fails the run. */
+    const named = (ids: readonly string[]): boolean =>
+      loadout !== undefined && choicesNamed(loadout, ids, [idsOf(additionNodes)]).length > 0;
+    if (loadout !== undefined) {
+      if (named(loadout.startPickIds ?? [])) choiceGroup.startOptionIds = [optionId];
+      if (named(loadout.optionIds ?? [])) {
+        choiceGroup.defaultOptionIds.push(optionId);
+        if (parentOptionId === undefined) {
+          choiceGroup.replaces = [slug(name)];
+          add(name);
+        }
+      }
+      // The entry speaks for the item, so the container's own default id no longer does.
+      const containerDefault = ref === undefined ? undefined : attr(refs[ref].node, 'defaultSelectionEntryId');
+      if (ref !== undefined && containerDefault !== undefined && idsOf(additionNodes).includes(containerDefault)) tableStarts.add(ref);
+      const uses = diagnostics.startingLoadouts.get(loadout) || [];
+      uses.push(context + ' / ' + groupName + ' / ' + name);
+      diagnostics.startingLoadouts.set(loadout, uses);
+    } else if (isCounter) {
       choiceGroup.defaultOptionIds.push(optionId);
       if (parentOptionId === undefined) {
         choiceGroup.replaces = [slug(name)];
@@ -764,7 +784,7 @@ export const buildWargear = (
     }
     // BSData's defaultAmount: an addition that is on by default is part of the loadout.
     const additionDefault = defaultAmountOf(index, entry);
-    if (choiceGroup.defaultOptionIds.length === 0) {
+    if (loadout === undefined && choiceGroup.defaultOptionIds.length === 0) {
       if (additionDefault !== undefined && additionDefault > (choiceGroup.max === null ? additionDefault : choiceGroup.max)) {
         diagnostics.defaultsOverMax.push(context + ' / ' + groupName + ' / ' + name + ' (' + String(additionDefault) + ' > ' + String(choiceGroup.max) + ', ignored)');
       } else if (ref !== undefined && additionDefault !== undefined && additionDefault >= 1) {
@@ -781,7 +801,6 @@ export const buildWargear = (
     }
     groups.push(choiceGroup);
     options.push(addition);
-    const additionNodes = entryNodesOf(index, entry);
     const source: WargearSource = unitScoped
       ? { nodes: additionNodes, refIds: idsOf(additionNodes), addition: true, unitScoped: true }
       : { nodes: additionNodes, refIds: idsOf(additionNodes), addition: true };
@@ -1039,7 +1058,7 @@ export const buildWargear = (
     };
     const ids = choices.map((c) => uniqueId(slug(groupName + '-' + c.name), usedOptionIds));
     // A starting loadout replaces whatever BSData says about this group's default.
-    const startIds = loadout === undefined ? undefined : loadout.optionIds;
+    const startIds = loadout === undefined ? undefined : loadout.startPickIds !== undefined ? [] : loadout.optionIds;
     const defaultId = startIds === undefined ? attr(group, 'defaultSelectionEntryId') : undefined;
     for (let i = 0; i < ids.length; i += 1) {
       const option: WargearOption = {
@@ -1168,6 +1187,9 @@ export const buildWargear = (
       for (let i = 0; i < amountNames.length; i += 1) if (replaced.indexOf(slug(amountNames[i])) === -1) replaced.push(slug(amountNames[i]));
       if (nameDefault !== undefined && replaced.indexOf(slug(nameDefault)) === -1) replaced.push(slug(nameDefault));
       if (replaced.length > 0) choiceGroup.replaces = replaced;
+    }
+    if (loadout?.startPickIds !== undefined) {
+      choiceGroup.startOptionIds = choicesNamed(loadout, loadout.startPickIds, choices.map((c) => c.refIds)).map((i) => ids[i]);
     }
     applyPerModels(choiceGroup, perModelsOf([group]), groupName);
     groups.push(choiceGroup);

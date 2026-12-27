@@ -204,6 +204,36 @@ export const GEAR_FIXES: readonly GearFix[] = [
     patches: [{ id: '2cdd-be22-d95d-aacb', op: 'default', entryId: '9724-313-f5d0-e06c' }],
   },
   {
+    datasheetId: 'cc68-ad19-7285-7a11',
+    unit: 'Corsair Voidreavers',
+    why: 'a new squad starts with sword and pistol; BSData starts it with rifles',
+    patches: [{ id: 'b3ab-c0f4-3253-859c', op: 'default', entryId: '184e-6116-54ec-5804' }],
+  },
+  {
+    datasheetId: 'd9ea-2965-24-d3a3',
+    unit: 'Lokhust Heavy Destroyers',
+    why: 'a new unit starts with gauss destructors; BSData starts it with the other weapon',
+    patches: [{ id: '5355-4513-4f12-f69e', op: 'default', entryId: 'a184-1eed-7423-2f21' }],
+  },
+  {
+    datasheetId: 'b369-a813-75ac-2dc6',
+    unit: 'Wraithseer [Legends]',
+    why: 'the weapon is one the model may take; BSData requires it',
+    patches: [{ id: '323e-b1bf-3926-a8f5', op: 'bounds', min: 0 }],
+  },
+  {
+    datasheetId: '5e59-657b-5c85-1d92',
+    unit: 'Malcador Infernus [Legends]',
+    why: 'the sponsons it starts with are missing from BSData\'s choices',
+    patches: [
+      {
+        id: 'dd4b-ed79-565b-bde5',
+        op: 'append',
+        links: [link('fix-malcador-stubbers', 'Two heavy stubbers', '1f48-ec31-db66-1f74')],
+      },
+    ],
+  },
+  {
     datasheetId: '66ab-476a-134e-ec7b',
     unit: 'Deathwatch Veterans',
     why: 'the unit has exactly one Sergeant; BSData leaves the Sergeant group unbounded',
