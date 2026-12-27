@@ -8,7 +8,7 @@ What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition
 |---|---|
 | `types.ts` | `EditionDefinition` and `FileImporter` |
 | `registry.ts` | `getEdition`, `EDITIONS` (in chooser order), `isArmyEdition`, `DEFAULT_LEGACY_EDITION` (what a missing edition means; never changes, and is used only where a stored or imported `edition` is read) and `DEFAULT_NEW_ARMY_EDITION` |
-| `tenth.ts` | The 10th definition, including the faction file importer. Its tables are the `src/data/` objects themselves, not copies |
+| `tenth.ts` | The 10th definition, including the faction file importer and `getGenericUnits` (which excludes `src/data/units.json` when `NODE_ENV === 'production'`). Its tables are the `src/data/` objects themselves, not copies |
 | `eleventh.ts` | The empty 11th definition. It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
 | `chapterOverlays.ts` | `ChapterOverlay` and `parseChapterOverlays`, which narrows an overlay JSON file |
 | `armyPoints.ts` | `sumArmyUnitPoints`, the army total both editions use |
