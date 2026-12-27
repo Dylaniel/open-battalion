@@ -6,10 +6,12 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 
 | File | What it does |
 |---|---|
-| `parse-bsdata.ts` | The parser and its entry point: it calls `main()` on load, so tests can't import it. Reads `raw-data/` and `src/data/stat-corrections.json`, writes the live data. |
-| `bsdata/common.ts` | Helpers shared by the parser and its modules, with no side effects: XML plumbing (`attr`, `listOf`), `slug`, `uniqueId`, the index types and `resolve`, `walkSubtree`, `RunDiagnostics`, `selectionBounds`. |
-| `bsdata/datasheets.ts` | Which entries are datasheets (`discoverDatasheets`), `DATASHEET_LIBRARIES` (libraries holding a faction's own), `UPGRADE_DATASHEETS` (typed `upgrade`), `IN_PLAY_ONLY_DATASHEETS`, and `roleFor` and `datasheetPointsOf`. Pure; importable by tests. |
-| `bsdata/corrections.ts` | Corrections of what BSData has wrong (19.30, 20.20, 21.00): weapons, statlines, ability names and texts, constraints. Reads and checks `src/data/stat-corrections.json` (values stay in the private data repo); weapon rows apply in `collectWeapons`, the rest, constraints too, while a datasheet is built. Importable by tests. |
+| `parse-bsdata.ts` | The 10th-edition parser and entry point (`main()` on load, not test-importable). Reads `raw-data/` and `src/data/stat-corrections.json`, writes private data to `src/data/factions-v3/` and `src/data/chapterOverlays.json`. |
+| `export-public-data.ts` | Thin CLI (`npm run export:public-data`) writing the prose-free public data from the private library (`--source`, `--out`, `--check`). Pure work is `bsdata/publicExport.ts`. |
+| `publicDataShape.mjs` | Std-lib-only zero-prose validator (`findProse`, `isCanonicalJson`, `UNIT_KEYS`) shared by the public exporter and commit guard. |
+| `bsdata/common.ts` | Side-effect-free parser helpers: XML plumbing (`attr`, `listOf`), `slug`, `uniqueId`, index types and `resolve`, `walkSubtree`, `RunDiagnostics`, `selectionBounds`. |
+| `bsdata/datasheets.ts` | Which entries are datasheets (`discoverDatasheets`), `DATASHEET_LIBRARIES`, `UPGRADE_DATASHEETS`, `IN_PLAY_ONLY_DATASHEETS`, `roleFor`, `datasheetPointsOf`. Pure; testable. |
+| `bsdata/corrections.ts` | Fixes BSData errors in weapons, statlines, ability names/texts, and constraints from `src/data/stat-corrections.json` (private data repo). Testable. |
 | `bsdata/excludedModels.ts` | `EXCLUDED_MODEL_ENTRIES`: model entries BSData puts in a datasheet that are no model of the unit in print. Pure; importable by tests. |
 | `bsdata/modelGroupLinks.ts` | `MODEL_GROUP_LINKS`, `DIRECT_OPTION_ENTRIES`, `UNIT_WEAPON_OPTIONS`, `ADDED_GROUP_OPTIONS`, `OPTION_NAME_OVERRIDES`, and `attachSharedUnitCaps`. Pure; importable by tests. |
 | `bsdata/crucible.ts` | `applyCrucible`: a [Crucible] character's god, specialism, ability and weapon choice groups with their limits, and the split of Tri-lobe Vectors into one model group per model (task 20.10). Importable by tests. |
@@ -34,7 +36,8 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/limits.ts` | Limit modifiers (task 6.9c): `bakeStaticBounds` (as a group is built), `attachLimits` (once every model group exists) and `modelBoundsAt` (by `src/utils/wargearLimits.ts`). Testable. |
 | `bsdata/modelTypes.ts` | Model types (task 8.02): `assignModelTypes` decides which of a unit's loadout ModelGroups are one model type (same Unit profile and same model name once the loadout tail is removed; loadout-named entries; R2), and the `MODEL_TYPE_OVERRIDES` table (named models with their own loadouts) forces groups together or apart by datasheet id. Pure; importable by tests. |
 | `bsdata/validate.ts` | `validateUnit`: the per-unit checks behind the run report and `--validate`: the unit schema, then what a schema can't express (ids matching keys, min not above max, points, tiers within model limits, what a [Crucible] pick, price or step names, and what `startOptionIds` and `equippedCounts` name). Pure; importable by tests. |
-| `bsdata/schema.ts` | `loadSchemaCheck`: compiles `src/data/unit.schema.json` with `ajv` (scripts and tests only, never the app) and returns one unit's errors, capped at `MAX_SCHEMA_ERRORS`. If the file is absent the run fails before reading or writing data. `schemaFixture.ts` is the tests' small valid unit; `schemaDrift.test.ts` holds the schema to `src/types/army.ts`: a change to the unit shape updates all three. |
+| `bsdata/publicExport.ts` | Pure deterministic exporter (`toPublicUnit`, `buildPublicExport`, `serializePublic`): strips ability/bonus text and `invulnerableSaveCondition` after computing `phase` tags, then checks schema, `findProse`, and round-trip. |
+| `bsdata/schema.ts` | Compiles `src/data/unit.schema.json` with `ajv` (scripts/tests only) and caps errors at `MAX_SCHEMA_ERRORS`. `schemaFixture.ts` is the small valid unit; `schemaDrift.test.ts` pins the schema to `src/types/army.ts`. |
 | `parse-11e.ts` | Entry point of the 11th-edition parser: a thin CLI over `ed11/run.ts`. |
 | `ed11/` | The 11th-edition parser: reads the four captured sources, matches their units and writes faction unit files. Modules and rules in `scripts/ed11/README.md`. |
 | `link-data.mjs` | Links/unlinks local 10th-edition data (`src/data/factions-v3`, `src/data/chapterOverlays.json`, `src/data/stat-corrections.json`, `raw-data`) from the private sibling `warhammerEditionData/10th/` repo (`npm run link:data`, `--status`, `--unlink`, `--source <dir>`). Refuses to overwrite non-link directories and never deletes through junctions. |
@@ -53,7 +56,7 @@ A push to a remote with no tracking refs, or by URL, has its whole history check
 
 It guards against accidents and is not a security boundary: when it can't tell, it allows. Add a blocked and an allowed row to the table in `rules.test.ts` with any change to the rules: a false positive stops an agent's legitimate work.
 
-**Antigravity's hook is on** (`.agents/hooks.json`; owner, 2026-12-21). Tried live that day in a practice copy, it denied every protected write, delete and `--no-verify`, a sub-agent's too, and nothing harmless. Not known: whether its `{}` ("no objection") counts as approval and so skips a permission prompt. In turbo mode there are none to skip; on manual review none appeared with or without the hook, probably because commands ran in Antigravity's sandbox. To turn it off, delete its entry; that works at once.
+**Antigravity's hook is on** (`.agents/hooks.json`; owner, 2026-12-21): denied every protected write, delete and `--no-verify` in a practice copy (sub-agents too), and nothing harmless. Unknown whether `{}` ("no objection") skips permission prompts (none appeared on manual review, likely due to Antigravity's sandbox). Delete its entry to disable.
 
 **What Antigravity sends:** `{"toolCall":{"name","args"},"workspacePaths","cwd",…}`; the hook runs with `cmd /c` in `.agents/`, and commands run in Windows PowerShell 5.1. Seen live: `run_command` (`CommandLine`), `write_file` and `edit_file` (`Path`), `read_file`, `invoke_subagent`. The program's own docs name others (`code_action`, `write_to_file` with `TargetFile`), so the hook runs for every tool and `antigravity.mjs` goes by the arguments. The tools in `READS` are never blocked. A command is read as PowerShell on Windows, and as an unknown shell elsewhere.
 
@@ -94,13 +97,14 @@ To remove only a link, in Git Bash, PowerShell or cmd: `node -e "require('fs').r
 
 ## Running it
 
-- `npm run parse:bsdata` parses every mapped catalogue, writes the files and prints a run report. It needs `raw-data/` and `src/data/stat-corrections.json` and runs with an 8 GB heap.
+- `npm run parse:bsdata` parses every mapped catalogue, writes private data (`src/data/factions-v3/`, `src/data/chapterOverlays.json`) and prints a report. Needs `raw-data/` and `src/data/stat-corrections.json` (8 GB heap).
+- `npm run export:public-data` writes the prose-free public dataset (`--source` for the private 10th library, `--out` to override the public output dir, `--check` to verify bytes without writing). Never reads the local `src/data/factions-v3` link.
 - `npm run parse:11e` reads `warhammerEditionData/11th/sources/` in the private data repo and writes `warhammerEditionData/11th/reports/` and `warhammerEditionData/11th/factions/` there; `-- --data <data repo>` points at another copy. It needs no link (`scripts/ed11/README.md`).
-- `npm run parse:bsdata -- --validate` only validates the files already in `factions-v3/` (`runValidateOnly`).
-- `LIMIT_EXAMPLES=1 npm run parse:bsdata` also prints up to three example modifiers under each limit-modifier count in the run report.
-- 10th edition data is final upstream, so rerun only for a parser change. A rerun with an unchanged parser and `raw-data` must reproduce the committed files byte for byte (`data-audit`'s `repro-check.mjs`).
-- `raw-data/` is gitignored and linked locally from `warhammerEditionData/10th/raw-data/` via `npm run link:data`; a worktree needs it linked (`worktree.mjs add --raw-data`, `orchestrator-worktree`).
-- **Pinned `raw-data/` snapshot:** commit `52914f259d4e509379fc653e3b13d2e38edb102e` (`52914f2`, 2026-06-24, `"Fixes #7405"`). Because 10th edition data is final and upstream availability is uncertain, do not run `fetch-data.js` against live upstream.
+- `npm run parse:bsdata -- --validate` validates existing `factions-v3/` files (`runValidateOnly`).
+- `LIMIT_EXAMPLES=1 npm run parse:bsdata` prints up to three example modifiers under each limit-modifier count.
+- 10th edition data is final upstream; rerun only for parser changes. An unchanged parser + `raw-data` must reproduce committed files byte for byte (`data-audit`'s `repro-check.mjs`).
+- `raw-data/` is gitignored and linked from `warhammerEditionData/10th/raw-data/` via `npm run link:data` (worktrees need `worktree.mjs add --raw-data`, `orchestrator-worktree`).
+- **Pinned `raw-data/` snapshot:** commit `52914f259d4e509379fc653e3b13d2e38edb102e` (`52914f2`, 2026-06-24, `"Fixes #7405"`). Do not run `fetch-data.js` against live upstream.
 
 ## `npm run verify`
 

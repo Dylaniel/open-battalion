@@ -5,8 +5,10 @@
  * and emits 10th-edition-shaped JSON that conforms to the Task 6.4 schema in
  * `src/types/army.ts` (`Unit` / `ModelGroup` / `UnitPointTier`).
  *
- * Output goes to `src/data/factions-v3/`, the live dataset the app runs on. This script
- * never writes to `src/data/factions-v2/` or `src/data/factions/`, which are history.
+ * Output goes to `src/data/factions-v3/` and `src/data/chapterOverlays.json`, the
+ * private-library dataset (the app runs on the prose-free export in `src/data/public/`,
+ * produced by `npm run export:public-data`). This script never writes to `src/data/public/`,
+ * `src/data/factions-v2/` or `src/data/factions/`.
  *
  * Usage:
  *   npm run parse:bsdata              parse + write + validate
