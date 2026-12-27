@@ -2270,6 +2270,8 @@ describe('buildWargear: a choice group on a mandatory item (task 21.24)', () => 
       listOf(node, 'modifiers', 'modifier').map((mod) => attr(mod, 'field'))
     );
     expect(fields).toContain('g-max1');
+    // And its minimum, or a unit without the item is asked for a pick it cannot make.
+    expect(fields).toContain('g-min1');
   });
 });
 

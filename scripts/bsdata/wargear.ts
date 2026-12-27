@@ -498,13 +498,15 @@ const copiesOf = (index: SourceIndex, entry: XmlNode): number => {
  * choice on an item the unit has traded away is closed with it.
  */
 const withItemCancellations = (group: XmlNode, item: XmlNode): XmlNode => {
-  const capOf = (node: XmlNode): string[] =>
+  const boundsOf = (node: XmlNode, type: 'min' | 'max'): string[] =>
     listOf(node, 'constraints', 'constraint')
-      .filter((constraint) => attr(constraint, 'type') === 'max')
+      .filter((constraint) => attr(constraint, 'type') === type)
       .map((constraint) => attr(constraint, 'id'))
       .filter((id): id is string => id !== undefined);
-  const groupCap = capOf(group)[0];
-  const itemCaps = new Set(capOf(item));
+  const groupCap = boundsOf(group, 'max')[0];
+  // A group that must be filled must not ask for a pick while the item is gone.
+  const groupMin = boundsOf(group, 'min')[0];
+  const itemCaps = new Set(boundsOf(item, 'max'));
   const cancelling = listOf(item, 'modifiers', 'modifier').filter(
     (mod) => attr(mod, 'type') === 'set' && toNumber(attr(mod, 'value')) === 0 && itemCaps.has(attr(mod, 'field') ?? '')
   );
@@ -512,7 +514,11 @@ const withItemCancellations = (group: XmlNode, item: XmlNode): XmlNode => {
   return {
     ...group,
     modifiers: {
-      modifier: listOf(group, 'modifiers', 'modifier').concat(cancelling.map((mod) => ({ ...mod, '@_field': groupCap }))),
+      modifier: listOf(group, 'modifiers', 'modifier').concat(
+        [groupCap, groupMin]
+          .filter((field): field is string => field !== undefined)
+          .flatMap((field) => cancelling.map((mod) => ({ ...mod, '@_field': field })))
+      ),
     },
   };
 };
