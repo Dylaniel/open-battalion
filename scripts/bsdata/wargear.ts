@@ -489,6 +489,14 @@ const copiesOf = (index: SourceIndex, entry: XmlNode): number => {
   return conditional ? 1 : min;
 };
 
+/** Whether neither the entry nor its link target has a profile: it only holds other entries. */
+const isWrapperItem = (index: SourceIndex, entry: XmlNode): boolean =>
+  entryNodesOf(index, entry).every(
+    (node) =>
+      listOf(node, 'profiles', 'profile').length === 0 &&
+      !listOf(node, 'infoLinks', 'infoLink').some((link) => attr(link, 'type') === 'profile')
+  );
+
 /**
  * Whether the id is one of the group's entries: an entry or link of its own, of a linked library
  * group inside it, or of a group nested in it.
@@ -579,6 +587,33 @@ export const buildWargear = (
   };
   /** Per fixed choice of a starting loadout entry that a model carries two or more of: its copies. */
   const tableCounts = new Map<string, number>();
+
+  /**
+   * The weapons a mandatory wrapper brings with it: its own mandatory entries and links, at any
+   * depth, that carry a weapon profile ("2 Bolt Pistols" holding two Bolt pistols). Only an item
+   * with no profile of its own is a wrapper: a drone's weapon is the drone's, not the model's.
+   * Choice groups inside it are not followed here.
+   */
+  const addNestedGear = (entry: XmlNode, depth = 0): void => {
+    if (depth > 3 || !isWrapperItem(index, entry)) return;
+    for (const node of entryNodesOf(index, entry)) {
+      const children = listOf(node, 'selectionEntries', 'selectionEntry').concat(
+        listOf(node, 'entryLinks', 'entryLink').filter((link) => attr(link, 'type') !== 'selectionEntryGroup')
+      );
+      for (const child of children) {
+        const name = attr(child, 'name');
+        if (name === undefined || META_SUBTREES.indexOf(name) !== -1 || name === 'Warlord') continue;
+        const min = bakeStaticBounds(entryNodesOf(index, child), entryBoundsOf(index, child), newDiagnostics(), name).bounds.min;
+        if (min === undefined || min < 1) continue;
+        const target = resolve(index, attr(child, 'targetId'));
+        if (hasWeaponProfile(index, child) || (target !== undefined && hasWeaponProfile(index, target))) {
+          add(name, copiesOf(index, child));
+        } else {
+          addNestedGear(child, depth + 1);
+        }
+      }
+    }
+  };
 
   /** Applies a detected per-N rule to a group, or records why it could not be used. */
   const applyPerModels = (
@@ -1171,6 +1206,7 @@ export const buildWargear = (
         }
       }
       add(name, copiesOf(index, link));
+      addNestedGear(link);
     }
   };
   /** Inline entries that must be taken at least once and carry a weapon profile. */
@@ -1182,6 +1218,7 @@ export const buildWargear = (
       const bounds = selectionBounds(entries[i]);
       if (bounds.min === undefined || bounds.min < 1) continue;
       if (hasWeaponProfile(index, entries[i])) add(name, copiesOf(index, entries[i]));
+      addNestedGear(entries[i]);
     }
   };
   /**
@@ -1225,7 +1262,9 @@ export const buildWargear = (
       for (let i = 0; i < entries.length; i += 1) {
         const name = attr(entries[i], 'name');
         if (name === undefined || META_SUBTREES.indexOf(name) !== -1) continue;
-        if (classifyContainerEntry(index, entries[i]) === 'equipped') add(name, copiesOf(index, entries[i]));
+        if (classifyContainerEntry(index, entries[i]) !== 'equipped') continue;
+        add(name, copiesOf(index, entries[i]));
+        addNestedGear(entries[i]);
       }
     } else {
       // A group with its own max is a pick-one choice: only its links that are

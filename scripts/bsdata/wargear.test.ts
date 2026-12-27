@@ -2173,3 +2173,48 @@ describe('buildWargear: copies of a mandatory item (task 21.24)', () => {
     expect(result.counts).toEqual({});
   });
 });
+
+describe('buildWargear: the gear a mandatory wrapper brings (task 21.24)', () => {
+  const profile = (name: string, typeName = 'Ranged Weapons'): string =>
+    '<profiles><profile name="' + name + '" typeName="' + typeName + '"/></profiles>';
+  const shared =
+    '<sharedSelectionEntries>' +
+    '<selectionEntry type="upgrade" id="p" name="Test pistol">' + limits(1, 1) + profile('Test pistol') + '</selectionEntry>' +
+    '</sharedSelectionEntries>';
+  const holder = (inner: string): string =>
+    '<selectionEntry type="upgrade" id="h" name="Test pair">' +
+    limits(1, 1) +
+    inner +
+    '<entryLinks>' +
+    link('lp', 'Test pistol', 'p', limits(2, 2)) +
+    '</entryLinks></selectionEntry>';
+  const model = (inner: string): string =>
+    modelOf('', '<selectionEntries>' + holder(inner) + '</selectionEntries>');
+
+  it('carries the mandatory weapons of a mandatory item with no profile, with their copies', () => {
+    const { result } = build(shared + model(''), 'm');
+    expect(result.equipped).toEqual(['test-pistol']);
+    expect(result.counts).toEqual({ 'test-pistol': 2 });
+  });
+
+  it('leaves alone the weapons of an item with a profile of its own (a drone)', () => {
+    const { result } = build(shared + model(profile('Test drone', 'Abilities')), 'm');
+    expect(result.equipped).toEqual([]);
+  });
+
+  it('carries nothing optional from inside the wrapper', () => {
+    const { result } = build(
+      shared +
+        modelOf(
+          '',
+          '<selectionEntries><selectionEntry type="upgrade" id="h" name="Test pair">' +
+            limits(1, 1) +
+            '<selectionEntries>' +
+            upgrade('o', 'Optional gun', 1).replace('</selectionEntry>', profile('Optional gun') + '</selectionEntry>') +
+            '</selectionEntries></selectionEntry></selectionEntries>'
+        ),
+      'm'
+    );
+    expect(result.equipped).toEqual([]);
+  });
+});
