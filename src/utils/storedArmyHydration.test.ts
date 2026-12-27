@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, it, expect } from 'vitest';
 import type { Army, ArmyEdition, ModelGroup, Unit, UnitOption } from '../types/army';
+import { ARMIES_SCHEMA_VERSION } from '../types/storedArmy';
 import type { StoredArmy, StoredUnit } from '../types/storedArmy';
 import { isKnownRoster } from './rosterLoader';
 import type { RosterLoader } from './rosterLoader';
@@ -1685,5 +1686,51 @@ describe('unitWargear hydration, stubs, and choice comparison (task 21.22)', () 
     expect(stub.missingDatasheet).toBe(true);
     expect(stub.unitWargear).toEqual({ token: 2 });
     expect(toStoredArmy(result.armies[0]).battleline[0].unitWargear).toEqual({ token: 2 });
+  });
+});
+
+describe('a version 7 army and a datasheet with starting picks (task 21.24)', () => {
+  const sheet: Unit = {
+    ...fixtureUnit({
+      id: 'boyz',
+      name: 'Boyz',
+      groups: { boy: [1, 1] },
+      tiers: [{ composition: { boy: 1 }, points: 50 }],
+    }),
+    modelGroups: {
+      boy: {
+        ...group('boy', 1, 1),
+        wargearGroups: [
+          {
+            id: 'extra',
+            name: 'Extra',
+            min: 0,
+            max: 1,
+            defaultOptionIds: [],
+            startOptionIds: ['extra-gun'],
+          },
+        ],
+        availableOptions: [{ id: 'extra-gun', name: 'Gun', description: 'Gun', groupId: 'extra' }],
+      },
+    },
+  };
+  const index = buildRosterIndex([sheet]);
+
+  it('keeps the schema version, and adds no pick to a stored unit', () => {
+    expect(ARMIES_SCHEMA_VERSION).toBe(7);
+    const records = [
+      storedUnit({ instanceId: 'bare', datasheetId: 'boyz', name: 'Boyz' }),
+      storedUnit({
+        instanceId: 'armed',
+        datasheetId: 'boyz',
+        name: 'Boyz',
+        wargear: { boy: { 'extra-gun': 1 } },
+      }),
+    ];
+    records.forEach((record) => {
+      const stored = { ...record, composition: { boy: 1 } };
+      const { unit } = hydrateUnit(stored, index, 'battleline');
+      expect(toStoredUnit(unit, stored.roster)).toEqual(own(stored));
+    });
   });
 });

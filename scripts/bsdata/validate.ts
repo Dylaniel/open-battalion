@@ -193,6 +193,15 @@ const checkChoiceLayer = (
       if (hit.length === 0) errors.push(where + 'group ' + cg.id + ' default is not an option');
       else if (hit[0].groupId !== cg.id) errors.push(where + 'group ' + cg.id + ' default belongs to another group');
     }
+    const starts = cg.startOptionIds || [];
+    for (let s = 0; s < starts.length; s += 1) {
+      if (!availableOptions.some((o) => o.id === starts[s] && o.groupId === cg.id)) {
+        errors.push(where + 'group ' + cg.id + ' start ' + starts[s] + ' is not an option of the group');
+      }
+    }
+    if (starts.length > 0 && (cg.defaultOptionIds.length > 0 || cg.replaces !== undefined)) {
+      errors.push(where + 'group ' + cg.id + ' has startOptionIds beside defaultOptionIds or replaces');
+    }
     const replaced = cg.replaces || [];
     for (let r = 0; r < replaced.length; r += 1) {
       if (equippedWargear.indexOf(replaced[r]) === -1) errors.push(where + 'group ' + cg.id + ' replaces ' + replaced[r] + ' which is not equipped');
@@ -223,6 +232,11 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
           errors,
           wrapperNames
         );
+        for (const id of Object.keys(g.equippedCounts ?? {})) {
+          if (g.equippedWargear.indexOf(id) === -1) {
+            errors.push(where + 'equippedCounts ' + id + ' is not equipped');
+          }
+        }
         for (let e = 0; e < g.equippedWargear.length; e += 1) {
           if (g.wargearNames === undefined || g.wargearNames[g.equippedWargear[e]] === undefined) {
             errors.push(where + 'equipped ' + g.equippedWargear[e] + ' has no wargearNames entry');

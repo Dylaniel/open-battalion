@@ -384,3 +384,29 @@ describe('validateUnit: choiceGroup parentOptionId (task 21.23)', () => {
     ]);
   });
 });
+
+describe('validateUnit: starting picks and copies of fixed gear (task 21.24)', () => {
+  it('rejects a start that is not the group’s own option, or sits beside a default', () => {
+    const stranger = fixtureUnit();
+    stranger.modelGroups!.trooper.wargearGroups![0].startOptionIds = ['nope'];
+    expect(errorsOf(stranger)).toEqual([
+      WHERE + 'group gun start nope is not an option of the group',
+    ]);
+
+    const defaulted = fixtureUnit();
+    defaulted.modelGroups!.trooper.wargearGroups![0].defaultOptionIds = ['gun-big-gun'];
+    expect(errorsOf(defaulted)).toEqual([
+      WHERE + 'group gun has startOptionIds beside defaultOptionIds or replaces',
+    ]);
+  });
+
+  it('rejects a count of an item that is not equipped, and a count below 2', () => {
+    const stranger = fixtureUnit();
+    stranger.modelGroups!.trooper.equippedCounts = { nope: 2 };
+    expect(errorsOf(stranger)).toEqual([WHERE + 'equippedCounts nope is not equipped']);
+
+    const one = fixtureUnit();
+    one.modelGroups!.trooper.equippedCounts = { 'test-gun': 1 };
+    expect(errorsOf(one)).toHaveLength(1);
+  });
+});

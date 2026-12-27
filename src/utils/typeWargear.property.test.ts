@@ -109,6 +109,15 @@ const worsened = (before: string[], after: string[]): string | undefined => {
   );
 };
 
+/**
+ * The one limit a click may make worse (task 21.24, design decision 5). The Yaegir Theyn has to
+ * carry what its squad carries and can only be re-armed after the squad is, so a squad model that
+ * changes weapons puts the Theyn's weapon over its limit until then. Named here, not asked of the
+ * engine: any other unit, group or click that makes a limit worse still fails.
+ */
+const THEYN_WEAPON =
+  /^Yaegir Theyn: (?:Bolt shotgun|Bolt revolver and plasma knife) \d+, over its limit of \d+$/;
+
 /** Unpicked choices per "Choose ..." warning (its "(N more)" counted), keyed by the text without it. */
 const missingOf = (warnings: string[]): Record<string, number> => {
   const missing: Record<string, number> = {};
@@ -501,6 +510,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     };
     const failures: string[] = [];
     const bundled = new Set<string>();
+    let theynExempted = 0;
     const fail = (unit: Unit, step: number, what: string): void => {
       if (failures.length < 20) failures.push(`${unit.faction}/${unit.id} step ${step}: ${what}`);
     };
@@ -703,7 +713,16 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               }
             } else {
               // No limit newly violated or further violated, by the per-group engine's own warnings.
-              const worse = worsened(beforeWarnings, afterWarnings);
+              const squad =
+                sheet.name === 'Hernkyn Yaegirs' &&
+                view.id === 'hernkyn-yaegir' &&
+                click.kind === 'item';
+              const judged = (warnings: string[]): string[] =>
+                squad ? warnings.filter((w) => !THEYN_WEAPON.test(w)) : warnings;
+              const worse = worsened(judged(beforeWarnings), judged(afterWarnings));
+              if (worse === undefined && worsened(beforeWarnings, afterWarnings) !== undefined) {
+                theynExempted += 1;
+              }
               if (worse !== undefined) {
                 fail(
                   unit,
@@ -755,6 +774,8 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     // eslint-disable-next-line no-console
     console.log(`type walk coverage: ${JSON.stringify(coverage)}`);
     expect(failures).toEqual([]);
+    // Unused, the Yaegir exemption is stale and goes.
+    expect(theynExempted).toBeGreaterThan(0);
     expect(coverage.units).toBe(1778);
     expect(coverage.skipped).toEqual([]);
     expect(coverage.accepted).toBeGreaterThan(15000);

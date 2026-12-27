@@ -1,6 +1,14 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import type { Army, ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
+import type {
+  Army,
+  LimitModifier,
+  LimitWhen,
+  ModelGroup,
+  Unit,
+  WargearChoiceGroup,
+  WargearOption,
+} from '@/types/army';
 import { getArmyTotalPoints, getCeilingGrowthError, keepWithinCeiling } from './armyLimits';
 import { buildRosterIndex, hydrateUnit, toStoredArmy, toStoredUnit } from './storedArmyHydration';
 import { CHIEF, HOOK, paidUnit, WALKER } from './testPaidUnit';
@@ -252,7 +260,7 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad by type', { timeout: 30_
     expect('wargear' in bolt).toBe(false);
   });
 
-  it('takes the Sergeant a combi-weapon while a melee pick is held, and warns (a cascade is warned)', () => {
+  it('takes a held melee pick off the Sergeant with the combi-weapon that closes it', () => {
     const unit = applyTypeWargearChange(squadAt(10), SGT, 'melee-option-power-fist', 'select');
     expect(unit.wargear).toEqual({ [SGT]: { 'melee-option-power-fist': 1 } });
     const combi = typeOf(unit, SGT).groups?.[0].options.find((o) => o.id.endsWith('combi-weapon'));
@@ -263,16 +271,17 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad by type', { timeout: 30_
     expect(taken.wargear).toEqual(
       applyWargearChange(unit, SGT, 'weapon-option-combi-weapon', 'select').wargear
     );
-    expect(taken.wargear?.[SGT]).toMatchObject({
-      'melee-option-power-fist': 1,
-      'weapon-option-combi-weapon': 1,
-    });
-    // The melee pick stays and is warned, in the old wording and the type wording alike.
-    expect(getUnitWarnings(taken).join('|')).toContain('over its limit of 0');
-    expect(getUnitTypeWarnings(taken).join('|')).toContain('over its limit of 0');
-    // The one-model view follows: nothing else is refused beyond changeWargear's own limits.
-    const remove = typeOf(taken, SGT).groups?.[1].options.find((o) => o.id.endsWith('power-fist'));
-    expect(remove?.canRemove).toBe(true);
+    expect(taken.wargear).toEqual({ [SGT]: { 'weapon-option-combi-weapon': 1 } });
+    expect(getUnitWarnings(taken)).toEqual([]);
+    expect(getUnitTypeWarnings(taken)).toEqual([]);
+    // Back to the bolt rifle: the melee slot is open again, on its default.
+    const back = applyTypeWargearChange(
+      taken,
+      SGT,
+      'weapon-option-sternguard-bolt-rifle',
+      'select'
+    );
+    expect('wargear' in back).toBe(false);
   });
 
   it('a one-model type refuses header clicks and item clicks', () => {
@@ -1233,9 +1242,10 @@ describe('paid items by type', () => {
     expect(total(after)).toBe(total(before) + 2);
     expect(shownCopies(after)).toEqual(chargedCopies(after));
 
-    // Without a price the type keeps its groups only, as before.
+    // Without a price the row is there too: the model carries it whatever it picks (task 21.24).
     const free = createArmyUnit({ ...sheet, wargearPoints: undefined });
-    expect(typeOf(free, CHIEF).items.map((i) => i.key)).not.toContain('glow lamp');
+    expect(itemOf(free, CHIEF, 'glow lamp')).toMatchObject({ count: 1, itemClass: 'fixed' });
+    expect(itemOf(free, CHIEF, 'glow lamp').points).toBeUndefined();
   });
 
   it('reprices a swap by moving a model, for equipment and for a loadout name', () => {
@@ -1790,5 +1800,444 @@ describe.runIf(HAS_REAL_DATA)('real-data bundle choices (task 21.23)', { timeout
     const swapped = applyTypeItemChange(cleared, wmType, 'boltgun and close combat weapon', 'add');
     expect(swapped).not.toBe(cleared);
     expect(getUnitTypeWarnings(swapped)).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Buttons and starting gear (task 21.24)
+// ---------------------------------------------------------------------------
+
+/** A made-up unit of the given model groups, priced as one tier per listed composition. */
+const madeUp = (groups: ModelGroup[], tiers: Record<string, number>[]): Unit => ({
+  id: 'made-up-21-24',
+  name: 'Made Up',
+  faction: 'Test',
+  role: 'ELITES',
+  basePoints: 100,
+  stats: {
+    movement: 1,
+    toughness: 1,
+    save: '1+',
+    wounds: 1,
+    leadership: '1+',
+    objectiveControl: 1,
+  },
+  options: [],
+  weapons: [],
+  abilities: [],
+  modelGroups: Object.fromEntries(groups.map((g) => [g.id, g])),
+  pointTiers: tiers.map((composition) => ({ composition, points: 100 })),
+});
+
+const madeUpGroup = (
+  id: string,
+  min: number,
+  max: number,
+  extra: Partial<ModelGroup> = {}
+): ModelGroup => ({
+  id,
+  name: id,
+  category: 'follower',
+  stats: {
+    movement: 1,
+    toughness: 1,
+    save: '1+',
+    wounds: 1,
+    leadership: '1+',
+    objectiveControl: 1,
+  },
+  minQuantity: min,
+  maxQuantity: max,
+  availableOptions: [],
+  equippedWargear: [],
+  ...extra,
+});
+
+const gear = (groupId: string, id: string): WargearOption => ({
+  id,
+  name: id,
+  description: id,
+  groupId,
+});
+
+/** Two models, each with one of each of two guns, either of which can be swapped for a third. */
+const pairUnit = (): Unit =>
+  madeUp(
+    [
+      madeUpGroup('suit', 2, 2, {
+        wargearGroups: [
+          { id: 'arms', name: 'Arms', min: 2, max: 2, defaultOptionIds: ['left', 'right'] },
+        ],
+        availableOptions: [gear('arms', 'left'), gear('arms', 'right'), gear('arms', 'third')],
+      }),
+    ],
+    [{ suit: 2 }]
+  );
+
+const twice: LimitModifier = {
+  field: 'max',
+  op: 'set',
+  value: 2,
+  when: {
+    count: { kind: 'option', refs: [{ modelGroupId: 'suit', optionId: 'pack' }] },
+    op: 'atLeast',
+    value: 1,
+  },
+};
+
+describe('two defaults of one group are traded with the item buttons', () => {
+  const unit = createArmyUnit(pairUnit());
+
+  it('trades either way and gives the partner back', () => {
+    expect(counts(unit, 'suit')).toEqual({ left: 2, right: 2, third: 0 });
+    const left = add(unit, 'suit', 'left');
+    expect(counts(left, 'suit')).toEqual({ left: 3, right: 1, third: 0 });
+    expect(getUnitTypeWarnings(left)).toEqual([]);
+    expect(itemOf(left, 'suit', 'left')).toMatchObject({ itemClass: 'default', canRemove: true });
+    const back = remove(left, 'suit', 'left');
+    expect(back.composition).toEqual(unit.composition);
+    expect(back.wargear).toBeUndefined();
+    let right = add(unit, 'suit', 'right');
+    right = add(right, 'suit', 'right');
+    expect(counts(right, 'suit')).toEqual({ left: 0, right: 4, third: 0 });
+    expect(itemOf(right, 'suit', 'right').canAdd).toBe(false);
+    // A default nothing has taken off cannot be removed, only traded.
+    expect(itemOf(unit, 'suit', 'left').canRemove).toBe(false);
+  });
+
+  it('still lets a third weapon take the place of one of them', () => {
+    const third = add(unit, 'suit', 'third');
+    expect(counts(third, 'suit')).toEqual({ left: 1, right: 2, third: 1 });
+    expect(counts(remove(third, 'suit', 'third'), 'suit')).toEqual({ left: 2, right: 2, third: 0 });
+  });
+
+  it('refuses a “-” that would undo a trade without listing it', () => {
+    // The pack is what lets a model carry the left gun twice.
+    const [suit] = Object.values(pairUnit().modelGroups ?? {});
+    const packed = createArmyUnit(
+      madeUp(
+        [
+          {
+            ...suit,
+            wargearGroups: [
+              ...(suit.wargearGroups ?? []),
+              { id: 'kit', name: 'Kit', min: 0, max: 1, defaultOptionIds: [] },
+            ],
+            availableOptions: [
+              { ...gear('arms', 'left'), max: 1, limitModifiers: [twice] },
+              gear('arms', 'right'),
+              gear('kit', 'pack'),
+            ],
+          },
+        ],
+        [{ suit: 2 }]
+      )
+    );
+    const traded = add(add(packed, 'suit', 'pack'), 'suit', 'left');
+    expect(counts(traded, 'suit')).toMatchObject({ left: 3, right: 1 });
+    expect(itemOf(traded, 'suit', 'pack').canRemove).toBe(false);
+    expect(remove(traded, 'suit', 'pack')).toBe(traded);
+    // With the trade undone first, the pack comes off.
+    const back = remove(remove(traded, 'suit', 'left'), 'suit', 'pack');
+    expect(back.wargear).toBeUndefined();
+  });
+
+  it('a header click on the type says nothing about the traded defaults', () => {
+    expect(typeOf(unit, 'suit').increaseEffects).toEqual([]);
+    expect(typeOf(unit, 'suit').decreaseEffects).toEqual([]);
+  });
+});
+
+/** A pool of 1 to 4 models that start with a gun each, and may take it off. */
+const startUnit = (): Unit =>
+  madeUp(
+    [
+      madeUpGroup('gunner', 1, 4, {
+        wargearGroups: [
+          {
+            id: 'extra',
+            name: 'Extra',
+            min: 0,
+            max: 1,
+            defaultOptionIds: [],
+            startOptionIds: ['gun'],
+          },
+        ],
+        availableOptions: [gear('extra', 'gun')],
+      }),
+    ],
+    [{ gunner: 1 }, { gunner: 4 }]
+  );
+
+describe('starting picks through the header counter', () => {
+  it('gives an added model its pick, and drops it only when more are stored than models', () => {
+    let unit = createArmyUnit(startUnit());
+    expect(unit.wargear).toEqual({ gunner: { gun: 1 } });
+    unit = applyTypeCountChange(unit, 'gunner', 1);
+    unit = applyTypeCountChange(unit, 'gunner', 1);
+    expect(unit.wargear).toEqual({ gunner: { gun: 3 } });
+    unit = applyTypeCountChange(unit, 'gunner', -1);
+    expect(unit.wargear).toEqual({ gunner: { gun: 2 } });
+    const bare = remove(remove(unit, 'gunner', 'gun'), 'gunner', 'gun');
+    expect(bare.wargear).toBeUndefined();
+    expect(applyTypeCountChange(bare, 'gunner', -1).wargear).toBeUndefined();
+    const one = remove(unit, 'gunner', 'gun');
+    expect(applyTypeCountChange(one, 'gunner', -1).wargear).toEqual({ gunner: { gun: 1 } });
+  });
+});
+
+/** A one-model type and a squad whose gun comes twice per model. */
+const twinUnit = (prices?: Record<string, number>): Unit => ({
+  ...madeUp(
+    [
+      madeUpGroup('walker', 1, 1, {
+        equippedWargear: ['cannon'],
+        wargearNames: { cannon: 'Cannon' },
+        equippedCounts: { cannon: 2 },
+        wargearGroups: [{ id: 'arm', name: 'Arm', min: 0, max: 1, defaultOptionIds: [] }],
+        availableOptions: [{ ...gear('arm', 'arm-cannon'), name: 'Cannon' }],
+      }),
+      madeUpGroup('pod', 2, 2, {
+        equippedWargear: ['flamer'],
+        wargearNames: { flamer: 'Flamer' },
+        equippedCounts: { flamer: 2 },
+      }),
+    ],
+    [{ walker: 1, pod: 2 }]
+  ),
+  ...(prices === undefined ? {} : { wargearPoints: prices }),
+});
+
+describe('copies of fixed gear (equippedCounts)', () => {
+  it('counts every copy, on a squad and beside the group that offers the item', () => {
+    const unit = createArmyUnit(twinUnit());
+    expect(counts(unit, 'pod')).toEqual({ flamer: 4 });
+    expect(itemOf(unit, 'walker', 'cannon')).toMatchObject({ count: 2, itemClass: 'fixed' });
+    const more = applyTypeWargearChange(unit, 'walker', 'arm-cannon', 'select');
+    expect(itemOf(more, 'walker', 'cannon').count).toBe(2);
+    expect(chargedCannons(more)).toBe(3);
+  });
+
+  it('prices every copy of a paid item', () => {
+    expect(createArmyUnit(twinUnit({ flamer: 5, cannon: 10 })).totalPoints).toBe(100 + 20 + 20);
+  });
+});
+
+/** Copies of the cannon pricing and army limits see. */
+const chargedCannons = (unit: Unit): number | undefined =>
+  countUnitItems(
+    unit,
+    unit.composition ?? {},
+    effectiveWargear(unit, unit.composition ?? {}, unit.wargear)
+  ).get('cannon');
+
+describe.runIf(HAS_REAL_DATA)('buttons on real units', { timeout: 30_000 }, () => {
+  it('moves a model in and out with an optional model’s default weapon (Dominion)', () => {
+    const unit = createArmyUnit(realUnit(adeptaSororitas, 'dominion-squad'));
+    const gunKey = 'artificer crafted storm bolter';
+    const added = add(unit, 'dominion', gunKey);
+    expect(itemOf(added, 'dominion', gunKey)).toMatchObject({ count: 1, canRemove: true });
+    expect(added.composition?.['dominion-w-special-weapon']).toBe(1);
+    expect(getUnitTypeWarnings(added)).toEqual([]);
+    const back = remove(added, 'dominion', gunKey);
+    expect(back.composition).toEqual(unit.composition);
+    expect(back.wargear).toBeUndefined();
+  });
+
+  it.each([
+    ['crisis-fireknife-battlesuits', 'crisis-fireknife-shasui'],
+    ['crisis-starscythe-battlesuits', 'crisis-starscythe-shasui'],
+    ['xv9-hazard-battlesuits-legends', 'xv9-hazard-battlesuit'],
+  ])('trades the two default weapons of %s both ways', (unitId, typeId) => {
+    const unit = createArmyUnit(realUnit(tauEmpire, unitId));
+    const models = typeOf(unit, typeId).models;
+    const weapons = typeOf(unit, typeId).items.filter((i) => i.itemClass === 'default' && i.canAdd);
+    expect(weapons).toHaveLength(2);
+    weapons.forEach((weapon, i) => {
+      const partner = weapons[1 - i];
+      const traded = add(unit, typeId, weapon.key);
+      expect(itemOf(traded, typeId, weapon.key).count).toBe(models + 1);
+      expect(itemOf(traded, typeId, partner.key).count).toBe(models - 1);
+      expect(getUnitTypeWarnings(traded)).toEqual([]);
+      const back = remove(traded, typeId, weapon.key);
+      expect(back.wargear).toBeUndefined();
+    });
+  });
+
+  /** The clicks of a one-model unit's screen, in turn. */
+  const click = (unit: Unit, action: 'add' | 'remove' | 'select', ...ids: string[]): Unit => {
+    const typeId = getUnitTypeView(unit)[0].id;
+    return ids.reduce((u, id) => applyTypeWargearChange(u, typeId, id, action), unit);
+  };
+
+  it('takes the force weapon off with the choice that allowed it (Inquisitor)', () => {
+    const agents = loadRealFactionSync('agents-of-the-imperium');
+    let unit = createArmyUnit(realUnit(agents, 'inquisitor'));
+    const pick = (id: string): void => {
+      unit = applyTypeWargearChange(unit, 'inquisitor', id, 'select');
+    };
+    pick('wargear-psychic-gifts-and-psychic-shock-wave');
+    pick('melee-weapon-force-weapon');
+    pick('wargear-blessed-wardings');
+    expect(unit.wargear).toBeUndefined();
+    expect(getUnitTypeWarnings(unit)).toEqual([]);
+  });
+
+  it.each([
+    ['inquisitor', 'wargear-psychic-gifts-and-psychic-shock-wave', ['melee-weapon-force-weapon']],
+    [
+      'inquisitor-in-terminator-armour-legends',
+      'wargear-psychic-gifts',
+      ['psychic-shock-wave', 'melee-weapon-force-weapon', 'ranged-weapon-psycannon'],
+    ],
+  ])('leaves no warning when the gifts of %s are unticked', (unitId, gifts, unlocked) => {
+    const agents = loadRealFactionSync('agents-of-the-imperium');
+    const held = click(createArmyUnit(realUnit(agents, unitId)), 'select', gifts, ...unlocked);
+    expect(Object.values(held.wargear ?? {})[0]).toEqual(
+      Object.fromEntries([gifts, ...unlocked].map((id) => [id, 1]))
+    );
+    const unticked = click(held, 'remove', gifts);
+    expect(unticked.wargear).toBeUndefined();
+    expect(getUnitTypeWarnings(unticked)).toEqual([]);
+  });
+
+  it('takes the fist weapons off with their arm weapons (Relic Contemptor)', () => {
+    const unit = createArmyUnit(realUnit(spaceMarines, 'relic-contemptor-dreadnought-legends'));
+    const chainfist = 'arm-weapons-dreadnought-chainfist';
+    const fists = ['fist-weapons-combi-bolter', 'fist-weapons-plasma-blaster'];
+    const held = click(unit, 'add', chainfist, chainfist, ...fists);
+    expect(Object.values(held.wargear ?? {})[0]).toEqual({
+      [chainfist]: 2,
+      [fists[0]]: 1,
+      [fists[1]]: 1,
+    });
+    const one = click(held, 'remove', chainfist);
+    expect(Object.values(one.wargear ?? {})[0]).toEqual({ [chainfist]: 1, [fists[0]]: 1 });
+    expect(getUnitTypeWarnings(one)).toEqual([]);
+    const none = click(one, 'remove', chainfist);
+    expect(none.wargear).toBeUndefined();
+    expect(getUnitTypeWarnings(none)).toEqual([]);
+  });
+
+  it.each([
+    ['may-have-null-rod', [], 'select', 'melee-weapon-power-weapon'],
+    ['may-have-brazier-of-holy-fire', [], 'select', 'melee-weapon-blessed-blade'],
+    [
+      'may-have-rod-of-office',
+      ['ranged-weapon-plasma-pistol', 'melee-weapon-power-weapon'],
+      'remove',
+      'melee-weapon-power-weapon',
+    ],
+    [
+      'may-have-rod-of-office',
+      ['ranged-weapon-plasma-pistol', 'melee-weapon-power-weapon'],
+      'remove',
+      'ranged-weapon-plasma-pistol',
+    ],
+  ] as const)('takes %s off a Canoness without its weapon', (choice, weapons, action, id) => {
+    const unit = createArmyUnit(realUnit(adeptaSororitas, 'canoness'));
+    const held = click(unit, 'select', ...weapons, choice);
+    expect(Object.values(held.wargear ?? {})[0]).toHaveProperty(choice, 1);
+    const after = click(held, action, id);
+    expect(Object.values(after.wargear ?? {})[0] ?? {}).not.toHaveProperty(choice);
+    expect(getUnitTypeWarnings(after)).toEqual([]);
+  });
+
+  it('adds and removes every special model of a full Wolf Scouts pack', () => {
+    const wolves = loadRealFactionSync('space-wolves');
+    let unit = createArmyUnit(realUnit(wolves, 'wolf-scouts-legends'));
+    const scouts = 'wolf-scout';
+    while (typeOf(unit, scouts).canIncrease) unit = applyTypeCountChange(unit, scouts, 1);
+    const full = unit;
+    ['flamer', 'power weapon', 'plasma pistol', 'combat knife', 'astartes shotgun'].forEach(
+      (key) => {
+        const added = add(full, scouts, key);
+        expect(itemOf(added, scouts, key).count).toBe(1);
+        const back = remove(added, scouts, key);
+        expect(back.composition).toEqual(full.composition);
+      }
+    );
+  });
+});
+
+/** While a model of the squad's `memberId` loadout is in the unit. */
+const anyOf = (memberId: string): LimitWhen => ({
+  count: { kind: 'models', modelGroupIds: [memberId] },
+  op: 'atLeast',
+  value: 1,
+});
+
+/**
+ * A squad of nine and a leader who must carry what they carry: the leader's two weapons are each
+ * forced (`min`) by the squad's matching loadout and barred (`max` 0) by the other. The banner is
+ * barred by the second loadout with no `min` rule, so it is an ordinary limit.
+ */
+const matchingUnit = (): Unit => {
+  const match = (id: string, name: string, own: string, other: string): WargearOption => ({
+    ...gear('arm', id),
+    name,
+    limitModifiers: [
+      { field: 'min', op: 'set', value: 1, when: anyOf(own) },
+      { field: 'max', op: 'set', value: 0, when: anyOf(other) },
+    ],
+  });
+  const loadout = (id: string, weapon: string): ModelGroup =>
+    madeUpGroup(id, 0, 9, {
+      typeId: 'squad',
+      typeName: 'Squad',
+      equippedWargear: [weapon],
+      wargearNames: { [weapon]: weapon },
+    });
+  return madeUp(
+    [
+      loadout('long', 'shotgun'),
+      loadout('short', 'revolver'),
+      madeUpGroup('boss', 1, 1, {
+        wargearGroups: [
+          { id: 'arm', name: 'Arm', min: 1, max: 1, defaultOptionIds: ['boss-long'] },
+          { id: 'flag', name: 'Flag', min: 0, max: 1, defaultOptionIds: [] },
+        ],
+        availableOptions: [
+          match('boss-long', 'Shotgun', 'long', 'short'),
+          match('boss-short', 'Revolver', 'short', 'long'),
+          {
+            ...gear('flag', 'banner'),
+            limitModifiers: [{ field: 'max', op: 'set', value: 0, when: anyOf('short') }],
+          },
+        ],
+      }),
+    ],
+    [{ long: 9, boss: 1 }]
+  );
+};
+
+describe('a squad swaps ahead of the model that has to match it', () => {
+  const arm = (unit: Unit, id: string): Unit => applyTypeWargearChange(unit, 'boss', id, 'select');
+
+  it('swaps one model at a time, warned while mixed, then the leader, and the same back', () => {
+    let unit = createArmyUnit(matchingUnit());
+    for (let n = 1; n <= 9; n += 1) {
+      unit = add(unit, 'squad', 'revolver');
+      expect(itemOf(unit, 'squad', 'revolver').count).toBe(n);
+      expect(getUnitTypeWarnings(unit).join()).toContain('over its limit of 0');
+      // The leader cannot go first: the squad still carries the other weapon.
+      if (n < 9) expect(arm(unit, 'boss-short')).toBe(unit);
+    }
+    unit = arm(unit, 'boss-short');
+    expect(getUnitTypeWarnings(unit)).toEqual([]);
+    for (let n = 8; n >= 0; n -= 1) {
+      unit = remove(unit, 'squad', 'revolver');
+      expect(itemOf(unit, 'squad', 'revolver').count).toBe(n);
+      expect(getUnitTypeWarnings(unit).join()).toContain('over its limit of 0');
+    }
+    unit = arm(unit, 'boss-long');
+    expect(getUnitTypeWarnings(unit)).toEqual([]);
+  });
+
+  it('is still refused when the move breaks any other limit', () => {
+    const unit = arm(createArmyUnit(matchingUnit()), 'banner');
+    expect(unit.wargear).toEqual({ boss: { banner: 1 } });
+    expect(itemOf(unit, 'squad', 'revolver').canAdd).toBe(false);
+    expect(add(unit, 'squad', 'revolver')).toBe(unit);
   });
 });

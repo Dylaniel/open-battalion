@@ -13,13 +13,15 @@
  *   of `changeWargear`, `moveModel` and `applyModelGroupDelta`, which stay the only judges of
  *   limits. On top, a multi-model item or header click is refused when its after-state has any
  *   model count, choice group, option or unit-wide cap over its effective limit that was not
- *   already over (`typeFindings.ts`), and an item click never leaves a required choice newly
+ *   already over (`typeFindings.ts`; but a move is not refused over a model of another type that
+ *   has to match the moved ones, `followsMove`), and an item click never leaves a required choice newly
  *   unpicked. An item click is **clean first**: it tries every way (providers, the base and then
  *   every other member as the donor, the augmenting step; for a "-" every member holding the
  *   item) that changes no other option or label item; only when the data allows nothing else
  *   does it bundle (a "+" may bring another item along but never takes one away; a "-" may
  *   take the model's other equipment with it). The view lists those side effects (`addEffects`,
- *   `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show them.
+ *   `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show them, and a
+ *   "-" that would undo a trade, which no effect names, is refused (`takesUnlisted`).
  * - **Stale picks are pruned.** Picks stored on a member that has no models are invisible in
  *   the type view. Before any click on a type, the picks on its 0-model members are dropped
  *   (never on other types), so a model moved into an empty "w/ Special Weapon" group takes the
@@ -29,12 +31,13 @@
  *
  * A one-model type (min = max = 1, or an optional single, with one member) is drawn with
  * checkboxes: its view carries the per-group choice view (`getWargearView`) and its clicks are
- * `changeWargear` (`changeTypeWargear`), with no extra refusal: a cascade is warned, not
- * prevented, as today. Its item rows are the `fixed` items, plus the equipped copies of a paid
- * item that a group offers too (shown as `fixed`; the group shows the picked copies). Pure, no React.
+ * `changeWargear` (`changeTypeWargear`), with no extra refusal: the picks a choice closes are
+ * taken off by it, and whatever else it leaves over a limit is warned, not prevented. Its item
+ * rows are the `fixed` items, plus the equipped copies of an item that a group offers too (shown
+ * as `fixed`; the group shows the picked copies). Pure, no React.
  */
 
-import type { ModelGroup, Unit } from '@/types/army';
+import type { LimitCount, LimitWhen, ModelGroup, Unit } from '@/types/army';
 import { getItemPrice } from './itemPrice';
 import {
   findModelType,
@@ -60,13 +63,14 @@ import {
 } from './typeFindings';
 import type { Finding } from './typeFindings';
 import { applyModelGroupDelta, getUnitModelCeiling, moveModel } from './unitUtils';
-import { effectiveGroupBounds, effectiveOptionLimits } from './wargearLimits';
+import { effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 import {
   changeWargear,
   effectiveWargear,
   getWargearView,
   sameWargear,
+  shiftStartPicks,
   stripRedundantDefaults,
 } from './wargearSelection';
 import type {
@@ -194,13 +198,56 @@ const judgeFor = (unit: Unit, s: TypeState): Judge => {
   return judge;
 };
 
+/** Whether a rule reads the model count of one of these ModelGroups. */
+const countsModels = (when: LimitWhen | LimitCount | undefined, ids: string[]): boolean => {
+  if (when === undefined) return false;
+  if ('kind' in when) {
+    return when.kind === 'models' && when.modelGroupIds?.some((id) => ids.includes(id)) === true;
+  }
+  if ('count' in when) return countsModels(when.count, ids);
+  return ('all' in when ? when.all : when.any).some((w) => countsModels(w, ids));
+};
+
+/** A click that may move models inside a type: the type, and where its models were before. */
+interface Move {
+  type: ModelType;
+  from: Record<string, number>;
+}
+
+/**
+ * Whether the finding is one a move of models is not refused for (task 21.24): too many of an
+ * option or a choice group on a model of another type, whose `min` rule counts the models the
+ * click moved. That is a model that has to match its squad (the Yaegir Theyn), which can only be
+ * changed after the squad is: the finding stays, as a warning.
+ */
+const followsMove = (unit: Unit, move: Move, to: TypeState, f: Finding): boolean => {
+  if (f.kind !== 'optionOver' && f.kind !== 'groupOver') return false;
+  const { members } = move.type;
+  if (members.some((m) => m.id === f.groupId)) return false;
+  const shifts = members.map((m) => modelsOf(to.composition, m.id) - modelsOf(move.from, m.id));
+  // Models moved, not added or removed.
+  if (shifts.reduce((sum, n) => sum + n, 0) !== 0) return false;
+  const moved = members.filter((_, i) => shifts[i] !== 0).map((m) => m.id);
+  const modelGroup = ownEntry(unit.modelGroups, f.groupId);
+  const choice =
+    f.kind === 'optionOver'
+      ? modelGroup?.availableOptions.find((o) => o.id === f.optionId)
+      : modelGroup?.wargearGroups?.find((g) => g.id === f.choiceGroupId);
+  return (choice?.limitModifiers ?? []).some(
+    (m) => m.field === 'min' && (countsModels(m.when, moved) || countsModels(m.perCount, moved))
+  );
+};
+
 const passes = (
   judge: Judge,
   s: TypeState,
   allowUnpicked: boolean,
-  effective?: WargearCounts
+  effective?: WargearCounts,
+  move?: Move
 ): boolean => {
-  const after = collectFindings(judge.unit, s.composition, s.wargear, effective);
+  const found = collectFindings(judge.unit, s.composition, s.wargear, effective);
+  const after =
+    move === undefined ? found : found.filter((f) => !followsMove(judge.unit, move, s, f));
   if (introducesViolation(judge.before, after)) return false;
   return allowUnpicked || !introducesUnpicked(judge.before, after);
 };
@@ -242,11 +289,29 @@ interface ItemClick {
   strict: boolean;
 }
 
+/**
+ * Whether the candidate takes copies of an item no effect would name (a traded default: only option
+ * and label items are listed) by losing a stored pick of it, as clearing what a "-" closes can. A
+ * pick dropped because the defaults now give the same copies takes nothing.
+ */
+const takesUnlisted = (c: ItemClick, s: TypeState, effective: WargearCounts): boolean =>
+  c.items.some(
+    (item, i) =>
+      item !== c.item &&
+      item.itemClass === 'default' &&
+      countItem(item, s.composition, effective) < c.allBefore[i] &&
+      item.options.some(
+        ({ member, option }) =>
+          countAt(s.wargear, member.id, option.id) < countAt(c.start.wargear, member.id, option.id)
+      )
+  );
+
 /** Whether the candidate is a legal outcome of the click: item moved the right way, nothing worse. */
 const legal = (c: ItemClick, s: TypeState, direction: 1 | -1): boolean => {
   const effective = effectiveWargear(c.unit, s.composition, s.wargear);
   const now = countItem(c.item, s.composition, effective);
   if (now !== c.countBefore + direction) return false;
+  if (direction < 0 && takesUnlisted(c, s, effective)) return false;
   // The clean pass takes a way that changes no other option or label item. The fallback pass
   // (only when the data allows nothing clean) never takes a copy of another such item away on a
   // "+" (a swap that drops a visible weapon is not an add); on a "-" the bundle is allowed.
@@ -256,7 +321,7 @@ const legal = (c: ItemClick, s: TypeState, direction: 1 | -1): boolean => {
     const n = countItem(other, s.composition, effective);
     if (c.strict ? n !== c.allBefore[i] : direction > 0 && n < c.allBefore[i]) return false;
   }
-  return passes(c.judge, s, false, effective);
+  return passes(c.judge, s, false, effective, { type: c.type, from: c.start.composition });
 };
 
 /**
@@ -584,7 +649,9 @@ const applyCount = (
   const tryMember = (member: ModelGroup): TypeState | null => {
     const composition = applyModelGroupDelta(asUnit(unit, start), member, delta);
     if (composition[member.id] === start.composition[member.id]) return null;
-    const next = normalizeTypeState(unit, { composition, wargear: start.wargear }, type);
+    // A new model brings its starting picks, a removed one takes a surplus one with it.
+    const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
+    const next = normalizeTypeState(unit, { composition, wargear }, type);
     return passes(judge, next, !isPlainMember(member)) ? next : null;
   };
   for (let i = 0; i < candidates.length; i += 1) {
@@ -618,12 +685,13 @@ const isOverSize = (unit: Unit, composition: Record<string, number>): boolean =>
 // ---------------------------------------------------------------------------
 
 /**
- * A pick on a one-model type's ModelGroup: exactly what `changeWargear` returns for that group,
- * as on today's screen (design section 4, "a cascade is warned, not prevented"; section 10). A
- * pick that takes another choice's maximum to 0 (a Sternguard Sergeant's combi-weapon while a
- * melee pick is held) or makes a choice required that is not yet picked (a conditional minimum)
- * is taken and the warnings say so; only `changeWargear`'s own limits refuse. The type's stale
- * picks are pruned first (design section 3.5). `state` itself when refused.
+ * A pick on a one-model type's ModelGroup: exactly what `changeWargear` returns for that group
+ * (design section 4, "a cascade is warned, not prevented"; section 10). A pick that takes another
+ * choice's maximum down takes the picks over it off (a Sternguard Sergeant's combi-weapon drops a
+ * held melee pick; task 21.24); one that makes a choice required that is not yet picked (a
+ * conditional minimum) is taken and the warnings say so; only `changeWargear`'s own limits
+ * refuse. The type's stale picks are pruned first (design section 3.5). `state` itself when
+ * refused.
  */
 export const changeTypeWargear = (
   unit: Unit,
@@ -699,13 +767,10 @@ const typeViewOf = (
   items.forEach((item) => {
     const price = getItemPrice(unit, item.key);
     // A one-model type's picks show in its groups, so its rows are what no pick changes: the fixed
-    // items, and the equipped copies of a paid item that a group offers too (they are charged,
-    // and an untaken choice does not show them). Such a row counts equipped copies only.
+    // items, and the equipped copies of an item that a group offers too (they are carried whatever
+    // is chosen, and an untaken choice does not show them). Such a row counts equipped copies only.
     const equippedRow = single && item.itemClass !== 'fixed';
-    if (
-      equippedRow &&
-      (unit.crucible === true || price === undefined || item.equippedBy.length === 0)
-    ) {
+    if (equippedRow && (unit.crucible === true || item.equippedBy.length === 0)) {
       return;
     }
     const counted = equippedRow ? { ...item, options: [] } : item;

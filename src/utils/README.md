@@ -39,7 +39,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | File | Owns |
 |---|---|
 | `wargearLimits.ts` | Effective limits from a datasheet's `limitModifiers` and the unit's state (`effectiveModelBounds`, `effectiveGroupBounds`, `effectiveOptionLimits`, `effectiveUnitGroupBounds`, `effectiveUnitOptionLimits`). The parser imports it too: keep its imports type-only, and run `repro-check.mjs` (`data-audit`) after changing what it computes, because the point tiers rest on it |
-| `wargearSelection.ts` | The per-group engine: stored picks, derived defaults, `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` with descendant cascade trim, warnings, and `dropImpossiblePicks` ([Crucible]: a click takes off the picks it made impossible) |
+| `wargearSelection.ts` | The per-group engine: stored picks, derived defaults (which give way to a lowered cap), starting picks (`startingWargear`), `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` (every click takes off the picks over a cap it lowered), warnings, and `dropImpossiblePicks` ([Crucible]: the same after any click, naming what went) |
 | `unitGear.ts` | The unit-level gear and keyword choice engine (task 21.22): `effectiveUnitWargear`, `stripRedundantUnitDefaults`, `changeUnitWargear`, `buildUnitGearView`, `collectUnitGearFindings`, `formatUnitGearWarning`, `getUnitGearWarnings`. Never imports `unitUtils.ts` |
 | `modelTypes.ts` | Which model groups are one model type, its kind and its base member |
 | `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what is over a limit (model, per-group wargear, and unit-level gear) |
@@ -77,7 +77,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 ## Data flow
 
 - **Catalogue:** `factions-v3/<slug>.json` -> `loadRoster(roster, edition)` -> `useFactionUnits(edition, faction, subFaction)`. The faction file importer and generic units are the edition's own (`../editions/`). `loadRoster` returns a new array each call but shares the unit objects, so never mutate them. It rejects when a faction file fails to load, and a retry then works; the hook turns that into generic units only.
-- **Adding a unit:** `createArmyUnit` starts at the minimum size, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
+- **Adding a unit:** `createArmyUnit` starts at the minimum size with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
 - **In memory:** `OpenForgeApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
 - **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`) -> compare and warn.

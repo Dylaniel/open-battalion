@@ -45,6 +45,7 @@ export const fixtureUnit = (): Unit => ({
       maxQuantity: 10,
       equippedWargear: ['test-gun'],
       wargearNames: { 'test-gun': 'Test gun' },
+      equippedCounts: { 'test-gun': 2 },
       availableOptions: [
         {
           id: 'gun-big-gun',
@@ -70,7 +71,16 @@ export const fixtureUnit = (): Unit => ({
           ],
         },
       ],
-      wargearGroups: [{ id: 'gun', name: 'Gun', min: 0, max: 1, defaultOptionIds: [] }],
+      wargearGroups: [
+        {
+          id: 'gun',
+          name: 'Gun',
+          min: 0,
+          max: 1,
+          defaultOptionIds: [],
+          startOptionIds: ['gun-big-gun'],
+        },
+      ],
       weaponStep: { groupIds: ['gun'], free: 2, points: 5 },
     },
   },

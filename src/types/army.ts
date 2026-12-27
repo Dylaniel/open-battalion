@@ -211,6 +211,12 @@ export interface WargearChoiceGroup {
   choiceKind?: 'gear' | 'keyword';
   /** Parent option id in the same ModelGroup when this group is nested inside a bundle option (task 21.23). */
   parentOptionId?: string;
+  /**
+   * Options a new model starts with, one copy each, as ordinary stored picks the user can take off
+   * (task 21.24, `startingWargear`). Such a group has no `defaultOptionIds` and no `replaces`, and
+   * the item is not in `equippedWargear`.
+   */
+  startOptionIds?: string[];
 }
 
 /**
@@ -228,6 +234,7 @@ export interface ModelGroup {
   equippedWargear: string[]; // Selected loadout IDs for this group; [] valid, never omit
   wargearGroups?: WargearChoiceGroup[]; // Choice slots behind availableOptions; omitted when there are none
   wargearNames?: Record<string, string>; // equippedWargear id -> display name; omitted when nothing is equipped
+  equippedCounts?: Record<string, number>; // Copies per model of an equippedWargear id, only where 2 or more (task 21.24)
   limitModifiers?: LimitModifier[]; // Modifiers of `minQuantity` / `maxQuantity` (field min / max), e.g. one more special weapon at 10 models; omitted when none
   /**
    * The model type this group belongs to (task 8.02). BSData builds one ModelGroup per loadout
