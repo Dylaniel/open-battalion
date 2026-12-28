@@ -43,7 +43,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `wargearSelection.ts` | The per-group engine: stored picks, derived defaults (which give way to a lowered cap), starting picks (`startingWargear`), `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` (every click takes off the picks over a cap it lowered), warnings, and `dropImpossiblePicks` ([Crucible]: the same after any click, naming what went) |
 | `unitGear.ts` | The unit-level gear and keyword choice engine (task 21.22): `effectiveUnitWargear`, `stripRedundantUnitDefaults`, `changeUnitWargear`, `buildUnitGearView`, `collectUnitGearFindings`, `formatUnitGearWarning`, `getUnitGearWarnings`. Never imports `unitUtils.ts` |
 | `modelTypes.ts` | Which model groups are one model type, its kind and its base member |
-| `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what is over a limit (model, per-group wargear, and unit-level gear) |
+| `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what breaks a limit (model, per-group wargear, and unit-level gear), a required model that is missing included |
 | `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` |
 | `unitTypeWargear.ts` | The same over an army unit, plus unit-level gear (`getUnitGearView`, `applyUnitGearChange`). The screen calls this one |
 | `typeWarnings.ts`, `typeLabels.ts`, `typeReasons.ts` | The screen's warnings, type names and disabled-button reasons |

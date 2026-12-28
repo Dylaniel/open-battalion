@@ -53,7 +53,7 @@ Named models that share a statline are split into one type each by `MODEL_TYPE_O
 
 Each `ModelGroup` carries its default loadout and its choices. The parser keys on BSData selection entries, never on item names (except the rows of `scripts/bsdata/crucibleTable.ts`).
 
-- `equippedWargear`: the default loadout as bare slugs (`storm-bolter`). `wargearNames` maps each id to its display name (`"storm-bolter": "Storm bolter"`). A weapon carried twice (Chimera hull and turret) appears once here; its slots are separate groups. `wargearNames` is omitted when nothing is equipped. `equippedCounts` (id to number, only where 2 or more, omitted otherwise) is how many copies of an equipped id each model carries; the item counts, the group's loadout names and paid pricing read it.
+- `equippedWargear`: the default loadout as bare slugs (`storm-bolter`). `wargearNames` maps each id to its display name (`"storm-bolter": "Storm bolter"`). A weapon carried twice (Chimera hull and turret) appears once here; its slots are separate groups. `wargearNames` is omitted when nothing is equipped. `equippedCounts` (id to number, only where 2 or more, omitted otherwise) is how many copies of an equipped id each model carries (a count, because the data checks read a repeated id as a fault); the item counts, the group's loadout names and paid pricing read it.
 - `wargearGroups`: one `WargearChoiceGroup` per BSData slot: `id` (unique within the model group), `name` (the BSData group name), `min` / `max` selections per model (`max: null` = no cap) and `defaultOptionIds`. Omitted when the model has no options.
 - `availableOptions[]`: `name` is the display name, `groupId` points into `wargearGroups`.
 - **Group kinds** (read them from the data; there is no kind field):
