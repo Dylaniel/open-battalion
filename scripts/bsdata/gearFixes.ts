@@ -1,8 +1,10 @@
 /**
  * Hand fixes to a datasheet's gear where BSData differs from print and no parser rule can tell
- * (task 21.24). Keyed by the datasheet's BSData id; each entry says why. Every id and name below
- * must still be found where the fix uses it, or the parse fails (`applyGearPatches`,
- * `unusedGearFixes`).
+ * (task 21.24). Keyed by the datasheet's BSData id; each entry says why. The parse fails when an
+ * entry is never used: `unusedGearFixes` lists each datasheet id, patch, carried model id, optional
+ * and locked id, rename and notOffered id that the run did not reach (each use marks its entry as
+ * it applies it). Not checked: the item names in `carried`, which are added as gear exactly as
+ * written, so a misspelt name is not reported; and a rename's new name.
  *
  * `patches` change the datasheet's own BSData nodes before anything reads them; a shared node is
  * changed for that datasheet only. The other fields are read by `buildWargear` and `buildUnit`.
