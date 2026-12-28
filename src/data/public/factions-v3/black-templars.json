@@ -4544,11 +4544,13 @@
         "availableOptions": [],
         "equippedWargear": [
           "bolt-pistol",
-          "astartes-chainsword"
+          "astartes-chainsword",
+          "close-combat-weapon"
         ],
         "wargearNames": {
           "bolt-pistol": "Bolt pistol",
-          "astartes-chainsword": "Astartes Chainsword"
+          "astartes-chainsword": "Astartes Chainsword",
+          "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "initiate",
         "typeName": "Initiate"
@@ -4570,11 +4572,13 @@
         "availableOptions": [],
         "equippedWargear": [
           "bolt-pistol",
-          "boltgun"
+          "boltgun",
+          "close-combat-weapon"
         ],
         "wargearNames": {
           "bolt-pistol": "Bolt pistol",
-          "boltgun": "Boltgun"
+          "boltgun": "Boltgun",
+          "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "initiate",
         "typeName": "Initiate"
@@ -4740,7 +4744,8 @@
           }
         ],
         "equippedWargear": [
-          "bolt-pistol"
+          "bolt-pistol",
+          "close-combat-weapon"
         ],
         "wargearGroups": [
           {
@@ -4752,7 +4757,8 @@
           }
         ],
         "wargearNames": {
-          "bolt-pistol": "Bolt pistol"
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "initiate",
         "typeName": "Initiate"
@@ -4818,7 +4824,8 @@
           }
         ],
         "equippedWargear": [
-          "bolt-pistol"
+          "bolt-pistol",
+          "close-combat-weapon"
         ],
         "wargearGroups": [
           {
@@ -4830,7 +4837,8 @@
           }
         ],
         "wargearNames": {
-          "bolt-pistol": "Bolt pistol"
+          "bolt-pistol": "Bolt pistol",
+          "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "initiate",
         "typeName": "Initiate"
@@ -8343,6 +8351,9 @@
           "tempest-bolter": "Tempest Bolter",
           "twin-heavy-onslaught-gatling-cannon": "Twin Heavy Onslaught Gatling Cannon"
         },
+        "equippedCounts": {
+          "tempest-bolter": 2
+        },
         "typeId": "gladiator-reaper",
         "typeName": "Gladiator Reaper"
       }
@@ -8524,6 +8535,9 @@
           "armoured-hull": "Armoured Hull",
           "twin-las-talon": "Twin Las-talon",
           "multi-melta": "Multi-melta"
+        },
+        "equippedCounts": {
+          "multi-melta": 2
         },
         "typeId": "gladiator-valiant",
         "typeName": "Gladiator Valiant"
@@ -9159,6 +9173,9 @@
           "armoured-tracks": "Armoured Tracks",
           "hurricane-bolter": "Hurricane Bolter",
           "twin-assault-cannon": "Twin assault cannon"
+        },
+        "equippedCounts": {
+          "hurricane-bolter": 2
         },
         "typeId": "land-raider-crusader",
         "typeName": "Land Raider Crusader"

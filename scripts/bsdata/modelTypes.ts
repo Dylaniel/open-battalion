@@ -64,12 +64,15 @@ export interface ModelType {
  * `together`: each list's groups become one type (the types holding them merge; the merged type
  * is named like the earliest of them). `apart`: no two groups of a list may share a type (the
  * first of a clashing pair in data order stays, each other one is split into its own type).
- * Applied after the rule, `together` first. An id the unit doesn't have throws, so a stale entry
- * fails the parse instead of being ignored; so does a pair listed in both.
+ * `isolate`: each listed group is split into a type of its own, and the others stay together.
+ * Applied after the rule, `together` first, `isolate` last. An id the unit doesn't have throws, so a stale entry
+ * fails the parse instead of being ignored; so does a pair listed in both `together` and `apart`,
+ * or an `isolate` id that `together` lists.
  */
 export interface ModelTypeOverride {
   together?: string[][];
   apart?: string[][];
+  isolate?: string[];
 }
 
 /**
@@ -84,6 +87,12 @@ export interface ModelTypeOverride {
  * Don't add them.
  */
 export const MODEL_TYPE_OVERRIDES: Readonly<Record<string, ModelTypeOverride>> = {
+  // Brôkhyr Iron-master: each of the three E-COGs carries its own gear (task 21.24).
+  '8f33-5601-3707-78f4': { apart: [['e-cog', 'e-cog-2', 'e-cog-3']] },
+  // Imperial Navy Breachers: these two Armsmen have their own gear and options (task 21.24).
+  '24d5-9987-4d2-b42b': { isolate: ['navis-armsman-w-heavy-shotgun', 'navis-armsman-w-special-weapon'] },
+  // Grot Tanks [Legends]: the two-weapon tank needs its own count and weapon picks (task 21.24).
+  '6cc1-586e-5d7c-9a34': { isolate: ['grot-tank-w-additional-weapon'] },
   // Sanctifiers (Adepta Sororitas): the two Missionaries are armed differently and only one has swaps.
   'eade-6ec7-7236-bfdb': { apart: [['missionary-w-plasma-gun', 'missionary-w-flamer']] },
   // Sanctifiers (Agents of the Imperium): the same two Missionaries on its own datasheet.
@@ -342,6 +351,12 @@ const applyOverride = (
     }
   }
 
+  const isolate = (override.isolate === undefined ? [] : override.isolate).map((id) => indexOfGroup(datasheetId, groups, id));
+  const joined = isolate.find((i) => together.some((t) => t.indexOf(i) !== -1));
+  if (joined !== undefined) {
+    throw new Error('modelTypes override for ' + datasheetId + ' lists "' + groups[joined].id + '" both together and isolate');
+  }
+
   const typeOf = (i: number): WorkType => types.find((t) => t.members.indexOf(i) !== -1) as WorkType;
   for (const list of together) {
     const holders = Array.from(new Set(list.map(typeOf))).sort((x, y) => Math.min.apply(null, x.members) - Math.min.apply(null, y.members));
@@ -361,6 +376,12 @@ const applyOverride = (
       holder.members = holder.members.filter((m) => m !== i);
       types.push({ profileKey: holder.profileKey, name: ownName(i), members: [i] });
     });
+  }
+  for (const i of isolate) {
+    const holder = typeOf(i);
+    if (holder.members.length === 1) continue;
+    holder.members = holder.members.filter((m) => m !== i);
+    types.push({ profileKey: holder.profileKey, name: ownName(i), members: [i] });
   }
   return types;
 };

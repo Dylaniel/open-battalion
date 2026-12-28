@@ -115,8 +115,9 @@ export const resolve = (index: SourceIndex, targetId: string | undefined): XmlNo
 
 /**
  * Yields every selectionEntry / selectionEntryGroup reachable beneath `root`,
- * following `entryLink`s through the global index. Stops at META_SUBTREES and at
- * `maxDepth` so Crusade bookkeeping and weapon-modification hooks stay out.
+ * following `entryLink`s through the global index, and the entries and groups written on a
+ * link itself. Stops at META_SUBTREES and at `maxDepth` so Crusade bookkeeping and
+ * weapon-modification hooks stay out.
  */
 export const walkSubtree = (
   index: SourceIndex,
@@ -137,7 +138,11 @@ export const walkSubtree = (
       seen.add(id);
     }
     visit(node, depth);
+    expand(node, depth);
+  };
 
+  /** Steps into what a node holds; a link's own content sits as deep as its target's. */
+  const expand = (node: XmlNode, depth: number): void => {
     const children = listOf(node, 'selectionEntries', 'selectionEntry')
       .concat(listOf(node, 'selectionEntryGroups', 'selectionEntryGroup'))
       .concat(listOf(node, 'sharedSelectionEntries', 'selectionEntry'));
@@ -153,6 +158,7 @@ export const walkSubtree = (
         continue;
       }
       step(target, depth + 1);
+      if (depth + 1 <= maxDepth) expand(links[i], depth + 1);
     }
   };
 
@@ -197,6 +203,8 @@ export interface RunDiagnostics {
   startingLoadouts: Map<StartingLoadout, string[]>;
   /** Ids of the datasheets parsed into a unit, to catch a model type override that matches none. */
   datasheetIds: Set<string>;
+  /** Datasheets and ids of `gearFixes.ts` the run has applied. */
+  gearFixes: Set<string>;
   /** Ids of the listed model entries a datasheet held and was built without (`excludedModels.ts`). */
   excludedModels: Set<string>;
   /** Ids of the listed `upgrade` datasheets a catalogue reached (`datasheets.ts`). */
@@ -278,6 +286,7 @@ export const newDiagnostics = (): RunDiagnostics => ({
   carriedItemDefaults: [],
   startingLoadouts: new Map<StartingLoadout, string[]>(),
   datasheetIds: new Set<string>(),
+  gearFixes: new Set<string>(),
   excludedModels: new Set<string>(),
   upgradeDatasheets: new Set<string>(),
   directOptions: new Set<string>(),

@@ -13,30 +13,31 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/common.ts` | Side-effect-free parser helpers: XML plumbing (`attr`, `listOf`), `slug`, `uniqueId`, index types and `resolve`, `walkSubtree`, `RunDiagnostics`, `selectionBounds`. |
 | `bsdata/datasheets.ts` | Which entries are datasheets (`discoverDatasheets`), `DATASHEET_LIBRARIES`, `UPGRADE_DATASHEETS`, `IN_PLAY_ONLY_DATASHEETS`, `roleFor`, `datasheetPointsOf`. Pure; testable. |
 | `bsdata/corrections.ts` | Fixes BSData errors in weapons, statlines, ability names/texts, and constraints from `src/data/stat-corrections.json` (private data repo). Testable. |
-| `bsdata/excludedModels.ts` | `EXCLUDED_MODEL_ENTRIES`: model entries BSData puts in a datasheet that are no model of the unit in print. Pure; importable by tests. |
-| `bsdata/modelGroupLinks.ts` | `MODEL_GROUP_LINKS`, `DIRECT_OPTION_ENTRIES`, `UNIT_WEAPON_OPTIONS`, `ADDED_GROUP_OPTIONS`, `OPTION_NAME_OVERRIDES`, and `attachSharedUnitCaps`. Pure; importable by tests. |
+| `bsdata/excludedModels.ts` | `EXCLUDED_MODEL_ENTRIES`: model entries BSData puts in a datasheet that are no model of the unit in print. Pure; testable. |
+| `bsdata/modelGroupLinks.ts` | `MODEL_GROUP_LINKS`, `DIRECT_OPTION_ENTRIES`, `UNIT_WEAPON_OPTIONS`, `ADDED_GROUP_OPTIONS`, `OPTION_NAME_OVERRIDES`, and `attachSharedUnitCaps`. Pure; testable. |
 | `bsdata/crucible.ts` | `applyCrucible`: a [Crucible] character's god, specialism, ability and weapon choice groups with their limits, and the split of Tri-lobe Vectors into one model group per model (task 20.10). Importable by tests. |
-| `bsdata/crucibleUnit.ts` | `finishCrucible`: effects, prices, weapon step, army limit, the unit's own abilities and weapons, the save in the statline. Pure; importable by tests. |
+| `bsdata/crucibleUnit.ts` | `finishCrucible`: effects, prices, weapon step, army limit, the unit's own abilities and weapons, the save in the statline. Pure; testable. |
 | `bsdata/crucibleEffects.ts` | What one pick changes: characteristics, abilities, keywords; an unread form throws. Pure. |
 | `bsdata/crucibleState.ts` | BSData's conditions judged with given picks held. Pure. |
 | `bsdata/cruciblePrices.ts` | A pick's price, `wargearPoints` under item keys, and the price of further weapons. Pure. |
 | `bsdata/crucibleProfiles.ts` | A weapon profile as it reads with no pick held. Pure. |
-| `bsdata/crucibleRead.ts` | For `crucible.ts`: reads a datasheet's picks and judges BSData's `hidden` and keyword conditions on them; an unread form throws. Pure; importable by tests. |
+| `bsdata/crucibleRead.ts` | For `crucible.ts`: reads a datasheet's picks and judges BSData's `hidden` and keyword conditions on them; an unread form throws. Pure; testable. |
 | `bsdata/crucibleLimits.ts` | For `crucible.ts`: one model's group bounds, copies and `limitModifiers`. Pure. |
 | `bsdata/crucibleExpress.ts` | For `crucible.ts`: writes "holds in these states" as a `LimitWhen` over the held picks. Pure. |
 | `bsdata/crucibleTable.ts` | What print says about those picks that BSData doesn't: limits, shared limits, only-with rules, added picks and names, and what print's card has of abilities and keywords, by BSData id and by name. An unused row fails the run. |
-| `bsdata/crucibleChapters.ts` | `chapterCopies`: the chapter files' own copies of the Space Marines [Crucible] characters. Pure; importable by tests. |
+| `bsdata/crucibleChapters.ts` | `chapterCopies`: the chapter files' own copies of the Space Marines [Crucible] characters. Pure; testable. |
 | `bsdata/crucibleFixture.ts` | The made-up character the [Crucible] tests build; only tests import it. |
-| `bsdata/wrapperNames.ts` | The wrapper group names each datasheet reaches, for `validate.ts`'s check that none became an option. Pure; importable by tests. |
-| `bsdata/modelEntries.ts` | Model entries, bounds & tiers: `collectModelEntries`, `collectSquadLayout`, `bindSquadTree`, `isValidSquadTotal`, `modelGroupBounds`, `computeSquadBounds`, `attachBranchGroupCaps`, `readCostModifiers`, `costAtTotal`, `compositionFor`, `buildPointTiers`. Pure; importable by tests. |
-| `bsdata/abilities.ts` | `collectAbilities`: a unit's `abilities`, its own and nothing else. Pure; importable by tests. |
-| `bsdata/hidden.ts` | Whether a BSData node can be visible for a datasheet with no detachment chosen (`hidden` modifiers, three-valued). Pure; importable by tests. |
-| `bsdata/weapons.ts` | `collectWeapons`: a unit's `weapons`, from the ranged and melee profiles anywhere beneath the datasheet (and an entry a [Crucible] pick is taken from), both when one name has each. Pure; importable by tests. |
+| `bsdata/wrapperNames.ts` | The wrapper group names each datasheet reaches, for `validate.ts`'s check that none became an option. Pure; testable. |
+| `bsdata/modelEntries.ts` | Model entries, bounds & tiers: `collectModelEntries`, `collectSquadLayout`, `bindSquadTree`, `isValidSquadTotal`, `modelGroupBounds`, `computeSquadBounds`, `attachBranchGroupCaps`, `readCostModifiers`, `costAtTotal`, `compositionFor`, `buildPointTiers`. Pure; testable. |
+| `bsdata/abilities.ts` | `collectAbilities`: a unit's `abilities`, its own and nothing else. Pure; testable. |
+| `bsdata/hidden.ts` | Whether a BSData node can be visible for a datasheet with no detachment chosen (`hidden` modifiers, three-valued). Pure; testable. |
+| `bsdata/weapons.ts` | `collectWeapons`: a unit's `weapons`, from the ranged and melee profiles anywhere beneath the datasheet (and an entry a [Crucible] pick is taken from), both when one name has each. Pure; testable. |
 | `bsdata/wargear.ts` | `buildWargear`, `buildUnitWargear` and what they need (`wargearGroupsOf`, `classifyContainerEntry`, defaults, per-N limits). Also returns the BSData source nodes of every group and option they emit (`sources`). Importable by tests. |
-| `bsdata/startingLoadouts.ts` | What a model starts with where BSData names no usable default (task 16.10): the `STARTING_LOADOUTS` table of BSData ids, and its matching. Pure; importable by tests. |
+| `bsdata/startingLoadouts.ts` | What a model starts with where BSData's default is unusable or not print's (16.10, 21.24): `STARTING_LOADOUTS`. Pure; testable. |
+| `bsdata/gearFixes.ts` | Hand fixes to gear by datasheet id (21.24): `GEAR_FIXES`, and how it is applied. Pure; testable. |
 | `bsdata/limits.ts` | Limit modifiers (task 6.9c): `bakeStaticBounds` (as a group is built), `attachLimits` (once every model group exists) and `modelBoundsAt` (by `src/utils/wargearLimits.ts`). Testable. |
-| `bsdata/modelTypes.ts` | Model types (task 8.02): `assignModelTypes` decides which of a unit's loadout ModelGroups are one model type (same Unit profile and same model name once the loadout tail is removed; loadout-named entries; R2), and the `MODEL_TYPE_OVERRIDES` table (named models with their own loadouts) forces groups together or apart by datasheet id. Pure; importable by tests. |
-| `bsdata/validate.ts` | `validateUnit`: the per-unit checks behind the run report and `--validate`: the unit schema, then what a schema can't express (ids matching keys, min not above max, points, tiers within model limits, what a [Crucible] pick, price or step names, and what `startOptionIds` and `equippedCounts` name). Pure; importable by tests. |
+| `bsdata/modelTypes.ts` | Model types (task 8.02): `assignModelTypes` decides which of a unit's loadout ModelGroups are one model type (same Unit profile and same model name once the loadout tail is removed; loadout-named entries; R2), and the `MODEL_TYPE_OVERRIDES` table (named models with their own loadouts) forces groups together or apart by datasheet id. Pure; testable. |
+| `bsdata/validate.ts` | `validateUnit`: the per-unit checks behind the run report and `--validate`: the unit schema, then what a schema can't express (ids matching keys, min not above max, points, tiers within model limits, what a [Crucible] pick, price or step names, and what `startOptionIds` and `equippedCounts` name). Pure; testable. |
 | `bsdata/publicExport.ts` | Pure deterministic exporter (`toPublicUnit`, `buildPublicExport`, `serializePublic`): strips ability/bonus text and `invulnerableSaveCondition` after computing `phase` tags, then checks schema, `findProse`, and round-trip. |
 | `bsdata/schema.ts` | Compiles `src/data/unit.schema.json` with `ajv` (scripts/tests only) and caps errors at `MAX_SCHEMA_ERRORS`. `schemaFixture.ts` is the small valid unit; `schemaDrift.test.ts` pins the schema to `src/types/army.ts`. |
 | `parse-11e.ts` | Entry point of the 11th-edition parser: a thin CLI over `ed11/run.ts`. |

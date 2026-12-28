@@ -14,7 +14,7 @@ import {
   ownEntry,
 } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
-import { defaultCopies } from './wargearSelection';
+import { canRaiseMax, defaultCopies } from './wargearSelection';
 import type {
   WargearAction,
   WargearCounts,
@@ -62,7 +62,7 @@ const defaultsPerUnit = (
 
 const isFilledByUnitDefaults = (group: WargearChoiceGroup, options: WargearOption[]): boolean => {
   if (group.defaultOptionIds.length === 0 || group.perModels !== undefined) return false;
-  if ((group.limitModifiers ?? []).some((m) => m.field === 'max')) return false;
+  if (canRaiseMax(group)) return false;
   let held = 0;
   defaultsPerUnit(group, options).forEach((n) => (held += n));
   return group.max === held;

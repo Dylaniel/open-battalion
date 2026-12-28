@@ -7795,8 +7795,8 @@
       {
         "composition": {
           "voidreaver-with-heavy-weapon": 0,
-          "voidreaver-with-shuriken-rifle": 4,
-          "voidreaver-with-sword-and-pistol": 0,
+          "voidreaver-with-shuriken-rifle": 0,
+          "voidreaver-with-sword-and-pistol": 4,
           "voidreaver-with-blaster": 0,
           "voidreaver-with-shredder": 0,
           "voidreaver-felarch": 1
@@ -7806,8 +7806,8 @@
       {
         "composition": {
           "voidreaver-with-heavy-weapon": 0,
-          "voidreaver-with-shuriken-rifle": 9,
-          "voidreaver-with-sword-and-pistol": 0,
+          "voidreaver-with-shuriken-rifle": 0,
+          "voidreaver-with-sword-and-pistol": 9,
           "voidreaver-with-blaster": 0,
           "voidreaver-with-shredder": 0,
           "voidreaver-felarch": 1
@@ -11747,7 +11747,7 @@
           "pulse-laser",
           "wraithbone-hull",
           "twin-shuriken-catapult",
-          "shuriken-cannon"
+          "scatter-laser"
         ],
         "wargearGroups": [
           {
@@ -11768,10 +11768,10 @@
             "min": 1,
             "max": 1,
             "defaultOptionIds": [
-              "heavy-weapons-shuriken-cannon"
+              "heavy-weapons-scatter-laser"
             ],
             "replaces": [
-              "shuriken-cannon"
+              "scatter-laser"
             ]
           }
         ],
@@ -11779,7 +11779,7 @@
           "pulse-laser": "Pulse Laser",
           "wraithbone-hull": "Wraithbone hull",
           "twin-shuriken-catapult": "Twin Shuriken Catapult",
-          "shuriken-cannon": "Shuriken Cannon"
+          "scatter-laser": "Scatter Laser"
         },
         "typeId": "falcon",
         "typeName": "Falcon"
@@ -15688,10 +15688,15 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "heavy-d-scythe"
+          "heavy-d-scythe",
+          "wraithbone-hull"
         ],
         "wargearNames": {
-          "heavy-d-scythe": "Heavy D-Scythe"
+          "heavy-d-scythe": "Heavy D-Scythe",
+          "wraithbone-hull": "Wraithbone Hull"
+        },
+        "equippedCounts": {
+          "heavy-d-scythe": 2
         },
         "typeId": "hemlock-wraithfighter",
         "typeName": "Hemlock Wraithfighter"
@@ -15888,7 +15893,8 @@
           }
         ],
         "equippedWargear": [
-          "hornet-pulse-laser"
+          "hornet-pulse-laser",
+          "wraithbone-hull"
         ],
         "wargearGroups": [
           {
@@ -15905,7 +15911,8 @@
           }
         ],
         "wargearNames": {
-          "hornet-pulse-laser": "Hornet Pulse Laser"
+          "hornet-pulse-laser": "Hornet Pulse Laser",
+          "wraithbone-hull": "Wraithbone Hull"
         },
         "typeId": "hornet-legends",
         "typeName": "Hornet [Legends]"
@@ -23300,6 +23307,9 @@
           "shuriken-cannon": "Shuriken Cannon",
           "close-combat-weapon": "Close Combat Weapon"
         },
+        "equippedCounts": {
+          "shuriken-cannon": 2
+        },
         "typeId": "starweaver",
         "typeName": "Starweaver"
       }
@@ -25326,7 +25336,7 @@
           }
         ],
         "equippedWargear": [
-          "harlequins-special-weapon",
+          "troupe-masters-blade",
           "shuriken-pistol"
         ],
         "wargearGroups": [
@@ -25336,10 +25346,10 @@
             "min": 1,
             "max": 1,
             "defaultOptionIds": [
-              "melee-weapon-harlequins-special-weapon"
+              "melee-weapon-troupe-masters-blade"
             ],
             "replaces": [
-              "harlequins-special-weapon"
+              "troupe-masters-blade"
             ]
           },
           {
@@ -25356,7 +25366,7 @@
           }
         ],
         "wargearNames": {
-          "harlequins-special-weapon": "Harlequin's Special Weapon",
+          "troupe-masters-blade": "Troupe Master's Blade",
           "shuriken-pistol": "Shuriken Pistol"
         },
         "typeId": "troupe-master",
@@ -25477,6 +25487,9 @@
           "twin-vampire-pulsar": "Twin Vampire Pulsar",
           "wraithbone-hull": "Wraithbone hull"
         },
+        "equippedCounts": {
+          "twin-pulse-laser": 2
+        },
         "typeId": "vampire-hunter-legends",
         "typeName": "Vampire Hunter [Legends]"
       }
@@ -25579,6 +25592,9 @@
           "scatter-laser": "Scatter Laser",
           "twin-pulse-laser": "Twin Pulse Laser",
           "wraithbone-hull": "Wraithbone hull"
+        },
+        "equippedCounts": {
+          "twin-pulse-laser": 2
         },
         "typeId": "vampire-raider-legends",
         "typeName": "Vampire Raider [Legends]"
@@ -25847,6 +25863,9 @@
           "shuriken-cannon": "Shuriken Cannon",
           "close-combat-weapon": "Close Combat Weapon",
           "voidweaver-haywire-cannon": "Voidweaver Haywire Cannon"
+        },
+        "equippedCounts": {
+          "shuriken-cannon": 2
         },
         "typeId": "voidweaver",
         "typeName": "Voidweaver"
@@ -27782,84 +27801,63 @@
           {
             "id": "heavy-weapons-legends-aeldari-missile-launcher",
             "description": "Heavy Weapons [Legends]: Aeldari missile launcher",
-            "exclusiveWith": [
-              "heavy-weapons-legends-bright-lance",
-              "heavy-weapons-legends-scatter-laser",
-              "heavy-weapons-legends-starcannon",
-              "heavy-weapons-legends-shuriken-cannon"
-            ],
+            "exclusiveWith": [],
             "name": "Aeldari missile launcher",
             "groupId": "heavy-weapons-legends"
           },
           {
             "id": "heavy-weapons-legends-bright-lance",
             "description": "Heavy Weapons [Legends]: Bright Lance",
-            "exclusiveWith": [
-              "heavy-weapons-legends-aeldari-missile-launcher",
-              "heavy-weapons-legends-scatter-laser",
-              "heavy-weapons-legends-starcannon",
-              "heavy-weapons-legends-shuriken-cannon"
-            ],
+            "exclusiveWith": [],
             "name": "Bright Lance",
             "groupId": "heavy-weapons-legends"
           },
           {
             "id": "heavy-weapons-legends-scatter-laser",
             "description": "Heavy Weapons [Legends]: Scatter Laser",
-            "exclusiveWith": [
-              "heavy-weapons-legends-aeldari-missile-launcher",
-              "heavy-weapons-legends-bright-lance",
-              "heavy-weapons-legends-starcannon",
-              "heavy-weapons-legends-shuriken-cannon"
-            ],
+            "exclusiveWith": [],
             "name": "Scatter Laser",
             "groupId": "heavy-weapons-legends"
           },
           {
             "id": "heavy-weapons-legends-starcannon",
             "description": "Heavy Weapons [Legends]: Starcannon",
-            "exclusiveWith": [
-              "heavy-weapons-legends-aeldari-missile-launcher",
-              "heavy-weapons-legends-bright-lance",
-              "heavy-weapons-legends-scatter-laser",
-              "heavy-weapons-legends-shuriken-cannon"
-            ],
+            "exclusiveWith": [],
             "name": "Starcannon",
             "groupId": "heavy-weapons-legends"
           },
           {
             "id": "heavy-weapons-legends-shuriken-cannon",
             "description": "Heavy Weapons [Legends]: Shuriken Cannon",
-            "exclusiveWith": [
-              "heavy-weapons-legends-aeldari-missile-launcher",
-              "heavy-weapons-legends-bright-lance",
-              "heavy-weapons-legends-scatter-laser",
-              "heavy-weapons-legends-starcannon"
-            ],
+            "exclusiveWith": [],
             "name": "Shuriken Cannon",
             "groupId": "heavy-weapons-legends"
           }
         ],
         "equippedWargear": [
           "wasp-feet",
+          "scatter-laser",
           "shuriken-cannon"
         ],
         "wargearGroups": [
           {
             "id": "heavy-weapons-legends",
             "name": "Heavy Weapons [Legends]",
-            "min": 1,
-            "max": 1,
+            "min": 2,
+            "max": 2,
             "defaultOptionIds": [
+              "heavy-weapons-legends-scatter-laser",
               "heavy-weapons-legends-shuriken-cannon"
             ],
             "replaces": [
+              "scatter-laser",
               "shuriken-cannon"
             ]
           }
         ],
         "wargearNames": {
           "wasp-feet": "Wasp feet",
+          "scatter-laser": "Scatter Laser",
           "shuriken-cannon": "Shuriken Cannon"
         },
         "typeId": "wasp-assault-walker-legends",
@@ -29625,27 +29623,20 @@
         ],
         "equippedWargear": [
           "destructor",
-          "ghostspear",
-          "wraithseer-d-cannon"
+          "ghostspear"
         ],
         "wargearGroups": [
           {
             "id": "weapon-option",
             "name": "Weapon Option",
-            "min": 1,
+            "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "weapon-option-wraithseer-d-cannon"
-            ],
-            "replaces": [
-              "wraithseer-d-cannon"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "destructor": "Destructor",
-          "ghostspear": "Ghostspear",
-          "wraithseer-d-cannon": "Wraithseer D-Cannon"
+          "ghostspear": "Ghostspear"
         },
         "typeId": "wraithseer-legends",
         "typeName": "Wraithseer [Legends]"
@@ -32224,8 +32215,7 @@
           }
         ],
         "equippedWargear": [
-          "succubus-weapons",
-          "splinter-pistol"
+          "succubus-weapons"
         ],
         "wargearGroups": [
           {
@@ -32233,17 +32223,11 @@
             "name": "Pistol Choice",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "pistol-choice-splinter-pistol"
-            ],
-            "replaces": [
-              "splinter-pistol"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
-          "succubus-weapons": "Succubus weapons",
-          "splinter-pistol": "Splinter Pistol"
+          "succubus-weapons": "Succubus weapons"
         },
         "typeId": "ynnari-succubus",
         "typeName": "Ynnari Succubus"

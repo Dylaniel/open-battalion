@@ -3847,7 +3847,8 @@
           }
         ],
         "equippedWargear": [
-          "storm-bolter"
+          "storm-bolter",
+          "master-crafted-power-weapon"
         ],
         "wargearGroups": [
           {
@@ -3856,10 +3857,12 @@
             "min": 1,
             "max": 2,
             "defaultOptionIds": [
-              "wargear-storm-bolter"
+              "wargear-storm-bolter",
+              "wargear-master-crafted-power-weapon"
             ],
             "replaces": [
-              "storm-bolter"
+              "storm-bolter",
+              "master-crafted-power-weapon"
             ],
             "limitModifiers": [
               {
@@ -3884,7 +3887,8 @@
           }
         ],
         "wargearNames": {
-          "storm-bolter": "Storm Bolter"
+          "storm-bolter": "Storm Bolter",
+          "master-crafted-power-weapon": "Master-crafted Power Weapon"
         },
         "typeId": "deathwing-strikemaster-legends",
         "typeName": "Deathwing Strikemaster [Legends]"
@@ -6800,12 +6804,10 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "arma-luminis",
           "fealty"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "arma-luminis": "Arma Luminis",
           "fealty": "Fealty"
         },
@@ -8427,6 +8429,9 @@
           "armoured-hull": "Armoured Hull",
           "hurricane-bolter": "Hurricane bolter",
           "rift-cannon": "Rift cannon"
+        },
+        "equippedCounts": {
+          "hurricane-bolter": 2
         },
         "typeId": "ravenwing-dark-talon",
         "typeName": "Ravenwing Dark Talon"

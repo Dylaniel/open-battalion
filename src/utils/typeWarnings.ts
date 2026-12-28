@@ -72,6 +72,12 @@ export const getTypeWarnings = (
       case 'modelsUnder':
         lines.push(`${where(f.groupId)}: ${f.count} models, below its minimum of ${f.limit}`);
         break;
+      case 'typeUnder': {
+        // Said of the unit, as `totalOver` is: no loadout group of the type is short of a model.
+        const name = types.find((type) => type.id === f.typeId)?.name ?? f.typeId;
+        lines.push(`Unit: ${f.count} ${name} models, below its minimum of ${f.limit}`);
+        break;
+      }
       case 'choose': {
         const found = typeOf(f.groupId);
         const group = found?.member.wargearGroups?.find((g) => g.id === f.choiceGroupId);

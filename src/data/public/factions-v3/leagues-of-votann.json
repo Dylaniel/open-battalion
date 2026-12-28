@@ -701,7 +701,7 @@
         "wargearNames": {
           "plasma-torch": "Plasma torch"
         },
-        "typeId": "e-cog",
+        "typeId": "e-cog-2",
         "typeName": "E-COG"
       },
       "e-cog-3": {
@@ -725,7 +725,7 @@
         "wargearNames": {
           "manipulator-arms": "Manipulator arms"
         },
-        "typeId": "e-cog",
+        "typeId": "e-cog-3",
         "typeName": "E-COG"
       },
       "ironkyn-assistant": {
@@ -1534,6 +1534,9 @@
           "plasma-picks": "Plasma picks",
           "autoch-pattern-bolt-pistol": "Autoch-pattern bolt pistol",
           "breacher-ordnance": "Breacher ordnance"
+        },
+        "equippedCounts": {
+          "autoch-pattern-bolt-pistol": 2
         },
         "typeId": "cthonian-earthshaker",
         "typeName": "Cthonian Earthshaker"
@@ -4130,10 +4133,14 @@
         "maxQuantity": 9,
         "availableOptions": [],
         "equippedWargear": [
-          "close-combat-weapon"
+          "close-combat-weapon",
+          "bolt-revolver",
+          "plasma-knife"
         ],
         "wargearNames": {
-          "close-combat-weapon": "Close combat weapon"
+          "close-combat-weapon": "Close combat weapon",
+          "bolt-revolver": "Bolt revolver",
+          "plasma-knife": "Plasma knife"
         },
         "limitModifiers": [
           {
@@ -5116,8 +5123,7 @@
         "equippedWargear": [
           "twin-magna-coil-autocannon",
           "magna-coil-autocannon",
-          "armoured-hull",
-          "smoke-launcher"
+          "armoured-hull"
         ],
         "wargearGroups": [
           {
@@ -5125,19 +5131,13 @@
             "name": "Smoke launcher",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "smoke-launcher"
-            ],
-            "replaces": [
-              "smoke-launcher"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "twin-magna-coil-autocannon": "Twin magna-coil autocannon",
           "magna-coil-autocannon": "Magna-coil autocannon",
-          "armoured-hull": "Armoured hull",
-          "smoke-launcher": "Smoke launcher"
+          "armoured-hull": "Armoured hull"
         },
         "typeId": "kapricus-carrier",
         "typeName": "Kapricus Carrier"
@@ -5276,7 +5276,6 @@
         "equippedWargear": [
           "twin-magna-coil-autocannon",
           "armoured-hull",
-          "smoke-launcher",
           "magna-rail-cannon"
         ],
         "wargearGroups": [
@@ -5285,12 +5284,7 @@
             "name": "Smoke launcher",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "smoke-launcher"
-            ],
-            "replaces": [
-              "smoke-launcher"
-            ]
+            "defaultOptionIds": []
           },
           {
             "id": "weapon",
@@ -5308,7 +5302,6 @@
         "wargearNames": {
           "twin-magna-coil-autocannon": "Twin magna-coil autocannon",
           "armoured-hull": "Armoured hull",
-          "smoke-launcher": "Smoke launcher",
           "magna-rail-cannon": "Magna-rail cannon "
         },
         "typeId": "kapricus-defender",

@@ -225,6 +225,10 @@
           "karacnos-mortar-battery": "Karacnos mortar battery",
           "twin-conversion-beam-cannon": "Twin conversion beam cannon"
         },
+        "equippedCounts": {
+          "asterius-volkite-culverin": 2,
+          "twin-conversion-beam-cannon": 2
+        },
         "typeId": "chaos-acastus-knight-asterius",
         "typeName": "Chaos Acastus Knight Asterius"
       }
@@ -431,6 +435,9 @@
           "twin-magna-lascannon": "Twin magna lascannon",
           "acastus-ironstorm-missile-pod": "Acastus ironstorm missile pod",
           "acastus-autocannon": "Acastus autocannon"
+        },
+        "equippedCounts": {
+          "twin-magna-lascannon": 2
         },
         "typeId": "chaos-acastus-knight-porphyrion",
         "typeName": "Chaos Acastus Knight Porphyrion"
@@ -6053,6 +6060,9 @@
           "2-gheiststrike-missile-launchers-and-1-twin-desecrator-cannon": "2 Gheiststrike missile launchers and 1 twin desecrator cannon",
           "brimstone-volcano-lance-and-ectoplasma-decimator": "Brimstone volcano lance and ectoplasma decimator"
         },
+        "equippedCounts": {
+          "twin-daemonbreath-meltagun": 2
+        },
         "typeId": "knight-tyrant",
         "typeName": "Knight Tyrant"
       }
@@ -9221,6 +9231,9 @@
           "armoured-feet": "Armoured feet",
           "war-dog-autocannon": "War Dog autocannon",
           "diabolus-heavy-stubber": "Diabolus heavy stubber"
+        },
+        "equippedCounts": {
+          "war-dog-autocannon": 2
         },
         "typeId": "war-dog-executioner",
         "typeName": "War Dog Executioner"

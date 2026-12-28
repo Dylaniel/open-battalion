@@ -5501,7 +5501,7 @@
         ],
         "equippedWargear": [
           "twin-icarus-ironhail-heavy-stubber",
-          "brutalis-fists-brutalis-bolt-rifles",
+          "blood-fists-blood-fist-bolt-rifles",
           "twin-heavy-bolter"
         ],
         "wargearGroups": [
@@ -5510,7 +5510,12 @@
             "name": "Melee Weapon Option",
             "min": 1,
             "max": 1,
-            "defaultOptionIds": []
+            "defaultOptionIds": [
+              "melee-weapon-option-blood-fists-blood-fist-bolt-rifles"
+            ],
+            "replaces": [
+              "blood-fists-blood-fist-bolt-rifles"
+            ]
           },
           {
             "id": "ranged-weapon-option",
@@ -5527,7 +5532,7 @@
         ],
         "wargearNames": {
           "twin-icarus-ironhail-heavy-stubber": "Twin Icarus ironhail heavy stubber",
-          "brutalis-fists-brutalis-bolt-rifles": "Brutalis Fists & Brutalis Bolt Rifles",
+          "blood-fists-blood-fist-bolt-rifles": "Blood Fists & Blood Fist Bolt Rifles",
           "twin-heavy-bolter": "Twin heavy bolter"
         },
         "typeId": "death-company-dreadnought",

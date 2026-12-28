@@ -104,6 +104,25 @@ export const getModelTypeKind = (unit: Unit, type: ModelType): ModelTypeKind => 
 };
 
 /**
+ * Whether the type is one model every priced size has, split over several loadout groups (a
+ * Sergeant): no group's minimum holds it, so the type's own minimum of 1 is what requires it
+ * (task 21.24). A saved army can be without it.
+ */
+export const isRequiredSplitModel = (unit: Unit, type: ModelType): boolean =>
+  type.members.length > 1 &&
+  type.members.every((m) => m.minQuantity === 0) &&
+  getModelTypeKind(unit, type) === 'oneModel';
+
+/**
+ * Whether a type is drawn by its one ModelGroup's choice groups (checkboxes) and not by items: one
+ * model, or an optional one, with a single loadout.
+ */
+export const isSingleModelType = (unit: Unit, type: ModelType): boolean => {
+  const kind = getModelTypeKind(unit, type);
+  return (kind === 'oneModel' || kind === 'optionalOne') && type.members.length === 1;
+};
+
+/**
  * A member with nothing it must be asked: no choice group that is required (`min` of 1 or more)
  * and has no default. A plain member can hold models without the user choosing anything.
  */

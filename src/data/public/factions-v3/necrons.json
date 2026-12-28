@@ -1140,6 +1140,9 @@
           "atomiser-beam": "Atomiser beam",
           "reanimators-claws": "Reanimator's claws"
         },
+        "equippedCounts": {
+          "atomiser-beam": 2
+        },
         "typeId": "canoptek-reanimator",
         "typeName": "Canoptek Reanimator"
       }
@@ -3033,6 +3036,9 @@
           "doomsday-cannon": "Doomsday cannon",
           "gauss-flayer-array": "Gauss flayer array"
         },
+        "equippedCounts": {
+          "gauss-flayer-array": 2
+        },
         "typeId": "doomsday-ark",
         "typeName": "Doomsday Ark"
       }
@@ -4742,6 +4748,9 @@
         "wargearNames": {
           "armoured-bulk": "Armoured bulk",
           "gauss-flayer-array": "Gauss flayer array"
+        },
+        "equippedCounts": {
+          "gauss-flayer-array": 2
         },
         "typeId": "ghost-ark",
         "typeName": "Ghost Ark"
@@ -6651,22 +6660,22 @@
     "pointTiers": [
       {
         "composition": {
-          "destroyer-w-enmitic-exterminator": 1,
-          "destroyer-w-gauss-destructor": 0
+          "destroyer-w-enmitic-exterminator": 0,
+          "destroyer-w-gauss-destructor": 1
         },
         "points": 55
       },
       {
         "composition": {
-          "destroyer-w-enmitic-exterminator": 2,
-          "destroyer-w-gauss-destructor": 0
+          "destroyer-w-enmitic-exterminator": 0,
+          "destroyer-w-gauss-destructor": 2
         },
         "points": 110
       },
       {
         "composition": {
-          "destroyer-w-enmitic-exterminator": 3,
-          "destroyer-w-gauss-destructor": 0
+          "destroyer-w-enmitic-exterminator": 0,
+          "destroyer-w-gauss-destructor": 3
         },
         "points": 165
       }
@@ -8150,6 +8159,9 @@
         "wargearNames": {
           "armoured-bulk": "Armoured bulk",
           "tesla-sphere": "Tesla sphere"
+        },
+        "equippedCounts": {
+          "tesla-sphere": 4
         },
         "typeId": "obelisk",
         "typeName": "Obelisk"
@@ -10883,6 +10895,9 @@
           "armoured-bulk": "Armoured bulk",
           "ctan-powers": "C'tan Powers",
           "tesla-sphere": "Tesla sphere"
+        },
+        "equippedCounts": {
+          "tesla-sphere": 4
         },
         "typeId": "tesseract-vault",
         "typeName": "Tesseract Vault"

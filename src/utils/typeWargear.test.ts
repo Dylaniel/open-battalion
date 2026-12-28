@@ -1905,6 +1905,17 @@ describe('two defaults of one group are traded with the item buttons', () => {
     expect(itemOf(unit, 'suit', 'left').canRemove).toBe(false);
   });
 
+  it('names the partner on the button', () => {
+    expect(itemOf(unit, 'suit', 'left').addEffects).toEqual([
+      { key: 'right', name: 'right', delta: -1 },
+    ]);
+    expect(itemOf(add(unit, 'suit', 'left'), 'suit', 'left').removeEffects).toEqual([
+      { key: 'right', name: 'right', delta: 1 },
+    ]);
+    // Another item's button says nothing of the defaults it takes the place of.
+    expect(itemOf(unit, 'suit', 'third').addEffects).toEqual([]);
+  });
+
   it('still lets a third weapon take the place of one of them', () => {
     const third = add(unit, 'suit', 'third');
     expect(counts(third, 'suit')).toEqual({ left: 1, right: 2, third: 1 });
@@ -1986,6 +1997,40 @@ describe('starting picks through the header counter', () => {
   });
 });
 
+/** A squad of one to two, and a model it may do without that has a gun of its own by default. */
+const optionalUnit = (): Unit =>
+  madeUp(
+    [
+      madeUpGroup('plain', 2, 3, {
+        typeId: 'squad',
+        typeName: 'Squad',
+        equippedWargear: ['rifle'],
+        wargearNames: { rifle: 'rifle' },
+      }),
+      madeUpGroup('special', 0, 1, {
+        typeId: 'squad',
+        typeName: 'Squad',
+        wargearGroups: [{ id: 'gun', name: 'Gun', min: 1, max: 1, defaultOptionIds: ['storm'] }],
+        availableOptions: [gear('gun', 'storm'), gear('gun', 'melta')],
+      }),
+    ],
+    [{ plain: 3 }]
+  );
+
+describe('the default of a model the unit may do without (made up)', () => {
+  it('moves a model in with "+" and back with "-"', () => {
+    const unit = createArmyUnit(optionalUnit());
+    expect(unit.composition).toEqual({ plain: 3, special: 0 });
+    const added = add(unit, 'squad', 'storm');
+    expect(added.composition).toEqual({ plain: 2, special: 1 });
+    expect(itemOf(added, 'squad', 'storm')).toMatchObject({ count: 1, canRemove: true });
+    expect(added.wargear).toBeUndefined();
+    const back = remove(added, 'squad', 'storm');
+    expect(back.composition).toEqual(unit.composition);
+    expect(back.wargear).toBeUndefined();
+  });
+});
+
 /** A one-model type and a squad whose gun comes twice per model. */
 const twinUnit = (prices?: Record<string, number>): Unit => ({
   ...madeUp(
@@ -2055,7 +2100,11 @@ describe.runIf(HAS_REAL_DATA)('buttons on real units', { timeout: 30_000 }, () =
     expect(weapons).toHaveLength(2);
     weapons.forEach((weapon, i) => {
       const partner = weapons[1 - i];
+      expect(weapon.addEffects).toEqual([{ key: partner.key, name: partner.name, delta: -1 }]);
       const traded = add(unit, typeId, weapon.key);
+      expect(itemOf(traded, typeId, weapon.key).removeEffects).toEqual([
+        { key: partner.key, name: partner.name, delta: 1 },
+      ]);
       expect(itemOf(traded, typeId, weapon.key).count).toBe(models + 1);
       expect(itemOf(traded, typeId, partner.key).count).toBe(models - 1);
       expect(getUnitTypeWarnings(traded)).toEqual([]);
@@ -2172,14 +2221,18 @@ const anyOf = (memberId: string): LimitWhen => ({
  * forced (`min`) by the squad's matching loadout and barred (`max` 0) by the other. The banner is
  * barred by the second loadout with no `min` rule, so it is an ordinary limit.
  */
-const matchingUnit = (): Unit => {
+const matchingUnit = (
+  rule: (own: string) => LimitModifier = (own) => ({
+    field: 'min',
+    op: 'set',
+    value: 1,
+    when: anyOf(own),
+  })
+): Unit => {
   const match = (id: string, name: string, own: string, other: string): WargearOption => ({
     ...gear('arm', id),
     name,
-    limitModifiers: [
-      { field: 'min', op: 'set', value: 1, when: anyOf(own) },
-      { field: 'max', op: 'set', value: 0, when: anyOf(other) },
-    ],
+    limitModifiers: [rule(own), { field: 'max', op: 'set', value: 0, when: anyOf(other) }],
   });
   const loadout = (id: string, weapon: string): ModelGroup =>
     madeUpGroup(id, 0, 9, {
@@ -2232,6 +2285,24 @@ describe('a squad swaps ahead of the model that has to match it', () => {
     }
     unit = arm(unit, 'boss-long');
     expect(getUnitTypeWarnings(unit)).toEqual([]);
+  });
+
+  const min = (when: LimitWhen): LimitModifier => ({ field: 'min', op: 'set', value: 1, when });
+  it.each([
+    ['all', (own: string): LimitModifier => min({ all: [anyOf(own), anyOf(own)] })],
+    ['any', (own: string): LimitModifier => min({ any: [anyOf('nobody'), anyOf(own)] })],
+    [
+      'perCount',
+      (own: string): LimitModifier => ({
+        field: 'min',
+        op: 'add',
+        value: 1,
+        perCount: { kind: 'models', modelGroupIds: [own] },
+      }),
+    ],
+  ])('reads the models a rule counts through %s', (_, rule) => {
+    const unit = createArmyUnit(matchingUnit(rule));
+    expect(add(unit, 'squad', 'revolver')).not.toBe(unit);
   });
 
   it('is still refused when the move breaks any other limit', () => {

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { Unit } from '@/types/army';
+import type { LimitModifier, ModelGroup, Unit, WargearOption } from '@/types/army';
 import { getHeaderReasons, getItemReason, isUnavailableType } from './typeReasons';
 import type { TypeItemView, TypeView } from './typeWargear';
 import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './unitTypeWargear';
@@ -123,6 +123,155 @@ describe.runIf(HAS_REAL_DATA)('item reasons', { timeout: 30_000 }, () => {
   it('a "-" that is disabled while the item is held gets a reason', () => {
     const held = { count: 2, canRemove: false, canAdd: true, itemClass: 'option' } as TypeItemView;
     expect(getItemReason(held, 'remove')).toBe("Can't remove with the current choices");
+  });
+});
+
+const statline = {
+  movement: 1,
+  toughness: 1,
+  save: '1+',
+  wounds: 1,
+  leadership: '1+',
+  objectiveControl: 1,
+};
+
+/** A made-up unit of one size. */
+const madeUp = (groups: ModelGroup[], composition: Record<string, number>): Unit => ({
+  id: 'made-up-reasons',
+  name: 'Made Up',
+  faction: 'Test',
+  role: 'ELITES',
+  basePoints: 100,
+  stats: statline,
+  options: [],
+  weapons: [],
+  abilities: [],
+  modelGroups: Object.fromEntries(groups.map((g) => [g.id, g])),
+  pointTiers: [{ composition, points: 100 }],
+});
+
+const member = (id: string, max: number, extra: Partial<ModelGroup> = {}): ModelGroup => ({
+  id,
+  name: id,
+  typeId: 'squad',
+  typeName: 'Squad',
+  category: 'follower',
+  stats: statline,
+  minQuantity: 0,
+  maxQuantity: max,
+  availableOptions: [],
+  equippedWargear: [],
+  ...extra,
+});
+
+const carrying = (id: string, max: number): ModelGroup =>
+  member(id, max, { equippedWargear: [id], wargearNames: { [id]: id } });
+
+const gear = (groupId: string, id: string): WargearOption => ({
+  id,
+  name: id,
+  description: id,
+  groupId,
+});
+
+/** No `id` while two or more models hold the option `of`. */
+const barredBy = (of: string): LimitModifier => ({
+  field: 'max',
+  op: 'set',
+  value: 0,
+  when: {
+    count: { kind: 'option', refs: [{ modelGroupId: 'gunner', optionId: of }] },
+    op: 'atLeast',
+    value: 2,
+  },
+});
+
+describe('a "+" refused only because every model holds another item', () => {
+  const squad = (): Unit =>
+    createArmyUnit(
+      madeUp([member('plain', 3), carrying('revolver', 3), carrying('launcher', 1)], { plain: 3 })
+    );
+  const armed = (): Unit => {
+    let unit = squad();
+    for (let n = 0; n < 3; n += 1) unit = applyTypeItemChange(unit, 'squad', 'revolver', 'add');
+    return unit;
+  };
+
+  it('names the item to take off first', () => {
+    const launcher = item(view(armed(), 'squad'), 'launcher');
+    expect(launcher).toMatchObject({ count: 0, canAdd: false });
+    expect(getItemReason(launcher, 'add')).toBe('Press "-" on revolver first');
+    const freed = applyTypeItemChange(armed(), 'squad', 'revolver', 'remove');
+    expect(item(view(freed, 'squad'), 'launcher').canAdd).toBe(true);
+  });
+
+  it('says nothing new while a model is free', () => {
+    expect(item(view(squad(), 'squad'), 'launcher').heldBy).toBeUndefined();
+  });
+
+  it('says so in plain words when one item off is not enough', () => {
+    let unit = createArmyUnit(
+      madeUp(
+        [
+          member('gunner', 2, {
+            minQuantity: 2,
+            wargearGroups: [
+              { id: 'pair', name: 'Pair', min: 0, max: 2, defaultOptionIds: [] },
+              {
+                id: 'big',
+                name: 'Big',
+                min: 0,
+                max: 1,
+                defaultOptionIds: [],
+                limitModifiers: [barredBy('x'), barredBy('y')],
+              },
+            ],
+            availableOptions: [gear('pair', 'x'), gear('pair', 'y'), gear('big', 'z')],
+          }),
+        ],
+        { gunner: 2 }
+      )
+    );
+    for (const key of ['x', 'x', 'y', 'y']) unit = applyTypeItemChange(unit, 'squad', key, 'add');
+    const z = item(view(unit, 'squad'), 'z');
+    expect(z).toMatchObject({ count: 0, canAdd: false, heldBy: {} });
+    expect(getItemReason(z, 'add')).toBe('Every model it could go on holds another item');
+  });
+});
+
+describe('a traded default has an item’s reasons', () => {
+  const pair = (): Unit =>
+    createArmyUnit(
+      madeUp(
+        [
+          member('suit', 2, {
+            minQuantity: 2,
+            wargearGroups: [
+              { id: 'arms', name: 'Arms', min: 2, max: 2, defaultOptionIds: ['left', 'right'] },
+            ],
+            availableOptions: [gear('arms', 'left'), gear('arms', 'right')],
+          }),
+        ],
+        { suit: 2 }
+      )
+    );
+
+  it('at its start, a "-" says to add the other weapon', () => {
+    const left = item(view(pair(), 'squad'), 'left');
+    expect(left).toMatchObject({ canRemove: false, traded: { insteadAdd: 'right' } });
+    expect(getItemReason(left, 'add')).toBeUndefined();
+    expect(getItemReason(left, 'remove')).toBe('Add 1 right instead');
+  });
+
+  it('at its most, "+" says it is at its limit, and the other at none needs no "-" reason', () => {
+    let unit = pair();
+    for (let n = 0; n < 2; n += 1) unit = applyTypeItemChange(unit, 'squad', 'left', 'add');
+    const left = item(view(unit, 'squad'), 'left');
+    const right = item(view(unit, 'squad'), 'right');
+    expect(left).toMatchObject({ count: 4, canAdd: false, canRemove: true });
+    expect(getItemReason(left, 'add')).toBe('At its limit');
+    expect(right).toMatchObject({ count: 0, canRemove: false, canAdd: true });
+    expect(getItemReason(right, 'remove')).toBeUndefined();
   });
 });
 

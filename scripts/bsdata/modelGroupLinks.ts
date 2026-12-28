@@ -13,7 +13,7 @@
 
 import type { LimitModifier, LimitTest, ModelGroup, WargearOption } from '../../src/types/army';
 import { attr, listOf, toNumber } from './common';
-import type { XmlNode } from './common';
+import type { IndexedNode, SourceIndex, XmlNode } from './common';
 import { rawModifiersOf } from './limits';
 
 export interface ModelGroupLink {
@@ -221,6 +221,23 @@ export const withoutLeftOut = (group: XmlNode, entry: ModelGroupLink): XmlNode =
     throw new Error('model group links: wargear group ' + entry.groupId + ' holds no entry ' + missing.join(', '));
   }
   return copy;
+};
+
+/**
+ * The index as the weapon walk of one datasheet reads it: each listed group a model of it followed,
+ * without its `leftOut` entries, so that their weapons are not listed either (task 21.24). A group
+ * the datasheet reaches another way keeps them, because its options still offer them.
+ */
+export const withoutLeftOutGroups = (index: SourceIndex, followed: readonly ModelGroupLink[]): SourceIndex => {
+  let byId: Map<string, IndexedNode> | undefined;
+  for (const entry of followed) {
+    const hit = entry.leftOut === undefined ? undefined : index.byId.get(entry.groupId);
+    // Already filtered for an earlier model: `index` still holds the whole group.
+    if (hit === undefined || (byId !== undefined && byId.get(entry.groupId) !== hit)) continue;
+    if (byId === undefined) byId = new Map(index.byId);
+    byId.set(entry.groupId, { ...hit, node: withoutLeftOut(hit.node, entry) });
+  }
+  return byId === undefined ? index : { ...index, byId };
 };
 
 /** A listed group that was followed for one model entry. */

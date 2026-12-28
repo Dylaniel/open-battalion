@@ -118,6 +118,17 @@ const worsened = (before: string[], after: string[]): string | undefined => {
 const THEYN_WEAPON =
   /^Yaegir Theyn: (?:Bolt shotgun|Bolt revolver and plasma knife) \d+, over its limit of \d+$/;
 
+/**
+ * The other click that may take an item away on a "+" (task 21.24, design 4.3): a default that is
+ * traded for the other default of its group names it on the button. Named here, by unit and item:
+ * any other unit or item whose "+" takes something away still fails.
+ */
+const TRADED_WEAPONS: Record<string, readonly string[]> = {
+  'Crisis Fireknife Battlesuits': ['plasma rifle', 'missile pod'],
+  'Crisis Starscythe Battlesuits': ['burst cannon', 't au flamer'],
+  'XV9 Hazard Battlesuits [Legends]': ['fusion cascade', 'twin hazard burst cannon'],
+};
+
 /** Unpicked choices per "Choose ..." warning (its "(N more)" counted), keyed by the text without it. */
 const missingOf = (warnings: string[]): Record<string, number> => {
   const missing: Record<string, number> = {};
@@ -511,6 +522,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     const failures: string[] = [];
     const bundled = new Set<string>();
     let theynExempted = 0;
+    const tradeExempted = new Set<string>();
     const fail = (unit: Unit, step: number, what: string): void => {
       if (failures.length < 20) failures.push(`${unit.faction}/${unit.id} step ${step}: ${what}`);
     };
@@ -631,7 +643,16 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               if (click.kind === 'item' && click.action === 'add') {
                 // A "+" only ever brings items along (a "-" may also give a model back its
                 // base equipment, so its effects have no fixed sign).
+                const traded = TRADED_WEAPONS[sheet.name] ?? [];
                 click.effects.forEach((e) => {
+                  if (
+                    e.delta < 0 &&
+                    traded.includes(e.key) &&
+                    traded.includes(click.itemKey ?? '')
+                  ) {
+                    tradeExempted.add(sheet.name);
+                    return;
+                  }
                   if (e.delta <= 0)
                     fail(unit, step, `${click.what}: effect ${e.key} ${e.delta} is not positive`);
                 });
@@ -776,6 +797,8 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     expect(failures).toEqual([]);
     // Unused, the Yaegir exemption is stale and goes.
     expect(theynExempted).toBeGreaterThan(0);
+    // Likewise the traded weapons: each named unit's walk must take the exemption.
+    expect(Array.from(tradeExempted).sort()).toEqual(Object.keys(TRADED_WEAPONS).sort());
     expect(coverage.units).toBe(1778);
     expect(coverage.skipped).toEqual([]);
     expect(coverage.accepted).toBeGreaterThan(15000);

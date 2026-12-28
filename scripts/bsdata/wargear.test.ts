@@ -4,13 +4,14 @@ import { XMLParser } from 'fast-xml-parser';
 import type { ModelGroup, Unit } from '../../src/types/army';
 import { applyTypeWargearChange, getUnitTypeWarnings } from '../../src/utils/unitTypeWargear';
 import { effectiveGroupBounds, effectiveOptionLimits } from '../../src/utils/wargearLimits';
-import { attr, isNode, newDiagnostics } from './common';
+import { attr, isNode, listOf, newDiagnostics } from './common';
 import type { IndexedNode, RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { attachLimits } from './limits';
 import {
   attachSharedUnitCaps,
   unusedDirectOptions,
   unusedModelGroupLinks,
+  withoutLeftOutGroups,
 } from './modelGroupLinks';
 import type { ModelGroupLink } from './modelGroupLinks';
 import { buildUnitWargear, buildWargear, classifyContainerEntry, optionPointsOf } from './wargear';
@@ -1155,6 +1156,18 @@ describe('buildWargear: a listed group linked on the model (task 20.10)', () => 
     expect(names(result)).toEqual(['Lantern']);
   });
 
+  // 21.24: the weapon walk reads the same list, or a left-out entry's weapon stays listed.
+  it('takes the listed entries out of the index the weapon walk reads', () => {
+    const index = indexOf(gadgets + modelWith(groupLink('l', 'gear')));
+    const followed = { groupId: 'gear', leftOut: ['whistle'] };
+    const held = (from: SourceIndex) =>
+      listOf(from.byId.get('gear')?.node as XmlNode, 'entryLinks', 'entryLink').length +
+      listOf(from.byId.get('gear')?.node as XmlNode, 'selectionEntries', 'selectionEntry').length;
+    // Two models of a datasheet follow the same group.
+    expect(held(withoutLeftOutGroups(index, [followed, followed]))).toBe(held(index) - 1);
+    expect(withoutLeftOutGroups(index, [])).toBe(index);
+  });
+
   it('fails on a left-out id the group does not hold', () => {
     expect(() =>
       buildListed(gadgets + modelWith(groupLink('l', 'gear')), [
@@ -2094,5 +2107,229 @@ describe('buildWargear: choices inside a bundle (task 21.23)', () => {
       parentOptionId: 'kit-renamed-combo',
       defaultOptionIds: ['sub-beta'],
     });
+  });
+});
+
+describe('buildWargear: "Warlord" is no gear (task 21.24)', () => {
+  it('leaves a mandatory Warlord link out and keeps the other mandatory links', () => {
+    const { result } = build(
+      sharedWeapons([
+        ['w', 'Warlord'],
+        ['s', 'Test sword'],
+      ]) +
+        modelOf(
+          '',
+          '<entryLinks>' +
+            link('lw', 'Warlord', 'w', limits(1, 1)) +
+            link('ls', 'Test sword', 's', limits(1, 1)) +
+            '</entryLinks>'
+        ),
+      'm'
+    );
+    expect(result.equipped).toEqual(['test-sword']);
+  });
+});
+
+describe('buildWargear: a default id of another entry is not carried (task 21.24)', () => {
+  const shared = sharedWeapons([
+    ['a', 'Test axe'],
+    ['b', 'Test blade'],
+    ['f', 'Foreign fist'],
+  ]);
+  const links = link('la', 'Test axe', 'a') + link('lb', 'Test blade', 'b');
+
+  it('carries nothing for a default that is no entry of the group', () => {
+    const { result } = build(shared + modelOf(pickGroup('g', 'Melee', limits(1, 1), links, 'f')), 'm');
+    expect(result.equipped).toEqual([]);
+    expect(groupOf(result, 'melee').defaultOptionIds).toEqual([]);
+  });
+
+  it('still carries the default of the group itself', () => {
+    const { result } = build(shared + modelOf(pickGroup('g', 'Melee', limits(1, 1), links, 'lb')), 'm');
+    expect(result.equipped).toEqual(['test-blade']);
+  });
+});
+
+describe('buildWargear: copies of a mandatory item (task 21.24)', () => {
+  const shared = sharedWeapons([['g', 'Test gun']]);
+  const two = (inner = ''): string =>
+    modelOf('', '<entryLinks>' + link('lg', 'Test gun', 'g', limits(2, 2) + inner) + '</entryLinks>');
+
+  it('counts a minimum of 2 or more', () => {
+    const { result } = build(shared + two(), 'm');
+    expect(result.equipped).toEqual(['test-gun']);
+    expect(result.counts).toEqual({ 'test-gun': 2 });
+  });
+
+  it('counts nothing where a condition can change the minimum', () => {
+    const conditional =
+      '<modifiers><modifier type="set" field="c-min2" value="1"><conditions>' +
+      '<condition type="atLeast" value="1" field="selections" scope="unit" childId="x"/>' +
+      '</conditions></modifier></modifiers>';
+    expect(build(shared + two(conditional), 'm').result.counts).toEqual({});
+  });
+
+  it('takes the minimum an unconditional modifier leaves', () => {
+    const set = '<modifiers><modifier type="set" field="c-min2" value="3"/></modifiers>';
+    expect(build(shared + two(set), 'm').result.counts).toEqual({ 'test-gun': 3 });
+  });
+
+  it('gives no count to an item a choice group replaces', () => {
+    const { result } = build(
+      shared +
+        sharedWeapons([['b', 'Test blade']]) +
+        modelOf(
+          pickGroup('pg', 'Arms', limits(1, 1), link('pa', 'Test gun', 'g', limits(2, 2)) + link('pb', 'Test blade', 'b'), 'pa')
+        ),
+      'm'
+    );
+    expect(result.counts).toEqual({});
+  });
+});
+
+describe('buildWargear: the gear a mandatory wrapper brings (task 21.24)', () => {
+  const profile = (name: string, typeName = 'Ranged Weapons'): string =>
+    '<profiles><profile name="' + name + '" typeName="' + typeName + '"/></profiles>';
+  const shared =
+    '<sharedSelectionEntries>' +
+    '<selectionEntry type="upgrade" id="p" name="Test pistol">' + limits(1, 1) + profile('Test pistol') + '</selectionEntry>' +
+    '</sharedSelectionEntries>';
+  const holder = (inner: string): string =>
+    '<selectionEntry type="upgrade" id="h" name="Test pair">' +
+    limits(1, 1) +
+    inner +
+    '<entryLinks>' +
+    link('lp', 'Test pistol', 'p', limits(2, 2)) +
+    '</entryLinks></selectionEntry>';
+  const model = (inner: string): string =>
+    modelOf('', '<selectionEntries>' + holder(inner) + '</selectionEntries>');
+
+  it('carries the mandatory weapons of a mandatory item with no profile, with their copies', () => {
+    const { result } = build(shared + model(''), 'm');
+    expect(result.equipped).toEqual(['test-pistol']);
+    expect(result.counts).toEqual({ 'test-pistol': 2 });
+  });
+
+  it('leaves alone the weapons of an item with a profile of its own (a drone)', () => {
+    const { result } = build(shared + model(profile('Test drone', 'Abilities')), 'm');
+    expect(result.equipped).toEqual([]);
+  });
+
+  it('carries nothing optional from inside the wrapper', () => {
+    const { result } = build(
+      shared +
+        modelOf(
+          '',
+          '<selectionEntries><selectionEntry type="upgrade" id="h" name="Test pair">' +
+            limits(1, 1) +
+            '<selectionEntries>' +
+            upgrade('o', 'Optional gun', 1).replace('</selectionEntry>', profile('Optional gun') + '</selectionEntry>') +
+            '</selectionEntries></selectionEntry></selectionEntries>'
+        ),
+      'm'
+    );
+    expect(result.equipped).toEqual([]);
+  });
+});
+
+describe('buildWargear: a choice group on a mandatory item (task 21.24)', () => {
+  const shared = sharedWeapons([
+    ['a', 'Test flamer'],
+    ['b', 'Test bolter'],
+    ['f', 'Test fist'],
+  ]);
+  // Its own constraint ids, so a modifier moved onto the group's cap is visible.
+  const inner = pickGroup(
+    'inner',
+    'Ranged',
+    limits(1, 1).split('id="c-').join('id="g-'),
+    link('ia', 'Test flamer', 'a') + link('ib', 'Test bolter', 'b'),
+    'ib'
+  );
+  const cancel =
+    '<modifiers><modifier type="set" value="0" field="c-max1"><conditions>' +
+    '<condition type="atLeast" value="1" field="selections" scope="unit" childId="x"/>' +
+    '</conditions></modifier></modifiers>';
+  const model = (itemExtra: string): string =>
+    modelOf(
+      '<selectionEntryGroup id="wargear" name="Wargear"><entryLinks>' +
+        link('lf', 'Test fist', 'f', limits(1, 1) + itemExtra + '<selectionEntryGroups>' + inner + '</selectionEntryGroups>') +
+        '</entryLinks></selectionEntryGroup>'
+    );
+
+  it('emits the group, with its default carried and replaced', () => {
+    const { result } = build(shared + model(''), 'm');
+    expect(result.equipped).toEqual(['test-fist', 'test-bolter']);
+    expect(groupOf(result, 'ranged')).toMatchObject({ min: 1, max: 1, replaces: ['test-bolter'] });
+  });
+
+  it("closes the group together with the item it sits on", () => {
+    const { result } = build(shared + model(cancel), 'm');
+    const source = result.sources.groups['ranged'];
+    const fields = source.nodes.flatMap((node) =>
+      listOf(node, 'modifiers', 'modifier').map((mod) => attr(mod, 'field'))
+    );
+    expect(fields).toContain('g-max1');
+    // And its minimum, or a unit without the item is asked for a pick it cannot make.
+    expect(fields).toContain('g-min1');
+  });
+});
+
+describe('buildWargear: starting picks (task 21.24)', () => {
+  const model =
+    '<selectionEntry type="model" id="m" name="Leader">' +
+    '<selectionEntryGroups><selectionEntryGroup id="arms" name="Arms" defaultSelectionEntryId="gun">' +
+    '<selectionEntries>' +
+    upgrade('gun', 'Gun', 1) +
+    upgrade('claw', 'Claw', 1) +
+    '</selectionEntries>' +
+    limits(undefined, 1) +
+    '</selectionEntryGroup></selectionEntryGroups></selectionEntry>';
+
+  it('records the pick a new unit has, with no default and nothing carried', () => {
+    const index = indexOf(model);
+    const entry: StartingLoadout = { groupId: 'arms', startPickIds: ['gun'] };
+    const diagnostics = newDiagnostics();
+    const result = buildWargear(index, index.byId.get('m')?.node as XmlNode, diagnostics, 'Test unit', undefined, [entry]);
+    expect(result.groups[0]).toMatchObject({ startOptionIds: ['arms-gun'], defaultOptionIds: [] });
+    expect(result.groups[0]).not.toHaveProperty('replaces');
+    expect(result.equipped).toEqual([]);
+    expect(diagnostics.startingLoadouts.get(entry)).toEqual(['Test unit / Arms']);
+  });
+});
+
+describe('buildWargear: a starting loadout on an optional addition (task 21.24)', () => {
+  // A container with no cap: its one optional entry is an addition, and its default id names it.
+  const model =
+    '<selectionEntry type="model" id="m" name="Carrier">' +
+    '<selectionEntryGroups><selectionEntryGroup id="extra" name="Extra" defaultSelectionEntryId="smoke">' +
+    '<selectionEntries>' +
+    upgrade('smoke', 'Test smoke', 1) +
+    '</selectionEntries></selectionEntryGroup></selectionEntryGroups></selectionEntry>';
+  const withTable = (table: StartingLoadout[]): WargearBuild => {
+    const index = indexOf(model);
+    return buildWargear(index, index.byId.get('m')?.node as XmlNode, newDiagnostics(), 'Test unit', undefined, table);
+  };
+
+  it("takes the default from the entry, not from BSData, for an empty list", () => {
+    expect(withTable([]).equipped).toEqual(['test-smoke']);
+    const result = withTable([{ groupId: 'smoke', optionIds: [] }]);
+    expect(result.equipped).toEqual([]);
+    expect(result.groups[0].defaultOptionIds).toEqual([]);
+    expect(result.groups[0]).not.toHaveProperty('replaces');
+  });
+
+  it('makes the addition the default or the starting pick', () => {
+    expect(withTable([{ groupId: 'smoke', optionIds: ['smoke'] }]).groups[0]).toMatchObject({
+      defaultOptionIds: ['test-smoke'],
+      replaces: ['test-smoke'],
+    });
+    const picked = withTable([{ groupId: 'smoke', startPickIds: ['smoke'] }]);
+    expect(picked.groups[0].startOptionIds).toEqual(['test-smoke']);
+    expect(picked.equipped).toEqual([]);
+  });
+
+  it('fails on an id that is not the item itself', () => {
+    expect(() => withTable([{ groupId: 'smoke', optionIds: ['other'] }])).toThrow('matches 0 options');
   });
 });

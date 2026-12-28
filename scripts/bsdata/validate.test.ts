@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import type { Unit } from '../../src/types/army';
 import { itemKeyOf } from '../../src/utils/itemPrice';
+import { slug } from './common';
 import { loadSchemaCheck } from './schema';
 import { fixtureUnit } from './schemaFixture';
 import { isValidStats, itemKey, parseUnitsJson, validateUnit } from './validate';
@@ -398,6 +399,20 @@ describe('validateUnit: starting picks and copies of fixed gear (task 21.24)', (
     expect(errorsOf(defaulted)).toEqual([
       WHERE + 'group gun has startOptionIds beside defaultOptionIds or replaces',
     ]);
+  });
+
+  it('rejects a start that is equipped as well', () => {
+    const unit = fixtureUnit();
+    const group = unit.modelGroups!.trooper;
+    const option = group.availableOptions[0];
+    group.wargearGroups![0].defaultOptionIds = [];
+    delete group.wargearGroups![0].replaces;
+    group.wargearGroups![0].startOptionIds = [option.id];
+    expect(errorsOf(unit)).toEqual([]);
+    const id = slug(option.name!);
+    group.equippedWargear = [...group.equippedWargear, id];
+    group.wargearNames = { ...group.wargearNames, [id]: option.name! };
+    expect(errorsOf(unit)).toEqual([WHERE + 'group gun start ' + option.id + ' is also equipped']);
   });
 
   it('rejects a count of an item that is not equipped, and a count below 2', () => {

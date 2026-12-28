@@ -190,7 +190,7 @@ export interface WargearOption {
   exclusiveWith?: string[]; // Prevents conflicting selections
   name?: string; // Display name of the item chosen, e.g. "Combi-weapon" (always set on generated options)
   groupId?: string; // id of the WargearChoiceGroup (in the same ModelGroup.wargearGroups) this option belongs to
-  max?: number; // Cap on this one option when tighter than its group's (only set inside pick-N groups), and whenever a BSData modifier changes the option's own max (then it is that constraint's base value, so `limitModifiers` can add to it)
+  max?: number; // Cap on this one option when tighter than its group's (only set inside pick-N groups), and whenever a BSData modifier changes the option's own max (then it is that constraint's base value, so `limitModifiers` can add to it). 0 with no modifier that raises it: not offered; a pick held from before stays and is warned about
   unitMax?: number; // BSData's plain `max` with scope="unit" (or the unit's own id): most copies of this option across the whole unit, whatever the per-model group max. This is the base value: `limitModifiers` may raise or lower it with the model count or other choices (evaluate with `effectiveLimit`). Absent when BSData sets none. Roster-, model- and other-entry-scoped caps are not expressed (see src/data/README.md)
   limitModifiers?: LimitModifier[]; // Modifiers of this option's `min` / `max` / `unitMax`; omitted when none
   effect?: PickEffect; // [Crucible] picks only: what holding it does to the datasheet

@@ -103,6 +103,9 @@
           "twin-big-shoota": "Twin big shoota",
           "armoured-hull": "Armoured hull"
         },
+        "equippedCounts": {
+          "twin-big-shoota": 2
+        },
         "typeId": "attack-fighta-legends",
         "typeName": "Attack Fighta [Legends]"
       }
@@ -3955,6 +3958,9 @@
           "big-shoota": "Big shoota",
           "armoured-hull": "Armoured hull"
         },
+        "equippedCounts": {
+          "big-shoota": 2
+        },
         "typeId": "big-trakk-legends",
         "typeName": "Big Trakk [Legends]"
       }
@@ -7405,6 +7411,9 @@
           "twin-big-shoota": "Twin big shoota",
           "armoured-hull": "Armoured hull"
         },
+        "equippedCounts": {
+          "twin-big-shoota": 3
+        },
         "typeId": "fighta-bommer-legends",
         "typeName": "Fighta-Bommer [Legends]"
       }
@@ -7985,6 +7994,10 @@
           "twin-big-shoota": "Twin big shoota",
           "deffstorm-mega-shoota": "Deffstorm mega-shoota",
           "klaw-of-gork": "Klaw of Gork"
+        },
+        "equippedCounts": {
+          "rokkit-launcha": 2,
+          "twin-big-shoota": 2
         },
         "typeId": "gorkanaut",
         "typeName": "Gorkanaut"
@@ -8924,8 +8937,8 @@
           "ramshackle-hull": "Ramshackle hull",
           "grot-tank-shoota": "Grot tank shoota"
         },
-        "typeId": "grot-tank",
-        "typeName": "Grot Tank"
+        "typeId": "grot-tank-w-additional-weapon",
+        "typeName": "Grot Tank w/ additional weapon"
       }
     },
     "pointTiers": [
@@ -12747,6 +12760,9 @@
           "killkannon": "Killkannon",
           "dread-rippa-klaw": "Dread rippa klaw"
         },
+        "equippedCounts": {
+          "boombits": 2
+        },
         "typeId": "mega-dread-legends",
         "typeName": "Mega Dread [Legends]"
       }
@@ -13155,6 +13171,9 @@
           "nose-drill": "Nose drill",
           "rokkit-cannon": "Rokkit cannon",
           "wing-missiles": "Wing missiles"
+        },
+        "equippedCounts": {
+          "twin-big-shoota": 2
         },
         "typeId": "megatrakk-scrapjet",
         "typeName": "Megatrakk Scrapjet"
@@ -14121,6 +14140,10 @@
           "twin-big-shoota": "Twin big shoota",
           "klaw-of-mork": "Klaw of Mork",
           "kustom-mega-zappa": "Kustom mega-zappa"
+        },
+        "equippedCounts": {
+          "rokkit-launcha": 2,
+          "twin-big-shoota": 2
         },
         "typeId": "morkanaut",
         "typeName": "Morkanaut"
@@ -16955,6 +16978,9 @@
           "supa-gatler": "Supa-gatler",
           "supa-rokkits": "Supa-rokkits"
         },
+        "equippedCounts": {
+          "big-shoota": 3
+        },
         "typeId": "stompa",
         "typeName": "Stompa"
       }
@@ -17334,6 +17360,9 @@
         "wargearNames": {
           "rokkit-launcha": "Rokkit launcha",
           "close-combat-weapon": "Close combat weapon"
+        },
+        "equippedCounts": {
+          "rokkit-launcha": 2
         },
         "typeId": "tankbusta",
         "typeName": "Tankbusta"

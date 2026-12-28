@@ -451,12 +451,10 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "betraying-shades",
           "the-blade-of-shadows"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "betraying-shades": "Betraying Shades",
           "the-blade-of-shadows": "The Blade of Shadows"
         },
@@ -14004,8 +14002,8 @@
       {
         "composition": {
           "havoc-champion": 1,
-          "havoc-w-autocannon": 4,
-          "havoc-w-lascannon": 0,
+          "havoc-w-autocannon": 2,
+          "havoc-w-lascannon": 2,
           "havoc-w-missile-launcher": 0,
           "havoc-w-reaper-chaincannon": 0,
           "havoc-w-heavy-bolter": 0

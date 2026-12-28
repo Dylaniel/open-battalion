@@ -23,7 +23,8 @@ interface WargearItemRowProps {
  *   are read-only, its count following the other picks. The alternatives are 'count' or 'hidden';
  *   "+ undoes the latest swap" is a logic change in `typeWargear.ts`, not a presentation one.
  * `reason` is the short explanation on a disabled button of that class (`title` and its accessible
- * description). The other classes get theirs from `getItemReason` ("At its limit").
+ * description). The other classes, and a traded default (whose buttons work), get theirs from
+ * `getItemReason` ("At its limit").
  */
 const ITEM_PRESENTATION: Record<
   TypeItemClass,
@@ -42,7 +43,8 @@ export const isItemShown = (itemClass: TypeItemClass): boolean =>
 /** One wargear item of a model type: its name, how many models carry it, and "-" / "+". */
 export default function WargearItemRow({ item, typeLabel, onChange }: WargearItemRowProps) {
   const baseId = useId();
-  const { control, reason } = ITEM_PRESENTATION[item.itemClass];
+  const { control, reason: classReason } = ITEM_PRESENTATION[item.itemClass];
+  const reason = item.traded === undefined ? classReason : undefined;
   if (control === 'hidden') return null;
 
   const addNoteId = `${baseId}-add`;

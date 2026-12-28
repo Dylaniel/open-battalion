@@ -71,6 +71,9 @@
           "bio-cannon": "Bio-cannon",
           "hierodule-scything-talons": "Hierodule scything talons"
         },
+        "equippedCounts": {
+          "bio-cannon": 2
+        },
         "typeId": "barbed-hierodule-legends",
         "typeName": "Barbed Hierodule [Legends]"
       }
@@ -1644,6 +1647,9 @@
           "dire-bio-cannon": "Dire bio-cannon",
           "gargantuan-scything-talons": "Gargantuan scything talons"
         },
+        "equippedCounts": {
+          "dire-bio-cannon": 2
+        },
         "typeId": "harridan",
         "typeName": "Harridan"
       }
@@ -1865,6 +1871,9 @@
           "dire-bio-cannon": "Dire bio-cannon",
           "lashwhip-pods": "Lashwhip pods",
           "titanic-scything-talons": "Titanic scything talons"
+        },
+        "equippedCounts": {
+          "dire-bio-cannon": 2
         },
         "typeId": "hierophant",
         "typeName": "Hierophant"

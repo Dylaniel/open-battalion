@@ -951,6 +951,9 @@
           "arachnus-magna-blaze-cannon": "Arachnus magna-blaze cannon",
           "armoured-hull": "Armoured hull"
         },
+        "equippedCounts": {
+          "arachnus-heavy-blaze-cannon": 2
+        },
         "typeId": "ares-gunship",
         "typeName": "Ares Gunship"
       }
@@ -4193,6 +4196,11 @@
           "spiculus-heavy-bolt-launcher": "Spiculus heavy bolt launcher",
           "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon"
         },
+        "equippedCounts": {
+          "arachnus-heavy-blaze-cannon": 2,
+          "spiculus-heavy-bolt-launcher": 2,
+          "twin-lastrum-bolt-cannon": 2
+        },
         "typeId": "orion-assault-dropship",
         "typeName": "Orion Assault Dropship"
       }
@@ -5801,12 +5809,10 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "watchers-axe",
           "eagles-scream"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "watchers-axe": "Watcher's Axe",
           "eagles-scream": "Eagle's Scream"
         },
@@ -6475,6 +6481,9 @@
           "armoured-tracks": "Armoured tracks",
           "godhammer-lascannon": "Godhammer lascannon",
           "twin-heavy-bolter": "Twin heavy bolter"
+        },
+        "equippedCounts": {
+          "godhammer-lascannon": 2
         },
         "typeId": "venerable-land-raider",
         "typeName": "Venerable Land Raider"

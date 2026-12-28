@@ -9,7 +9,7 @@
 
 import type { ModelGroup, Unit, WargearOption } from '@/types/army';
 import { itemKeyOf } from './itemPrice';
-import { getBaseMember, getModelTypeKind, getModelTypes } from './modelTypes';
+import { getBaseMember, getModelTypes, isSingleModelType } from './modelTypes';
 import type { ModelType } from './modelTypes';
 import { ownEntry } from './wargearLimits';
 import { countAt, equippedCopies, isFilledByDefaults, modelsOf } from './wargearSelection';
@@ -85,9 +85,8 @@ const optionDisplayName = (option: WargearOption): string => option.name ?? opti
  * A one-model type has its choice groups on the screen instead, so it has none.
  */
 const tradeGroups = (unit: Unit, type: ModelType): Set<string> => {
-  const kind = getModelTypeKind(unit, type);
   const found = new Set<string>();
-  if ((kind === 'oneModel' || kind === 'optionalOne') && type.members.length === 1) return found;
+  if (isSingleModelType(unit, type)) return found;
   type.members.forEach((member) => {
     (member.wargearGroups ?? []).forEach((group) => {
       const options = member.availableOptions.filter((o) => o.groupId === group.id);
@@ -103,6 +102,13 @@ const tradeGroups = (unit: Unit, type: ModelType): Set<string> => {
   });
   return found;
 };
+
+/**
+ * Whether the item is a default that can only be traded for another default of its group
+ * (`tradeGroups`): it stays `default` and yet has buttons.
+ */
+export const isTradedDefault = (item: ItemModel): boolean =>
+  item.itemClass === 'default' && item.providers.length > 0;
 
 /** The loadout tail of a member's name: " w/ X", " with X", a trailing "(X)", or a loadout name. */
 export const loadoutTail = (group: ModelGroup, type: ModelType): string => {

@@ -104,10 +104,12 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "scribes-staff"
+          "scribes-staff",
+          "bolt-pistol"
         ],
         "wargearNames": {
-          "scribes-staff": "Scribe's staff"
+          "scribes-staff": "Scribe's staff",
+          "bolt-pistol": "Bolt pistol"
         },
         "typeId": "agathae-dolan",
         "typeName": "Agathae Dolan"
@@ -1908,6 +1910,9 @@
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
           "castigator-autocannons": "Castigator autocannons"
+        },
+        "equippedCounts": {
+          "heavy-bolter": 3
         },
         "typeId": "castigator",
         "typeName": "Castigator"
@@ -5778,6 +5783,10 @@
           "mace-of-saint-praxedes": "Mace of Saint Praxedes",
           "throne-of-blame": "Throne of Blame"
         },
+        "equippedCounts": {
+          "ministorum-heavy-flamer": 2,
+          "heavy-bolter": 2
+        },
         "typeId": "intranzia-fraye",
         "typeName": "Intranzia Fraye"
       }
@@ -7398,13 +7407,11 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "lance-of-illumination",
           "fidelis",
           "paragon-missile-launcher"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "lance-of-illumination": "Lance of Illumination",
           "fidelis": "Fidelis",
           "paragon-missile-launcher": "Paragon missile launcher"
@@ -11034,6 +11041,9 @@
           "ministorum-hand-flamer": "Ministorum hand flamer",
           "close-combat-weapon": "Close combat weapon"
         },
+        "equippedCounts": {
+          "ministorum-hand-flamer": 2
+        },
         "typeId": "sanctifier",
         "typeName": "Sanctifier"
       },
@@ -11587,10 +11597,15 @@
         "maxQuantity": 9,
         "availableOptions": [],
         "equippedWargear": [
-          "close-combat-weapon"
+          "close-combat-weapon",
+          "bolt-pistol"
         ],
         "wargearNames": {
-          "close-combat-weapon": "Close combat weapon"
+          "close-combat-weapon": "Close combat weapon",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "equippedCounts": {
+          "bolt-pistol": 2
         },
         "typeId": "seraphim",
         "typeName": "Seraphim"
@@ -11901,7 +11916,8 @@
           }
         ],
         "equippedWargear": [
-          "bolt-pistol-and-boltgun"
+          "bolt-pistol-and-boltgun",
+          "close-combat-weapon"
         ],
         "wargearGroups": [
           {
@@ -11918,7 +11934,8 @@
           }
         ],
         "wargearNames": {
-          "bolt-pistol-and-boltgun": "Bolt Pistol and Boltgun"
+          "bolt-pistol-and-boltgun": "Bolt Pistol and Boltgun",
+          "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "novitiate-superior",
         "typeName": "Novitiate Superior"
