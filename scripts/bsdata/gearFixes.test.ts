@@ -185,7 +185,7 @@ describe('gear fixes read by buildWargear', () => {
       linkTo('lb', 'Test bolter', 'bolter', [limit('max', 1)]),
     ]),
   };
-  const run = (fix: GearFix) => {
+  const run = (fix: GearFix, directOptions: string[] = []) => {
     const diagnostics = newDiagnostics();
     const result = buildWargear(
       indexOf(shared),
@@ -195,7 +195,7 @@ describe('gear fixes read by buildWargear', () => {
       'sheet',
       [],
       [],
-      [],
+      directOptions,
       undefined,
       [],
       [],
@@ -212,25 +212,19 @@ describe('gear fixes read by buildWargear', () => {
     expect(used).toContain(gearFixKey(fix, 'carried', 'm'));
   });
 
-  it('offers an optional item as a choice of one', () => {
-    const { result } = run(fixOf({ optional: ['lc'] }));
-    expect(result.options.map((o) => o.name)).toEqual(['Test claws']);
-    expect(result.equipped).toEqual(['test-pistol']);
-  });
-
   it('locks a choice of one: a minimum of 1, taken and carried', () => {
-    const { result, used } = run(fixOf({ optional: ['lc'], locked: ['lc'] }));
+    const { result, used } = run(fixOf({ locked: ['lc'] }), ['lc']);
     expect(result.groups[0]).toMatchObject({ min: 1, max: 1, defaultOptionIds: ['test-claws'], replaces: ['test-claws'] });
     expect(result.equipped).toContain('test-claws');
     expect(result.locked).toEqual([result.groups[0].id]);
     expect(used).toContain('sheet/locked/lc');
   });
 
-  it('reports an optional item the model has but does not offer', () => {
-    // The pistol is required, so listing it makes no option of it.
-    const fix = fixOf({ optional: ['lp'] });
+  it('reports a locked item the model has but does not offer', () => {
+    // The pistol is required, so no option is made of it.
+    const fix = fixOf({ locked: ['lp'] });
     const { used } = run(fix);
-    expect(unusedGearFixes([fix], new Set(Array.from(used).concat('sheet')))).toEqual(['Test unit: optional lp']);
+    expect(unusedGearFixes([fix], new Set(Array.from(used).concat('sheet')))).toEqual(['Test unit: locked lp']);
   });
 
   it('leaves another datasheet alone', () => {
@@ -333,5 +327,62 @@ describe('the table', () => {
     const ids = GEAR_FIXES.map((fix) => fix.datasheetId);
     expect(new Set(ids).size).toBe(ids.length);
     expect(GEAR_FIXES.filter((fix) => fix.why === '' || fix.unit === '')).toEqual([]);
+  });
+});
+
+describe("the Command Squad's claws veteran", () => {
+  const fix = GEAR_FIXES.find((entry) => entry.unit === 'Command Squad [Legends]') as GearFix;
+  const shared = [
+    ...['pistol', 'flamer', 'rifle', 'fist'].map((id) => gun(id, 'Test ' + id)),
+    gun('8bd8-a0de-a0b9-a72e', 'Twin lightning claws'),
+  ];
+  // The two weapon groups BSData closes while the claws are taken.
+  const slot = (id: string, start: string, other: string): XmlNode => ({
+    '@_id': id,
+    '@_name': id,
+    '@_defaultSelectionEntryId': start,
+    ...many('constraints', 'constraint', [limit('min', 1), limit('max', 1)]),
+    ...many('modifiers', 'modifier', [{ '@_type': 'set', '@_field': 'c-max', '@_value': '0' }]),
+    ...many('entryLinks', 'entryLink', [linkTo(id + '-link', 'Test ' + start, start), linkTo(id + '-other', 'Test ' + other, other)]),
+  });
+  const veteran: XmlNode = {
+    '@_id': '7fda-f23f-c551-4bfd',
+    '@_name': 'Company Veterans',
+    '@_type': 'model',
+    ...many('constraints', 'constraint', [limit('min', 2), limit('max', 2)]),
+    ...many('selectionEntryGroups', 'selectionEntryGroup', [
+      slot('2ec4-e203-332b-f30a', 'pistol', 'flamer'),
+      slot('4c04-51ad-3658-7582', 'rifle', 'fist'),
+    ]),
+    ...many('entryLinks', 'entryLink', [linkTo('7285-2871-2264-e8f1', 'Twin lightning claws', '8bd8-a0de-a0b9-a72e')]),
+  };
+  const sheet: XmlNode = {
+    '@_id': fix.datasheetId,
+    ...many('selectionEntryGroups', 'selectionEntryGroup', [
+      { '@_id': '3b0b-ae33-ba2e-a2e8', ...many('selectionEntries', 'selectionEntry', [veteran]) },
+    ]),
+  };
+  const index = indexOf(shared.concat({ '@_id': '829e-39a5-30b7-e772', '@_name': 'Command Squad' }));
+
+  it('is a second loadout of the two veterans, with claws and a close combat weapon and no choice', () => {
+    const used = new Set<string>();
+    const [wrapper] = listOf(applyGearPatches(index, sheet, fix, used).sheet, 'selectionEntryGroups', 'selectionEntryGroup');
+    expect(constraintsOn(wrapper)).toEqual([['min', '5'], ['max', '5']]);
+    const [ordinary, clawed] = listOf(wrapper, 'selectionEntries', 'selectionEntry');
+    expect(constraintsOn(ordinary)).toEqual([['min', '0'], ['max', '2']]);
+    expect(constraintsOn(clawed)).toEqual([['max', '2']]);
+
+    const diagnostics = newDiagnostics();
+    const build = (node: XmlNode) =>
+      buildWargear(index, node, diagnostics, 'Test unit', fix.datasheetId, [], [], [], undefined, [], [], [], [fix]);
+    expect(build(clawed)).toMatchObject({ equipped: ['twin-lightning-claws', 'close-combat-weapon'], options: [], groups: [] });
+    const plain = build(ordinary);
+    expect(plain.equipped).toEqual(['test-pistol', 'test-rifle', 'close-combat-weapon']);
+    expect(plain.options.map((o) => o.name)).toEqual(['Test pistol', 'Test flamer', 'Test rifle', 'Test fist']);
+    expect(plain.groups.map((g) => [g.replaces, g.limitModifiers])).toEqual([
+      [['test-pistol'], undefined],
+      [['test-rifle'], undefined],
+    ]);
+    expect(unusedGearFixes([fix], new Set([...used, ...diagnostics.gearFixes]))).toEqual([]);
   });
 });

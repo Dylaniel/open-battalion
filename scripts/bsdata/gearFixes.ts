@@ -1,8 +1,8 @@
 /**
  * Hand fixes to a datasheet's gear where BSData differs from print and no parser rule can tell
  * (task 21.24). Keyed by the datasheet's BSData id; each entry says why. The parse fails when an
- * entry is never used: `unusedGearFixes` lists each datasheet id, patch, carried model id, optional
- * and locked id, rename and notOffered id that the run did not reach (each use marks its entry as
+ * entry is never used: `unusedGearFixes` lists each datasheet id, patch, carried model id, locked id,
+ * rename and notOffered id that the run did not reach (each use marks its entry as
  * it applies it). Not checked: the item names in `carried`, which are added as gear exactly as
  * written, so a misspelt name is not reported; and a rename's new name.
  *
@@ -45,8 +45,6 @@ export interface GearFix {
   why: string;
   /** Items a model carries that BSData gives it nowhere: model entry id and item names. */
   carried?: { modelId: string; items: string[] }[];
-  /** Items (link or entry id) read as carried gear that are one optional item. */
-  optional?: string[];
   /** Optional items (link or entry id) every such model has: their group takes a minimum of 1. */
   locked?: string[];
   patches?: NodePatch[];
@@ -101,6 +99,25 @@ const plainSergeant: XmlNode = {
       '@_targetId': '8cfe-ed9f-bf3e-4335',
       ...list('modifiers', 'modifier', [{ '@_type': 'set', '@_field': 'name', '@_value': 'Watch Sergeant' }]),
     },
+  ]),
+};
+
+/**
+ * The Command Squad veteran who has traded his bolt pistol and boltgun for twin lightning claws:
+ * a loadout of his own, so one veteran's claws leave the other's weapons alone (task 21.24).
+ * BSData has one link on the veteran that closes both weapon groups for the pair. The statline is
+ * the veterans' own.
+ */
+const clawsVeteran: XmlNode = {
+  '@_id': 'fix-command-squad-claws-veteran',
+  '@_type': 'model',
+  '@_name': 'Company Veterans w/ twin lightning claws',
+  ...list('entryLinks', 'entryLink', [
+    link('fix-command-squad-claws', 'Twin lightning claws', '8bd8-a0de-a0b9-a72e', list('constraints', 'constraint', [bound('fix-command-squad-claws-min', 'min', 1)])),
+  ]),
+  ...list('constraints', 'constraint', [bound('fix-command-squad-claws-veteran-max', 'max', 2)]),
+  ...list('infoLinks', 'infoLink', [
+    { '@_id': 'fix-command-squad-claws-profile', '@_name': 'Command Squad', '@_type': 'profile', '@_targetId': '829e-39a5-30b7-e772' },
   ]),
 };
 
@@ -191,11 +208,23 @@ export const GEAR_FIXES: readonly GearFix[] = [
     datasheetId: '78ae-14b4-56d0-cc9d',
     unit: 'Command Squad [Legends]',
     why:
-      "BSData's claws link has no limits, so it read as carried gear (it is a choice that " +
-      "closes both of a veteran's weapon groups), and the veterans lack a close combat weapon",
-    carried: [{ modelId: '7fda-f23f-c551-4bfd', items: ['Close combat weapon'] }],
-    optional: ['7285-2871-2264-e8f1'],
-    patches: [{ id: '7285-2871-2264-e8f1', op: 'bounds', max: 1 }],
+      "BSData's claws link on the veterans has no limits, so it read as carried gear, and it " +
+      "closes both weapon groups for the pair: each veteran trades their own, so the claws are " +
+      'a second loadout; the veterans also lack a close combat weapon',
+    carried: ['7fda-f23f-c551-4bfd', 'fix-command-squad-claws-veteran'].map((modelId) => ({
+      modelId,
+      items: ['Close combat weapon'],
+    })),
+    patches: [
+      // Five models: the three named ones and two veterans, of either loadout.
+      { id: '3b0b-ae33-ba2e-a2e8', op: 'bounds', min: 5, max: 5 },
+      { id: '3b0b-ae33-ba2e-a2e8', op: 'append', entries: [clawsVeteran] },
+      { id: '7fda-f23f-c551-4bfd', op: 'bounds', min: 0 },
+      { id: '7fda-f23f-c551-4bfd', op: 'drop', childIds: ['7285-2871-2264-e8f1'] },
+      // Their only modifiers close them while the claws are taken.
+      { id: '2ec4-e203-332b-f30a', op: 'dropModifiers' },
+      { id: '4c04-51ad-3658-7582', op: 'dropModifiers' },
+    ],
   },
   {
     datasheetId: '699f-a59e-baa6-ba8b',
@@ -612,7 +641,6 @@ export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<str
     const expected: [string, string, string?][] = [
       ...(fix.patches ?? []).map((p, at): [string, string, string] => ['patch', String(at), at + ' on ' + p.id]),
       ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
-      ...(fix.optional ?? []).map((id): [string, string] => ['optional', id]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
       ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.modelGroupId + '/' + r.optionId]),
       ...(fix.notOffered?.options ?? []).map((id): [string, string] => ['notOffered', id]),
