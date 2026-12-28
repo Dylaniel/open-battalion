@@ -111,6 +111,10 @@
           "asterius-volkite-culverin": "Asterius volkite culverin",
           "karacnos-mortar-battery": "Karacnos mortar battery"
         },
+        "equippedCounts": {
+          "twin-conversion-beam-cannon": 2,
+          "asterius-volkite-culverin": 2
+        },
         "typeId": "acastus-knight-asterius",
         "typeName": "Acastus Knight Asterius"
       }
@@ -334,6 +338,9 @@
           "2-acastus-autocannons": "2 Acastus autocannons",
           "acastus-ironstorm-missile-pod": "Acastus ironstorm missile pod"
         },
+        "equippedCounts": {
+          "twin-magna-lascannon": 2
+        },
         "typeId": "acastus-knight-porphyrion",
         "typeName": "Acastus Knight Porphyrion"
       }
@@ -481,6 +488,9 @@
           "armoured-feet": "Armoured feet",
           "armiger-autocannon": "Armiger autocannon",
           "questoris-heavy-stubber": "Questoris heavy stubber"
+        },
+        "equippedCounts": {
+          "armiger-autocannon": 2
         },
         "typeId": "armiger-helverin",
         "typeName": "Armiger Helverin"
@@ -2280,6 +2290,9 @@
           "plasma-decimator": "Plasma decimator",
           "volcano-lance": "Volcano lance",
           "2-shieldbreaker-missile-launchers-and-twin-siegebreaker-cannon": "2 shieldbreaker missile launchers and twin siegebreaker cannon"
+        },
+        "equippedCounts": {
+          "twin-meltagun": 2
         },
         "typeId": "knight-castellan",
         "typeName": "Knight Castellan"
@@ -5361,6 +5374,9 @@
           "conflagration-cannon": "Conflagration cannon",
           "thundercoil-harpoon": "Thundercoil harpoon",
           "2-shieldbreaker-missile-launchers-and-twin-siegebreaker-cannon": "2 shieldbreaker missile launchers and twin siegebreaker cannon"
+        },
+        "equippedCounts": {
+          "twin-meltagun": 2
         },
         "typeId": "knight-valiant",
         "typeName": "Knight Valiant"

@@ -1579,12 +1579,38 @@
         },
         "typeId": "sgt",
         "typeName": "Sgt"
+      },
+      "sgt-w-boltgun-and-power-weapon": {
+        "id": "sgt-w-boltgun-and-power-weapon",
+        "name": "Sgt w/ boltgun and power weapon",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "sgt",
+        "typeName": "Sgt"
       }
     },
     "pointTiers": [
       {
         "composition": {
-          "veteran-w-boltgun-and-power-weapon": 5,
+          "veteran-w-boltgun-and-power-weapon": 4,
           "veteran-w-deathwatch-thunder-hammer": 0,
           "veteran-w-frag-cannon-and-ccw": 0,
           "veteran-w-infernus-heavy-bolter-and-ccw": 0,
@@ -1597,13 +1623,14 @@
           "sgt-w-boltgun-and-xenophase-blade": 0,
           "sgt-w-combi-weapon-and-power-weapon": 0,
           "sgt-w-combi-weapon-and-xenophase-blade": 0,
-          "sgt-w-astartes-shield-and-combi-weapon": 0
+          "sgt-w-astartes-shield-and-combi-weapon": 0,
+          "sgt-w-boltgun-and-power-weapon": 1
         },
         "points": 100
       },
       {
         "composition": {
-          "veteran-w-boltgun-and-power-weapon": 10,
+          "veteran-w-boltgun-and-power-weapon": 9,
           "veteran-w-deathwatch-thunder-hammer": 0,
           "veteran-w-frag-cannon-and-ccw": 0,
           "veteran-w-infernus-heavy-bolter-and-ccw": 0,
@@ -1616,7 +1643,8 @@
           "sgt-w-boltgun-and-xenophase-blade": 0,
           "sgt-w-combi-weapon-and-power-weapon": 0,
           "sgt-w-combi-weapon-and-xenophase-blade": 0,
-          "sgt-w-astartes-shield-and-combi-weapon": 0
+          "sgt-w-astartes-shield-and-combi-weapon": 0,
+          "sgt-w-boltgun-and-power-weapon": 1
         },
         "points": 190
       }

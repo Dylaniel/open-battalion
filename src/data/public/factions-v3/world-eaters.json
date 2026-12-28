@@ -73,11 +73,9 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "samniarius-and-spinegrinder"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "samniarius-and-spinegrinder": "Samni’arius and Spinegrinder"
         },
         "typeId": "angron",
@@ -2796,6 +2794,9 @@
           "armoured-tracks": "Armoured tracks",
           "soulshatter-lascannon": "Soulshatter lascannon"
         },
+        "equippedCounts": {
+          "soulshatter-lascannon": 2
+        },
         "typeId": "chaos-land-raider",
         "typeName": "Chaos Land Raider"
       }
@@ -3399,7 +3400,7 @@
           {
             "id": "combi-bolter",
             "name": "Combi-bolter",
-            "min": 0,
+            "min": 1,
             "max": 1,
             "defaultOptionIds": [
               "combi-bolter"
@@ -4302,6 +4303,10 @@
           "twin-heavy-bolter": "Twin heavy bolter",
           "thunderhawk-cluster-bombs": "Thunderhawk cluster bombs",
           "thunderhawk-heavy-cannon": "Thunderhawk heavy cannon"
+        },
+        "equippedCounts": {
+          "lascannon": 2,
+          "twin-heavy-bolter": 4
         },
         "typeId": "chaos-thunderhawk-legends",
         "typeName": "Chaos Thunderhawk [Legends]"
@@ -8311,6 +8316,9 @@
           "autopistol": "Autopistol",
           "close-combat-weapon": "Close combat weapon"
         },
+        "equippedCounts": {
+          "autopistol": 2
+        },
         "typeId": "goremonger",
         "typeName": "Goremonger"
       },
@@ -11835,6 +11843,9 @@
           "armoured-tracks": "Armoured tracks",
           "twin-lascannon": "Twin lascannon"
         },
+        "equippedCounts": {
+          "twin-lascannon": 2
+        },
         "typeId": "land-raider-proteus-legends",
         "typeName": "Land Raider Proteus [Legends]"
       }
@@ -14004,8 +14015,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "herakles-pattern-autocannon",
-          "two-heavy-bolters"
+          "herakles-pattern-autocannon"
         ],
         "wargearGroups": [
           {
@@ -14027,19 +14037,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "herakles-pattern-autocannon": "Herakles-pattern autocannon",
-          "two-heavy-bolters": "Two heavy bolters"
+          "herakles-pattern-autocannon": "Herakles-pattern autocannon"
         },
         "typeId": "sicaran-battle-tank-legends",
         "typeName": "Sicaran Battle Tank [Legends]"
@@ -14209,8 +14213,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "punisher-rotary-cannon",
-          "two-heavy-bolters"
+          "punisher-rotary-cannon"
         ],
         "wargearGroups": [
           {
@@ -14232,19 +14235,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "punisher-rotary-cannon": "Punisher rotary cannon",
-          "two-heavy-bolters": "Two heavy bolters"
+          "punisher-rotary-cannon": "Punisher rotary cannon"
         },
         "typeId": "sicaran-punisher-legends",
         "typeName": "Sicaran Punisher [Legends]"
@@ -14414,8 +14411,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "venator-neutron-laser",
-          "two-heavy-bolters"
+          "venator-neutron-laser"
         ],
         "wargearGroups": [
           {
@@ -14437,19 +14433,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "venator-neutron-laser": "Venator neutron laser",
-          "two-heavy-bolters": "Two heavy bolters"
+          "venator-neutron-laser": "Venator neutron laser"
         },
         "typeId": "sicaran-venator-legends",
         "typeName": "Sicaran Venator [Legends]"
@@ -14874,6 +14864,10 @@
           "twin-lascannon": "Twin lascannon",
           "armoured-hull": "Armoured hull",
           "hellstrike-missile-battery": "Hellstrike missile battery"
+        },
+        "equippedCounts": {
+          "twin-heavy-bolter": 3,
+          "twin-lascannon": 4
         },
         "typeId": "sokar-pattern-stormbird-legends",
         "typeName": "Sokar-pattern Stormbird [Legends]"
@@ -16090,6 +16084,9 @@
           "twin-lascannon": "Twin lascannon",
           "armoured-hull": "Armoured hull",
           "xiphon-missile-battery": "Xiphon missile battery"
+        },
+        "equippedCounts": {
+          "twin-lascannon": 2
         },
         "typeId": "xiphon-interceptor-legends",
         "typeName": "Xiphon Interceptor [Legends]"

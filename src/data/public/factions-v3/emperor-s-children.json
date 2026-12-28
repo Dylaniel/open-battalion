@@ -1192,6 +1192,9 @@
           "armoured-tracks": "Armoured tracks",
           "soulshatter-lascannon": "Soulshatter lascannon"
         },
+        "equippedCounts": {
+          "soulshatter-lascannon": 2
+        },
         "typeId": "chaos-land-raider",
         "typeName": "Chaos Land Raider"
       }
@@ -6114,13 +6117,11 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "malefic-lash",
           "serpentine-tail",
           "daemonic-blades"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "malefic-lash": "Malefic lash",
           "serpentine-tail": "Serpentine tail",
           "daemonic-blades": "Daemonic blades"

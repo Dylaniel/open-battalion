@@ -268,6 +268,10 @@
           "twin-cognis-lascannon": "Twin cognis lascannon",
           "command-uplink": "Command Uplink"
         },
+        "equippedCounts": {
+          "cognis-heavy-stubber": 2,
+          "heavy-phosphor-blaster": 2
+        },
         "typeId": "archaeopter-stratoraptor",
         "typeName": "Archaeopter Stratoraptor"
       }
@@ -7412,6 +7416,9 @@
           "clawed-limbs": "Clawed limbs",
           "phosphor-pistol": "Phosphor pistol"
         },
+        "equippedCounts": {
+          "phosphor-pistol": 2
+        },
         "typeId": "serberys-sulphurhound",
         "typeName": "Serberys Sulphurhound"
       },
@@ -9569,6 +9576,9 @@
           "cognis-heavy-stubber": "Cognis heavy stubber",
           "disruptor-missile-launcher": "Disruptor missile launcher",
           "belleros-energy-cannon": "Belleros energy cannon"
+        },
+        "equippedCounts": {
+          "cognis-heavy-stubber": 3
         },
         "typeId": "skorpius-disintegrator",
         "typeName": "Skorpius Disintegrator"

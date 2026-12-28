@@ -10097,11 +10097,30 @@
             ],
             "name": "Helfrost cannon",
             "groupId": "replace-assault-cannon"
+          },
+          {
+            "id": "ranged-weapon-heavy-flamer-2",
+            "description": "Ranged Weapon: Heavy Flamer",
+            "exclusiveWith": [
+              "ranged-weapon-storm-bolter-2"
+            ],
+            "name": "Heavy Flamer",
+            "groupId": "ranged-weapon-2"
+          },
+          {
+            "id": "ranged-weapon-storm-bolter-2",
+            "description": "Ranged Weapon: Storm bolter",
+            "exclusiveWith": [
+              "ranged-weapon-heavy-flamer-2"
+            ],
+            "name": "Storm bolter",
+            "groupId": "ranged-weapon-2"
           }
         ],
         "equippedWargear": [
           "dreadnought-combat-weapon",
-          "assault-cannon"
+          "assault-cannon",
+          "storm-bolter"
         ],
         "wargearGroups": [
           {
@@ -10152,11 +10171,62 @@
                 }
               }
             ]
+          },
+          {
+            "id": "ranged-weapon-2",
+            "name": "Ranged Weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "ranged-weapon-storm-bolter-2"
+            ],
+            "replaces": [
+              "storm-bolter"
+            ],
+            "limitModifiers": [
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "venerable-dreadnought",
+                        "optionId": "fenrisian-great-axe-and-blizzard-shield"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "venerable-dreadnought",
+                        "optionId": "fenrisian-great-axe-and-blizzard-shield"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
+            ]
           }
         ],
         "wargearNames": {
           "dreadnought-combat-weapon": "Dreadnought Combat Weapon",
-          "assault-cannon": "Assault Cannon"
+          "assault-cannon": "Assault Cannon",
+          "storm-bolter": "Storm bolter"
         },
         "typeId": "venerable-dreadnought",
         "typeName": "Venerable Dreadnought"
@@ -14962,6 +15032,9 @@
             "min": 0,
             "max": 1,
             "defaultOptionIds": [],
+            "startOptionIds": [
+              "pistols-bolt-pistol"
+            ],
             "limitModifiers": [
               {
                 "field": "max",
@@ -14989,6 +15062,9 @@
             "min": 0,
             "max": 1,
             "defaultOptionIds": [],
+            "startOptionIds": [
+              "ranged-weapons-boltgun"
+            ],
             "limitModifiers": [
               {
                 "field": "max",
@@ -15472,6 +15548,9 @@
             "min": 0,
             "max": 1,
             "defaultOptionIds": [],
+            "startOptionIds": [
+              "bolters-storm-bolter"
+            ],
             "limitModifiers": [
               {
                 "field": "max",
@@ -15547,6 +15626,9 @@
             "min": 0,
             "max": 1,
             "defaultOptionIds": [],
+            "startOptionIds": [
+              "melee-weapons-power-weapon"
+            ],
             "limitModifiers": [
               {
                 "field": "max",
@@ -15763,18 +15845,6 @@
           "Twin-linked"
         ],
         "weaponSkill": 3
-      },
-      {
-        "id": "close-combat-weapon",
-        "name": "Close combat weapon",
-        "type": "Melee",
-        "range": "Melee",
-        "attacks": 3,
-        "strength": 4,
-        "armourPenetration": 0,
-        "damage": 1,
-        "abilities": [],
-        "weaponSkill": 3
       }
     ],
     "abilities": [
@@ -15896,9 +15966,7 @@
             "max": 1
           }
         ],
-        "equippedWargear": [
-          "close-combat-weapon"
-        ],
+        "equippedWargear": [],
         "wargearGroups": [
           {
             "id": "storm-shield",
@@ -15913,6 +15981,9 @@
             "min": 0,
             "max": 1,
             "defaultOptionIds": [],
+            "startOptionIds": [
+              "pistols-bolt-pistol"
+            ],
             "limitModifiers": [
               {
                 "field": "max",
@@ -15966,12 +16037,12 @@
             "name": "Melee weapons",
             "min": 0,
             "max": 2,
-            "defaultOptionIds": []
+            "defaultOptionIds": [],
+            "startOptionIds": [
+              "melee-weapons-astartes-chainsword"
+            ]
           }
         ],
-        "wargearNames": {
-          "close-combat-weapon": "Close combat weapon"
-        },
         "typeId": "wolf-guard-pack-leader",
         "typeName": "Wolf Guard Pack Leader"
       }
@@ -19482,9 +19553,7 @@
           }
         ],
         "equippedWargear": [
-          "close-combat-weapon",
-          "boltgun",
-          "bolt-pistol"
+          "close-combat-weapon"
         ],
         "wargearGroups": [
           {
@@ -19492,11 +19561,9 @@
             "name": "Ranged weapons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
+            "defaultOptionIds": [],
+            "startOptionIds": [
               "ranged-weapons-boltgun"
-            ],
-            "replaces": [
-              "boltgun"
             ],
             "limitModifiers": [
               {
@@ -19524,11 +19591,9 @@
             "name": "Pistols",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
+            "defaultOptionIds": [],
+            "startOptionIds": [
               "pistols-bolt-pistol"
-            ],
-            "replaces": [
-              "bolt-pistol"
             ],
             "limitModifiers": [
               {
@@ -19560,9 +19625,7 @@
           }
         ],
         "wargearNames": {
-          "close-combat-weapon": "Close combat weapon",
-          "boltgun": "Boltgun",
-          "bolt-pistol": "Bolt pistol"
+          "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "wolf-scout-pack-leader",
         "typeName": "Wolf Scout Pack Leader"
@@ -20013,6 +20076,20 @@
         "ballisticSkill": 3
       },
       {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
         "id": "fenrisian-great-axe-strike",
         "name": "➤ Fenrisian great axe - strike",
         "type": "Melee",
@@ -20123,11 +20200,19 @@
             ],
             "name": "Heavy Flamer",
             "groupId": "ranged-weapon"
+          },
+          {
+            "id": "storm-bolter-storm-bolter",
+            "description": "Storm bolter: Storm bolter",
+            "exclusiveWith": [],
+            "name": "Storm bolter",
+            "groupId": "storm-bolter"
           }
         ],
         "equippedWargear": [
           "fenrisian-great-axe",
-          "great-wolf-claw"
+          "great-wolf-claw",
+          "storm-bolter"
         ],
         "wargearGroups": [
           {
@@ -20151,11 +20236,62 @@
             "max": 1,
             "defaultOptionIds": [],
             "parentOptionId": "wargear-blizzard-shield"
+          },
+          {
+            "id": "storm-bolter",
+            "name": "Storm bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "storm-bolter-storm-bolter"
+            ],
+            "replaces": [
+              "storm-bolter"
+            ],
+            "limitModifiers": [
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "wulfen-dreadnought",
+                        "optionId": "wargear-blizzard-shield"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "wulfen-dreadnought",
+                        "optionId": "wargear-blizzard-shield"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
+            ]
           }
         ],
         "wargearNames": {
           "fenrisian-great-axe": "Fenrisian great axe",
-          "great-wolf-claw": "Great wolf claw"
+          "great-wolf-claw": "Great wolf claw",
+          "storm-bolter": "Storm bolter"
         },
         "typeId": "wulfen-dreadnought",
         "typeName": "Wulfen Dreadnought"

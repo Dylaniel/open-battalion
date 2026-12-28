@@ -3023,6 +3023,9 @@
           "lascannon": "Lascannon",
           "avenger-bolt-cannon": "Avenger bolt cannon"
         },
+        "equippedCounts": {
+          "lascannon": 2
+        },
         "typeId": "avenger-strike-fighter",
         "typeName": "Avenger Strike Fighter"
       }
@@ -3441,6 +3444,9 @@
           "baneblade-cannon": "Baneblade cannon",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
         },
+        "equippedCounts": {
+          "lascannon": 2
+        },
         "typeId": "baneblade",
         "typeName": "Baneblade"
       }
@@ -3820,6 +3826,9 @@
           "tremor-cannon": "Tremor cannon",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
         },
+        "equippedCounts": {
+          "lascannon": 2
+        },
         "typeId": "banehammer",
         "typeName": "Banehammer"
       }
@@ -4192,6 +4201,9 @@
           "twin-heavy-bolter": "Twin heavy bolter",
           "quake-cannon": "Quake cannon",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
+        },
+        "equippedCounts": {
+          "lascannon": 2
         },
         "typeId": "banesword",
         "typeName": "Banesword"
@@ -10533,6 +10545,9 @@
           "armoured-tracks": "Armoured tracks",
           "heavy-stubber": "Heavy stubber"
         },
+        "equippedCounts": {
+          "heavy-stubber": 2
+        },
         "typeId": "centaur-light-carrier-legends",
         "typeName": "Centaur Light Carrier [Legends]"
       }
@@ -11591,6 +11606,9 @@
           "chiron-gatling-cannon": "Chiron gatling cannon",
           "power-sword-and-manus-mortis": "Power sword and Manus Mortis"
         },
+        "equippedCounts": {
+          "prefectus-heavy-stubber": 2
+        },
         "typeId": "commissar-graves",
         "typeName": "Commissar Graves"
       }
@@ -11960,6 +11978,9 @@
         "wargearNames": {
           "heavy-bolter": "Heavy bolter",
           "armoured-tracks": "Armoured tracks"
+        },
+        "equippedCounts": {
+          "heavy-bolter": 4
         },
         "typeId": "crassus-legends",
         "typeName": "Crassus [Legends]"
@@ -16180,6 +16201,9 @@
           "magma-cannon": "Magma cannon",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
         },
+        "equippedCounts": {
+          "lascannon": 2
+        },
         "typeId": "doomhammer",
         "typeName": "Doomhammer"
       }
@@ -18368,6 +18392,9 @@
           "landing-ramp": "Landing ramp",
           "2-gorgon-mortars": "2 Gorgon Mortars"
         },
+        "equippedCounts": {
+          "twin-heavy-stubber": 2
+        },
         "typeId": "gorgon-heavy-transport-legends",
         "typeName": "Gorgon Heavy Transport [Legends]"
       }
@@ -19489,6 +19516,9 @@
           "twin-heavy-bolter": "Twin heavy bolter",
           "hellhammer-cannon": "Hellhammer cannon",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
+        },
+        "equippedCounts": {
+          "lascannon": 2
         },
         "typeId": "hellhammer",
         "typeName": "Hellhammer"
@@ -25626,13 +25656,11 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "sols-righteous-gaze",
           "conquest",
           "konstantins-hooves"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "sols-righteous-gaze": "Sol's Righteous Gaze",
           "conquest": "Conquest",
           "konstantins-hooves": "Konstantin's hooves"
@@ -27896,7 +27924,7 @@
           "armoured-tracks",
           "demolisher-cannon",
           "malcador-twin-lascannon",
-          "two-autocannons"
+          "two-heavy-bolters"
         ],
         "wargearGroups": [
           {
@@ -27912,10 +27940,10 @@
             "min": 1,
             "max": 1,
             "defaultOptionIds": [
-              "sponsons-two-autocannons"
+              "sponsons-two-heavy-bolters"
             ],
             "replaces": [
-              "two-autocannons"
+              "two-heavy-bolters"
             ]
           },
           {
@@ -27930,7 +27958,7 @@
           "armoured-tracks": "Armoured tracks",
           "demolisher-cannon": "Demolisher cannon",
           "malcador-twin-lascannon": "Malcador twin lascannon",
-          "two-autocannons": "Two autocannons"
+          "two-heavy-bolters": "Two heavy bolters"
         },
         "typeId": "malcador-annihilator-legends",
         "typeName": "Malcador Annihilator [Legends]"
@@ -28185,6 +28213,9 @@
           "demolisher-cannon": "Demolisher cannon",
           "two-heavy-bolters": "Two heavy bolters"
         },
+        "equippedCounts": {
+          "heavy-bolter": 5
+        },
         "typeId": "malcador-defender-legends",
         "typeName": "Malcador Defender [Legends]"
       }
@@ -28364,9 +28395,22 @@
             "groupId": "hunter-killer-missile"
           },
           {
+            "id": "sponsons-two-heavy-stubbers",
+            "description": "Sponsons: Two heavy stubbers",
+            "exclusiveWith": [
+              "sponsons-two-autocannons",
+              "sponsons-two-heavy-bolters",
+              "sponsons-two-lascannons",
+              "sponsons-two-heavy-flamers"
+            ],
+            "name": "Two heavy stubbers",
+            "groupId": "sponsons"
+          },
+          {
             "id": "sponsons-two-autocannons",
             "description": "Sponsons: Two autocannons",
             "exclusiveWith": [
+              "sponsons-two-heavy-stubbers",
               "sponsons-two-heavy-bolters",
               "sponsons-two-lascannons",
               "sponsons-two-heavy-flamers"
@@ -28378,6 +28422,7 @@
             "id": "sponsons-two-heavy-bolters",
             "description": "Sponsons: Two heavy bolters",
             "exclusiveWith": [
+              "sponsons-two-heavy-stubbers",
               "sponsons-two-autocannons",
               "sponsons-two-lascannons",
               "sponsons-two-heavy-flamers"
@@ -28389,6 +28434,7 @@
             "id": "sponsons-two-lascannons",
             "description": "Sponsons: Two lascannons",
             "exclusiveWith": [
+              "sponsons-two-heavy-stubbers",
               "sponsons-two-autocannons",
               "sponsons-two-heavy-bolters",
               "sponsons-two-heavy-flamers"
@@ -28400,6 +28446,7 @@
             "id": "sponsons-two-heavy-flamers",
             "description": "Sponsons: Two heavy flamers",
             "exclusiveWith": [
+              "sponsons-two-heavy-stubbers",
               "sponsons-two-autocannons",
               "sponsons-two-heavy-bolters",
               "sponsons-two-lascannons"
@@ -28429,7 +28476,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "inferno-gun",
-          "two-heavy-bolters"
+          "two-heavy-stubbers"
         ],
         "wargearGroups": [
           {
@@ -28445,10 +28492,10 @@
             "min": 1,
             "max": 1,
             "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
+              "sponsons-two-heavy-stubbers"
             ],
             "replaces": [
-              "two-heavy-bolters"
+              "two-heavy-stubbers"
             ]
           },
           {
@@ -28462,7 +28509,7 @@
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "inferno-gun": "Inferno gun",
-          "two-heavy-bolters": "Two heavy bolters"
+          "two-heavy-stubbers": "Two heavy stubbers"
         },
         "typeId": "malcador-infernus-legends",
         "typeName": "Malcador Infernus [Legends]"
@@ -29045,6 +29092,10 @@
           "lascannon": "Lascannon",
           "heavy-bombs": "Heavy bombs"
         },
+        "equippedCounts": {
+          "heavy-bolter": 2,
+          "lascannon": 2
+        },
         "typeId": "marauder-bomber-legends",
         "typeName": "Marauder Bomber [Legends]"
       }
@@ -29373,6 +29424,10 @@
           "heavy-bolter": "Heavy bolter",
           "marauder-nose-autocannons": "Marauder nose autocannons",
           "assault-cannon": "Assault cannon"
+        },
+        "equippedCounts": {
+          "heavy-bolter": 2,
+          "assault-cannon": 2
         },
         "typeId": "marauder-destroyer-legends",
         "typeName": "Marauder Destroyer [Legends]"
@@ -31603,6 +31658,9 @@
           "heavy-bolter": "Heavy bolter",
           "armoured-tracks": "Armoured tracks",
           "praetor-launcher": "Praetor launcher"
+        },
+        "equippedCounts": {
+          "heavy-bolter": 2
         },
         "typeId": "praetor-legends",
         "typeName": "Praetor [Legends]"
@@ -35946,6 +36004,9 @@
           "volcano-cannon": "Volcano cannon",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
         },
+        "equippedCounts": {
+          "lascannon": 2
+        },
         "typeId": "shadowsword",
         "typeName": "Shadowsword"
       }
@@ -36741,6 +36802,9 @@
           "stormblade-plasma-blastgun": "Stormblade plasma blastgun",
           "2-twin-heavy-bolters": "2 Twin Heavy Bolters"
         },
+        "equippedCounts": {
+          "lascannon": 2
+        },
         "typeId": "stormblade-legends",
         "typeName": "Stormblade [Legends]"
       }
@@ -37135,6 +37199,10 @@
           "vulcan-mega-bolter": "Vulcan mega-bolter",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
         },
+        "equippedCounts": {
+          "lascannon": 2,
+          "heavy-stubber": 2
+        },
         "typeId": "stormlord",
         "typeName": "Stormlord"
       }
@@ -37512,6 +37580,9 @@
           "armoured-tracks": "Armoured tracks",
           "stormsword-siege-cannon": "Stormsword siege cannon",
           "2-twin-heavy-flamers": "2 Twin Heavy Flamers"
+        },
+        "equippedCounts": {
+          "lascannon": 2
         },
         "typeId": "stormsword",
         "typeName": "Stormsword"
@@ -39094,6 +39165,9 @@
         "wargearNames": {
           "hot-shot-laspistol": "Hot-shot laspistol",
           "close-combat-weapon": "Close combat weapon"
+        },
+        "equippedCounts": {
+          "hot-shot-laspistol": 2
         },
         "typeId": "tempestus-aquilon",
         "typeName": "Tempestus Aquilon"
@@ -41283,6 +41357,9 @@
         "wargearNames": {
           "armoured-hull": "Armoured hull",
           "lascannon": "Lascannon"
+        },
+        "equippedCounts": {
+          "lascannon": 2
         },
         "typeId": "voss-pattern-lightning-legends",
         "typeName": "Voss-pattern Lightning [Legends]"

@@ -17272,44 +17272,7 @@
             "name": "Twin lightning claws",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [],
-            "limitModifiers": [
-              {
-                "field": "max",
-                "op": "set",
-                "value": 0,
-                "when": {
-                  "any": [
-                    {
-                      "count": {
-                        "kind": "group",
-                        "refs": [
-                          {
-                            "modelGroupId": "captain-on-bike-legends",
-                            "groupId": "replace-bolt-pistol"
-                          }
-                        ]
-                      },
-                      "op": "atLeast",
-                      "value": 1
-                    },
-                    {
-                      "count": {
-                        "kind": "group",
-                        "refs": [
-                          {
-                            "modelGroupId": "captain-on-bike-legends",
-                            "groupId": "replace-astartes-chainsword"
-                          }
-                        ]
-                      },
-                      "op": "atLeast",
-                      "value": 1
-                    }
-                  ]
-                }
-              }
-            ]
+            "defaultOptionIds": []
           },
           {
             "id": "replace-bolt-pistol",
@@ -17325,6 +17288,24 @@
             "limitModifiers": [
               {
                 "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "captain-on-bike-legends",
+                        "optionId": "twin-lightning-claws"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
                 "op": "set",
                 "value": 0,
                 "when": {
@@ -17357,6 +17338,24 @@
             "limitModifiers": [
               {
                 "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "captain-on-bike-legends",
+                        "optionId": "twin-lightning-claws"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
                 "op": "set",
                 "value": 0,
                 "when": {
@@ -18593,6 +18592,10 @@
           "hunter-killer-missile": "Hunter-killer missile",
           "twin-assault-cannon": "Twin assault cannon",
           "tarsus-scorpii": "Tarsus Scorpii"
+        },
+        "equippedCounts": {
+          "heavy-flamer": 2,
+          "hunter-killer-missile": 3
         },
         "typeId": "carab-culln-the-risen-legends",
         "typeName": "Carab Culln the Risen [Legends]"
@@ -26277,11 +26280,19 @@
             ],
             "name": "Astartes Shield",
             "groupId": "weapon-option-2"
+          },
+          {
+            "id": "twin-lightning-claws",
+            "description": "Wargear: Twin lightning claws",
+            "exclusiveWith": [],
+            "name": "Twin lightning claws",
+            "groupId": "twin-lightning-claws"
           }
         ],
         "equippedWargear": [
-          "twin-lightning-claws",
-          "bolt-pistol"
+          "bolt-pistol",
+          "boltgun",
+          "close-combat-weapon"
         ],
         "wargearGroups": [
           {
@@ -26294,6 +26305,44 @@
             ],
             "replaces": [
               "bolt-pistol"
+            ],
+            "limitModifiers": [
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "company-veterans",
+                        "optionId": "twin-lightning-claws"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "company-veterans",
+                        "optionId": "twin-lightning-claws"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
             ]
           },
           {
@@ -26301,12 +26350,63 @@
             "name": "Weapon Option 2",
             "min": 1,
             "max": 1,
+            "defaultOptionIds": [
+              "weapon-option-2-boltgun"
+            ],
+            "replaces": [
+              "boltgun"
+            ],
+            "limitModifiers": [
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "company-veterans",
+                        "optionId": "twin-lightning-claws"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "company-veterans",
+                        "optionId": "twin-lightning-claws"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "twin-lightning-claws",
+            "name": "Twin lightning claws",
+            "min": 0,
+            "max": 1,
             "defaultOptionIds": []
           }
         ],
         "wargearNames": {
-          "twin-lightning-claws": "Twin lightning claws",
-          "bolt-pistol": "Bolt pistol"
+          "bolt-pistol": "Bolt pistol",
+          "boltgun": "Boltgun",
+          "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "company-veterans",
         "typeName": "Company Veterans"
@@ -30003,16 +30103,16 @@
     "pointTiers": [
       {
         "composition": {
-          "devastator-marine-w-boltgun": 0,
-          "devastator-marine-w-heavy-weapon": 4,
+          "devastator-marine-w-boltgun": 4,
+          "devastator-marine-w-heavy-weapon": 0,
           "devastator-sergeant": 1
         },
         "points": 120
       },
       {
         "composition": {
-          "devastator-marine-w-boltgun": 5,
-          "devastator-marine-w-heavy-weapon": 4,
+          "devastator-marine-w-boltgun": 9,
+          "devastator-marine-w-heavy-weapon": 0,
           "devastator-sergeant": 1
         },
         "points": 200
@@ -32481,6 +32581,9 @@
           "tempest-bolter": "Tempest Bolter",
           "twin-heavy-onslaught-gatling-cannon": "Twin Heavy Onslaught Gatling Cannon"
         },
+        "equippedCounts": {
+          "tempest-bolter": 2
+        },
         "typeId": "gladiator-reaper",
         "typeName": "Gladiator Reaper"
       }
@@ -32662,6 +32765,9 @@
           "armoured-hull": "Armoured Hull",
           "multi-melta": "Multi-melta",
           "twin-las-talon": "Twin Las-talon"
+        },
+        "equippedCounts": {
+          "multi-melta": 2
         },
         "typeId": "gladiator-valiant",
         "typeName": "Gladiator Valiant"
@@ -38337,6 +38443,9 @@
           "twin-heavy-bolter": "Twin heavy bolter",
           "godhammer-lascannon": "Godhammer Lascannon"
         },
+        "equippedCounts": {
+          "godhammer-lascannon": 2
+        },
         "typeId": "land-raider",
         "typeName": "Land Raider"
       }
@@ -38881,6 +38990,9 @@
           "hurricane-bolter": "Hurricane Bolter",
           "twin-assault-cannon": "Twin assault cannon"
         },
+        "equippedCounts": {
+          "hurricane-bolter": 2
+        },
         "typeId": "land-raider-crusader",
         "typeName": "Land Raider Crusader"
       }
@@ -39123,6 +39235,9 @@
           "godhammer-lascannons": "Godhammer Lascannons",
           "grav-cannon": "Grav-cannon"
         },
+        "equippedCounts": {
+          "godhammer-lascannons": 2
+        },
         "typeId": "land-raider-excelsior-legends",
         "typeName": "Land Raider Excelsior [Legends]"
       }
@@ -39305,6 +39420,9 @@
           "godhammer-lascannons": "Godhammer Lascannons",
           "helios-launcher": "Helios Launcher"
         },
+        "equippedCounts": {
+          "godhammer-lascannons": 2
+        },
         "typeId": "land-raider-helios-legends",
         "typeName": "Land Raider Helios [Legends]"
       }
@@ -39457,6 +39575,13 @@
             "groupId": "hunter-killer-missile"
           },
           {
+            "id": "multi-melta",
+            "description": "Wargear: Multi-melta",
+            "exclusiveWith": [],
+            "name": "Multi-melta",
+            "groupId": "multi-melta"
+          },
+          {
             "id": "storm-bolter",
             "description": "Wargear: Storm bolter",
             "exclusiveWith": [],
@@ -39466,13 +39591,19 @@
         ],
         "equippedWargear": [
           "armoured-tracks",
-          "multi-melta",
           "quad-heavy-bolter"
         ],
         "wargearGroups": [
           {
             "id": "hunter-killer-missile",
             "name": "Hunter-killer missile",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "multi-melta",
+            "name": "Multi-melta",
             "min": 0,
             "max": 1,
             "defaultOptionIds": []
@@ -39487,8 +39618,10 @@
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured Tracks",
-          "multi-melta": "Multi-melta",
           "quad-heavy-bolter": "Quad Heavy Bolter"
+        },
+        "equippedCounts": {
+          "quad-heavy-bolter": 2
         },
         "typeId": "land-raider-prometheus-legends",
         "typeName": "Land Raider Prometheus [Legends]"
@@ -39760,6 +39893,9 @@
           "armoured-tracks": "Armoured tracks",
           "twin-lascannon": "Twin lascannon"
         },
+        "equippedCounts": {
+          "twin-lascannon": 2
+        },
         "typeId": "land-raider-proteus-legends",
         "typeName": "Land Raider Proteus [Legends]"
       }
@@ -39972,6 +40108,9 @@
           "armoured-tracks": "Armoured Tracks",
           "twin-assault-cannon": "Twin assault cannon",
           "flamestorm-cannon": "Flamestorm Cannon"
+        },
+        "equippedCounts": {
+          "flamestorm-cannon": 2
         },
         "typeId": "land-raider-redeemer",
         "typeName": "Land Raider Redeemer"
@@ -43715,8 +43854,7 @@
         ],
         "equippedWargear": [
           "force-weapon",
-          "smite",
-          "storm-bolter"
+          "smite"
         ],
         "wargearGroups": [
           {
@@ -43724,18 +43862,12 @@
             "name": "Weapon",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "weapon-storm-bolter"
-            ],
-            "replaces": [
-              "storm-bolter"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "force-weapon": "Force weapon",
-          "smite": "Smite",
-          "storm-bolter": "Storm bolter"
+          "smite": "Smite"
         },
         "typeId": "librarian-in-terminator-armour",
         "typeName": "Librarian in Terminator Armour"
@@ -56854,12 +56986,14 @@
         "equippedWargear": [
           "combat-knife",
           "astartes-shotgun",
-          "astartes-grenade-launcher"
+          "astartes-grenade-launcher",
+          "bolt-pistol"
         ],
         "wargearNames": {
           "combat-knife": "Combat Knife",
           "astartes-shotgun": "Astartes Shotgun",
-          "astartes-grenade-launcher": "Astartes grenade launcher"
+          "astartes-grenade-launcher": "Astartes grenade launcher",
+          "bolt-pistol": "Bolt pistol"
         },
         "typeId": "scout-biker",
         "typeName": "Scout Biker"
@@ -56882,12 +57016,14 @@
         "equippedWargear": [
           "twin-boltgun",
           "astartes-shotgun",
-          "combat-knife"
+          "combat-knife",
+          "bolt-pistol"
         ],
         "wargearNames": {
           "twin-boltgun": "Twin boltgun",
           "astartes-shotgun": "Astartes Shotgun",
-          "combat-knife": "Combat Knife"
+          "combat-knife": "Combat Knife",
+          "bolt-pistol": "Bolt pistol"
         },
         "typeId": "scout-biker",
         "typeName": "Scout Biker"
@@ -58061,8 +58197,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "arcus-multi-launcher",
-          "two-heavy-bolters"
+          "arcus-multi-launcher"
         ],
         "wargearGroups": [
           {
@@ -58084,19 +58219,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "arcus-multi-launcher": "Arcus multi-launcher",
-          "two-heavy-bolters": "Two heavy bolters"
+          "arcus-multi-launcher": "Arcus multi-launcher"
         },
         "typeId": "sicaran-arcus-legends",
         "typeName": "Sicaran Arcus [Legends]"
@@ -58267,8 +58396,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "herakles-pattern-autocannon",
-          "two-heavy-bolters"
+          "herakles-pattern-autocannon"
         ],
         "wargearGroups": [
           {
@@ -58290,19 +58418,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "herakles-pattern-autocannon": "Herakles-pattern autocannon",
-          "two-heavy-bolters": "Two heavy bolters"
+          "herakles-pattern-autocannon": "Herakles-pattern autocannon"
         },
         "typeId": "sicaran-battle-tank-legends",
         "typeName": "Sicaran Battle Tank [Legends]"
@@ -58485,8 +58607,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "omega-plasma-array",
-          "two-heavy-bolters"
+          "omega-plasma-array"
         ],
         "wargearGroups": [
           {
@@ -58508,19 +58629,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "omega-plasma-array": "Omega plasma array",
-          "two-heavy-bolters": "Two heavy bolters"
+          "omega-plasma-array": "Omega plasma array"
         },
         "typeId": "sicaran-omega-legends",
         "typeName": "Sicaran Omega [Legends]"
@@ -58691,8 +58806,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "punisher-rotary-cannon",
-          "two-heavy-bolters"
+          "punisher-rotary-cannon"
         ],
         "wargearGroups": [
           {
@@ -58714,19 +58828,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "punisher-rotary-cannon": "Punisher rotary cannon",
-          "two-heavy-bolters": "Two heavy bolters"
+          "punisher-rotary-cannon": "Punisher rotary cannon"
         },
         "typeId": "sicaran-punisher-legends",
         "typeName": "Sicaran Punisher [Legends]"
@@ -58897,8 +59005,7 @@
         "equippedWargear": [
           "armoured-tracks",
           "heavy-bolter",
-          "venator-neutron-laser",
-          "two-heavy-bolters"
+          "venator-neutron-laser"
         ],
         "wargearGroups": [
           {
@@ -58920,19 +59027,13 @@
             "name": "Sponsons",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "sponsons-two-heavy-bolters"
-            ],
-            "replaces": [
-              "two-heavy-bolters"
-            ]
+            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
           "heavy-bolter": "Heavy bolter",
-          "venator-neutron-laser": "Venator neutron laser",
-          "two-heavy-bolters": "Two heavy bolters"
+          "venator-neutron-laser": "Venator neutron laser"
         },
         "typeId": "sicaran-venator-legends",
         "typeName": "Sicaran Venator [Legends]"
@@ -59054,6 +59155,10 @@
           "twin-lascannon": "Twin lascannon",
           "armoured-hull": "Armoured hull",
           "hellstrike-missile-battery": "Hellstrike missile battery"
+        },
+        "equippedCounts": {
+          "twin-heavy-bolter": 3,
+          "twin-lascannon": 4
         },
         "typeId": "sokar-pattern-stormbird-legends",
         "typeName": "Sokar-pattern Stormbird [Legends]"
@@ -59522,6 +59627,9 @@
         "wargearNames": {
           "armoured-tracks": "Armoured Tracks",
           "icarus-stormcannon": "Icarus Stormcannon"
+        },
+        "equippedCounts": {
+          "icarus-stormcannon": 2
         },
         "typeId": "stalker-legends",
         "typeName": "Stalker [Legends]"
@@ -60307,6 +60415,9 @@
           "twin-ironhail-heavy-stubber": "Twin Ironhail Heavy Stubber",
           "close-combat-weapon": "Close combat weapon"
         },
+        "equippedCounts": {
+          "fragstorm-grenade-launcher": 2
+        },
         "typeId": "storm-speeder-hailstrike",
         "typeName": "Storm Speeder Hailstrike"
       }
@@ -60421,6 +60532,9 @@
           "hammerstrike-missile-launcher": "Hammerstrike Missile Launcher",
           "krakstorm-grenade-launcher": "Krakstorm Grenade Launcher",
           "melta-destroyer": "Melta Destroyer"
+        },
+        "equippedCounts": {
+          "krakstorm-grenade-launcher": 2
         },
         "typeId": "storm-speeder-hammerstrike",
         "typeName": "Storm Speeder Hammerstrike"
@@ -61107,6 +61221,9 @@
           "stormstrike-missiles": "Stormstrike Missiles",
           "twin-assault-cannon": "Twin assault cannon",
           "typhoon-missile-launcher": "Typhoon missile launcher"
+        },
+        "equippedCounts": {
+          "stormstrike-missiles": 2
         },
         "typeId": "stormraven-gunship",
         "typeName": "Stormraven Gunship"
@@ -65693,6 +65810,10 @@
           "lascannon": "Lascannon",
           "terminus-lascannon": "Terminus Lascannon"
         },
+        "equippedCounts": {
+          "lascannon": 2,
+          "terminus-lascannon": 3
+        },
         "typeId": "terminus-ultra-legends",
         "typeName": "Terminus Ultra [Legends]"
       }
@@ -66283,6 +66404,10 @@
           "thunderhawk-cluster-bombs": "Thunderhawk cluster bombs",
           "thunderhawk-heavy-cannon": "Thunderhawk heavy cannon"
         },
+        "equippedCounts": {
+          "lascannon": 2,
+          "twin-heavy-bolter": 4
+        },
         "typeId": "thunderhawk-gunship",
         "typeName": "Thunderhawk Gunship"
       }
@@ -66388,6 +66513,9 @@
           "twin-heavy-bolter": "Twin heavy bolter",
           "armoured-hull": "Armoured Hull",
           "hellstrike-missile-battery": "Hellstrike missile battery"
+        },
+        "equippedCounts": {
+          "twin-heavy-bolter": 4
         },
         "typeId": "thunderhawk-transporter-legends",
         "typeName": "Thunderhawk Transporter [Legends]"
@@ -69074,7 +69202,8 @@
         ],
         "equippedWargear": [
           "armoured-tracks",
-          "laservolley-cannon"
+          "laservolley-cannon",
+          "storm-bolter"
         ],
         "wargearGroups": [
           {
@@ -69087,14 +69216,20 @@
           {
             "id": "storm-bolter",
             "name": "Storm bolter",
-            "min": 0,
+            "min": 1,
             "max": 1,
-            "defaultOptionIds": []
+            "defaultOptionIds": [
+              "storm-bolter"
+            ],
+            "replaces": [
+              "storm-bolter"
+            ]
           }
         ],
         "wargearNames": {
           "armoured-tracks": "Armoured tracks",
-          "laservolley-cannon": "Laservolley cannon"
+          "laservolley-cannon": "Laservolley cannon",
+          "storm-bolter": "Storm bolter"
         },
         "typeId": "vindicator-laser-destroyer-legends",
         "typeName": "Vindicator Laser Destroyer [Legends]"
@@ -69523,6 +69658,9 @@
           "twin-lascannon": "Twin lascannon",
           "armoured-hull": "Armoured hull",
           "xiphon-missile-battery": "Xiphon missile battery"
+        },
+        "equippedCounts": {
+          "twin-lascannon": 2
         },
         "typeId": "xiphon-interceptor-legends",
         "typeName": "Xiphon Interceptor [Legends]"

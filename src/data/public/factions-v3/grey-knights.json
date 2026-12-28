@@ -5543,6 +5543,10 @@
           "thunderhawk-heavy-cannon": "Thunderhawk heavy cannon",
           "thunderhawk-cluster-bombs": "Thunderhawk cluster bombs"
         },
+        "equippedCounts": {
+          "twin-heavy-bolter": 4,
+          "lascannon": 2
+        },
         "typeId": "grey-knights-thunderhawk-gunship",
         "typeName": "Grey Knights Thunderhawk Gunship"
       }
@@ -6101,6 +6105,9 @@
           "armoured-tracks": "Armoured tracks",
           "godhammer-lascannon": "Godhammer lascannon"
         },
+        "equippedCounts": {
+          "godhammer-lascannon": 2
+        },
         "typeId": "land-raider",
         "typeName": "Land Raider"
       }
@@ -6292,6 +6299,9 @@
           "armoured-tracks": "Armoured tracks",
           "twin-psycannon": "Twin psycannon"
         },
+        "equippedCounts": {
+          "heavy-incinerator": 2
+        },
         "typeId": "land-raider-banisher",
         "typeName": "Land Raider Banisher"
       }
@@ -6482,6 +6492,9 @@
           "armoured-tracks": "Armoured tracks",
           "hurricane-bolter": "Hurricane bolter"
         },
+        "equippedCounts": {
+          "hurricane-bolter": 2
+        },
         "typeId": "land-raider-crusader",
         "typeName": "Land Raider Crusader"
       }
@@ -6670,6 +6683,9 @@
           "twin-assault-cannon": "Twin assault cannon",
           "armoured-tracks": "Armoured tracks",
           "flamestorm-cannon": "Flamestorm cannon"
+        },
+        "equippedCounts": {
+          "flamestorm-cannon": 2
         },
         "typeId": "land-raider-redeemer",
         "typeName": "Land Raider Redeemer"
@@ -9027,6 +9043,9 @@
           "twin-assault-cannon": "Twin assault cannon",
           "typhoon-missile-launcher": "Typhoon missile launcher"
         },
+        "equippedCounts": {
+          "stormstrike-missile-launcher": 2
+        },
         "typeId": "stormraven-gunship",
         "typeName": "Stormraven Gunship"
       }
@@ -10712,7 +10731,6 @@
           }
         ],
         "equippedWargear": [
-          "assault-cannon-storm-bolter-and-dreadnought-combat-weapon",
           "assault-cannon",
           "storm-bolter-and-dreadnought-combat-weapon"
         ],
@@ -10743,7 +10761,6 @@
           }
         ],
         "wargearNames": {
-          "assault-cannon-storm-bolter-and-dreadnought-combat-weapon": "Assault cannon, storm bolter and Dreadnought combat weapon",
           "assault-cannon": "Assault cannon",
           "storm-bolter-and-dreadnought-combat-weapon": "Storm bolter and Dreadnought combat weapon"
         },

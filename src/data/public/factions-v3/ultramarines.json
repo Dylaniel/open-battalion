@@ -921,12 +921,10 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "warlord",
           "hand-of-dominion",
           "the-emperors-sword"
         ],
         "wargearNames": {
-          "warlord": "Warlord",
           "hand-of-dominion": "Hand of Dominion",
           "the-emperors-sword": "The Emperor's Sword"
         },

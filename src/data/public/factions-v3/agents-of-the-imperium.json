@@ -7590,8 +7590,8 @@
           "close-combat-weapon": "Close combat weapon",
           "navis-heavy-shotgun": "Navis heavy shotgun"
         },
-        "typeId": "navis-armsman",
-        "typeName": "Navis Armsman"
+        "typeId": "navis-armsman-w-heavy-shotgun",
+        "typeName": "Navis Armsman w/ heavy shotgun"
       },
       "navis-armsman-w-special-weapon": {
         "id": "navis-armsman-w-special-weapon",
@@ -7661,8 +7661,8 @@
           "close-combat-weapon": "Close combat weapon",
           "navis-las-volley": "Navis las-volley"
         },
-        "typeId": "navis-armsman",
-        "typeName": "Navis Armsman"
+        "typeId": "navis-armsman-w-special-weapon",
+        "typeName": "Navis Armsman w/ special weapon"
       },
       "navis-armsman-w-power-weapon": {
         "id": "navis-armsman-w-power-weapon",
@@ -14398,13 +14398,13 @@
         "availableOptions": [
           {
             "id": "veteran-weapons-boltgun-long-vigil-melee-weapon",
-            "description": "Veteran Weapons: Boltgun & Long Vigil melee weapon",
+            "description": "Veteran Weapons: Boltgun, Long Vigil melee weapon & close combat weapon",
             "exclusiveWith": [
               "veteran-weapons-long-vigil-ranged-weapon-close-combat-weapon",
               "veteran-weapons-astartes-shield-boltgun-close-combat-weapon",
               "veteran-weapons-astartes-shield-long-vigil-melee-weapon"
             ],
-            "name": "Boltgun & Long Vigil melee weapon",
+            "name": "Boltgun, Long Vigil melee weapon & close combat weapon",
             "groupId": "veteran-weapons"
           },
           {
@@ -14431,13 +14431,13 @@
           },
           {
             "id": "veteran-weapons-astartes-shield-long-vigil-melee-weapon",
-            "description": "Veteran Weapons: Astartes shield & Long Vigil melee weapon",
+            "description": "Veteran Weapons: Astartes shield, Long Vigil melee weapon & close combat weapon",
             "exclusiveWith": [
               "veteran-weapons-boltgun-long-vigil-melee-weapon",
               "veteran-weapons-long-vigil-ranged-weapon-close-combat-weapon",
               "veteran-weapons-astartes-shield-boltgun-close-combat-weapon"
             ],
-            "name": "Astartes shield & Long Vigil melee weapon",
+            "name": "Astartes shield, Long Vigil melee weapon & close combat weapon",
             "groupId": "veteran-weapons"
           }
         ],
@@ -14459,7 +14459,7 @@
           }
         ],
         "wargearNames": {
-          "boltgun-long-vigil-melee-weapon": "Boltgun & Long Vigil melee weapon"
+          "boltgun-long-vigil-melee-weapon": "Boltgun, Long Vigil melee weapon & close combat weapon"
         },
         "typeId": "kill-team-veteran",
         "typeName": "Kill Team Veteran"
@@ -14480,10 +14480,12 @@
         "maxQuantity": 4,
         "availableOptions": [],
         "equippedWargear": [
-          "deathwatch-thunder-hammer"
+          "deathwatch-thunder-hammer",
+          "close-combat-weapon"
         ],
         "wargearNames": {
-          "deathwatch-thunder-hammer": "Deathwatch thunder hammer"
+          "deathwatch-thunder-hammer": "Deathwatch thunder hammer",
+          "close-combat-weapon": "Close combat weapon"
         },
         "limitModifiers": [
           {
@@ -15377,6 +15379,9 @@
           "ministorum-hand-flamer": "Ministorum hand flamer",
           "close-combat-weapon": "Close combat weapon"
         },
+        "equippedCounts": {
+          "ministorum-hand-flamer": 2
+        },
         "typeId": "sanctifier",
         "typeName": "Sanctifier"
       },
@@ -16029,7 +16034,6 @@
         "equippedWargear": [
           "bolt-pistol",
           "close-combat-weapon",
-          "chainsword",
           "boltgun"
         ],
         "wargearGroups": [
@@ -16038,12 +16042,7 @@
             "name": "Melee Weapon",
             "min": 0,
             "max": 1,
-            "defaultOptionIds": [
-              "melee-weapon-chainsword"
-            ],
-            "replaces": [
-              "chainsword"
-            ]
+            "defaultOptionIds": []
           },
           {
             "id": "ranged-weapon",
@@ -16061,7 +16060,6 @@
         "wargearNames": {
           "bolt-pistol": "Bolt pistol",
           "close-combat-weapon": "Close combat weapon",
-          "chainsword": "Chainsword",
           "boltgun": "Boltgun"
         },
         "typeId": "sister-superior",

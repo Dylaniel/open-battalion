@@ -6616,8 +6616,8 @@
       {
         "composition": {
           "voidreaver-with-heavy-weapon": 0,
-          "voidreaver-with-shuriken-rifle": 4,
-          "voidreaver-with-sword-and-pistol": 0,
+          "voidreaver-with-shuriken-rifle": 0,
+          "voidreaver-with-sword-and-pistol": 4,
           "voidreaver-with-blaster": 0,
           "voidreaver-with-shredder": 0,
           "voidreaver-felarch": 1
@@ -6627,8 +6627,8 @@
       {
         "composition": {
           "voidreaver-with-heavy-weapon": 0,
-          "voidreaver-with-shuriken-rifle": 9,
-          "voidreaver-with-sword-and-pistol": 0,
+          "voidreaver-with-shuriken-rifle": 0,
+          "voidreaver-with-sword-and-pistol": 9,
           "voidreaver-with-blaster": 0,
           "voidreaver-with-shredder": 0,
           "voidreaver-felarch": 1
@@ -10348,7 +10348,8 @@
           }
         ],
         "equippedWargear": [
-          "close-combat-weapon"
+          "close-combat-weapon",
+          "blaster"
         ],
         "wargearGroups": [
           {
@@ -10356,11 +10357,17 @@
             "name": "Weapon Choice",
             "min": 1,
             "max": 1,
-            "defaultOptionIds": []
+            "defaultOptionIds": [
+              "weapon-choice-blaster"
+            ],
+            "replaces": [
+              "blaster"
+            ]
           }
         ],
         "wargearNames": {
-          "close-combat-weapon": "Close Combat Weapon"
+          "close-combat-weapon": "Close Combat Weapon",
+          "blaster": "Blaster"
         },
         "typeId": "kabalite-agent",
         "typeName": "Kabalite Agent"
@@ -13001,6 +13008,9 @@
           "bladed-wings": "Bladed wings",
           "dark-lance": "Dark lance",
           "splinterstorm-cannon": "Splinterstorm cannon"
+        },
+        "equippedCounts": {
+          "dark-lance": 2
         },
         "typeId": "raven-strike-fighter-legends",
         "typeName": "Raven Strike Fighter [Legends]"
@@ -16292,6 +16302,9 @@
           "shuriken-cannon": "Shuriken Cannon",
           "close-combat-weapon": "Close Combat Weapon"
         },
+        "equippedCounts": {
+          "shuriken-cannon": 2
+        },
         "typeId": "starweaver",
         "typeName": "Starweaver"
       }
@@ -18152,7 +18165,7 @@
           }
         ],
         "equippedWargear": [
-          "harlequins-special-weapon",
+          "troupe-masters-blade",
           "shuriken-pistol"
         ],
         "wargearGroups": [
@@ -18162,10 +18175,10 @@
             "min": 1,
             "max": 1,
             "defaultOptionIds": [
-              "melee-weapon-harlequins-special-weapon"
+              "melee-weapon-troupe-masters-blade"
             ],
             "replaces": [
-              "harlequins-special-weapon"
+              "troupe-masters-blade"
             ]
           },
           {
@@ -18182,7 +18195,7 @@
           }
         ],
         "wargearNames": {
-          "harlequins-special-weapon": "Harlequin's Special Weapon",
+          "troupe-masters-blade": "Troupe Master's Blade",
           "shuriken-pistol": "Shuriken Pistol"
         },
         "typeId": "troupe-master",
@@ -18773,6 +18786,9 @@
           "shuriken-cannon": "Shuriken Cannon",
           "close-combat-weapon": "Close Combat Weapon",
           "voidweaver-haywire-cannon": "Voidweaver Haywire Cannon"
+        },
+        "equippedCounts": {
+          "shuriken-cannon": 2
         },
         "typeId": "voidweaver",
         "typeName": "Voidweaver"
