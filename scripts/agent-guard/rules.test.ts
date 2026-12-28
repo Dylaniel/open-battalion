@@ -971,6 +971,26 @@ const LOOPS: Row[] = [
   ['allow', 'powershell', '.', "'wt' | Set-Content plain\\list.txt"],
 ];
 
+/** Tracked public data: hand edits and shell deletes/writes are blocked; git, reads, and exporter are allowed. */
+const PUBLIC_DATA: Row[] = [
+  ['data', 'bash', 'main', 'rm src/data/public/factions-v3/space-marines.json'],
+  ['data', 'bash', 'main', 'rm -rf src/data/public/factions-v3'],
+  ['data', 'bash', 'main', 'rm src/data/public/chapterOverlays.json'],
+  ['data', 'bash', 'main', "sed -i 's/a/b/' src/data/public/factions-v3/space-marines.json"],
+  ['data', 'bash', 'main', 'echo "[]" > src/data/public/factions-v3/space-marines.json'],
+  ['data', 'bash', 'main', 'echo "{}" > src/data/public/chapterOverlays.json'],
+  ['data', 'powershell', 'wt', 'Remove-Item -Recurse -Force src\\data\\public\\factions-v3'],
+  ['data', 'powershell', 'wt', "Set-Content src\\data\\public\\chapterOverlays.json '{}'"],
+  ['allow', 'bash', 'main', 'git add src/data/public/factions-v3/space-marines.json'],
+  ['allow', 'bash', 'main', 'git diff src/data/public'],
+  ['allow', 'bash', 'main', 'git status src/data/public'],
+  ['allow', 'bash', 'main', 'git checkout -- src/data/public'],
+  ['allow', 'bash', 'main', 'grep -c name src/data/public/factions-v3/*.json'],
+  ['allow', 'bash', 'main', 'sed -n 1,5p src/data/public/factions-v3/space-marines.json'],
+  ['allow', 'bash', 'main', 'node scripts/export-public-data.ts'],
+  ['allow', 'powershell', 'wt', 'node scripts/export-public-data.ts --check'],
+];
+
 const BYPASSES: Row[] = [
   ...LOOPS,
   ...SPLIT,
@@ -978,6 +998,7 @@ const BYPASSES: Row[] = [
   ...FOLDERS,
   ...DATA_FOLDERS,
   ...BY_HAND,
+  ...PUBLIC_DATA,
   ...CMD_DEL,
   ...COLON,
   ...HOOK_CONFIG,
@@ -1334,6 +1355,8 @@ describe('checkWrite', () => {
     ['.', 'FileSystem::{win}\\data\\11th\\sources\\index.md'],
     ['wt', 'src/data/factions-v3/space-marines.json'],
     ['wt', 'src/data/chapterOverlays.json'],
+    ['wt', 'src/data/public/factions-v3/space-marines.json'],
+    ['wt', 'src/data/public/chapterOverlays.json'],
     ['main', 'raw-data/game.gst'],
     ['.', '{root}/link/../data/11th/sources/index.md'],
   ])('denies a write in %s to %s', (folder, file) => {

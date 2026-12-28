@@ -3,7 +3,8 @@ export type GamePhase = 'Command' | 'Movement' | 'Shooting' | 'Charge' | 'Fight'
 export interface DetachmentBonus {
   validationKeys: string[];
   name: string;
-  description: string;
+  /** The bonus text: present in the private full library, omitted in the public prose-free data. */
+  description?: string;
   phase: GamePhase[];
 }
 
@@ -34,10 +35,14 @@ export interface Army {
  */
 export type Characteristic = number | string | null;
 
-/** A rule of a unit with its text. */
+/**
+ * A rule of a unit. `description` is the verbatim rule text in the private full library and is
+ * omitted in the public prose-free data, which keeps the name and an optional `phase`. Read it
+ * through `abilityParts` (src/utils/abilityDisplay.ts) so a rule without text prints no `Name:`.
+ */
 export interface Ability {
   name: string;
-  description: string;
+  description?: string;
   phase?: GamePhase[];
 }
 

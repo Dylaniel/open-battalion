@@ -5,10 +5,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   buildChecks,
+  hasPrivateData,
   hasRealData,
   parseSkippedTests,
+  PRIVATE_SKIPPED_NOTICE,
   runChecks,
-  SKIPPED_NOTICE,
   tail,
 } from './verify.mjs';
 
@@ -19,10 +20,15 @@ const run = async (args: string[]): Promise<{ ok: boolean; output: string }> => 
 
 const collect = async (
   checks: { name: string; args?: string[]; error?: string }[],
-  linked = true
+  privateLinked = true
 ): Promise<{ code: number; text: string }> => {
   const lines: string[] = [];
-  const code = await runChecks(checks, { run, linked, log: (l: string) => lines.push(l) });
+  const code = await runChecks(checks, {
+    run,
+    linked: true,
+    privateLinked,
+    log: (l: string) => lines.push(l),
+  });
   return { code, text: lines.join('\n') };
 };
 
@@ -41,20 +47,21 @@ describe('runChecks', () => {
     expect(text).toContain('output of bad');
     expect(text).not.toContain('output of one');
     expect(text).toContain('1 of 3 checks FAILED (second)');
-    expect(text).not.toContain(SKIPPED_NOTICE);
+    expect(text).not.toContain(PRIVATE_SKIPPED_NOTICE);
   });
 
-  it('exits 0 when all pass, and says when the real-data tests were skipped', async () => {
+  it('exits 0 when all pass, and notes when private-library tests were skipped', async () => {
     const { code, text } = await collect([{ name: 'first', args: ['one'] }], false);
 
     expect(code).toBe(0);
-    expect(text).toContain(SKIPPED_NOTICE);
+    expect(text).toContain(PRIVATE_SKIPPED_NOTICE);
   });
 
   it('reports skipped test count on the tests check line when tests are skipped', async () => {
     const lines: string[] = [];
     const code = await runChecks([{ name: 'tests', args: ['vitest'] }], {
-      linked: false,
+      linked: true,
+      privateLinked: false,
       log: (l: string) => lines.push(l),
       run: async () => ({
         ok: true,
@@ -67,6 +74,7 @@ describe('runChecks', () => {
     const noSkipLines: string[] = [];
     await runChecks([{ name: 'tests', args: ['vitest'] }], {
       linked: true,
+      privateLinked: true,
       log: (l: string) => noSkipLines.push(l),
       run: async () => ({
         ok: true,
@@ -85,18 +93,35 @@ describe('runChecks', () => {
 
 describe('buildChecks', () => {
   it('fails the data checks clearly when --data is asked for without the data', async () => {
-    const checks = buildChecks({ root: '.', data: true, linked: false });
+    const checks = buildChecks({ root: '.', data: true, linked: false, privateLinked: false });
     const failing = checks.filter((c) => 'error' in c);
-    expect(failing.map((c) => c.name)).toEqual(['data repro', 'data round-trip']);
+    expect(failing.map((c) => c.name)).toEqual([
+      'data repro',
+      'data round-trip',
+      'data public export',
+    ]);
 
     const { code, text } = await collect(failing, false);
     expect(code).toBe(1);
     expect(text).toContain('not linked');
   });
 
-  it('adds the data checks only with --data', () => {
+  it('adds the data checks only with --data, and splits repro/export from round-trip when public-only', () => {
     expect(buildChecks({ root: '.', linked: true })).toHaveLength(7);
-    expect(buildChecks({ root: '.', data: true, linked: true })).toHaveLength(9);
+    expect(buildChecks({ root: '.', data: true, linked: true, privateLinked: true })).toHaveLength(
+      10
+    );
+
+    const publicOnly = buildChecks({ root: '.', data: true, linked: true, privateLinked: false });
+    expect(publicOnly.find((c) => c.name === 'data repro')).toMatchObject({
+      error: expect.stringContaining('not linked'),
+    });
+    expect(publicOnly.find((c) => c.name === 'data public export')).toMatchObject({
+      error: expect.stringContaining('not linked'),
+    });
+    expect(publicOnly.find((c) => c.name === 'data round-trip')).toMatchObject({
+      args: expect.arrayContaining([expect.stringContaining('import-roundtrip.ts')]),
+    });
   });
 });
 
@@ -107,15 +132,24 @@ describe('helpers', () => {
     if (dir) fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  it('counts the data as linked only with both the factions and the overlays', () => {
+  it('separates public data (hasRealData) from linked private data (hasPrivateData)', () => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-verify-'));
     const data = path.join(dir, 'src', 'data');
     fs.mkdirSync(path.join(data, 'factions-v3'), { recursive: true });
     fs.writeFileSync(path.join(data, 'factions-v3', 'space-marines.json'), '[]');
     expect(hasRealData(dir)).toBe(false);
+    expect(hasPrivateData(dir)).toBe(false);
 
     fs.writeFileSync(path.join(data, 'chapterOverlays.json'), '{}');
+    expect(hasRealData(dir)).toBe(false);
+    expect(hasPrivateData(dir)).toBe(true);
+
+    fs.rmSync(path.join(data, 'chapterOverlays.json'));
+    fs.mkdirSync(path.join(data, 'public', 'factions-v3'), { recursive: true });
+    fs.writeFileSync(path.join(data, 'public', 'factions-v3', 'space-marines.json'), '[]');
+    fs.writeFileSync(path.join(data, 'public', 'chapterOverlays.json'), '{}');
     expect(hasRealData(dir)).toBe(true);
+    expect(hasPrivateData(dir)).toBe(false);
   });
 
   it('keeps only the end of a long output', () => {

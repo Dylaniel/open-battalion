@@ -330,7 +330,7 @@
       "description": "A rule with its text.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "description"],
+      "required": ["name"],
       "properties": {
         "name": { "$ref": "#/definitions/text" },
         "description": { "type": "string" },
@@ -368,7 +368,7 @@
       "description": "A bonus a detachment gives to a unit or weapon.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["validationKeys", "name", "description", "phase"],
+      "required": ["validationKeys", "name", "phase"],
       "properties": {
         "validationKeys": { "type": "array", "items": { "$ref": "#/definitions/text" } },
         "name": { "$ref": "#/definitions/text" },

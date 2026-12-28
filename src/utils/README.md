@@ -28,6 +28,7 @@ Business logic lives here, not in components. Components render and call these f
 | `armyForm.ts` | Army form checks, `buildNewArmy`, `applyArmyEdit` (keeps the id and the edition), reading typed points (digits only, never rounded) |
 | `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, Rule of 3 / 6, and loaded/imported armies over 3 [Crucible] units or `armyMax` |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |
+| `abilityDisplay.ts` | `abilityParts`: a rule's name and trimmed text, omitting text when absent or blank so views print `Name:` only when text exists and never invent filler |
 | `battleModeRules.ts`, `rulePhases.ts` | What Battle Mode lists in a phase (unit rules and detachment bonuses, the no-phase group, 11th Core Stratagems); which phases a rule's text says it is used in |
 | `editionView.ts` | The edition toggle: which armies show and can be opened, what an import does to it, the Reference tab's own choice, the header pill, the hidden-armies line |
 | `referenceData.ts` | `getReferenceGuide(edition)` (guides in `../data/editions/`), the search inside its cards, and the note shown above either guide |
@@ -72,7 +73,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `armyFileName.ts` | Safe download file names |
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load, and whether the loaded units are current |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
-| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts` | Tests only: an in-memory `Storage`; real-data loading that skips cleanly on public CI; made-up 11th edition data put into the registry for one test; a made-up unit with paid items; `testCrucibleUnit.ts`: a made-up [Crucible] character |
+| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; `testCrucibleUnit.ts`: a made-up [Crucible] character |
 
 ## Data flow
 
@@ -125,5 +126,5 @@ The rules files hold the storage, import and points invariants. Also:
 - Tests sit next to the file they cover (`AGENTS.md` §6): `storedArmies.ts` -> `storedArmies.test.ts`. Run `npm test`.
 - Test at the boundaries: minimum size, tier round-up, non-finite and negative points, unreadable stored text, oversize or hostile import.
 - Use `FakeStorage` (set `quota` or `failSet` to refuse writes), never the real `localStorage`.
-- For real units use `testRealData.ts`, so the test skips when the private data isn't linked. Give a test over every unit its own timeout: 5 seconds is too short on a loaded machine.
+- For real units use `testRealData.ts`: `HAS_REAL_DATA` reads the tracked `src/data/public/` dataset (always present on a public clone); gate only tests that need `raw-data/` or verbatim prose on `HAS_PRIVATE_DATA`. Give a test over every unit its own timeout: 5 seconds is too short on a loaded machine.
 - `typeWargear.property.test.ts` walks every real unit and takes about 30 seconds.

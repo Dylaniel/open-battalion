@@ -4,7 +4,7 @@ import { XMLParser } from 'fast-xml-parser';
 import { describe, expect, it } from 'vitest';
 
 import type { Unit } from '../../src/types/army';
-import { HAS_REAL_DATA, REAL_DATA_DIR } from '../../src/utils/testRealData';
+import { HAS_PRIVATE_DATA, PRIVATE_DATA_DIR } from '../../src/utils/testRealData';
 import { attr, isNode, listOf, newDiagnostics } from './common';
 import type { Catalogue, IndexedNode, SourceIndex, XmlNode } from './common';
 import {
@@ -156,7 +156,7 @@ describe('datasheetLibraryProblems', () => {
 
 const RAW_DIR = path.resolve(process.cwd(), 'raw-data');
 
-describe.runIf(HAS_REAL_DATA && fs.existsSync(RAW_DIR))('the listed libraries in src/data/factions-v3', () => {
+describe.runIf(HAS_PRIVATE_DATA && fs.existsSync(RAW_DIR))('the listed libraries in src/data/factions-v3', () => {
   const FILES: Record<string, string> = {
     'Chaos - Chaos Daemons.cat': 'chaos-daemons.json',
     'Chaos - Chaos Knights.cat': 'chaos-knights.json',
@@ -187,7 +187,7 @@ describe.runIf(HAS_REAL_DATA && fs.existsSync(RAW_DIR))('the listed libraries in
   it.each(DATASHEET_LIBRARIES.map((pair) => [pair.library, FILES[pair.catalogue]]))(
     'holds every unit and model root of %s',
     (library, file) => {
-      const units = JSON.parse(fs.readFileSync(path.join(REAL_DATA_DIR, file), 'utf8')) as Unit[];
+      const units = JSON.parse(fs.readFileSync(path.join(PRIVATE_DATA_DIR, file), 'utf8')) as Unit[];
       const names = new Set(units.map((unit) => unit.name));
       const roots = rootNames(library);
       expect(roots.length).toBeGreaterThan(0);

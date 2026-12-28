@@ -1,0 +1,6884 @@
+[
+  {
+    "id": "agamatus-custodians",
+    "name": "Agamatus Custodians",
+    "faction": "Adeptus Custodes",
+    "role": "FAST_ATTACK",
+    "basePoints": 225,
+    "stats": {
+      "movement": 12,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lastrum-bolt-cannon",
+        "name": "Lastrum bolt cannon",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "interceptor-lance",
+        "name": "Interceptor Lance",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "adrathic-devastator",
+        "name": "Adrathic devastator",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-las-pulsar",
+        "name": "Twin las-pulsar",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Implacable Vanguard",
+      "Turbo Boost",
+      "Invulnerable Save",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "agamatus-custodian-lastrum-bolt-cannon": {
+        "id": "agamatus-custodian-lastrum-bolt-cannon",
+        "name": "Agamatus Custodian (Lastrum bolt cannon)",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lastrum-bolt-cannon",
+          "interceptor-lance"
+        ],
+        "wargearNames": {
+          "lastrum-bolt-cannon": "Lastrum bolt cannon",
+          "interceptor-lance": "Interceptor Lance"
+        },
+        "typeId": "agamatus-custodian",
+        "typeName": "Agamatus Custodian"
+      },
+      "agamatus-custodian-adrathic-devastator": {
+        "id": "agamatus-custodian-adrathic-devastator",
+        "name": "Agamatus Custodian (Adrathic devastator)",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "adrathic-devastator",
+          "interceptor-lance"
+        ],
+        "wargearNames": {
+          "adrathic-devastator": "Adrathic devastator",
+          "interceptor-lance": "Interceptor Lance"
+        },
+        "typeId": "agamatus-custodian",
+        "typeName": "Agamatus Custodian"
+      },
+      "agamatus-custodian-twin-las-pulsar": {
+        "id": "agamatus-custodian-twin-las-pulsar",
+        "name": "Agamatus Custodian (Twin las-pulsar)",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "twin-las-pulsar",
+          "interceptor-lance"
+        ],
+        "wargearNames": {
+          "twin-las-pulsar": "Twin las-pulsar",
+          "interceptor-lance": "Interceptor Lance"
+        },
+        "typeId": "agamatus-custodian",
+        "typeName": "Agamatus Custodian"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "agamatus-custodian-lastrum-bolt-cannon": 3,
+          "agamatus-custodian-adrathic-devastator": 0,
+          "agamatus-custodian-twin-las-pulsar": 0
+        },
+        "points": 225
+      },
+      {
+        "composition": {
+          "agamatus-custodian-lastrum-bolt-cannon": 6,
+          "agamatus-custodian-adrathic-devastator": 0,
+          "agamatus-custodian-twin-las-pulsar": 0
+        },
+        "points": 450
+      }
+    ]
+  },
+  {
+    "id": "aleya",
+    "name": "Aleya",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "somnus",
+        "name": "Somnus",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Anti-Psyker 5+",
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Tactical Perception",
+      "Tenacious Spirit",
+      "Leader",
+      "Daughter of the Abyss",
+      "Invulnerable Save",
+      "Scouts",
+      "Feel No Pain"
+    ],
+    "modelGroups": {
+      "aleya": {
+        "id": "aleya",
+        "name": "Aleya",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "somnus"
+        ],
+        "wargearNames": {
+          "somnus": "Somnus"
+        },
+        "typeId": "aleya",
+        "typeName": "Aleya"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aleya": 1
+        },
+        "points": 65
+      }
+    ]
+  },
+  {
+    "id": "allarus-custodians",
+    "name": "Allarus Custodians",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 110,
+    "stats": {
+      "movement": 5,
+      "toughness": 7,
+      "save": "2+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "guardian-spear",
+        "name": "Guardian Spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "balistus-grenade-launcher",
+        "name": "Balistus grenade launcher",
+        "type": "Assault",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe",
+        "name": "Castellan axe",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan axe",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "misericordia",
+        "name": "Misericordia",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Slayers of Tyrants",
+      "From Golden Light",
+      "Invulnerable Save",
+      "Vexilla",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "allarus-custodian-guardian-spear": {
+        "id": "allarus-custodian-guardian-spear",
+        "name": "Allarus Custodian (Guardian Spear)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "balistus-grenade-launcher",
+          "guardian-spear"
+        ],
+        "wargearNames": {
+          "balistus-grenade-launcher": "Balistus grenade launcher",
+          "guardian-spear": "Guardian Spear"
+        },
+        "typeId": "allarus-custodian",
+        "typeName": "Allarus Custodian"
+      },
+      "allarus-custodian-castellan-axe": {
+        "id": "allarus-custodian-castellan-axe",
+        "name": "Allarus Custodian (Castellan Axe)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "balistus-grenade-launcher",
+          "castellan-axe"
+        ],
+        "wargearNames": {
+          "balistus-grenade-launcher": "Balistus grenade launcher",
+          "castellan-axe": "Castellan Axe"
+        },
+        "typeId": "allarus-custodian",
+        "typeName": "Allarus Custodian"
+      },
+      "allarus-custodian-vexilla-misericordia": {
+        "id": "allarus-custodian-vexilla-misericordia",
+        "name": "Allarus Custodian (Vexilla & Misericordia)",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "balistus-grenade-launcher",
+          "misericordia"
+        ],
+        "wargearNames": {
+          "balistus-grenade-launcher": "Balistus grenade launcher",
+          "misericordia": "Misericordia"
+        },
+        "typeId": "allarus-custodian",
+        "typeName": "Allarus Custodian"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "allarus-custodian-guardian-spear": 2,
+          "allarus-custodian-castellan-axe": 0,
+          "allarus-custodian-vexilla-misericordia": 0
+        },
+        "points": 110
+      },
+      {
+        "composition": {
+          "allarus-custodian-guardian-spear": 3,
+          "allarus-custodian-castellan-axe": 0,
+          "allarus-custodian-vexilla-misericordia": 0
+        },
+        "points": 165
+      },
+      {
+        "composition": {
+          "allarus-custodian-guardian-spear": 5,
+          "allarus-custodian-castellan-axe": 0,
+          "allarus-custodian-vexilla-misericordia": 0
+        },
+        "points": 275
+      },
+      {
+        "composition": {
+          "allarus-custodian-guardian-spear": 6,
+          "allarus-custodian-castellan-axe": 0,
+          "allarus-custodian-vexilla-misericordia": 0
+        },
+        "points": 330
+      }
+    ]
+  },
+  {
+    "id": "anathema-psykana-rhino",
+    "name": "Anathema Psykana Rhino",
+    "faction": "Adeptus Custodes",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": "3+",
+      "wounds": 10,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "armoured-tracks",
+        "name": "Armoured tracks",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hunter-killer-missile",
+        "name": "Hunter-killer missile",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D6",
+        "abilities": [
+          "One Shot"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Self Repair",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Daughter of the Abyss",
+      "Deadly Demise",
+      "Firing Deck"
+    ],
+    "modelGroups": {
+      "anathema-psykana-rhino": {
+        "id": "anathema-psykana-rhino",
+        "name": "Anathema Psykana Rhino",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": "3+",
+          "wounds": 10,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "hunter-killer-missile",
+            "description": "Wargear: Hunter-killer missile",
+            "exclusiveWith": [],
+            "name": "Hunter-killer missile",
+            "groupId": "hunter-killer-missile"
+          }
+        ],
+        "equippedWargear": [
+          "storm-bolter",
+          "armoured-tracks"
+        ],
+        "wargearGroups": [
+          {
+            "id": "hunter-killer-missile",
+            "name": "Hunter-killer missile",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "storm-bolter": "Storm Bolter",
+          "armoured-tracks": "Armoured tracks"
+        },
+        "typeId": "anathema-psykana-rhino",
+        "typeName": "Anathema Psykana Rhino"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "anathema-psykana-rhino": 1
+        },
+        "points": 75
+      }
+    ]
+  },
+  {
+    "id": "aquilon-custodians",
+    "name": "Aquilon Custodians",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 195,
+    "stats": {
+      "movement": 5,
+      "toughness": 7,
+      "save": "2+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "solerite-power-gauntlet",
+        "name": "Solerite power gauntlet",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "lastrum-storm-bolter",
+        "name": "Lastrum storm bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-adrathic-destructor",
+        "name": "Twin adrathic destructor",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "infernus-firepike",
+        "name": "Infernus firepike",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "solerite-power-talon",
+        "name": "Solerite power talon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Heavy Assault Infantry",
+      "From Golden Light",
+      "Invulnerable Save",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "aquilon-custodian-gauntlet-lastrum-bolter": {
+        "id": "aquilon-custodian-gauntlet-lastrum-bolter",
+        "name": "Aquilon Custodian (Gauntlet & Lastrum bolter)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "solerite-power-gauntlet",
+          "lastrum-storm-bolter"
+        ],
+        "wargearNames": {
+          "solerite-power-gauntlet": "Solerite power gauntlet",
+          "lastrum-storm-bolter": "Lastrum storm bolter"
+        },
+        "typeId": "aquilon-custodian",
+        "typeName": "Aquilon Custodian"
+      },
+      "aquilon-custodian-gauntlet-twin-adrathic-destructor": {
+        "id": "aquilon-custodian-gauntlet-twin-adrathic-destructor",
+        "name": "Aquilon Custodian (Gauntlet & Twin adrathic destructor)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "solerite-power-gauntlet",
+          "twin-adrathic-destructor"
+        ],
+        "wargearNames": {
+          "solerite-power-gauntlet": "Solerite power gauntlet",
+          "twin-adrathic-destructor": "Twin adrathic destructor"
+        },
+        "typeId": "aquilon-custodian",
+        "typeName": "Aquilon Custodian"
+      },
+      "aquilon-custodian-gauntlet-infernus-firepike": {
+        "id": "aquilon-custodian-gauntlet-infernus-firepike",
+        "name": "Aquilon Custodian (Gauntlet & Infernus firepike)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "solerite-power-gauntlet",
+          "infernus-firepike"
+        ],
+        "wargearNames": {
+          "solerite-power-gauntlet": "Solerite power gauntlet",
+          "infernus-firepike": "Infernus firepike"
+        },
+        "typeId": "aquilon-custodian",
+        "typeName": "Aquilon Custodian"
+      },
+      "aquilon-custodian-talon-infernus-firepike": {
+        "id": "aquilon-custodian-talon-infernus-firepike",
+        "name": "Aquilon Custodian (Talon & infernus firepike)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "infernus-firepike",
+          "solerite-power-talon"
+        ],
+        "wargearNames": {
+          "infernus-firepike": "Infernus firepike",
+          "solerite-power-talon": "Solerite power talon"
+        },
+        "typeId": "aquilon-custodian",
+        "typeName": "Aquilon Custodian"
+      },
+      "aquilon-custodian-talon-lastrum-bolter": {
+        "id": "aquilon-custodian-talon-lastrum-bolter",
+        "name": "Aquilon Custodian (Talon & Lastrum bolter)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lastrum-storm-bolter",
+          "solerite-power-talon"
+        ],
+        "wargearNames": {
+          "lastrum-storm-bolter": "Lastrum storm bolter",
+          "solerite-power-talon": "Solerite power talon"
+        },
+        "typeId": "aquilon-custodian",
+        "typeName": "Aquilon Custodian"
+      },
+      "aquilon-custodian-talon-twin-adrathic-destructor": {
+        "id": "aquilon-custodian-talon-twin-adrathic-destructor",
+        "name": "Aquilon Custodian (Talon & Twin adrathic destructor)",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "twin-adrathic-destructor",
+          "solerite-power-talon"
+        ],
+        "wargearNames": {
+          "twin-adrathic-destructor": "Twin adrathic destructor",
+          "solerite-power-talon": "Solerite power talon"
+        },
+        "typeId": "aquilon-custodian",
+        "typeName": "Aquilon Custodian"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aquilon-custodian-gauntlet-lastrum-bolter": 3,
+          "aquilon-custodian-gauntlet-twin-adrathic-destructor": 0,
+          "aquilon-custodian-gauntlet-infernus-firepike": 0,
+          "aquilon-custodian-talon-infernus-firepike": 0,
+          "aquilon-custodian-talon-lastrum-bolter": 0,
+          "aquilon-custodian-talon-twin-adrathic-destructor": 0
+        },
+        "points": 195
+      },
+      {
+        "composition": {
+          "aquilon-custodian-gauntlet-lastrum-bolter": 6,
+          "aquilon-custodian-gauntlet-twin-adrathic-destructor": 0,
+          "aquilon-custodian-gauntlet-infernus-firepike": 0,
+          "aquilon-custodian-talon-infernus-firepike": 0,
+          "aquilon-custodian-talon-lastrum-bolter": 0,
+          "aquilon-custodian-talon-twin-adrathic-destructor": 0
+        },
+        "points": 390
+      }
+    ]
+  },
+  {
+    "id": "ares-gunship",
+    "name": "Ares Gunship",
+    "faction": "Adeptus Custodes",
+    "role": "FLYER",
+    "basePoints": 580,
+    "stats": {
+      "movement": 20,
+      "toughness": 12,
+      "save": "2+",
+      "wounds": 22,
+      "leadership": "6+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "arachnus-heavy-blaze-cannon",
+        "name": "Arachnus heavy blaze cannon",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "arachnus-magna-blaze-cannon",
+        "name": "Arachnus magna-blaze cannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 3,
+        "strength": 18,
+        "armourPenetration": -4,
+        "damage": "D6+6",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 9,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Infernus Firebomb",
+      "Damaged: 1-7 wounds remaining",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Hover",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "ares-gunship": {
+        "id": "ares-gunship",
+        "name": "Ares Gunship",
+        "category": "follower",
+        "stats": {
+          "movement": 20,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 22,
+          "leadership": "6+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "arachnus-heavy-blaze-cannon",
+          "arachnus-magna-blaze-cannon",
+          "armoured-hull"
+        ],
+        "wargearNames": {
+          "arachnus-heavy-blaze-cannon": "Arachnus heavy blaze cannon",
+          "arachnus-magna-blaze-cannon": "Arachnus magna-blaze cannon",
+          "armoured-hull": "Armoured hull"
+        },
+        "typeId": "ares-gunship",
+        "typeName": "Ares Gunship"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ares-gunship": 1
+        },
+        "points": 580
+      }
+    ]
+  },
+  {
+    "id": "blade-champion",
+    "name": "Blade Champion",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 120,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "vaultswords-behemor",
+        "name": "➤ Vaultswords - Behemor",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-hurricanis",
+        "name": "➤ Vaultswords - Hurricanis",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-victus",
+        "name": "➤ Vaultswords - Victus",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      {
+        "name": "Martial Inspiration",
+        "phase": [
+          "Charge"
+        ]
+      },
+      "Swift Onslaught",
+      "Invulnerable Save",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "blade-champion": {
+        "id": "blade-champion",
+        "name": "Blade Champion",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "vaultswords"
+        ],
+        "wargearNames": {
+          "vaultswords": "Vaultswords"
+        },
+        "typeId": "blade-champion",
+        "typeName": "Blade Champion"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blade-champion": 1
+        },
+        "points": 120
+      }
+    ]
+  },
+  {
+    "id": "caladius-grav-tank",
+    "name": "Caladius Grav-tank",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 215,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": "2+",
+      "wounds": 14,
+      "leadership": "6+",
+      "objectiveControl": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-lastrum-bolt-cannon",
+        "name": "Twin lastrum bolt cannon",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-iliastus-accelerator-cannon",
+        "name": "Twin iliastus accelerator cannon",
+        "type": "Rapid Fire",
+        "range": 48,
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Rapid Fire 4",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-arachnus-heavy-blaze-cannon",
+        "name": "Twin arachnus heavy blaze cannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Advanced Firepower",
+      "Damaged: 1-5 wounds remaining",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "caladius-grav-tank": {
+        "id": "caladius-grav-tank",
+        "name": "Caladius Grav-tank",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": "2+",
+          "wounds": 14,
+          "leadership": "6+",
+          "objectiveControl": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "equipped-with-twin-iliastus-accelerator-cannon",
+            "description": "Equipped with: Twin iliastus accelerator cannon",
+            "exclusiveWith": [
+              "equipped-with-twin-arachnus-heavy-blaze-cannon"
+            ],
+            "name": "Twin iliastus accelerator cannon",
+            "groupId": "equipped-with"
+          },
+          {
+            "id": "equipped-with-twin-arachnus-heavy-blaze-cannon",
+            "description": "Equipped with: Twin arachnus heavy blaze cannon",
+            "exclusiveWith": [
+              "equipped-with-twin-iliastus-accelerator-cannon"
+            ],
+            "name": "Twin arachnus heavy blaze cannon",
+            "groupId": "equipped-with"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull",
+          "twin-lastrum-bolt-cannon",
+          "twin-iliastus-accelerator-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "equipped-with",
+            "name": "Equipped with",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "equipped-with-twin-iliastus-accelerator-cannon"
+            ],
+            "replaces": [
+              "twin-iliastus-accelerator-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon",
+          "twin-iliastus-accelerator-cannon": "Twin iliastus accelerator cannon"
+        },
+        "typeId": "caladius-grav-tank",
+        "typeName": "Caladius Grav-tank"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "caladius-grav-tank": 1
+        },
+        "points": 215
+      }
+    ]
+  },
+  {
+    "id": "contemptor-achillus-dreadnought",
+    "name": "Contemptor-Achillus Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 155,
+    "stats": {
+      "movement": 6,
+      "toughness": 9,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "6+",
+      "objectiveControl": 3
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "achillus-dreadspear",
+        "name": "Achillus dreadspear",
+        "type": "Assault",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "achillus-dreadspear-melee",
+        "name": "Achillus dreadspear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": "D6+1",
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "infernus-incinerator",
+        "name": "Infernus incinerator",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "lastrum-storm-bolter",
+        "name": "Lastrum storm bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-adrathic-destructor",
+        "name": "Twin adrathic destructor",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Dread Foe",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "contemptor-achillus-dreadnought": {
+        "id": "contemptor-achillus-dreadnought",
+        "name": "Contemptor-Achillus Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 9,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "6+",
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "equipped-with-infernus-incinerator",
+            "description": "equipped with: Infernus incinerator",
+            "exclusiveWith": [],
+            "name": "Infernus incinerator",
+            "groupId": "equipped-with"
+          },
+          {
+            "id": "equipped-with-lastrum-storm-bolter",
+            "description": "equipped with: Lastrum storm bolter",
+            "exclusiveWith": [],
+            "name": "Lastrum storm bolter",
+            "groupId": "equipped-with"
+          },
+          {
+            "id": "equipped-with-twin-adrathic-destructor",
+            "description": "equipped with: Twin adrathic destructor",
+            "exclusiveWith": [],
+            "name": "Twin adrathic destructor",
+            "groupId": "equipped-with"
+          }
+        ],
+        "equippedWargear": [
+          "achillus-dreadspear",
+          "lastrum-storm-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "equipped-with",
+            "name": "equipped with",
+            "min": 2,
+            "max": 2,
+            "defaultOptionIds": [
+              "equipped-with-lastrum-storm-bolter"
+            ],
+            "replaces": [
+              "lastrum-storm-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "achillus-dreadspear": "Achillus dreadspear",
+          "lastrum-storm-bolter": "Lastrum storm bolter"
+        },
+        "typeId": "contemptor-achillus-dreadnought",
+        "typeName": "Contemptor-Achillus Dreadnought"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "contemptor-achillus-dreadnought": 1
+        },
+        "points": 155
+      }
+    ]
+  },
+  {
+    "id": "contemptor-galatus-dreadnought",
+    "name": "Contemptor-Galatus Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 165,
+    "stats": {
+      "movement": 6,
+      "toughness": 9,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "6+",
+      "objectiveControl": 3
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "galatus-warblade",
+        "name": "Galatus warblade",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      },
+      {
+        "id": "galatus-warblade-melee",
+        "name": "Galatus warblade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Galatus Shield",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "contemptor-galatus-dreadnought": {
+        "id": "contemptor-galatus-dreadnought",
+        "name": "Contemptor-Galatus Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 9,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "6+",
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "galatus-warblade"
+        ],
+        "wargearNames": {
+          "galatus-warblade": "Galatus warblade"
+        },
+        "typeId": "contemptor-galatus-dreadnought",
+        "typeName": "Contemptor-Galatus Dreadnought"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "contemptor-galatus-dreadnought": 1
+        },
+        "points": 165
+      }
+    ]
+  },
+  {
+    "id": "coronus-grav-carrier",
+    "name": "Coronus Grav-carrier",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 200,
+    "stats": {
+      "movement": 12,
+      "toughness": 12,
+      "save": "2+",
+      "wounds": 16,
+      "leadership": "6+",
+      "objectiveControl": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-arachnus-blaze-cannon",
+        "name": "Twin arachnus blaze cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-lastrum-bolt-cannon",
+        "name": "Twin lastrum bolt cannon",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fire Support",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Damaged: 1-5 wounds remaining",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "coronus-grav-carrier": {
+        "id": "coronus-grav-carrier",
+        "name": "Coronus Grav-carrier",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 16,
+          "leadership": "6+",
+          "objectiveControl": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "armoured-hull",
+          "twin-arachnus-blaze-cannon",
+          "twin-lastrum-bolt-cannon"
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "twin-arachnus-blaze-cannon": "Twin arachnus blaze cannon",
+          "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon"
+        },
+        "typeId": "coronus-grav-carrier",
+        "typeName": "Coronus Grav-carrier"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "coronus-grav-carrier": 1
+        },
+        "points": 200
+      }
+    ]
+  },
+  {
+    "id": "custodian-guard",
+    "name": "Custodian Guard",
+    "faction": "Adeptus Custodes",
+    "role": "TROOPS",
+    "basePoints": 160,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "guardian-spear",
+        "name": "Guardian Spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "sentinel-blade",
+        "name": "Sentinel Blade",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "sentinel-blade-melee",
+        "name": "Sentinel Blade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "misericordia",
+        "name": "Misericordia",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Stand Vigil",
+      {
+        "name": "Sentinel Storm",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Invulnerable Save",
+      "Praesidium Shield",
+      "Vexilla",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "custodian-guard-guardian-spear": {
+        "id": "custodian-guard-guardian-spear",
+        "name": "Custodian Guard (Guardian Spear)",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "guardian-spear"
+        ],
+        "wargearNames": {
+          "guardian-spear": "Guardian Spear"
+        },
+        "typeId": "custodian-guard-guardian-spear",
+        "typeName": "Custodian Guard (Guardian Spear)"
+      },
+      "custodian-guard-sentinel-blade-praesidium-shield": {
+        "id": "custodian-guard-sentinel-blade-praesidium-shield",
+        "name": "Custodian Guard (Sentinel Blade & Praesidium Shield)",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "sentinel-blade"
+        ],
+        "wargearNames": {
+          "sentinel-blade": "Sentinel blade"
+        },
+        "typeId": "custodian-guard-sentinel-blade-praesidium-shield",
+        "typeName": "Custodian Guard (Sentinel Blade & Praesidium Shield)"
+      },
+      "custodian-guard-vexilla-praesidium-shield-misericordia": {
+        "id": "custodian-guard-vexilla-praesidium-shield-misericordia",
+        "name": "Custodian Guard (Vexilla, Praesidium Shield & Misericordia)",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 3
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "misericordia"
+        ],
+        "wargearNames": {
+          "misericordia": "Misericordia"
+        },
+        "typeId": "custodian-guard-vexilla-praesidium-shield-misericordia",
+        "typeName": "Custodian Guard (Vexilla, Praesidium Shield & Misericordia)"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "custodian-guard-guardian-spear": 4,
+          "custodian-guard-sentinel-blade-praesidium-shield": 0,
+          "custodian-guard-vexilla-praesidium-shield-misericordia": 0
+        },
+        "points": 160
+      },
+      {
+        "composition": {
+          "custodian-guard-guardian-spear": 5,
+          "custodian-guard-sentinel-blade-praesidium-shield": 0,
+          "custodian-guard-vexilla-praesidium-shield-misericordia": 0
+        },
+        "points": 200
+      }
+    ]
+  },
+  {
+    "id": "custodian-guard-with-adrasite-and-pyrithite-spears",
+    "name": "Custodian Guard with Adrasite and Pyrithite spears",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 250,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "adrasite-spear",
+        "name": "Adrasite spear",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "adrasite-spear-melee",
+        "name": "Adrasite spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "pyrithite-spear",
+        "name": "Pyrithite spear",
+        "type": "Assault",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pyrithite-spear-melee",
+        "name": "Pyrithite spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Stand Vigil",
+      {
+        "name": "No Foe Shall Stand",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Invulnerable Save",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "custodian-guard-adrasite-spear": {
+        "id": "custodian-guard-adrasite-spear",
+        "name": "Custodian Guard (Adrasite spear)",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "adrasite-spear"
+        ],
+        "wargearNames": {
+          "adrasite-spear": "Adrasite spear"
+        },
+        "typeId": "custodian-guard",
+        "typeName": "Custodian Guard"
+      },
+      "custodian-guard-pyrithite-spear": {
+        "id": "custodian-guard-pyrithite-spear",
+        "name": "Custodian Guard (Pyrithite spear)",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "pyrithite-spear"
+        ],
+        "wargearNames": {
+          "pyrithite-spear": "Pyrithite spear"
+        },
+        "typeId": "custodian-guard",
+        "typeName": "Custodian Guard"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "custodian-guard-adrasite-spear": 5,
+          "custodian-guard-pyrithite-spear": 0
+        },
+        "points": 250
+      }
+    ]
+  },
+  {
+    "id": "custodian-wardens",
+    "name": "Custodian Wardens",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 210,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "guardian-spear",
+        "name": "Guardian Spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "castellan-axe",
+        "name": "Castellan axe",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan axe",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Resolute Will",
+      "Living Fortress",
+      "Invulnerable Save",
+      "Vexilla",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "custodian-warden-guardian-spear": {
+        "id": "custodian-warden-guardian-spear",
+        "name": "Custodian Warden (Guardian Spear)",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "guardian-spear"
+        ],
+        "wargearNames": {
+          "guardian-spear": "Guardian Spear"
+        },
+        "typeId": "custodian-warden",
+        "typeName": "Custodian Warden"
+      },
+      "custodian-warden-castellan-axe": {
+        "id": "custodian-warden-castellan-axe",
+        "name": "Custodian Warden (Castellan axe)",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "castellan-axe"
+        ],
+        "wargearNames": {
+          "castellan-axe": "Castellan Axe"
+        },
+        "typeId": "custodian-warden",
+        "typeName": "Custodian Warden"
+      },
+      "custodian-warden-w-vexilla": {
+        "id": "custodian-warden-w-vexilla",
+        "name": "Custodian Warden w/ Vexilla",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "weapon-guardian-spear",
+            "description": "Weapon: Guardian Spear",
+            "exclusiveWith": [
+              "weapon-castellan-axe"
+            ],
+            "name": "Guardian Spear",
+            "groupId": "weapon"
+          },
+          {
+            "id": "weapon-castellan-axe",
+            "description": "Weapon: Castellan Axe",
+            "exclusiveWith": [
+              "weapon-guardian-spear"
+            ],
+            "name": "Castellan Axe",
+            "groupId": "weapon"
+          }
+        ],
+        "equippedWargear": [
+          "guardian-spear"
+        ],
+        "wargearGroups": [
+          {
+            "id": "weapon",
+            "name": "Weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "weapon-guardian-spear"
+            ],
+            "replaces": [
+              "guardian-spear"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "guardian-spear": "Guardian Spear"
+        },
+        "typeId": "custodian-warden",
+        "typeName": "Custodian Warden"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "custodian-warden-guardian-spear": 4,
+          "custodian-warden-castellan-axe": 0,
+          "custodian-warden-w-vexilla": 0
+        },
+        "points": 210
+      },
+      {
+        "composition": {
+          "custodian-warden-guardian-spear": 5,
+          "custodian-warden-castellan-axe": 0,
+          "custodian-warden-w-vexilla": 0
+        },
+        "points": 260
+      }
+    ]
+  },
+  {
+    "id": "guardian-of-the-throne-crucible",
+    "name": "Guardian of the Throne [Crucible]",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 130,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 2,
+      "invulnerableSave": "4+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "balistus-grenade-launcher",
+        "name": "Balistus grenade launcher",
+        "type": "Assault",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear",
+        "name": "Guardian spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "castellan-axe",
+        "name": "Castellan axe",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan axe",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "pyrithite-spear",
+        "name": "Pyrithite spear",
+        "type": "Assault",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pyrithite-spear-melee",
+        "name": "Pyrithite spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "sentinel-blade",
+        "name": "Sentinel blade",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "sentinel-blade-melee",
+        "name": "Sentinel blade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "misericordia",
+        "name": "Misericordia",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-behemor",
+        "name": "➤ Vaultswords - Behemor",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-hurricanis",
+        "name": "➤ Vaultswords - Hurricanis",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-victus",
+        "name": "➤ Vaultswords - Victus",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Ka'tah Master",
+      "Deep Strike",
+      "Martial Ka'tah",
+      "Crucible"
+    ],
+    "modelGroups": {
+      "guardian-of-the-throne-crucible": {
+        "id": "guardian-of-the-throne-crucible",
+        "name": "Guardian of the Throne [Crucible]",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 2,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "specialisms-allarus-terminator-armour",
+            "description": "Specialism: Allarus Terminator Armour",
+            "exclusiveWith": [
+              "specialisms-praesidium-shield"
+            ],
+            "name": "Allarus Terminator Armour",
+            "groupId": "specialisms",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Leader"
+                }
+              ],
+              "set": {
+                "toughness": 7,
+                "wounds": 7
+              },
+              "weaponIds": [
+                "balistus-grenade-launcher"
+              ],
+              "keywords": {
+                "add": [
+                  "Terminator"
+                ]
+              }
+            }
+          },
+          {
+            "id": "specialisms-praesidium-shield",
+            "description": "Specialism: Praesidium Shield",
+            "exclusiveWith": [
+              "specialisms-allarus-terminator-armour"
+            ],
+            "name": "Praesidium Shield",
+            "groupId": "specialisms",
+            "effect": {
+              "add": {
+                "wounds": 1
+              }
+            }
+          },
+          {
+            "id": "abilities-singular-expertise",
+            "description": "Ability: Singular Expertise",
+            "exclusiveWith": [
+              "abilities-swift-onslaught"
+            ],
+            "name": "Singular Expertise",
+            "groupId": "abilities",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Singular Expertise"
+                }
+              ]
+            }
+          },
+          {
+            "id": "abilities-swift-onslaught",
+            "description": "Ability: Swift Onslaught",
+            "exclusiveWith": [
+              "abilities-singular-expertise"
+            ],
+            "name": "Swift Onslaught",
+            "groupId": "abilities",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Swift Onslaught"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-guardian-spear",
+            "description": "Ranged weapons: Guardian spear",
+            "exclusiveWith": [
+              "ranged-weapons-castellan-axe",
+              "ranged-weapons-pyrithite-spear",
+              "ranged-weapons-balistus-grenade-launcher"
+            ],
+            "name": "Guardian spear",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "guardian-spear"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-castellan-axe",
+            "description": "Ranged weapons: Castellan axe",
+            "exclusiveWith": [
+              "ranged-weapons-guardian-spear",
+              "ranged-weapons-pyrithite-spear",
+              "ranged-weapons-balistus-grenade-launcher"
+            ],
+            "name": "Castellan axe",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "castellan-axe"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-pyrithite-spear",
+            "description": "Ranged weapons: Pyrithite spear",
+            "exclusiveWith": [
+              "ranged-weapons-guardian-spear",
+              "ranged-weapons-castellan-axe",
+              "ranged-weapons-balistus-grenade-launcher"
+            ],
+            "name": "Pyrithite spear",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "pyrithite-spear"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-balistus-grenade-launcher",
+            "description": "Ranged weapons: Balistus grenade launcher",
+            "exclusiveWith": [
+              "ranged-weapons-guardian-spear",
+              "ranged-weapons-castellan-axe",
+              "ranged-weapons-pyrithite-spear"
+            ],
+            "name": "Balistus grenade launcher",
+            "groupId": "ranged-weapons",
+            "limitModifiers": [
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "guardian-of-the-throne-crucible",
+                        "optionId": "specialisms-allarus-terminator-armour"
+                      }
+                    ]
+                  },
+                  "op": "lessThan",
+                  "value": 1
+                }
+              }
+            ],
+            "effect": {
+              "weaponIds": [
+                "balistus-grenade-launcher"
+              ]
+            }
+          },
+          {
+            "id": "pistols-sentinel-blade",
+            "description": "Pistols: Sentinel blade",
+            "exclusiveWith": [],
+            "name": "Sentinel blade",
+            "groupId": "pistols",
+            "effect": {
+              "weaponIds": [
+                "sentinel-blade"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-guardian-spear",
+            "description": "Melee weapons: Guardian spear",
+            "exclusiveWith": [],
+            "name": "Guardian spear",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "guardian-spear-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-castellan-axe",
+            "description": "Melee weapons: Castellan axe",
+            "exclusiveWith": [],
+            "name": "Castellan axe",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "castellan-axe-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-pyrithite-spear",
+            "description": "Melee weapons: Pyrithite spear",
+            "exclusiveWith": [],
+            "name": "Pyrithite spear",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "pyrithite-spear-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-misericordia",
+            "description": "Melee weapons: Misericordia",
+            "exclusiveWith": [],
+            "name": "Misericordia",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "misericordia"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-sentinel-blade",
+            "description": "Melee weapons: Sentinel blade",
+            "exclusiveWith": [],
+            "name": "Sentinel blade",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "sentinel-blade-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-vaultswords",
+            "description": "Melee weapons: Vaultswords",
+            "exclusiveWith": [],
+            "name": "Vaultswords",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "vaultswords-behemor",
+                "vaultswords-hurricanis",
+                "vaultswords-victus"
+              ]
+            }
+          }
+        ],
+        "equippedWargear": [],
+        "wargearGroups": [
+          {
+            "id": "specialisms",
+            "name": "Specialism",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "abilities",
+            "name": "Ability",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "ranged-weapons",
+            "name": "Ranged weapons",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "pistols",
+            "name": "Pistols",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "melee-weapons",
+            "name": "Melee weapons",
+            "min": 1,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "typeId": "guardian-of-the-throne-crucible",
+        "typeName": "Guardian of the Throne [Crucible]",
+        "weaponStep": {
+          "groupIds": [
+            "ranged-weapons",
+            "pistols",
+            "melee-weapons"
+          ],
+          "free": 2,
+          "points": 5
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "guardian-of-the-throne-crucible": 1
+        },
+        "points": 130
+      }
+    ],
+    "crucible": true
+  },
+  {
+    "id": "kataphraktoi-exemplar-crucible",
+    "name": "Kataphraktoi Exemplar [Crucible]",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 150,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": "2+",
+      "wounds": 8,
+      "leadership": "6+",
+      "objectiveControl": 2,
+      "invulnerableSave": "4+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "guardian-spear",
+        "name": "Guardian spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "castellan-axe",
+        "name": "Castellan axe",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan axe",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "pyrithite-spear",
+        "name": "Pyrithite spear",
+        "type": "Assault",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pyrithite-spear-melee",
+        "name": "Pyrithite spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "sentinel-blade",
+        "name": "Sentinel blade",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "sentinel-blade-melee",
+        "name": "Sentinel blade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "interceptor-lance",
+        "name": "Interceptor lance",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "misericordia",
+        "name": "Misericordia",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-behemor",
+        "name": "➤ Vaultswords - Behemor",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-hurricanis",
+        "name": "➤ Vaultswords - Hurricanis",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-victus",
+        "name": "➤ Vaultswords - Victus",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vertus-hurricane-bolter",
+        "name": "Vertus hurricane bolter",
+        "type": "Rapid Fire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "salvo-launcher",
+        "name": "Salvo launcher",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Fiend Slayer",
+      "Martial Ka'tah",
+      "Crucible"
+    ],
+    "modelGroups": {
+      "kataphraktoi-exemplar-crucible": {
+        "id": "kataphraktoi-exemplar-crucible",
+        "name": "Kataphraktoi Exemplar [Crucible]",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 8,
+          "leadership": "6+",
+          "objectiveControl": 2,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "specialisms-praesidium-shield",
+            "description": "Specialism: Praesidium Shield",
+            "exclusiveWith": [],
+            "name": "Praesidium Shield",
+            "groupId": "specialisms",
+            "effect": {
+              "add": {
+                "wounds": 1
+              }
+            }
+          },
+          {
+            "id": "abilities-singular-expertise",
+            "description": "Ability: Singular Expertise",
+            "exclusiveWith": [
+              "abilities-swift-onslaught"
+            ],
+            "name": "Singular Expertise",
+            "groupId": "abilities",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Singular Expertise"
+                }
+              ]
+            }
+          },
+          {
+            "id": "abilities-swift-onslaught",
+            "description": "Ability: Swift Onslaught",
+            "exclusiveWith": [
+              "abilities-singular-expertise"
+            ],
+            "name": "Swift Onslaught",
+            "groupId": "abilities",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Swift Onslaught"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-guardian-spear",
+            "description": "Ranged weapons: Guardian spear",
+            "exclusiveWith": [],
+            "name": "Guardian spear",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "guardian-spear"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-castellan-axe",
+            "description": "Ranged weapons: Castellan axe",
+            "exclusiveWith": [],
+            "name": "Castellan axe",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "castellan-axe"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-pyrithite-spear",
+            "description": "Ranged weapons: Pyrithite spear",
+            "exclusiveWith": [],
+            "name": "Pyrithite spear",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "pyrithite-spear"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-vertus-hurricane-bolter",
+            "description": "Ranged weapons: Vertus hurricane bolter",
+            "exclusiveWith": [],
+            "name": "Vertus hurricane bolter",
+            "groupId": "ranged-weapons",
+            "max": 1,
+            "limitModifiers": [
+              {
+                "field": "max",
+                "op": "add",
+                "value": -1,
+                "perCount": {
+                  "kind": "option",
+                  "refs": [
+                    {
+                      "modelGroupId": "kataphraktoi-exemplar-crucible",
+                      "optionId": "ranged-weapons-salvo-launcher"
+                    }
+                  ]
+                }
+              }
+            ],
+            "effect": {
+              "weaponIds": [
+                "vertus-hurricane-bolter"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-salvo-launcher",
+            "description": "Ranged weapons: Salvo launcher",
+            "exclusiveWith": [],
+            "name": "Salvo launcher",
+            "groupId": "ranged-weapons",
+            "max": 1,
+            "limitModifiers": [
+              {
+                "field": "max",
+                "op": "add",
+                "value": -1,
+                "perCount": {
+                  "kind": "option",
+                  "refs": [
+                    {
+                      "modelGroupId": "kataphraktoi-exemplar-crucible",
+                      "optionId": "ranged-weapons-vertus-hurricane-bolter"
+                    }
+                  ]
+                }
+              }
+            ],
+            "effect": {
+              "weaponIds": [
+                "salvo-launcher"
+              ]
+            }
+          },
+          {
+            "id": "pistols-sentinel-blade",
+            "description": "Pistols: Sentinel blade",
+            "exclusiveWith": [],
+            "name": "Sentinel blade",
+            "groupId": "pistols",
+            "effect": {
+              "weaponIds": [
+                "sentinel-blade"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-guardian-spear",
+            "description": "Melee weapons: Guardian spear",
+            "exclusiveWith": [],
+            "name": "Guardian spear",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "guardian-spear-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-castellan-axe",
+            "description": "Melee weapons: Castellan axe",
+            "exclusiveWith": [],
+            "name": "Castellan axe",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "castellan-axe-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-interceptor-lance",
+            "description": "Melee weapons: Interceptor lance",
+            "exclusiveWith": [],
+            "name": "Interceptor lance",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "interceptor-lance"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-pyrithite-spear",
+            "description": "Melee weapons: Pyrithite spear",
+            "exclusiveWith": [],
+            "name": "Pyrithite spear",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "pyrithite-spear-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-misericordia",
+            "description": "Melee weapons: Misericordia",
+            "exclusiveWith": [],
+            "name": "Misericordia",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "misericordia"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-sentinel-blade",
+            "description": "Melee weapons: Sentinel blade",
+            "exclusiveWith": [],
+            "name": "Sentinel blade",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "sentinel-blade-melee"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-vaultswords",
+            "description": "Melee weapons: Vaultswords",
+            "exclusiveWith": [],
+            "name": "Vaultswords",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "vaultswords-behemor",
+                "vaultswords-hurricanis",
+                "vaultswords-victus"
+              ]
+            }
+          }
+        ],
+        "equippedWargear": [],
+        "wargearGroups": [
+          {
+            "id": "specialisms",
+            "name": "Specialism",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "abilities",
+            "name": "Ability",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "ranged-weapons",
+            "name": "Ranged weapons",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "pistols",
+            "name": "Pistols",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "melee-weapons",
+            "name": "Melee weapons",
+            "min": 1,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "typeId": "kataphraktoi-exemplar-crucible",
+        "typeName": "Kataphraktoi Exemplar [Crucible]",
+        "weaponStep": {
+          "groupIds": [
+            "ranged-weapons",
+            "pistols",
+            "melee-weapons"
+          ],
+          "free": 2,
+          "points": 5
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kataphraktoi-exemplar-crucible": 1
+        },
+        "points": 150
+      }
+    ],
+    "crucible": true
+  },
+  {
+    "id": "knight-centura",
+    "name": "Knight-Centura",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 55,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "executioner-greatblade",
+        "name": "Executioner Greatblade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Psyker 5+",
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "witchseeker-flamer",
+        "name": "Witchseeker flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "master-crafted-boltgun",
+        "name": "Master-crafted boltgun",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Seeker's Instincts",
+      "Corner the Quarry",
+      "Daughter of the Abyss",
+      "Invulnerable Save",
+      "Scouts"
+    ],
+    "modelGroups": {
+      "knight-centura": {
+        "id": "knight-centura",
+        "name": "Knight-Centura",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "wargear-executioner-greatblade",
+            "description": "Wargear: Executioner Greatblade",
+            "exclusiveWith": [
+              "wargear-witchseeker-flamer-and-ccw",
+              "wargear-master-crafted-boltgun-and-ccw"
+            ],
+            "name": "Executioner Greatblade",
+            "groupId": "wargear"
+          },
+          {
+            "id": "wargear-witchseeker-flamer-and-ccw",
+            "description": "Wargear: Witchseeker Flamer and CCW",
+            "exclusiveWith": [
+              "wargear-executioner-greatblade",
+              "wargear-master-crafted-boltgun-and-ccw"
+            ],
+            "name": "Witchseeker Flamer and CCW",
+            "groupId": "wargear"
+          },
+          {
+            "id": "wargear-master-crafted-boltgun-and-ccw",
+            "description": "Wargear: Master-crafted boltgun and CCW",
+            "exclusiveWith": [
+              "wargear-executioner-greatblade",
+              "wargear-witchseeker-flamer-and-ccw"
+            ],
+            "name": "Master-crafted boltgun and CCW",
+            "groupId": "wargear"
+          }
+        ],
+        "equippedWargear": [
+          "executioner-greatblade"
+        ],
+        "wargearGroups": [
+          {
+            "id": "wargear",
+            "name": "Wargear",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "wargear-executioner-greatblade"
+            ],
+            "replaces": [
+              "executioner-greatblade"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "executioner-greatblade": "Executioner Greatblade"
+        },
+        "typeId": "knight-centura",
+        "typeName": "Knight-Centura"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-centura": 1
+        },
+        "points": 55
+      }
+    ]
+  },
+  {
+    "id": "null-maiden-crucible",
+    "name": "Null Maiden [Crucible]",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "3+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 1,
+      "invulnerableSave": "5+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-boltgun",
+        "name": "Master-crafted boltgun",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "witchseeker-flamer",
+        "name": "Witchseeker flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "executioner-greatblade",
+        "name": "Executioner greatblade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Psyker 5+",
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Daughter of the Abyss",
+      "Scouts 6\"",
+      "Martial Ka'tah",
+      "Crucible"
+    ],
+    "modelGroups": {
+      "null-maiden-crucible": {
+        "id": "null-maiden-crucible",
+        "name": "Null Maiden [Crucible]",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "specialisms-praesidium-shield",
+            "description": "Specialism: Praesidium Shield",
+            "exclusiveWith": [],
+            "name": "Praesidium Shield",
+            "groupId": "specialisms",
+            "effect": {
+              "add": {
+                "wounds": 1
+              }
+            }
+          },
+          {
+            "id": "abilities-abyssal-void",
+            "description": "Ability: Abyssal Void",
+            "exclusiveWith": [
+              "abilities-singular-expertise",
+              "abilities-swift-onslaught"
+            ],
+            "name": "Abyssal Void",
+            "groupId": "abilities",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Abyssal Void"
+                },
+                {
+                  "name": "Lone Operative"
+                }
+              ]
+            }
+          },
+          {
+            "id": "abilities-singular-expertise",
+            "description": "Ability: Singular Expertise",
+            "exclusiveWith": [
+              "abilities-abyssal-void",
+              "abilities-swift-onslaught"
+            ],
+            "name": "Singular Expertise",
+            "groupId": "abilities",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Singular Expertise"
+                }
+              ]
+            }
+          },
+          {
+            "id": "abilities-swift-onslaught",
+            "description": "Ability: Swift Onslaught",
+            "exclusiveWith": [
+              "abilities-abyssal-void",
+              "abilities-singular-expertise"
+            ],
+            "name": "Swift Onslaught",
+            "groupId": "abilities",
+            "effect": {
+              "abilities": [
+                {
+                  "name": "Swift Onslaught"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-master-crafted-boltgun",
+            "description": "Ranged weapons: Master-crafted boltgun",
+            "exclusiveWith": [
+              "ranged-weapons-witchseeker-flamer"
+            ],
+            "name": "Master-crafted boltgun",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "master-crafted-boltgun"
+              ]
+            }
+          },
+          {
+            "id": "ranged-weapons-witchseeker-flamer",
+            "description": "Ranged weapons: Witchseeker flamer",
+            "exclusiveWith": [
+              "ranged-weapons-master-crafted-boltgun"
+            ],
+            "name": "Witchseeker flamer",
+            "groupId": "ranged-weapons",
+            "effect": {
+              "weaponIds": [
+                "witchseeker-flamer"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-close-combat-weapon",
+            "description": "Melee weapons: Close combat weapon",
+            "exclusiveWith": [],
+            "name": "Close combat weapon",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "close-combat-weapon"
+              ]
+            }
+          },
+          {
+            "id": "melee-weapons-executioner-greatblade",
+            "description": "Melee weapons: Executioner greatblade",
+            "exclusiveWith": [],
+            "name": "Executioner greatblade",
+            "groupId": "melee-weapons",
+            "effect": {
+              "weaponIds": [
+                "executioner-greatblade"
+              ]
+            }
+          }
+        ],
+        "equippedWargear": [],
+        "wargearGroups": [
+          {
+            "id": "specialisms",
+            "name": "Specialism",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "abilities",
+            "name": "Ability",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "ranged-weapons",
+            "name": "Ranged weapons",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "melee-weapons",
+            "name": "Melee weapons",
+            "min": 1,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "typeId": "null-maiden-crucible",
+        "typeName": "Null Maiden [Crucible]",
+        "weaponStep": {
+          "groupIds": [
+            "ranged-weapons",
+            "melee-weapons"
+          ],
+          "free": 2,
+          "points": 5
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "null-maiden-crucible": 1
+        },
+        "points": 65
+      }
+    ],
+    "crucible": true
+  },
+  {
+    "id": "orion-assault-dropship",
+    "name": "Orion Assault Dropship",
+    "faction": "Adeptus Custodes",
+    "role": "FLYER",
+    "basePoints": 690,
+    "stats": {
+      "movement": 20,
+      "toughness": 12,
+      "save": "2+",
+      "wounds": 22,
+      "leadership": "6+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "arachnus-heavy-blaze-cannon",
+        "name": "Arachnus heavy blaze cannon",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 9,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "spiculus-heavy-bolt-launcher",
+        "name": "Spiculus heavy bolt launcher",
+        "type": "Assault",
+        "range": 36,
+        "attacks": "D6+6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-lastrum-bolt-cannon",
+        "name": "Twin lastrum bolt cannon",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Damaged: 1-7 wounds remaining",
+      "Assault Dropship",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deadly Demise",
+      "Hover"
+    ],
+    "modelGroups": {
+      "orion-assault-dropship": {
+        "id": "orion-assault-dropship",
+        "name": "Orion Assault Dropship",
+        "category": "follower",
+        "stats": {
+          "movement": 20,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 22,
+          "leadership": "6+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "arachnus-heavy-blaze-cannon",
+          "armoured-hull",
+          "spiculus-heavy-bolt-launcher",
+          "twin-lastrum-bolt-cannon"
+        ],
+        "wargearNames": {
+          "arachnus-heavy-blaze-cannon": "Arachnus heavy blaze cannon",
+          "armoured-hull": "Armoured hull",
+          "spiculus-heavy-bolt-launcher": "Spiculus heavy bolt launcher",
+          "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon"
+        },
+        "typeId": "orion-assault-dropship",
+        "typeName": "Orion Assault Dropship"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "orion-assault-dropship": 1
+        },
+        "points": 690
+      }
+    ]
+  },
+  {
+    "id": "pallas-grav-attack",
+    "name": "Pallas Grav-attack",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 105,
+    "stats": {
+      "movement": 12,
+      "toughness": 8,
+      "save": "2+",
+      "wounds": 9,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-arachnus-blaze-cannon",
+        "name": "Twin arachnus blaze cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Merciless Hunter",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Invulnerable Save",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "pallas-grav-attack": {
+        "id": "pallas-grav-attack",
+        "name": "Pallas Grav-attack",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 8,
+          "save": "2+",
+          "wounds": 9,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "armoured-hull",
+          "twin-arachnus-blaze-cannon"
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "twin-arachnus-blaze-cannon": "Twin arachnus blaze cannon"
+        },
+        "typeId": "pallas-grav-attack",
+        "typeName": "Pallas Grav-attack"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pallas-grav-attack": 1
+        },
+        "points": 105
+      }
+    ]
+  },
+  {
+    "id": "prosecutors",
+    "name": "Prosecutors",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 40,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "3+",
+      "wounds": 1,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Purity of Execution",
+      "Daughter of the Abyss"
+    ],
+    "modelGroups": {
+      "prosecutor-sister-superior": {
+        "id": "prosecutor-sister-superior",
+        "name": "Prosecutor Sister Superior",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 1,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "prosecutor-sister-superior",
+        "typeName": "Prosecutor Sister Superior"
+      },
+      "prosecutor": {
+        "id": "prosecutor",
+        "name": "Prosecutor",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 1,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 3,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "prosecutor",
+        "typeName": "Prosecutor"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "prosecutor-sister-superior": 1,
+          "prosecutor": 3
+        },
+        "points": 40
+      },
+      {
+        "composition": {
+          "prosecutor-sister-superior": 1,
+          "prosecutor": 4
+        },
+        "points": 50
+      },
+      {
+        "composition": {
+          "prosecutor-sister-superior": 1,
+          "prosecutor": 8
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "prosecutor-sister-superior": 1,
+          "prosecutor": 9
+        },
+        "points": 85
+      }
+    ]
+  },
+  {
+    "id": "sagittarum-custodians",
+    "name": "Sagittarum Custodians",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 225,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "adrastus-bolt-caliver",
+        "name": "Adrastus bolt caliver",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "misericordia",
+        "name": "Misericordia",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Disintegration Beams",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Saturation Volleys",
+      "Invulnerable Save",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "sagittarum-custodian": {
+        "id": "sagittarum-custodian",
+        "name": "Sagittarum Custodian",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 5,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "adrastus-bolt-caliver",
+          "misericordia"
+        ],
+        "wargearNames": {
+          "adrastus-bolt-caliver": "Adrastus bolt caliver",
+          "misericordia": "Misericordia"
+        },
+        "typeId": "sagittarum-custodian",
+        "typeName": "Sagittarum Custodian"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sagittarum-custodian": 5
+        },
+        "points": 225
+      }
+    ]
+  },
+  {
+    "id": "shield-captain",
+    "name": "Shield-Captain",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 120,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "guardian-spear",
+        "name": "Guardian Spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "castellan-axe",
+        "name": "Castellan axe",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan axe",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "sentinel-blade",
+        "name": "Sentinel Blade",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "sentinel-blade-melee",
+        "name": "Sentinel Blade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "pyrithite-spear",
+        "name": "Pyrithite Spear",
+        "type": "Assault",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pyrithite-spear-melee",
+        "name": "Pyrithite Spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Master of the Stances",
+      "Leader",
+      "Invulnerable Save",
+      "Strategic Mastery",
+      "Praesidium Shield",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "shield-captain": {
+        "id": "shield-captain",
+        "name": "Shield-Captain",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "wargear-guardian-spear",
+            "description": "Wargear: Guardian Spear",
+            "exclusiveWith": [
+              "wargear-castellan-axe",
+              "wargear-sentinel-blade-praesidium-shield",
+              "wargear-sentinel-blade",
+              "wargear-pyrithite-spear-praesidium-shield"
+            ],
+            "name": "Guardian Spear",
+            "groupId": "wargear"
+          },
+          {
+            "id": "wargear-castellan-axe",
+            "description": "Wargear: Castellan Axe",
+            "exclusiveWith": [
+              "wargear-guardian-spear",
+              "wargear-sentinel-blade-praesidium-shield",
+              "wargear-sentinel-blade",
+              "wargear-pyrithite-spear-praesidium-shield"
+            ],
+            "name": "Castellan Axe",
+            "groupId": "wargear"
+          },
+          {
+            "id": "wargear-sentinel-blade-praesidium-shield",
+            "description": "Wargear: Sentinel Blade & Praesidium Shield",
+            "exclusiveWith": [
+              "wargear-guardian-spear",
+              "wargear-castellan-axe",
+              "wargear-sentinel-blade",
+              "wargear-pyrithite-spear-praesidium-shield"
+            ],
+            "name": "Sentinel Blade & Praesidium Shield",
+            "groupId": "wargear"
+          },
+          {
+            "id": "wargear-sentinel-blade",
+            "description": "Wargear: Sentinel Blade",
+            "exclusiveWith": [
+              "wargear-guardian-spear",
+              "wargear-castellan-axe",
+              "wargear-sentinel-blade-praesidium-shield",
+              "wargear-pyrithite-spear-praesidium-shield"
+            ],
+            "name": "Sentinel Blade",
+            "groupId": "wargear"
+          },
+          {
+            "id": "wargear-pyrithite-spear-praesidium-shield",
+            "description": "Wargear: Pyrithite Spear & Praesidium shield",
+            "exclusiveWith": [
+              "wargear-guardian-spear",
+              "wargear-castellan-axe",
+              "wargear-sentinel-blade-praesidium-shield",
+              "wargear-sentinel-blade"
+            ],
+            "name": "Pyrithite Spear & Praesidium shield",
+            "groupId": "wargear"
+          }
+        ],
+        "equippedWargear": [
+          "guardian-spear"
+        ],
+        "wargearGroups": [
+          {
+            "id": "wargear",
+            "name": "Wargear",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "wargear-guardian-spear"
+            ],
+            "replaces": [
+              "guardian-spear"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "guardian-spear": "Guardian Spear"
+        },
+        "typeId": "shield-captain",
+        "typeName": "Shield-Captain"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shield-captain": 1
+        },
+        "points": 120
+      }
+    ]
+  },
+  {
+    "id": "shield-captain-in-allarus-terminator-armour",
+    "name": "Shield-Captain in Allarus Terminator Armour",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 130,
+    "stats": {
+      "movement": 5,
+      "toughness": 7,
+      "save": "2+",
+      "wounds": 7,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "guardian-spear",
+        "name": "Guardian Spear",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "castellan-axe",
+        "name": "Castellan axe",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan axe",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "balistus-grenade-launcher",
+        "name": "Balistus grenade launcher",
+        "type": "Assault",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Auramite and Adamantite",
+      "Invulnerable Save",
+      "Strategic Mastery",
+      "Deep Strike",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "shield-captain-in-allarus-terminator-armour": {
+        "id": "shield-captain-in-allarus-terminator-armour",
+        "name": "Shield-Captain in Allarus Terminator Armour",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 7,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "equipped-with-guardian-spear",
+            "description": "equipped with: Guardian Spear",
+            "exclusiveWith": [
+              "equipped-with-castellan-axe"
+            ],
+            "name": "Guardian Spear",
+            "groupId": "equipped-with"
+          },
+          {
+            "id": "equipped-with-castellan-axe",
+            "description": "equipped with: Castellan Axe",
+            "exclusiveWith": [
+              "equipped-with-guardian-spear"
+            ],
+            "name": "Castellan Axe",
+            "groupId": "equipped-with"
+          }
+        ],
+        "equippedWargear": [
+          "balistus-grenade-launcher",
+          "guardian-spear"
+        ],
+        "wargearGroups": [
+          {
+            "id": "equipped-with",
+            "name": "equipped with",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "equipped-with-guardian-spear"
+            ],
+            "replaces": [
+              "guardian-spear"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "balistus-grenade-launcher": "Balistus grenade launcher",
+          "guardian-spear": "Guardian Spear"
+        },
+        "typeId": "shield-captain-in-allarus-terminator-armour",
+        "typeName": "Shield-Captain in Allarus Terminator Armour"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shield-captain-in-allarus-terminator-armour": 1
+        },
+        "points": 130
+      }
+    ]
+  },
+  {
+    "id": "shield-captain-on-dawneagle-jetbike",
+    "name": "Shield-Captain on Dawneagle Jetbike",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 150,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": "2+",
+      "wounds": 8,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "interceptor-lance",
+        "name": "Interceptor lance",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "vertus-hurricane-bolter",
+        "name": "Vertus hurricane bolter",
+        "type": "Rapid Fire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "salvo-launcher",
+        "name": "Salvo launcher",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      {
+        "name": "Sweeping Advance",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Invulnerable Save",
+      "Strategic Mastery",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "shield-captain-on-dawneagle-jetbike": {
+        "id": "shield-captain-on-dawneagle-jetbike",
+        "name": "Shield-Captain on Dawneagle Jetbike",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 8,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "equipped-with-vertus-hurricane-bolter",
+            "description": "equipped with: Vertus hurricane bolter",
+            "exclusiveWith": [
+              "equipped-with-salvo-launcher"
+            ],
+            "name": "Vertus hurricane bolter",
+            "groupId": "equipped-with"
+          },
+          {
+            "id": "equipped-with-salvo-launcher",
+            "description": "equipped with: Salvo launcher",
+            "exclusiveWith": [
+              "equipped-with-vertus-hurricane-bolter"
+            ],
+            "name": "Salvo launcher",
+            "groupId": "equipped-with"
+          }
+        ],
+        "equippedWargear": [
+          "interceptor-lance",
+          "salvo-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "equipped-with",
+            "name": "equipped with",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "equipped-with-salvo-launcher"
+            ],
+            "replaces": [
+              "salvo-launcher"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "interceptor-lance": "Interceptor lance",
+          "salvo-launcher": "Salvo launcher"
+        },
+        "typeId": "shield-captain-on-dawneagle-jetbike",
+        "typeName": "Shield-Captain on Dawneagle Jetbike"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shield-captain-on-dawneagle-jetbike": 1
+        },
+        "points": 150
+      }
+    ]
+  },
+  {
+    "id": "telemon-heavy-dreadnought",
+    "name": "Telemon Heavy Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 225,
+    "stats": {
+      "movement": 8,
+      "toughness": 10,
+      "save": "2+",
+      "wounds": 12,
+      "leadership": "6+",
+      "objectiveControl": 4
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "armoured-feet",
+        "name": "Armoured feet",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "spiculus-bolt-launcher",
+        "name": "Spiculus bolt launcher",
+        "type": "Assault",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "arachnus-storm-cannon",
+        "name": "Arachnus storm cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "iliastus-accelerator-culverin",
+        "name": "Iliastus accelerator culverin",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "telemon-caestus",
+        "name": "Telemon Caestus",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "twin-plasma-projector",
+        "name": "Twin plasma projector",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Guardian Eternal",
+      "Damaged: 1-4 wounds remaining",
+      "Devoted to Destruction",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "telemon-heavy-dreadnought": {
+        "id": "telemon-heavy-dreadnought",
+        "name": "Telemon Heavy Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 10,
+          "save": "2+",
+          "wounds": 12,
+          "leadership": "6+",
+          "objectiveControl": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "wargear-options-arachnus-storm-cannon",
+            "description": "Wargear Options: Arachnus storm cannon",
+            "exclusiveWith": [],
+            "name": "Arachnus storm cannon",
+            "groupId": "wargear-options"
+          },
+          {
+            "id": "wargear-options-iliastus-accelerator-culverin",
+            "description": "Wargear Options: Iliastus accelerator culverin",
+            "exclusiveWith": [],
+            "name": "Iliastus accelerator culverin",
+            "groupId": "wargear-options"
+          },
+          {
+            "id": "wargear-options-telemon-caestus-and-twin-plasma-projector",
+            "description": "Wargear Options: Telemon caestus and twin plasma projector",
+            "exclusiveWith": [],
+            "name": "Telemon caestus and twin plasma projector",
+            "groupId": "wargear-options"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-feet",
+          "spiculus-bolt-launcher",
+          "iliastus-accelerator-culverin"
+        ],
+        "wargearGroups": [
+          {
+            "id": "wargear-options",
+            "name": "Wargear Options",
+            "min": 2,
+            "max": 2,
+            "defaultOptionIds": [
+              "wargear-options-iliastus-accelerator-culverin"
+            ],
+            "replaces": [
+              "iliastus-accelerator-culverin"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-feet": "Armoured feet",
+          "spiculus-bolt-launcher": "Spiculus bolt launcher",
+          "iliastus-accelerator-culverin": "Iliastus accelerator culverin"
+        },
+        "typeId": "telemon-heavy-dreadnought",
+        "typeName": "Telemon Heavy Dreadnought"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "telemon-heavy-dreadnought": 1
+        },
+        "points": 225
+      }
+    ]
+  },
+  {
+    "id": "trajann-valoris",
+    "name": "Trajann Valoris",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 140,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 7,
+      "leadership": "5+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "watchers-axe",
+        "name": "Watcher's Axe",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "eagles-scream",
+        "name": "Eagle's Scream",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Feel No Pain",
+      "Leader",
+      "Captain-General",
+      {
+        "name": "Moment Shackle",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deep Strike"
+    ],
+    "modelGroups": {
+      "trajann-valoris": {
+        "id": "trajann-valoris",
+        "name": "Trajann Valoris",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 7,
+          "leadership": "5+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "warlord",
+          "watchers-axe",
+          "eagles-scream"
+        ],
+        "wargearNames": {
+          "warlord": "Warlord",
+          "watchers-axe": "Watcher's Axe",
+          "eagles-scream": "Eagle's Scream"
+        },
+        "typeId": "trajann-valoris",
+        "typeName": "Trajann Valoris"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "trajann-valoris": 1
+        },
+        "points": 140
+      }
+    ]
+  },
+  {
+    "id": "valerian",
+    "name": "Valerian",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 110,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gnosis",
+        "name": "Gnosis",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "gnosis-melee",
+        "name": "Gnosis",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Golden Laurels",
+      "Hero of Lion's Gate",
+      "Invulnerable Save",
+      "Feel No Pain",
+      "Martial Ka'tah",
+      "Deep Strike"
+    ],
+    "modelGroups": {
+      "valerian": {
+        "id": "valerian",
+        "name": "Valerian",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "gnosis"
+        ],
+        "wargearNames": {
+          "gnosis": "Gnosis"
+        },
+        "typeId": "valerian",
+        "typeName": "Valerian"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "valerian": 1
+        },
+        "points": 110
+      }
+    ]
+  },
+  {
+    "id": "venatari-custodians",
+    "name": "Venatari Custodians",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 165,
+    "stats": {
+      "movement": 10,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 3,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "venatari-lance",
+        "name": "Venatari lance",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "venatari-lance-melee",
+        "name": "Venatari lance",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "kinetic-destroyer",
+        "name": "Kinetic destroyer",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "tarsis-buckler",
+        "name": "Tarsis buckler",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Strike from the Skies",
+      "Swooping Dive",
+      "Invulnerable Save",
+      "Tarsis Buckler",
+      "Martial Ka'tah",
+      "Deep Strike"
+    ],
+    "modelGroups": {
+      "venatari-custodian-venatari-lance": {
+        "id": "venatari-custodian-venatari-lance",
+        "name": "Venatari Custodian (Venatari lance)",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "venatari-lance"
+        ],
+        "wargearNames": {
+          "venatari-lance": "Venatari lance"
+        },
+        "typeId": "venatari-custodian-venatari-lance",
+        "typeName": "Venatari Custodian (Venatari lance)"
+      },
+      "venatari-custodian-kinetic-destroyer-tarsus-buckler": {
+        "id": "venatari-custodian-kinetic-destroyer-tarsus-buckler",
+        "name": "Venatari Custodian (Kinetic Destroyer & Tarsus Buckler)",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "kinetic-destroyer",
+          "tarsis-buckler"
+        ],
+        "wargearNames": {
+          "kinetic-destroyer": "Kinetic destroyer",
+          "tarsis-buckler": "Tarsis buckler"
+        },
+        "typeId": "venatari-custodian-kinetic-destroyer-tarsus-buckler",
+        "typeName": "Venatari Custodian (Kinetic Destroyer & Tarsus Buckler)"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venatari-custodian-venatari-lance": 3,
+          "venatari-custodian-kinetic-destroyer-tarsus-buckler": 0
+        },
+        "points": 165
+      },
+      {
+        "composition": {
+          "venatari-custodian-venatari-lance": 6,
+          "venatari-custodian-kinetic-destroyer-tarsus-buckler": 0
+        },
+        "points": 330
+      }
+    ]
+  },
+  {
+    "id": "venerable-contemptor-dreadnought",
+    "name": "Venerable Contemptor Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 170,
+    "stats": {
+      "movement": 6,
+      "toughness": 9,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "6+",
+      "objectiveControl": 3
+    },
+    "options": [
+      {
+        "id": "raptor-blade",
+        "name": "Raptor Blade",
+        "points": 5
+      },
+      {
+        "id": "castellans-mark",
+        "name": "Castellan's Mark",
+        "points": 20
+      },
+      {
+        "id": "panoptispex",
+        "name": "Panoptispex",
+        "points": 5
+      },
+      {
+        "id": "from-the-hall-of-armouries",
+        "name": "From the Hall of Armouries",
+        "points": 25
+      },
+      {
+        "id": "radiant-mantle",
+        "name": "Radiant Mantle",
+        "points": 30
+      },
+      {
+        "id": "aegis-projector",
+        "name": "Aegis Projector",
+        "points": 20
+      },
+      {
+        "id": "gift-of-terran-artifice",
+        "name": "Gift of Terran Artifice",
+        "points": 15
+      },
+      {
+        "id": "champion-of-the-imperium",
+        "name": "Champion of the Imperium",
+        "points": 25
+      },
+      {
+        "id": "auric-mantle",
+        "name": "Auric Mantle",
+        "points": 15
+      },
+      {
+        "id": "enhanced-voidsheen-cloak",
+        "name": "Enhanced Voidsheen Cloak",
+        "points": 10
+      },
+      {
+        "id": "huntress-eye",
+        "name": "Huntress' Eye",
+        "points": 15
+      },
+      {
+        "id": "oblivion-knight",
+        "name": "Oblivion Knight",
+        "points": 25
+      },
+      {
+        "id": "blade-imperator",
+        "name": "Blade Imperator",
+        "points": 25
+      },
+      {
+        "id": "inspirational-exemplar",
+        "name": "Inspirational Exemplar",
+        "points": 10
+      },
+      {
+        "id": "veiled-blade",
+        "name": "Veiled Blade",
+        "points": 25
+      },
+      {
+        "id": "martial-philosopher",
+        "name": "Martial Philosopher",
+        "points": 30
+      },
+      {
+        "id": "honoured-fallen-aura",
+        "name": "Honoured Fallen (Aura)",
+        "points": 15
+      },
+      {
+        "id": "augury-uplink",
+        "name": "Augury Uplink",
+        "points": 35
+      },
+      {
+        "id": "adamantine-talisman",
+        "name": "Adamantine Talisman",
+        "points": 25
+      },
+      {
+        "id": "veteran-of-the-kataphraktoi",
+        "name": "Veteran of the Kataphraktoi",
+        "points": 10
+      },
+      {
+        "id": "superior-creation",
+        "name": "Superior Creation",
+        "points": 25
+      },
+      {
+        "id": "praesidius",
+        "name": "Praesidius",
+        "points": 25
+      },
+      {
+        "id": "fierce-conqueror",
+        "name": "Fierce Conqueror",
+        "points": 15
+      },
+      {
+        "id": "admonimortis",
+        "name": "Admonimortis",
+        "points": 10
+      }
+    ],
+    "weapons": [
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "contemptor-combat-weapon",
+        "name": "Contemptor combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "kheres-pattern-assault-cannon",
+        "name": "Kheres-pattern assault cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Unyielding Ancient",
+      "Invulnerable Save",
+      "Martial Ka'tah",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "venerable-contemptor-dreadnought": {
+        "id": "venerable-contemptor-dreadnought",
+        "name": "Venerable Contemptor Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 9,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "6+",
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "equipped-with-multi-melta",
+            "description": "equipped with: Multi-melta",
+            "exclusiveWith": [
+              "equipped-with-kheres-pattern-assault-cannon"
+            ],
+            "name": "Multi-melta",
+            "groupId": "equipped-with"
+          },
+          {
+            "id": "equipped-with-kheres-pattern-assault-cannon",
+            "description": "equipped with: Kheres-pattern assault cannon",
+            "exclusiveWith": [
+              "equipped-with-multi-melta"
+            ],
+            "name": "Kheres-pattern assault cannon",
+            "groupId": "equipped-with"
+          }
+        ],
+        "equippedWargear": [
+          "combi-bolter",
+          "contemptor-combat-weapon",
+          "multi-melta"
+        ],
+        "wargearGroups": [
+          {
+            "id": "equipped-with",
+            "name": "equipped with",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "equipped-with-multi-melta"
+            ],
+            "replaces": [
+              "multi-melta"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "combi-bolter": "Combi-bolter",
+          "contemptor-combat-weapon": "Contemptor combat weapon",
+          "multi-melta": "Multi-melta"
+        },
+        "typeId": "venerable-contemptor-dreadnought",
+        "typeName": "Venerable Contemptor Dreadnought"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venerable-contemptor-dreadnought": 1
+        },
+        "points": 170
+      }
+    ]
+  },
+  {
+    "id": "venerable-land-raider",
+    "name": "Venerable Land Raider",
+    "faction": "Adeptus Custodes",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 220,
+    "stats": {
+      "movement": 10,
+      "toughness": 12,
+      "save": "2+",
+      "wounds": 16,
+      "leadership": "6+",
+      "objectiveControl": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-tracks",
+        "name": "Armoured tracks",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "godhammer-lascannon",
+        "name": "Godhammer lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "hunter-killer-missile",
+        "name": "Hunter-killer missile",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D6",
+        "abilities": [
+          "One Shot"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Assault Ramp",
+      "Damaged: 1-5 Wounds remaining",
+      "Martial Ka'tah",
+      "Deadly Demise"
+    ],
+    "modelGroups": {
+      "venerable-land-raider": {
+        "id": "venerable-land-raider",
+        "name": "Venerable Land Raider",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 16,
+          "leadership": "6+",
+          "objectiveControl": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "hunter-killer-missile",
+            "description": "Wargear: Hunter-killer missile",
+            "exclusiveWith": [],
+            "name": "Hunter-killer missile",
+            "groupId": "hunter-killer-missile"
+          },
+          {
+            "id": "storm-bolter",
+            "description": "Wargear: Storm bolter",
+            "exclusiveWith": [],
+            "name": "Storm bolter",
+            "groupId": "storm-bolter"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-tracks",
+          "godhammer-lascannon",
+          "twin-heavy-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "hunter-killer-missile",
+            "name": "Hunter-killer missile",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "storm-bolter",
+            "name": "Storm bolter",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-tracks": "Armoured tracks",
+          "godhammer-lascannon": "Godhammer lascannon",
+          "twin-heavy-bolter": "Twin heavy bolter"
+        },
+        "typeId": "venerable-land-raider",
+        "typeName": "Venerable Land Raider"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venerable-land-raider": 1
+        },
+        "points": 220
+      }
+    ]
+  },
+  {
+    "id": "vertus-praetors",
+    "name": "Vertus Praetors",
+    "faction": "Adeptus Custodes",
+    "role": "FAST_ATTACK",
+    "basePoints": 150,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": "2+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "interceptor-lance",
+        "name": "Interceptor lance",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "salvo-launcher",
+        "name": "Salvo launcher",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "vertus-hurricane-bolter",
+        "name": "Vertus hurricane bolter",
+        "type": "Rapid Fire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Turbo Boost",
+      "Quicksilver Execution",
+      "Invulnerable Save",
+      "Martial Ka'tah"
+    ],
+    "modelGroups": {
+      "vertus-praetor-salvo-launcher": {
+        "id": "vertus-praetor-salvo-launcher",
+        "name": "Vertus Praetor (Salvo Launcher)",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "interceptor-lance",
+          "salvo-launcher"
+        ],
+        "wargearNames": {
+          "interceptor-lance": "Interceptor lance",
+          "salvo-launcher": "Salvo launcher"
+        },
+        "typeId": "vertus-praetor",
+        "typeName": "Vertus Praetor"
+      },
+      "vertus-praetor-hurricane-bolter": {
+        "id": "vertus-praetor-hurricane-bolter",
+        "name": "Vertus Praetor (Hurricane Bolter)",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 0,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "interceptor-lance",
+          "vertus-hurricane-bolter"
+        ],
+        "wargearNames": {
+          "interceptor-lance": "Interceptor lance",
+          "vertus-hurricane-bolter": "Vertus hurricane bolter"
+        },
+        "typeId": "vertus-praetor",
+        "typeName": "Vertus Praetor"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "vertus-praetor-salvo-launcher": 2,
+          "vertus-praetor-hurricane-bolter": 0
+        },
+        "points": 150
+      },
+      {
+        "composition": {
+          "vertus-praetor-salvo-launcher": 3,
+          "vertus-praetor-hurricane-bolter": 0
+        },
+        "points": 225
+      }
+    ]
+  },
+  {
+    "id": "vigilators",
+    "name": "Vigilators",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 45,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "3+",
+      "wounds": 1,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "executioner-greatblade",
+        "name": "Executioner greatblade",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Psyker 5+",
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deft Parry",
+      "Daughter of the Abyss"
+    ],
+    "modelGroups": {
+      "vigilator-sister-superior": {
+        "id": "vigilator-sister-superior",
+        "name": "Vigilator Sister Superior",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 1,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "executioner-greatblade"
+        ],
+        "wargearNames": {
+          "executioner-greatblade": "Executioner greatblade"
+        },
+        "typeId": "vigilator-sister-superior",
+        "typeName": "Vigilator Sister Superior"
+      },
+      "vigilator": {
+        "id": "vigilator",
+        "name": "Vigilator",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 1,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 3,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "executioner-greatblade"
+        ],
+        "wargearNames": {
+          "executioner-greatblade": "Executioner greatblade"
+        },
+        "typeId": "vigilator",
+        "typeName": "Vigilator"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "vigilator-sister-superior": 1,
+          "vigilator": 3
+        },
+        "points": 45
+      },
+      {
+        "composition": {
+          "vigilator-sister-superior": 1,
+          "vigilator": 4
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "vigilator-sister-superior": 1,
+          "vigilator": 8
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "vigilator-sister-superior": 1,
+          "vigilator": 9
+        },
+        "points": 100
+      }
+    ]
+  },
+  {
+    "id": "witchseekers",
+    "name": "Witchseekers",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 45,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "3+",
+      "wounds": 1,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "witchseeker-flamer",
+        "name": "Witchseeker flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sanctified Flames",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Daughter of the Abyss",
+      "Scouts"
+    ],
+    "modelGroups": {
+      "witchseeker-sister-superior": {
+        "id": "witchseeker-sister-superior",
+        "name": "Witchseeker Sister Superior",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 1,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "witchseeker-flamer",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "witchseeker-flamer": "Witchseeker flamer",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "witchseeker-sister-superior",
+        "typeName": "Witchseeker Sister Superior"
+      },
+      "witchseeker": {
+        "id": "witchseeker",
+        "name": "Witchseeker",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "3+",
+          "wounds": 1,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 3,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "witchseeker-flamer",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "witchseeker-flamer": "Witchseeker flamer",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "witchseeker",
+        "typeName": "Witchseeker"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "witchseeker-sister-superior": 1,
+          "witchseeker": 3
+        },
+        "points": 45
+      },
+      {
+        "composition": {
+          "witchseeker-sister-superior": 1,
+          "witchseeker": 4
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "witchseeker-sister-superior": 1,
+          "witchseeker": 8
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "witchseeker-sister-superior": 1,
+          "witchseeker": 9
+        },
+        "points": 100
+      }
+    ]
+  }
+]

@@ -1,0 +1,203 @@
+[
+  {
+    "id": "adrax-agatone",
+    "name": "Adrax Agatone",
+    "faction": "Salamanders",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "drakkis",
+        "name": "Drakkis",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": "D6+3",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "malleus-noctum",
+        "name": "Malleus Noctum",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Unto the Anvil",
+      "Lord of the Pyroclasts",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "adrax-agatone": {
+        "id": "adrax-agatone",
+        "name": "Adrax Agatone",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "drakkis",
+          "malleus-noctum"
+        ],
+        "wargearNames": {
+          "drakkis": "Drakkis",
+          "malleus-noctum": "Malleus Noctum"
+        },
+        "typeId": "adrax-agatone",
+        "typeName": "Adrax Agatone"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "adrax-agatone": 1
+        },
+        "points": 85
+      }
+    ]
+  },
+  {
+    "id": "vulkan-hestan",
+    "name": "Vulkan He'stan",
+    "faction": "Salamanders",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "2+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gauntlet-of-the-forge",
+        "name": "Gauntlet of the Forge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": "D6+3",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "spear-of-vulkan",
+        "name": "Spear of Vulkan",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Forgefather",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Seeker of the Unfound",
+      "Leader",
+      "Inspiring Commander",
+      "Invulnerable Save",
+      "Oath of Moment",
+      "Feel No Pain"
+    ],
+    "modelGroups": {
+      "vulkan-hestan": {
+        "id": "vulkan-hestan",
+        "name": "Vulkan He'stan",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "2+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "gauntlet-of-the-forge",
+          "spear-of-vulkan"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "gauntlet-of-the-forge": "Gauntlet of the Forge",
+          "spear-of-vulkan": "Spear of Vulkan"
+        },
+        "typeId": "vulkan-hestan",
+        "typeName": "Vulkan He'stan"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "vulkan-hestan": 1
+        },
+        "points": 100
+      }
+    ]
+  }
+]

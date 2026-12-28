@@ -41,9 +41,11 @@ export default function BattleModeRuleCard({ rule }: { rule: BattleModeRule }) {
           )}
         </div>
 
-        <p className="whitespace-pre-wrap text-sm leading-relaxed text-of-muted dark:text-of-muted-dark">
-          {rule.description}
-        </p>
+        {rule.description !== undefined && (
+          <p className="whitespace-pre-wrap text-sm leading-relaxed text-of-muted dark:text-of-muted-dark">
+            {rule.description}
+          </p>
+        )}
       </div>
     </SurfaceCard>
   );

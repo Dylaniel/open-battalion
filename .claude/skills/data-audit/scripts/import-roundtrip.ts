@@ -1,5 +1,5 @@
 // Round-trip every unit in a repo's factions-v3 data through the army import/export code.
-// Usage:  npx tsx import-roundtrip.ts --repo <repo> [--examples N] [--json]
+// Usage:  npx tsx import-roundtrip.ts --repo <repo> [--data-dir <dir>] [--examples N] [--json]
 // Run from anywhere: it imports <repo>/src/utils/armyIO.ts and unitUtils.ts, so it audits
 // the target repo's own code and data. The target's `@/` alias is solved by re-running
 // this file under the repo's tsx with `--tsconfig <repo>/tsconfig.json` (tsx reads
@@ -17,8 +17,10 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 const args = process.argv.slice(2);
 const opt = (n: string): string | undefined => (args.indexOf(n) === -1 ? undefined : args[args.indexOf(n) + 1]);
 const repoArg = opt('--repo');
-if (!repoArg || !fs.existsSync(repoArg)) {
-  console.error('Usage: npx tsx import-roundtrip.ts --repo <repo> [--examples N] [--json]');
+const dataDirArg = opt('--data-dir');
+const hasMissingDataDirValue = args.includes('--data-dir') && (!dataDirArg || dataDirArg.startsWith('--'));
+if (!repoArg || !fs.existsSync(repoArg) || hasMissingDataDirValue) {
+  console.error('Usage: npx tsx import-roundtrip.ts --repo <repo> [--data-dir <dir>] [--examples N] [--json]');
   process.exit(2);
 }
 const repo = fs.realpathSync(repoArg);
@@ -102,7 +104,17 @@ const main = async (): Promise<void> => {
   const parse = io.parseAndValidateArmyJson as (s: string) => { ok: boolean; army?: Rec; warning?: string; error?: string };
   const create = uu.createArmyUnit as (u: unknown) => Rec;
 
-  const dir = path.join(repo, 'src/data/factions-v3');
+  const privateDir = path.join(repo, 'src/data/factions-v3');
+  const publicDir = path.join(repo, 'src/data/public/factions-v3');
+  const dir = dataDirArg
+    ? path.resolve(repo, dataDirArg)
+    : fs.existsSync(privateDir)
+      ? privateDir
+      : publicDir;
+  if (!fs.existsSync(dir)) {
+    console.error(`Data directory not found: ${dir}`);
+    process.exit(2);
+  }
   const failures: string[] = [];
   const warnings = new Map<string, Tally>();
   const lostMap = new Map<string, Tally>();

@@ -1,7 +1,9 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
+import type { Unit } from '../types/army';
 import { readPhases } from './rulePhases';
-import { HAS_REAL_DATA, REAL_DATA_DIR, loadRealFactionSync } from './testRealData';
+import { HAS_PRIVATE_DATA, PRIVATE_DATA_DIR } from './testRealData';
 
 // Every text here is invented.
 const phases = (text: string): string[] => readPhases(text).phases;
@@ -242,7 +244,7 @@ describe('regression guards for false phase hiding', () => {
   });
 });
 
-describe.runIf(HAS_REAL_DATA)(
+describe.runIf(HAS_PRIVATE_DATA)(
   'readPhases over real 10th-edition faction files',
   { timeout: 60_000 },
   () => {
@@ -256,11 +258,14 @@ describe.runIf(HAS_REAL_DATA)(
         /\b(?:cannot|can ?not|may not|not eligible to) declare (?:a )?charges?\b/i,
       ];
 
-      for (const file of fs.readdirSync(REAL_DATA_DIR).filter((f) => f.endsWith('.json'))) {
-        for (const unit of loadRealFactionSync(file.replace(/\.json$/, ''))) {
+      for (const file of fs.readdirSync(PRIVATE_DATA_DIR).filter((f) => f.endsWith('.json'))) {
+        const units = JSON.parse(
+          fs.readFileSync(path.join(PRIVATE_DATA_DIR, file), 'utf8')
+        ) as Unit[];
+        for (const unit of units) {
           for (const ability of unit.abilities) {
             abilityCount += 1;
-            const description = typeof ability === 'string' ? ability : ability.description;
+            const description = typeof ability === 'string' ? ability : (ability.description ?? '');
             const abilityName = typeof ability === 'string' ? ability : ability.name;
             const reading = readPhases(description);
             if (reading.phases.length > 0 && unguardedLasting.some((p) => p.test(description))) {

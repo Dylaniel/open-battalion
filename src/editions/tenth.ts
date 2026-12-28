@@ -1,4 +1,7 @@
-/** Warhammer 40,000 10th edition: its tables, faction files, points total and warnings. */
+/**
+ * Warhammer 40,000 10th edition: its tables, faction files, points total and warnings.
+ * `@openforge-data` resolves via `scripts/dataDirs.mjs` to `src/data/public/`.
+ */
 import type { Unit } from '../types/army';
 import chapterOverlaysJson from '@openforge-data/chapterOverlays.json';
 import { FACTION_DETACHMENTS } from '../data/detachments';
@@ -20,6 +23,13 @@ const importFactionFile: FileImporter = (slug: string): Promise<unknown> =>
     ? import('@openforge-data/factions-v3/space-marines.json')
     : import(`@openforge-data/factions-v3/${slug}.json`);
 
+/**
+ * Generic 10th-edition units (`src/data/units.json`, holding `Max Point Tester`).
+ * Excluded in production builds so the test fixture never ships to players.
+ */
+export const getGenericUnits = (env: string | undefined = process.env.NODE_ENV): Unit[] =>
+  env === 'production' ? [] : (genericUnitsJson as unknown as Unit[]);
+
 export const TENTH_EDITION: EditionDefinition = {
   id: '10th',
   shortLabel: '10th',
@@ -31,7 +41,7 @@ export const TENTH_EDITION: EditionDefinition = {
   detachments: FACTION_DETACHMENTS,
   chapterOverlays: parseChapterOverlays(chapterOverlaysJson),
   importFactionFile,
-  genericUnits: genericUnitsJson as unknown as Unit[],
+  genericUnits: getGenericUnits(),
   calculateArmyPoints: sumArmyUnitPoints,
   getCompositionWarnings: getArmyCompositionWarnings,
 };

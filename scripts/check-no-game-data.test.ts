@@ -5,11 +5,90 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { checkPush, checkStaged, checkTracked, classify } from './check-no-game-data.mjs';
+import {
+  checkPush,
+  checkStaged,
+  checkTracked,
+  classify,
+  formatBlocked,
+} from './check-no-game-data.mjs';
 
 const UNIT_JSON = '[{"id":"x","pointTiers":[]}]';
 const ZERO = '0'.repeat(40);
 const SCRIPT = fileURLToPath(new URL('./check-no-game-data.mjs', import.meta.url));
+
+const makeCleanPublicUnit = () => ({
+  id: 'test-squad',
+  name: 'Test Squad',
+  faction: 'Space Marines',
+  role: 'TROOPS',
+  basePoints: 100,
+  stats: {
+    movement: 6,
+    toughness: 4,
+    save: '3+',
+    wounds: 2,
+    leadership: '6+',
+    objectiveControl: 1,
+    invulnerableSave: '5+',
+  },
+  options: [],
+  weapons: [
+    {
+      id: 'bolt-rifle',
+      name: 'Bolt rifle',
+      type: 'Assault',
+      range: 24,
+      attacks: 2,
+      ballisticSkill: 3,
+      strength: 4,
+      armourPenetration: -1,
+      damage: 1,
+      abilities: ['Heavy'],
+    },
+  ],
+  abilities: ['Oath of Moment', { name: 'Combat Squads', phase: ['Command'] }],
+  detachmentBonuses: [{ validationKeys: ['gladius'], name: 'Tactical Doctrine', phase: [] }],
+  modelGroups: {
+    trooper: {
+      id: 'trooper',
+      name: 'Intercessor',
+      category: 'follower',
+      stats: {
+        movement: 6,
+        toughness: 4,
+        save: '3+',
+        wounds: 2,
+        leadership: '6+',
+        objectiveControl: 1,
+      },
+      minQuantity: 5,
+      maxQuantity: 10,
+      equippedWargear: ['bolt-rifle'],
+      availableOptions: [
+        {
+          id: 'opt-grenade',
+          name: 'Astartes grenade launcher',
+          description: 'Special Weapon: Astartes grenade launcher',
+          groupId: 'special',
+          effect: {
+            abilities: [{ name: 'Frag', phase: ['Shooting'] }],
+          },
+        },
+      ],
+    },
+  },
+  pointTiers: [{ composition: { trooper: 5 }, points: 100 }],
+});
+
+const makeCleanOverlays = () => ({
+  'Blood Angels': {
+    baseFaction: 'Space Marines',
+    excludedBaseUnitIds: ['tactical-squad'],
+  },
+});
+
+const canonical = (value: unknown): string => JSON.stringify(value, null, 2) + '\n';
 
 describe('classify', () => {
   const blocked = (file: string, content = '{}'): boolean => classify(file, () => content) !== null;
@@ -23,8 +102,13 @@ describe('classify', () => {
     'src/data/factions-old/orks.txt',
     'src\\data\\factions-v3\\orks.json',
     'raw-data/readme.txt',
+    'raw-data/x.cat',
+    'official_sources/core.pdf',
+    'official_sources/notes.json',
     '10th/anything.txt',
     '11th/anything.txt',
+    '11th/factions/orks.json',
+    'faction-packs/pack.txt',
     'src/data/chapterOverlays.json',
     'src/data/stat-corrections.json',
     'somewhere/Orks.cat',
@@ -55,6 +139,7 @@ describe('classify', () => {
     'copy/src/data/editions/10th/reference.ts',
     'SRC/data/editions/11th/reference.ts',
     'src/data/fallback/factions-v3/orks.json',
+    'src/data/fallback/factions-v3/space-marines.json',
     'src/data/fallback/factions-v3/space-marines.json.bak',
   ])('blocks %s by its folder', (file) => {
     expect(blocked(file)).toBe(true);
@@ -64,7 +149,6 @@ describe('classify', () => {
     'src/data/editions/10th/reference.ts',
     'src/data/editions/11th/reference.ts',
     'src\\data\\editions\\11th\\reference.ts',
-    'src/data/fallback/factions-v3/space-marines.json',
     'docs/10thing/notes.txt',
     'docs/raw-data-notes.md',
     'src/data/editions/10th.ts',
@@ -144,9 +228,9 @@ describe('classify', () => {
   it('decides other JSON by its keys, at any depth', () => {
     expect(blocked('a/b.json', UNIT_JSON)).toBe(true);
     expect(blocked('a\\b.json', '{"u":{"modelGroups":[]}}')).toBe(true);
-    // The one fallback file is exempt from the folder rule, not from the keys.
-    expect(blocked('src/data/fallback/factions-v3/space-marines.json', UNIT_JSON)).toBe(true);
-    expect(blocked('src/data/fallback/factions-v3/space-marines.json', '[{"id":"x"}]')).toBe(false);
+    // Fallback is no longer exempt from the folder rule; reference.ts is exempt from folder, not keys.
+    expect(blocked('src/data/fallback/factions-v3/space-marines.json', '[{"id":"x"}]')).toBe(true);
+    expect(blocked('src/data/editions/10th/reference.ts', UNIT_JSON)).toBe(true);
     expect(blocked('package.json', '{"name":"pointTiers"}')).toBe(false);
     expect(blocked('src/data/units.json', UNIT_JSON)).toBe(false);
     // Code that only holds such a value is not a copy of the data.
@@ -211,6 +295,151 @@ describe('classify', () => {
   it('searches the text of JSON that does not parse', () => {
     expect(blocked('a.json', '// note\n{"modelGroups": [}')).toBe(true);
     expect(blocked('a.json', '// note\n{"name": }')).toBe(false);
+  });
+
+  describe('public prose-free data', () => {
+    const publicFaction = 'src/data/public/factions-v3/space-marines.json';
+    const publicOverlays = 'src/data/public/chapterOverlays.json';
+
+    it('allows clean canonical public faction and overlay files', () => {
+      const factionBytes = Buffer.from(canonical([makeCleanPublicUnit()]), 'utf8');
+      const overlayBytes = Buffer.from(canonical(makeCleanOverlays()), 'utf8');
+
+      expect(
+        classify(
+          publicFaction,
+          () => '',
+          () => factionBytes
+        )
+      ).toBeNull();
+      expect(
+        classify(
+          publicOverlays,
+          () => '',
+          () => overlayBytes
+        )
+      ).toBeNull();
+      // Backslash or ./ prefix still resolves to the public path.
+      expect(
+        classify(
+          '.\\src\\data\\public\\factions-v3\\space-marines.json',
+          () => '',
+          () => factionBytes
+        )
+      ).toBeNull();
+    });
+
+    it('blocks the same clean JSON under wrong public or private paths', () => {
+      const factionText = canonical([makeCleanPublicUnit()]);
+      const overlayText = canonical(makeCleanOverlays());
+
+      for (const badPath of [
+        'src/data/public/x.json',
+        'src/data/public/factions-v3/Space-Marines.json',
+        'src/data/public/factions-v3/a/b.json',
+        'SRC/data/public/factions-v3/space-marines.json',
+        'src/data/factions-v3/a.json',
+      ]) {
+        expect(classify(badPath, () => factionText)).not.toBeNull();
+      }
+      expect(classify('src/data/chapterOverlays.json', () => overlayText)).not.toBeNull();
+      expect(classify('src/data/public/x.json', () => '{}')).toBe(
+        'is not a file the public export writes'
+      );
+    });
+
+    it('blocks public faction JSON containing prose in any form', () => {
+      const checkDirty = (mutate: (u: ReturnType<typeof makeCleanPublicUnit>) => void) => {
+        const u = makeCleanPublicUnit();
+        mutate(u);
+        const bytes = Buffer.from(canonical([u]), 'utf8');
+        return classify(
+          publicFaction,
+          () => '',
+          () => bytes
+        );
+      };
+
+      expect(
+        checkDirty((u) => {
+          (u.abilities[1] as Record<string, unknown>).description = 'Deal D3 mortal wounds.';
+        })
+      ).toMatch(/public data has prose/);
+
+      expect(
+        checkDirty((u) => {
+          (
+            u.modelGroups.trooper.availableOptions[0].effect.abilities[0] as Record<string, unknown>
+          ).description = 'Add 1 to hit.';
+        })
+      ).toMatch(/public data has prose/);
+
+      expect(
+        checkDirty((u) => {
+          (u.detachmentBonuses[0] as Record<string, unknown>).description = 'Units may advance.';
+        })
+      ).toMatch(/public data has prose/);
+
+      expect(
+        checkDirty((u) => {
+          (u.stats as Record<string, unknown>).invulnerableSaveCondition = 'against ranged attacks';
+        })
+      ).toMatch(/public data has prose/);
+
+      expect(
+        checkDirty((u) => {
+          (u.stats as Record<string, unknown>).renamedProseKey =
+            'This unit may shoot and charge in a turn in which it fell back, and whenever a model makes an attack you can re-roll the Hit roll.';
+        })
+      ).toMatch(/public data has prose/);
+
+      expect(
+        checkDirty((u) => {
+          (u.abilities[1] as Record<string, unknown>).extraText = 'Short sentence here.';
+        })
+      ).toMatch(/public data has prose/);
+
+      expect(
+        checkDirty((u) => {
+          u.modelGroups.trooper.availableOptions[0].description = 'Special Weapon: Missing opt name';
+        })
+      ).toMatch(/public data has prose/);
+    });
+
+    it('blocks non-canonical encodings and formatting at public paths', () => {
+      const text = canonical([makeCleanPublicUnit()]);
+      const le = Buffer.from(text, 'utf16le');
+      const be = Buffer.alloc(le.length);
+      for (let i = 0; i < le.length; i += 2) {
+        be[i] = le[i + 1];
+        be[i + 1] = le[i];
+      }
+      const cases: [string, Buffer][] = [
+        ['UTF-16LE', Buffer.concat([Buffer.from([0xff, 0xfe]), le])],
+        ['UTF-16BE', Buffer.concat([Buffer.from([0xfe, 0xff]), be])],
+        ['UTF-8 BOM', Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(text, 'utf8')])],
+        ['CRLF', Buffer.from(text.replace(/\n/g, '\r\n'), 'utf8')],
+        ['tab-indented', Buffer.from(JSON.stringify([makeCleanPublicUnit()], null, '\t') + '\n', 'utf8')],
+        ['minified', Buffer.from(JSON.stringify([makeCleanPublicUnit()]) + '\n', 'utf8')],
+      ];
+      for (const [label, bytes] of cases) {
+        expect(
+          classify(
+            publicFaction,
+            () => '',
+            () => bytes
+          ),
+          label
+        ).toMatch(/public data is not canonical UTF-8 JSON/);
+      }
+    });
+
+    it('mentions src/data/public/ prose-free export and warhammerEditionData in formatBlocked', () => {
+      const msg = formatBlocked([{ path: 'x.json', reason: 'test reason' }]);
+      expect(msg).toContain('src/data/public/');
+      expect(msg).toContain('prose-free export');
+      expect(msg).toContain('warhammerEditionData');
+    });
   });
 });
 
@@ -369,5 +598,49 @@ describe('in a git repo', () => {
 
   it('ignores a deleted branch', () => {
     expect(checkPush(repo, `(delete) ${ZERO} refs/heads/b ${base}\n`)).toEqual([]);
+  }, 30_000);
+
+  it('allows clean canonical public data and blocks dirty or non-canonical public blobs across staged, push, and tracked', () => {
+    const publicFaction = 'src/data/public/factions-v3/space-marines.json';
+    const publicOverlay = 'src/data/public/chapterOverlays.json';
+    const cleanText = canonical([makeCleanPublicUnit()]);
+    const overlayText = canonical(makeCleanOverlays());
+
+    // Stage and commit clean public data.
+    write(publicFaction, cleanText);
+    write(publicOverlay, overlayText);
+    git('add', '-A');
+    expect(checkStaged(repo)).toEqual([]);
+    const cleanTip = commit('add clean public data');
+    expect(checkTracked(repo)).toEqual([]);
+    expect(push(cleanTip, base)).toEqual([]);
+
+    // Dirty public data (ability description) is blocked in staged, tracked, and push.
+    const dirtyUnit = makeCleanPublicUnit();
+    (dirtyUnit.abilities[1] as Record<string, unknown>).description = 'Prose.';
+    write(publicFaction, canonical([dirtyUnit]));
+    git('add', '-A');
+    expect(checkStaged(repo).map((b) => b.path)).toEqual([publicFaction]);
+    const dirtyTip = commit('dirty public data');
+    expect(checkTracked(repo).map((b) => b.path)).toEqual([publicFaction]);
+    expect(push(dirtyTip, cleanTip)).toEqual([publicFaction]);
+
+    // Clean commit after dirty commit still catches the dirty commit on push.
+    write(publicFaction, cleanText);
+    git('add', '-A');
+    const fixedTip = commit('fix public data');
+    expect(checkTracked(repo)).toEqual([]);
+    expect(push(fixedTip, cleanTip)).toEqual([publicFaction]);
+
+    // Non-canonical encoding (UTF-8 BOM) at public path preserves raw bytes via readBlobs and blocks.
+    fs.writeFileSync(
+      path.join(repo, publicFaction),
+      Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(cleanText, 'utf8')])
+    );
+    git('add', '-A');
+    expect(checkStaged(repo).map((b) => b.path)).toEqual([publicFaction]);
+    const bomTip = commit('bom public data');
+    expect(checkTracked(repo).map((b) => b.path)).toEqual([publicFaction]);
+    expect(push(bomTip, fixedTip)).toEqual([publicFaction]);
   }, 30_000);
 });

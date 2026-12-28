@@ -164,4 +164,26 @@ describe('link-data.mjs', () => {
       /Could not locate 10th-edition data/
     );
   });
+
+  it('never targets src/data/public/ in any action it can create', () => {
+    const ws = makeTempDir();
+    const app = path.join(ws, 'warhammer-army-builder');
+    const tenth = path.join(ws, 'warhammerEditionData', '10th');
+    fs.mkdirSync(app, { recursive: true });
+    writeFakeTenthData(tenth, true);
+    fs.writeFileSync(path.join(tenth, 'stat-corrections.json'), '[]');
+
+    const allowedTargets = new Set([
+      'src/data/factions-v3',
+      'src/data/chapterOverlays.json',
+      'src/data/stat-corrections.json',
+      'raw-data',
+    ]);
+    const { actions } = linkData(app);
+    expect(actions).toHaveLength(4);
+    for (const action of actions) {
+      expect(allowedTargets.has(action.path)).toBe(true);
+      expect(action.path.startsWith('src/data/public')).toBe(false);
+    }
+  });
 });
