@@ -8,9 +8,10 @@ import {
   getUnitTypeView,
   getUnitTypeWarnings,
 } from './unitTypeWargear';
+import { normalizeStoredUnit } from './unitNormalize';
 import { createArmyUnit } from './unitUtils';
 import { getUnitWarnings } from './unitWarnings';
-import { getWargearWarnings } from './wargearSelection';
+import { effectiveWargear, getWargearWarnings } from './wargearSelection';
 import { findRealUnit, HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 
 /* Task 21.24: units whose gear the data now gets right. */
@@ -152,3 +153,107 @@ describe.runIf(HAS_REAL_DATA)(
     });
   }
 );
+
+/* The Company Veterans: each trades their own bolt pistol and boltgun for twin lightning claws. */
+describe.runIf(HAS_REAL_DATA)('the Command Squad veterans', { timeout: 60_000 }, () => {
+  const TYPE = 'company-veterans';
+  const CLAWS_GROUP = 'company-veterans-w-twin-lightning-claws';
+  const fresh = (): Unit => added('space-marines', 'command-squad-legends');
+  const click = (unit: Unit, key: string, action: 'add' | 'remove' = 'add'): Unit =>
+    applyTypeItemChange(unit, TYPE, key, action);
+  const clicks = (unit: Unit, ...keys: string[]): Unit => keys.reduce((u, key) => click(u, key), unit);
+  const carried = (unit: Unit): Record<string, number> =>
+    Object.fromEntries(typeOf(unit, TYPE).items.filter((i) => i.count > 0).map((i) => [i.key, i.count]));
+  const loadouts = (unit: Unit): [number, number] => [
+    unit.composition?.[TYPE] ?? 0,
+    unit.composition?.[CLAWS_GROUP] ?? 0,
+  ];
+
+  it('starts with two veterans in one block, both with all three weapons', () => {
+    const unit = fresh();
+    expect(getUnitTypeView(unit).filter((t) => t.name === 'Company Veterans')).toHaveLength(1);
+    expect(typeOf(unit, TYPE)).toMatchObject({ models: 2, showsCounter: false, memberIds: [TYPE, CLAWS_GROUP] });
+    expect(carried(unit)).toEqual({ 'bolt pistol': 2, boltgun: 2, 'close combat weapon': 2 });
+    expect(warningsOf(unit)).toEqual([]);
+  });
+
+  it('gives the claws to one veteran at a time and leaves the other every weapon', () => {
+    const one = click(fresh(), 'twin lightning claws');
+    expect(loadouts(one)).toEqual([1, 1]);
+    expect(carried(one)).toEqual({ 'twin lightning claws': 1, 'bolt pistol': 1, boltgun: 1, 'close combat weapon': 2 });
+    // Every other weapon of the two slots.
+    const own = ['twin lightning claws', 'bolt pistol', 'boltgun', 'close combat weapon'];
+    const offered = typeOf(one, TYPE).items.map((i) => i.key).filter((key) => !own.includes(key));
+    expect(offered).toHaveLength(22);
+    offered.forEach((key) => {
+      const swapped = click(one, key);
+      expect([key, carried(swapped)[key], loadouts(swapped)]).toEqual([key, 1, [1, 1]]);
+      expect(warningsOf(swapped)).toEqual([]);
+    });
+
+    const both = click(one, 'twin lightning claws');
+    expect(loadouts(both)).toEqual([0, 2]);
+    expect(carried(both)).toEqual({ 'twin lightning claws': 2, 'close combat weapon': 2 });
+    expect(warningsOf(both)).toEqual([]);
+    expect(click(both, 'twin lightning claws')).toBe(both);
+
+    const back = click(both, 'twin lightning claws', 'remove');
+    expect(carried(back)).toEqual(carried(one));
+    expect(click(back, 'twin lightning claws', 'remove').composition).toEqual(fresh().composition);
+  });
+
+  it('takes the veteran with no swapped weapon first', () => {
+    const swapped = clicks(fresh(), 'plasma pistol', 'flamer');
+    const one = click(swapped, 'twin lightning claws');
+    expect(carried(one)).toEqual({ 'twin lightning claws': 1, 'plasma pistol': 1, flamer: 1, 'close combat weapon': 2 });
+    // The other veteran holds swapped weapons: the claws never take those away.
+    expect(click(one, 'twin lightning claws')).toBe(one);
+  });
+
+  it('never leaves a veteran short of a weapon or with claws and another, in any click order', () => {
+    const keys = ['twin lightning claws', 'bolt pistol', 'boltgun', 'plasma pistol', 'flamer', 'astartes shield'];
+    const stateOf = (u: Unit): string => JSON.stringify([u.composition, u.wargear ?? {}]);
+    const queue = [fresh()];
+    const seen = new Set([stateOf(queue[0])]);
+    for (let at = 0; at < queue.length; at += 1) {
+      const unit = queue[at];
+      const [ordinary, clawed] = loadouts(unit);
+      expect(ordinary + clawed).toBe(2);
+      const picks = effectiveWargear(unit, unit.composition ?? {}, unit.wargear)?.[TYPE] ?? {};
+      ['weapon-option-1', 'weapon-option-2'].forEach((slot) => {
+        const held = Object.entries(picks).filter(([id]) => id.startsWith(slot));
+        expect(held.reduce((sum, [, n]) => sum + n, 0)).toBe(ordinary);
+      });
+      expect(carried(unit)['twin lightning claws'] ?? 0).toBe(clawed);
+      expect(carried(unit)['close combat weapon']).toBe(2);
+      expect(warningsOf(unit)).toEqual([]);
+      keys.forEach((key) => {
+        (['add', 'remove'] as const).forEach((action) => {
+          const next = click(unit, key, action);
+          if (seen.has(stateOf(next))) return;
+          seen.add(stateOf(next));
+          queue.push(next);
+        });
+      });
+    }
+    expect(queue.some((u) => loadouts(u)[1] === 2)).toBe(true);
+  });
+
+  // A unit saved before the claws were a loadout: both veterans are in the ordinary group.
+  it.each([
+    [{ 'weapon-option-2-boltgun': 1 }],
+    [{ 'weapon-option-2-boltgun': 1, 'weapon-option-2-meltagun': 1 }],
+    [{ 'weapon-option-1-plasma-pistol': 2, 'weapon-option-2-flamer': 1, 'weapon-option-2-meltagun': 1 }],
+  ])('loads a saved squad with every pick, its price and no warning: %o', (picks) => {
+    const unit = normalizeStoredUnit({
+      ...fresh(),
+      composition: { apothecary: 1, 'company-ancient': 1, 'company-champion': 1, [TYPE]: 2 },
+      wargear: { [TYPE]: picks },
+      totalPoints: 0,
+    });
+    expect(loadouts(unit)).toEqual([2, 0]);
+    expect(unit.wargear?.[TYPE]).toEqual(picks);
+    expect(unit.totalPoints).toBe(fresh().totalPoints);
+    expect(warningsOf(unit)).toEqual([]);
+  });
+});

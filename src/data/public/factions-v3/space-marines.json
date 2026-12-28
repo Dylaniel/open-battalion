@@ -25706,7 +25706,7 @@
           "leadership": "6+",
           "objectiveControl": 1
         },
-        "minQuantity": 2,
+        "minQuantity": 0,
         "maxQuantity": 2,
         "availableOptions": [
           {
@@ -26280,13 +26280,6 @@
             ],
             "name": "Astartes Shield",
             "groupId": "weapon-option-2"
-          },
-          {
-            "id": "twin-lightning-claws",
-            "description": "Wargear: Twin lightning claws",
-            "exclusiveWith": [],
-            "name": "Twin lightning claws",
-            "groupId": "twin-lightning-claws"
           }
         ],
         "equippedWargear": [
@@ -26305,44 +26298,6 @@
             ],
             "replaces": [
               "bolt-pistol"
-            ],
-            "limitModifiers": [
-              {
-                "field": "min",
-                "op": "set",
-                "value": 0,
-                "when": {
-                  "count": {
-                    "kind": "option",
-                    "refs": [
-                      {
-                        "modelGroupId": "company-veterans",
-                        "optionId": "twin-lightning-claws"
-                      }
-                    ]
-                  },
-                  "op": "atLeast",
-                  "value": 1
-                }
-              },
-              {
-                "field": "max",
-                "op": "set",
-                "value": 0,
-                "when": {
-                  "count": {
-                    "kind": "option",
-                    "refs": [
-                      {
-                        "modelGroupId": "company-veterans",
-                        "optionId": "twin-lightning-claws"
-                      }
-                    ]
-                  },
-                  "op": "atLeast",
-                  "value": 1
-                }
-              }
             ]
           },
           {
@@ -26355,57 +26310,38 @@
             ],
             "replaces": [
               "boltgun"
-            ],
-            "limitModifiers": [
-              {
-                "field": "min",
-                "op": "set",
-                "value": 0,
-                "when": {
-                  "count": {
-                    "kind": "option",
-                    "refs": [
-                      {
-                        "modelGroupId": "company-veterans",
-                        "optionId": "twin-lightning-claws"
-                      }
-                    ]
-                  },
-                  "op": "atLeast",
-                  "value": 1
-                }
-              },
-              {
-                "field": "max",
-                "op": "set",
-                "value": 0,
-                "when": {
-                  "count": {
-                    "kind": "option",
-                    "refs": [
-                      {
-                        "modelGroupId": "company-veterans",
-                        "optionId": "twin-lightning-claws"
-                      }
-                    ]
-                  },
-                  "op": "atLeast",
-                  "value": 1
-                }
-              }
             ]
-          },
-          {
-            "id": "twin-lightning-claws",
-            "name": "Twin lightning claws",
-            "min": 0,
-            "max": 1,
-            "defaultOptionIds": []
           }
         ],
         "wargearNames": {
           "bolt-pistol": "Bolt pistol",
           "boltgun": "Boltgun",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "company-veterans",
+        "typeName": "Company Veterans"
+      },
+      "company-veterans-w-twin-lightning-claws": {
+        "id": "company-veterans-w-twin-lightning-claws",
+        "name": "Company Veterans w/ twin lightning claws",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "twin-lightning-claws",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "twin-lightning-claws": "Twin lightning claws",
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "company-veterans",
@@ -26418,7 +26354,8 @@
           "apothecary": 1,
           "company-ancient": 1,
           "company-champion": 1,
-          "company-veterans": 2
+          "company-veterans": 2,
+          "company-veterans-w-twin-lightning-claws": 0
         },
         "points": 165
       }
