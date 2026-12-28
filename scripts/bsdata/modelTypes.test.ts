@@ -468,19 +468,20 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
   });
 
   // 21.24 split three more units (5 more types); Brôkhyr Iron-master was its unit's only merge. It
-  // also added the plain Deathwatch Sergeant group, which joins the Sergeant type.
-  it('counts 2,246 types from 3,031 groups', () => {
+  // also added the plain Deathwatch Sergeant group, which joins the Sergeant type, and the Command
+  // Squad veterans' claws loadout: one more group, the first merge of its unit.
+  it('counts 2,246 types from 3,032 groups', () => {
     let groups = 0;
     let types = 0;
     units.forEach(({ unit }) => {
       groups += groupsOf(unit).length;
       types += typesIn(unit).size;
     });
-    expect(groups).toBe(3031);
+    expect(groups).toBe(3032);
     expect(types).toBe(2246);
   });
 
-  it('splits units into 1,372 one-group, 165 several-group without a merge, and 241 with a merge', () => {
+  it('splits units into 1,372 one-group, 164 several-group without a merge, and 242 with a merge', () => {
     const shape = { one: 0, noMerge: 0, merge: 0 };
     units.forEach(({ unit }) => {
       const groups = groupsOf(unit);
@@ -488,7 +489,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       else if (typesIn(unit).size === groups.length) shape.noMerge += 1;
       else shape.merge += 1;
     });
-    expect(shape).toEqual({ one: 1372, noMerge: 165, merge: 241 });
+    expect(shape).toEqual({ one: 1372, noMerge: 164, merge: 242 });
   });
 
   it('counts units by number of types', () => {

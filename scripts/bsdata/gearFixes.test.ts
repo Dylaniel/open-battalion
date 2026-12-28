@@ -383,6 +383,6 @@ describe("the Command Squad's claws veteran", () => {
       [['test-pistol'], undefined],
       [['test-rifle'], undefined],
     ]);
-    expect(unusedGearFixes([fix], new Set([...used, ...diagnostics.gearFixes]))).toEqual([]);
+    expect(unusedGearFixes([fix], new Set(Array.from(used).concat(Array.from(diagnostics.gearFixes))))).toEqual([]);
   });
 });

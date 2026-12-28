@@ -161,9 +161,14 @@ describe.runIf(HAS_REAL_DATA)('the Command Squad veterans', { timeout: 60_000 },
   const fresh = (): Unit => added('space-marines', 'command-squad-legends');
   const click = (unit: Unit, key: string, action: 'add' | 'remove' = 'add'): Unit =>
     applyTypeItemChange(unit, TYPE, key, action);
-  const clicks = (unit: Unit, ...keys: string[]): Unit => keys.reduce((u, key) => click(u, key), unit);
+  const clicks = (unit: Unit, ...keys: string[]): Unit =>
+    keys.reduce((u, key) => click(u, key), unit);
   const carried = (unit: Unit): Record<string, number> =>
-    Object.fromEntries(typeOf(unit, TYPE).items.filter((i) => i.count > 0).map((i) => [i.key, i.count]));
+    Object.fromEntries(
+      typeOf(unit, TYPE)
+        .items.filter((i) => i.count > 0)
+        .map((i) => [i.key, i.count])
+    );
   const loadouts = (unit: Unit): [number, number] => [
     unit.composition?.[TYPE] ?? 0,
     unit.composition?.[CLAWS_GROUP] ?? 0,
@@ -172,7 +177,11 @@ describe.runIf(HAS_REAL_DATA)('the Command Squad veterans', { timeout: 60_000 },
   it('starts with two veterans in one block, both with all three weapons', () => {
     const unit = fresh();
     expect(getUnitTypeView(unit).filter((t) => t.name === 'Company Veterans')).toHaveLength(1);
-    expect(typeOf(unit, TYPE)).toMatchObject({ models: 2, showsCounter: false, memberIds: [TYPE, CLAWS_GROUP] });
+    expect(typeOf(unit, TYPE)).toMatchObject({
+      models: 2,
+      showsCounter: false,
+      memberIds: [TYPE, CLAWS_GROUP],
+    });
     expect(carried(unit)).toEqual({ 'bolt pistol': 2, boltgun: 2, 'close combat weapon': 2 });
     expect(warningsOf(unit)).toEqual([]);
   });
@@ -180,10 +189,17 @@ describe.runIf(HAS_REAL_DATA)('the Command Squad veterans', { timeout: 60_000 },
   it('gives the claws to one veteran at a time and leaves the other every weapon', () => {
     const one = click(fresh(), 'twin lightning claws');
     expect(loadouts(one)).toEqual([1, 1]);
-    expect(carried(one)).toEqual({ 'twin lightning claws': 1, 'bolt pistol': 1, boltgun: 1, 'close combat weapon': 2 });
+    expect(carried(one)).toEqual({
+      'twin lightning claws': 1,
+      'bolt pistol': 1,
+      boltgun: 1,
+      'close combat weapon': 2,
+    });
     // Every other weapon of the two slots.
     const own = ['twin lightning claws', 'bolt pistol', 'boltgun', 'close combat weapon'];
-    const offered = typeOf(one, TYPE).items.map((i) => i.key).filter((key) => !own.includes(key));
+    const offered = typeOf(one, TYPE)
+      .items.map((i) => i.key)
+      .filter((key) => !own.includes(key));
     expect(offered).toHaveLength(22);
     offered.forEach((key) => {
       const swapped = click(one, key);
@@ -205,13 +221,25 @@ describe.runIf(HAS_REAL_DATA)('the Command Squad veterans', { timeout: 60_000 },
   it('takes the veteran with no swapped weapon first', () => {
     const swapped = clicks(fresh(), 'plasma pistol', 'flamer');
     const one = click(swapped, 'twin lightning claws');
-    expect(carried(one)).toEqual({ 'twin lightning claws': 1, 'plasma pistol': 1, flamer: 1, 'close combat weapon': 2 });
+    expect(carried(one)).toEqual({
+      'twin lightning claws': 1,
+      'plasma pistol': 1,
+      flamer: 1,
+      'close combat weapon': 2,
+    });
     // The other veteran holds swapped weapons: the claws never take those away.
     expect(click(one, 'twin lightning claws')).toBe(one);
   });
 
   it('never leaves a veteran short of a weapon or with claws and another, in any click order', () => {
-    const keys = ['twin lightning claws', 'bolt pistol', 'boltgun', 'plasma pistol', 'flamer', 'astartes shield'];
+    const keys = [
+      'twin lightning claws',
+      'bolt pistol',
+      'boltgun',
+      'plasma pistol',
+      'flamer',
+      'astartes shield',
+    ];
     const stateOf = (u: Unit): string => JSON.stringify([u.composition, u.wargear ?? {}]);
     const queue = [fresh()];
     const seen = new Set([stateOf(queue[0])]);
@@ -243,7 +271,13 @@ describe.runIf(HAS_REAL_DATA)('the Command Squad veterans', { timeout: 60_000 },
   it.each([
     [{ 'weapon-option-2-boltgun': 1 }],
     [{ 'weapon-option-2-boltgun': 1, 'weapon-option-2-meltagun': 1 }],
-    [{ 'weapon-option-1-plasma-pistol': 2, 'weapon-option-2-flamer': 1, 'weapon-option-2-meltagun': 1 }],
+    [
+      {
+        'weapon-option-1-plasma-pistol': 2,
+        'weapon-option-2-flamer': 1,
+        'weapon-option-2-meltagun': 1,
+      },
+    ],
   ])('loads a saved squad with every pick, its price and no warning: %o', (picks) => {
     const unit = normalizeStoredUnit({
       ...fresh(),
