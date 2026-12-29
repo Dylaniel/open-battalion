@@ -407,7 +407,7 @@
                 "kind": "models"
               },
               "op": "atLeast",
-              "value": 10
+              "value": 6
             }
           }
         ],
@@ -492,7 +492,7 @@
                 "kind": "models"
               },
               "op": "atLeast",
-              "value": 10
+              "value": 6
             }
           }
         ],
@@ -579,7 +579,7 @@
                 "kind": "models"
               },
               "op": "atLeast",
-              "value": 10
+              "value": 6
             }
           }
         ],
@@ -678,7 +678,7 @@
                 "kind": "models"
               },
               "op": "atLeast",
-              "value": 10
+              "value": 6
             }
           }
         ],
@@ -730,7 +730,7 @@
                 "kind": "models"
               },
               "op": "atLeast",
-              "value": 10
+              "value": 6
             }
           }
         ],

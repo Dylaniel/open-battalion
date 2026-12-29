@@ -19019,7 +19019,7 @@
                 "kind": "models"
               },
               "op": "atLeast",
-              "value": 12
+              "value": 7
             }
           }
         ],
@@ -19058,8 +19058,8 @@
               "count": {
                 "kind": "models"
               },
-              "op": "atMost",
-              "value": 6
+              "op": "lessThan",
+              "value": 12
             }
           }
         ],
