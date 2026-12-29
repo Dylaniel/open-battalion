@@ -7308,7 +7308,7 @@
     "sharedLimits": [
       {
         "id": "close-combat-weapon-power-fist-thunder-hammer-power-weapon-a",
-        "name": "Power Fist / Thunder Hammer / Power weapon / Astartes Chainsword / Close Combat Weapon",
+        "name": "Death Company Marine w/ alternate weapons, Power Fist / Thunder Hammer / Power weapon and 2 more",
         "count": [
           {
             "kind": "option",
@@ -7360,7 +7360,7 @@
       },
       {
         "id": "bolt-rifle-hand-flamer-inferno-pistol-plasma-pistol-astartes",
-        "name": "Hand flamer / Inferno Pistol / Plasma pistol / Astartes Chainsword / Bolt Rifle",
+        "name": "Death Company Marine w/ alternate weapons, Hand flamer / Inferno Pistol / Plasma pistol and 2 more",
         "count": [
           {
             "kind": "option",
