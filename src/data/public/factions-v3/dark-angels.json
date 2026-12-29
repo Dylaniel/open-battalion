@@ -3751,7 +3751,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 2
       }
@@ -4608,7 +4608,7 @@
         "damage": 2,
         "abilities": [
           "Blast",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -4624,7 +4624,7 @@
         "abilities": [
           "Blast",
           "Hazardous",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -6831,7 +6831,7 @@
     "role": "FLYER",
     "basePoints": 195,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 11,
@@ -6862,7 +6862,7 @@
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -6877,7 +6877,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -6922,7 +6922,7 @@
         "name": "Nephilim Jetfighter",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 11,
@@ -8370,7 +8370,7 @@
     "role": "FLYER",
     "basePoints": 210,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 11,
@@ -8402,7 +8402,7 @@
         "damage": 1,
         "abilities": [
           "Rapid Fire 6",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8436,7 +8436,7 @@
         "name": "Ravenwing Dark Talon",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 11,
@@ -9413,7 +9413,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -9440,7 +9440,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -9547,7 +9547,7 @@
         "damage": 1,
         "abilities": [
           "Rapid Fire 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 2
       },

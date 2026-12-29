@@ -1249,7 +1249,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 2
       },
@@ -9035,7 +9035,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 2
       },
@@ -10959,7 +10959,7 @@
     "role": "FLYER",
     "basePoints": 160,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 12,
@@ -11028,7 +11028,7 @@
         "name": "Crimson Hunter",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 12,
@@ -12390,7 +12390,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -13575,7 +13575,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -14062,7 +14062,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -14185,7 +14185,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -14212,7 +14212,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -16462,7 +16462,7 @@
     "role": "FLYER",
     "basePoints": 155,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 12,
@@ -16509,7 +16509,7 @@
         "name": "Hemlock Wraithfighter",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 12,
@@ -17902,7 +17902,7 @@
         "abilities": [
           "Ignores Cover",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       },
       {
@@ -18346,7 +18346,7 @@
         "abilities": [
           "Blast",
           "Indirect Fire",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -18373,7 +18373,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -18477,7 +18477,7 @@
     "role": "FLYER",
     "basePoints": 150,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 12,
@@ -18496,7 +18496,7 @@
         "armourPenetration": -3,
         "damage": "D6+2",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -18511,7 +18511,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -18540,7 +18540,7 @@
         "name": "Nightwing [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 12,
@@ -18925,7 +18925,7 @@
     "role": "FLYER",
     "basePoints": 175,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 16,
@@ -19000,7 +19000,7 @@
         "name": "Phoenix [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 16,
@@ -19914,7 +19914,7 @@
         "armourPenetration": -3,
         "damage": 5,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -20964,7 +20964,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -21985,7 +21985,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -24546,7 +24546,7 @@
         "abilities": [
           "Assault",
           "Pistol",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -24561,7 +24561,7 @@
         "damage": 1,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -26340,7 +26340,7 @@
     "role": "FLYER",
     "basePoints": 460,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "3+",
       "wounds": 30,
@@ -26371,7 +26371,7 @@
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -26385,7 +26385,7 @@
         "armourPenetration": -3,
         "damage": 4,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -26416,7 +26416,7 @@
         "name": "Vampire Hunter [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "3+",
           "wounds": 30,
@@ -26461,7 +26461,7 @@
     "role": "FLYER",
     "basePoints": 430,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "3+",
       "wounds": 30,
@@ -26492,7 +26492,7 @@
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -26524,7 +26524,7 @@
         "name": "Vampire Raider [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "3+",
           "wounds": 30,
@@ -28003,7 +28003,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28235,7 +28235,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28405,7 +28405,7 @@
         "abilities": [
           "Ignores Cover",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       },
       {
@@ -28433,7 +28433,7 @@
         "damage": 1,
         "abilities": [
           "Lethal Hits",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -28448,7 +28448,7 @@
         "damage": 1,
         "abilities": [
           "Lethal Hits",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       }
@@ -28863,7 +28863,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28891,7 +28891,7 @@
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28906,7 +28906,7 @@
         "damage": 1,
         "abilities": [
           "Blast",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28920,7 +28920,7 @@
         "armourPenetration": -3,
         "damage": "D6+2",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28935,7 +28935,7 @@
         "damage": 1,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28950,7 +28950,7 @@
         "damage": 2,
         "abilities": [
           "Lethal Hits",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -28964,7 +28964,7 @@
         "armourPenetration": -3,
         "damage": 2,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -29201,7 +29201,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -31142,7 +31142,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -33309,7 +33309,7 @@
           "Anti-Infantry 3+",
           "Assault",
           "Rapid Fire 1",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }

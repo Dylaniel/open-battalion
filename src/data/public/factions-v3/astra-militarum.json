@@ -180,7 +180,7 @@
     "role": "FLYER",
     "basePoints": 120,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 12,
@@ -252,7 +252,7 @@
         "name": "Aquila Lander [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 12,
@@ -1595,7 +1595,7 @@
     "role": "FLYER",
     "basePoints": 95,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 8,
@@ -1628,7 +1628,7 @@
         "name": "Arvus Lighter [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 8,
@@ -2961,7 +2961,7 @@
     "role": "FLYER",
     "basePoints": 130,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 14,
@@ -3039,7 +3039,7 @@
         "name": "Avenger Strike Fighter",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 14,
@@ -15555,7 +15555,7 @@
         "id": "deathstrike-missile",
         "name": "Deathstrike Missile",
         "type": "Assault",
-        "range": "Melee",
+        "range": "N/A",
         "attacks": "2D6",
         "strength": 16,
         "armourPenetration": -4,
@@ -20431,7 +20431,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 4
@@ -20608,7 +20608,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 4
@@ -29159,7 +29159,7 @@
     "role": "FLYER",
     "basePoints": 345,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "2+",
       "wounds": 20,
@@ -29400,7 +29400,7 @@
         "name": "Marauder Bomber [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "2+",
           "wounds": 20,
@@ -29479,7 +29479,7 @@
     "role": "FLYER",
     "basePoints": 375,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "2+",
       "wounds": 20,
@@ -29707,7 +29707,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 4
       },
@@ -29749,7 +29749,7 @@
         "name": "Marauder Destroyer [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "2+",
           "wounds": 20,
@@ -30763,7 +30763,7 @@
         "abilities": [
           "Blast",
           "Indirect Fire",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 4
       },
@@ -41256,7 +41256,7 @@
     "role": "FLYER",
     "basePoints": 190,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "2+",
       "wounds": 14,
@@ -41303,7 +41303,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-fly 2"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 4
       },
@@ -41361,7 +41361,7 @@
         "name": "Valkyrie",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "2+",
           "wounds": 14,
@@ -41478,7 +41478,7 @@
     "role": "FLYER",
     "basePoints": 185,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "2+",
       "wounds": 14,
@@ -41511,7 +41511,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-fly 2"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 4
       },
@@ -41559,7 +41559,7 @@
         "name": "Valkyrie Sky Talon [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "2+",
           "wounds": 14,
@@ -41632,7 +41632,7 @@
     "role": "FLYER",
     "basePoints": 255,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "2+",
       "wounds": 14,
@@ -41691,7 +41691,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 4
       }
@@ -41708,7 +41708,7 @@
         "name": "Vendetta Gunship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "2+",
           "wounds": 14,
@@ -41795,7 +41795,7 @@
     "role": "FLYER",
     "basePoints": 130,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 14,
@@ -41814,7 +41814,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 4
       },
@@ -41854,7 +41854,7 @@
         "name": "Voss-pattern Lightning [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 14,
@@ -41912,7 +41912,7 @@
     "role": "FLYER",
     "basePoints": 225,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "2+",
       "wounds": 14,
@@ -41971,7 +41971,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 4
       },
@@ -42007,7 +42007,7 @@
         "name": "Vulture Gunship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "2+",
           "wounds": 14,

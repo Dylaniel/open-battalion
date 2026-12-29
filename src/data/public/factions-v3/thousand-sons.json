@@ -3392,7 +3392,7 @@
     "role": "FLYER",
     "basePoints": 840,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "2+",
       "wounds": 30,
@@ -3411,7 +3411,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Fly 3+"
+          "Anti-FLY 3+"
         ],
         "ballisticSkill": 3
       },
@@ -3496,7 +3496,7 @@
         "name": "Chaos Thunderhawk [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "2+",
           "wounds": 30,
@@ -5774,14 +5774,14 @@
         "name": "Force weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 4,
+        "attacks": 5,
         "strength": 6,
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
           "Psychic"
         ],
-        "weaponSkill": 3
+        "weaponSkill": 2
       },
       {
         "id": "inferno-bolt-pistol",
@@ -6035,14 +6035,14 @@
         "name": "Force weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 4,
+        "attacks": 5,
         "strength": 6,
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
           "Psychic"
         ],
-        "weaponSkill": 3
+        "weaponSkill": 2
       },
       {
         "id": "inferno-bolt-pistol",
@@ -6875,7 +6875,7 @@
     "role": "FLYER",
     "basePoints": 290,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 18,
@@ -6937,7 +6937,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 3
@@ -6981,7 +6981,7 @@
         "name": "Fire Raptor Gunship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 18,
@@ -7806,7 +7806,7 @@
     "role": "FLYER",
     "basePoints": 215,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 12,
@@ -7869,7 +7869,7 @@
         "name": "Heldrake",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 12,
@@ -7940,7 +7940,7 @@
     "role": "FLYER",
     "basePoints": 140,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 14,
@@ -8014,7 +8014,7 @@
         "name": "Hell Talon [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 14,
@@ -8087,7 +8087,7 @@
     "role": "FLYER",
     "basePoints": 115,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 10,
@@ -8148,7 +8148,7 @@
         "name": "Hellblade [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 10,
@@ -14916,7 +14916,7 @@
     "role": "FLYER",
     "basePoints": 900,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 13,
       "save": "2+",
       "wounds": 40,
@@ -14947,7 +14947,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 3+"
+          "Anti-FLY 3+"
         ],
         "ballisticSkill": 3
       },
@@ -14993,7 +14993,7 @@
         "name": "Sokar-pattern Stormbird [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 13,
           "save": "2+",
           "wounds": 40,
@@ -15222,7 +15222,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 2
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -15483,7 +15483,7 @@
         "name": "Force weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 4,
+        "attacks": 5,
         "strength": 6,
         "armourPenetration": -1,
         "damage": "D3",
@@ -16332,7 +16332,7 @@
     "role": "FLYER",
     "basePoints": 250,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 18,
@@ -16421,7 +16421,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 3
@@ -16465,7 +16465,7 @@
         "name": "Storm Eagle Gunship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 18,
@@ -17894,7 +17894,7 @@
     "role": "FLYER",
     "basePoints": 115,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 12,
@@ -17955,7 +17955,7 @@
         "name": "Xiphon Interceptor [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 12,

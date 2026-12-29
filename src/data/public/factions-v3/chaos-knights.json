@@ -4796,7 +4796,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-FLY 2",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 3

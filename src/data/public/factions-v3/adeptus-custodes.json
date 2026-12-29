@@ -871,7 +871,7 @@
     "role": "FLYER",
     "basePoints": 580,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "2+",
       "wounds": 22,
@@ -931,7 +931,7 @@
         "name": "Ares Gunship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "2+",
           "wounds": 22,
@@ -4098,7 +4098,7 @@
     "role": "FLYER",
     "basePoints": 690,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "2+",
       "wounds": 22,
@@ -4174,7 +4174,7 @@
         "name": "Orion Assault Dropship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "2+",
           "wounds": 22,

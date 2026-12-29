@@ -5170,7 +5170,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-standard",
@@ -5184,7 +5184,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       }
     ],
     "abilities": [
@@ -15144,7 +15144,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 2
       },

@@ -6,7 +6,7 @@
     "role": "FLYER",
     "basePoints": 160,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 10,
@@ -58,7 +58,7 @@
         "name": "Archaeopter Fusilave",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 10,
@@ -131,7 +131,7 @@
     "role": "FLYER",
     "basePoints": 185,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 10,
@@ -211,7 +211,7 @@
         "name": "Archaeopter Stratoraptor",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 10,
@@ -292,7 +292,7 @@
     "role": "FLYER",
     "basePoints": 150,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 10,
@@ -345,7 +345,7 @@
         "name": "Archaeopter Transvector",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 10,
@@ -2092,7 +2092,7 @@
           "Devastating Wounds",
           "Pistol"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -6091,7 +6091,7 @@
         "armourPenetration": -2,
         "damage": "D6+1",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 4
       },
@@ -6105,7 +6105,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 4+",
+          "Anti-FLY 4+",
           "Twin-linked"
         ],
         "ballisticSkill": 4
@@ -8682,7 +8682,7 @@
           "Devastating Wounds",
           "Pistol"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -10210,7 +10210,7 @@
           "Devastating Wounds",
           "Pistol"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -10886,7 +10886,7 @@
           "Devastating Wounds",
           "Pistol"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -11436,7 +11436,7 @@
           "Devastating Wounds",
           "Pistol"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [

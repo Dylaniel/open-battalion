@@ -1590,7 +1590,7 @@
         "abilities": [
           "Anti-Infantry 3+",
           "Assault",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -7856,7 +7856,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 2
       },
@@ -10168,7 +10168,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -10932,7 +10932,7 @@
         "damage": 1,
         "abilities": [
           "Anti-Infantry 4+",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -11423,7 +11423,7 @@
         "abilities": [
           "Anti-Infantry 3+",
           "Assault",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -13753,7 +13753,7 @@
     "role": "FLYER",
     "basePoints": 170,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "4+",
       "wounds": 10,
@@ -13821,7 +13821,7 @@
         "name": "Raven Strike Fighter [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "4+",
           "wounds": 10,
@@ -13864,7 +13864,7 @@
     "role": "FLYER",
     "basePoints": 170,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "4+",
       "wounds": 10,
@@ -13980,7 +13980,7 @@
           "Anti-Infantry 3+",
           "Assault",
           "Rapid Fire 2",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -13999,7 +13999,7 @@
         "name": "Razorwing Jetfighter",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "4+",
           "wounds": 10,
@@ -17700,7 +17700,7 @@
         "abilities": [
           "Anti-Infantry 3+",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       },
       {
@@ -17739,7 +17739,7 @@
         "abilities": [
           "Anti-Infantry 3+",
           "Sustained hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -17755,7 +17755,7 @@
         "abilities": [
           "Anti-Vehicle 4+",
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -17771,7 +17771,7 @@
         "abilities": [
           "Assault",
           "Melta 3",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -19331,7 +19331,7 @@
           "Anti-Infantry 3+",
           "Assault",
           "Rapid Fire 2",
-          "Twin Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -19430,7 +19430,7 @@
     "role": "FLYER",
     "basePoints": 245,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "4+",
       "wounds": 12,
@@ -19524,7 +19524,7 @@
         "name": "Voidraven Bomber",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "4+",
           "wounds": 12,
@@ -19796,7 +19796,7 @@
         "damage": 1,
         "abilities": [
           "Anti-Infantry 4+",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },

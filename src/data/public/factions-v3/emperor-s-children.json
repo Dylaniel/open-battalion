@@ -6254,7 +6254,7 @@
     "role": "FLYER",
     "basePoints": 195,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -6319,7 +6319,7 @@
         "name": "Heldrake",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -6795,7 +6795,9 @@
         "strength": 4,
         "armourPenetration": -1,
         "damage": 1,
-        "abilities": [],
+        "abilities": [
+          "Precision"
+        ],
         "weaponSkill": 3
       },
       {
@@ -6807,7 +6809,9 @@
         "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
-        "abilities": [],
+        "abilities": [
+          "Precision"
+        ],
         "weaponSkill": 3
       },
       {
@@ -7516,7 +7520,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-supercharge",
@@ -7531,19 +7535,19 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "power-fist",
         "name": "Power fist",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 3,
+        "attacks": 5,
         "strength": 8,
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [],
-        "weaponSkill": 3
+        "weaponSkill": 2
       },
       {
         "id": "phoenix-power-spear",
@@ -7600,7 +7604,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       }
     ],
     "abilities": [
@@ -9058,7 +9062,8 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Pistol"
+          "Pistol",
+          "Precision"
         ],
         "ballisticSkill": 3
       },
@@ -9072,7 +9077,8 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Pistol"
+          "Pistol",
+          "Precision"
         ],
         "ballisticSkill": 3
       },
@@ -9087,7 +9093,8 @@
         "damage": 2,
         "abilities": [
           "Hazardous",
-          "Pistol"
+          "Pistol",
+          "Precision"
         ],
         "ballisticSkill": 3
       },

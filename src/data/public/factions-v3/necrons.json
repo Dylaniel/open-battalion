@@ -2848,7 +2848,7 @@
     "role": "FLYER",
     "basePoints": 230,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 12,
@@ -2911,7 +2911,7 @@
         "name": "Doom Scythe",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 12,
@@ -7911,7 +7911,7 @@
     "role": "FLYER",
     "basePoints": 145,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 12,
@@ -7967,7 +7967,7 @@
         "name": "Night Scythe",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 12,
@@ -8005,7 +8005,7 @@
     "role": "FLYER",
     "basePoints": 140,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 14,
@@ -8054,7 +8054,7 @@
         "name": "Night Shroud [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 14,
@@ -10864,6 +10864,56 @@
         "weaponSkill": 4
       },
       {
+        "id": "cosmic-fire",
+        "name": "Cosmic fire",
+        "type": "Assault",
+        "range": 18,
+        "attacks": "3D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Devastating Wounds",
+          "Torrent",
+          "C'tan Power"
+        ]
+      },
+      {
+        "id": "times-arrow",
+        "name": "Time's arrow",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 6,
+        "abilities": [
+          "Anti-CHARACTER 4+",
+          "Devastating Wounds",
+          "Precision",
+          "C'tan Power"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "antimatter-meteor",
+        "name": "Antimatter meteor",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Devastating Wounds",
+          "Indirect Fire",
+          "C'tan Power"
+        ],
+        "ballisticSkill": 3
+      },
+      {
         "id": "tesla-sphere",
         "name": "Tesla sphere",
         "type": "Assault",
@@ -10908,12 +10958,10 @@
         "availableOptions": [],
         "equippedWargear": [
           "armoured-bulk",
-          "ctan-powers",
           "tesla-sphere"
         ],
         "wargearNames": {
           "armoured-bulk": "Armoured bulk",
-          "ctan-powers": "C'tan Powers",
           "tesla-sphere": "Tesla sphere"
         },
         "equippedCounts": {
