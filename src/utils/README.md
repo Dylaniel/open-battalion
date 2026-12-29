@@ -12,7 +12,7 @@ Business logic lives here, not in components. Components render and call these f
 
 | File | Owns |
 |---|---|
-| `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits` and `isValidPoints`. Imports types only, so any module may import it |
+| `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits`, `isValidPoints` and `inListOrder` (the card order). Imports types only, so any module may import it |
 | `unitUtils.ts` | Points, model counts, minimum size, unit ids, `SUPPORTED_FACTIONS` (re-exported from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit` (Duplicate), `describeUnitComposition` (the roster line: one entry per type name, so same-named types are added up). Imports the type layer (`typeItems.ts`, `modelTypes.ts`) to price paid wargear, so neither may import it, nor anything that does |
 | `resolveUnit.ts` | A [Crucible] character as its picks make it: `resolveUnit` (statlines, abilities, weapons), `describePickChanges`, `getStatlines`. For drawing only |
 | `crucibleView.ts` | [Crucible] unit screen helpers: pick change/keyword/weapon-profile lines, companion limit notes, `weaponStep` footers, empty-section text, ordered `getCrucibleSections` |
@@ -23,7 +23,7 @@ Business logic lives here, not in components. Components render and call these f
 | `subFactions.ts` | Faction and chapter rules: `getRosterName`, `unitMatchesArmy`, `resolveFactionSelection`, `getDetachmentOptions`. Tables come from `../editions/`, for the edition each call passes |
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
-| `armyCategories.ts` | Category name to unit roles and army arrays |
+| `armyCategories.ts` | Category name to unit roles and army arrays, and the inverse: `moveUnitsToRoleSections` moves a saved or imported unit to its datasheet's section, with the message for it |
 | `armyLimits.ts` | The 4,000-point ceiling, the 10-army limit (with the per-edition counts shown when full), `getArmyTotalPoints`, and the army limits on adding (`keepWithinArmyLimits`: [Crucible], copies of a datasheet, units kept apart, `armyMax`, ceiling) |
 | `armyActions.ts` | What add, Duplicate, Make Warlord and delete do to an army: the new army, why it was refused, and what else changed (the Warlord mark moved) |
 | `armyRules.ts` | Which units must be the Warlord, can't be, or can't be in an army together: refusals, breaches and the automatic mark. Names come from the edition's `armyRules` |
@@ -45,7 +45,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 |---|---|
 | `wargearLimits.ts` | Effective limits from a datasheet's `limitModifiers` and the unit's state (`effectiveModelBounds`, `effectiveGroupBounds`, `effectiveOptionLimits`, `effectiveUnitGroupBounds`, `effectiveUnitOptionLimits`). The parser imports it too: keep its imports type-only, and run `repro-check.mjs` (`data-audit`) after changing what it computes, because the point tiers rest on it |
 | `wargearSelection.ts` | The per-group engine: stored picks, derived defaults (which give way to a lowered cap), starting picks (`startingWargear`), `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` (every click takes off the picks over a cap it lowered), warnings, and `dropImpossiblePicks` ([Crucible]: the same after any click, naming what went) |
-| `sharedLimits.ts` | Limits over several model groups or options together (`Unit.sharedLimits`): counts, breaches, warning text. Read by both engines. The header's way out of a dead end is `countByAnyModel` (`typeWargear.ts`; `sharedLimits.reach.test.ts`) |
+| `sharedLimits.ts` | Limits over several model groups or options together (`Unit.sharedLimits`): counts, breaches, warning text. Read by both engines. The header's way out of a dead end is `countByAnyModel` (`typeWargear.ts`; `sharedLimits.reach.test.ts`; its cost, `sharedLimits.cost.test.ts`), only for a type with header buttons |
 | `unitGear.ts` | The unit-level gear and keyword choice engine (task 21.22): `effectiveUnitWargear`, `stripRedundantUnitDefaults`, `changeUnitWargear`, `buildUnitGearView`, `collectUnitGearFindings`, `formatUnitGearWarning`, `getUnitGearWarnings`. Never imports `unitUtils.ts` |
 | `modelTypes.ts` | Which model groups are one model type, its kind and its base member |
 | `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what breaks a limit (model, per-group wargear, and unit-level gear), a required model that is missing included |
@@ -86,7 +86,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 - **Adding a unit:** `createArmyUnit` starts at the minimum size with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
 - **In memory:** `OpenForgeApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
-- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`) -> compare and warn.
+- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`) -> compare and warn -> move units to their section (`moveUnitsToRoleSections`; after the comparison, which matches by section and position).
 
 ## Invariants
 

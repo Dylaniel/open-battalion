@@ -3394,6 +3394,48 @@
         },
         "points": 250
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "bellatus-reaper-chainsword",
+        "name": "Bellatus reaper chainsword",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "knight-destrier",
+                "optionId": "chastiser-gatling-cannon-bellatus-reaper-chainsword"
+              },
+              {
+                "modelGroupId": "knight-destrier",
+                "optionId": "frag-bombard-bellatus-reaper-chainsword"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "thundershock-spear",
+        "name": "Thundershock spear",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "knight-destrier",
+                "optionId": "chastiser-gatling-cannon-thundershock-spear"
+              },
+              {
+                "modelGroupId": "knight-destrier",
+                "optionId": "frag-bombard-thundershock-spear"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {

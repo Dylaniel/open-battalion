@@ -2112,6 +2112,44 @@
         },
         "points": 120
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "goad-lance",
+        "name": "Goad lance",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "rough-rider-sergeant",
+                "optionId": "hunting-lance-goad-lance"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "rough-rider-w-goad-lance"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -6525,6 +6563,22 @@
           "recon-trooper-w-meltagun": 0
         },
         "points": 80
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "recon-trooper-w-plasma-gun-recon-trooper-w-meltagun",
+        "name": "Recon Trooper w/ Plasma gun / Recon Trooper w/ Meltagun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "recon-trooper-w-plasma-gun",
+              "recon-trooper-w-meltagun"
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -12514,6 +12568,26 @@
           "grenadier-sergeant": 1
         },
         "points": 110
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "special-weapons",
+        "name": "Special Weapons",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "grenadier-w-grenade-launcher",
+              "grenadier-w-heavy-stubber",
+              "grenadier-w-meltagun",
+              "grenadier-w-plasma-gun",
+              "grenadier-w-sniper-rifle",
+              "grenadier-w-flamer"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },
@@ -20921,6 +20995,25 @@
           "kasrkin-sergeant": 1
         },
         "points": 110
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "kasrkin-trooper",
+        "name": "Kasrkin Trooper w/ Flamer / Plasma gun / Hot-shot volley gun / Meltagun / Grenade launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kasrkin-trooper-w-flamer",
+              "kasrkin-trooper-w-plasma-gun",
+              "kasrkin-trooper-w-hot-shot-volley-gun",
+              "kasrkin-trooper-w-meltagun",
+              "kasrkin-trooper-w-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 4
       }
     ]
   },
@@ -40009,6 +40102,174 @@
           "tempestor": 1
         },
         "points": 140
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "tempestus-scion",
+        "name": "Tempestus Scion w/ Flamer / Grenade launcher / Hot-shot volley gun / Meltagun / Plasma gun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "tempestus-scion-w-flamer",
+              "tempestus-scion-w-grenade-launcher",
+              "tempestus-scion-w-hot-shot-volley-gun",
+              "tempestus-scion-w-meltagun",
+              "tempestus-scion-w-plasma-gun"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "flamer",
+        "name": "Flamer",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "tempestus-scion-w-flamer"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "equalTo",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "grenade-launcher",
+        "name": "Grenade launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "tempestus-scion-w-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "equalTo",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "hot-shot-volley-gun",
+        "name": "Hot-shot volley gun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "tempestus-scion-w-hot-shot-volley-gun"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "equalTo",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "tempestus-scion-w-meltagun"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "equalTo",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "plasma-gun",
+        "name": "Plasma gun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "tempestus-scion-w-plasma-gun"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "equalTo",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

@@ -83,9 +83,11 @@ import {
 } from './bsdata/corrections';
 import type { CorrectionRun } from './bsdata/corrections';
 import { attachLimits } from './bsdata/limits';
+import { readSharedLimits } from './bsdata/sharedLimits';
 import type { LimitModelInput } from './bsdata/limits';
 import {
   attachBranchGroupCaps,
+  groupsUnderChoices,
   bindSquadTree,
   characteristics,
   collectSquadLayout,
@@ -438,9 +440,14 @@ const buildUnit = (
   diagnostics.unsupportedCostModifiers += unsupported;
   leftOut.forEach((what) => diagnostics.leftOutAtSearchBounds.push(faction + ' / ' + name + ': ' + what));
   // A size raised by a limit modifier can pass a wrapper group's shared max.
+  const skipWrappers = new Set(groupsUnderChoices(squadTree.children));
+  const sizeOf = (composition: Record<string, number>): number =>
+    Object.values(composition).reduce((sum, n) => sum + n, 0);
+  const sizes = pointTiers.map((t) => sizeOf(t.composition));
+  const largest = Math.max(0, ...sizes);
   if (crucible === undefined) {
-    const sizes = pointTiers.map((t) => Object.values(t.composition).reduce((sum, n) => sum + n, 0));
-    const shared = sharedMaxLimits(orderedGroups, boundInputs, squadTree, Math.max(0, ...sizes));
+    const shared = sharedMaxLimits(orderedGroups, boundInputs, squadTree, largest);
+    shared.carried.forEach((wrapperId) => skipWrappers.add(wrapperId));
     shared.limits.forEach(({ groupId, modifier }) => {
       modelGroups[groupId].limitModifiers = [...(modelGroups[groupId].limitModifiers ?? []), modifier];
     });
@@ -558,6 +565,24 @@ const buildUnit = (
   if (crucible !== undefined) unit.crucible = true;
   applyGearRenames(unit.modelGroups ?? {}, gearFix, diagnostics.gearFixes);
   applyNotOffered(unit, gearFix, diagnostics.gearFixes);
+  // Read once the model types and printed names exist: a limit is named after them.
+  if (crucible === undefined) {
+    const shared = readSharedLimits({
+      index,
+      datasheet: sheet,
+      unit: { name, faction },
+      models: limitInputs,
+      unitBuild: unitWargear,
+      branchUpgradeMins: squadLayout.branchUpgradeMins,
+      largest,
+      pricedByMix: pointTiers.some((t, i) =>
+        pointTiers.some((u, j) => j > i && t.points !== u.points && sizeOf(t.composition) === sizeOf(u.composition))
+      ),
+      skipWrappers,
+      diagnostics,
+    });
+    if (shared.length > 0) unit.sharedLimits = shared;
+  }
   markInPlayOnly(unit, datasheetId);
   return unit;
 };
@@ -1230,6 +1255,13 @@ const run = (): void => {
   console.log('  non-numeric weapon AP      : ' + String(diagnostics.nonNumericAp));
   console.log('  stat corrections applied   : ' + String(corrections.applied.size));
   Array.from(corrections.applied.values()).sort().forEach((line) => console.log('    - ' + line));
+  [diagnostics.sharedCarried, diagnostics.sharedSkipped].forEach((forms, i) => {
+    console.log(i === 0 ? '  shared limits, by form:' : '  maxima left out of the shared limits, by form:');
+    forms.forEach((units, form) => {
+      console.log('    - ' + form + ': ' + String(units.size) + ' units');
+      if (i === 1) console.log('      ' + Array.from(units).join('; '));
+    });
+  });
   console.log('  shared maxima not carried  : ' + String(diagnostics.uncarriedSharedMax.length));
   diagnostics.uncarriedSharedMax.forEach((line) => console.log('    - ' + line));
   console.log('  left out at a search bound : ' + String(diagnostics.leftOutAtSearchBounds.length));

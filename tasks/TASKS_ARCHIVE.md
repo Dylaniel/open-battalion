@@ -124,6 +124,7 @@
 | 20.40 Two small screen changes | `692cfbb` | APPROVE, two low notes that need no change; no QA (UI only), looked at by the orchestrator at 390 px; CI green on `e498d3a`. |
 | 21.00 Prices, unit sizes and statlines | `1ac3894` (data `71809d2`, lists `547eba5`) | REQUEST_CHANGES (two reviewers, prices and sizes apart; no fault in the data), fixed, fresh re-review APPROVE; QA: data PASS, browser FAIL on one major (an over-size saved unit couldn't be made smaller), loop 1 of 2 PASS; print check 110 differences before, 0 after; CI green on `33b53e7`. |
 | 21.11 Shared limits in the engine | `368b5b9` | Review REQUEST_CHANGES (a squad could be built and never reduced), then REQUEST_CHANGES (the fix's search slow under made-up limits; a last fix stopped without a commit; the owner accepted the speed on 2026-12-28), then APPROVE on the corrected reach test; live browser QA PASS in pass 1; print check `NEW: 0`, 1 cleared; CI green on `3fd171e`. |
+| 21.12 Shared caps in the parser | `93e29d6`, data `8a5de16` | Review REQUEST_CHANGES twice (names of limits) -> APPROVE (0 findings to fix); live browser QA FAIL in pass 1 (one name; its rule gaps are 21.13 and 21.14), loop 1 PASS; print check NEW 0, 21.10 413 -> 172; CI green on `dee16bb`. |
 | 21.20 Missing options and wrong starting gear | with its subtasks (last: `0728f55`) | Four subtasks, 21.21 to 21.24, each with its own review and QA. All of its print differences are cleared. |
 | 21.21 Weapons the parser doesn't reach | `e1da581` (data `122709f`, `task-11.56` `4bb1db6`) | Review REQUEST_CHANGES -> APPROVE (rev 1, 0 findings); QA FAIL (Pass 1, `21.24` app-engine deferrals) -> PASS (loop 1, data verified); print-check exit 0 (`NEW: 0, GONE: 0, task 21.21: 0`); CI green on `4534181`. |
 | 21.22 Gear that belongs to the unit | `bbbff14` (data `46e97e1`, 11.56 sync `14920e7`) | Review APPROVE (0 findings); Data QA PASS (0 blocking defects; print-check exit 0, `NEW: 0, GONE: 0, task 21.22: 0`); SSR smoke check 15/15 PASS; live Chrome UI QA NOT RUN (`DevToolsActivePort` unavailable); CI green on `99c82dd`. |
@@ -133,6 +134,7 @@
 | 21.60 Full audit of 10th edition against print | `c8adcfc` | Report only; end check of ten findings (nine held, one corrected) and five clean units. |
 | 21.70 A permanent print check | `c16c940` | REQUEST_CHANGES (17 findings; app half 3 low), then BLOCK (1 medium, 2 low); re-scoped, then APPROVE twice (code, then lists); QA failed pass 1 and both loops, each time on less, then PASS in one more round the owner allowed; app half PASS; CI green on `193ac27`. |
 | 21.91 Copies of a unit | `7dc2a35` | Review REQUEST_CHANGES (a legal list with Wazdakka's Warbikers was refused) -> APPROVE (0 findings); live browser QA PASS in pass 1; CI green on `1f1e4f7`. |
+| 21.92 A saved unit moves to its section | `2bdea2f` | Review REQUEST_CHANGES twice (the notice merged, then misnumbered, armies of one name) -> APPROVE (0 findings to fix); live browser QA PASS in pass 1, re-check FAIL on the same numbering, loop 1 PASS; CI green on `08eac1c`. |
 | 22.00 Weapon skill on the 10th edition cards | `a3458a0` | APPROVE, no findings; QA PASS in pass 1; CI green on `4cd1efa`. |
 | 22.10 Weapon keywords on the 10th edition cards | `85c6f58` | APPROVE, two low notes that need no change; QA PASS in pass 1; CI green on `2973161`. |
 | 22.20 Ask before a delete that loses work | `79c54d5` | APPROVE three times (first version, pop-up, final look), low notes only; QA: the first version failed pass 1 and was replaced on the owner's design, whose behaviour passed, and the final look was measured in all four places; CI green on `97cd0e4`. |
@@ -986,6 +988,15 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Leftovers: 21.12 repeats the timing on real limits and prunes the cleared Sword Brethren entry; the comment in `sharedLimits.reach.test.ts:170` leaves out optional single models (low, no test sheet has one); a vague reason in the parking lot. Shared-limit warnings are not yet seen in the browser: 21.12's QA.
   - Docs: `src/utils/README.md`, `.claude/rules/points-and-unit-size.md`, `src/data/README.md`, `scripts/README.md`, `designs/8.00-wargear-by-model-type.md`. The full doc sync runs with 21.10. Caught by: implementer the first four; fixer `designs/8.00`.
 
+- [x] **21.12 Shared caps in the parser** *(second part of 21.10, app and data; merged 2026-12-28)*
+  - `scripts/bsdata/sharedLimits.ts` collects each unit- or model-wide maximum by its BSData id, with every option, carried item and loadout that uses it: 84 datasheets, 166 limits. What it can't read is counted by form and unit in the run report. `UNCHECKED_PRICED_MIXES` is gone: every legal mix has a price.
+  - Print check: 21.10's list 413 -> 172, NEW 0. Accepted 10 (Defiler's electroscourge, Knight Destrier, Hive Tyrant, Captain on Bike [Legends]): print's own note allows one.
+  - Names: a limit may not describe an item or model it doesn't count, else it says whose they are; the run fails if no true name fits. It took three reviews, because each fix covered the cases found and not the property.
+  - Speed: Crusader Squad [Legends] 288 -> 64 ms on its worst screen, 26 to 45 ms per click in the browser; Deathwatch Kill Team about 10% slower.
+  - Left, each listed: limits by squad size and as BSData messages (21.13); limits only print states, among them the Corsair bands' Felarch and Fortis Kill Team below five models (21.14). Parking lot: "At its limit" on a weapon nobody carries.
+  - The design's joint limit for Death Company Marines with Jump Packs doesn't exist in BSData.
+  - Docs: `scripts/README.md`, `scripts/bsdata/README.md`, `src/data/README.md`, `src/utils/README.md`, `.claude/rules/points-and-unit-size.md`; data repo `10th/DATA-NOTES.md`, `data-checks/SKILL.md`. The full doc sync runs with 21.10. Caught by: implementer.
+
 - [x] **21.20 Missing options and wrong starting gear** *(closed 2026-12-28 with 21.24)*
   - Every unit it named starts with print's gear and offers print's options. The print check holds no entry of 21.20 to 21.24 any more. Subtasks: 21.21 weapons the parser didn't reach, 21.22 unit-level gear, 21.23 choices inside a bundle, 21.24 buttons and starting gear.
 
@@ -1050,6 +1061,14 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - `warlordBattleline`: Wazdakka Gutsmek as Warlord makes Warbikers Battleline, the only rule of its kind found in print, searched twice.
   - Leftovers: a unit saved in the wrong section changes its datasheet's limit until 21.92 moves it; "No Battleline units" ignores Battleline a Warlord grants (parking lot); 11.40 must add what detachments grant; two Victrix Honour Guard units that both take the Chapter Champion are not refused. `Datasheets_keywords.csv`, downloaded for the check, goes into the data repo with 21.12.
   - Docs: `src/utils/README.md`, `src/editions/README.md`, `src/components/README.md`, `.claude/rules/points-and-unit-size.md`. The full doc sync runs with 21.90. Caught by: implementer all four; reviewer the Warlord line.
+
+- [x] **21.92 A saved unit moves to its section** *(second part of 21.90, app only; owner decision 2026-12-24; merged 2026-12-28)*
+  - `moveUnitsToRoleSections` (`src/utils/armyCategories.ts`), the inverse of the picker's `getCategoryRoles`, runs after hydration on load and after the choice comparison on import. By `role`, no list of units; stubs, Allied Units, unknown roles and 11th edition stay. Over the public data (17,686 stored units, each in every wrong section) only the section and a leaving Warlord's mark change.
+  - A Warlord that leaves Characters loses the mark: the stored text is backed up first, and a failed backup makes the load read-only. A moved unit never brings a stray mark into Characters.
+  - The notice has one sentence per army. Armies of one name are numbered from the top of the list; `inListOrder` (`armyDefinitions.ts`) is the one place for the cards' order. Import-all counts in file order.
+  - Seen in old saves: Rhinos, Venoms and other transports saved under Other Datasheets move too.
+  - Leftovers (parking lot): full storage leaves no way to free space inside the app; two tabs can store the same backup twice. The numbers in the notice speak of the moment of the load.
+  - Docs: `src/utils/README.md`, `.claude/rules/persistence.md`, `.claude/rules/army-import.md`. The full doc sync runs with 21.90. Caught by: implementer all three.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 

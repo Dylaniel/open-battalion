@@ -932,6 +932,35 @@
         },
         "points": 130
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "heavy-mining-tool",
+        "name": "Heavy mining tool",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "acolyte-hybrid-w-heavy-mining-tool"
+            ]
+          }
+        ],
+        "max": 3,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 6,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -1189,6 +1218,47 @@
           "acolyte-leader": 1
         },
         "points": 140
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "demolition-charge",
+        "name": "Demolition charge",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "acolyte-hybrid-w-demolition-charge-and-cult-claws-and-knife"
+            ]
+          }
+        ],
+        "max": 0,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 5
+            }
+          },
+          {
+            "field": "max",
+            "op": "add",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -3242,6 +3312,76 @@
         },
         "points": 150
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "grenade-launcher",
+        "name": "Grenade launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "atalan-jackal-w-grenade-launcher",
+              "atalan-jackal-w-grenade-launcher-power-weapon"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models",
+                "modelGroupIds": [
+                  "atalan-jackal-w-grenade-launcher",
+                  "atalan-jackal",
+                  "atalan-jackal-w-atalan-power-weapon",
+                  "atalan-jackal-w-grenade-launcher-power-weapon"
+                ]
+              },
+              "op": "atLeast",
+              "value": 8
+            }
+          }
+        ]
+      },
+      {
+        "id": "atalan-power-weapon",
+        "name": "Atalan power weapon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "atalan-jackal-w-atalan-power-weapon",
+              "atalan-jackal-w-grenade-launcher-power-weapon"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models",
+                "modelGroupIds": [
+                  "atalan-jackal-w-grenade-launcher",
+                  "atalan-jackal",
+                  "atalan-jackal-w-atalan-power-weapon",
+                  "atalan-jackal-w-grenade-launcher-power-weapon"
+                ]
+              },
+              "op": "atLeast",
+              "value": 8
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -3698,6 +3838,44 @@
           "rough-rider-sergeant": 1
         },
         "points": 120
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "goad-lance",
+        "name": "Goad lance",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "rough-rider-sergeant",
+                "optionId": "hunting-lance-goad-lance"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "rough-rider-w-goad-lance"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -8497,6 +8675,22 @@
           "recon-trooper-w-meltagun": 0
         },
         "points": 80
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "recon-trooper-w-plasma-gun-recon-trooper-w-meltagun",
+        "name": "Recon Trooper w/ Plasma gun / Recon Trooper w/ Meltagun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "recon-trooper-w-plasma-gun",
+              "recon-trooper-w-meltagun"
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -16406,6 +16600,26 @@
           "grenadier-sergeant": 1
         },
         "points": 110
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "special-weapons",
+        "name": "Special Weapons",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "grenadier-w-grenade-launcher",
+              "grenadier-w-heavy-stubber",
+              "grenadier-w-meltagun",
+              "grenadier-w-plasma-gun",
+              "grenadier-w-sniper-rifle",
+              "grenadier-w-flamer"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },
@@ -25509,6 +25723,25 @@
           "kasrkin-sergeant": 1
         },
         "points": 110
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "kasrkin-trooper",
+        "name": "Kasrkin Trooper w/ Flamer / Plasma gun / Hot-shot volley gun / Meltagun / Grenade launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kasrkin-trooper-w-flamer",
+              "kasrkin-trooper-w-plasma-gun",
+              "kasrkin-trooper-w-hot-shot-volley-gun",
+              "kasrkin-trooper-w-meltagun",
+              "kasrkin-trooper-w-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 4
       }
     ]
   },

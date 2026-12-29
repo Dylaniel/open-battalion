@@ -8668,6 +8668,25 @@
         },
         "points": 70
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "guardsman",
+        "name": "Guardsman w/ flamer / plasma gun / meltagun / Cultist sniper rifle / Cultist grenade launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "guardsman-w-flamer",
+              "guardsman-w-plasma-gun",
+              "guardsman-w-meltagun",
+              "guardsman-w-cultist-sniper-rifle",
+              "guardsman-w-cultist-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 3
+      }
     ]
   },
   {

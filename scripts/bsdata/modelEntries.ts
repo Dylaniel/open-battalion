@@ -1629,6 +1629,14 @@ const applySiblingCapsToRoot = (rootChildren: ReadonlyArray<ResolvedNode>): { mi
   return { min, max };
 };
 
+/** Ids of the composition choices and of the groups inside them: their limits hold for one squad size only. */
+export const groupsUnderChoices = (nodes: ReadonlyArray<SquadNode>, inside = false): string[] =>
+  nodes.flatMap((n) => {
+    if (n.kind === 'model') return [];
+    if (n.kind === 'group') return [...(inside ? [n.id] : []), ...groupsUnderChoices(n.children, inside)];
+    return [n.id, ...n.branches.flatMap((b) => groupsUnderChoices(b.children, true))];
+  });
+
 const collectChoicesInTree = (nodes: ReadonlyArray<SquadNode>): Extract<SquadNode, { kind: 'choice' }>[] => {
   const out: Extract<SquadNode, { kind: 'choice' }>[] = [];
   for (let i = 0; i < nodes.length; i += 1) {
@@ -2348,6 +2356,8 @@ const wrapperGroups = (
 
 export interface SharedMaxLimits {
   limits: { groupId: string; modifier: LimitModifier }[];
+  /** Wrapper groups whose max these limits carry wholly. */
+  carried: string[];
   /** Wrapper groups whose max these limits don't wholly carry. */
   uncarried: { wrapperId: string; max: number }[];
 }
@@ -2365,7 +2375,7 @@ export const sharedMaxLimits = (
   tree: SquadTree,
   largest: number
 ): SharedMaxLimits => {
-  const out: SharedMaxLimits = { limits: [], uncarried: [] };
+  const out: SharedMaxLimits = { limits: [], carried: [], uncarried: [] };
   if (largest <= computeSquadBounds(boundInputs, tree).totalMax) return out;
   const byId = new Map(groups.map((g) => [g.id, g]));
   const rangeOf = (id: string): CountRange => {
@@ -2407,6 +2417,7 @@ export const sharedMaxLimits = (
     // With no carrier in the unit, the others must not be able to pass the max by themselves.
     const rest = ids.filter((id) => carriers.indexOf(id) === -1);
     if (!whole || rest.reduce((sum, id) => sum + rangeOf(id).max, 0) > max) out.uncarried.push({ wrapperId, max });
+    else out.carried.push(wrapperId);
   });
   return out;
 };
