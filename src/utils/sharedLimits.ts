@@ -10,11 +10,26 @@
  * single model.
  */
 
-import type { Unit } from '@/types/army';
+import type { LimitWhen, SharedLimit, Unit } from '@/types/army';
 import { countOf, effectiveLimit, limitEnvOf } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 
 type SharedSheet = Pick<Unit, 'modelGroups' | 'sharedLimits'>;
+
+const testsModelsOnly = (when: LimitWhen): boolean => {
+  if ('all' in when) return when.all.every(testsModelsOnly);
+  if ('any' in when) return when.any.every(testsModelsOnly);
+  return when.count.kind === 'models';
+};
+
+/** Whether the limit's count and bounds read model counts only, so that no pick can move them. */
+export const readsModelsOnly = (limit: SharedLimit): boolean =>
+  limit.count.every((count) => count.kind === 'models') &&
+  (limit.limitModifiers ?? []).every(
+    ({ perCount, when }) =>
+      (perCount === undefined || perCount.kind === 'models') &&
+      (when === undefined || testsModelsOnly(when))
+  );
 
 /** One shared limit in a state of the unit. */
 export interface SharedLimitState {

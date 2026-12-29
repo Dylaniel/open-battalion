@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Army, SharedLimit, Unit } from '@/types/army';
-import { evaluateSharedLimits, findSharedBreaches } from './sharedLimits';
+import { evaluateSharedLimits, findSharedBreaches, readsModelsOnly } from './sharedLimits';
 import { loadArmiesFromStorage, saveArmiesToStorage } from './storedArmies';
 import { FakeStorage } from './fakeStorage';
 import { getHeaderReasons, getItemReason } from './typeReasons';
@@ -56,6 +56,39 @@ const headerReason = (unit: Unit, typeId: string) =>
   getHeaderReasons(unit, getUnitTypeView(unit))[typeId] ?? {};
 
 const specials = (max = 2) => onOptions('specials', 'Flamer / Melta', SPECIALS, { max });
+
+describe('readsModelsOnly', () => {
+  const models = { kind: 'models' } as const;
+  const picks = { kind: 'option', refs: [] } as const;
+  const test = { count: models, op: 'atLeast', value: 1 } as const;
+  const pickTest = { count: picks, op: 'atLeast', value: 1 } as const;
+  const limit = (extra: Partial<SharedLimit>): SharedLimit => ({
+    id: 'l',
+    name: 'L',
+    count: [models],
+    max: 1,
+    ...extra,
+  });
+
+  it('is true when the count and every modifier read models', () => {
+    expect(readsModelsOnly(limit({}))).toBe(true);
+    const modifier = { field: 'max', op: 'add', value: 1 } as const;
+    const when = { all: [test, { any: [test] }] };
+    expect(
+      readsModelsOnly(limit({ limitModifiers: [{ ...modifier, when, perCount: models }] }))
+    ).toBe(true);
+  });
+
+  it('is false when the count, a repeat or a nested condition reads picks', () => {
+    const modifier = { field: 'max', op: 'add', value: 1 } as const;
+    expect(readsModelsOnly(limit({ count: [models, picks] }))).toBe(false);
+    expect(readsModelsOnly(limit({ limitModifiers: [{ ...modifier, perCount: picks }] }))).toBe(
+      false
+    );
+    const when = { all: [test, { any: [pickTest] }] };
+    expect(readsModelsOnly(limit({ limitModifiers: [{ ...modifier, when }] }))).toBe(false);
+  });
+});
 
 describe('evaluateSharedLimits', () => {
   const only = (unit: Unit) => evaluateSharedLimits(unit, ctxOf(unit))[0];

@@ -69,6 +69,7 @@ import {
   optionsOfGroup,
 } from './typeFindings';
 import type { Finding } from './typeFindings';
+import { readsModelsOnly } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
 import { applyModelGroupDelta, getUnitModelCeiling, moveModel } from './unitUtils';
 import { effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
@@ -713,6 +714,28 @@ const countPasses = (judge: Judge, member: ModelGroup, after: Finding[]): boolea
   !introducesViolation(judge.before, after) &&
   (!isPlainMember(member) || !introducesUnpicked(judge.before, after));
 
+/** Whether the player has header buttons for the type (`TypeView.showsCounter`). */
+const hasCounter = (unit: Unit, state: TypeState, type: ModelType): boolean => {
+  const kind = getModelTypeKind(unit, type);
+  if (kind === 'pool') return true;
+  const models = type.members.reduce((sum, m) => sum + modelsOf(state.composition, m.id), 0);
+  return (
+    ((kind === 'fixed' || kind === 'oneModel') && models > getModelTypeTotals(unit, type).max) ||
+    (models === 0 && isRequiredSplitModel(unit, type))
+  );
+};
+
+/** Whether `after` breaks further a shared limit that reads models only: no pick can help. */
+const beyondPicks = (unit: Unit, before: Finding[], after: Finding[]): boolean =>
+  grownSharedBreach(
+    before,
+    after.filter(
+      (f) =>
+        (f.kind === 'sharedOver' || f.kind === 'sharedUnder') &&
+        unit.sharedLimits?.some((l) => l.id === f.limitId && readsModelsOnly(l))
+    )
+  ) !== undefined;
+
 /** Pick states tried per model at most. */
 const ANY_MODEL_CAP = 300;
 
@@ -747,7 +770,8 @@ const hasItemWay = (
  * swapped models and picks, which can leave no way to another size (a shared minimum holds a
  * weapon that the smaller size does not allow; a new model's own weapon is one too many). So where
  * no item click gives a way, any member gains or loses the model and, one at a time, as few picks
- * as needed go (for a "+", also come) until the result passes. `state` when nothing does.
+ * as needed go (for a "+", also come) until the result passes. `state` when nothing does, and
+ * for a type without header buttons.
  */
 const countByAnyModel = (
   unit: Unit,
@@ -756,7 +780,7 @@ const countByAnyModel = (
   delta: 1 | -1,
   items: ItemModel[]
 ): TypeState => {
-  if ((unit.sharedLimits?.length ?? 0) === 0) return state;
+  if ((unit.sharedLimits?.length ?? 0) === 0 || !hasCounter(unit, state, type)) return state;
   const start = pruneStale(state, type);
   const members = getMemberPriority(unit, type);
   if (delta < 0) members.reverse();
@@ -766,7 +790,6 @@ const countByAnyModel = (
     const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
     return [{ member, first: { composition, wargear } as TypeState }];
   });
-  if (moved.length === 0 || hasItemWay(unit, state, type, delta, items)) return state;
   const judge = judgeFor(unit, start);
   const actions: WargearAction[] = delta > 0 ? ['remove', 'add'] : ['remove'];
   for (const { member, first } of moved) {
@@ -774,7 +797,12 @@ const countByAnyModel = (
     const seen = new Set<string>([JSON.stringify(first.wargear ?? {})]);
     for (let q = 0; q < queue.length; q += 1) {
       const next = normalizeTypeState(unit, queue[q], type);
-      if (countPasses(judge, member, countFindings(unit, next, delta > 0))) return next;
+      const after = countFindings(unit, next, delta > 0);
+      // The item clicks are tried last: they cost as much as the view, and matter only now.
+      if (countPasses(judge, member, after)) {
+        return hasItemWay(unit, state, type, delta, items) ? state : next;
+      }
+      if (q === 0 && beyondPicks(unit, judge.before, after)) break;
       for (const other of type.members) {
         for (const option of other.availableOptions) {
           for (const action of actions) {
@@ -1033,10 +1061,7 @@ const typeViewOf = (
     kind,
     memberIds: type.members.map((m) => m.id),
     models,
-    showsCounter:
-      kind === 'pool' ||
-      ((kind === 'fixed' || kind === 'oneModel') && models > getModelTypeTotals(unit, type).max) ||
-      (models === 0 && isRequiredSplitModel(unit, type)),
+    showsCounter: hasCounter(unit, state, type),
     canIncrease: up !== state,
     canDecrease: down !== state,
     increaseEffects: up === state ? [] : effectsBetween(unit, items, before, up),
