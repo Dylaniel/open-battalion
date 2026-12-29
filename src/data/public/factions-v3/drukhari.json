@@ -2157,7 +2157,7 @@
         "range": 18,
         "attacks": 2,
         "strength": 4,
-        "armourPenetration": -1,
+        "armourPenetration": -3,
         "damage": 1,
         "abilities": [
           "Assault",
@@ -3019,7 +3019,7 @@
       {
         "id": "splinter-cannon",
         "name": "Splinter cannon",
-        "type": "Heavy",
+        "type": "Assault",
         "range": 36,
         "attacks": 3,
         "strength": 3,
@@ -3027,7 +3027,6 @@
         "damage": 2,
         "abilities": [
           "Anti-Infantry 3+",
-          "Heavy",
           "Sustained Hits 1"
         ],
         "ballisticSkill": 3
@@ -3051,7 +3050,7 @@
         "id": "dark-lance",
         "name": "Dark lance",
         "type": "Heavy",
-        "range": 48,
+        "range": 36,
         "attacks": 1,
         "strength": 12,
         "armourPenetration": -3,
@@ -4582,7 +4581,7 @@
         "id": "dark-lance",
         "name": "Dark lance",
         "type": "Heavy",
-        "range": 48,
+        "range": 36,
         "attacks": 1,
         "strength": 12,
         "armourPenetration": -3,
@@ -18009,11 +18008,13 @@
         "name": "Dire Scythe Blades",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 6,
+        "attacks": 9,
         "strength": 8,
         "armourPenetration": -1,
         "damage": 2,
-        "abilities": [],
+        "abilities": [
+          "Devastating Wounds"
+        ],
         "weaponSkill": 4
       },
       {

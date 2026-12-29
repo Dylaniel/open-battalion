@@ -10877,7 +10877,7 @@
         "id": "plasma-gun-standard",
         "name": "➤ Plasma gun - standard",
         "type": "Rapid Fire",
-        "range": 12,
+        "range": 24,
         "attacks": 1,
         "strength": 7,
         "armourPenetration": -2,
@@ -10885,13 +10885,13 @@
         "abilities": [
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "plasma-gun-supercharge",
         "name": "➤ Plasma gun - supercharge",
         "type": "Rapid Fire",
-        "range": 12,
+        "range": 24,
         "attacks": 1,
         "strength": 8,
         "armourPenetration": -3,
@@ -10900,7 +10900,7 @@
           "Hazardous",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "meltagun",

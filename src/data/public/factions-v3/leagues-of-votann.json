@@ -284,8 +284,7 @@
         "damage": 4,
         "abilities": [
           "Anti-Monster 3+",
-          "Anti-Vehicle 3+",
-          "Sustained Hits 1"
+          "Anti-Vehicle 3+"
         ],
         "weaponSkill": 2
       },
@@ -298,9 +297,7 @@
         "strength": 7,
         "armourPenetration": -2,
         "damage": 2,
-        "abilities": [
-          "Sustained Hits 1"
-        ],
+        "abilities": [],
         "weaponSkill": 2
       },
       {
@@ -313,8 +310,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Extra Attacks",
-          "Sustained Hits 1"
+          "Extra Attacks"
         ],
         "weaponSkill": 2
       }
@@ -554,15 +550,13 @@
       {
         "id": "autoch-pattern-bolt-pistol",
         "name": "Autoch-pattern bolt pistol",
-        "type": "Pistol",
+        "type": "Assault",
         "range": 12,
         "attacks": 1,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
-        "abilities": [
-          "Pistol"
-        ],
+        "abilities": [],
         "ballisticSkill": 3
       },
       {
@@ -7895,7 +7889,7 @@
         "id": "l7-missile-launcher-blast",
         "name": "➤ L7 missile launcher - blast",
         "type": "Assault",
-        "range": 24,
+        "range": 36,
         "attacks": "D6",
         "strength": 4,
         "armourPenetration": 0,
@@ -7909,7 +7903,7 @@
         "id": "l7-missile-launcher-focused",
         "name": "➤ L7 missile launcher - focused",
         "type": "Assault",
-        "range": 24,
+        "range": 36,
         "attacks": 1,
         "strength": 9,
         "armourPenetration": -2,

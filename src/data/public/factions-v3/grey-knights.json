@@ -4866,7 +4866,7 @@
         "attacks": 6,
         "strength": 10,
         "armourPenetration": -1,
-        "damage": 2,
+        "damage": 3,
         "abilities": [
           "Psychic"
         ],

@@ -5397,7 +5397,8 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Extra Attacks"
+          "Extra Attacks",
+          "Lethal Hits"
         ],
         "weaponSkill": 5
       },
@@ -6133,7 +6134,7 @@
         "name": "Lashing tongue",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 3,
+        "attacks": 2,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -14248,7 +14249,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "combi-weapon",
@@ -14923,7 +14924,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -16424,7 +16425,7 @@
         "name": "Astartes chainsword",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 4,
+        "attacks": 5,
         "strength": 4,
         "armourPenetration": -1,
         "damage": 1,
@@ -19580,7 +19581,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -28886,7 +28887,7 @@
         "id": "shotgun",
         "name": "Shotgun",
         "type": "Assault",
-        "range": 18,
+        "range": 12,
         "attacks": 2,
         "strength": 4,
         "armourPenetration": 0,
@@ -29160,14 +29161,14 @@
       {
         "id": "missile-launcher-krak",
         "name": "➤ Missile launcher - krak",
-        "type": "Assault",
+        "type": "Heavy",
         "range": 48,
         "attacks": 1,
         "strength": 9,
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Blast"
+          "Heavy"
         ],
         "ballisticSkill": 5
       },
@@ -32316,24 +32317,24 @@
         "name": "Accursed weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 6,
+        "attacks": 4,
         "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "power-fist",
         "name": "Power fist",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 5,
+        "attacks": 3,
         "strength": 8,
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "combi-weapon",
@@ -32349,7 +32350,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 2
+        "ballisticSkill": 4
       },
       {
         "id": "astartes-chainsword",
@@ -32933,12 +32934,12 @@
         "name": "Accursed weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 6,
+        "attacks": 4,
         "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "combi-bolter",
@@ -32959,12 +32960,12 @@
         "name": "Power fist",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 5,
+        "attacks": 3,
         "strength": 8,
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "combi-weapon",
@@ -32980,7 +32981,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 2
+        "ballisticSkill": 4
       },
       {
         "id": "astartes-chainsword",
@@ -33577,12 +33578,12 @@
         "name": "Accursed weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 6,
+        "attacks": 4,
         "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "combi-bolter",
@@ -33603,12 +33604,12 @@
         "name": "Power fist",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 5,
+        "attacks": 3,
         "strength": 8,
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "astartes-chainsword",
@@ -34208,7 +34209,7 @@
         "name": "Lashing tongue",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 3,
+        "attacks": 2,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -34216,19 +34217,19 @@
           "Extra Attacks",
           "Lethal Hits"
         ],
-        "weaponSkill": 4
+        "weaponSkill": 3
       },
       {
         "id": "accursed-weapon",
         "name": "Accursed weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 6,
+        "attacks": 4,
         "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "combi-bolter",
@@ -34249,12 +34250,12 @@
         "name": "Power fist",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 5,
+        "attacks": 3,
         "strength": 8,
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "combi-weapon",
@@ -34270,7 +34271,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 2
+        "ballisticSkill": 4
       },
       {
         "id": "astartes-chainsword",
@@ -39247,7 +39248,7 @@
         "armourPenetration": -4,
         "damage": "D3",
         "abilities": [
-          "Melta 1",
+          "Melta 2",
           "Pistol"
         ],
         "ballisticSkill": 2

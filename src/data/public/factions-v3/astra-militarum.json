@@ -558,7 +558,7 @@
         "id": "multi-laser",
         "name": "Multi-laser",
         "type": "Assault",
-        "range": 48,
+        "range": 36,
         "attacks": 4,
         "strength": 6,
         "armourPenetration": 0,
@@ -4959,7 +4959,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 3
+        "weaponSkill": 4
       },
       {
         "id": "boltgun",
@@ -8407,7 +8407,7 @@
         "attacks": 2,
         "strength": 5,
         "armourPenetration": 0,
-        "damage": 1,
+        "damage": 2,
         "abilities": [
           "Devastating Wounds"
         ],
@@ -11558,7 +11558,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 4
+        "weaponSkill": 3
       }
     ],
     "abilities": [
@@ -12272,7 +12272,7 @@
         "name": "Close combat weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 2,
+        "attacks": 1,
         "strength": 3,
         "armourPenetration": 0,
         "damage": 1,
@@ -12390,7 +12390,7 @@
           "Heavy",
           "Precision"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "flamer",
@@ -12412,7 +12412,7 @@
         "type": "Pistol",
         "range": 12,
         "attacks": 1,
-        "strength": 4,
+        "strength": 3,
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
@@ -15619,7 +15619,7 @@
         "abilities": [
           "One Shot"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -16952,7 +16952,7 @@
         "name": "Close combat weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 2,
+        "attacks": 1,
         "strength": 3,
         "armourPenetration": 0,
         "damage": 1,
@@ -20849,7 +20849,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "plasma-pistol-supercharge",
@@ -20864,7 +20864,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "bolt-pistol",
@@ -20878,7 +20878,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "chainsword",
@@ -21951,7 +21951,7 @@
         "name": "Chainsword",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 3,
+        "attacks": 4,
         "strength": 3,
         "armourPenetration": 0,
         "damage": 1,
@@ -27861,7 +27861,7 @@
         "name": "Storm bolter",
         "type": "Rapid Fire",
         "range": 24,
-        "attacks": 2,
+        "attacks": 1,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -28170,7 +28170,7 @@
         "name": "Storm bolter",
         "type": "Rapid Fire",
         "range": 24,
-        "attacks": 2,
+        "attacks": 1,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -28423,7 +28423,7 @@
         "name": "Storm bolter",
         "type": "Rapid Fire",
         "range": 24,
-        "attacks": 2,
+        "attacks": 1,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -28693,7 +28693,7 @@
         "name": "Storm bolter",
         "type": "Rapid Fire",
         "range": 24,
-        "attacks": 2,
+        "attacks": 1,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -30900,7 +30900,7 @@
         "name": "Chainsword",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 3,
+        "attacks": 4,
         "strength": 3,
         "armourPenetration": 0,
         "damage": 1,
@@ -32491,7 +32491,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 4
+        "weaponSkill": 5
       }
     ],
     "abilities": [
@@ -34064,7 +34064,7 @@
         "name": "Close combat weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 2,
+        "attacks": 1,
         "strength": 3,
         "armourPenetration": 0,
         "damage": 1,
@@ -34696,7 +34696,7 @@
         "name": "Close combat weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 3,
+        "attacks": 2,
         "strength": 6,
         "armourPenetration": 0,
         "damage": 1,
@@ -35954,12 +35954,12 @@
         "name": "Close combat weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 2,
-        "strength": 3,
+        "attacks": 4,
+        "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 4
+        "weaponSkill": 3
       }
     ],
     "abilities": [
@@ -36987,7 +36987,7 @@
         "name": "Storm bolter",
         "type": "Rapid Fire",
         "range": 24,
-        "attacks": 2,
+        "attacks": 1,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -38164,8 +38164,8 @@
         "name": "Close combat weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 2,
-        "strength": 3,
+        "attacks": 1,
+        "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [],
@@ -39417,7 +39417,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "sentry-flamer",
@@ -39973,7 +39973,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "plasma-pistol-standard",
