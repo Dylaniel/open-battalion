@@ -178,15 +178,15 @@ export interface LimitModelInput {
   build: WargearBuild;
 }
 
-export type Field = LimitModifier['field'];
-export type Reason = 'army' | 'identity' | 'unresolved' | 'unsupported';
+type Field = LimitModifier['field'];
+type Reason = 'army' | 'identity' | 'unresolved' | 'unsupported';
 
 const REASON_RANK: Record<Reason, number> = { army: 3, identity: 2, unresolved: 1, unsupported: 0 };
 const worse = (a: Reason, b: Reason): Reason => (REASON_RANK[a] >= REASON_RANK[b] ? a : b);
 
 type Outcome<T> = { ok: true; value: T } | { ok: false; reason: Reason };
 
-export type HostKind = 'unit' | 'wrapper' | 'model' | 'group' | 'option' | 'loadout' | 'unitGroup' | 'unitOption';
+type HostKind = 'unit' | 'wrapper' | 'model' | 'group' | 'option' | 'loadout' | 'unitGroup' | 'unitOption';
 export interface HostRef {
   modelGroupId: string;
   kind: HostKind;

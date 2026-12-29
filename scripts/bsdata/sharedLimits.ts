@@ -13,7 +13,8 @@
  *  - a `max` on a group of model entries (a wrapper), scoped to its parent;
  *  - an `add error` over two entries of which the unit may hold one each: one of the two.
  * A limit that one option's `unitMax` or one model group's own bounds carry, or that the unit can
- * never pass, is not emitted. What is left out is counted per unit in `sharedSkipped`.
+ * never pass, is not emitted, nor one that another covers at every size. What is left out (a
+ * maximum, or one of its modifiers) is counted per unit in `sharedSkipped`.
  */
 
 import type {
@@ -42,7 +43,7 @@ import {
   unitContextOf,
   whenOf,
 } from './limits';
-import type { HostRef, LimitModelInput, UnitContext } from './limits';
+import type { CondTree, HostRef, LimitModelInput, UnitContext } from './limits';
 import type { UnitWargearBuild, WargearSource } from './wargear';
 
 /** A selection that counts against a constraint: an option's pick, or a model of a group. */
@@ -88,6 +89,11 @@ export interface SharedReadInput {
 const MAX_NAME = 100;
 
 const placeKey = (p: Place): string => p.modelGroupId + '|' + (p.optionId ?? '');
+
+const modelOf = (
+  models: readonly LimitModelInput[],
+  modelGroupId: string
+): LimitModelInput | undefined => models.find((m) => m.group.id === modelGroupId);
 
 const idsOf = (node: XmlNode): string[] =>
   [attr(node, 'id'), attr(node, 'targetId')].filter((v): v is string => v !== undefined);
@@ -145,7 +151,8 @@ const collectPlaces = (
     const add = (holder: XmlNode, constraint: XmlNode, extra: Partial<Found>): void => {
       const id = attr(constraint, 'id');
       const value = toNumber(attr(constraint, 'value'));
-      if (id === undefined || value === undefined || value < 0) return;
+      // A negative value is BSData's "no limit"; it is kept, for what a modifier sets on it.
+      if (id === undefined || value === undefined) return;
       if (attr(constraint, 'field') !== 'selections' || attr(constraint, 'type') !== 'max') return;
       // Keyed by node: BSData copies entries with their constraint ids, and each copy caps its own.
       const entry = found.get(constraint) ?? {
@@ -359,7 +366,8 @@ const collectPlaces = (
 const modifiersOfMax = (
   input: SharedReadInput,
   ctx: UnitContext,
-  max: Found
+  max: Found,
+  noted: (why: string) => void
 ): LimitModifier[] | string => {
   const host: HostRef = { modelGroupId: '', kind: 'unit' };
   const out: LimitModifier[] = [];
@@ -373,8 +381,11 @@ const modifiersOfMax = (
         mod.type === 'set'
           ? value === undefined || value < 0 || value > max.value
           : mod.type !== 'decrement' && (value ?? 1) > 0;
-      /** A modifier that can only tighten the limit is left out; one that may loosen it takes the limit with it. */
-      const left = (why: string): string | undefined => (raises ? why : undefined);
+      /** A modifier that can only tighten the limit is left out and counted; one that may loosen it takes the limit with it. */
+      const left = (why: string): string | undefined => {
+        if (!raises) noted('tightening modifier left out: ' + why);
+        return raises ? why : undefined;
+      };
       let failed: string | undefined;
       const planned: LimitModifier[] = [];
       const tree = conditionOf(mod);
@@ -382,6 +393,7 @@ const modifiersOfMax = (
       const when: LimitWhen | undefined = converted?.ok ? converted.value : undefined;
       if (converted !== undefined && !converted.ok) {
         // A detachment or army state is not read: the datasheet's own limit holds without it.
+        if (converted.reason === 'army') noted('modifier on an army condition left out');
         failed = converted.reason === 'army' ? undefined : left('condition not expressed');
         if (failed !== undefined) return failed;
         continue;
@@ -522,7 +534,7 @@ const reachOf = (input: SharedReadInput, places: { place: Place; copies: number 
   let total = 0;
   let per = 0;
   byModel.forEach((list, modelGroupId) => {
-    const model = input.models.find((m) => m.group.id === modelGroupId);
+    const model = modelOf(input.models, modelGroupId);
     const count =
       model === undefined
         ? 1
@@ -588,27 +600,149 @@ const countsOf = (places: { place: Place; copies: number }[]): LimitCount[] => {
   return counts;
 };
 
-/** The names a player reads on the unit's screen, within the public data's length. */
-const nameOf = (
+/** A group's name where it is a label, not an instruction ("Up to 2") or a size. */
+const labelOfGroup = (group: string | undefined): string | undefined => {
+  const label = group?.replace(/^\d+(\s*-\s*\d+)?\s+/, '');
+  return label && /^(?!up to\b)[A-Za-z0-9 '’-]+$/i.test(label) && label.length <= MAX_NAME
+    ? label
+    : undefined;
+};
+
+const joined = (names: string[]): string => Array.from(new Set(names)).join(' / ');
+
+/**
+ * What a limit's id is made of. Ids must not move when the naming rule does, so this stays apart
+ * from `nameOf`; `undefined` leaves the limit out.
+ */
+const idSeedOf = (
   input: SharedReadInput,
   places: { place: Place }[],
   group: string | undefined
 ): string | undefined => {
-  const join = (names: string[]): string => Array.from(new Set(names)).join(' / ');
-  const full = join(places.map((p) => p.place.label));
+  const full = joined(places.map((p) => p.place.label));
   if (full.length <= MAX_NAME) return full;
-  const types = join(
-    places.map(
-      (p) =>
-        input.models.find((m) => m.group.id === p.place.modelGroupId)?.group.typeName ??
-        p.place.label
+  const types = joined(
+    places.map((p) => modelOf(input.models, p.place.modelGroupId)?.group.typeName ?? p.place.label)
+  );
+  return labelOfGroup(group) ?? (types.length <= MAX_NAME ? types : undefined);
+};
+
+/** "X w/ a / b" for "X w/ a / X w/ b"; names without "w/" first, so none reads as a weapon. */
+const factored = (labels: string[]): string[] => {
+  const plain: string[] = [];
+  const heads = new Map<string, string[]>();
+  labels.forEach((label) => {
+    const hit = /^(.*?\bw\/)\s*(.+)$/i.exec(label);
+    if (hit === null) plain.push(label);
+    else heads.set(hit[1], [...(heads.get(hit[1]) ?? []), hit[2]]);
+  });
+  heads.forEach((tails, head) =>
+    tails.forEach((tail, i) => plain.push(i === 0 ? head + ' ' + tail : tail))
+  );
+  return plain;
+};
+
+/**
+ * The name a player reads in warnings and on blocked buttons: the counted picks and models, a
+ * slot's starting pick last. It never names a model type that has uncounted groups. A list too long
+ * gives way to the BSData group's label, then shares its "X w/" heads, then names the model types
+ * it counts whole, then ends in "and N more".
+ */
+const nameOf = (
+  input: SharedReadInput,
+  places: { place: Place }[],
+  group: string | undefined,
+  taken: ReadonlySet<string>
+): string | undefined => {
+  const counted = new Set(places.map((p) => p.place.modelGroupId));
+  const vague = (label: string): boolean =>
+    input.models.some((m) => m.group.typeName === label && !counted.has(m.group.id));
+  const starts = ({ modelGroupId, optionId }: Place): boolean => {
+    const build = modelOf(input.models, modelGroupId)?.build ?? input.unitBuild;
+    return (build?.groups ?? []).some((g) => g.defaultOptionIds?.includes(optionId ?? ''));
+  };
+  const labels = Array.from(
+    new Set(
+      [...places]
+        .sort((a, b) => Number(starts(a.place)) - Number(starts(b.place)))
+        .map((p) => p.place.label.replace(/\s+/g, ' ').trim())
     )
   );
-  // A group's name serves only where it is a label, not an instruction ("Up to 2") or a size.
-  const label = group?.replace(/^\d+(\s*-\s*\d+)?\s+/, '');
-  if (label && /^(?!up to\b)[A-Za-z0-9 '’-]+$/i.test(label) && label.length <= MAX_NAME)
-    return label;
-  return types.length <= MAX_NAME ? types : undefined;
+  const clear = !labels.some(vague);
+  const items = factored([...labels].sort((a, b) => Number(vague(a)) - Number(vague(b))));
+  const label = labelOfGroup(group);
+  const types = places.map((p) =>
+    p.place.optionId === undefined
+      ? modelOf(input.models, p.place.modelGroupId)?.group.typeName
+      : undefined
+  );
+  const whole = types.every((t): t is string => t !== undefined && !vague(t));
+  // A label that is a model type's name, or its plural, must count that type and nothing else.
+  const misleads = (name: string): boolean =>
+    [name, name.replace(/s$/, '')].some(
+      (n) =>
+        input.models.some((m) => m.group.typeName === n) &&
+        (vague(n) ||
+          Array.from(counted).some((id) => modelOf(input.models, id)?.group.typeName !== n))
+    );
+  const candidates = [
+    ...(clear ? [joined(labels)] : []),
+    ...(label === undefined || misleads(label) ? [] : [label]),
+    ...(clear ? [joined(items)] : []),
+    ...(whole ? [joined(types as string[])] : []),
+  ];
+  for (let shown = items.length - 1; shown > 0; shown -= 1) {
+    const list = items.slice(0, shown);
+    if (!list.some(vague))
+      candidates.push(joined(list) + ' and ' + String(items.length - shown) + ' more');
+  }
+  return candidates.find((name) => name.length <= MAX_NAME && !taken.has(name));
+};
+
+/** A limit as read, before the covered ones go and the rest are named. */
+interface Candidate {
+  id: string;
+  places: { place: Place; copies: number }[];
+  max: number;
+  modifiers: LimitModifier[];
+  group: string | undefined;
+  form: string;
+  min?: number;
+}
+
+/** The lowest and the highest a candidate's maximum can stand at (bounds). */
+const span = ({ max, modifiers }: Candidate): { low: number; high: number } => ({
+  low: modifiers.some((m) => (m.op === 'set' ? m.value < max : m.value < 0)) ? 0 : max,
+  high: potential(max, modifiers, 'max'),
+});
+
+/** Whether `wide` alone already refuses everything `narrow` does, in every state. */
+const covers = (wide: Candidate, narrow: Candidate): boolean => {
+  const held = new Map(wide.places.map((p) => [placeKey(p.place), p.copies]));
+  return (
+    narrow.min === undefined &&
+    narrow.places.every((p) => (held.get(placeKey(p.place)) ?? 0) >= p.copies) &&
+    (span(wide).high <= span(narrow).low ||
+      (wide.max <= narrow.max &&
+        JSON.stringify(wide.modifiers) === JSON.stringify(narrow.modifiers)))
+  );
+};
+
+/**
+ * The form an `add error` that is no "cannot have both" is counted under. One that asks about the
+ * force or the roster (Boarding Actions, Warlord) rules on an army, not on a unit's wargear, so it
+ * is no loss here. A "per N models" message is a cap the limit modifiers read, or count. The rest
+ * is a loss: a rule over one unit's picks that nothing reads.
+ */
+const errorForm = (tree: CondTree | undefined, message: string): string => {
+  const army = (t: CondTree): boolean =>
+    'test' in t
+      ? ['force', 'roster'].includes(attr(t.test, 'scope') ?? '')
+      : ('all' in t ? t.all : t.any).some(army);
+  if (tree !== undefined && army(tree)) return 'add error on the army, not a unit limit';
+  return /per\s+\d+\s+models?/i.test(message)
+    ? 'add error with a per-N-models message, left to the limit modifiers'
+    : 'add error over the unit not read';
 };
 
 /** Every shared limit of a unit. Call after `attachLimits` and once the types are assigned. */
@@ -626,9 +760,10 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
   const groups: ModelGroup[] = models.map((m) => m.group);
   const oneModel = groups.length === 1 && groups[0].maxQuantity === 1;
 
-  const out: SharedLimit[] = [];
+  let kept: Candidate[] = [];
   const seen = new Set<string>();
   const ids = new Set<string>();
+  const unnamed = 'no name within ' + MAX_NAME + ' characters';
   const emit = (
     places: { place: Place; copies: number }[],
     max: number,
@@ -637,7 +772,6 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     form: string,
     min?: number
   ): void => {
-    const count = countsOf(places);
     const key = JSON.stringify([
       places.map((p) => placeKey(p.place) + 'x' + p.copies).sort(),
       max,
@@ -645,20 +779,10 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     ]);
     if (seen.has(key)) return;
     seen.add(key);
-    const name = nameOf(input, places, group);
-    if (name === undefined) return skip('no name within ' + MAX_NAME + ' characters');
-    out.push({
-      id: uniqueId(slug(name).slice(0, 60), ids),
-      name,
-      count,
-      ...(min === undefined ? {} : { min }),
-      max,
-      ...(modifiers.length > 0 ? { limitModifiers: modifiers } : {}),
-    });
-    diagnostics.sharedCarried.set(
-      form,
-      (diagnostics.sharedCarried.get(form) ?? new Set<string>()).add(unitKey)
-    );
+    const seed = idSeedOf(input, places, group);
+    if (seed === undefined) return skip(unnamed);
+    const id = uniqueId(slug(seed).slice(0, 60), ids);
+    kept.push({ id, places, max, modifiers, group, form, min });
   };
 
   for (const max of Array.from(found.values())) {
@@ -704,7 +828,14 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       places = places.filter((p) => under.some((m) => m.group.id === p.place.modelGroupId));
       if (places.length === 0) continue;
     }
-    let modifiers = modifiersOfMax(input, ctx, max);
+    if (max.value < 0) {
+      const set = Array.from(max.holders)
+        .flatMap(rawModifiersOf)
+        .some((mod) => mod.field === max.id);
+      if (set) skip(form + ': no base, a modifier sets one');
+      continue;
+    }
+    let modifiers = modifiersOfMax(input, ctx, max, (why) => skip(form + ': ' + why));
     let value = max.value;
     // A cap on models that rises with other models is the squad's composition, which the point
     // tiers carry; where BSData's is tighter than print, print holds.
@@ -732,12 +863,12 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     if (optionIds.size === 1 && places.every((p) => p.copies === 1)) {
       const [optionId] = Array.from(optionIds);
       const carriesIt = ({ place }: { place: Place }): boolean => {
-        const model = models.find((m) => m.group.id === place.modelGroupId);
+        const model = modelOf(models, place.modelGroupId);
         const options = model === undefined ? input.unitBuild?.options : model.build.options;
         return options?.find((o) => o.id === optionId)?.unitMax !== undefined;
       };
       if (optionId !== undefined && places.every(carriesIt)) continue;
-      const model = models.find((m) => m.group.id === places[0].place.modelGroupId);
+      const model = modelOf(models, places[0].place.modelGroupId);
       if (
         optionId === undefined &&
         places.length === 1 &&
@@ -765,7 +896,9 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
         Array.from(m.holders).some((h) => idsOf(h).includes(id))
     );
   const excluded = new Set<XmlNode>();
-  found.forEach((max) => max.holders.forEach((h) => excluded.add(h)));
+  found.forEach((max) => {
+    if (max.value >= 0) max.holders.forEach((h) => excluded.add(h));
+  });
   excluded.forEach((holder) =>
     rawModifiersOf(holder)
       .filter((mod) => mod.field === 'error' && mod.type === 'add')
@@ -780,6 +913,7 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
         };
         if (tree !== undefined) flat(tree);
         const both = tests.map((t) => attr(t, 'childId') ?? '');
+        // Limit modifiers (`limits.ts`) read the "Max N per M models" messages among these.
         if (
           !plain ||
           tests.length !== 2 ||
@@ -792,7 +926,7 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
           ) ||
           !both.every(holdsOne)
         ) {
-          return;
+          return skip(errorForm(tree, attr(mod.node, 'value') ?? ''));
         }
         const places = both.flatMap((id) =>
           Array.from(byTarget.get(id)?.values() ?? []).map((p) => ({ place: p.place, copies: 1 }))
@@ -801,5 +935,29 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
           emit(places, 1, [], undefined, 'two entries that exclude each other');
       })
   );
+
+  kept.forEach((narrow) => {
+    if (kept.some((wide) => wide !== narrow && covers(wide, narrow)))
+      kept = kept.filter((c) => c !== narrow);
+  });
+  const out: SharedLimit[] = [];
+  const names = new Set<string>();
+  kept.forEach(({ id, places, max, modifiers, group, form, min }) => {
+    const name = nameOf(input, places, group, names);
+    if (name === undefined) return skip(unnamed);
+    names.add(name);
+    out.push({
+      id,
+      name,
+      count: countsOf(places),
+      ...(min === undefined ? {} : { min }),
+      max,
+      ...(modifiers.length > 0 ? { limitModifiers: modifiers } : {}),
+    });
+    diagnostics.sharedCarried.set(
+      form,
+      (diagnostics.sharedCarried.get(form) ?? new Set<string>()).add(unitKey)
+    );
+  });
   return out;
 };

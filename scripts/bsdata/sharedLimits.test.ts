@@ -70,6 +70,8 @@ interface Fixture {
   node: string;
   max?: number;
   wrapperPath?: string[];
+  name?: string;
+  typeName?: string;
 }
 
 /** A datasheet "abc-unit" holding `body`, with `shared` entries beside it. */
@@ -89,7 +91,8 @@ const run = (
     const build = buildWargear(index, node, diagnostics, m.id, 'abc-unit');
     const built: ModelGroup = {
       id: m.id,
-      name: m.id,
+      name: m.name ?? m.id,
+      ...(m.typeName === undefined ? {} : { typeName: m.typeName }),
       category: 'follower',
       stats: {
         movement: 6,
@@ -360,5 +363,121 @@ describe('readSharedLimits', () => {
       [{ id: 'leader', node: 'leader', max: 9 }]
     );
     expect(limits).toEqual([]);
+  });
+});
+
+describe('readSharedLimits: names', () => {
+  /** A pool of at most 2 over `counted`, beside `others`, its BSData group called `called`. */
+  const named = (counted: string[], others: string[] = [], called = 'Up to 2'): string[] => {
+    const all = [...counted, ...others];
+    const inPool = counted.map((_, i) => model(`abc-${i}`, 'M', '')).join('');
+    const outside = others.map((_, i) => model(`abc-${counted.length + i}`, 'M', '')).join('');
+    const body =
+      groups(
+        `<selectionEntryGroup id="abc-pool" name="${called}">${cons(max('p', 2, 'parent'))}<selectionEntries>${inPool}</selectionEntries></selectionEntryGroup>`
+      ) + `<selectionEntries>${outside}</selectionEntries>`;
+    const fixtures: Fixture[] = all.map((name, i) => ({
+      id: `m${i}`,
+      node: `abc-${i}`,
+      name,
+      typeName: name.split(' w/ ')[0],
+      max: 3,
+      wrapperPath: i < counted.length ? ['abc-pool'] : [],
+    }));
+    return run(body, '', fixtures).limits.map((l) => l.name);
+  };
+  const troopers = (...weapons: string[]): string[] => weapons.map((w) => `Storm Trooper w/ ${w}`);
+
+  it('says the shared head of a long list once, and never names the uncounted type', () => {
+    const special = troopers('Flamer', 'Plasma gun', 'Hot-shot volley gun', 'Meltagun', 'Launcher');
+    expect(named(special, ['Storm Trooper'])).toEqual([
+      'Storm Trooper w/ Flamer / Plasma gun / Hot-shot volley gun / Meltagun / Launcher',
+    ]);
+  });
+
+  it('cuts a list still too long, rather than call it by the model type', () => {
+    const many = troopers(
+      'Flamer of the first pattern',
+      'Plasma gun of the second pattern',
+      'Meltagun of the third pattern',
+      'Grenade launcher',
+      'Vox-caster'
+    );
+    expect(named(many, ['Storm Trooper'])).toEqual([
+      'Storm Trooper w/ Flamer of the first pattern / Plasma gun of the second pattern and 3 more',
+    ]);
+    expect(named(many, ['Storm Trooper'], 'Special Weapons')).toEqual(['Special Weapons']);
+    // A type's name as the group's label must not count another type beside it.
+    expect(named([...many, 'Captain'], [], 'Storm Troopers')).toEqual(['Storm Trooper / Captain']);
+  });
+
+  it('uses the group label where a listed name is also that of an uncounted model type', () => {
+    expect(
+      named(
+        ['Storm Trooper w/ Flamer', 'Storm Trooper'],
+        ['Storm Trooper w/ Vox'],
+        'Special Weapon'
+      )
+    ).toEqual(['Special Weapon']);
+  });
+
+  it("lists a slot's starting pick last", () => {
+    const body = `<selectionEntries>${model(
+      'leader',
+      'Leader',
+      groups(
+        `<selectionEntryGroup id="pick" name="Arm" defaultSelectionEntryId="l1">${cons(one('gp') + max('c', 2))}${links(link('l1', 'Sword', 'sword'), link('l2', 'Axe', 'axe'), link('l3', 'Gun', 'gun'))}</selectionEntryGroup>`
+      )
+    )}</selectionEntries>`;
+    const weapons = ['sword', 'axe', 'gun'].map((id) => weapon(id, id)).join('');
+    const { limits } = run(body, weapons, [{ id: 'leader', node: 'leader', max: 9 }]);
+    expect(limits.map((l) => l.name)).toEqual(['Axe / Gun / Sword']);
+    expect(limits[0].id).toBe('sword-axe-gun');
+  });
+});
+
+describe('readSharedLimits: covered and left out', () => {
+  const pool = (own: number, poolMods = ''): string[] => {
+    const body = groups(
+      `<selectionEntryGroup id="abc-pool" name="Specials">${cons(max('p', 2, 'parent'))}${poolMods}<selectionEntries>${model('abc-a', 'Flamer', cons(max('m', own)))}${model('abc-b', 'Melta', '')}</selectionEntries></selectionEntryGroup>`
+    );
+    return run(body, '', [
+      { id: 'flamer', node: 'abc-a', max: 5, wrapperPath: ['abc-pool'] },
+      { id: 'melta', node: 'abc-b', max: 5, wrapperPath: ['abc-pool'] },
+    ]).limits.map((l) => l.name);
+  };
+
+  it('drops a limit another covers at every size, and keeps a stricter one', () => {
+    expect(pool(2)).toEqual(['flamer / melta']);
+    expect(pool(1)).toEqual(['flamer / melta', 'flamer']);
+    const rises = mods(mod('set', 'p', 3, when(atLeast('model', 5))));
+    expect(pool(2, rises)).toEqual(['flamer / melta', 'flamer']);
+  });
+
+  const forms = (cap: number, modifiers: string): string[] => {
+    const [body, shared] = launcherUnit(
+      weapon('launcher', 'Launcher', cons(max('c', cap)) + modifiers)
+    );
+    return Array.from(run(body, shared, squad).diagnostics.sharedSkipped.keys());
+  };
+
+  it('counts the modifiers and maxima it does not read', () => {
+    const army = mods(mod('set', 'c', 1, when(atLeast('abc-det', 1, 'roster'))));
+    expect(forms(2, army)).toEqual(['unit-wide maximum: modifier on an army condition left out']);
+    const tighter = mods(mod('set', 'c', 1, when(atLeast('abc-nothing', 1))));
+    expect(forms(2, tighter)).toEqual([
+      'unit-wide maximum: tightening modifier left out: condition not expressed',
+    ]);
+    expect(forms(-1, mods(mod('set', 'c', 1)))).toEqual([
+      'unit-wide maximum: no base, a modifier sets one',
+    ]);
+    const error = mods(mod('add', 'error', 'too many', when(atLeast('launcher', 3))));
+    expect(forms(2, error)).toEqual(['add error over the unit not read']);
+    const perN = mods(mod('add', 'error', 'Max 1 per 5 models', when(atLeast('launcher', 2))));
+    expect(forms(2, perN)).toEqual([
+      'add error with a per-N-models message, left to the limit modifiers',
+    ]);
+    const roster = mods(mod('add', 'error', 'x', when(atLeast('abc-det', 1, 'force'))));
+    expect(forms(2, roster)).toEqual(['add error on the army, not a unit limit']);
   });
 });
