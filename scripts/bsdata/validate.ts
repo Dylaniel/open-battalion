@@ -254,6 +254,18 @@ const modelLimitAt = (
 
 const countsModelsOnly = (shared: SharedLimit): boolean => shared.count.every((c) => c.kind === 'models');
 
+/**
+ * Whether a tier or a mix of models says all `modelLimitAt` reads: the limit counts models, and no
+ * modifier depends on a picked option, which would be judged here as if nothing were picked.
+ */
+const readsModelsOnly = (shared: SharedLimit): boolean =>
+  countsModelsOnly(shared) &&
+  (shared.limitModifiers ?? []).every(
+    (m) =>
+      (m.when === undefined || countsIn(m.when).every((c) => c.kind === 'models')) &&
+      (m.perCount === undefined || m.perCount.kind === 'models')
+  );
+
 const checkSharedLimits = (unit: Unit, where: string, errors: string[]): void => {
   const seen = new Set<string>();
   for (const shared of unit.sharedLimits ?? []) {
@@ -268,6 +280,9 @@ const checkSharedLimits = (unit: Unit, where: string, errors: string[]): void =>
     );
     for (const unknown of counts.flatMap((c) => unknownIn(unit, c))) {
       errors.push(at + ' names an unknown ' + unknown);
+    }
+    if (countsModelsOnly(shared) && !readsModelsOnly(shared)) {
+      console.warn(where + 'sharedLimit ' + shared.id + ' not checked against sizes: it depends on picks');
     }
   }
 };
@@ -321,7 +336,7 @@ const checkPricedMixes = (unit: Unit, where: string, errors: string[]): void => 
   const keyOf = (composition: Record<string, number>): string =>
     groups.map((g) => composition[g.id] ?? 0).join(',');
   const priced = new Set(tiers.map((tier) => keyOf(tier.composition)));
-  const shared = (unit.sharedLimits ?? []).filter(countsModelsOnly);
+  const shared = (unit.sharedLimits ?? []).filter(readsModelsOnly);
   const legal = (composition: Record<string, number>): boolean =>
     groups.every((g) => {
       const { min, max } = modelBoundsAt(g, composition);
@@ -413,7 +428,7 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
           errors.push(where + 'pointTier references unknown group ' + compKeys[k]);
         }
       }
-      for (const shared of (unit.sharedLimits ?? []).filter(countsModelsOnly)) {
+      for (const shared of (unit.sharedLimits ?? []).filter(readsModelsOnly)) {
         const { count, max } = modelLimitAt(unit, shared, composition);
         if (max !== null && count > max) {
           errors.push(

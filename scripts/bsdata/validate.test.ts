@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { Unit } from '../../src/types/army';
 import { itemKeyOf } from '../../src/utils/itemPrice';
@@ -507,6 +507,36 @@ describe('validateUnit: shared limits and priced mixes (task 21.11)', () => {
       },
     ];
     expect(shared(errorsOf(unit))).toEqual([]);
+  });
+
+  it('announces a limit of models that depends on picks, and does not judge it', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const unit = priced();
+    unit.sharedLimits = [
+      {
+        id: 'm',
+        name: 'T',
+        count: [{ kind: 'models', modelGroupIds: ['trooper', 'other'] }],
+        max: 1,
+        limitModifiers: [
+          {
+            field: 'max',
+            op: 'set',
+            value: 2,
+            when: {
+              count: { kind: 'option', refs: [{ modelGroupId: 'trooper', optionId: 'none' }] },
+              op: 'atLeast',
+              value: 1,
+            },
+          },
+        ],
+      },
+    ];
+    expect(shared(errorsOf(unit)).filter((e) => e.includes('breaks sharedLimit'))).toEqual([]);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('sharedLimit m not checked against sizes: it depends on picks')
+    );
+    warn.mockRestore();
   });
 
   it('reports a unit with too many mixes to try', () => {
