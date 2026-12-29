@@ -58,6 +58,23 @@ describe('getUnitCopyKey', () => {
   });
 });
 
+describe('countUnitCopies', () => {
+  it('reads the listed names once per CopyLimits, not on every count', () => {
+    let reads = 0;
+    const limits = {
+      ...TENTH_COPY_LIMITS,
+      get uniqueNames() {
+        reads += 1;
+        return TENTH_COPY_LIMITS.uniqueNames;
+      },
+    };
+
+    countUnitCopies(army({}), limits);
+    countUnitCopies(army({}), limits);
+    expect(reads).toBe(1);
+  });
+});
+
 describe('getCopyGrowthError', () => {
   it('refuses the 4th ordinary, 7th Battleline or Transport and 2nd unique unit', () => {
     expect(refusal(copies('Hellblaster Squad', 2), unit('Hellblaster Squad'))).toBeNull();

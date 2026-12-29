@@ -22,11 +22,39 @@ const normalizeName = (name: string): string =>
     .replace(/\s*\[Legends\]$/i, '')
     .toLowerCase();
 
+interface CopyLookup {
+  /** A name in a `sameNames` group to the key its group counts under. */
+  groupKeys: ReadonlyMap<string, string>;
+  uniqueKeys: ReadonlySet<string>;
+}
+
+// The warnings count on every drawing of the army screen, and normalising every listed name each
+// time costs milliseconds.
+const lookups = new WeakMap<CopyLimits, CopyLookup>();
+
+const getLookup = (limits: CopyLimits): CopyLookup => {
+  const built = lookups.get(limits);
+  if (built !== undefined) return built;
+
+  const groupKeys = new Map<string, string>();
+  for (const names of limits.sameNames) {
+    for (const name of names) groupKeys.set(normalizeName(name), normalizeName(names[0]));
+  }
+  const uniqueKeys = new Set(
+    limits.uniqueNames.map((name) => {
+      const own = normalizeName(name);
+      return groupKeys.get(own) ?? own;
+    })
+  );
+  const lookup = { groupKeys, uniqueKeys };
+  lookups.set(limits, lookup);
+  return lookup;
+};
+
 /** What units of one datasheet have in common. `[Crucible]` stays part of a name. */
 export const getUnitCopyKey = (name: string, limits: CopyLimits): string => {
   const own = normalizeName(name);
-  const group = limits.sameNames.find((names) => names.some((n) => normalizeName(n) === own));
-  return group === undefined ? own : normalizeName(group[0]);
+  return getLookup(limits).groupKeys.get(own) ?? own;
 };
 
 const isBattlelineOrTransport = (category: UnitCategory, unit: Unit): boolean =>
@@ -52,7 +80,7 @@ const getWarlordBattlelineKeys = (army: Army, limits: CopyLimits): Set<string> =
 
 /** Every datasheet in `army`, stubs included, with its count and its limit, by copy key. */
 export const countUnitCopies = (army: Army, limits: CopyLimits): Map<string, UnitCopyCount> => {
-  const uniqueKeys = new Set(limits.uniqueNames.map((name) => getUnitCopyKey(name, limits)));
+  const { uniqueKeys } = getLookup(limits);
   const warlordBattleline = getWarlordBattlelineKeys(army, limits);
   const counts = new Map<string, UnitCopyCount>();
 
