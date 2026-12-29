@@ -24,10 +24,11 @@ State on 2026-12-29: **Batch 18 is paused cleanly mid-`21.83`** (Gemini quota 9%
 **Order of work**
 
 1. **Batch 18 (running):** `21.10`, then `21.80`, `21.30`, `21.40`, `21.90`. Since Batch 23 the app reads only `src/data/public/`, so a data change shows in the app, its tests and browser QA only after `export:public-data --source <data worktree>` on the task branch; the exported files are committed there and go through its review. Plan: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md). Read its section "Code this batch makes obsolete" first.
-2. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
-3. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
+2. **Batch 24:** [private task list](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/tasks.md) (`tasks/tasks.md` in the data repo).
+3. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
+4. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
 
-The order of 1 to 2 is the owner's (2026-12-22, 23 and 24); **Batch 23** (`25.00`–`25.50`) is done and archived: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md). **Batch 21** is done and archived: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
+The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`25.00`–`25.50`) is done and archived: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md). **Batch 21** is done and archived: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
 
 **Where things are** (live branches and free/dirty state: run `node .claude/skills/orchestrator-merge/scripts/of-git.mjs status` and, in the data repo, `git worktree list`; static link notes below, folders in `C:/Users/xboxl/projects/warhammerProject/`):
 
@@ -71,6 +72,14 @@ The other tasks of this batch, and what applies to all of them: [`batch-18-10th-
 ---
 
 **Batch 18 (end)**
+
+## Batch 24
+
+[Private task list](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/tasks.md).
+
+---
+
+**Batch 24 (end)**
 
 ## Batch 14 — reports and the fix pass
 
