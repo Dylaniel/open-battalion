@@ -15963,18 +15963,6 @@
         "ballisticSkill": 3
       },
       {
-        "id": "boltgun",
-        "name": "Boltgun",
-        "type": "Assault",
-        "range": 24,
-        "attacks": 2,
-        "strength": 4,
-        "armourPenetration": 0,
-        "damage": 1,
-        "abilities": [],
-        "ballisticSkill": 3
-      },
-      {
         "id": "combi-weapon",
         "name": "Combi-weapon",
         "type": "Rapid Fire",
@@ -16125,7 +16113,8 @@
               "ranged-weapons-storm-bolter"
             ],
             "name": "Boltgun",
-            "groupId": "ranged-weapons"
+            "groupId": "ranged-weapons",
+            "max": 0
           },
           {
             "id": "ranged-weapons-combi-weapon",

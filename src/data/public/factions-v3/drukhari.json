@@ -2221,6 +2221,18 @@
         "ballisticSkill": 3
       },
       {
+        "id": "scatter-laser",
+        "name": "Scatter Laser",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
         "id": "void-sabre",
         "name": "Void sabre",
         "type": "Melee",
@@ -2284,9 +2296,23 @@
         "maxQuantity": 1,
         "availableOptions": [
           {
+            "id": "replace-twin-shuriken-catapult-scatter-laser",
+            "description": "Replace twin shuriken catapult: Scatter laser",
+            "exclusiveWith": [
+              "replace-twin-shuriken-catapult-twin-shuriken-catapult",
+              "replace-twin-shuriken-catapult-shuriken-cannon",
+              "replace-twin-shuriken-catapult-dark-lance",
+              "replace-twin-shuriken-catapult-dissonance-cannon",
+              "replace-twin-shuriken-catapult-splinter-cannon"
+            ],
+            "name": "Scatter laser",
+            "groupId": "replace-twin-shuriken-catapult"
+          },
+          {
             "id": "replace-twin-shuriken-catapult-twin-shuriken-catapult",
             "description": "Replace twin shuriken catapult: Twin shuriken catapult",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dark-lance",
               "replace-twin-shuriken-catapult-dissonance-cannon",
@@ -2299,6 +2325,7 @@
             "id": "replace-twin-shuriken-catapult-shuriken-cannon",
             "description": "Replace twin shuriken catapult: Shuriken cannon",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-dark-lance",
               "replace-twin-shuriken-catapult-dissonance-cannon",
@@ -2311,6 +2338,7 @@
             "id": "replace-twin-shuriken-catapult-dark-lance",
             "description": "Replace twin shuriken catapult: Dark lance",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dissonance-cannon",
@@ -2323,6 +2351,7 @@
             "id": "replace-twin-shuriken-catapult-dissonance-cannon",
             "description": "Replace twin shuriken catapult: Dissonance cannon",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dark-lance",
@@ -2335,6 +2364,7 @@
             "id": "replace-twin-shuriken-catapult-splinter-cannon",
             "description": "Replace twin shuriken catapult: Splinter cannon",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dark-lance",
@@ -2412,9 +2442,23 @@
         "maxQuantity": 6,
         "availableOptions": [
           {
+            "id": "replace-twin-shuriken-catapult-scatter-laser",
+            "description": "Replace twin shuriken catapult: Scatter laser",
+            "exclusiveWith": [
+              "replace-twin-shuriken-catapult-twin-shuriken-catapult",
+              "replace-twin-shuriken-catapult-shuriken-cannon",
+              "replace-twin-shuriken-catapult-dark-lance",
+              "replace-twin-shuriken-catapult-dissonance-cannon",
+              "replace-twin-shuriken-catapult-splinter-cannon"
+            ],
+            "name": "Scatter laser",
+            "groupId": "replace-twin-shuriken-catapult"
+          },
+          {
             "id": "replace-twin-shuriken-catapult-twin-shuriken-catapult",
             "description": "Replace twin shuriken catapult: Twin shuriken catapult",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dark-lance",
               "replace-twin-shuriken-catapult-dissonance-cannon",
@@ -2427,6 +2471,7 @@
             "id": "replace-twin-shuriken-catapult-shuriken-cannon",
             "description": "Replace twin shuriken catapult: Shuriken cannon",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-dark-lance",
               "replace-twin-shuriken-catapult-dissonance-cannon",
@@ -2439,6 +2484,7 @@
             "id": "replace-twin-shuriken-catapult-dark-lance",
             "description": "Replace twin shuriken catapult: Dark lance",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dissonance-cannon",
@@ -2451,6 +2497,7 @@
             "id": "replace-twin-shuriken-catapult-dissonance-cannon",
             "description": "Replace twin shuriken catapult: Dissonance cannon",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dark-lance",
@@ -2463,6 +2510,7 @@
             "id": "replace-twin-shuriken-catapult-splinter-cannon",
             "description": "Replace twin shuriken catapult: Splinter cannon",
             "exclusiveWith": [
+              "replace-twin-shuriken-catapult-scatter-laser",
               "replace-twin-shuriken-catapult-twin-shuriken-catapult",
               "replace-twin-shuriken-catapult-shuriken-cannon",
               "replace-twin-shuriken-catapult-dark-lance",

@@ -6862,6 +6862,18 @@
         ]
       },
       {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
         "id": "plasma-gun-standard",
         "name": "➤ Plasma gun - standard",
         "type": "Rapid Fire",
@@ -7295,35 +7307,35 @@
         "availableOptions": [
           {
             "id": "weapon-option-flamer",
-            "description": "Weapon Option: Flamer",
+            "description": "Weapon Option: Flamer & close combat weapon",
             "exclusiveWith": [
               "weapon-option-plasma-gun",
               "weapon-option-meltagun",
               "weapon-option-plasma-pistol-astartes-chainsword"
             ],
-            "name": "Flamer",
+            "name": "Flamer & close combat weapon",
             "groupId": "weapon-option"
           },
           {
             "id": "weapon-option-plasma-gun",
-            "description": "Weapon Option: Plasma gun",
+            "description": "Weapon Option: Plasma gun & close combat weapon",
             "exclusiveWith": [
               "weapon-option-flamer",
               "weapon-option-meltagun",
               "weapon-option-plasma-pistol-astartes-chainsword"
             ],
-            "name": "Plasma gun",
+            "name": "Plasma gun & close combat weapon",
             "groupId": "weapon-option"
           },
           {
             "id": "weapon-option-meltagun",
-            "description": "Weapon Option: Meltagun",
+            "description": "Weapon Option: Meltagun & close combat weapon",
             "exclusiveWith": [
               "weapon-option-flamer",
               "weapon-option-plasma-gun",
               "weapon-option-plasma-pistol-astartes-chainsword"
             ],
-            "name": "Meltagun",
+            "name": "Meltagun & close combat weapon",
             "groupId": "weapon-option"
           },
           {
@@ -7632,6 +7644,18 @@
           "Ignores Cover",
           "Torrent"
         ]
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
       },
       {
         "id": "plasma-gun-standard",
@@ -8050,35 +8074,35 @@
         "availableOptions": [
           {
             "id": "weapon-option-flamer",
-            "description": "Weapon Option: Flamer",
+            "description": "Weapon Option: Flamer & close combat weapon",
             "exclusiveWith": [
               "weapon-option-plasma-gun",
               "weapon-option-meltagun",
               "weapon-option-plasma-pistol-astartes-chainsword"
             ],
-            "name": "Flamer",
+            "name": "Flamer & close combat weapon",
             "groupId": "weapon-option"
           },
           {
             "id": "weapon-option-plasma-gun",
-            "description": "Weapon Option: Plasma gun",
+            "description": "Weapon Option: Plasma gun & close combat weapon",
             "exclusiveWith": [
               "weapon-option-flamer",
               "weapon-option-meltagun",
               "weapon-option-plasma-pistol-astartes-chainsword"
             ],
-            "name": "Plasma gun",
+            "name": "Plasma gun & close combat weapon",
             "groupId": "weapon-option"
           },
           {
             "id": "weapon-option-meltagun",
-            "description": "Weapon Option: Meltagun",
+            "description": "Weapon Option: Meltagun & close combat weapon",
             "exclusiveWith": [
               "weapon-option-flamer",
               "weapon-option-plasma-gun",
               "weapon-option-plasma-pistol-astartes-chainsword"
             ],
-            "name": "Meltagun",
+            "name": "Meltagun & close combat weapon",
             "groupId": "weapon-option"
           },
           {
@@ -38677,64 +38701,6 @@
         "ballisticSkill": 3
       },
       {
-        "id": "heavy-bolter",
-        "name": "Heavy bolter",
-        "type": "Assault",
-        "range": 36,
-        "attacks": 3,
-        "strength": 5,
-        "armourPenetration": -1,
-        "damage": 2,
-        "abilities": [
-          "Sustained Hits 1"
-        ],
-        "ballisticSkill": 3
-      },
-      {
-        "id": "twin-heavy-bolter",
-        "name": "Twin heavy bolter",
-        "type": "Assault",
-        "range": 36,
-        "attacks": 3,
-        "strength": 5,
-        "armourPenetration": -1,
-        "damage": 2,
-        "abilities": [
-          "Sustained Hits 1",
-          "Twin-linked"
-        ],
-        "ballisticSkill": 3
-      },
-      {
-        "id": "multi-melta",
-        "name": "Multi-melta",
-        "type": "Assault",
-        "range": 18,
-        "attacks": 2,
-        "strength": 9,
-        "armourPenetration": -4,
-        "damage": "D6",
-        "abilities": [
-          "Melta 2"
-        ],
-        "ballisticSkill": 3
-      },
-      {
-        "id": "twin-heavy-flamer",
-        "name": "Twin heavy flamer",
-        "type": "Assault",
-        "range": 12,
-        "attacks": "D6",
-        "strength": 5,
-        "armourPenetration": -1,
-        "damage": 1,
-        "abilities": [
-          "Ignores Cover",
-          "Torrent",
-          "Twin-linked"
-        ]
-      },
-      {
         "id": "twin-volkite-culverin",
         "name": "Twin volkite culverin",
         "type": "Assault",
@@ -38852,7 +38818,8 @@
               "additional-weapon-twin-heavy-flamer"
             ],
             "name": "Heavy bolter",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "additional-weapon-twin-heavy-bolter",
@@ -38863,7 +38830,8 @@
               "additional-weapon-twin-heavy-flamer"
             ],
             "name": "Twin heavy bolter",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "additional-weapon-multi-melta",
@@ -38874,7 +38842,8 @@
               "additional-weapon-twin-heavy-flamer"
             ],
             "name": "Multi-melta",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "additional-weapon-twin-heavy-flamer",
@@ -38885,7 +38854,8 @@
               "additional-weapon-multi-melta"
             ],
             "name": "Twin heavy flamer",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "sponsons-two-twin-volkite-culverins",
@@ -63052,6 +63022,18 @@
           "Twin-linked"
         ],
         "ballisticSkill": 3
+      },
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 6
       }
     ],
     "abilities": [
@@ -63095,6 +63077,7 @@
           }
         ],
         "equippedWargear": [
+          "armoured-hull",
           "twin-heavy-bolter"
         ],
         "wargearGroups": [
@@ -63112,6 +63095,7 @@
           }
         ],
         "wargearNames": {
+          "armoured-hull": "Armoured hull",
           "twin-heavy-bolter": "Twin heavy bolter"
         },
         "typeId": "tarantula-sentry-battery-legends",
@@ -66128,8 +66112,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "storm-bolter",
-        "name": "Storm bolter",
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
         "type": "Rapid Fire",
         "range": 24,
         "attacks": 2,
@@ -66197,12 +66181,12 @@
         "availableOptions": [
           {
             "id": "weapons-two-storm-bolters",
-            "description": "Weapons: Two storm bolters",
+            "description": "Weapons: Two combi-bolters",
             "exclusiveWith": [
               "weapons-two-heavy-flamers",
               "weapons-two-twin-volkite-chargers"
             ],
-            "name": "Two storm bolters",
+            "name": "Two combi-bolters",
             "groupId": "weapons"
           },
           {
@@ -66248,7 +66232,7 @@
         "wargearNames": {
           "termite-drill": "Termite drill",
           "terrax-melta-cutter": "Terrax melta cutter",
-          "two-storm-bolters": "Two storm bolters"
+          "two-storm-bolters": "Two combi-bolters"
         },
         "typeId": "terrax-pattern-termite-legends",
         "typeName": "Terrax-pattern Termite [Legends]"
@@ -67135,18 +67119,6 @@
           "Pistol"
         ],
         "ballisticSkill": 3
-      },
-      {
-        "id": "vanguard-veteran-weapon",
-        "name": "Vanguard Veteran Weapon",
-        "type": "Melee",
-        "range": "Melee",
-        "attacks": 4,
-        "strength": 5,
-        "armourPenetration": -1,
-        "damage": 1,
-        "abilities": [],
-        "weaponSkill": 3
       }
     ],
     "abilities": [
@@ -67371,7 +67343,7 @@
           }
         ],
         "equippedWargear": [
-          "vanguard-veteran-weapon",
+          "heirloom-weapon",
           "bolt-pistol"
         ],
         "wargearGroups": [
@@ -67389,7 +67361,7 @@
           }
         ],
         "wargearNames": {
-          "vanguard-veteran-weapon": "Vanguard Veteran Weapon",
+          "heirloom-weapon": "Heirloom Weapon",
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "vanguard-veteran-sergeant",
@@ -68791,18 +68763,6 @@
         "ballisticSkill": 3
       },
       {
-        "id": "close-combat-weapon",
-        "name": "Close combat weapon",
-        "type": "Melee",
-        "range": "Melee",
-        "attacks": 5,
-        "strength": 6,
-        "armourPenetration": 0,
-        "damage": 1,
-        "abilities": [],
-        "weaponSkill": 3
-      },
-      {
         "id": "twin-autocannon",
         "name": "Twin autocannon",
         "type": "Assault",
@@ -68989,13 +68949,13 @@
           },
           {
             "id": "dreadnought-arm-weapons-close-combat-weapon-w-missile-launcher",
-            "description": "Dreadnought Arm Weapons: Close Combat Weapon w/ Missile Launcher",
+            "description": "Dreadnought Arm Weapons: Missile Launcher",
             "exclusiveWith": [
               "dreadnought-arm-weapons-twin-autocannon",
               "dreadnought-arm-weapons-dreadnought-combat-weapon-w-heavy-flamer",
               "dreadnought-arm-weapons-dreadnought-combat-weapon-w-storm-bolter"
             ],
-            "name": "Close Combat Weapon w/ Missile Launcher",
+            "name": "Missile Launcher",
             "groupId": "dreadnought-arm-weapons"
           },
           {

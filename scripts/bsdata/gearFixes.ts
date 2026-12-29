@@ -63,6 +63,8 @@ export interface GearFix {
   patches?: NodePatch[];
   /** Built options renamed, keeping their ids: a default bundle that holds one item more. */
   renames?: { modelGroupId: string; optionId: string; name: string }[];
+  /** Carried items renamed in `wargearNames` by id without changing the id (optional `modelGroupId`). */
+  itemRenames?: { modelGroupId?: string; id: string; name: string }[];
   /**
    * What print does not give the datasheet. An option (by built id, on every model group that has it,
    * or scoped to one `modelGroupId`) keeps its id with `max: 0`: not offered, while a pick saved
@@ -319,7 +321,8 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Proteus Kill Team [Legends]',
     why:
       'BSData gives a Kill Team Veteran no close combat weapon; other bundles of its group ' +
-      'already hold one, so it goes into the bundles that lack it, not beside them',
+      'already hold one, so it goes into the bundles that lack it, not beside them; BSData names ' +
+      'the Terminator thunder hammer a plain thunder hammer',
     carried: [{ modelId: '64ea-9061-6196-a72b', items: ['Close combat weapon'] }],
     renames: [
       {
@@ -331,6 +334,11 @@ export const GEAR_FIXES: readonly GearFix[] = [
         modelGroupId: 'kill-team-veteran',
         optionId: 'veteran-weapons-astartes-shield-long-vigil-melee-weapon',
         name: 'Astartes shield, Long Vigil melee weapon & close combat weapon',
+      },
+      {
+        modelGroupId: 'kill-team-terminator',
+        optionId: 'terminator-weapons-thunder-hammer-storm-shield',
+        name: 'Terminator thunder hammer & storm shield',
       },
     ],
   },
@@ -502,14 +510,35 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: 'a60f-7d3a-d2f8-60cd',
     unit: 'Wolf Guard Pack Leader with Jump Pack [Legends]',
-    why: 'BSData gives the Pack Leader a close combat weapon print does not',
+    why: 'BSData gives the Pack Leader a close combat weapon and boltgun print does not',
     patches: [{ id: '9667-cfaf-767f-1cee', op: 'drop', childIds: ['e34e-ce3a-7eec-aa5b'] }],
+    notOffered: { options: ['ranged-weapons-boltgun'], weapons: ['boltgun'] },
   },
   // Task 21.14: limits BSData lacks or gets wrong (checked against print).
   {
     datasheetId: 'ca4e-47d5-a704-8e5a',
     unit: 'Assault Squad [Legends]',
-    why: 'BSData lets the eviscerator marine take a plain plasma pistol and counts the sergeant eviscerator separately from the squad cap',
+    why:
+      'BSData lets the eviscerator marine take a plain plasma pistol, counts the sergeant eviscerator ' +
+      'separately from the squad cap, and omits close combat weapon on the three special-weapon bundles',
+    patches: (
+      [
+        ['d4de-5f48-22f5-7eb0', 'fix-assault-flamer-ccw'],
+        ['203b-8760-8d4e-63ed', 'fix-assault-plasma-ccw'],
+        ['33d0-4370-9637-4b37', 'fix-assault-melta-ccw'],
+      ] as const
+    ).map(([id, linkId]) => ({
+      id,
+      op: 'append' as const,
+      links: [
+        link(linkId, 'Close combat weapon', 'b3b-a615-f023-94ef', list('constraints', 'constraint', [bound(linkId + '-min', 'min', 1), bound(linkId + '-max', 'max', 1)])),
+      ],
+    })),
+    renames: [
+      { modelGroupId: 'assault-marine-w-special-weapon', optionId: 'weapon-option-flamer', name: 'Flamer & close combat weapon' },
+      { modelGroupId: 'assault-marine-w-special-weapon', optionId: 'weapon-option-plasma-gun', name: 'Plasma gun & close combat weapon' },
+      { modelGroupId: 'assault-marine-w-special-weapon', optionId: 'weapon-option-meltagun', name: 'Meltagun & close combat weapon' },
+    ],
     notOffered: { options: [{ modelGroupId: 'assault-marine-w-eviscerator', optionId: 'pistol-option-plasma-pistol' }] },
     sharedLimits: [
       {
@@ -527,7 +556,27 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: 'bfe7-b726-9158-d5ad',
     unit: 'Assault Squad with Jump Packs [Legends]',
-    why: 'BSData lets the eviscerator marine take a plain plasma pistol and counts the sergeant eviscerator separately from the squad cap',
+    why:
+      'BSData lets the eviscerator marine take a plain plasma pistol, counts the sergeant eviscerator ' +
+      'separately from the squad cap, and omits close combat weapon on the three special-weapon bundles',
+    patches: (
+      [
+        ['6ba9-ebb5-c58f-5355', 'fix-assault-jp-flamer-ccw'],
+        ['111a-d081-2b0d-9291', 'fix-assault-jp-plasma-ccw'],
+        ['1d0c-fb7a-2e38-ed99', 'fix-assault-jp-melta-ccw'],
+      ] as const
+    ).map(([id, linkId]) => ({
+      id,
+      op: 'append' as const,
+      links: [
+        link(linkId, 'Close combat weapon', 'b3b-a615-f023-94ef', list('constraints', 'constraint', [bound(linkId + '-min', 'min', 1), bound(linkId + '-max', 'max', 1)])),
+      ],
+    })),
+    renames: [
+      { modelGroupId: 'assault-marine-with-jump-pack-w-special-weapon', optionId: 'weapon-option-flamer', name: 'Flamer & close combat weapon' },
+      { modelGroupId: 'assault-marine-with-jump-pack-w-special-weapon', optionId: 'weapon-option-plasma-gun', name: 'Plasma gun & close combat weapon' },
+      { modelGroupId: 'assault-marine-with-jump-pack-w-special-weapon', optionId: 'weapon-option-meltagun', name: 'Meltagun & close combat weapon' },
+    ],
     notOffered: {
       options: [{ modelGroupId: 'assault-marine-with-jump-pack-w-eviscerator', optionId: 'pistol-option-plasma-pistol' }],
     },
@@ -584,7 +633,21 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: 'a077-e1c9-f8f0-d38',
     unit: 'Fortis Kill Team',
-    why: 'BSData omits the zero cap on the grenade launcher model below five models',
+    why:
+      'BSData omits the zero cap on the grenade launcher model below five models, and names the ' +
+      'two rocket launchers missile launchers',
+    itemRenames: [
+      {
+        modelGroupId: 'kill-team-intercessor-w-superfrag-missile-launcher',
+        id: 'superfrag-missile-launcher',
+        name: 'Superfrag rocket launcher',
+      },
+      {
+        modelGroupId: 'kill-team-intercessor-w-superkrak-missile-launcher',
+        id: 'superkrak-missile-launcher',
+        name: 'Superkrak rocket launcher',
+      },
+    ],
     sharedLimits: [
       {
         replaces: true,
@@ -738,6 +801,237 @@ export const GEAR_FIXES: readonly GearFix[] = [
       },
     ],
   },
+  // Task 21.83: missing, extra, and misnamed gear (checked against print).
+  {
+    datasheetId: '3006-ffe-2b0c-6b1b',
+    unit: 'Land Raider Achilles [Legends]',
+    why: "print's option list does not have the additional-weapon slot choices",
+    notOffered: {
+      options: [
+        'additional-weapon-heavy-bolter',
+        'additional-weapon-multi-melta',
+        'additional-weapon-twin-heavy-bolter',
+        'additional-weapon-twin-heavy-flamer',
+      ],
+      weapons: ['heavy-bolter', 'multi-melta', 'twin-heavy-bolter', 'twin-heavy-flamer'],
+    },
+  },
+  {
+    datasheetId: 'd324-8119-7bf-d5e1',
+    unit: 'Repressor [Legends]',
+    why: 'BSData carries armoured tracks that print omits',
+    patches: [{ id: 'f2ce-83a9-f033-732b', op: 'drop', childIds: ['d6f3-b5d0-b9ef-ac6f'] }],
+  },
+  {
+    datasheetId: 'f1b9-b2e8-4ccf-d6cb',
+    unit: 'Vanguard Veteran Squad [Legends]',
+    why: 'BSData gives the Sergeant Vanguard Veteran Weapon instead of Heirloom Weapon',
+    patches: [
+      { id: '6942-e38d-5ae0-be75', op: 'drop', childIds: ['6dc9-3494-9724-c104'] },
+      {
+        id: '6942-e38d-5ae0-be75',
+        op: 'append',
+        links: [
+          link(
+            'fix-vv-sgt-heirloom',
+            'Heirloom Weapon',
+            'e3ca-6948-bb6f-1919',
+            list('constraints', 'constraint', [
+              bound('fix-vv-sgt-heirloom-min', 'min', 1),
+              bound('fix-vv-sgt-heirloom-max', 'max', 1),
+            ])
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '60cb-cc1-c820-86f5',
+    unit: 'Venerable Dreadnought [Legends]',
+    why: 'BSData pairs a close combat weapon with the missile launcher arm; print offers only the missile launcher',
+    patches: [{ id: '2325-d78f-1336-1d5f', op: 'drop', childIds: ['5288-f362-ca57-bdfd'] }],
+    renames: [
+      {
+        modelGroupId: 'venerable-dreadnought-legends',
+        optionId: 'dreadnought-arm-weapons-close-combat-weapon-w-missile-launcher',
+        name: 'Missile Launcher',
+      },
+    ],
+  },
+  {
+    datasheetId: '790d-9fdf-b359-62ba',
+    unit: 'Corsair Cloud Dancer Band [Legends]',
+    why: 'BSData omits scatter laser from both twin shuriken catapult replacement groups',
+    patches: [
+      {
+        id: '34d9-48b3-99cf-eaa0',
+        op: 'append',
+        links: [link('fix-cloud-dancer-felarch-scatter-laser', 'Scatter laser', '2eb5-9b87-8e66-ed1a')],
+      },
+      {
+        id: '90c4-781f-c656-ad97',
+        op: 'append',
+        links: [link('fix-cloud-dancer-scatter-laser', 'Scatter laser', '2eb5-9b87-8e66-ed1a')],
+      },
+    ],
+  },
+  {
+    datasheetId: '4b76-f049-77b1-38bf',
+    unit: 'Macharius Omega [Legends]',
+    why: 'BSData omits the optional hunter-killer missile',
+    patches: [
+      {
+        id: '4682-8f91-a273-0d0e',
+        op: 'append',
+        groups: [
+          {
+            '@_id': 'fix-macharius-omega-hkm-group',
+            '@_name': 'Hunter-killer missile',
+            ...list('constraints', 'constraint', [bound('fix-macharius-omega-hkm-max', 'max', 1)]),
+            ...list('entryLinks', 'entryLink', [
+              link('fix-macharius-omega-hkm', 'Hunter-killer missile', '37aa-e4f5-30bd-c59c'),
+            ]),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '5c5f-8f23-7f13-2af6',
+    unit: 'Munitorum Servitors [Legends]',
+    why:
+      'print lists a close combat weapon that only a servitor without its servo-arm can hold; ' +
+      'BSData gives the heavy weapon servitor none',
+    patches: [
+      {
+        id: '7d97-1421-c456-d7b8',
+        op: 'append',
+        links: [
+          link(
+            'fix-servitor-ccw',
+            'Close combat weapon',
+            '259f-465a-2f71-4dd0',
+            list('constraints', 'constraint', [
+              bound('fix-servitor-ccw-min', 'min', 1),
+              bound('fix-servitor-ccw-max', 'max', 1),
+            ])
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '7e7a-96f6-cad0-50ec',
+    unit: 'Decimator [Legends]',
+    why: 'BSData omits the armoured feet carried by the Decimator',
+    patches: [
+      {
+        id: '7e7a-96f6-cad0-50ec',
+        op: 'append',
+        links: [
+          link(
+            'fix-decimator-armoured-feet',
+            'Armoured feet',
+            'ca07-6ba0-e864-2d6e',
+            list('constraints', 'constraint', [
+              bound('fix-decimator-armoured-feet-min', 'min', 1),
+              bound('fix-decimator-armoured-feet-max', 'max', 1),
+            ])
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: 'd298-eb55-5779-f90e',
+    unit: 'Tarantula Sentry Battery [Legends]',
+    why: 'BSData omits the armoured hull; the linked profile is corrected to print in the data repo',
+    patches: [
+      {
+        id: 'd298-eb55-5779-f90e',
+        op: 'append',
+        links: [link('fix-tarantula-armoured-hull', 'Armoured hull', 'e5b8-6658-2888-3f56')],
+      },
+    ],
+  },
+  {
+    datasheetId: '3d36-e9d7-54c5-deb7',
+    unit: 'Terrax-pattern Termite [Legends]',
+    why: 'BSData names the combi-bolters as storm bolters',
+    renames: [
+      {
+        modelGroupId: 'terrax-pattern-termite-legends',
+        optionId: 'weapons-two-storm-bolters',
+        name: 'Two combi-bolters',
+      },
+    ],
+  },
+  {
+    datasheetId: '8569-2390-d4db-30fd',
+    unit: 'Daemonifuge',
+    why: "BSData names The Outcast's Weapons as The Outcast's Blades",
+    itemRenames: [{ modelGroupId: 'kyganil-of-the-bloody-tears', id: 'the-outcasts-blades', name: "The Outcast's Weapons" }],
+  },
+  {
+    datasheetId: '1d1-f0d2-b810-12fe',
+    unit: 'Goliath Truck',
+    why: 'BSData names armoured hull as Goliath wheels',
+    itemRenames: [{ modelGroupId: 'goliath-truck', id: 'goliath-wheels', name: 'Armoured hull' }],
+  },
+  {
+    datasheetId: '4f4-2157-2cb5-8bb',
+    unit: 'Magus',
+    why: 'BSData names Magus stave as force stave',
+    itemRenames: [{ modelGroupId: 'magus', id: 'force-stave', name: 'Magus stave' }],
+  },
+  {
+    datasheetId: '5b7d-54ea-f7a8-9688',
+    unit: 'Chronomancer',
+    why: "BSData names aeonstave as Chronomancer's stave",
+    itemRenames: [{ modelGroupId: 'chronomancer', id: 'chronomancers-stave', name: 'Aeonstave' }],
+  },
+  {
+    datasheetId: 'de8f-24f9-c543-92b7',
+    unit: 'Gretchin',
+    why: 'BSData names Runtherd tools as Grot-smacka',
+    itemRenames: [{ modelGroupId: 'runtherd', id: 'grot-smacka', name: 'Runtherd tools' }],
+  },
+  {
+    datasheetId: 'b803-bafc-2b52-160d',
+    unit: 'Kustom Boosta-blasta',
+    why: 'BSData names spiked ram as spiked wheels',
+    itemRenames: [{ modelGroupId: 'kustom-boosta-blasta', id: 'spiked-wheels', name: 'Spiked ram' }],
+  },
+  {
+    datasheetId: 'ce45-db08-3795-18a9',
+    unit: 'Zodgrod Wortsnagga',
+    why: 'BSData names slugga as Squigstoppa',
+    itemRenames: [{ modelGroupId: 'zodgrod-wortsnagga', id: 'squigstoppa', name: 'Slugga' }],
+  },
+  {
+    datasheetId: '303-267f-e45c-6aa9',
+    unit: 'Kommandos',
+    why: 'BSData names speshul Kommando shoota as kustom shoota',
+    itemRenames: [{ modelGroupId: 'kommandos-w-kustom-shoota', id: 'kustom-shoota', name: 'Speshul Kommando shoota' }],
+  },
+  {
+    datasheetId: '6844-986c-b0ea-6dd5',
+    unit: 'Chaos Thunderhawk [Legends]',
+    why: 'BSData names hellstrike missile battery as hellstrike missile array',
+    renames: [
+      {
+        modelGroupId: 'chaos-thunderhawk-legends',
+        optionId: 'bombs-or-missiles-hellstrike-missile-array',
+        name: 'Hellstrike missile battery',
+      },
+    ],
+  },
+  {
+    datasheetId: '9030-f62d-417-fc92',
+    unit: 'Plague Marines',
+    why: 'BSData names the Plague Champion bolt pistol as plague bolt pistol',
+    renames: [{ modelGroupId: 'plague-champion', optionId: 'boltgun-plague-bolt-pistol', name: 'Bolt pistol' }],
+  },
 ];
 
 const CHILD_LISTS: readonly (readonly [string, string])[] = [
@@ -853,14 +1147,39 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   }
   if (patch.op === 'append') {
     const copy = { ...node };
-    if (patch.links !== undefined) copy.entryLinks = { entryLink: listOf(node, 'entryLinks', 'entryLink').concat(patch.links) };
+    if (patch.links !== undefined) {
+      const existing = listOf(node, 'entryLinks', 'entryLink');
+      for (const item of patch.links) {
+        const targetId = attr(item, 'targetId');
+        const id = attr(item, 'id');
+        if (targetId !== undefined && existing.some((c) => attr(c, 'targetId') === targetId)) {
+          throw new Error(patch.id + ' already holds link to ' + targetId);
+        }
+        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+          throw new Error(patch.id + ' already holds link ' + id);
+        }
+      }
+      copy.entryLinks = { entryLink: existing.concat(patch.links) };
+    }
     if (patch.entries !== undefined) {
-      copy.selectionEntries = { selectionEntry: listOf(node, 'selectionEntries', 'selectionEntry').concat(patch.entries) };
+      const existing = listOf(node, 'selectionEntries', 'selectionEntry');
+      for (const item of patch.entries) {
+        const id = attr(item, 'id');
+        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+          throw new Error(patch.id + ' already holds entry ' + id);
+        }
+      }
+      copy.selectionEntries = { selectionEntry: existing.concat(patch.entries) };
     }
     if (patch.groups !== undefined) {
-      copy.selectionEntryGroups = {
-        selectionEntryGroup: listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').concat(patch.groups),
-      };
+      const existing = listOf(node, 'selectionEntryGroups', 'selectionEntryGroup');
+      for (const item of patch.groups) {
+        const id = attr(item, 'id');
+        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+          throw new Error(patch.id + ' already holds group ' + id);
+        }
+      }
+      copy.selectionEntryGroups = { selectionEntryGroup: existing.concat(patch.groups) };
     }
     return copy;
   }
@@ -958,7 +1277,7 @@ export const openLockedWhereClosed = (group: WargearChoiceGroup): void => {
   group.limitModifiers = (group.limitModifiers ?? []).concat(closing.map((m) => ({ ...m, field: 'min' as const })));
 };
 
-/** Renames the fix's options on the built model groups, keeping their ids. */
+/** Renames the fix's options and carried items on the built model groups, keeping their ids. */
 export const applyGearRenames = (
   modelGroups: Record<string, ModelGroup>,
   fix: GearFix | undefined,
@@ -976,6 +1295,22 @@ export const applyGearRenames = (
     const carried = (wargearGroups ?? []).find((w) => (w.defaultOptionIds ?? []).includes(rename.optionId))?.replaces;
     if (carried?.length === 1 && wargearNames?.[carried[0]] !== undefined) wargearNames[carried[0]] = rename.name;
     used.add(gearFixKey(fix, 'rename', rename.modelGroupId + '/' + rename.optionId));
+  });
+  (fix?.itemRenames ?? []).forEach((rename) => {
+    if (fix === undefined) return;
+    const targets =
+      rename.modelGroupId === undefined
+        ? Object.values(modelGroups)
+        : Object.prototype.hasOwnProperty.call(modelGroups, rename.modelGroupId)
+          ? [modelGroups[rename.modelGroupId]]
+          : [];
+    let matched = false;
+    targets.forEach((group) => {
+      if (group.wargearNames?.[rename.id] === undefined) return;
+      group.wargearNames[rename.id] = rename.name;
+      matched = true;
+    });
+    if (matched) used.add(gearFixKey(fix, 'itemRename', (rename.modelGroupId ?? '*') + '/' + rename.id));
   });
 };
 
@@ -1150,6 +1485,7 @@ export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<str
       ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
       ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.modelGroupId + '/' + r.optionId]),
+      ...(fix.itemRenames ?? []).map((r): [string, string] => ['itemRename', (r.modelGroupId ?? '*') + '/' + r.id]),
       ...(fix.notOffered?.options ?? []).map((opt): [string, string] => ['notOffered', notOfferedKey(opt)]),
       ...(fix.notOffered?.weapons ?? []).map((id): [string, string] => ['weapon', id]),
       ...(fix.optionMax ?? []).map((entry): [string, string] => ['optionMax', optionMaxKey(entry)]),
