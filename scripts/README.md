@@ -34,8 +34,8 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/weapons.ts` | `collectWeapons`: ranged/melee profiles beneath the datasheet. Pure. |
 | `bsdata/wargear.ts` | `buildWargear`, `buildUnitWargear` and what they need (`wargearGroupsOf`, `classifyContainerEntry`, defaults, per-N limits). Also returns the BSData source nodes of every group and option they emit (`sources`). Importable by tests. |
 | `bsdata/startingLoadouts.ts` | What a model starts with where BSData's default is unusable or not print's (16.10, 21.24): `STARTING_LOADOUTS`. Pure; testable. |
-| `bsdata/gearFixes.ts` | Hand fixes to gear by datasheet id (21.24): `GEAR_FIXES`, and how it is applied. Pure; testable. |
-| `bsdata/sharedLimits.ts` | `Unit.sharedLimits` (21.12, 21.13), with `errorCaps.ts` for unit error-message caps. Pure. |
+| `bsdata/gearFixes.ts` | Hand fixes to gear and limits by datasheet id (21.24, 21.14): `GEAR_FIXES`, and how it is applied. Pure; testable. |
+| `bsdata/sharedLimits.ts` | `Unit.sharedLimits` (21.12–21.14), with `errorCaps.ts` for unit error-message caps. Pure. |
 | `bsdata/errorCaps.ts` | Reads tiered and per-N-models `add error` caps for `sharedLimits.ts` (21.13). Pure. |
 | `bsdata/limits.ts` | Limit modifiers (task 6.9c): `bakeStaticBounds` (as a group is built), `attachLimits` (once every model group exists) and `modelBoundsAt` (by `src/utils/wargearLimits.ts`). Testable. |
 | `bsdata/modelTypes.ts` | Model types (task 8.02): `assignModelTypes` decides which of a unit's loadout ModelGroups are one model type (same Unit profile and same model name once the loadout tail is removed; loadout-named entries; R2), and the `MODEL_TYPE_OVERRIDES` table (named models with their own loadouts) forces groups together or apart by datasheet id. Pure; testable. |
