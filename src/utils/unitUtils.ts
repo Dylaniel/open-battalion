@@ -374,15 +374,20 @@ export const getModelGroupCounterState = (
 
 /**
  * Resolve a representative statline for display purposes (e.g. the
- * unit-picker preview stat block). Prefers the first `leader` model group,
- * then the first defined model group; a unit with no model groups shows its
- * flat `stats`.
+ * unit-picker preview stat block), taken from a model a new squad has
+ * (`createArmyUnit`'s composition): the first such `leader` group, else the
+ * first such group, else the first defined one. A unit with no model groups
+ * shows its flat `stats`.
  */
 export const getDisplayStats = (unit: Unit): UnitStats => {
   const groups = unit.modelGroups ? Object.values(unit.modelGroups) : [];
   if (groups.length > 0) {
-    const leader = groups.find((g) => g.category === 'leader');
-    return (leader || groups[0]).stats;
+    const composition = normalizeModelGroupComposition(unit, undefined);
+    const fielded = Object.entries(unit.modelGroups ?? {})
+      .filter(([groupId]) => composition[groupId] > 0)
+      .map(([, group]) => group);
+    const leader = fielded.find((g) => g.category === 'leader');
+    return (leader ?? fielded[0] ?? groups[0]).stats;
   }
   return unit.stats;
 };
