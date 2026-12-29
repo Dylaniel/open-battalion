@@ -15,6 +15,7 @@ paths:
   - "src/utils/unitWarnings.ts"
   - "src/utils/wargearLimits.ts"
   - "src/utils/sharedLimits.ts"
+  - "src/utils/sharedLimits.reach.test.ts"
   - "src/utils/typeWargear.ts"
   - "src/utils/unitTypeWargear.ts"
   - "src/utils/resolveUnit.ts"
