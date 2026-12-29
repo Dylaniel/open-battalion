@@ -5,6 +5,23 @@ import type { ChapterOverlay } from './chapterOverlays';
 /** Loads one faction file (a module or its parsed JSON) by file slug, e.g. `t-au-empire`. */
 export type FileImporter = (slug: string) => Promise<unknown>;
 
+/** How many units of one datasheet an army may hold. */
+export interface CopyLimits {
+  readonly datasheet: number;
+  readonly battlelineOrTransport: number;
+  /** An Epic Hero, or a datasheet that allows only one of itself. */
+  readonly unique: number;
+  /** Names of the datasheets held to `unique`. */
+  readonly uniqueNames: readonly string[];
+  /** Groups of names that count as one datasheet. */
+  readonly sameNames: readonly (readonly string[])[];
+  /** While `warlord` is the army's Warlord, `datasheets` are Battleline. */
+  readonly warlordBattleline: readonly {
+    readonly warlord: string;
+    readonly datasheets: readonly string[];
+  }[];
+}
+
 /**
  * Everything that differs between Warhammer 40,000 editions. An edition with no data has empty
  * tables; it never borrows another edition's.
@@ -30,6 +47,8 @@ export interface EditionDefinition {
   readonly importFactionFile: FileImporter;
   /** Units added to every roster. */
   readonly genericUnits: Unit[];
+  /** Null while the edition's limits aren't in the app: no copy is then refused. */
+  readonly copyLimits: CopyLimits | null;
   readonly calculateArmyPoints: (army: Army) => number;
   readonly getCompositionWarnings: (army: Army) => ArmyCompositionWarning[];
 }

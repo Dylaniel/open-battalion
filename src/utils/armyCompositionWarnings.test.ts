@@ -487,6 +487,30 @@ describe('getArmyCompositionWarnings', () => {
     expect(army).toEqual(snapshot);
   });
 
+  it('warns once for names counted together, listing them with commas', () => {
+    const grinders = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'].map((mark, i) =>
+      makeUnit(`g${i}`, `${mark} Soul Grinder`, 'ELITES')
+    );
+    const pair = [makeUnit('t1', 'Captain Titus', 'HQ'), makeUnit('t2', 'Lieutenant Titus', 'HQ')];
+    const warnings = getArmyCompositionWarnings(
+      makeArmy({ characters: pair, otherDatasheets: grinders })
+    ).filter((w) => w.kind === 'datasheet-limit');
+
+    expect(warnings.map((w) => w.message)).toEqual([
+      'Captain Titus and Lieutenant Titus: 2 copies in army (10th ed limit is 1).',
+      'Khorne Soul Grinder, Nurgle Soul Grinder, Slaanesh Soul Grinder and Tzeentch Soul Grinder: 4 copies in army (10th ed limit is 3).',
+    ]);
+  });
+
+  it('warns about a second copy of a unique unit', () => {
+    const twice = ['a', 'b'].map((id) => makeUnit(id, 'Abaddon the Despoiler', 'HQ'));
+    const warnings = getArmyCompositionWarnings(makeArmy({ characters: twice }));
+
+    expect(warnings.filter((w) => w.kind === 'datasheet-limit')).toMatchObject([
+      { datasheetName: 'Abaddon the Despoiler', count: 2, limit: 1 },
+    ]);
+  });
+
   it('warns when a loaded or imported army has more than three [Crucible] units', () => {
     const crucibleChar = (id: string): Unit => ({
       ...makeWarlord(id),

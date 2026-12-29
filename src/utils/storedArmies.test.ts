@@ -23,6 +23,8 @@ import { toStoredArmy } from './storedArmyHydration';
 import { serializeArmy } from './armyIO';
 import { importArmy } from './armyImport';
 import { createArmyUnit } from './unitUtils';
+import { countUnitCopies, getUnitCopyKey } from './unitCopyLimits';
+import { TENTH_EDITION } from '../editions/tenth';
 import { decideArmyView } from '../hooks/armyViewDecision';
 import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './unitTypeWargear';
 import { ARMY_POINTS_CEILING, getArmyTotalPoints } from './armyLimits';
@@ -1591,6 +1593,23 @@ describe.runIf(HAS_REAL_DATA)('a saved unit moves to its section (task 21.92)', 
     expect(outcome.readOnly).toBe(true);
     expect(outcome.armies[0].characters).toHaveLength(1);
     expect(outcome.notice).toContain('Chaplain Grimaldus to Characters');
+  });
+
+  it('counts a moved unit under its own copy limit, not the one of its old section', async () => {
+    const four = (datasheetId: string, name: string) =>
+      [1, 2, 3, 4].map((n) => sheet(`${datasheetId}-${n}`, datasheetId, name));
+    const storage = storedAs([
+      templars({
+        battleline: four('sternguard-veteran-squad', 'Sternguard Veteran Squad'),
+        otherDatasheets: four('intercessor-squad', 'Intercessor Squad'),
+      }),
+    ]);
+    const [loaded] = (await loadArmiesFromStorage(storage, load)).armies;
+    const limits = TENTH_EDITION.copyLimits!;
+    const counts = countUnitCopies(loaded, limits);
+    const of = (name: string) => counts.get(getUnitCopyKey(name, limits));
+    expect(of('Sternguard Veteran Squad')).toMatchObject({ count: 4, limit: 3 });
+    expect(of('Intercessor Squad')).toMatchObject({ count: 4, limit: 6 });
   });
 
   it('moves on a reload caused by another tab writing the old sections', async () => {
