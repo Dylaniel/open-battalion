@@ -71,6 +71,37 @@ describe('moveUnitsToRoleSections', () => {
     expect(moveUnitsToRoleSections(eleventh).army).toBe(eleventh);
   });
 
+  it('gives each army its own sentence, and tells armies with one name apart', () => {
+    const lost = (armyName: string, extra: Partial<Army> = {}): Army =>
+      army({ armyName, characters: [unit('w', 'ELITES', { isWarlord: true })], ...extra });
+    const line = 'Name of w to Other Datasheets (no longer the Warlord).';
+    const { moves } = moveArmiesToRoleSections([
+      lost('New Army'),
+      lost('New Army', { edition: '11th' }),
+      army({ armyName: 'new army' }),
+      lost('New  Army'),
+    ]);
+    expect(describeSectionMoves(moves)).toBe(
+      'Some units have moved to a different section of the army. ' +
+        `In "New Army" (army 1 of the 3 with this name in your list): ${line} ` +
+        `In "New  Army" (army 3 of the 3 with this name in your list): ${line}`
+    );
+    const long = 'x'.repeat(40);
+    const cut = moveArmiesToRoleSections([lost(`${long}a`), lost(`${long}b`)]).moves;
+    expect(describeSectionMoves(cut, 'the file')).toContain(
+      `In "${long}…" (army 2 of the 2 with this name in the file): ${line}`
+    );
+  });
+
+  it('cuts a long army name between code points', () => {
+    const start = 'a'.repeat(39) + '\u{1F600}';
+    const long = army({ armyName: `${start}tail`, otherDatasheets: [unit('p', 'HQ')] });
+    expect(describeSectionMoves(moveUnitsToRoleSections(long).moves)).toContain(`In "${start}…":`);
+    // 40 code points in 41 code units: nothing to cut.
+    const whole = moveUnitsToRoleSections({ ...long, armyName: start }).moves;
+    expect(describeSectionMoves(whole)).toContain(`In "${start}":`);
+  });
+
   it('gives one message for several armies and counts identical lines', () => {
     const priest = unit('priest', 'HQ');
     const moved = moveArmiesToRoleSections([

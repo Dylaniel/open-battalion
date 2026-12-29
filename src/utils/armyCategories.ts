@@ -67,6 +67,11 @@ type RoleSection = (typeof ROLE_SECTIONS)[number][0];
 /** One unit `moveUnitsToRoleSections` moved. */
 export interface SectionMove {
   armyName: string;
+  /** The army's position in the list moved together: two armies may share a name. */
+  armyIndex: number;
+  /** Which of the `nameCount` 10th edition armies that look alike by name it is, from 1. */
+  nameNumber: number;
+  nameCount: number;
   unitName: string;
   /** The section it is in now, as the screen names it. */
   section: string;
@@ -99,7 +104,15 @@ export const moveUnitsToRoleSections = (army: Army): { army: Army; moves: Sectio
       const moved: Unit = { ...unit };
       if (from === 'characters') delete moved.isWarlord;
       (arrived[to] ??= []).push(moved);
-      moves.push({ armyName: army.armyName, unitName: unit.name, section, lostWarlord });
+      moves.push({
+        armyName: army.armyName,
+        armyIndex: 0,
+        nameNumber: 1,
+        nameCount: 1,
+        unitName: unit.name,
+        section,
+        lostWarlord,
+      });
     }
   }
   if (moves.length === 0) return { army, moves };
@@ -110,37 +123,73 @@ export const moveUnitsToRoleSections = (army: Army): { army: Army; moves: Sectio
   return { army: next, moves };
 };
 
+/** An army's name as a message gives it: cut by code point, so an emoji is never halved. */
+const shortArmyName = (armyName: string): string => {
+  const points: string[] = Array.from(armyName);
+  return points.length > 40 ? `${points.slice(0, 40).join('')}…` : armyName;
+};
+
+/** Equal for two names that read the same on screen: the list shows them in capitals. */
+const nameKey = (armyName: string): string =>
+  shortArmyName(armyName).replace(/\s+/g, ' ').trim().toUpperCase();
+
 /** `moveUnitsToRoleSections` over a list, with every move together. */
 export const moveArmiesToRoleSections = (
   armies: readonly Army[]
 ): { armies: Army[]; moves: SectionMove[] } => {
   const results = armies.map(moveUnitsToRoleSections);
+  // Only 10th edition armies move, and the list shows one edition at a time.
+  const counts = new Map<string, number>();
+  const numbers: number[] = armies.map((army) => {
+    if (army.edition !== '10th') return 0;
+    const key: string = nameKey(army.armyName);
+    const next: number = (counts.get(key) ?? 0) + 1;
+    counts.set(key, next);
+    return next;
+  });
   return {
     armies: results.map((result) => result.army),
-    moves: results.flatMap((result) => result.moves),
+    moves: results.flatMap((result, armyIndex) =>
+      result.moves.map((move) => ({
+        ...move,
+        armyIndex,
+        nameNumber: numbers[armyIndex],
+        nameCount: counts.get(nameKey(move.armyName)) ?? 1,
+      }))
+    ),
   };
 };
 
 /**
- * The one message for any number of moves, grouped by army, identical lines counted once
- * (`Chaplain Grimaldus to Characters ×2`). Null when nothing moved.
+ * The one message for any number of moves, one sentence for each army, identical lines counted
+ * once (`Chaplain Grimaldus to Characters ×2`). Armies that share a name are told apart by their
+ * order in `place`. Null when nothing moved.
  */
-export const describeSectionMoves = (moves: readonly SectionMove[]): string | null => {
+export const describeSectionMoves = (
+  moves: readonly SectionMove[],
+  place: 'your list' | 'the file' = 'your list'
+): string | null => {
   if (moves.length === 0) return null;
-  const byArmy = new Map<string, Map<string, number>>();
+  const byArmy = new Map<number, { heading: string; lines: Map<string, number> }>();
   for (const move of moves) {
-    const name: string =
-      move.armyName.length > 40 ? `${move.armyName.slice(0, 40)}…` : move.armyName;
-    const lines = byArmy.get(name) ?? new Map<string, number>();
+    const which: string =
+      move.nameCount > 1
+        ? ` (army ${move.nameNumber} of the ${move.nameCount} with this name in ${place})`
+        : '';
+    const entry = byArmy.get(move.armyIndex) ?? {
+      heading: `In "${shortArmyName(move.armyName)}"${which}`,
+      lines: new Map<string, number>(),
+    };
+    const { lines } = entry;
     const line = `${move.unitName} to ${move.section}${move.lostWarlord ? ' (no longer the Warlord)' : ''}`;
     lines.set(line, (lines.get(line) ?? 0) + 1);
-    byArmy.set(name, lines);
+    byArmy.set(move.armyIndex, entry);
   }
-  const armies: string[] = Array.from(byArmy, ([name, lines]) => {
+  const armies: string[] = Array.from(byArmy.values(), ({ heading, lines }) => {
     const listed: string[] = Array.from(lines, ([line, count]) =>
       count > 1 ? `${line} ×${count}` : line
     );
-    return `In "${name}": ${listed.join(', ')}.`;
+    return `${heading}: ${listed.join(', ')}.`;
   });
   return `${moves.length === 1 ? 'A unit has' : 'Some units have'} moved to a different section of the army. ${armies.join(' ')}`;
 };

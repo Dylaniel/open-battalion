@@ -288,7 +288,7 @@ export const importAllArmies = async (
     }
 
     const moved = moveArmiesToRoleSections(hydrated.armies);
-    const moveWarning: string | null = describeSectionMoves(moved.moves);
+    const moveWarning: string | null = describeSectionMoves(moved.moves, 'the file');
     if (moveWarning !== null) warnings.push(moveWarning);
 
     return warnings.length > 0

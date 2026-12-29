@@ -1542,6 +1542,17 @@ describe.runIf(HAS_REAL_DATA)('a saved unit moves to its section (task 21.92)', 
     expect(second.armies).toEqual(first.armies);
   });
 
+  it('names each of two armies that share a name', async () => {
+    const twin = (id: string) => templars({ id, otherDatasheets: [grimaldus] });
+    const outcome = await loadArmiesFromStorage(storedAs([twin('a'), twin('b')]), load);
+    const moved = 'Chaplain Grimaldus to Characters.';
+    expect(outcome.notice).toBe(
+      'Some units have moved to a different section of the army. ' +
+        `In "Test Army" (army 1 of the 2 with this name in your list): ${moved} ` +
+        `In "Test Army" (army 2 of the 2 with this name in your list): ${moved}`
+    );
+  });
+
   it('backs up once before dropping a Warlord, and names both moves in one notice', async () => {
     const storage = demoted();
     const before = storage.getItem(ARMIES_V2_KEY);

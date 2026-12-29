@@ -1746,6 +1746,21 @@ describe.runIf(HAS_REAL_DATA)('importArmy: a unit moves to its section (task 21.
       'Some units have moved to a different section of the army. In "One": Wardens of Ultramar to Other Datasheets (no longer the Warlord), Marneus Calgar to Characters. In "Two": Marneus Calgar to Characters.'
     );
   });
+
+  it('names each of two armies in a file that share a name', async () => {
+    const twin = stored('Two', { otherDatasheets: [calgar] });
+    const result = await importAllArmies(
+      file({ armies: [twin, { ...twin, id: 'b' }] }, ARMIES_FILE_FORMAT),
+      load
+    );
+    if (!result.ok) throw new Error(result.error);
+    const moved = 'Marneus Calgar to Characters.';
+    expect(result.warning).toBe(
+      'Some units have moved to a different section of the army. ' +
+        `In "Two" (army 1 of the 2 with this name in the file): ${moved} ` +
+        `In "Two" (army 2 of the 2 with this name in the file): ${moved}`
+    );
+  });
 });
 
 describe.runIf(HAS_REAL_DATA)('importArmy: over the limit on copies (task 21.91)', () => {
