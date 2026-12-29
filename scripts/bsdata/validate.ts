@@ -2,7 +2,8 @@
  * The parser's per-unit checks, run on a normal parse and by `--validate`: the unit schema, then
  * what a JSON Schema can't express (ids matching keys, min not above max, points). No side effects.
  */
-import type { Unit, UnitStats } from '../../src/types/army';
+import type { LimitCount, LimitWhen, SharedLimit, Unit, UnitStats } from '../../src/types/army';
+import { countOf, effectiveLimit, limitEnvOf } from '../../src/utils/wargearLimits';
 import { isNode, slug } from './common';
 import { modelBoundsAt } from './limits';
 import type { SchemaCheck } from './schema';
@@ -216,8 +217,141 @@ const checkChoiceLayer = (
   }
 };
 
+/** Every count a condition reads. */
+const countsIn = (when: LimitWhen): LimitCount[] =>
+  'count' in when ? [when.count] : ('all' in when ? when.all : when.any).flatMap(countsIn);
+
+/** The ids a count names that the unit doesn't have, as words for the error. */
+const unknownIn = (unit: Unit, count: LimitCount): string[] => {
+  const groups = unit.modelGroups ?? {};
+  const has = (id: string): boolean => Object.prototype.hasOwnProperty.call(groups, id);
+  if (count.kind === 'models') {
+    return (count.modelGroupIds ?? []).filter((id) => !has(id)).map((id) => 'model group ' + id);
+  }
+  if (count.kind === 'option') {
+    return count.refs
+      .filter((r) => !has(r.modelGroupId) || !groups[r.modelGroupId].availableOptions.some((o) => o.id === r.optionId))
+      .map((r) => 'option ' + r.modelGroupId + '/' + r.optionId);
+  }
+  return count.refs
+    .filter((r) => !has(r.modelGroupId) || !(groups[r.modelGroupId].wargearGroups ?? []).some((g) => g.id === r.groupId))
+    .map((r) => 'choice group ' + r.modelGroupId + '/' + r.groupId);
+};
+
+/** A shared limit's count and limits for a mix of models; only for limits that count models alone. */
+const modelLimitAt = (
+  unit: Unit,
+  shared: SharedLimit,
+  composition: Record<string, number>
+): { count: number; min: number | null; max: number | null } => {
+  const env = limitEnvOf(unit, { composition, wargear: {} });
+  return {
+    count: shared.count.reduce((sum, c) => sum + countOf(c, env), 0),
+    min: effectiveLimit(shared.min, shared.limitModifiers, 'min', env),
+    max: effectiveLimit(shared.max, shared.limitModifiers, 'max', env),
+  };
+};
+
+const countsModelsOnly = (shared: SharedLimit): boolean => shared.count.every((c) => c.kind === 'models');
+
+const checkSharedLimits = (unit: Unit, where: string, errors: string[]): void => {
+  const seen = new Set<string>();
+  for (const shared of unit.sharedLimits ?? []) {
+    const at = where + 'sharedLimit ' + shared.id;
+    if (seen.has(shared.id)) errors.push(at + ': duplicate id');
+    seen.add(shared.id);
+    const counts = shared.count.concat(
+      (shared.limitModifiers ?? []).flatMap((m) => [
+        ...(m.when === undefined ? [] : countsIn(m.when)),
+        ...(m.perCount === undefined ? [] : [m.perCount]),
+      ])
+    );
+    for (const unknown of counts.flatMap((c) => unknownIn(unit, c))) {
+      errors.push(at + ' names an unknown ' + unknown);
+    }
+  }
+};
+
+/** The most mixes of models `checkPricedMixes` enumerates before it reports the unit instead. */
+export const MAX_CHECKED_MIXES = 100_000;
+
+/**
+ * Units left out of the priced-mix check, by id and faction, while their data lacks a limit:
+ * each mix found is one BSData forbids through a shared pool of models the data doesn't carry
+ * yet. The entry stops applying once the unit has `sharedLimits`.
+ */
+const UNCHECKED_PRICED_MIXES = new Set(['Space Marines|bike-squad-legends']);
+
+/**
+ * Where a unit has more than one price at a size, its price depends on which models it has, so
+ * every mix its limits allow needs its own tier (`resolveModelGroupPoints` would otherwise charge another mix's price).
+ */
+const checkPricedMixes = (unit: Unit, where: string, errors: string[]): void => {
+  const groups = Object.values(unit.modelGroups ?? {});
+  const tiers = unit.pointTiers ?? [];
+  const sizeOf = (composition: Record<string, number>): number =>
+    Object.values(composition).reduce((sum, n) => sum + n, 0);
+  const prices = new Map<number, Set<number>>();
+  tiers.forEach((tier) => {
+    const size = sizeOf(tier.composition);
+    prices.set(size, (prices.get(size) ?? new Set<number>()).add(tier.points));
+  });
+  if (!Array.from(prices.values()).some((set) => set.size > 1)) return;
+  if (unit.sharedLimits === undefined && UNCHECKED_PRICED_MIXES.has(unit.faction + '|' + unit.id)) {
+    console.warn(where + 'priced mixes not checked: a shared pool of models is missing from the data');
+    return;
+  }
+  const largest = Math.max(...Array.from(prices.keys()));
+  // The sizes to try run from the groups' own minimums to their maximums, so a unit whose
+  // smallest or largest tier is missing is still caught.
+  const fewest = Math.max(1, groups.reduce((sum, g) => sum + g.minQuantity, 0));
+  // The most models each group can ever have: its maximum, after every raise it lists.
+  const most = groups.map((g) =>
+    (g.limitModifiers ?? []).reduce((max, m) => {
+      if (m.field !== 'max') return max;
+      if (m.op === 'set') return Math.max(max, m.value);
+      return m.value > 0 ? max + m.value * (m.perCount === undefined ? 1 : largest) : max;
+    }, g.maxQuantity)
+  );
+  const sizes = most.reduce((sum, max) => sum + max, 0);
+  if (most.reduce((product, max) => product * (max + 1), 1) > MAX_CHECKED_MIXES) {
+    errors.push(where + 'priced mixes not checked: more than ' + String(MAX_CHECKED_MIXES) + ' to try');
+    return;
+  }
+  const keyOf = (composition: Record<string, number>): string =>
+    groups.map((g) => composition[g.id] ?? 0).join(',');
+  const priced = new Set(tiers.map((tier) => keyOf(tier.composition)));
+  const shared = (unit.sharedLimits ?? []).filter(countsModelsOnly);
+  const legal = (composition: Record<string, number>): boolean =>
+    groups.every((g) => {
+      const { min, max } = modelBoundsAt(g, composition);
+      return composition[g.id] >= min && composition[g.id] <= max;
+    }) &&
+    shared.every((limit) => {
+      const { count, min, max } = modelLimitAt(unit, limit, composition);
+      return (min === null || count >= min) && (max === null || count <= max);
+    });
+  const missing: string[] = [];
+  const walk = (index: number, composition: Record<string, number>, total: number): void => {
+    if (index === groups.length) {
+      if (total >= fewest && !priced.has(keyOf(composition)) && legal(composition)) {
+        missing.push(JSON.stringify(composition));
+      }
+      return;
+    }
+    for (let n = 0; n <= most[index] && total + n <= sizes; n += 1) {
+      walk(index + 1, { ...composition, [groups[index].id]: n }, total + n);
+    }
+  };
+  walk(0, {}, 0);
+  if (missing.length > 0) {
+    errors.push(where + String(missing.length) + ' legal mixes have no pointTier, first ' + missing[0]);
+  }
+};
+
 const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: Set<string>): void => {
   checkPickReferences(unit, where, errors);
+  checkSharedLimits(unit, where, errors);
   const groups = unit.modelGroups;
   if (groups === undefined || Object.keys(groups).length === 0) {
     errors.push(where + 'no modelGroups');
@@ -279,6 +413,15 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
           errors.push(where + 'pointTier references unknown group ' + compKeys[k]);
         }
       }
+      for (const shared of (unit.sharedLimits ?? []).filter(countsModelsOnly)) {
+        const { count, max } = modelLimitAt(unit, shared, composition);
+        if (max !== null && count > max) {
+          errors.push(
+            where + 'pointTier ' + String(i) + ' breaks sharedLimit ' + shared.id + ': ' +
+              String(count) + ' models, at most ' + String(max)
+          );
+        }
+      }
       // A tier the unit's own limits don't allow would be a unit the app warns about.
       Object.values(groups ?? {}).forEach((group) => {
         const { min, max } = modelBoundsAt(group, composition);
@@ -291,5 +434,6 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
         }
       });
     }
+    checkPricedMixes(unit, where, errors);
   }
 };

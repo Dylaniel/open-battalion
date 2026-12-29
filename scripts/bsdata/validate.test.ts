@@ -9,7 +9,7 @@ import { itemKeyOf } from '../../src/utils/itemPrice';
 import { slug } from './common';
 import { loadSchemaCheck } from './schema';
 import { fixtureUnit } from './schemaFixture';
-import { isValidStats, itemKey, parseUnitsJson, validateUnit } from './validate';
+import { isValidStats, itemKey, MAX_CHECKED_MIXES, parseUnitsJson, validateUnit } from './validate';
 
 const errorsOf = (unit: Unit): string[] => {
   const errors: string[] = [];
@@ -423,5 +423,95 @@ describe('validateUnit: starting picks and copies of fixed gear (task 21.24)', (
     const one = fixtureUnit();
     one.modelGroups!.trooper.equippedCounts = { 'test-gun': 1 };
     expect(errorsOf(one)).toHaveLength(1);
+  });
+});
+
+describe('validateUnit: shared limits and priced mixes (task 21.11)', () => {
+  const shared = (errors: string[]) => errors.filter((e) => /shared|mixes/.test(e));
+
+  it('refuses unknown model groups, options and choice groups, and a duplicate id', () => {
+    const unit = fixtureUnit();
+    const limit = {
+      id: 'x',
+      name: 'Thing',
+      count: [
+        { kind: 'models' as const, modelGroupIds: ['nobody'] },
+        { kind: 'option' as const, refs: [{ modelGroupId: 'trooper', optionId: 'none' }] },
+      ],
+      max: 1,
+      limitModifiers: [
+        {
+          field: 'max' as const,
+          op: 'add' as const,
+          value: 1,
+          perCount: {
+            kind: 'group' as const,
+            refs: [{ modelGroupId: 'trooper', groupId: 'no-group' }],
+          },
+        },
+      ],
+    };
+    unit.sharedLimits = [limit, limit];
+    const errors = shared(errorsOf(unit));
+    expect(errors).toContainEqual(expect.stringContaining('unknown model group nobody'));
+    expect(errors).toContainEqual(expect.stringContaining('unknown option trooper/none'));
+    expect(errors).toContainEqual(expect.stringContaining('unknown choice group trooper/no-group'));
+    expect(errors).toContainEqual(expect.stringContaining('sharedLimit x: duplicate id'));
+  });
+
+  it('refuses a tier over a shared maximum of models', () => {
+    const unit = fixtureUnit();
+    unit.sharedLimits = [
+      { id: 'm', name: 'Trooper', count: [{ kind: 'models', modelGroupIds: ['trooper'] }], max: 1 },
+    ];
+    unit.modelGroups!.trooper.maxQuantity = 5;
+    unit.pointTiers = [{ composition: { trooper: 2 }, points: 10 }];
+    expect(shared(errorsOf(unit))).toEqual([
+      expect.stringContaining('pointTier 0 breaks sharedLimit m: 2 models, at most 1'),
+    ]);
+  });
+
+  /** Two loadouts of one trooper, priced by which models they are. */
+  const priced = (): Unit => {
+    const unit = fixtureUnit();
+    const trooper = unit.modelGroups!.trooper;
+    trooper.minQuantity = 0;
+    trooper.maxQuantity = 1;
+    unit.modelGroups = { trooper, other: { ...structuredClone(trooper), id: 'other' } };
+    unit.pointTiers = [
+      { composition: { trooper: 1 }, points: 10 },
+      { composition: { other: 1 }, points: 12 },
+      { composition: { trooper: 1, other: 1 }, points: 20 },
+    ];
+    return unit;
+  };
+
+  it('accepts a priced-by-mix unit with every mix, and refuses one left out', () => {
+    expect(shared(errorsOf(priced()))).toEqual([]);
+    const unit = priced();
+    unit.pointTiers = unit.pointTiers!.slice(0, 2);
+    expect(shared(errorsOf(unit))).toEqual([
+      expect.stringContaining('1 legal mixes have no pointTier, first {"trooper":1,"other":1}'),
+    ]);
+  });
+
+  it('asks no tier for a mix a shared limit forbids', () => {
+    const unit = priced();
+    unit.pointTiers = unit.pointTiers!.slice(0, 2);
+    unit.sharedLimits = [
+      {
+        id: 'm',
+        name: 'T',
+        count: [{ kind: 'models', modelGroupIds: ['trooper', 'other'] }],
+        max: 1,
+      },
+    ];
+    expect(shared(errorsOf(unit))).toEqual([]);
+  });
+
+  it('reports a unit with too many mixes to try', () => {
+    const unit = priced();
+    unit.modelGroups!.trooper.maxQuantity = MAX_CHECKED_MIXES;
+    expect(shared(errorsOf(unit))).toEqual([expect.stringContaining('priced mixes not checked')]);
   });
 });
