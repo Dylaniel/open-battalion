@@ -58,7 +58,7 @@ Done 2026-12-28 (21.21 to 21.24, in the archive); this section's list at commit 
 
 ## 21.80 Weapon numbers and keywords
 
-- [ ] **21.80 Weapon numbers and keywords** *(High tier: parser, data shape and corrections; review + data QA)*. Done when: Every weapon a printed datasheet lists is on the unit with print's numbers and keywords.
+- [ ] **21.80 Weapon numbers and keywords** *(High tier: parser, data shape and corrections; review + data QA)*. Done when: Every weapon a printed datasheet lists is on the unit with print's numbers and keywords. Design, with its split into 21.81 to 21.83 and what below is out of date: [`taskImplDesign/21.80-weapon-numbers.md`](taskImplDesign/21.80-weapon-numbers.md).
 
 - **A weapon's fixed change is not applied** *(A-03)*: 39 units, 54 entries, mostly the skill of Captains, Sorcerers and Tech-Priests with a shared weapon. The parser reads no modifiers on weapons. Techmarine on Bike [Legends] is the one case where BSData's change is wrong.
 - **Numbers and keywords BSData has wrong** *(A-04)*: 121 entries, one row each in `stat-corrections.json`. That file corrects numbers only, so keywords need it extended; close its small gaps in `parking-lot.md` at the same time.
