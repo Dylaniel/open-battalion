@@ -133,6 +133,7 @@
 | 21.60 Full audit of 10th edition against print | `c8adcfc` | Report only; end check of ten findings (nine held, one corrected) and five clean units. |
 | 21.70 A permanent print check | `c16c940` | REQUEST_CHANGES (17 findings; app half 3 low), then BLOCK (1 medium, 2 low); re-scoped, then APPROVE twice (code, then lists); QA failed pass 1 and both loops, each time on less, then PASS in one more round the owner allowed; app half PASS; CI green on `193ac27`. |
 | 21.91 Copies of a unit | `7dc2a35` | Review REQUEST_CHANGES (a legal list with Wazdakka's Warbikers was refused) -> APPROVE (0 findings); live browser QA PASS in pass 1; CI green on `1f1e4f7`. |
+| 21.92 A saved unit moves to its section | `2bdea2f` | Review REQUEST_CHANGES twice (the notice merged, then misnumbered, armies of one name) -> APPROVE (0 findings to fix); live browser QA PASS in pass 1, re-check FAIL on the same numbering, loop 1 PASS; CI green on `08eac1c`. |
 | 22.00 Weapon skill on the 10th edition cards | `a3458a0` | APPROVE, no findings; QA PASS in pass 1; CI green on `4cd1efa`. |
 | 22.10 Weapon keywords on the 10th edition cards | `85c6f58` | APPROVE, two low notes that need no change; QA PASS in pass 1; CI green on `2973161`. |
 | 22.20 Ask before a delete that loses work | `79c54d5` | APPROVE three times (first version, pop-up, final look), low notes only; QA: the first version failed pass 1 and was replaced on the owner's design, whose behaviour passed, and the final look was measured in all four places; CI green on `97cd0e4`. |
@@ -1050,6 +1051,14 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - `warlordBattleline`: Wazdakka Gutsmek as Warlord makes Warbikers Battleline, the only rule of its kind found in print, searched twice.
   - Leftovers: a unit saved in the wrong section changes its datasheet's limit until 21.92 moves it; "No Battleline units" ignores Battleline a Warlord grants (parking lot); 11.40 must add what detachments grant; two Victrix Honour Guard units that both take the Chapter Champion are not refused. `Datasheets_keywords.csv`, downloaded for the check, goes into the data repo with 21.12.
   - Docs: `src/utils/README.md`, `src/editions/README.md`, `src/components/README.md`, `.claude/rules/points-and-unit-size.md`. The full doc sync runs with 21.90. Caught by: implementer all four; reviewer the Warlord line.
+
+- [x] **21.92 A saved unit moves to its section** *(second part of 21.90, app only; owner decision 2026-12-24; merged 2026-12-28)*
+  - `moveUnitsToRoleSections` (`src/utils/armyCategories.ts`), the inverse of the picker's `getCategoryRoles`, runs after hydration on load and after the choice comparison on import. By `role`, no list of units; stubs, Allied Units, unknown roles and 11th edition stay. Over the public data (17,686 stored units, each in every wrong section) only the section and a leaving Warlord's mark change.
+  - A Warlord that leaves Characters loses the mark: the stored text is backed up first, and a failed backup makes the load read-only. A moved unit never brings a stray mark into Characters.
+  - The notice has one sentence per army. Armies of one name are numbered from the top of the list; `inListOrder` (`armyDefinitions.ts`) is the one place for the cards' order. Import-all counts in file order.
+  - Seen in old saves: Rhinos, Venoms and other transports saved under Other Datasheets move too.
+  - Leftovers (parking lot): full storage leaves no way to free space inside the app; two tabs can store the same backup twice. The numbers in the notice speak of the moment of the load.
+  - Docs: `src/utils/README.md`, `.claude/rules/persistence.md`, `.claude/rules/army-import.md`. The full doc sync runs with 21.90. Caught by: implementer all three.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 
