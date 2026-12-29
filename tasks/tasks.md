@@ -50,6 +50,7 @@ These block nothing.
 
 - **One faction pack, when convenient:** Orks 1.2 (26 August 2026; perhaps only Legends units). The owner has the direct link; whether it still opens is unknown. Space Marines and Adeptus Custodes have no pack on the official site, only an 11th edition Codex, and nothing more is needed for them.
 - **21.30, two questions (asked 2026-12-28; needed before 21.32):** (1) a transport's and an officer's box: show the number alone (recommended), or nothing, since the text saying who may embark or be ordered can't be public? (2) About 50 differences are in rule texts no player can see: accept them in the print check (recommended), or correct the private texts one by one?
+- **21.90, one question (asked 2026-12-28; needed before 21.93):** when a squad gets smaller and has too many special weapons for the new size, keep today's refusal ("Take off a weapon swap first", recommended), or take the weapons off and name them, as the ruling of 2026-12-24 words it?
 - **Defaults they can change any time:** three display choices, in [`parking-lot.md`](parking-lot.md).
 
 ---

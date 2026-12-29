@@ -118,7 +118,7 @@ Done 2026-12-28 (21.21 to 21.24, in the archive); this section's list at commit 
 
 ## 21.90 Limits that hold
 
-- [ ] **21.90 Limits that hold** *(High tier: army screen and wargear engine; review, then QA)*. From the owner's ruling of 2026-12-24 (Decisions in `tasks.md`): what the rules forbid can't be added or chosen. Done when: no click can make a list the rules forbid, except by points.
+- [ ] **21.90 Limits that hold** *(High tier: army screen and wargear engine; review, then QA)*. From the owner's ruling of 2026-12-24 (Decisions in `tasks.md`): what the rules forbid can't be added or chosen. Done when: no click can make a list the rules forbid, except by points. Design, split into 21.91 to 21.94: [`taskImplDesign/21.90-limits-that-hold.md`](taskImplDesign/21.90-limits-that-hold.md).
 
 - **Copies of a unit:** a copy over the limit is refused when added or duplicated, with the reason, where the points ceiling shows its message. Today `armyCompositionWarnings.ts` only warns. Look the limits up first: 3 per datasheet, 6 for Battleline and Dedicated Transports, and whether an Epic Hero may be taken only once, which the app doesn't check at all.
 - **A click that lowers a limit** (a smaller squad, another choice) leaves an ordinary unit's picks over it, with a warning. Take them off and name them, as 20.20 does for [Crucible] characters.
