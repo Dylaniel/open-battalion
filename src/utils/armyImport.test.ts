@@ -21,6 +21,7 @@ import { loadRoster } from './rosterLoader';
 import { loadArmiesFromStorage, saveArmiesToStorage } from './storedArmies';
 import { createRealDataLoader, HAS_REAL_DATA } from './testRealData';
 import { fakeEditionLoader, fakeEleventhEdition } from './testEditions';
+import { TENTH_EDITION } from '../editions/tenth';
 
 /** The real faction files, as the app loads them, with no browser. */
 const real = createRealDataLoader();
@@ -1690,5 +1691,26 @@ describe('importing by edition (task 11.02)', () => {
     });
     const tenth = await importArmy(serializeArmy(editionArmy('a', '10th')), loader.loadRoster);
     expect(expectOk(tenth).battleline[0].totalPoints).toBe(80);
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('importArmy: over the limit on copies (task 21.91)', () => {
+  it('loads every unit and warns about four copies and two of one character', async () => {
+    const sheets = await load('Orks', '10th');
+    const sheet = (name: string): Unit => sheets.find((unit: Unit) => unit.name === name)!;
+    const army: Army = {
+      ...(await buildRealArmy('Orks', 'Orks')),
+      characters: [1, 2].map(() => createArmyUnit(sheet('Ghazghkull Thraka'))),
+      battleline: [],
+      dedicatedTransports: [],
+      otherDatasheets: [1, 2, 3, 4].map(() => createArmyUnit(sheet('Deff Dread'))),
+    };
+
+    const imported = await importArmy(serializeArmy(army), load);
+
+    expect(unitsOf(expectOk(imported))).toHaveLength(6);
+    const lines = TENTH_EDITION.getCompositionWarnings(expectOk(imported)).map((w) => w.message);
+    expect(lines).toContain('Deff Dread: 4 copies in army (10th ed limit is 3).');
+    expect(lines).toContain('Ghazghkull Thraka: 2 copies in army (10th ed limit is 1).');
   });
 });
