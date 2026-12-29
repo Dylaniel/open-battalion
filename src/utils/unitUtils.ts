@@ -118,8 +118,8 @@ const raiseToUnitMinimum = (
 
 /**
  * The widest range a ModelGroup's count can take in any state (task 6.9b): its own
- * `minQuantity` / `maxQuantity`, widened by its `limitModifiers` (a `set` value, a positive
- * `add`; a lowering modifier lets the minimum fall to 0). Load-time clamping uses this, so a
+ * `minQuantity` / `maxQuantity`, widened by its `limitModifiers` in the order they apply (a
+ * `set` value, and every positive `add` on top, so two "+1 max" make 2; a lowering modifier lets the minimum fall to 0). Load-time clamping uses this, so a
  * count the app itself allowed (a second special weapon at exactly 10 models) is not clamped
  * away by the base maximum. The live limits are `getModelGroupBounds`.
  */
@@ -129,8 +129,7 @@ const getPotentialBounds = (group: ModelGroup): { min: number; max: number } => 
   (group.limitModifiers ?? []).forEach((mod) => {
     if (mod.field === 'max') {
       if (mod.op === 'set') max = Math.max(max, mod.value);
-      else if (mod.value > 0 && mod.perCount === undefined)
-        max = Math.max(max, group.maxQuantity + mod.value);
+      else if (mod.value > 0 && mod.perCount === undefined) max += mod.value;
     } else if (mod.field === 'min') {
       if (mod.op === 'set' ? mod.value < group.minQuantity : mod.value < 0) min = 0;
     }
