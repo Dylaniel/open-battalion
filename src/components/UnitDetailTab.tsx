@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Unit } from '../types/army';
+import { Army, Unit } from '../types/army';
+import { shownAbilities } from '../utils/chapterRule';
 import { calculateUnitPoints, getSafeUnitPoints } from '../utils/unitUtils';
 import { getTypeLabels } from '../utils/typeLabels';
 import { getHeaderReasons } from '../utils/typeReasons';
@@ -28,6 +29,8 @@ import UnitStatsCard from './UnitStatsCard';
 
 interface UnitDetailTabProps {
   unit: Unit;
+  /** The army holding the unit: its chapter decides which chapter rule is listed. */
+  army: Pick<Army, 'faction' | 'subFaction' | 'edition'>;
   onBack: () => void;
   /** Functional updater against latest committed unit state; returns false when refused. */
   onUpdate: (update: (prevUnit: Unit) => Unit) => boolean;
@@ -37,6 +40,7 @@ interface UnitDetailTabProps {
 
 export default function UnitDetailTab({
   unit,
+  army,
   onBack,
   onUpdate,
   otherArmyItemCounts,
@@ -81,6 +85,7 @@ export default function UnitDetailTab({
   };
 
   const unitPoints = getSafeUnitPoints(unit);
+  const abilities = shownAbilities(drawn, army);
   const removedNotice = describeRemovedPicks(removedPicks);
   const isCrucible = unit.crucible === true;
   return (
@@ -134,9 +139,7 @@ export default function UnitDetailTab({
           <UnitCompositionSection unit={unit} onQuantityChange={handleQuantityChange} />
         )}
 
-        {drawn.abilities && drawn.abilities.length > 0 && (
-          <UnitAbilitiesSection abilities={drawn.abilities} />
-        )}
+        {abilities.length > 0 && <UnitAbilitiesSection abilities={abilities} />}
       </div>
     </div>
   );

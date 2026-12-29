@@ -9,6 +9,7 @@ import type { Army, DetachmentBonus, GamePhase, Unit } from '../types/army';
 import type { StratagemEntry } from '../types/reference';
 import { abilityParts } from './abilityDisplay';
 import { getArmyUnits } from './armyDefinitions';
+import { shownAbilities } from './chapterRule';
 import { getReferenceGuide } from './referenceData';
 import { resolveUnit } from './resolveUnit';
 import { isGamePhase, readPhases } from './rulePhases';
@@ -64,12 +65,12 @@ const bonusRules = (
       };
     });
 
-const unitRules = (stored: Unit, keys: readonly string[]): BattleModeRule[] => {
+const unitRules = (stored: Unit, keys: readonly string[], army: Army): BattleModeRule[] => {
   // A stand-in for a datasheet that wasn't found has no rules to show.
   if (stored.missingDatasheet) return [];
   // A [Crucible] character's abilities and weapons are the ones its picks give it.
   const unit = resolveUnit(stored);
-  const abilities: BattleModeRule[] = (unit.abilities ?? []).map((ability) => {
+  const abilities: BattleModeRule[] = shownAbilities(unit, army).map((ability) => {
     const { name, description } = abilityParts(ability);
     return {
       unitName: unit.name,
@@ -103,7 +104,7 @@ export const getBattleModeRules = (
   detachment: string | readonly string[] = army.detachment
 ): BattleModeRules => {
   const keys = typeof detachment === 'string' ? [detachment] : detachment;
-  const rules = getArmyUnits(army).flatMap((unit) => unitRules(unit, keys));
+  const rules = getArmyUnits(army).flatMap((unit) => unitRules(unit, keys, army));
   const stratagems = coreStratagems(army, phase);
   if (phase === 'All') return { forPhase: rules, noPhase: [], stratagems };
   return {

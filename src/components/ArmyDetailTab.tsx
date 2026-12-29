@@ -221,6 +221,7 @@ export default function ArmyDetailTab({
         <CeilingAlert message={ceilingError} />
         <UnitDetailTab
           unit={selectedUnit}
+          army={army}
           otherArmyItemCounts={otherArmyItemCounts}
           onBack={() => {
             setCeilingError(null);

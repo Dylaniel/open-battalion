@@ -274,3 +274,22 @@ describe('getBattleModeRules Core Stratagems', () => {
     expect(getBattleModeRules(army([cooks]), 'Fight').stratagems).toEqual([]);
   });
 });
+
+describe('getBattleModeRules and the chapter rule', () => {
+  const marine = unit('Marine', {
+    roster: 'Space Marines',
+    abilities: ['Oath of Moment', 'Templar Vows'],
+  });
+
+  it('lists the one the army has', () => {
+    const vows = army([marine], { faction: 'Space Marines', subFaction: 'Black Templars' });
+    expect(names(getBattleModeRules(vows, 'All').forPhase)).toEqual(['Templar Vows']);
+    const oath = army([marine], { faction: 'Space Marines' });
+    expect(names(getBattleModeRules(oath, 'All').forPhase)).toEqual(['Oath of Moment']);
+  });
+
+  it('lists one for an allied unit too', () => {
+    const allied = army([], { alliedUnits: [marine] });
+    expect(names(getBattleModeRules(allied, 'All').forPhase)).toEqual(['Oath of Moment']);
+  });
+});
