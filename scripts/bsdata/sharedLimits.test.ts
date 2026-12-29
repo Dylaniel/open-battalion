@@ -79,7 +79,7 @@ const run = (
   body: string,
   shared: string,
   models: Fixture[],
-  options: { largest?: number; skip?: string[]; pricedByMix?: boolean } = {}
+  options: { largest?: number; smallest?: number; skip?: string[]; pricedByMix?: boolean } = {}
 ): { limits: SharedLimit[]; diagnostics: RunDiagnostics } => {
   const index = indexOf(
     `<selectionEntry type="unit" id="abc-unit" name="Squad">${body}</selectionEntry>${shared}`
@@ -124,6 +124,7 @@ const run = (
     unit: { name: 'Squad', faction: 'Test' },
     models: inputs,
     largest: options.largest ?? 10,
+    ...(options.smallest === undefined ? {} : { smallest: options.smallest }),
     pricedByMix: options.pricedByMix ?? false,
     skipWrappers: new Set(options.skip ?? []),
     diagnostics,
@@ -531,12 +532,126 @@ describe('readSharedLimits: covered and left out', () => {
       'unit-wide maximum: no base, a modifier sets one',
     ]);
     const error = mods(mod('add', 'error', 'too many', when(atLeast('launcher', 3))));
-    expect(forms(2, error)).toEqual(['add error over the unit not read']);
+    expect(forms(2, error)).toEqual([]);
     const perN = mods(mod('add', 'error', 'Max 1 per 5 models', when(atLeast('launcher', 2))));
-    expect(forms(2, perN)).toEqual([
-      'add error with a per-N-models message, left to the limit modifiers',
-    ]);
+    expect(forms(2, perN)).toEqual([]);
+    const badError = mods(
+      mod('add', 'error', 'mixed', when(atLeast('launcher', 1), atLeast('abc-nothing', 2)))
+    );
+    expect(forms(2, badError)).toEqual(['add error over the unit not read']);
     const roster = mods(mod('add', 'error', 'x', when(atLeast('abc-det', 1, 'force'))));
     expect(forms(2, roster)).toEqual(['add error on the army, not a unit limit']);
+  });
+});
+
+describe('readSharedLimits: 21.13 forms', () => {
+  it('maps category links when reading error-message caps', () => {
+    const body = `<selectionEntries>${model(
+      'champ',
+      'Champ',
+      `<modifiers><modifier type="add" field="error" value="Max 1 swap">${when(
+        `<condition type="greaterThan" value="1" field="selections" scope="abc-unit" childId="cat-swap"/>`
+      )}</modifier></modifiers>` +
+        groups(
+          `<selectionEntryGroup id="p1" name="Swap" defaultSelectionEntryId="opt-a">${cons(
+            max('c1', 2, 'parent')
+          )}${links(
+            link('opt-a', 'Sword', 'sw', '<categoryLinks><categoryLink targetId="cat-swap"/></categoryLinks>'),
+            link('opt-b', 'Axe', 'ax', '<categoryLinks><categoryLink targetId="cat-swap"/></categoryLinks>')
+          )}</selectionEntryGroup>`
+        )
+    )}</selectionEntries>`;
+    const { limits } = run(body, weapon('sw', 'Sword') + weapon('ax', 'Axe'), [
+      { id: 'champ', node: 'champ', max: 1 },
+    ]);
+    expect(limits).toHaveLength(1);
+    expect(limits[0].max).toBe(1);
+    expect(places(limits[0]).sort()).toEqual(['champ/swap-axe', 'champ/swap-sword']);
+  });
+
+  it('merges a plain constraint max with an unbased error cap on the same places', () => {
+    const body =
+      `<modifiers><modifier type="add" field="error" value="Max 3 per 5"><conditionGroups><conditionGroup type="or"><conditionGroups>` +
+      `<conditionGroup type="and"><conditions><condition type="lessThan" value="10" field="selections" scope="abc-unit" childId="model"/><condition type="greaterThan" value="3" field="selections" scope="abc-unit" childId="wpn"/></conditions></conditionGroup>` +
+      `<conditionGroup type="and"><conditions><condition type="lessThan" value="5" field="selections" scope="abc-unit" childId="model"/><condition type="greaterThan" value="0" field="selections" scope="abc-unit" childId="wpn"/></conditions></conditionGroup>` +
+      `</conditionGroups></conditionGroup></conditionGroups></modifier></modifiers>` +
+      `<selectionEntries>${model(
+        'lead',
+        'Lead',
+        groups(group('g1', 'Ranged', links(link('l1', 'Combi-weapon', 'wpn'))))
+      )}${model('troop', 'Troop', links(link('l2', 'Combi-weapon', 'wpn', cons('<constraint type="min" value="1" field="selections" scope="parent" id="m1"/>'))))}</selectionEntries>`;
+    const shared = weapon('wpn', 'Combi-weapon', cons(max('u-cap', 6, 'abc-unit')));
+    const { limits } = run(body, shared, [
+      { id: 'lead', node: 'lead', max: 1 },
+      { id: 'troop', node: 'troop', max: 9 },
+    ]);
+    const combi = limits.filter((l) => l.name === 'Combi-weapon');
+    expect(combi).toHaveLength(1);
+    expect(combi[0].max).toBe(6);
+    expect(combi[0].limitModifiers?.map((m) => m.value)).toEqual([3, 0]);
+  });
+
+  it('treats a constraint scoped to a maxQuantity 1 model entry as unit-wide', () => {
+    const body = `<selectionEntries>${model(
+      'champ',
+      'Champion',
+      groups(
+        group('g1', 'Hand 1', links(link('l1', 'Plasma', 'pp', cons(max('c-pp', 1, 'champ'))), link('b1', 'Bolt', 'bp'))),
+        group('g2', 'Hand 2', links(link('l2', 'Plasma', 'pp'), link('b2', 'Bolt', 'bp')))
+      )
+    )}${model('troop', 'Troop', '')}</selectionEntries>`;
+    const shared = weapon('pp', 'Plasma pistol') + weapon('bp', 'Bolt pistol');
+    const { limits } = run(body, shared, [
+      { id: 'champ', node: 'champ', max: 1 },
+      { id: 'troop', node: 'troop', max: 4 },
+    ]);
+    expect(limits).toHaveLength(1);
+    expect(limits[0].max).toBe(1);
+    expect(places(limits[0]).sort()).toEqual(['champ/hand-1-plasma', 'champ/hand-2-plasma']);
+  });
+
+  it('emits a one-model Loadout max spanning multiple groups without a minimum', () => {
+    const body = `<selectionEntries>${model(
+      'hero',
+      'Hero',
+      groups(
+        `<selectionEntryGroup id="load" name="Loadout">${cons(
+          '<constraint type="min" value="2" field="selections" scope="parent" id="lm"/><constraint type="max" value="2" field="selections" scope="parent" id="lx"/>'
+        )}${mods(mod('set', 'lx', 1, when(atLeast('cd5c-claws', 1, 'hero'))))}${groups(
+          `<selectionEntryGroup id="g1" name="Pistols">${cons(max('p1', 1, 'parent'))}${links(link('a1', 'Pistol', 'pistol'))}</selectionEntryGroup>`,
+          `<selectionEntryGroup id="g2" name="Melee">${cons(max('p2', 2, 'parent'))}${links(link('a2', 'Claws', 'cd5c-claws'))}</selectionEntryGroup>`
+        )}</selectionEntryGroup>`
+      )
+    )}</selectionEntries>`;
+    const { limits } = run(body, weapon('pistol', 'Bolt pistol') + weapon('cd5c-claws', 'Twin claws'), [
+      { id: 'hero', node: 'hero', max: 1 },
+    ]);
+    expect(limits).toHaveLength(1);
+    expect(limits[0].min).toBeUndefined();
+    expect(limits[0].max).toBe(2);
+    expect(limits[0].limitModifiers?.[0].value).toBe(1);
+  });
+
+  it('emits a binding pool minimum even when its max cannot be exceeded', () => {
+    const body = groups(
+      `<selectionEntryGroup id="core" name="Core">${cons(
+        '<constraint type="min" value="5" field="selections" scope="parent" id="cmin"/><constraint type="max" value="10" field="selections" scope="parent" id="cmax"/>'
+      )}<selectionEntries>${model('m1', 'Vet', '')}${model('m2', 'Vet Hammer', cons(max('hm', 4)))}</selectionEntries></selectionEntryGroup>`,
+      `<selectionEntryGroup id="extra" name="Extra"><selectionEntries>${model('m3', 'Term', cons(max('tm', 4)))}</selectionEntries></selectionEntryGroup>`
+    );
+    const { limits } = run(
+      body,
+      '',
+      [
+        { id: 'vet', node: 'm1', max: 10, wrapperPath: ['core'], name: 'Vet' },
+        { id: 'vet-h', node: 'm2', max: 4, wrapperPath: ['core'], name: 'Vet Hammer' },
+        { id: 'term', node: 'm3', max: 4, wrapperPath: ['extra'], name: 'Term' },
+      ],
+      { largest: 10, smallest: 5 }
+    );
+    const core = limits.find((l) => l.min === 5);
+    expect(core).toBeDefined();
+    expect(core?.max).toBeUndefined();
+    expect(places(core!).sort()).toEqual(['vet', 'vet-h']);
   });
 });

@@ -1831,3 +1831,91 @@ describe("compositionFor and BSData's defaultAmount (task 21.24)", () => {
     expect(compositionFor(groups, 2, squad)).toEqual({ boss: 0, alpha: 1, beta: 1, gamma: 0 });
   });
 });
+
+describe('attachBranchGroupCaps per-branch model bounds and core-first tiers (task 21.13)', () => {
+  it('caps branch-0 models at <= br0.max, requires branch-1 extras at >= br1.min, and hides absent models', () => {
+    const groupIds = ['sgt', 'trooper', 'vox', 'carbine'];
+    const modelGroups: Record<string, ModelGroup> = {};
+    const bounds: Record<string, [number, number]> = {
+      sgt: [1, 2],
+      trooper: [6, 18],
+      vox: [0, 2],
+      carbine: [0, 1],
+    };
+    groupIds.forEach((id) => {
+      modelGroups[id] = {
+        id,
+        name: id,
+        category: 'follower',
+        stats: { movement: 6, toughness: 3, save: '5+', wounds: 1, leadership: '7+', objectiveControl: 2 },
+        minQuantity: bounds[id][0],
+        maxQuantity: bounds[id][1],
+        availableOptions: [],
+        equippedWargear: [],
+      };
+    });
+    const m = (groupId: string, min: number, max: number): SquadNode => ({
+      kind: 'model',
+      groupId,
+      min,
+      max,
+      sourceIds: [groupId],
+    });
+    const tree: SquadTree = {
+      children: [
+        {
+          kind: 'choice',
+          id: 'size',
+          sourceIds: ['size'],
+          branches: [
+            { upgradeId: 'b10', min: 10, max: 10, children: [m('sgt', 1, 1), m('trooper', 6, 9), m('vox', 0, 1)] },
+            {
+              upgradeId: 'b20',
+              min: 20,
+              max: 20,
+              children: [m('sgt', 2, 2), m('trooper', 12, 18), m('vox', 0, 2), m('carbine', 0, 1)],
+            },
+          ],
+        },
+      ],
+    };
+    attachBranchGroupCaps(tree, modelGroups);
+    // At 10 models: branch-0 bounds hold.
+    expect(modelBoundsAt(modelGroups.sgt, { sgt: 1, trooper: 9 })).toEqual({ min: 1, max: 1 });
+    expect(modelBoundsAt(modelGroups.vox, { sgt: 1, trooper: 9 })).toEqual({ min: 0, max: 1 });
+    expect(modelBoundsAt(modelGroups.carbine, { sgt: 1, trooper: 9 })).toEqual({ min: 0, max: 0 });
+    // At 11 models (between 10 and 20): branch-0 max lifts so the squad can grow to 20.
+    expect(modelBoundsAt(modelGroups.trooper, { sgt: 1, trooper: 10 }).max).toBe(18);
+    expect(modelBoundsAt(modelGroups.carbine, { sgt: 1, trooper: 10 }).max).toBe(1);
+    // At 20 models: 2nd sergeant is required.
+    expect(modelBoundsAt(modelGroups.sgt, { sgt: 1, trooper: 19 })).toEqual({ min: 2, max: 2 });
+  });
+
+  it('fills a required core sibling before an optional additional sibling when pricing sizes', () => {
+    const groups = ['extra-a', 'extra-b', 'core'].map((id) => ({ id }) as ModelGroup);
+    const tree: SquadTree = {
+      children: [
+        {
+          kind: 'group',
+          id: 'additional',
+          bounds: {},
+          sourceIds: [],
+          branchModifiers: [],
+          children: [
+            { kind: 'model', groupId: 'extra-a', min: 0, max: 4, sourceIds: ['extra-a'] },
+            { kind: 'model', groupId: 'extra-b', min: 0, max: 4, sourceIds: ['extra-b'] },
+          ],
+        },
+        {
+          kind: 'group',
+          id: 'core-wrap',
+          bounds: { min: 5, max: 10 },
+          sourceIds: [],
+          branchModifiers: [],
+          children: [{ kind: 'model', groupId: 'core', min: 0, max: 10, sourceIds: ['core'] }],
+        },
+      ],
+    };
+    expect(compositionFor(groups, 10, tree)).toEqual({ 'extra-a': 0, 'extra-b': 0, core: 10 });
+  });
+});
