@@ -27,6 +27,10 @@ import UnitCompositionSection from './UnitCompositionSection';
 import UnitModelsSection from './UnitModelsSection';
 import UnitStatsCard from './UnitStatsCard';
 
+/** What the last click took away, for the banner. */
+type Removed = { takenOff: string[]; withModel: string[] };
+const NOTHING_REMOVED: Removed = { takenOff: [], withModel: [] };
+
 interface UnitDetailTabProps {
   unit: Unit;
   /** The army holding the unit: its chapter decides which chapter rule is listed. */
@@ -52,7 +56,7 @@ export default function UnitDetailTab({
   const typeReasons = useMemo(() => getHeaderReasons(unit, typeViews), [unit, typeViews]);
   const pickChanges = useMemo(() => describePickChanges(unit), [unit]);
   const drawn = useMemo(() => resolveUnit(unit), [unit]);
-  const [removedPicks, setRemovedPicks] = useState<string[]>([]);
+  const [removed, setRemoved] = useState<Removed>(NOTHING_REMOVED);
 
   if (unit.missingDatasheet === true) {
     return <MissingDatasheetView name={unit.name} onBack={onBack} />;
@@ -62,9 +66,9 @@ export default function UnitDetailTab({
     drawn.modelGroups && Object.keys(drawn.modelGroups).length > 0 ? drawn.modelGroups : null;
 
   const change = (apply: (from: Unit, onRemoved?: OnPicksRemoved) => Unit) => {
-    let removed: string[] = [];
-    apply(unit, (names) => (removed = names));
-    setRemovedPicks(onUpdate((prevUnit) => apply(prevUnit)) ? removed : []);
+    let said = NOTHING_REMOVED;
+    apply(unit, (takenOff, withModel) => (said = { takenOff, withModel }));
+    setRemoved(onUpdate((prevUnit) => apply(prevUnit)) ? said : NOTHING_REMOVED);
   };
   const handleItemChange = (typeId: string, itemKey: string, action: 'add' | 'remove') =>
     change((from, onRemoved) => applyTypeItemChange(from, typeId, itemKey, action, onRemoved));
@@ -73,7 +77,7 @@ export default function UnitDetailTab({
   const handleGroupChange = (typeId: string, optionId: string, action: WargearAction) =>
     change((from, onRemoved) => applyTypeWargearChange(from, typeId, optionId, action, onRemoved));
   const handleUnitGearChange = (optionId: string, action: WargearAction) =>
-    onUpdate((prevUnit) => applyUnitGearChange(prevUnit, optionId, action));
+    change((from) => applyUnitGearChange(from, optionId, action));
 
   const handleQuantityChange = (delta: number) => {
     onUpdate((prevUnit) => {
@@ -86,7 +90,6 @@ export default function UnitDetailTab({
 
   const unitPoints = getSafeUnitPoints(unit);
   const abilities = shownAbilities(drawn, army);
-  const removedNotice = describeRemovedPicks(removedPicks);
   const isCrucible = unit.crucible === true;
   return (
     <div className="relative pb-4">
@@ -97,9 +100,10 @@ export default function UnitDetailTab({
         <PointsBadge label={`${unitPoints} pts`} isZero={unitPoints === 0} size="sm" />
       </div>
 
-      {isCrucible && (
-        <CrucibleNoticeBanner notice={removedNotice} onDismiss={() => setRemovedPicks([])} />
-      )}
+      <CrucibleNoticeBanner
+        notice={describeRemovedPicks(removed.takenOff, removed.withModel)}
+        onDismiss={() => setRemoved(NOTHING_REMOVED)}
+      />
 
       <div className="px-4 relative z-10 space-y-4">
         <UnitStatsCard
@@ -126,7 +130,6 @@ export default function UnitDetailTab({
               labels={typeLabels}
               reasons={typeReasons}
               warnings={typeWarnings}
-              notice={removedNotice}
               unitGearViews={unitGearViews}
               totalPoints={unitPoints}
               onItemChange={handleItemChange}
