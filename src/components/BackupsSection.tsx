@@ -34,7 +34,7 @@ const backupDate = (backup: BackupInfo): string =>
   backup.savedAt === null ? 'Unknown date' : new Date(backup.savedAt).toLocaleString();
 
 /**
- * Profile tab: the backups made when stored armies could not be fully read, each with its date
+ * Profile tab: the backups made before a load drops something from stored armies, each with its date
  * and size, a Download button (the raw text as a .json file) and a Delete button with a confirm.
  * Backups are never pruned automatically (owner decision 2026-12-16). All reads and removals go
  * through `storedArmies.ts`.
@@ -93,8 +93,8 @@ export default function BackupsSection({ refreshOn, readOnly }: BackupsSectionPr
     <SurfaceCard className="mb-6">
       <h3 className="text-lg font-semibold mb-3 text-of-ink dark:text-of-ink-dark">Backups</h3>
       <p className={`${mutedCls} mb-3`}>
-        Copies of saved armies OpenForge could not fully read are kept here. They are never deleted
-        automatically.
+        Copies of your saved armies, made before OpenForge drops anything from them, are kept here.
+        They are never deleted automatically.
       </p>
       {error !== null && (
         <p role="alert" className={`${errCls} mb-3`}>
