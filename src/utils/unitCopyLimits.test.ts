@@ -134,11 +134,7 @@ describe('a Warlord that makes a datasheet Battleline', () => {
   const force = (characters: Unit[], count: number): Army =>
     army({ characters, otherDatasheets: bikers(count) });
   const grow = (characters: Unit[], from: number): string | null =>
-    getCopyGrowthError(
-      force(characters, from),
-      force(characters, from + 1),
-      TENTH_COPY_LIMITS
-    );
+    getCopyGrowthError(force(characters, from), force(characters, from + 1), TENTH_COPY_LIMITS);
 
   it('allows six Warbikers and refuses the seventh', () => {
     expect(grow([wazdakka(true)], 5)).toBeNull();

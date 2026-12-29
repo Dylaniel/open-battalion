@@ -491,10 +491,7 @@ describe('getArmyCompositionWarnings', () => {
     const grinders = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'].map((mark, i) =>
       makeUnit(`g${i}`, `${mark} Soul Grinder`, 'ELITES')
     );
-    const pair = [
-      makeUnit('t1', 'Captain Titus', 'HQ'),
-      makeUnit('t2', 'Lieutenant Titus', 'HQ'),
-    ];
+    const pair = [makeUnit('t1', 'Captain Titus', 'HQ'), makeUnit('t2', 'Lieutenant Titus', 'HQ')];
     const warnings = getArmyCompositionWarnings(
       makeArmy({ characters: pair, otherDatasheets: grinders })
     ).filter((w) => w.kind === 'datasheet-limit');
