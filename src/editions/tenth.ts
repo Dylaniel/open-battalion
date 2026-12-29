@@ -12,6 +12,7 @@ import { getArmyCompositionWarnings } from '../utils/armyCompositionWarnings';
 import { sumArmyUnitPoints } from './armyPoints';
 import { parseChapterOverlays } from './chapterOverlays';
 import { TENTH_COPY_LIMITS } from './tenthCopyLimits';
+import { TENTH_ARMY_RULES } from './tenthWarlordRules';
 import type { EditionDefinition, FileImporter } from './types';
 
 /**
@@ -44,6 +45,7 @@ export const TENTH_EDITION: EditionDefinition = {
   importFactionFile,
   genericUnits: getGenericUnits(),
   copyLimits: TENTH_COPY_LIMITS,
+  armyRules: TENTH_ARMY_RULES,
   calculateArmyPoints: sumArmyUnitPoints,
   getCompositionWarnings: getArmyCompositionWarnings,
 };

@@ -24,10 +24,12 @@ Business logic lives here, not in components. Components render and call these f
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
 | `armyCategories.ts` | Category name to unit roles and army arrays, and the inverse: `moveUnitsToRoleSections` moves a saved or imported unit to its datasheet's section, with the message for it |
-| `armyLimits.ts` | The 4,000-point ceiling, the 10-army limit (with the per-edition counts shown when full), `getArmyTotalPoints`, and the army limits on adding (`keepWithinArmyLimits`: [Crucible], copies of a datasheet, `armyMax`, ceiling) |
+| `armyLimits.ts` | The 4,000-point ceiling, the 10-army limit (with the per-edition counts shown when full), `getArmyTotalPoints`, and the army limits on adding (`keepWithinArmyLimits`: [Crucible], copies of a datasheet, units kept apart, `armyMax`, ceiling) |
+| `armyActions.ts` | What add, Duplicate, Make Warlord and delete do to an army: the new army, why it was refused, and what else changed (the Warlord mark moved) |
+| `armyRules.ts` | Which units must be the Warlord, can't be, or can't be in an army together: refusals, breaches and the automatic mark. Names come from the edition's `armyRules` |
 | `unitCopyLimits.ts` | Copies of a datasheet (3, 6, or 1 for a unique one): which names count together, which datasheets the army's Warlord makes Battleline, the counts and the refusal line. Numbers and names come from the edition's `copyLimits` |
 | `armyForm.ts` | Army form checks, `buildNewArmy`, `applyArmyEdit` (keeps the id and the edition), reading typed points (digits only, never rounded) |
-| `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, and loaded or imported armies over a copies, [Crucible] or `armyMax` limit |
+| `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, and loaded or imported armies that break a Warlord or exclusion rule or are over a copies, [Crucible] or `armyMax` limit |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |
 | `abilityDisplay.ts` | `abilityParts`: a rule's name and trimmed text, omitting text when absent or blank so views print `Name:` only when text exists and never invent filler |
 | `chapterRule.ts` | `shownAbilities`: the abilities to list for a unit in an army. A Space Marines datasheet can list both Oath of Moment and Templar Vows; only the chapter's one is shown, in place of the other where a datasheet lists just that. Every view that lists a unit's abilities goes through it |
@@ -103,13 +105,13 @@ The rules files hold the storage, import and points invariants. Also:
 - **`Unit` shape (`types/army.ts`):** a unit's own choice is stored and imported only through `sanitizeStoredUnit` and `toStoredUnit`. Also check `normalizeStoredUnit` and `src/data/README.md`.
 - **`Army` shape:** `sanitizeStoredArmy` keeps unknown fields, but `parseAndValidateArmyJson` lists fields by hand. `EditArmyModal` must not send an `id`.
 - **Stored unit shape:** `sanitizeStoredUnit`, `toStoredUnit` and `hydrateUnit` must read and write the same fields. A new field bumps `ARMIES_SCHEMA_VERSION`.
-- **A new unit category:** add it to `CATEGORIES`, `Army` and `StoredArmy`. The type check then finds the objects that build an army field by field, but not the mappings from category names and unit roles: `armyCategories.ts`, and the add, delete and duplicate handlers and category list in `ArmyDetailTab`.
+- **A new unit category:** add it to `CATEGORIES`, `Army` and `StoredArmy`. The type check then finds the objects that build an army field by field, but not the mappings from category names and unit roles: `armyCategories.ts`, and the category list in `ArmyDetailTab`.
 - **A [Crucible] pick's `effect`** changes what is drawn, never a limit (`limitModifiers` do) or a price (`wargearPoints`, `weaponStep`). A new screen that shows a unit's stats, abilities or weapons calls `resolveUnit` first.
 - **Model types:** `typeId` / `typeName` are not saved (picks are keyed by group id), so changing them in the data leaves saved armies as they are. `moveModel` (`unitUtils.ts`) is the only way a model changes group inside a type. It refuses a move that load would clamp away (`getPotentialBounds`).
 - **What counts as a default or a limit** (`wargearSelection.ts`, `wargearLimits.ts`, `getModelGroupBounds`): changes warnings and counters on saved armies at the next load, and the price of a unit with paid items.
 - **Limit helpers** are repeated on purpose in `typeFindings.ts` and `wargearSelection.ts`; `typeFindings.parity.test.ts` checks they agree.
 - **Pricing or minimum size (`unitUtils.ts`), or how items are counted (`typeItems.ts`, `modelTypes.ts`):** load and import reprice every unit, so saved armies change price silently.
-- **Unit ids:** they are unique within an army and mean nothing (`generateArmyUnitId`, `ensureUniqueUnitIds`): never read a datasheet or anything else out of one. `handleDeleteUnit` filters by id, so a duplicate id would delete both units.
+- **Unit ids:** they are unique within an army and mean nothing (`generateArmyUnitId`, `ensureUniqueUnitIds`): never read a datasheet or anything else out of one. `deleteUnit` filters by id, so a duplicate id would delete both units.
 - **Faction or chapter data:** `subFactions.ts` is used by load, import, `useFactionUnits` and the picker.
 - **Storage key or format:** also the `storage` listener in `OpenForgeApp`, `useArmyViewState` and the backup key prefix.
 - **Export format:** files at every `schemaVersion` up to the current one must keep importing (`army-import.md`). A file with no `format` is refused.

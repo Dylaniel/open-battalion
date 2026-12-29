@@ -54,6 +54,8 @@ export default function OpenForgeApp() {
   const [readOnly, setReadOnly] = useState(false);
   const readOnlyRef = useRef(false);
   const [replaceToken, setReplaceToken] = useState(0);
+  // Incremented whenever a refused save reverts `armies`, so local action notices clear.
+  const [revertToken, setRevertToken] = useState(0);
   // Only the newest load may apply its result: loads are async, so a slow older one can finish late.
   const latestLoad = useRef(createLatestRequest()).current;
   // True while a reload started by another tab's change is in flight. The save effect waits, so
@@ -146,6 +148,7 @@ export default function OpenForgeApp() {
     if (after.revertArmies !== null) {
       setArmies(after.revertArmies);
       setEditionView(dismissImportNotice); // it may speak of an army the undo removed
+      setRevertToken((n) => n + 1);
     }
     if (after.usageNotice !== undefined) {
       if (after.usageNotice === null) dismissedUsage.current = null;
@@ -194,6 +197,7 @@ export default function OpenForgeApp() {
         setArmies={setArmiesGuarded}
         readOnly={readOnly}
         replaceToken={replaceToken}
+        revertToken={revertToken}
         onNotice={setViewNotice}
         edition={editionView.edition}
         onEditionViewChange={setEditionView}
