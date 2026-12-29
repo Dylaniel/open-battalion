@@ -321,7 +321,8 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Proteus Kill Team [Legends]',
     why:
       'BSData gives a Kill Team Veteran no close combat weapon; other bundles of its group ' +
-      'already hold one, so it goes into the bundles that lack it, not beside them',
+      'already hold one, so it goes into the bundles that lack it, not beside them; ' +
+      'the Terminator thunder hammer option uses the plain name',
     carried: [{ modelId: '64ea-9061-6196-a72b', items: ['Close combat weapon'] }],
     renames: [
       {
@@ -333,6 +334,11 @@ export const GEAR_FIXES: readonly GearFix[] = [
         modelGroupId: 'kill-team-veteran',
         optionId: 'veteran-weapons-astartes-shield-long-vigil-melee-weapon',
         name: 'Astartes shield, Long Vigil melee weapon & close combat weapon',
+      },
+      {
+        modelGroupId: 'kill-team-terminator',
+        optionId: 'terminator-weapons-thunder-hammer-storm-shield',
+        name: 'Terminator thunder hammer & storm shield',
       },
     ],
   },
@@ -427,18 +433,32 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Captain on Bike [Legends]',
     why:
       "BSData's claws link allows none while either group it replaces is filled, which is " +
-      'always; the groups it replaces close instead',
+      'always; the groups it replaces close instead; grav-pistol is missing from the pistol slot',
     patches: [
       { id: '648f-ecc6-5e0b-3018', op: 'dropModifiers' },
       { id: 'ff9b-7d31-69e6-1ef0', op: 'closedWhile', childId: 'fd43-829-68bc-b28f', scope: 'faf9-bf62-8eb5-a3cb' },
       { id: '9024-1cd9-2377-3627', op: 'closedWhile', childId: 'fd43-829-68bc-b28f', scope: 'faf9-bf62-8eb5-a3cb' },
+      {
+        id: 'ff9b-7d31-69e6-1ef0',
+        op: 'append',
+        links: [link('fix-captain-bike-grav-pistol', 'Grav-pistol', '1963-8e82-d06d-3b67')],
+      },
     ],
   },
   {
     datasheetId: '3f4c-1e67-66dc-ffa5',
     unit: 'Devastator Squad',
-    why: 'a new squad starts with boltguns (BSData fills the heavy weapon model first), and BSData leaves the Sergeant free to pick one weapon twice',
-    patches: [{ id: '2cdd-be22-d95d-aacb', op: 'default', entryId: '9724-313-f5d0-e06c' }],
+    why:
+      'a new squad starts with boltguns (BSData fills the heavy weapon model first), BSData leaves ' +
+      'the Sergeant free to pick one weapon twice, and omits the Sergeant storm bolter',
+    patches: [
+      { id: '2cdd-be22-d95d-aacb', op: 'default', entryId: '9724-313-f5d0-e06c' },
+      {
+        id: 'a870-498c-e5b5-e7ac',
+        op: 'append',
+        links: [link('fix-devastator-sgt-storm-bolter', 'Storm bolter', 'eb61-5cd0-5242-74cc')],
+      },
+    ],
     sharedLimits: twoDifferentWeapons('devastator-sergeant', 'weapon-1-', 'weapon-2-'),
   },
   {
@@ -504,14 +524,35 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: 'a60f-7d3a-d2f8-60cd',
     unit: 'Wolf Guard Pack Leader with Jump Pack [Legends]',
-    why: 'BSData gives the Pack Leader a close combat weapon print does not',
+    why: 'BSData gives the Pack Leader a close combat weapon and boltgun print does not',
     patches: [{ id: '9667-cfaf-767f-1cee', op: 'drop', childIds: ['e34e-ce3a-7eec-aa5b'] }],
+    notOffered: { options: ['ranged-weapons-boltgun'], weapons: ['boltgun'] },
   },
   // Task 21.14: limits BSData lacks or gets wrong (checked against print).
   {
     datasheetId: 'ca4e-47d5-a704-8e5a',
     unit: 'Assault Squad [Legends]',
-    why: 'BSData lets the eviscerator marine take a plain plasma pistol and counts the sergeant eviscerator separately from the squad cap',
+    why:
+      'BSData lets the eviscerator marine take a plain plasma pistol, counts the sergeant eviscerator ' +
+      'separately from the squad cap, and omits close combat weapon on the three special-weapon bundles',
+    patches: (
+      [
+        ['d4de-5f48-22f5-7eb0', 'fix-assault-flamer-ccw'],
+        ['203b-8760-8d4e-63ed', 'fix-assault-plasma-ccw'],
+        ['33d0-4370-9637-4b37', 'fix-assault-melta-ccw'],
+      ] as const
+    ).map(([id, linkId]) => ({
+      id,
+      op: 'append' as const,
+      links: [
+        link(linkId, 'Close combat weapon', 'b3b-a615-f023-94ef', list('constraints', 'constraint', [bound(linkId + '-min', 'min', 1), bound(linkId + '-max', 'max', 1)])),
+      ],
+    })),
+    renames: [
+      { modelGroupId: 'assault-marine-w-special-weapon', optionId: 'weapon-option-flamer', name: 'Flamer & close combat weapon' },
+      { modelGroupId: 'assault-marine-w-special-weapon', optionId: 'weapon-option-plasma-gun', name: 'Plasma gun & close combat weapon' },
+      { modelGroupId: 'assault-marine-w-special-weapon', optionId: 'weapon-option-meltagun', name: 'Meltagun & close combat weapon' },
+    ],
     notOffered: { options: [{ modelGroupId: 'assault-marine-w-eviscerator', optionId: 'pistol-option-plasma-pistol' }] },
     sharedLimits: [
       {
@@ -529,7 +570,27 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: 'bfe7-b726-9158-d5ad',
     unit: 'Assault Squad with Jump Packs [Legends]',
-    why: 'BSData lets the eviscerator marine take a plain plasma pistol and counts the sergeant eviscerator separately from the squad cap',
+    why:
+      'BSData lets the eviscerator marine take a plain plasma pistol, counts the sergeant eviscerator ' +
+      'separately from the squad cap, and omits close combat weapon on the three special-weapon bundles',
+    patches: (
+      [
+        ['6ba9-ebb5-c58f-5355', 'fix-assault-jp-flamer-ccw'],
+        ['111a-d081-2b0d-9291', 'fix-assault-jp-plasma-ccw'],
+        ['1d0c-fb7a-2e38-ed99', 'fix-assault-jp-melta-ccw'],
+      ] as const
+    ).map(([id, linkId]) => ({
+      id,
+      op: 'append' as const,
+      links: [
+        link(linkId, 'Close combat weapon', 'b3b-a615-f023-94ef', list('constraints', 'constraint', [bound(linkId + '-min', 'min', 1), bound(linkId + '-max', 'max', 1)])),
+      ],
+    })),
+    renames: [
+      { modelGroupId: 'assault-marine-with-jump-pack-w-special-weapon', optionId: 'weapon-option-flamer', name: 'Flamer & close combat weapon' },
+      { modelGroupId: 'assault-marine-with-jump-pack-w-special-weapon', optionId: 'weapon-option-plasma-gun', name: 'Plasma gun & close combat weapon' },
+      { modelGroupId: 'assault-marine-with-jump-pack-w-special-weapon', optionId: 'weapon-option-meltagun', name: 'Meltagun & close combat weapon' },
+    ],
     notOffered: {
       options: [{ modelGroupId: 'assault-marine-with-jump-pack-w-eviscerator', optionId: 'pistol-option-plasma-pistol' }],
     },
@@ -738,6 +799,261 @@ export const GEAR_FIXES: readonly GearFix[] = [
         max: 17,
         limitModifiers: [setMaxBelow(8, 11)],
       },
+    ],
+  },
+  // Task 21.83: missing, extra, and misnamed gear (checked against print).
+  {
+    datasheetId: '3006-ffe-2b0c-6b1b',
+    unit: 'Land Raider Achilles [Legends]',
+    why: "print's option list does not have the additional-weapon slot choices",
+    notOffered: {
+      options: [
+        'additional-weapon-heavy-bolter',
+        'additional-weapon-multi-melta',
+        'additional-weapon-twin-heavy-bolter',
+        'additional-weapon-twin-heavy-flamer',
+      ],
+      weapons: ['heavy-bolter', 'multi-melta', 'twin-heavy-bolter', 'twin-heavy-flamer'],
+    },
+  },
+  {
+    datasheetId: 'd324-8119-7bf-d5e1',
+    unit: 'Repressor [Legends]',
+    why: 'BSData carries armoured tracks that print omits',
+    patches: [{ id: 'f2ce-83a9-f033-732b', op: 'drop', childIds: ['d6f3-b5d0-b9ef-ac6f'] }],
+  },
+  {
+    datasheetId: 'f1b9-b2e8-4ccf-d6cb',
+    unit: 'Vanguard Veteran Squad [Legends]',
+    why: 'BSData gives the Sergeant Vanguard Veteran Weapon instead of Heirloom Weapon',
+    patches: [
+      { id: '6942-e38d-5ae0-be75', op: 'drop', childIds: ['6dc9-3494-9724-c104'] },
+      {
+        id: '6942-e38d-5ae0-be75',
+        op: 'append',
+        links: [
+          link(
+            'fix-vv-sgt-heirloom',
+            'Heirloom Weapon',
+            'e3ca-6948-bb6f-1919',
+            list('constraints', 'constraint', [
+              bound('fix-vv-sgt-heirloom-min', 'min', 1),
+              bound('fix-vv-sgt-heirloom-max', 'max', 1),
+            ])
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '60cb-cc1-c820-86f5',
+    unit: 'Venerable Dreadnought [Legends]',
+    why: 'BSData pairs a close combat weapon with the missile launcher arm; print offers only the missile launcher',
+    patches: [{ id: '2325-d78f-1336-1d5f', op: 'drop', childIds: ['5288-f362-ca57-bdfd'] }],
+    renames: [
+      {
+        modelGroupId: 'venerable-dreadnought-legends',
+        optionId: 'dreadnought-arm-weapons-close-combat-weapon-w-missile-launcher',
+        name: 'Missile Launcher',
+      },
+    ],
+  },
+  {
+    datasheetId: '790d-9fdf-b359-62ba',
+    unit: 'Corsair Cloud Dancer Band [Legends]',
+    why: 'BSData omits scatter laser from both twin shuriken catapult replacement groups',
+    patches: [
+      {
+        id: '34d9-48b3-99cf-eaa0',
+        op: 'append',
+        links: [link('fix-cloud-dancer-felarch-scatter-laser', 'Scatter laser', '2eb5-9b87-8e66-ed1a')],
+      },
+      {
+        id: '90c4-781f-c656-ad97',
+        op: 'append',
+        links: [link('fix-cloud-dancer-scatter-laser', 'Scatter laser', '2eb5-9b87-8e66-ed1a')],
+      },
+    ],
+  },
+  {
+    datasheetId: '4b76-f049-77b1-38bf',
+    unit: 'Macharius Omega [Legends]',
+    why: 'BSData omits the optional hunter-killer missile',
+    patches: [
+      {
+        id: '4682-8f91-a273-0d0e',
+        op: 'append',
+        groups: [
+          {
+            '@_id': 'fix-macharius-omega-hkm-group',
+            '@_name': 'Hunter-killer missile',
+            ...list('constraints', 'constraint', [bound('fix-macharius-omega-hkm-max', 'max', 1)]),
+            ...list('entryLinks', 'entryLink', [
+              link('fix-macharius-omega-hkm', 'Hunter-killer missile', '37aa-e4f5-30bd-c59c'),
+            ]),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '5c5f-8f23-7f13-2af6',
+    unit: 'Munitorum Servitors [Legends]',
+    why: 'BSData omits the close combat weapon listed in print on Munitorum Servitors',
+    patches: [
+      {
+        id: '7d97-1421-c456-d7b8',
+        op: 'append',
+        links: [
+          link(
+            'fix-servitor-ccw',
+            'Close combat weapon',
+            '259f-465a-2f71-4dd0',
+            list('constraints', 'constraint', [
+              bound('fix-servitor-ccw-min', 'min', 1),
+              bound('fix-servitor-ccw-max', 'max', 1),
+            ])
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '7e7a-96f6-cad0-50ec',
+    unit: 'Decimator [Legends]',
+    why: 'BSData omits the armoured feet carried by the Decimator',
+    patches: [
+      {
+        id: '7e7a-96f6-cad0-50ec',
+        op: 'append',
+        links: [
+          link(
+            'fix-decimator-armoured-feet',
+            'Armoured feet',
+            'ca07-6ba0-e864-2d6e',
+            list('constraints', 'constraint', [
+              bound('fix-decimator-armoured-feet-min', 'min', 1),
+              bound('fix-decimator-armoured-feet-max', 'max', 1),
+            ])
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '3d36-e9d7-54c5-deb7',
+    unit: 'Terrax-pattern Termite [Legends]',
+    why: 'BSData names the combi-bolters as storm bolters',
+    renames: [
+      {
+        modelGroupId: 'terrax-pattern-termite-legends',
+        optionId: 'weapons-two-storm-bolters',
+        name: 'Two combi-bolters',
+      },
+    ],
+  },
+  {
+    datasheetId: '8569-2390-d4db-30fd',
+    unit: 'Daemonifuge',
+    why: "BSData names The Outcast's Weapons as The Outcast's Blades",
+    itemRenames: [{ modelGroupId: 'kyganil-of-the-bloody-tears', id: 'the-outcasts-blades', name: "The Outcast's Weapons" }],
+  },
+  {
+    datasheetId: '1d1-f0d2-b810-12fe',
+    unit: 'Goliath Truck',
+    why: 'BSData names armoured hull as Goliath wheels',
+    itemRenames: [{ modelGroupId: 'goliath-truck', id: 'goliath-wheels', name: 'Armoured hull' }],
+  },
+  {
+    datasheetId: '4f4-2157-2cb5-8bb',
+    unit: 'Magus',
+    why: 'BSData names Magus stave as force stave',
+    itemRenames: [{ modelGroupId: 'magus', id: 'force-stave', name: 'Magus stave' }],
+  },
+  {
+    datasheetId: '5b7d-54ea-f7a8-9688',
+    unit: 'Chronomancer',
+    why: "BSData names aeonstave as Chronomancer's stave",
+    itemRenames: [{ modelGroupId: 'chronomancer', id: 'chronomancers-stave', name: 'Aeonstave' }],
+  },
+  {
+    datasheetId: 'de8f-24f9-c543-92b7',
+    unit: 'Gretchin',
+    why: 'BSData names Runtherd tools as Grot-smacka',
+    itemRenames: [{ modelGroupId: 'runtherd', id: 'grot-smacka', name: 'Runtherd tools' }],
+  },
+  {
+    datasheetId: 'b803-bafc-2b52-160d',
+    unit: 'Kustom Boosta-blasta',
+    why: 'BSData names spiked ram as spiked wheels',
+    itemRenames: [{ modelGroupId: 'kustom-boosta-blasta', id: 'spiked-wheels', name: 'Spiked ram' }],
+  },
+  {
+    datasheetId: 'ce45-db08-3795-18a9',
+    unit: 'Zodgrod Wortsnagga',
+    why: 'BSData names slugga as Squigstoppa',
+    itemRenames: [{ modelGroupId: 'zodgrod-wortsnagga', id: 'squigstoppa', name: 'Slugga' }],
+  },
+  {
+    datasheetId: 'a077-e1c9-f8f0-d38',
+    unit: 'Fortis Kill Team',
+    why: 'BSData names the Desolation rocket launchers as missile launchers',
+    itemRenames: [
+      {
+        modelGroupId: 'kill-team-intercessor-w-superfrag-missile-launcher',
+        id: 'superfrag-missile-launcher',
+        name: 'Superfrag rocket launcher',
+      },
+      {
+        modelGroupId: 'kill-team-intercessor-w-superkrak-missile-launcher',
+        id: 'superkrak-missile-launcher',
+        name: 'Superkrak rocket launcher',
+      },
+    ],
+  },
+  {
+    datasheetId: '303-267f-e45c-6aa9',
+    unit: 'Kommandos',
+    why: 'BSData names speshul Kommando shoota as kustom shoota',
+    itemRenames: [{ modelGroupId: 'kommandos-w-kustom-shoota', id: 'kustom-shoota', name: 'Speshul Kommando shoota' }],
+  },
+  {
+    datasheetId: 'ebd9-7175-3f0c-72a9',
+    unit: 'Knight Preceptor',
+    why: 'BSData names Questoris multi-laser as Preceptor multi-laser in the weapon option',
+    renames: [
+      {
+        modelGroupId: 'knight-preceptor',
+        optionId: 'preceptor-multi-laser-preceptor-multi-laser',
+        name: 'Questoris multi-laser',
+      },
+    ],
+  },
+  {
+    datasheetId: '6844-986c-b0ea-6dd5',
+    unit: 'Chaos Thunderhawk [Legends]',
+    why: 'BSData names hellstrike missile battery as hellstrike missile array',
+    renames: [
+      {
+        modelGroupId: 'chaos-thunderhawk-legends',
+        optionId: 'bombs-or-missiles-hellstrike-missile-array',
+        name: 'Hellstrike missile battery',
+      },
+    ],
+  },
+  {
+    datasheetId: '9030-f62d-417-fc92',
+    unit: 'Plague Marines',
+    why: 'BSData names the Plague Champion bolt pistol as plague bolt pistol',
+    renames: [{ modelGroupId: 'plague-champion', optionId: 'boltgun-plague-bolt-pistol', name: 'Bolt pistol' }],
+  },
+  {
+    datasheetId: '7f73-6728-df6f-1446',
+    unit: 'Krootox Rampagers',
+    why: 'BSData names close combat weapon and Krootox fists as hunting blades and Rampager fists',
+    itemRenames: [
+      { modelGroupId: 'krootox-rampagers', id: 'hunting-blades', name: 'Close combat weapon' },
+      { modelGroupId: 'krootox-rampagers', id: 'rampager-fists', name: 'Krootox fists' },
     ],
   },
 ];
