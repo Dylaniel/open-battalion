@@ -108,6 +108,46 @@ describe('getCopyGrowthError', () => {
   });
 });
 
+describe('a Warlord that makes a datasheet Battleline', () => {
+  const wazdakka = (isWarlord: boolean): Unit => ({
+    ...unit('Wazdakka Gutsmek', 'HQ'),
+    isWarlord,
+  });
+  const bikers = (count: number): Unit[] => copies('Warbikers', count, 'FAST_ATTACK');
+  const force = (characters: Unit[], count: number): Army =>
+    army({ characters, otherDatasheets: bikers(count) });
+  const grow = (characters: Unit[], from: number): string | null =>
+    getCopyGrowthError(
+      force(characters, from),
+      force(characters, from + 1),
+      TENTH_COPY_LIMITS
+    );
+
+  it('allows six Warbikers and refuses the seventh', () => {
+    expect(grow([wazdakka(true)], 5)).toBeNull();
+    expect(grow([wazdakka(true)], 6)).toBe('An army can have no more than 6 Warbikers units.');
+  });
+
+  it.each([
+    ['present but not the Warlord', [wazdakka(false)]],
+    ['absent', []],
+  ])('allows three while Wazdakka is %s', (_label, characters) => {
+    expect(grow(characters, 2)).toBeNull();
+    expect(grow(characters, 3)).toBe('An army can have no more than 3 Warbikers units.');
+  });
+
+  it('keeps an army left over three, lets it be edited, and refuses another copy', () => {
+    const left = force([wazdakka(false)], 5);
+    expect(countUnitCopies(left, TENTH_COPY_LIMITS).get('warbikers')).toMatchObject({
+      count: 5,
+      limit: 3,
+    });
+    expect(getCopyGrowthError(left, left, TENTH_COPY_LIMITS)).toBeNull();
+    expect(getCopyGrowthError(left, force([wazdakka(false)], 4), TENTH_COPY_LIMITS)).toBeNull();
+    expect(grow([wazdakka(false)], 5)).not.toBeNull();
+  });
+});
+
 describe('formatCopyRefusal', () => {
   it('takes its number from the count', () => {
     expect(formatCopyRefusal({ names: ['X'], count: 8, limit: 6 })).toBe(

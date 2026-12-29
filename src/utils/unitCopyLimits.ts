@@ -35,9 +35,25 @@ const isBattlelineOrTransport = (category: UnitCategory, unit: Unit): boolean =>
   unit.role === 'TROOPS' ||
   unit.role === 'DEDICATED_TRANSPORT';
 
+/** The keys of the datasheets the army's Warlord makes Battleline. */
+const getWarlordBattlelineKeys = (army: Army, limits: CopyLimits): Set<string> => {
+  const characters = Array.isArray(army.characters) ? army.characters : [];
+  const warlords = new Set(
+    characters
+      .filter((unit) => unit?.isWarlord === true && typeof unit.name === 'string')
+      .map((unit) => getUnitCopyKey(unit.name, limits))
+  );
+  return new Set(
+    limits.warlordBattleline
+      .filter(({ warlord }) => warlords.has(getUnitCopyKey(warlord, limits)))
+      .flatMap(({ datasheets }) => datasheets.map((name) => getUnitCopyKey(name, limits)))
+  );
+};
+
 /** Every datasheet in `army`, stubs included, with its count and its limit, by copy key. */
 export const countUnitCopies = (army: Army, limits: CopyLimits): Map<string, UnitCopyCount> => {
   const uniqueKeys = new Set(limits.uniqueNames.map((name) => getUnitCopyKey(name, limits)));
+  const warlordBattleline = getWarlordBattlelineKeys(army, limits);
   const counts = new Map<string, UnitCopyCount>();
 
   for (const category of CATEGORIES) {
@@ -64,7 +80,10 @@ export const countUnitCopies = (army: Army, limits: CopyLimits): Map<string, Uni
       const lower = name.toLowerCase();
       if (!entry.names.some((n) => n.toLowerCase() === lower)) entry.names.push(name);
       entry.count += 1;
-      if (!uniqueKeys.has(key) && isBattlelineOrTransport(category, unit)) {
+      if (
+        !uniqueKeys.has(key) &&
+        (warlordBattleline.has(key) || isBattlelineOrTransport(category, unit))
+      ) {
         entry.limit = limits.battlelineOrTransport;
       }
       counts.set(key, entry);

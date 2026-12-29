@@ -15,6 +15,11 @@ export interface CopyLimits {
   readonly uniqueNames: readonly string[];
   /** Groups of names that count as one datasheet. */
   readonly sameNames: readonly (readonly string[])[];
+  /** While `warlord` is the army's Warlord, `datasheets` are Battleline. */
+  readonly warlordBattleline: readonly {
+    readonly warlord: string;
+    readonly datasheets: readonly string[];
+  }[];
 }
 
 /**
