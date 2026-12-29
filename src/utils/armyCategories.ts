@@ -81,8 +81,8 @@ export interface SectionMove {
 
 /**
  * The inverse of `getCategoryRoles` (task 21.92): a saved unit whose section is not the one the
- * picker offers its datasheet in moves to that one, appended in the order read. A unit leaving
- * Characters stops being the Warlord. Stubs, Allied Units and unknown roles stay, and only 10th
+ * picker offers its datasheet in moves to that one, appended in the order read. A moved unit is
+ * never the Warlord: only leaving Characters counts as losing it. Stubs, Allied Units and unknown roles stay, and only 10th
  * edition armies change. Returns `army` itself when nothing moves. Never call it inside hydration:
  * `compareArmyChoices` matches units by section and position.
  */
@@ -101,8 +101,9 @@ export const moveUnitsToRoleSections = (army: Army): { army: Army; moves: Sectio
       }
       const [to, section] = target;
       const lostWarlord: boolean = from === 'characters' && unit.isWarlord === true;
+      // A flag outside Characters does nothing; carried in, it would be a second Warlord.
       const moved: Unit = { ...unit };
-      if (from === 'characters') delete moved.isWarlord;
+      delete moved.isWarlord;
       (arrived[to] ??= []).push(moved);
       moves.push({
         armyName: army.armyName,

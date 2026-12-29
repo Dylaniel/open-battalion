@@ -102,6 +102,19 @@ describe('moveUnitsToRoleSections', () => {
     expect(describeSectionMoves(whole)).toContain(`In "${start}":`);
   });
 
+  it('never carries a Warlord flag along with a moved unit', () => {
+    const { army: after, moves } = moveUnitsToRoleSections(
+      army({
+        characters: [unit('boss', 'HQ', { isWarlord: true }), unit('two', 'HQ', { isWarlord: true })],
+        otherDatasheets: [unit('priest', 'HQ', { isWarlord: true })],
+        battleline: [unit('tank', 'HEAVY_SUPPORT', { isWarlord: true })],
+      })
+    );
+    expect(after.characters.map((entry) => entry.isWarlord)).toEqual([true, true, undefined]);
+    expect(after.otherDatasheets[0].isWarlord).toBeUndefined();
+    expect(moves.map((move) => move.lostWarlord)).toEqual([false, false]);
+  });
+
   it('gives one message for several armies and counts identical lines', () => {
     const priest = unit('priest', 'HQ');
     const moved = moveArmiesToRoleSections([
