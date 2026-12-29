@@ -8,7 +8,8 @@
  * - **Edit by moves.** An item's "+" / "-" never changes the type's model count: it moves one
  *   model between the type's loadout groups (`moveModel`) and sets or clears a pick, so the price
  *   changes only through paid items. The header "+" / "-" changes the count, on a plain member
- *   (`getMemberPriority`); only a unit above its size may lose a swapped model (`applyCount`).
+ *   (`getMemberPriority`); only a unit above its size, or a dead end under shared limits, may lose a
+ *   swapped model (`applyCount`, `countByAnyModel`).
  * - **The engine is the judge.** Every click is built as a candidate per-group state and asked
  *   of `changeWargear`, `moveModel` and `applyModelGroupDelta`, which stay the only judges of
  *   limits. On top, a multi-model item or header click is refused when its after-state has any
