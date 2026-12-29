@@ -22,6 +22,23 @@ export interface CopyLimits {
   }[];
 }
 
+/** Which units must be the Warlord, can't be, or keep others out. Names are datasheet names. */
+export interface ArmyRules {
+  readonly mustBeWarlord: readonly string[];
+  readonly neverWarlord: readonly string[];
+  /** Bars that hold only in one army faction (`Army.faction`). */
+  readonly neverWarlordIn: Readonly<Record<string, readonly string[]>>;
+  /** `neverWarlord` names a detachment lets be Warlord, by army faction, then detachment. */
+  readonly warlordBarLiftedBy: Readonly<
+    Record<string, Readonly<Record<string, readonly string[]>>>
+  >;
+  /** No unit of `units` may be in an army with any unit of `excludes`. */
+  readonly exclusions: readonly {
+    readonly units: readonly string[];
+    readonly excludes: readonly string[];
+  }[];
+}
+
 /**
  * Everything that differs between Warhammer 40,000 editions. An edition with no data has empty
  * tables; it never borrows another edition's.
@@ -49,6 +66,8 @@ export interface EditionDefinition {
   readonly genericUnits: Unit[];
   /** Null while the edition's limits aren't in the app: no copy is then refused. */
   readonly copyLimits: CopyLimits | null;
+  /** Null while the edition's rules aren't in the app: nothing is then refused or marked. */
+  readonly armyRules: ArmyRules | null;
   readonly calculateArmyPoints: (army: Army) => number;
   readonly getCompositionWarnings: (army: Army) => ArmyCompositionWarning[];
 }

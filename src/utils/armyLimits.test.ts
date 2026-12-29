@@ -374,3 +374,29 @@ describe('limits on copies of a datasheet (task 21.91)', () => {
     expect(keepWithinArmyLimits(full, next)).toBe(next);
   });
 });
+
+describe('units that cannot be in an army together', () => {
+  const unit = (name: string): Unit => ({ id: name, name, role: 'HQ', basePoints: 0 }) as Unit;
+  const withCharacters = (...names: string[]): Army => ({
+    id: 'a',
+    armyName: 'A',
+    edition: '10th',
+    faction: "T'au Empire",
+    detachment: '',
+    points: 2000,
+    characters: names.map(unit),
+    battleline: [],
+    dedicatedTransports: [],
+    otherDatasheets: [],
+    alliedUnits: [],
+  });
+
+  it('refuses the change and keeps the army', () => {
+    const before = withCharacters('Commander Farsight');
+    const after = withCharacters('Commander Farsight', 'Ethereal');
+    expect(getArmyChangeError(before, after)).toBe(
+      "Commander Farsight and Ethereal can't be in the same army."
+    );
+    expect(keepWithinArmyLimits(before, after)).toBe(before);
+  });
+});

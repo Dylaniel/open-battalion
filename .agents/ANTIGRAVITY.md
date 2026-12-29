@@ -2,16 +2,17 @@
 
 > Only for an orchestrator running in Antigravity (owner decision 2026-12-17). It adds to `.agents/ORCHESTRATOR.md` §0; tiers and § numbers below refer to that file.
 
-- **Sub-agent models:** pass `Model` every time. `inherit` runs the sub-agent on this session's own model (seen 2026-12-21: `gemini-4-neon-high`, a Heavy model, which needs the owner's yes, §1a); treat leaving it out the same way.
+- **Sub-agent models:** pass `Model` (or `model` in a swarm) every time. `inherit` (or omitting `model` in a swarm) runs the sub-agent on this session's own model (seen 2026-12-21: `gemini-4-neon-high`, a Heavy model, which needs the owner's yes, §1a); treat leaving it out the same way.
 
-  | `Model` | Runs on |
+  | `Model` (or `swarm` `model`) | Runs on |
   |---|---|
-  | `flash` | Gemini 4 Hydrogen: the default for Standard work (owner, 2026-12-17) |
-  | `flash_lite` | Flash Lite: purely mechanical work |
-  | `inherit`, `pro` | Heavy when this session is; only with the owner's yes |
+  | `Gemini Helium (High)`, `Gemini Helium (Medium)`, `Gemini Helium (Low)` | Gemini Helium (`gemini-helium-high`, `gemini-helium-medium`, `gemini-helium-low`): preferred Standard sub-agent model (owner, 2026-12-28). Match effort to `ORCHESTRATOR.md` §1b (High for High-tier logic, parser, persistence, High reviews, and first QA pass; Medium default; Low for mechanical work). Never XHigh (§1b). |
+  | `flash` (or `Gemini Hydrogen (Low)`, `Gemini Hydrogen (Medium)`, `Gemini Hydrogen (High)`) | Gemini 4 Hydrogen: fallback Standard model (original default, owner 2026-12-17). Never XHigh (§1b). |
+  | `flash_lite` | Flash Lite: Light tier, purely mechanical work (on `invoke_subagent`; in a swarm, use `Gemini Helium (Low)`). |
+  | `inherit`, `pro`, `Gemini Neon`, `Gemini Carbon`, Orchestrator | Heavy (or inherits Heavy when this session is); only with the owner's yes (§1a). |
 
-  - Explicit model and effort names are also offered, but untested here. To see what a sub-agent ran on, read `"model"` in `<brain>/<conversation-id>/.system_generated/logs/transcript.jsonl`; it can't tell you itself.
-  - Use `invoke_subagent`, never `swarm`, unless the owner invokes `/swarm`.
+  - To see what a sub-agent ran on, read `"model"` in `<brain>/<conversation-id>/.system_generated/logs/transcript.jsonl`; it can't tell you itself.
+  - Use `invoke_subagent`, never `swarm`, unless the owner invokes /swarm. When /swarm is active, always pass an explicit non-Heavy `model` (normally `Gemini Helium (High)`, `Gemini Helium (Medium)`, or `Gemini Helium (Low)`) on every swarm worker (including the stall monitor) and use `workspace: "inherit"` pointing at existing worktrees so no extra folders are created.
 - **Commands** run in Windows PowerShell 5.1, not Git Bash: translate the bash examples in the skills and RUNBOOK (no `&&`). There are no tools for deleting, moving or searching files, so those are commands too.
 - **Commits can fail.** With the permission setting on manual review, `git commit` stopped with "Permission denied" on `.git/index.lock`, probably because commands ran in a sandbox. Don't work around it: tell the owner.
 - **The agent guard runs here** (`.agents/hooks.json`) on every tool call, for sub-agents too. If it blocks you, do what its message says or report it; don't reach the same end another way. It misses some deletes (`scripts/README.md`, "The agent guard"), so stay careful near linked folders.

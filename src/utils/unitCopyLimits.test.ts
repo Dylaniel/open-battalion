@@ -168,3 +168,26 @@ describe('formatCopyRefusal', () => {
     );
   });
 });
+
+describe('a limit that a Warlord change lowers', () => {
+  const bikes = copies('Warbikers', 5);
+  const withWarlord = (isWarlord: boolean, extra: Unit[] = []): Army =>
+    army({
+      characters: [{ ...unit('Wazdakka Gutsmek', 'HQ'), isWarlord }],
+      otherDatasheets: [...bikes, ...extra],
+    });
+
+  it('is refused though the count is the same', () => {
+    expect(getCopyGrowthError(withWarlord(true), withWarlord(false), TENTH_COPY_LIMITS)).toBe(
+      'An army can have no more than 3 Warbikers units.'
+    );
+  });
+
+  it('lets an army already over keep its excess', () => {
+    const broken = withWarlord(false);
+    expect(
+      getCopyGrowthError(broken, withWarlord(false, [unit('Boyz', 'TROOPS')]), TENTH_COPY_LIMITS)
+    ).toBeNull();
+    expect(getCopyGrowthError(broken, withWarlord(true), TENTH_COPY_LIMITS)).toBeNull();
+  });
+});

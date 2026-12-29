@@ -167,3 +167,10 @@ describe('limits on copies of a datasheet (task 21.91)', () => {
     expect(eleventh.copyLimits).toBeNull();
   });
 });
+
+describe('the Warlord and exclusion rules of each edition', () => {
+  it('are the table in 10th and absent in 11th', () => {
+    expect(getEdition('10th').armyRules?.mustBeWarlord).toContain('Ghazghkull Thraka');
+    expect(getEdition('11th').armyRules).toBeNull();
+  });
+});
