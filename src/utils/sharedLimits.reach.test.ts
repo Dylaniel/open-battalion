@@ -27,7 +27,7 @@ import {
  * No shared limit may leave a dead end (task 21.11): from every legal state a walk meets, some
  * sequence of enabled clicks leads to the smallest and to the largest size. Every limit here can
  * be met at every size. A click is enabled exactly when it changes the unit, so the search applies
- * clicks instead of building views.
+ * clicks; header buttons count only for the types whose counter is shown (`showsCounter`).
  */
 
 const from = (value: number) => ({
@@ -166,7 +166,27 @@ const keysOf = (unit: Unit, typeId: string): string[] => {
   return keys;
 };
 
-/** Every click that may be on the screen, as a function: item and one-model clicks, then header. */
+/**
+ * The types whose header buttons the player has. `showsCounter` follows from the datasheet and the
+ * model counts alone, so it is cached by those (the view is slow to build).
+ */
+const counters = new WeakMap<object, Map<string, string[]>>();
+const countersOf = (unit: Unit): string[] => {
+  const sheet = unit.modelGroups!;
+  const bySize = counters.get(sheet) ?? new Map<string, string[]>();
+  counters.set(sheet, bySize);
+  const size = JSON.stringify(Object.entries(unit.composition!).sort());
+  let ids = bySize.get(size);
+  if (ids === undefined) {
+    ids = getUnitTypeView(unit)
+      .filter((v) => v.showsCounter)
+      .map((v) => v.id);
+    bySize.set(size, ids);
+  }
+  return ids;
+};
+
+/** Every click on the screen, as a function: item and one-model clicks, then header. */
 const clicks = (unit: Unit): (() => Unit)[] => {
   const result: (() => Unit)[] = [];
   getModelTypes(unit).forEach((type) => {
@@ -184,8 +204,8 @@ const clicks = (unit: Unit): (() => Unit)[] => {
       );
     }
   });
-  getModelTypes(unit).forEach((type) =>
-    ([1, -1] as const).forEach((d) => result.push(() => applyTypeCountChange(unit, type.id, d)))
+  countersOf(unit).forEach((id) =>
+    ([1, -1] as const).forEach((d) => result.push(() => applyTypeCountChange(unit, id, d)))
   );
   return result;
 };
@@ -205,9 +225,7 @@ const reaches = (start: Unit, target: number, known: Set<string>): boolean => {
     if (seen.has(key) || seen.size >= 2000) return false;
     seen.add(key);
     const toward = total(unit) < target ? 1 : -1;
-    const header = getModelTypes(unit).map(
-      (type) => () => applyTypeCountChange(unit, type.id, toward)
-    );
+    const header = countersOf(unit).map((id) => () => applyTypeCountChange(unit, id, toward));
     const found = header.concat(clicks(unit)).some((click) => {
       const next = click();
       return next !== unit && visit(next);
@@ -239,9 +257,10 @@ const legalStates = (sheet: Unit, walks: number, steps: number): Unit[] => {
       const all = clicks(unit);
       let next = unit;
       for (let tries = 0; tries < 12 && next === unit; tries += 1) {
-        const header = lean !== 2 && random() < 0.3;
+        const counted = countersOf(unit).slice(-1)[0];
+        const header = counted !== undefined && lean !== 2 && random() < 0.3;
         next = header
-          ? applyTypeCountChange(unit, getModelTypes(unit).slice(-1)[0].id, lean === 0 ? 1 : -1)
+          ? applyTypeCountChange(unit, counted, lean === 0 ? 1 : -1)
           : all[Math.floor(random() * all.length)]();
       }
       unit = next;
