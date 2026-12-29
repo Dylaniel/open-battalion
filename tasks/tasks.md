@@ -68,6 +68,7 @@ The other tasks of this batch, and what applies to all of them: [`batch-18-10th-
 - [ ] **21.13 Limits by squad size in the parser** (causes B, D, G and Proteus, 102): "for every N models", squads with two sizes, shared minimums.
 - [ ] **21.14 Limits BSData lacks** (cause E and Grenadiers, 70): hand fixes from print; also the Gladiator Valiant's mount and the Assault Squad's plasma pistol (`known-issues.md`), and the 13 Wraith entries accepted (two of the same weapon are allowed).
 - [/] **21.91 Copies of a unit** (first part of 21.90, app only, built beside the data tasks): adding or duplicating a unit over its limit is refused with the reason: three of a datasheet, six for Battleline and Dedicated Transports, one of a unique unit. A saved army over a limit still loads whole. Design: [`taskImplDesign/21.90-limits-that-hold.md`](taskImplDesign/21.90-limits-that-hold.md).
+- [/] **21.92 A saved unit moves to its section** (second part of 21.90, app only): a unit saved before 21.00 moved it (Chaplain Grimaldus, the Wardens of Ultramar) goes to the section it belongs in on load and import, and the player is told. Design: [`taskImplDesign/21.90-limits-that-hold.md`](taskImplDesign/21.90-limits-that-hold.md).
 
 ---
 
