@@ -1,0 +1,99 @@
+/**
+ * How many copies of a datasheet an army holds and may hold. The composition warnings and the
+ * refusal of an add or duplicate (`getCopyLimitError`, `armyLimits.ts`) both read these counts, so
+ * they can't disagree. The numbers and names come from the edition (`CopyLimits`).
+ */
+import type { CopyLimits } from '../editions/types';
+import type { Army, Unit } from '../types/army';
+import { CATEGORIES } from './armyDefinitions';
+import type { UnitCategory } from './armyDefinitions';
+
+export interface UnitCopyCount {
+  /** The distinct names the units go by in this army, first one first. */
+  names: string[];
+  count: number;
+  limit: number;
+}
+
+const normalizeName = (name: string): string =>
+  name
+    .trim()
+    .replace(/[‘’]/g, "'")
+    .replace(/\s*\[Legends\]$/i, '')
+    .toLowerCase();
+
+/** What units of one datasheet have in common. `[Crucible]` stays part of a name. */
+export const getUnitCopyKey = (name: string, limits: CopyLimits): string => {
+  const own = normalizeName(name);
+  const group = limits.sameNames.find((names) => names.some((n) => normalizeName(n) === own));
+  return group === undefined ? own : normalizeName(group[0]);
+};
+
+const isBattlelineOrTransport = (category: UnitCategory, unit: Unit): boolean =>
+  category === 'battleline' ||
+  category === 'dedicatedTransports' ||
+  unit.role === 'TROOPS' ||
+  unit.role === 'DEDICATED_TRANSPORT';
+
+/** Every datasheet in `army`, stubs included, with its count and its limit, by copy key. */
+export const countUnitCopies = (army: Army, limits: CopyLimits): Map<string, UnitCopyCount> => {
+  const uniqueKeys = new Set(limits.uniqueNames.map((name) => getUnitCopyKey(name, limits)));
+  const counts = new Map<string, UnitCopyCount>();
+
+  for (const category of CATEGORIES) {
+    const list = army[category];
+    if (!Array.isArray(list)) continue;
+
+    for (const unit of list) {
+      if (!unit || typeof unit !== 'object') continue;
+
+      const rawName = typeof unit.name === 'string' ? unit.name.trim() : '';
+      // Copies are counted by name; a unit with a blank one by its datasheet. The unit's own
+      // `id` says nothing about which datasheet it is.
+      const fallbackId =
+        typeof unit.datasheetId === 'string' ? unit.datasheetId.trim().toLowerCase() : '';
+      const key = rawName !== '' ? getUnitCopyKey(rawName, limits) : fallbackId;
+      if (key === '') continue;
+
+      const name = rawName || fallbackId;
+      const entry = counts.get(key) ?? {
+        names: [],
+        count: 0,
+        limit: uniqueKeys.has(key) ? limits.unique : limits.datasheet,
+      };
+      const lower = name.toLowerCase();
+      if (!entry.names.some((n) => n.toLowerCase() === lower)) entry.names.push(name);
+      entry.count += 1;
+      if (!uniqueKeys.has(key) && isBattlelineOrTransport(category, unit)) {
+        entry.limit = limits.battlelineOrTransport;
+      }
+      counts.set(key, entry);
+    }
+  }
+
+  return counts;
+};
+
+/** Why another copy is refused, naming the unit (or the units that count together) and the number. */
+export const formatCopyRefusal = ({ names, limit }: UnitCopyCount): string => {
+  const who = names.join(' and ');
+  if (limit === 1) {
+    return `An army can have only one ${names.length > 1 ? 'of ' : ''}${who}.`;
+  }
+  return names.length > 1
+    ? `An army can have no more than ${limit} units of ${who} in total.`
+    : `An army can have no more than ${limit} ${who} units.`;
+};
+
+/** The first datasheet `next` takes over its limit, or further over it, as a message; else null. */
+export const getCopyGrowthError = (
+  current: Army,
+  next: Army,
+  limits: CopyLimits
+): string | null => {
+  const before = countUnitCopies(current, limits);
+  const grown = Array.from(countUnitCopies(next, limits)).find(
+    ([key, { count, limit }]) => count > limit && count > (before.get(key)?.count ?? 0)
+  );
+  return grown === undefined ? null : formatCopyRefusal(grown[1]);
+};

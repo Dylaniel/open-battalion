@@ -1,8 +1,9 @@
+import { TENTH_COPY_LIMITS } from '../editions/tenthCopyLimits';
 import { Army, Unit } from '../types/army';
-import { CATEGORIES, getArmyUnits } from './armyDefinitions';
-import type { UnitCategory } from './armyDefinitions';
+import { getArmyUnits } from './armyDefinitions';
 import { itemKeyOf } from './itemPrice';
 import { countUnitItems } from './typeItems';
+import { countUnitCopies } from './unitCopyLimits';
 import { getWarlordStatus, normalizeModelGroupComposition, WarlordStatus } from './unitUtils';
 import { effectiveWargear } from './wargearSelection';
 
@@ -84,24 +85,13 @@ export const collectArmyItemLimits = (units: readonly Unit[]): Map<string, ArmyI
   return limits;
 };
 
-interface DatasheetCountEntry {
-  displayName: string;
-  count: number;
-  isSixLimit: boolean;
-}
-
-const isSixLimitUnit = (category: UnitCategory, unit: Unit): boolean =>
-  category === 'battleline' ||
-  category === 'dedicatedTransports' ||
-  unit.role === 'TROOPS' ||
-  unit.role === 'DEDICATED_TRANSPORT';
-
 /**
  * Pure, non-blocking 10th edition army composition checks:
  * - Warlord designation (delegates to `getWarlordStatus`)
  * - Battleline presence
- * - Rule of 3 (or Rule of 6 for Battleline / Dedicated Transport datasheets)
- * Never mutates `army` and never blocks building or saving.
+ * - Copies of a datasheet: 3, 6 for Battleline / Dedicated Transport, 1 for a unique one
+ * Never mutates `army`. These lines never block; adding a copy over a limit is refused by
+ * `armyLimits.ts`, from the same counts (`unitCopyLimits.ts`).
  */
 export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[] => {
   const warnings: ArmyCompositionWarning[] = [];
@@ -130,50 +120,15 @@ export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[]
     });
   }
 
-  const datasheetCounts = new Map<string, DatasheetCountEntry>();
-
-  for (const category of CATEGORIES) {
-    const list = army[category];
-    if (!Array.isArray(list)) continue;
-
-    for (const unit of list) {
-      if (!unit || typeof unit !== 'object') continue;
-
-      const rawName = typeof unit.name === 'string' ? unit.name.trim() : '';
-      // Copies are counted by name; a unit with a blank one by its datasheet. The unit's own
-      // `id` says nothing about which datasheet it is.
-      const fallbackId =
-        typeof unit.datasheetId === 'string' ? unit.datasheetId.trim().toLowerCase() : '';
-      const key = rawName !== '' ? rawName.toLowerCase() : fallbackId;
-
-      if (key === '') continue;
-
-      const sixLimit = isSixLimitUnit(category, unit);
-      const existing = datasheetCounts.get(key);
-      if (existing) {
-        existing.count += 1;
-        if (sixLimit) {
-          existing.isSixLimit = true;
-        }
-      } else {
-        datasheetCounts.set(key, {
-          displayName: rawName || fallbackId,
-          count: 1,
-          isSixLimit: sixLimit,
-        });
-      }
-    }
-  }
-
-  datasheetCounts.forEach((entry) => {
-    const limit = entry.isSixLimit ? 6 : 3;
-    if (entry.count > limit) {
+  countUnitCopies(army, TENTH_COPY_LIMITS).forEach(({ names, count, limit }) => {
+    if (count > limit) {
+      const datasheetName = names.join(' and ');
       warnings.push({
         kind: 'datasheet-limit',
-        datasheetName: entry.displayName,
-        count: entry.count,
+        datasheetName,
+        count,
         limit,
-        message: `${entry.displayName}: ${entry.count} copies in army (10th ed limit is ${limit}).`,
+        message: `${datasheetName}: ${count} copies in army (10th ed limit is ${limit}).`,
       });
     }
   });

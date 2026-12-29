@@ -160,3 +160,10 @@ describe('11th edition', () => {
     expect(eleventh.calculateArmyPoints(army)).toBe(getArmyTotalPoints(army));
   });
 });
+
+describe('limits on copies of a datasheet (task 21.91)', () => {
+  it('has the 10th edition numbers, and none yet for 11th', () => {
+    expect(tenth.copyLimits).toMatchObject({ datasheet: 3, battlelineOrTransport: 6, unique: 1 });
+    expect(eleventh.copyLimits).toBeNull();
+  });
+});

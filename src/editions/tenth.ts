@@ -11,6 +11,7 @@ import genericUnitsJson from '../data/units.json';
 import { getArmyCompositionWarnings } from '../utils/armyCompositionWarnings';
 import { sumArmyUnitPoints } from './armyPoints';
 import { parseChapterOverlays } from './chapterOverlays';
+import { TENTH_COPY_LIMITS } from './tenthCopyLimits';
 import type { EditionDefinition, FileImporter } from './types';
 
 /**
@@ -42,6 +43,7 @@ export const TENTH_EDITION: EditionDefinition = {
   chapterOverlays: parseChapterOverlays(chapterOverlaysJson),
   importFactionFile,
   genericUnits: getGenericUnits(),
+  copyLimits: TENTH_COPY_LIMITS,
   calculateArmyPoints: sumArmyUnitPoints,
   getCompositionWarnings: getArmyCompositionWarnings,
 };
