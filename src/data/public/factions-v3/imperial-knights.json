@@ -4826,8 +4826,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "preceptor-multi-laser",
-        "name": "Preceptor multi-laser",
+        "id": "questoris-multi-laser",
+        "name": "Questoris multi-laser",
         "type": "Assault",
         "range": 36,
         "attacks": 4,

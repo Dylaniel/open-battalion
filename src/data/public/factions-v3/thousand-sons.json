@@ -3402,8 +3402,8 @@
     "options": [],
     "weapons": [
       {
-        "id": "hellstrike-missile-array",
-        "name": "Hellstrike missile array",
+        "id": "hellstrike-missile-battery",
+        "name": "Hellstrike missile battery",
         "type": "Assault",
         "range": 72,
         "attacks": 4,
@@ -3411,7 +3411,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-FLY 3+"
+          "Anti-FLY 4+"
         ],
         "ballisticSkill": 3
       },
@@ -3517,11 +3517,11 @@
           },
           {
             "id": "bombs-or-missiles-hellstrike-missile-array",
-            "description": "Bombs or missiles: Hellstrike missile array",
+            "description": "Bombs or missiles: Hellstrike missile battery",
             "exclusiveWith": [
               "bombs-or-missiles-thunderhawk-cluster-bombs"
             ],
-            "name": "Hellstrike missile array",
+            "name": "Hellstrike missile battery",
             "groupId": "bombs-or-missiles"
           },
           {
@@ -9514,64 +9514,6 @@
         "ballisticSkill": 3
       },
       {
-        "id": "heavy-bolter",
-        "name": "Heavy bolter",
-        "type": "Assault",
-        "range": 36,
-        "attacks": 3,
-        "strength": 5,
-        "armourPenetration": -1,
-        "damage": 2,
-        "abilities": [
-          "Sustained Hits 1"
-        ],
-        "ballisticSkill": 3
-      },
-      {
-        "id": "twin-heavy-bolter",
-        "name": "Twin heavy bolter",
-        "type": "Assault",
-        "range": 36,
-        "attacks": 3,
-        "strength": 5,
-        "armourPenetration": -1,
-        "damage": 2,
-        "abilities": [
-          "Sustained Hits 1",
-          "Twin-linked"
-        ],
-        "ballisticSkill": 3
-      },
-      {
-        "id": "multi-melta",
-        "name": "Multi-melta",
-        "type": "Assault",
-        "range": 18,
-        "attacks": 2,
-        "strength": 9,
-        "armourPenetration": -4,
-        "damage": "D6",
-        "abilities": [
-          "Melta 2"
-        ],
-        "ballisticSkill": 3
-      },
-      {
-        "id": "twin-heavy-flamer",
-        "name": "Twin heavy flamer",
-        "type": "Assault",
-        "range": 12,
-        "attacks": "D6",
-        "strength": 5,
-        "armourPenetration": -1,
-        "damage": 1,
-        "abilities": [
-          "Ignores Cover",
-          "Torrent",
-          "Twin-linked"
-        ]
-      },
-      {
         "id": "twin-volkite-culverin",
         "name": "Twin volkite culverin",
         "type": "Assault",
@@ -9687,7 +9629,8 @@
               "additional-weapon-twin-heavy-flamer"
             ],
             "name": "Heavy bolter",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "additional-weapon-twin-heavy-bolter",
@@ -9698,7 +9641,8 @@
               "additional-weapon-twin-heavy-flamer"
             ],
             "name": "Twin heavy bolter",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "additional-weapon-multi-melta",
@@ -9709,7 +9653,8 @@
               "additional-weapon-twin-heavy-flamer"
             ],
             "name": "Multi-melta",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "additional-weapon-twin-heavy-flamer",
@@ -9720,7 +9665,8 @@
               "additional-weapon-multi-melta"
             ],
             "name": "Twin heavy flamer",
-            "groupId": "additional-weapon"
+            "groupId": "additional-weapon",
+            "max": 0
           },
           {
             "id": "sponsons-two-twin-volkite-culverins",
@@ -16620,8 +16566,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "storm-bolter",
-        "name": "Storm bolter",
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
         "type": "Rapid Fire",
         "range": 24,
         "attacks": 2,
@@ -16687,12 +16633,12 @@
         "availableOptions": [
           {
             "id": "weapons-two-storm-bolters",
-            "description": "Weapons: Two storm bolters",
+            "description": "Weapons: Two combi-bolters",
             "exclusiveWith": [
               "weapons-two-heavy-flamers",
               "weapons-two-twin-volkite-chargers"
             ],
-            "name": "Two storm bolters",
+            "name": "Two combi-bolters",
             "groupId": "weapons"
           },
           {
@@ -16738,7 +16684,7 @@
         "wargearNames": {
           "termite-drill": "Termite drill",
           "terrax-melta-cutter": "Terrax melta cutter",
-          "two-storm-bolters": "Two storm bolters"
+          "two-storm-bolters": "Two combi-bolters"
         },
         "typeId": "terrax-pattern-termite-legends",
         "typeName": "Terrax-pattern Termite [Legends]"

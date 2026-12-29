@@ -14250,8 +14250,8 @@
         "weaponSkill": 3
       },
       {
-        "id": "thunder-hammer",
-        "name": "Thunder hammer",
+        "id": "terminator-thunder-hammer",
+        "name": "Terminator thunder hammer",
         "type": "Melee",
         "range": "Melee",
         "attacks": 3,
@@ -14261,7 +14261,7 @@
         "abilities": [
           "Devastating Wounds"
         ],
-        "weaponSkill": 4
+        "weaponSkill": 3
       },
       {
         "id": "chainfist",
@@ -14567,14 +14567,14 @@
           },
           {
             "id": "terminator-weapons-thunder-hammer-storm-shield",
-            "description": "Terminator Weapons: Thunder hammer & storm shield",
+            "description": "Terminator Weapons: Terminator thunder hammer & storm shield",
             "exclusiveWith": [
               "terminator-weapons-power-fist-storm-bolter",
               "terminator-weapons-storm-bolter-power-weapon",
               "terminator-weapons-twin-lightning-claws",
               "terminator-weapons-storm-bolter-chainfist"
             ],
-            "name": "Thunder hammer & storm shield",
+            "name": "Terminator thunder hammer & storm shield",
             "groupId": "terminator-weapons"
           },
           {

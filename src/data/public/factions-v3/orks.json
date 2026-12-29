@@ -8137,8 +8137,8 @@
         "ballisticSkill": 4
       },
       {
-        "id": "grot-smacka",
-        "name": "Grot-smacka",
+        "id": "runtherd-tools",
+        "name": "Runtherd tools",
         "type": "Melee",
         "range": "Melee",
         "attacks": 3,
@@ -8247,7 +8247,7 @@
         ],
         "wargearNames": {
           "slugga": "Slugga",
-          "grot-smacka": "Grot-smacka"
+          "grot-smacka": "Runtherd tools"
         },
         "limitModifiers": [
           {
@@ -11693,8 +11693,8 @@
         "weaponSkill": 3
       },
       {
-        "id": "kustom-shoota",
-        "name": "Kustom shoota",
+        "id": "speshul-kommando-shoota",
+        "name": "Speshul Kommando shoota",
         "type": "Rapid Fire",
         "range": 18,
         "attacks": 4,
@@ -11844,7 +11844,7 @@
           "close-combat-weapon"
         ],
         "wargearNames": {
-          "kustom-shoota": "Kustom shoota",
+          "kustom-shoota": "Speshul Kommando shoota",
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "kommandos",
@@ -12105,8 +12105,8 @@
         "ballisticSkill": 4
       },
       {
-        "id": "spiked-wheels",
-        "name": "Spiked wheels",
+        "id": "spiked-ram",
+        "name": "Spiked ram",
         "type": "Melee",
         "range": "Melee",
         "attacks": 4,
@@ -12147,7 +12147,7 @@
         ],
         "wargearNames": {
           "grot-blasta": "Grot blasta",
-          "spiked-wheels": "Spiked wheels",
+          "spiked-wheels": "Spiked ram",
           "burna-exhausts": "Burna exhausts",
           "rivet-kannon": "Rivet kannon"
         },
@@ -22112,8 +22112,8 @@
         "weaponSkill": 2
       },
       {
-        "id": "squigstoppa",
-        "name": "Squigstoppa",
+        "id": "slugga",
+        "name": "Slugga",
         "type": "Pistol",
         "range": 12,
         "attacks": 1,
@@ -22156,7 +22156,7 @@
         ],
         "wargearNames": {
           "da-grabzappa": "Da Grabzappa",
-          "squigstoppa": "Squigstoppa"
+          "squigstoppa": "Slugga"
         },
         "typeId": "zodgrod-wortsnagga",
         "typeName": "Zodgrod Wortsnagga"

@@ -26776,6 +26776,20 @@
         "ballisticSkill": 4
       },
       {
+        "id": "hunter-killer-missile",
+        "name": "Hunter-killer missile",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D6",
+        "abilities": [
+          "One Shot"
+        ],
+        "ballisticSkill": 4
+      },
+      {
         "id": "armoured-tracks",
         "name": "Armoured tracks",
         "type": "Melee",
@@ -26856,6 +26870,13 @@
             ],
             "name": "Heavy stubber",
             "groupId": "pintle-mount"
+          },
+          {
+            "id": "hunter-killer-missile-hunter-killer-missile",
+            "description": "Hunter-killer missile: Hunter-killer missile",
+            "exclusiveWith": [],
+            "name": "Hunter-killer missile",
+            "groupId": "hunter-killer-missile"
           }
         ],
         "equippedWargear": [
@@ -26873,6 +26894,13 @@
           {
             "id": "pintle-mount",
             "name": "Pintle Mount",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "hunter-killer-missile",
+            "name": "Hunter-killer missile",
             "min": 0,
             "max": 1,
             "defaultOptionIds": []
@@ -31327,6 +31355,18 @@
           "Heavy"
         ],
         "ballisticSkill": 6
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close Combat Weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 5
       }
     ],
     "abilities": [
@@ -31405,7 +31445,9 @@
             "groupId": "special-weapon"
           }
         ],
-        "equippedWargear": [],
+        "equippedWargear": [
+          "close-combat-weapon"
+        ],
         "wargearGroups": [
           {
             "id": "special-weapon",
@@ -31415,6 +31457,9 @@
             "defaultOptionIds": []
           }
         ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon"
+        },
         "typeId": "munitorum-servitor",
         "typeName": "Munitorum Servitor"
       }

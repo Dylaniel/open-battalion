@@ -22145,8 +22145,8 @@
         "ballisticSkill": 4
       },
       {
-        "id": "goliath-wheels",
-        "name": "Goliath wheels",
+        "id": "armoured-hull",
+        "name": "Armoured hull",
         "type": "Melee",
         "range": "Melee",
         "attacks": 3,
@@ -22223,7 +22223,7 @@
           "demolition-charge-cache": "Demolition charge cache",
           "heavy-stubber": "Heavy stubber",
           "twin-autocannon": "Twin autocannon",
-          "goliath-wheels": "Goliath wheels"
+          "goliath-wheels": "Armoured hull"
         },
         "typeId": "goliath-truck",
         "typeName": "Goliath Truck"
@@ -32089,6 +32089,20 @@
         "ballisticSkill": 4
       },
       {
+        "id": "hunter-killer-missile",
+        "name": "Hunter-killer missile",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D6",
+        "abilities": [
+          "One Shot"
+        ],
+        "ballisticSkill": 4
+      },
+      {
         "id": "armoured-tracks",
         "name": "Armoured tracks",
         "type": "Melee",
@@ -32169,6 +32183,13 @@
             ],
             "name": "Heavy stubber",
             "groupId": "pintle-mount"
+          },
+          {
+            "id": "hunter-killer-missile-hunter-killer-missile",
+            "description": "Hunter-killer missile: Hunter-killer missile",
+            "exclusiveWith": [],
+            "name": "Hunter-killer missile",
+            "groupId": "hunter-killer-missile"
           }
         ],
         "equippedWargear": [
@@ -32186,6 +32207,13 @@
           {
             "id": "pintle-mount",
             "name": "Pintle Mount",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "hunter-killer-missile",
+            "name": "Hunter-killer missile",
             "min": 0,
             "max": 1,
             "defaultOptionIds": []
@@ -35034,8 +35062,8 @@
     ],
     "weapons": [
       {
-        "id": "force-stave",
-        "name": "Force stave",
+        "id": "magus-stave",
+        "name": "Magus stave",
         "type": "Melee",
         "range": "Melee",
         "attacks": 3,
@@ -35091,7 +35119,7 @@
           "autopistol"
         ],
         "wargearNames": {
-          "force-stave": "Force stave",
+          "force-stave": "Magus stave",
           "autopistol": "Autopistol"
         },
         "typeId": "magus",
