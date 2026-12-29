@@ -17,17 +17,18 @@
 
 ## Start here
 
-State on 2026-12-29: **Batch 18 is running, next up `21.83`** (`21.80` weapon numbers and keywords; `21.81` merged and archived: app `58d8913`, data `9edf1b8`; `21.82` merged and archived: app `bcc15f0`, data `6b13a4b`, `task-11.56-all-factions` `181acde`; print check `21.80: 404 -> 146`). `21.94` (`29b96f4`) and `21.10` (21.11–21.14; app `405b237`, data `87edd1f`, `task-11.56-all-factions` `95dc578`) are merged and archived (`21.10` print check: `413 -> 4`, only `Death Korps Grenadier Squad [Legends]` second mix, deferred to `known-issues.md`). `21.93` (1 question) and `21.32` (2 questions) wait on owner answers in "Waiting on the owner". **Batch 23 (`25.00`–`25.50`) is complete, merged, archived, and pushed**, its live browser QA included. A clean `git clone` of `Dylaniel/warhammer-army-builder` now runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 1,778 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. 21.00, 21.20 (with 21.21 to 21.24) and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
+State on 2026-12-29: **Batch 18 is paused cleanly mid-`21.83`** (Gemini quota 9%, resets `2026-12-29T23:31:28Z`; Claude hit 429). `21.83` WIP is committed on `task-21.83-gear-fixes` (`openforge-wt2`: `a87c7ef`, WIP `b92772e`; `warhammerEditionData-wt10`: WIP `4250b3d`, no data regenerated). Merged & archived so far: `21.94` (`29b96f4`), `21.10` (21.11–21.14; app `405b237`, data `87edd1f`, `11.56` `95dc578`; print check `21.10: 413 -> 4`, only `Death Korps Grenadier Squad [Legends]` second mix in `known-issues.md`), `21.81` (app `58d8913`, data `9edf1b8`, `11.56` `36abbba`), and `21.82` (app `bcc15f0`, data `6b13a4b`, `11.56` `181acde`; print check `21.80: 404 -> 146`). `21.93` (1 question) and `21.32` (2 questions) wait on owner answers in "Waiting on the owner". `21.41` and `21.42` (`21.40`) are unblocked and ready to run once quota resets (`2026-12-29T23:31:28Z`) after `21.83`. **Batch 23 (`25.00`–`25.50`) is complete, merged, archived, and pushed**, its live browser QA included. A clean `git clone` of `Dylaniel/warhammer-army-builder` now runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 1,778 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. 21.00, 21.20 (with 21.21 to 21.24) and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
 
 **Batch 17 is done** and its walkthrough of [`known-issues.md`](known-issues.md) held (owner, 2026-12-24): the faction change is on hold there as provisional; the two notes on the [Crucible] rules page stay until someone can look in the book. **Batch 21 is done and archived** (`23.00`–`23.40`, including `23.30`, `23.31`, and `23.32`; `23.40` stays on `task-11.56-all-factions` until 11.56 finishes): summary in [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md). **Batch 18 is at `21.10`:** 21.00 and 21.20 are done, and its other tasks (except 21.50) follow without a new go-ahead. The 21 faults 21.70 found are in the tasks of Batch 18 (owner, 2026-12-24). That batch comes from the full audit against print (21.60): findings in [`21.60-audit-log.md`](21.60-audit-log.md), values in the data repo, `docs/21.60-print-audit.md`.
 
 **Order of work**
 
 1. **Batch 18 (running):** `21.10`, then `21.80`, `21.30`, `21.40`, `21.90`. Since Batch 23 the app reads only `src/data/public/`, so a data change shows in the app, its tests and browser QA only after `export:public-data --source <data worktree>` on the task branch; the exported files are committed there and go through its review. Plan: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md). Read its section "Code this batch makes obsolete" first.
-2. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
-3. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
+2. **Batch 24:** [private task list](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/tasks.md) (`tasks/tasks.md` in the data repo).
+3. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
+4. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
 
-The order of 1 to 2 is the owner's (2026-12-22, 23 and 24); **Batch 23** (`25.00`–`25.50`) is done and archived: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md). **Batch 21** is done and archived: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
+The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`25.00`–`25.50`) is done and archived: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md). **Batch 21** is done and archived: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
 
 **Where things are** (live branches and free/dirty state: run `node .claude/skills/orchestrator-merge/scripts/of-git.mjs status` and, in the data repo, `git worktree list`; static link notes below, folders in `C:/Users/xboxl/projects/warhammerProject/`):
 
@@ -49,8 +50,6 @@ The order of 1 to 2 is the owner's (2026-12-22, 23 and 24); **Batch 23** (`25.00
 These block nothing.
 
 - **One faction pack, when convenient:** Orks 1.2 (26 August 2026; perhaps only Legends units). The owner has the direct link; whether it still opens is unknown. Space Marines and Adeptus Custodes have no pack on the official site, only an 11th edition Codex, and nothing more is needed for them.
-- **21.30, two questions (asked 2026-12-28; needed before 21.32):** (1) a transport's and an officer's box: show the number alone (recommended), or nothing, since the text saying who may embark or be ordered can't be public? (2) About 50 differences are in rule texts no player can see: accept them in the print check (recommended), or correct the private texts one by one?
-- **21.90, one question (asked 2026-12-28; needed before 21.93):** when a squad gets smaller and has too many special weapons for the new size, keep today's refusal ("Take off a weapon swap first", recommended), or take the weapons off and name them, as the ruling of 2026-12-24 words it?
 - **Defaults they can change any time:** three display choices, in [`parking-lot.md`](parking-lot.md).
 
 ---
@@ -64,10 +63,21 @@ Tasks run in the order listed; numbering is in Process decisions.
 The other tasks of this batch, and what applies to all of them: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md). 21.00 is done (2026-12-25, in the archive); 21.20 is done (2026-12-28) and 24.01 (2026-12-26), both in the archive. Owner, 2026-12-28: carry on with the rest, in the batch file's order, except 21.50.
 
 - [/] **21.80 Weapon numbers and keywords** *(High tier: parser, data shape and corrections; review + QA)*. Done when: every weapon a printed datasheet lists is on the unit with print's numbers and keywords. Fault list: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md#2180-weapon-numbers-and-keywords). Design: [`21.80-weapon-numbers.md`](taskImplDesign/21.80-weapon-numbers.md). Three subtasks in order:
-- [/] **21.83 Missing, extra and misnamed gear** (146 differences: `gearFixes.ts` entries, renames, profile name rows; Land Raider Achilles first).
+- [/] **21.83 Missing, extra and misnamed gear** (146 differences: `gearFixes.ts` entries, renames, profile name rows; Land Raider Achilles first). **Paused 2026-12-29 (quota 9%):** `task-21.83-gear-fixes` holds `a87c7ef` + WIP `b92772e` (app `openforge-wt2`) and WIP `4250b3d` (data `warhammerEditionData-wt10`); no data regenerated yet. Next implementer should judge/keep or finish from those commits.
+- [ ] **21.40 Missing units: Titans and Unaligned Forces** *(Standard tier: parser; review + data QA)*. Fault list: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md#2140-missing-units-titans-and-unaligned-forces). Design: [`21.40-missing-units.md`](taskImplDesign/21.40-missing-units.md). Two subtasks, unblocked and ready once quota resets (`2026-12-29T23:31:28Z`) after `21.83`:
+- [ ] **21.41 Right units per faction** — *ready once quota resets (unblocked).*
+- [ ] **21.42 Titans and Unaligned Forces** — *ready once quota resets (unblocked).*
 ---
 
 **Batch 18 (end)**
+
+## Batch 24
+
+[Private task list](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/tasks.md).
+
+---
+
+**Batch 24 (end)**
 
 ## Batch 14 — reports and the fix pass
 
@@ -107,6 +117,8 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 - **Tier round-up is intended.** Any total within each model group's min/max can be built; a total that isn't a priced squad size pays the next tier up. Never limit units to the priced sizes. *(2026-08-05)*
 - **A unit can never have 0 models**, only its minimum size or more. *(2026-12-13)*
 - **The rules are always followed; points are the only exception.** What the rules forbid can't be added or chosen, and picks that a click makes impossible are taken off at once, with a line that names them. Never ask the owner about a fix that makes the app follow the rules: make it (said again 2026-12-24). The army's own points limit stays a warning, because having to remove a unit before adding another is a nuisance. *(2026-12-24)* How the orchestrator applies it: something still missing (a required pick, a Warlord) stays a warning, since nobody can build a unit or army in one click; a saved or imported army that breaks a rule loads whole, with a warning, and can't be made worse. On hold by the owner's word (2026-12-24): a change of faction or chapter that leaves units behind, provisional in [`known-issues.md`](known-issues.md). Tasks: 21.90, 11.40, 11.42.
+- **A squad's "-" always works when the smaller squad is legal.** The model that goes is one with the weapon the squad has most of. Where the smaller size allows fewer of a limited weapon, that weapon goes instead, so the result never breaks a rule. A chosen weapon that goes is named. Replaces "Take off a weapon swap first". *(2026-12-29; task 21.93)*
+- **Transports and officers show a labelled number, and nothing about who may ride or be ordered.** Capacity is counted in spaces: an ordinary model takes one and a bulky one more, as each transport's datasheet says. Label: "Transport capacity: N spaces". *(2026-12-29; task 21.33)*
 - **4,000 points is the ceiling for any army**, the one hard points limit. The army's own points limit is only a warning. *(2026-12-14)*
 - **`Max Point Tester` stays** in `src/data/units.json`, so the over-points warning can be tested. Before a public launch, put it behind a dev-only flag; don't delete it. *(2026-12-14)*
 - **Wargear uses counters**, one per item per *type* of model (the unit's leader, its main models), defaults included; checkboxes only where the type is a single model. The model is the official app's Infernus Squad screen. *(2026-12-17; why: `designs/8.00-wargear-by-model-type.md`)*
