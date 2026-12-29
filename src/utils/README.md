@@ -25,7 +25,7 @@ Business logic lives here, not in components. Components render and call these f
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
 | `armyCategories.ts` | Category name to unit roles and army arrays |
 | `armyLimits.ts` | The 4,000-point ceiling, the 10-army limit (with the per-edition counts shown when full), `getArmyTotalPoints`, and the army limits on adding (`keepWithinArmyLimits`: [Crucible], copies of a datasheet, `armyMax`, ceiling) |
-| `unitCopyLimits.ts` | Copies of a datasheet (3, 6, or 1 for a unique one): which names count together, the counts and the refusal line. Numbers and names come from the edition's `copyLimits` |
+| `unitCopyLimits.ts` | Copies of a datasheet (3, 6, or 1 for a unique one): which names count together, which datasheets the army's Warlord makes Battleline, the counts and the refusal line. Numbers and names come from the edition's `copyLimits` |
 | `armyForm.ts` | Army form checks, `buildNewArmy`, `applyArmyEdit` (keeps the id and the edition), reading typed points (digits only, never rounded) |
 | `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, and loaded or imported armies over a copies, [Crucible] or `armyMax` limit |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |

@@ -9,7 +9,7 @@ What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition
 | `types.ts` | `EditionDefinition` and `FileImporter` |
 | `registry.ts` | `getEdition`, `EDITIONS` (in chooser order), `isArmyEdition`, `DEFAULT_LEGACY_EDITION` (what a missing edition means; never changes, and is used only where a stored or imported `edition` is read) and `DEFAULT_NEW_ARMY_EDITION` |
 | `tenth.ts` | The 10th definition, including the faction file importer and `getGenericUnits` (which excludes `src/data/units.json` when `NODE_ENV === 'production'`). Its tables are the `src/data/` objects themselves, not copies |
-| `tenthCopyLimits.ts` | 10th's `copyLimits`: the numbers and the names that count as one datasheet (each a print or same-character pair). A module of its own so the composition warnings can read it without a cycle |
+| `tenthCopyLimits.ts` | 10th's `copyLimits`: the numbers, the names that count as one datasheet (each a print or same-character pair) and the datasheets a Warlord makes Battleline (`warlordBattleline`). A module of its own so the composition warnings can read it without a cycle |
 | `tenthUniqueDatasheets.ts` | Names of the datasheets an army may hold once. Its test compares them with BSData; after a data update that adds or renames a character, update this list |
 | `eleventh.ts` | The empty 11th definition (`copyLimits` null: no copy is refused). It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
 | `chapterOverlays.ts` | `ChapterOverlay` and `parseChapterOverlays`, which narrows an overlay JSON file |
