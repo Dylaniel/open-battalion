@@ -94,9 +94,9 @@ const copiesIn = (nodes: XmlNode[]): number => {
 };
 
 /** The maxima of the walk, by constraint id, with the places of every BSData entry. */
-const collectPlaces = (input: SharedReadInput): { found: Map<string, Found>; byTarget: Map<string, Found['places']> } => {
+const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; byTarget: Map<string, Found['places']> } => {
   const { index, datasheet, models, unitBuild } = input;
-  const found = new Map<string, Found>();
+  const found = new Map<XmlNode, Found>();
   const byTarget = new Map<string, Found['places']>();
 
   const addPlace = (places: Found['places'], place: Place, by: XmlNode, copies: number): void => {
@@ -113,7 +113,8 @@ const collectPlaces = (input: SharedReadInput): { found: Map<string, Found>; byT
       const value = toNumber(attr(constraint, 'value'));
       if (id === undefined || value === undefined || value < 0) return;
       if (attr(constraint, 'field') !== 'selections' || attr(constraint, 'type') !== 'max') return;
-      const entry = found.get(id) ?? {
+      // Keyed by node: BSData copies entries with their constraint ids, and each copy caps its own.
+      const entry = found.get(constraint) ?? {
         id,
         value,
         scope: attr(constraint, 'scope') ?? '?',
@@ -123,7 +124,7 @@ const collectPlaces = (input: SharedReadInput): { found: Map<string, Found>; byT
         ...extra,
       };
       entry.holders.add(holder);
-      found.set(id, entry);
+      found.set(constraint, entry);
       out.push(entry);
     };
     nodes.forEach((node) => {

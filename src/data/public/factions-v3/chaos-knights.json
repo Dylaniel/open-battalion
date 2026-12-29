@@ -3064,23 +3064,6 @@
         },
         "points": 100
       }
-    ],
-    "sharedLimits": [
-      {
-        "id": "cultist-w-flamer-cultist-w-cultist-grenade-launcher-cultist-",
-        "name": "Cultist w/ flamer / Cultist w/ cultist grenade launcher / Cultist w/ heavy stubber",
-        "count": [
-          {
-            "kind": "models",
-            "modelGroupIds": [
-              "cultist-w-flamer",
-              "cultist-w-cultist-grenade-launcher",
-              "cultist-w-heavy-stubber"
-            ]
-          }
-        ],
-        "max": 2
-      }
     ]
   },
   {

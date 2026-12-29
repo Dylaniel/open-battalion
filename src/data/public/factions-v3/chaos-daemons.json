@@ -6242,23 +6242,6 @@
         },
         "points": 100
       }
-    ],
-    "sharedLimits": [
-      {
-        "id": "cultist-w-flamer-cultist-w-cultist-grenade-launcher-cultist-",
-        "name": "Cultist w/ flamer / Cultist w/ cultist grenade launcher / Cultist w/ heavy stubber",
-        "count": [
-          {
-            "kind": "models",
-            "modelGroupIds": [
-              "cultist-w-flamer",
-              "cultist-w-cultist-grenade-launcher",
-              "cultist-w-heavy-stubber"
-            ]
-          }
-        ],
-        "max": 2
-      }
     ]
   },
   {
@@ -18330,52 +18313,6 @@
         "exclusiveWith": [],
         "name": "Chaos icon",
         "groupId": "chaos-icon"
-      }
-    ],
-    "sharedLimits": [
-      {
-        "id": "legionary",
-        "name": "Legionary",
-        "count": [
-          {
-            "kind": "option",
-            "refs": [
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-flamer"
-              },
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-havoc-autocannon"
-              },
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-heavy-bolter"
-              },
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-lascannon"
-              },
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-missile-launcher"
-              },
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-plasma-gun"
-              },
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-reaper-chaincannon"
-              },
-              {
-                "modelGroupId": "legionary-w-other-weapon",
-                "optionId": "weapon-meltagun"
-              }
-            ]
-          }
-        ],
-        "max": 1
       }
     ]
   },
