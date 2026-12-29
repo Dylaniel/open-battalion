@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Army, SharedLimit, Unit } from '@/types/army';
+import type { Army, LimitCount, LimitTest, SharedLimit, Unit } from '@/types/army';
 import { evaluateSharedLimits, findSharedBreaches, readsModelsOnly } from './sharedLimits';
 import { loadArmiesFromStorage, saveArmiesToStorage } from './storedArmies';
 import { FakeStorage } from './fakeStorage';
@@ -58,10 +58,10 @@ const headerReason = (unit: Unit, typeId: string) =>
 const specials = (max = 2) => onOptions('specials', 'Flamer / Melta', SPECIALS, { max });
 
 describe('readsModelsOnly', () => {
-  const models = { kind: 'models' } as const;
-  const picks = { kind: 'option', refs: [] } as const;
-  const test = { count: models, op: 'atLeast', value: 1 } as const;
-  const pickTest = { count: picks, op: 'atLeast', value: 1 } as const;
+  const models: LimitCount = { kind: 'models' };
+  const picks: LimitCount = { kind: 'option', refs: [] };
+  const test: LimitTest = { count: models, op: 'atLeast', value: 1 };
+  const pickTest: LimitTest = { count: picks, op: 'atLeast', value: 1 };
   const limit = (extra: Partial<SharedLimit>): SharedLimit => ({
     id: 'l',
     name: 'L',
