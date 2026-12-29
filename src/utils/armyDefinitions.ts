@@ -32,6 +32,12 @@ export type CategoriesMatchStoredArmy = Assert<
 export const getArmyUnits = (army: Army): Unit[] =>
   CATEGORIES.reduce<Unit[]>((units, category) => [...units, ...(army[category] || [])], []);
 
+/**
+ * The Armies tab's card order, from the top: newest first. `OpenForgeTab` lists the cards with it
+ * and `moveArmiesToRoleSections` counts same-named armies with it.
+ */
+export const inListOrder = <T>(stored: readonly T[]): T[] => [...stored].reverse();
+
 /** A usable points value, of a unit or an army's limit: a finite number, at least 0. */
 export const isValidPoints = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0;

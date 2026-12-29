@@ -1,4 +1,5 @@
 import { Army } from '../types/army';
+import { describeSectionMoves, moveArmiesToRoleSections } from './armyCategories';
 import { ARMIES_SCHEMA_VERSION, ARMIES_V2_KEY } from '../types/storedArmy';
 import { formatRosterName, loadRoster } from './rosterLoader';
 import type { RosterRef } from './rosterLoader';
@@ -7,6 +8,7 @@ import type { HydrationResult, RosterLoad } from './storedArmyHydration';
 import { parseStoredEnvelope } from './storedArmyShape';
 
 export { ARMIES_V2_KEY };
+/** Starts every backup key, whatever the reason for the backup; stored keys keep this name. */
 export const ARMIES_BACKUP_PREFIX = 'armies-unreadable-backup';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -81,6 +83,30 @@ const describeFailedRosters = (failedRosters: readonly RosterRef[]): string | nu
     : `The ${joinNames(failedRosters.map(formatRosterName))} faction data could not be loaded, so those units show as unavailable and are not counted in points. Your choices for them are kept; reload the page to try again.`;
 
 /**
+ * Keeps the stored text before a load saves over it without a Warlord it held (task 21.92). The
+ * same key rules as `backUpStoredText`, with its own wording: nothing was unreadable.
+ */
+const backUpBeforeDroppingWarlord = (
+  storage: Storage,
+  source: string
+): { notice: string; saveBlocked: boolean } => {
+  try {
+    const key = writeBackup(storage, source);
+    return {
+      notice: `A copy of your armies as they were stored was kept under "${key}" in this browser's local storage.`,
+      saveBlocked: false,
+    };
+  } catch (error) {
+    console.error('Could not back up stored armies before removing a Warlord:', error);
+    return {
+      notice:
+        'A backup could not be made, so your stored armies were left untouched, and nothing will be saved until you reload the page.',
+      saveBlocked: true,
+    };
+  }
+};
+
+/**
  * The outcome when a lossy load's backup could not be made: the readable armies are returned for
  * display only. Saving stays blocked and nothing was written (task 8.31).
  */
@@ -138,6 +164,13 @@ const newBackupKey = (storage: Storage): string => {
   return key;
 };
 
+/** Puts `source` under a backup key (an identical backup is reused) and returns it; may throw. */
+const writeBackup = (storage: Storage, source: string): string => {
+  const key = findBackupKey(storage, source) ?? newBackupKey(storage);
+  if (storage.getItem(key) !== source) storage.setItem(key, source);
+  return key;
+};
+
 /**
  * Copies stored text that could not be fully read to a NEW backup key before
  * any save can overwrite it. Existing backups are never overwritten and an identical one is
@@ -149,8 +182,7 @@ const backUpStoredText = (
   partial: boolean
 ): { notice: string; saveBlocked: boolean } => {
   try {
-    const key = findBackupKey(storage, source) ?? newBackupKey(storage);
-    if (storage.getItem(key) !== source) storage.setItem(key, source);
+    const key = writeBackup(storage, source);
     console.error(
       `Stored armies were ${partial ? 'partly ' : ''}unreadable; backed up to "${key}".`
     );
@@ -205,15 +237,34 @@ const loadStoredV2 = async (
     if (backup.saveBlocked) {
       // Show what was readable, but read-only: nothing is written (task 8.31).
       const readable: HydrationResult = await hydrateArmies(result.armies, load);
-      return unbackedUpOutcome(readable, backup.notice);
+      const shown = moveArmiesToRoleSections(readable.armies);
+      return unbackedUpOutcome(
+        { ...readable, armies: shown.armies },
+        joinNotices([backup.notice, describeSectionMoves(shown.moves)]) ?? backup.notice
+      );
     }
     backupNotice = backup.notice;
   }
   const hydrated: HydrationResult = await hydrateArmies(result.armies, load);
+  // Units whose datasheet changed section since they were saved (task 21.92).
+  const { armies, moves } = moveArmiesToRoleSections(hydrated.armies);
+  const moveNotice: string | null = describeSectionMoves(moves);
+  // A dropped Warlord is a lost choice: back up first. A lossy load already did, of this text.
+  if (backupNotice === null && moves.some((move) => move.lostWarlord)) {
+    const backup = backUpBeforeDroppingWarlord(storage, text);
+    if (backup.saveBlocked) {
+      return readOnlyOutcome(
+        armies,
+        joinNotices([moveNotice, backup.notice]) ?? backup.notice,
+        hydrated.failedRosters
+      );
+    }
+    backupNotice = backup.notice;
+  }
   return {
     ...emptyOutcome(),
-    armies: hydrated.armies,
-    notice: joinNotices([backupNotice, describeFailedRosters(hydrated.failedRosters)]),
+    armies,
+    notice: joinNotices([moveNotice, backupNotice, describeFailedRosters(hydrated.failedRosters)]),
   };
 };
 
@@ -224,6 +275,8 @@ const loadStoredV2 = async (
  * unreadable or partly dropped is copied to a NEW backup key first (existing backups are never
  * overwritten; an identical one is reused), and if that fails `saveBlocked` and `readOnly` are
  * set and the readable armies are returned for display only (task 8.31).
+ * A unit in another section than its datasheet's is moved (`moveUnitsToRoleSections`) and named
+ * in the notice; dropping a Warlord that way needs the same backup first (task 21.92).
  * `load` is the roster loader (the cached `loadRoster` by default); a test passes its own.
  */
 export const loadArmiesFromStorage = async (
@@ -267,7 +320,7 @@ export const saveArmiesToStorage = (storage: Storage, armies: Army[]): string | 
   }
 };
 
-/** One backup of unreadable stored armies (`armies-unreadable-backup-<time>`), as the Profile tab lists it. */
+/** One backup of the stored armies (`armies-unreadable-backup-<time>`), as the Profile tab lists it. */
 export interface BackupInfo {
   /** The storage key. */
   key: string;

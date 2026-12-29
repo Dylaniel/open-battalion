@@ -232,7 +232,7 @@ describe.runIf(HAS_REAL_DATA)('importArmy: schemaVersion 1 to 4 files keep every
       'pyrecannon',
       'add'
     );
-    return { ...army, note: 'Heat 2', battleline: [...army.battleline, sternguard] };
+    return { ...army, note: 'Heat 2', otherDatasheets: [...army.otherDatasheets, sternguard] };
   };
 
   it.each([1, 2, 3, 4])('imports a version %i file', async (version) => {
@@ -248,8 +248,8 @@ describe.runIf(HAS_REAL_DATA)('importArmy: schemaVersion 1 to 4 files keep every
     // Each version holds only what existed then: wargear from 3, note from 4.
     file.schemaVersion = version;
     if (version < 4) delete file.note;
-    if (version < 3) file.battleline.forEach((unit) => delete unit.wargear);
-    if (version >= 3) expect(file.battleline.some((unit) => unit.wargear)).toBe(true);
+    if (version < 3) file.otherDatasheets.forEach((unit) => delete unit.wargear);
+    if (version >= 3) expect(file.otherDatasheets.some((unit) => unit.wargear)).toBe(true);
     const result = await importArmy(JSON.stringify(file), load);
     // Nothing is lost: it saves as the version 5 form of the same choices.
     const imported = expectOk(result);
@@ -980,9 +980,9 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
       detachment: 'Some Detachment',
       points: 2000,
       characters: [],
-      battleline: [sternguard],
+      battleline: [],
       dedicatedTransports: [],
-      otherDatasheets: [],
+      otherDatasheets: [sternguard],
       alliedUnits: [],
     };
   };
@@ -991,11 +991,11 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     const army = await armyWithPicks();
     const first = serializeArmy(army);
     expect(JSON.parse(first).schemaVersion).toBe(7);
-    expect(JSON.parse(first).battleline[0].wargear).toEqual(army.battleline[0].wargear);
+    expect(JSON.parse(first).otherDatasheets[0].wargear).toEqual(army.otherDatasheets[0].wargear);
     const result = await importArmy(first, load);
     const imported = expectOk(result);
     expect(warningOf(result)).toBeUndefined();
-    expect(imported.battleline[0].wargear).toEqual(army.battleline[0].wargear);
+    expect(imported.otherDatasheets[0].wargear).toEqual(army.otherDatasheets[0].wargear);
     expect(withoutId(serializeArmy(imported))).toBe(withoutId(first));
     expect(getArmyTotalPoints(imported)).toBe(getArmyTotalPoints(army));
   });
@@ -1004,17 +1004,17 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     const army = await armyWithPicks();
     const plain: Army = {
       ...army,
-      battleline: [{ ...army.battleline[0], wargear: undefined }],
+      otherDatasheets: [{ ...army.otherDatasheets[0], wargear: undefined }],
     };
     for (const schemaVersion of [1, 2, 3, 4, 5]) {
       const text = JSON.stringify({ ...JSON.parse(serializeArmy(plain)), schemaVersion });
       const result = await importArmy(text, load);
-      expect(expectOk(result).battleline[0].wargear).toBeUndefined();
+      expect(expectOk(result).otherDatasheets[0].wargear).toBeUndefined();
       expect(warningOf(result)).toBeUndefined();
     }
     const v4 = JSON.parse(serializeArmy(army));
     const imported = expectOk(await importArmy(JSON.stringify({ ...v4, schemaVersion: 4 }), load));
-    expect(imported.battleline[0].wargear).toBeDefined();
+    expect(imported.otherDatasheets[0].wargear).toBeDefined();
   });
 
   it('refuses a version 8 file as made by a newer version', async () => {
@@ -1031,11 +1031,11 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     const army = await armyWithPicks();
     const text = serializeArmy({
       ...army,
-      battleline: [
+      otherDatasheets: [
         {
-          ...army.battleline[0],
+          ...army.otherDatasheets[0],
           wargear: {
-            ...army.battleline[0].wargear,
+            ...army.otherDatasheets[0].wargear,
             'sternguard-veteran-sergeant': {
               'weapon-option-combi-weapon': 1,
               'weapon-option-retired': 1,
@@ -1047,19 +1047,19 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     });
     const result = await importArmy(text, load);
     const imported = expectOk(result);
-    expect(imported.battleline[0].wargear?.['sternguard-veteran-sergeant']).toEqual({
+    expect(imported.otherDatasheets[0].wargear?.['sternguard-veteran-sergeant']).toEqual({
       'weapon-option-combi-weapon': 1,
     });
-    expect(imported.battleline[0].wargear?.['retired-group']).toBeUndefined();
+    expect(imported.otherDatasheets[0].wargear?.['retired-group']).toBeUndefined();
     expect(warningOf(result)).toContain('Sternguard Veteran Squad');
     expect(warningOf(result)).toContain(
       '2 wargear choices are no longer available and went back to the default'
     );
     // What is left exports cleanly.
-    expect(JSON.parse(serializeArmy(imported)).battleline[0].wargear).toEqual({
+    expect(JSON.parse(serializeArmy(imported)).otherDatasheets[0].wargear).toEqual({
       'sternguard-veteran-sergeant': { 'weapon-option-combi-weapon': 1 },
       'sternguard-veteran-w-special-weapon':
-        army.battleline[0].wargear?.['sternguard-veteran-w-special-weapon'],
+        army.otherDatasheets[0].wargear?.['sternguard-veteran-w-special-weapon'],
     });
   });
 
@@ -1067,15 +1067,15 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     const army = await armyWithPicks();
     const over: Army = {
       ...army,
-      battleline: [
+      otherDatasheets: [
         {
-          ...army.battleline[0],
+          ...army.otherDatasheets[0],
           wargear: { 'sternguard-veteran-sergeant': { 'weapon-option-combi-weapon': 4 } },
         },
       ],
     };
     const result = await importArmy(serializeArmy(over), load);
-    expect(expectOk(result).battleline[0].wargear).toEqual({
+    expect(expectOk(result).otherDatasheets[0].wargear).toEqual({
       'sternguard-veteran-sergeant': { 'weapon-option-combi-weapon': 4 },
     });
     expect(warningOf(result)).toBeUndefined();
@@ -1097,9 +1097,9 @@ describe.runIf(HAS_REAL_DATA)(
       detachment: 'D',
       points: 2000,
       characters: [],
-      battleline: [unit],
+      battleline: unit.role === 'TROOPS' ? [unit] : [],
       dedicatedTransports: [],
-      otherDatasheets: [],
+      otherDatasheets: unit.role === 'TROOPS' ? [] : [unit],
       alliedUnits: [],
     });
 
@@ -1114,10 +1114,10 @@ describe.runIf(HAS_REAL_DATA)(
       const result = await importArmy(first, load);
       const imported = expectOk(result);
       expect(warningOf(result)).toBeUndefined();
-      expect(imported.battleline[0].composition).toEqual(unit.composition);
-      expect(imported.battleline[0].wargear).toEqual(unit.wargear);
-      expect(imported.battleline[0].totalPoints).toBe(unit.totalPoints);
-      expect(getUnitTypeView(imported.battleline[0])).toEqual(getUnitTypeView(unit));
+      expect(imported.otherDatasheets[0].composition).toEqual(unit.composition);
+      expect(imported.otherDatasheets[0].wargear).toEqual(unit.wargear);
+      expect(imported.otherDatasheets[0].totalPoints).toBe(unit.totalPoints);
+      expect(getUnitTypeView(imported.otherDatasheets[0])).toEqual(getUnitTypeView(unit));
       expect(withoutId(serializeArmy(imported))).toBe(withoutId(first));
     });
 
@@ -1192,9 +1192,9 @@ describe.runIf(HAS_REAL_DATA)('importAllArmies (task 9.02)', { timeout: 30_000 }
       note: 'Heat 2',
       points: 2000,
       characters: [],
-      battleline: [sternguard],
+      battleline: [],
       dedicatedTransports: [],
-      otherDatasheets: [],
+      otherDatasheets: [sternguard],
       alliedUnits: [],
     };
 
@@ -1212,7 +1212,7 @@ describe.runIf(HAS_REAL_DATA)('importAllArmies (task 9.02)', { timeout: 30_000 }
     });
     expect(imported[0].note).toBe('Player One');
     expect(imported[2].note).toBe('Heat 2');
-    expect(imported[2].battleline[0].wargear).toEqual(sternguard.wargear);
+    expect(imported[2].otherDatasheets[0].wargear).toEqual(sternguard.wargear);
 
     // Repeating the import mints another distinct batch of fresh ids.
     const repeat = expectAllOk(await importAllArmies(exported, load));
@@ -1691,6 +1691,89 @@ describe('importing by edition (task 11.02)', () => {
     });
     const tenth = await importArmy(serializeArmy(editionArmy('a', '10th')), loader.loadRoster);
     expect(expectOk(tenth).battleline[0].totalPoints).toBe(80);
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('importArmy: a unit moves to its section (task 21.92)', () => {
+  const stored = (id: string, extra: Partial<StoredArmy>): StoredArmy => ({
+    id,
+    armyName: id,
+    edition: '10th',
+    faction: 'Space Marines',
+    subFaction: 'Ultramarines',
+    detachment: 'Gladius Task Force',
+    points: 2000,
+    characters: [],
+    battleline: [],
+    dedicatedTransports: [],
+    otherDatasheets: [],
+    alliedUnits: [],
+    ...extra,
+  });
+  const wardens = {
+    instanceId: 'w',
+    datasheetId: 'wardens-of-ultramar',
+    name: 'Wardens of Ultramar',
+    isWarlord: true as const,
+  };
+  const calgar = { instanceId: 'c', datasheetId: 'marneus-calgar', name: 'Marneus Calgar' };
+  const moving = stored('One', { characters: [wardens], otherDatasheets: [calgar] });
+  const file = (body: Record<string, unknown>, format = 'openforge-army'): string =>
+    JSON.stringify({ format, schemaVersion: 7, ...body });
+
+  it('moves both, drops the Warlord and says so, then exports the new sections silently', async () => {
+    const result = await importArmy(file({ ...moving }), load);
+    const army = expectOk(result);
+    expect(army.characters.map((u) => u.name)).toEqual(['Marneus Calgar']);
+    expect(army.otherDatasheets.map((u) => u.name)).toEqual(['Wardens of Ultramar']);
+    expect(army.otherDatasheets[0].isWarlord).toBeUndefined();
+    // One line for the move, and no "choice did not carry over" from comparing sections.
+    expect(warningOf(result)).toBe(
+      'Some units have moved to a different section of the army. In "One": Wardens of Ultramar to Other Datasheets (no longer the Warlord), Marneus Calgar to Characters.'
+    );
+    const again = await importArmy(serializeArmy(army), load);
+    expect(warningOf(again)).toBeUndefined();
+  });
+
+  it('gives one message for every army of an import-all file', async () => {
+    const result = await importAllArmies(
+      file({ armies: [moving, stored('Two', { otherDatasheets: [calgar] })] }, ARMIES_FILE_FORMAT),
+      load
+    );
+    if (!result.ok) throw new Error(result.error);
+    expect(result.armies[1].characters).toHaveLength(1);
+    expect(result.warning).toBe(
+      'Some units have moved to a different section of the army. In "One": Wardens of Ultramar to Other Datasheets (no longer the Warlord), Marneus Calgar to Characters. In "Two": Marneus Calgar to Characters.'
+    );
+  });
+
+  it.each([
+    ['older', 0, 1],
+    ['newer', 1, 2],
+  ])('keeps the file order for the %s of two same-named armies', async (_, at, number) => {
+    const armies = [stored('Two', {}), stored('Two', {})];
+    armies[1].id = 'b';
+    armies[at] = { ...stored('Two', { otherDatasheets: [calgar] }), id: armies[at].id };
+    const result = await importAllArmies(file({ armies }, ARMIES_FILE_FORMAT), load);
+    if (!result.ok) throw new Error(result.error);
+    expect(result.warning).toContain(
+      `In "Two" (army ${number} of the 2 with this name in the file): Marneus Calgar`
+    );
+  });
+
+  it('names each of two armies in a file that share a name', async () => {
+    const twin = stored('Two', { otherDatasheets: [calgar] });
+    const result = await importAllArmies(
+      file({ armies: [twin, { ...twin, id: 'b' }] }, ARMIES_FILE_FORMAT),
+      load
+    );
+    if (!result.ok) throw new Error(result.error);
+    const moved = 'Marneus Calgar to Characters.';
+    expect(result.warning).toBe(
+      'Some units have moved to a different section of the army. ' +
+        `In "Two" (army 1 of the 2 with this name in the file): ${moved} ` +
+        `In "Two" (army 2 of the 2 with this name in the file): ${moved}`
+    );
   });
 });
 
