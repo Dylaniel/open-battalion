@@ -582,3 +582,41 @@ describe('getArmyCompositionWarnings', () => {
     ]);
   });
 });
+
+describe('Warlord and exclusion warnings', () => {
+  const unit = (name: string, isWarlord = false): Unit =>
+    ({ id: name, name, role: 'HQ', isWarlord }) as Unit;
+  const lines = (faction: string, ...characters: Unit[]): string[] =>
+    getArmyCompositionWarnings({
+      id: 'a',
+      armyName: 'A',
+      edition: '10th',
+      faction,
+      detachment: '',
+      points: 2000,
+      characters,
+      battleline: [unit('Boyz')],
+      dedicatedTransports: [],
+      otherDatasheets: [],
+      alliedUnits: [],
+    }).map((w) => w.message);
+
+  it('replaces the no-Warlord line when a unit must be Warlord', () => {
+    expect(lines('Orks', unit('Ghazghkull Thraka'))).toEqual([
+      'Ghazghkull Thraka must be your Warlord.',
+    ]);
+  });
+
+  it('says a barred Warlord cannot be one and that another Character is needed', () => {
+    expect(lines('Tyranids', unit('Deathleaper', true))).toEqual([
+      "Deathleaper can't be your Warlord.",
+      'None of your Characters can be your Warlord. Add another Character.',
+    ]);
+  });
+
+  it('names units that cannot be together', () => {
+    expect(lines("T'au Empire", unit('Commander Farsight', true), unit('Ethereal'))).toEqual([
+      "Commander Farsight and Ethereal can't be in the same army.",
+    ]);
+  });
+});

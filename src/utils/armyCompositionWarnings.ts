@@ -1,6 +1,8 @@
 import { TENTH_COPY_LIMITS } from '../editions/tenthCopyLimits';
+import { TENTH_ARMY_RULES } from '../editions/tenthWarlordRules';
 import { Army, Unit } from '../types/army';
 import { getArmyUnits } from './armyDefinitions';
+import { getExclusionBreaches, getWarlordBreach } from './armyRules';
 import { itemKeyOf } from './itemPrice';
 import { countUnitItems } from './typeItems';
 import { countUnitCopies, joinNames } from './unitCopyLimits';
@@ -14,6 +16,8 @@ export const CRUCIBLE_LIMIT_MESSAGE = 'An army can have no more than three [Cruc
 export type ArmyCompositionWarningKind =
   | 'no-characters'
   | 'no-warlord-designated'
+  | 'warlord-rule'
+  | 'excluded-together'
   | 'no-battleline'
   | 'datasheet-limit'
   | 'crucible-limit'
@@ -87,7 +91,8 @@ export const collectArmyItemLimits = (units: readonly Unit[]): Map<string, ArmyI
 
 /**
  * Pure, non-blocking 10th edition army composition checks:
- * - Warlord designation (delegates to `getWarlordStatus`)
+ * - Warlord designation (delegates to `getWarlordStatus`), who must or can't be Warlord, and
+ *   units that can't be together (`armyRules.ts`)
  * - Battleline presence
  * - Copies of a datasheet: 3, 6 for Battleline / Dedicated Transport, 1 for a unique one
  * Never mutates `army`. These lines never block; adding a copy over a limit is refused by
@@ -99,18 +104,40 @@ export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[]
   const armyForWarlord: Army = Array.isArray(army.characters) ? army : { ...army, characters: [] };
   const warlordStatus: WarlordStatus = getWarlordStatus(armyForWarlord);
 
+  const breach = getWarlordBreach(army, TENTH_ARMY_RULES);
+  for (const name of breach.barred) {
+    warnings.push({ kind: 'warlord-rule', message: `${name} can't be your Warlord.` });
+  }
+  if (breach.forced !== null) {
+    warnings.push({ kind: 'warlord-rule', message: breach.forced });
+  }
+  if (breach.allBarred) {
+    warnings.push({
+      kind: 'warlord-rule',
+      message: 'None of your Characters can be your Warlord. Add another Character.',
+    });
+  }
+
   if (warlordStatus.state === 'no-characters') {
     warnings.push({
       kind: 'no-characters',
       message:
         'No Warlord designated. Add a Character unit to the Characters section — one of them will need to be your Warlord.',
     });
-  } else if (warlordStatus.state === 'no-warlord-designated') {
+  } else if (
+    warlordStatus.state === 'no-warlord-designated' &&
+    breach.forced === null &&
+    !breach.allBarred
+  ) {
     warnings.push({
       kind: 'no-warlord-designated',
       message:
         'No Warlord designated. Open a Character unit’s ⋮ menu and select "Make Warlord (HQ)" to designate one.',
     });
+  }
+
+  for (const { message } of getExclusionBreaches(army, TENTH_ARMY_RULES)) {
+    warnings.push({ kind: 'excluded-together', message });
   }
 
   if (!Array.isArray(army.battleline) || army.battleline.length === 0) {
