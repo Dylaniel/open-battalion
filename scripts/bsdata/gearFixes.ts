@@ -63,6 +63,8 @@ export interface GearFix {
   patches?: NodePatch[];
   /** Built options renamed, keeping their ids: a default bundle that holds one item more. */
   renames?: { modelGroupId: string; optionId: string; name: string }[];
+  /** Carried items renamed in `wargearNames` by id without changing the id (optional `modelGroupId`). */
+  itemRenames?: { modelGroupId?: string; id: string; name: string }[];
   /**
    * What print does not give the datasheet. An option (by built id, on every model group that has it,
    * or scoped to one `modelGroupId`) keeps its id with `max: 0`: not offered, while a pick saved
@@ -853,14 +855,39 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   }
   if (patch.op === 'append') {
     const copy = { ...node };
-    if (patch.links !== undefined) copy.entryLinks = { entryLink: listOf(node, 'entryLinks', 'entryLink').concat(patch.links) };
+    if (patch.links !== undefined) {
+      const existing = listOf(node, 'entryLinks', 'entryLink');
+      for (const item of patch.links) {
+        const targetId = attr(item, 'targetId');
+        const id = attr(item, 'id');
+        if (targetId !== undefined && existing.some((c) => attr(c, 'targetId') === targetId)) {
+          throw new Error(patch.id + ' already holds link to ' + targetId);
+        }
+        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+          throw new Error(patch.id + ' already holds link ' + id);
+        }
+      }
+      copy.entryLinks = { entryLink: existing.concat(patch.links) };
+    }
     if (patch.entries !== undefined) {
-      copy.selectionEntries = { selectionEntry: listOf(node, 'selectionEntries', 'selectionEntry').concat(patch.entries) };
+      const existing = listOf(node, 'selectionEntries', 'selectionEntry');
+      for (const item of patch.entries) {
+        const id = attr(item, 'id');
+        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+          throw new Error(patch.id + ' already holds entry ' + id);
+        }
+      }
+      copy.selectionEntries = { selectionEntry: existing.concat(patch.entries) };
     }
     if (patch.groups !== undefined) {
-      copy.selectionEntryGroups = {
-        selectionEntryGroup: listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').concat(patch.groups),
-      };
+      const existing = listOf(node, 'selectionEntryGroups', 'selectionEntryGroup');
+      for (const item of patch.groups) {
+        const id = attr(item, 'id');
+        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+          throw new Error(patch.id + ' already holds group ' + id);
+        }
+      }
+      copy.selectionEntryGroups = { selectionEntryGroup: existing.concat(patch.groups) };
     }
     return copy;
   }
@@ -958,7 +985,7 @@ export const openLockedWhereClosed = (group: WargearChoiceGroup): void => {
   group.limitModifiers = (group.limitModifiers ?? []).concat(closing.map((m) => ({ ...m, field: 'min' as const })));
 };
 
-/** Renames the fix's options on the built model groups, keeping their ids. */
+/** Renames the fix's options and carried items on the built model groups, keeping their ids. */
 export const applyGearRenames = (
   modelGroups: Record<string, ModelGroup>,
   fix: GearFix | undefined,
@@ -976,6 +1003,22 @@ export const applyGearRenames = (
     const carried = (wargearGroups ?? []).find((w) => (w.defaultOptionIds ?? []).includes(rename.optionId))?.replaces;
     if (carried?.length === 1 && wargearNames?.[carried[0]] !== undefined) wargearNames[carried[0]] = rename.name;
     used.add(gearFixKey(fix, 'rename', rename.modelGroupId + '/' + rename.optionId));
+  });
+  (fix?.itemRenames ?? []).forEach((rename) => {
+    if (fix === undefined) return;
+    const targets =
+      rename.modelGroupId === undefined
+        ? Object.values(modelGroups)
+        : Object.prototype.hasOwnProperty.call(modelGroups, rename.modelGroupId)
+          ? [modelGroups[rename.modelGroupId]]
+          : [];
+    let matched = false;
+    targets.forEach((group) => {
+      if (group.wargearNames?.[rename.id] === undefined) return;
+      group.wargearNames[rename.id] = rename.name;
+      matched = true;
+    });
+    if (matched) used.add(gearFixKey(fix, 'itemRename', (rename.modelGroupId ?? '*') + '/' + rename.id));
   });
 };
 
@@ -1150,6 +1193,7 @@ export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<str
       ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
       ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.modelGroupId + '/' + r.optionId]),
+      ...(fix.itemRenames ?? []).map((r): [string, string] => ['itemRename', (r.modelGroupId ?? '*') + '/' + r.id]),
       ...(fix.notOffered?.options ?? []).map((opt): [string, string] => ['notOffered', notOfferedKey(opt)]),
       ...(fix.notOffered?.weapons ?? []).map((id): [string, string] => ['weapon', id]),
       ...(fix.optionMax ?? []).map((entry): [string, string] => ['optionMax', optionMaxKey(entry)]),

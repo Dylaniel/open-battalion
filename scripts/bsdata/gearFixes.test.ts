@@ -173,6 +173,21 @@ describe('applyGearPatches', () => {
       'Test unit: g holds no entry lost'
     );
   });
+
+  it('fails loudly when appending a target id or child id the node already holds', () => {
+    expect(() => apply({ id: 'sheet', op: 'append', links: [linkTo('new-link', 'Library', 'lib')] })).toThrow(
+      'Test unit: sheet already holds link to lib'
+    );
+    expect(() => apply({ id: 'sheet', op: 'append', links: [linkTo('to-lib', 'Other', 't')] }, indexOf([shared, { '@_id': 't' }]))).toThrow(
+      'Test unit: sheet already holds link to-lib'
+    );
+    expect(() => apply({ id: 'g', op: 'append', entries: [{ '@_id': 'held' }] })).toThrow(
+      'Test unit: g already holds entry held'
+    );
+    expect(() => apply({ id: 'sheet', op: 'append', groups: [{ '@_id': 'g' }] })).toThrow(
+      'Test unit: sheet already holds group g'
+    );
+  });
 });
 
 describe('gear fixes read by buildWargear', () => {
@@ -287,6 +302,35 @@ describe('what a fix does to built groups', () => {
     } as unknown as Record<string, ModelGroup>;
     applyGearRenames(groups, fix, new Set());
     expect(groups.m.wargearNames).toEqual({ a: 'A & B', other: 'Other' });
+  });
+
+  it('renames carried items by id without changing the id, scoped or across all groups', () => {
+    const fix = fixOf({
+      itemRenames: [
+        { modelGroupId: 'a', id: 'old-item', name: 'New Label' },
+        { id: 'shared-item', name: 'Renamed Shared' },
+      ],
+    });
+    const groups = {
+      a: { equippedWargear: ['old-item', 'shared-item'], wargearNames: { 'old-item': 'Old', 'shared-item': 'Shared' } },
+      b: { equippedWargear: ['old-item', 'shared-item'], wargearNames: { 'old-item': 'Old', 'shared-item': 'Shared' } },
+    } as unknown as Record<string, ModelGroup>;
+    const used = new Set<string>(['sheet']);
+    applyGearRenames(groups, fix, used);
+    expect(groups.a.equippedWargear).toEqual(['old-item', 'shared-item']);
+    expect(groups.a.wargearNames).toEqual({ 'old-item': 'New Label', 'shared-item': 'Renamed Shared' });
+    expect(groups.b.wargearNames).toEqual({ 'old-item': 'Old', 'shared-item': 'Renamed Shared' });
+    expect(unusedGearFixes([fix], used)).toEqual([]);
+  });
+
+  it('reports an unused itemRename in unusedGearFixes', () => {
+    const fix = fixOf({ itemRenames: [{ modelGroupId: 'a', id: 'missing-item', name: 'New' }] });
+    const groups = {
+      a: { equippedWargear: ['other'], wargearNames: { other: 'Other' } },
+    } as unknown as Record<string, ModelGroup>;
+    const used = new Set<string>(['sheet']);
+    applyGearRenames(groups, fix, used);
+    expect(unusedGearFixes([fix], used)).toEqual(['Test unit: itemRename a/missing-item']);
   });
 });
 
