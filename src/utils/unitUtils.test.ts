@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { afterEach, beforeAll, describe, it, expect, vi } from 'vitest';
 import type { ModelGroup, Unit } from '../types/army';
 import {
@@ -27,7 +28,7 @@ import { effectiveWargear } from './wargearSelection';
 import { CHIEF, HOOK, paidUnit, SHIELD, WALKER } from './testPaidUnit';
 import unitsJson from '../data/units.json';
 import { composeChapterRoster } from './chapterRoster';
-import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
+import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 
 let blackTemplars: Unit[] = [];
 let adeptaSororitas: Unit[] = [];
@@ -1241,5 +1242,64 @@ describe('starting picks of a new unit (task 21.24)', () => {
 
   it('leave a unit without them with no wargear field', () => {
     expect('wargear' in createArmyUnit(squad())).toBe(false);
+  });
+});
+
+describe('getDisplayStats and the models of a new squad', () => {
+  const stats = (wounds: number) => ({
+    movement: 6,
+    toughness: 4,
+    save: 3,
+    wounds,
+    leadership: 6,
+    objectiveControl: 2,
+  });
+  const group = (id: string, min: number, category: 'leader' | 'follower', wounds: number) =>
+    ({
+      id,
+      name: id,
+      category,
+      stats: stats(wounds),
+      minQuantity: min,
+      maxQuantity: 5,
+      equippedWargear: [],
+      availableOptions: [],
+    }) as ModelGroup;
+  const squad = (...groups: ModelGroup[]): Unit =>
+    makeUnit({ modelGroups: Object.fromEntries(groups.map((g) => [g.id, g])) });
+
+  it('skips a leader group a new squad has none of', () => {
+    const unit = squad(group('atv', 0, 'leader', 8), group('bikes', 3, 'follower', 4));
+    expect(getDisplayStats(unit).wounds).toBe(4);
+  });
+
+  it('prefers the first leader group among those fielded', () => {
+    const unit = squad(
+      group('spare', 0, 'leader', 9),
+      group('troops', 4, 'follower', 2),
+      group('sergeant', 1, 'leader', 3)
+    );
+    expect(getDisplayStats(unit).wounds).toBe(3);
+  });
+
+  describe.skipIf(!HAS_REAL_DATA)('over the public data', () => {
+    it('takes every unit preview from a model its new squad has', () => {
+      const slugs = fs
+        .readdirSync(REAL_DATA_DIR)
+        .filter((file) => file.endsWith('.json'))
+        .map((file) => file.replace(/\.json$/, ''));
+      const wrong: string[] = [];
+      for (const unit of slugs.flatMap(loadRealFactionSync)) {
+        const added = createArmyUnit(unit);
+        const groups = Object.entries(unit.modelGroups ?? {});
+        const fielded = groups.filter(([id]) => (added.composition?.[id] ?? 0) > 0);
+        const shown = getDisplayStats(unit);
+        const ok = fielded.length
+          ? fielded.some(([, g]) => g.stats === shown)
+          : shown === (groups[0]?.[1].stats ?? unit.stats);
+        if (!shown || !ok) wrong.push(`${unit.faction}: ${unit.id}`);
+      }
+      expect(wrong).toEqual([]);
+    });
   });
 });
