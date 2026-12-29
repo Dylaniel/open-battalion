@@ -1,0 +1,122 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, it, expect } from 'vitest';
+import type { Army, Unit, UnitRole } from '../types/army';
+import {
+  describeSectionMoves,
+  getCategoryRoles,
+  moveArmiesToRoleSections,
+  moveUnitsToRoleSections,
+} from './armyCategories';
+import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
+import { fakeSheet } from './testEditions';
+
+const unit = (id: string, role: UnitRole, extra: Partial<Unit> = {}): Unit =>
+  fakeSheet(id, 'Orks', 10, { role, ...extra });
+
+const army = (extra: Partial<Army> = {}): Army => ({
+  id: 'a',
+  armyName: 'Test',
+  edition: '10th',
+  faction: 'Orks',
+  detachment: 'War Horde',
+  points: 2000,
+  characters: [],
+  battleline: [],
+  dedicatedTransports: [],
+  otherDatasheets: [],
+  alliedUnits: [],
+  ...extra,
+});
+
+const ids = (units: Unit[]): string[] => units.map((entry) => entry.id);
+
+describe('moveUnitsToRoleSections', () => {
+  it('moves every misplaced unit, appended after those already there, in the order read', () => {
+    const before = army({
+      characters: [unit('boss', 'HQ'), unit('warden', 'ELITES', { isWarlord: true })],
+      battleline: [unit('tank', 'HEAVY_SUPPORT')],
+      otherDatasheets: [unit('old', 'ELITES'), unit('priest', 'HQ'), unit('truk', 'FLYER')],
+      dedicatedTransports: [unit('grots', 'TROOPS')],
+    });
+    const { army: after, moves } = moveUnitsToRoleSections(before);
+
+    expect(ids(after.characters)).toEqual(['boss', 'priest']);
+    expect(ids(after.battleline)).toEqual(['grots']);
+    expect(ids(after.dedicatedTransports)).toEqual([]);
+    expect(ids(after.otherDatasheets)).toEqual(['old', 'truk', 'warden', 'tank']);
+    expect(after.otherDatasheets[2].isWarlord).toBeUndefined();
+    expect(moves.map((move) => [move.unitName, move.section, move.lostWarlord])).toEqual([
+      ['Name of warden', 'Other Datasheets', true],
+      ['Name of tank', 'Other Datasheets', false],
+      ['Name of grots', 'Battleline', false],
+      ['Name of priest', 'Characters', false],
+    ]);
+    // The input is not edited, and each unit keeps everything else.
+    expect(before.characters[1].isWarlord).toBe(true);
+    expect(after.characters[1]).toEqual(before.otherDatasheets[1]);
+  });
+
+  it('leaves stubs, Allied Units, unknown roles and 11th edition armies alone', () => {
+    const misplaced = army({
+      characters: [unit('stub', 'ELITES', { missingDatasheet: true, isWarlord: true })],
+      battleline: [unit('odd', 'MYSTERY' as UnitRole)],
+      alliedUnits: [unit('ally', 'HQ')],
+    });
+    const result = moveUnitsToRoleSections(misplaced);
+    expect(result.army).toBe(misplaced);
+    expect(result.moves).toEqual([]);
+
+    const eleventh = army({ edition: '11th', otherDatasheets: [unit('priest', 'HQ')] });
+    expect(moveUnitsToRoleSections(eleventh).army).toBe(eleventh);
+  });
+
+  it('gives one message for several armies and counts identical lines', () => {
+    const priest = unit('priest', 'HQ');
+    const moved = moveArmiesToRoleSections([
+      army({ otherDatasheets: [priest, { ...priest, id: 'p2' }] }),
+      army({ armyName: 'Second', characters: [unit('w', 'ELITES', { isWarlord: true })] }),
+    ]);
+    expect(describeSectionMoves(moved.moves)).toBe(
+      'Some units have moved to a different section of the army. ' +
+        'In "Test": Name of priest to Characters ×2. ' +
+        'In "Second": Name of w to Other Datasheets (no longer the Warlord).'
+    );
+    expect(describeSectionMoves([])).toBeNull();
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('sections over every public datasheet', () => {
+  const SECTIONS = [
+    ['Characters', 'characters'],
+    ['Battleline', 'battleline'],
+    ['Dedicated Transports', 'dedicatedTransports'],
+    ['Other Datasheets', 'otherDatasheets'],
+  ] as const;
+
+  it('offers each in exactly one section, never moves it there, and moves it from the others', () => {
+    const units: Unit[] = fs
+      .readdirSync(REAL_DATA_DIR)
+      .flatMap(
+        (file) => JSON.parse(fs.readFileSync(path.join(REAL_DATA_DIR, file), 'utf8')) as Unit[]
+      );
+    expect(units.length).toBeGreaterThan(1700);
+    const wrong: string[] = [];
+    for (const sheet of units) {
+      const offered = SECTIONS.filter(([name]) => getCategoryRoles(name)?.includes(sheet.role));
+      if (offered.length !== 1) {
+        wrong.push(`${sheet.id}: offered in ${offered.length}`);
+        continue;
+      }
+      const home = offered[0][1];
+      for (const [, key] of SECTIONS) {
+        const result = moveUnitsToRoleSections(army({ [key]: [sheet] }));
+        const landed: boolean = result.army[home].length === 1;
+        if (!landed || result.moves.length !== (key === home ? 0 : 1)) {
+          wrong.push(`${sheet.id}: from ${key}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  }, 30_000);
+});
