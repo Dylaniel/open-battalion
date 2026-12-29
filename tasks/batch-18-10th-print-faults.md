@@ -30,7 +30,7 @@ From the dead-code scan of 2026-12-23 and the owner's decisions of that day. "Ob
 
 ## 21.10 Wargear limits
 
-*(Tracked in `tasks/tasks.md` since 2026-12-28; the faults stay listed here.)*
+*(Done 2026-12-29: subtasks 21.11–21.14 merged and archived; print check `21.10` dropped from 413 to 4 — only `Death Korps Grenadier Squad [Legends]` second mix, deferred to `known-issues.md`. Historical fault list below kept for reference.)*
 
 - **57 units can go over a printed limit with no warning** *(D-05, high; full list in the log, and the items below are part of it)*: BSData has the limit in a form the parser doesn't carry, or as a plain maximum on a shared group. Thunderwolf Cavalry is BSData's own gap.
 - **Illegal 10th lists the app accepts** *(same lookup, simulated with the app's engine)*: Troupe 12 fusion pistols; Necron Overlord's orb with the tachyon arrow; two heavy venom cannons on a Hive Tyrant; Kasrkin 7 special weapons (print 4) and Death Korps 4 at 10 models (print 2), whose shared maximum is a plain number the 6.9c count misses; Chosen, Khorne Berzerkers and Chaos Terminators over their special weapon limits. Army-level conditions hardly matter in normal play.
