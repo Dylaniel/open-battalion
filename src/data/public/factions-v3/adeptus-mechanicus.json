@@ -8229,8 +8229,8 @@
     ],
     "sharedLimits": [
       {
-        "id": "4-9-sicarian-infiltrators",
-        "name": "4-9 Sicarian Infiltrators",
+        "id": "sicarian-infiltrators",
+        "name": "Sicarian Infiltrators",
         "count": [
           {
             "kind": "models",

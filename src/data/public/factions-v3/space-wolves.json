@@ -8153,8 +8153,8 @@
     ],
     "sharedLimits": [
       {
-        "id": "up-to-2",
-        "name": "Up to 2",
+        "id": "skyclaw",
+        "name": "Skyclaw",
         "count": [
           {
             "kind": "models",

@@ -47,7 +47,13 @@ const mod = (type: string, field: string, value: number | string, inner = ''): s
 const when = (...tests: string[]): string =>
   `<conditionGroups><conditionGroup type="and"><conditions>${tests.join('')}</conditions></conditionGroup></conditionGroups>`;
 const mods = (body: string): string => `<modifiers>${body}</modifiers>`;
-const link = (id: string, name: string, target: string, inner = '', type = 'selectionEntry'): string =>
+const link = (
+  id: string,
+  name: string,
+  target: string,
+  inner = '',
+  type = 'selectionEntry'
+): string =>
   `<entryLink name="${name}" type="${type}" id="${id}" targetId="${target}">${inner}</entryLink>`;
 const weapon = (id: string, name: string, inner = ''): string =>
   `<selectionEntry type="upgrade" id="${id}" name="${name}">${inner}</selectionEntry>`;
@@ -85,7 +91,14 @@ const run = (
       id: m.id,
       name: m.id,
       category: 'follower',
-      stats: { movement: 6, toughness: 4, save: '3+', wounds: 1, leadership: '6+', objectiveControl: 1 },
+      stats: {
+        movement: 6,
+        toughness: 4,
+        save: '3+',
+        wounds: 1,
+        leadership: '6+',
+        objectiveControl: 1,
+      },
       minQuantity: 0,
       maxQuantity: m.max ?? 1,
       availableOptions: build.options,
@@ -130,7 +143,13 @@ const launcherUnit = (launcher: string, extra = ''): string[] => [
     `<selectionEntries>${model(
       'leader',
       'Leader',
-      groups(group('pick', 'Arm', links(link('l1', 'Sword', 'sword'), link('l2', 'Launcher', 'launcher'))))
+      groups(
+        group(
+          'pick',
+          'Arm',
+          links(link('l1', 'Sword', 'sword'), link('l2', 'Launcher', 'launcher'))
+        )
+      )
     )}${model('trooper', 'Trooper', links(link('l3', 'Launcher', 'launcher', cons(one('t')))))}${extra}</selectionEntries>`,
   weapon('sword', 'Sword') + launcher,
 ];
@@ -151,7 +170,12 @@ describe('readSharedLimits', () => {
     const rises = mods(mod('set', 'c', 3, when(atLeast('model', 5))));
     const [body, shared] = launcherUnit(weapon('launcher', 'Launcher', cons(max('c', 2)) + rises));
     expect(run(body, shared, squad).limits[0].limitModifiers).toEqual([
-      { field: 'max', op: 'set', value: 3, when: { count: { kind: 'models' }, op: 'atLeast', value: 5 } },
+      {
+        field: 'max',
+        op: 'set',
+        value: 3,
+        when: { count: { kind: 'models' }, op: 'atLeast', value: 5 },
+      },
     ]);
     const [wide, weapons] = launcherUnit(weapon('launcher', 'Launcher', cons(max('c', 20))));
     expect(run(wide, weapons, squad).limits).toEqual([]);
@@ -172,7 +196,12 @@ describe('readSharedLimits', () => {
 
   it('keeps a base of 0 that the size raises, one step per model count', () => {
     const rises = mods(
-      mod('increment', 'c', 1, `<repeats><repeat field="selections" scope="abc-unit" childId="model" value="10" repeats="1"/></repeats>`)
+      mod(
+        'increment',
+        'c',
+        1,
+        `<repeats><repeat field="selections" scope="abc-unit" childId="model" value="10" repeats="1"/></repeats>`
+      )
     );
     const [body, shared] = launcherUnit(weapon('launcher', 'Launcher', cons(max('c', 0)) + rises));
     const { limits } = run(body, shared, squad, { largest: 20 });
@@ -195,7 +224,9 @@ describe('readSharedLimits', () => {
     const weapons = ['sword', 'axe', 'gun', 'maul']
       .map((id) => weapon(id, id, id === 'axe' || id === 'maul' ? cons(max('same', 1)) : ''))
       .join('');
-    expect(run(body, weapons, [{ id: 'leader', node: 'leader', max: 9 }]).limits.map(places)).toEqual([]);
+    expect(
+      run(body, weapons, [{ id: 'leader', node: 'leader', max: 9 }]).limits.map(places)
+    ).toEqual([]);
   });
 
   const pool = (poolCons: string, poolMods = ''): [string, Fixture[]] => [
@@ -216,8 +247,24 @@ describe('readSharedLimits', () => {
     expect(run(body, '', models, { skip: ['abc-pool'] }).limits).toEqual([]);
   });
 
+  it('names a long list by the group only where its name is a label', () => {
+    const [body, models] = pool(max('p', 2, 'parent'));
+    const long = (groupName: string): string =>
+      run(
+        body.replace('name="Specials"', `name="${groupName}"`),
+        '',
+        models.map((m) => ({ ...m, id: m.id.repeat(9) }))
+      ).limits.map((l) => l.name);
+    expect(long('5-10 Specials')).toEqual(['Specials']);
+    // No label and no short names: nothing is emitted, and the run report counts it.
+    expect(long('Up to 2')).toEqual([]);
+  });
+
   it('gives a pool its minimum only where the price depends on the mix', () => {
-    const [body, models] = pool(max('p', 2, 'parent') + '<constraint type="min" value="1" field="selections" scope="parent" id="n"/>');
+    const [body, models] = pool(
+      max('p', 2, 'parent') +
+        '<constraint type="min" value="1" field="selections" scope="parent" id="n"/>'
+    );
     expect(run(body, '', models).limits[0].min).toBeUndefined();
     expect(run(body, '', models, { pricedByMix: true }).limits[0].min).toBe(1);
   });
@@ -235,7 +282,13 @@ describe('readSharedLimits', () => {
 
   it('reads a category maximum over the models that carry the category', () => {
     const sergeant = (id: string, name: string): string =>
-      model(id, name, '<categoryLinks><categoryLink name="Sergeant" id="k' + id + '" targetId="abc-cat"/></categoryLinks>');
+      model(
+        id,
+        name,
+        '<categoryLinks><categoryLink name="Sergeant" id="k' +
+          id +
+          '" targetId="abc-cat"/></categoryLinks>'
+      );
     const { limits } = run(
       `<selectionEntries>${sergeant('a', 'One')}${sergeant('b', 'Two')}</selectionEntries>`,
       `<categoryEntry id="abc-cat" name="Sergeant">${cons(max('k', 1))}</categoryEntry>`,
@@ -249,7 +302,9 @@ describe('readSharedLimits', () => {
   });
 
   it('reads "cannot have both" over two entries the unit may hold one of', () => {
-    const both = mods(mod('add', 'error', 'cannot have both', when(atLeast('claw', 1), atLeast('fist', 1))));
+    const both = mods(
+      mod('add', 'error', 'cannot have both', when(atLeast('claw', 1), atLeast('fist', 1)))
+    );
     const { limits } = run(
       `<selectionEntries>${model(
         'walker',
@@ -259,7 +314,9 @@ describe('readSharedLimits', () => {
           group('right', 'Right', links(link('c', 'Fist', 'fist'), link('d', 'Gun', 'gun')))
         )
       )}</selectionEntries>`,
-      weapon('claw', 'Claw', cons(max('x', 1)) + both) + weapon('fist', 'Fist', cons(max('y', 1))) + weapon('gun', 'Gun'),
+      weapon('claw', 'Claw', cons(max('x', 1)) + both) +
+        weapon('fist', 'Fist', cons(max('y', 1))) +
+        weapon('gun', 'Gun'),
       [{ id: 'walker', node: 'walker' }],
       { largest: 1 }
     );
@@ -271,8 +328,16 @@ describe('readSharedLimits', () => {
       'walker',
       'Walker',
       groups(
-        group('left', 'Left', links(link('a', 'Spear', 'spear', cons(max('s', 1, 'model'))), link('b', 'Gun', 'gun'))),
-        group('right', 'Right', links(link('c', 'Spear', 'spear', cons(max('t', 1, 'model'))), link('d', 'Gun', 'gun')))
+        group(
+          'left',
+          'Left',
+          links(link('a', 'Spear', 'spear', cons(max('s', 1, 'model'))), link('b', 'Gun', 'gun'))
+        ),
+        group(
+          'right',
+          'Right',
+          links(link('c', 'Spear', 'spear', cons(max('t', 1, 'model'))), link('d', 'Gun', 'gun'))
+        )
       )
     )}</selectionEntries>`;
     const weapons = weapon('spear', 'Spear') + weapon('gun', 'Gun');

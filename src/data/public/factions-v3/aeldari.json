@@ -4889,8 +4889,8 @@
     ],
     "sharedLimits": [
       {
-        "id": "5-10-corsair-reavers",
-        "name": "5-10 Corsair Reavers",
+        "id": "corsair-reavers",
+        "name": "Corsair Reavers",
         "count": [
           {
             "kind": "models",
@@ -6564,8 +6564,8 @@
     ],
     "sharedLimits": [
       {
-        "id": "5-10-corsair-skyreavers",
-        "name": "5-10 Corsair Skyreavers",
+        "id": "corsair-skyreavers",
+        "name": "Corsair Skyreavers",
         "count": [
           {
             "kind": "models",

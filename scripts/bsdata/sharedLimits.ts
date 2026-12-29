@@ -16,10 +16,32 @@
  * never pass, is not emitted. What is left out is counted per unit in `sharedSkipped`.
  */
 
-import type { LimitCount, LimitModifier, LimitWhen, ModelGroup, SharedLimit } from '../../src/types/army';
-import { attr, listOf, newDiagnostics, resolve, slug, toNumber, uniqueId, META_SUBTREES } from './common';
+import type {
+  LimitCount,
+  LimitModifier,
+  LimitWhen,
+  ModelGroup,
+  SharedLimit,
+} from '../../src/types/army';
+import {
+  attr,
+  listOf,
+  newDiagnostics,
+  resolve,
+  slug,
+  toNumber,
+  uniqueId,
+  META_SUBTREES,
+} from './common';
 import type { RunDiagnostics, SourceIndex, XmlNode } from './common';
-import { bakeStaticBounds, conditionOf, countOf, rawModifiersOf, unitContextOf, whenOf } from './limits';
+import {
+  bakeStaticBounds,
+  conditionOf,
+  countOf,
+  rawModifiersOf,
+  unitContextOf,
+  whenOf,
+} from './limits';
 import type { HostRef, LimitModelInput, UnitContext } from './limits';
 import type { UnitWargearBuild, WargearSource } from './wargear';
 
@@ -74,8 +96,14 @@ const isGroupNode = (node: XmlNode, tag: 'group' | 'entry'): boolean =>
   tag === 'group' || attr(node, 'type') === 'selectionEntryGroup';
 
 const childrenOf = (node: XmlNode): { node: XmlNode; tag: 'group' | 'entry' }[] => [
-  ...listOf(node, 'selectionEntries', 'selectionEntry').map((n) => ({ node: n, tag: 'entry' as const })),
-  ...listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').map((n) => ({ node: n, tag: 'group' as const })),
+  ...listOf(node, 'selectionEntries', 'selectionEntry').map((n) => ({
+    node: n,
+    tag: 'entry' as const,
+  })),
+  ...listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').map((n) => ({
+    node: n,
+    tag: 'group' as const,
+  })),
   ...listOf(node, 'entryLinks', 'entryLink').map((n) => ({ node: n, tag: 'entry' as const })),
 ];
 
@@ -85,7 +113,11 @@ const copiesIn = (nodes: XmlNode[]): number => {
   [...nodes].reverse().forEach((node) =>
     listOf(node, 'constraints', 'constraint').forEach((c) => {
       const scope = attr(c, 'scope');
-      if (attr(c, 'field') === 'selections' && attr(c, 'type') === 'min' && (scope === 'parent' || scope === 'self')) {
+      if (
+        attr(c, 'field') === 'selections' &&
+        attr(c, 'type') === 'min' &&
+        (scope === 'parent' || scope === 'self')
+      ) {
         bounds.min = toNumber(attr(c, 'value'));
       }
     })
@@ -94,7 +126,9 @@ const copiesIn = (nodes: XmlNode[]): number => {
 };
 
 /** The maxima of the walk, by constraint id, with the places of every BSData entry. */
-const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; byTarget: Map<string, Found['places']> } => {
+const collectPlaces = (
+  input: SharedReadInput
+): { found: Map<XmlNode, Found>; byTarget: Map<string, Found['places']> } => {
   const { index, datasheet, models, unitBuild } = input;
   const found = new Map<XmlNode, Found>();
   const byTarget = new Map<string, Found['places']>();
@@ -138,7 +172,9 @@ const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; by
       listOf(node, 'categoryLinks', 'categoryLink').forEach((categoryLink) => {
         const category = resolve(index, attr(categoryLink, 'targetId'));
         if (category === undefined) return;
-        listOf(category, 'constraints', 'constraint').forEach((c) => add(category, c, { group: attr(category, 'name') }));
+        listOf(category, 'constraints', 'constraint').forEach((c) =>
+          add(category, c, { group: attr(category, 'name') })
+        );
       });
     });
     return out;
@@ -182,7 +218,13 @@ const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; by
     path: Set<XmlNode>;
   }
 
-  const record = (walk: Walk, nodes: XmlNode[], place: Place, copies: number, by: XmlNode): void => {
+  const record = (
+    walk: Walk,
+    nodes: XmlNode[],
+    place: Place,
+    copies: number,
+    by: XmlNode
+  ): void => {
     [...maximaOf(nodes), ...walk.open].forEach((max) => addPlace(max.places, place, by, copies));
     [...nodes.flatMap(idsOf), ...walk.groups].forEach((id) => {
       const places = byTarget.get(id) ?? new Map();
@@ -203,7 +245,9 @@ const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; by
       const groupName = name ?? attr(nodes[nodes.length - 1], 'name') ?? '';
       const open = [...walk.open, ...maximaOf(nodes, groupName)];
       const groups = [...walk.groups, ...nodes.flatMap(idsOf)];
-      nodes.forEach((n) => childrenOf(n).forEach((c) => visit(c.node, c.tag, { ...walk, open, groups, path })));
+      nodes.forEach((n) =>
+        childrenOf(n).forEach((c) => visit(c.node, c.tag, { ...walk, open, groups, path }))
+      );
       return;
     }
 
@@ -217,10 +261,25 @@ const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; by
     if (walk.model !== undefined && optionIds !== undefined) {
       const mg = walk.model.group.id;
       optionIds.forEach((optionId) =>
-        places.push({ place: { modelGroupId: mg, optionId, label: labelOf.get(mg + '|' + optionId) ?? optionId }, copies: 1 })
+        places.push({
+          place: {
+            modelGroupId: mg,
+            optionId,
+            label: labelOf.get(mg + '|' + optionId) ?? optionId,
+          },
+          copies: 1,
+        })
       );
     } else if (unitRefs !== undefined) {
-      unitRefs.forEach((ref) => places.push({ place: { ...ref, label: labelOf.get(ref.modelGroupId + '|' + ref.optionId) ?? ref.optionId }, copies: 1 }));
+      unitRefs.forEach((ref) =>
+        places.push({
+          place: {
+            ...ref,
+            label: labelOf.get(ref.modelGroupId + '|' + ref.optionId) ?? ref.optionId,
+          },
+          copies: 1,
+        })
+      );
     } else if (walk.parent !== undefined) {
       copies = walk.parent.copies * copiesIn(nodes);
       // A carried item a choice group replaces is one of that group's options.
@@ -229,14 +288,19 @@ const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; by
         walk.parent.place.optionId === undefined &&
         (walk.model.group.wargearGroups ?? []).some((g) => g.replaces?.includes(slug(name ?? '')));
       if (copies > 0 && !replaced) {
-        place = walk.parent.place.optionId === undefined ? { ...walk.parent.place, label: name ?? walk.parent.place.label } : walk.parent.place;
+        place =
+          walk.parent.place.optionId === undefined
+            ? { ...walk.parent.place, label: name ?? walk.parent.place.label }
+            : walk.parent.place;
         places.push({ place, copies });
       }
     }
     places.forEach((p) => record(walk, nodes, p.place, p.copies, node));
     const first = places[0];
     nodes.forEach((n) =>
-      childrenOf(n).forEach((c) => visit(c.node, c.tag, { ...walk, parent: first, open: [], groups: [], path }))
+      childrenOf(n).forEach((c) =>
+        visit(c.node, c.tag, { ...walk, parent: first, open: [], groups: [], path })
+      )
     );
   };
 
@@ -258,7 +322,9 @@ const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; by
         }
         walkLinks(linked, depth + 1);
       });
-      listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').forEach((g) => walkLinks(g, depth + 1));
+      listOf(node, 'selectionEntryGroups', 'selectionEntryGroup').forEach((g) =>
+        walkLinks(g, depth + 1)
+      );
     };
     walkLinks(datasheet, 0);
     return open;
@@ -278,14 +344,23 @@ const collectPlaces = (input: SharedReadInput): { found: Map<XmlNode, Found>; by
     record(walk, nodes, place, 1, nodes[0]);
     // A merged copy of a linked entry holds the target's own children.
     childrenOf(model.node).forEach((c) => visit(c.node, c.tag, { ...walk, open: [], groups: [] }));
-    if (model.linkNode !== undefined) childrenOf(model.linkNode).forEach((c) => visit(c.node, c.tag, { ...walk, open: [], groups: [] }));
+    if (model.linkNode !== undefined)
+      childrenOf(model.linkNode).forEach((c) =>
+        visit(c.node, c.tag, { ...walk, open: [], groups: [] })
+      );
   });
-  childrenOf(datasheet).forEach((c) => visit(c.node, c.tag, { roots: new Map(), open: [], groups: [], path: new Set() }));
+  childrenOf(datasheet).forEach((c) =>
+    visit(c.node, c.tag, { roots: new Map(), open: [], groups: [], path: new Set() })
+  );
   return { found, byTarget };
 };
 
 /** The modifiers of a constraint as `LimitModifier`s, or why the limit can't be carried. */
-const modifiersOfMax = (input: SharedReadInput, ctx: UnitContext, max: Found): LimitModifier[] | string => {
+const modifiersOfMax = (
+  input: SharedReadInput,
+  ctx: UnitContext,
+  max: Found
+): LimitModifier[] | string => {
   const host: HostRef = { modelGroupId: '', kind: 'unit' };
   const out: LimitModifier[] = [];
   const seen = new Set<string>();
@@ -295,7 +370,9 @@ const modifiersOfMax = (input: SharedReadInput, ctx: UnitContext, max: Found): L
       const value = toNumber(attr(mod.node, 'value'));
       const repeats = listOf(mod.node, 'repeats', 'repeat');
       const raises =
-        mod.type === 'set' ? value === undefined || value < 0 || value > max.value : mod.type !== 'decrement' && (value ?? 1) > 0;
+        mod.type === 'set'
+          ? value === undefined || value < 0 || value > max.value
+          : mod.type !== 'decrement' && (value ?? 1) > 0;
       /** A modifier that can only tighten the limit is left out; one that may loosen it takes the limit with it. */
       const left = (why: string): string | undefined => (raises ? why : undefined);
       let failed: string | undefined;
@@ -309,7 +386,11 @@ const modifiersOfMax = (input: SharedReadInput, ctx: UnitContext, max: Found): L
         if (failed !== undefined) return failed;
         continue;
       }
-      if (value === undefined || value < 0 || !['set', 'increment', 'decrement'].includes(mod.type ?? '')) {
+      if (
+        value === undefined ||
+        value < 0 ||
+        !['set', 'increment', 'decrement'].includes(mod.type ?? '')
+      ) {
         failed = left('modifier not expressed (' + String(mod.type) + ')');
       } else if (repeats.length === 0) {
         planned.push(
@@ -323,15 +404,30 @@ const modifiersOfMax = (input: SharedReadInput, ctx: UnitContext, max: Found): L
           const times = toNumber(attr(repeat, 'repeats')) ?? 0;
           const count = countOf(ctx, host, attr(repeat, 'scope'), attr(repeat, 'childId'));
           const amount = (mod.type === 'decrement' ? -value : value) * times;
-          if (mod.type === 'set' || !count.ok || step < 1 || times < 1 || attr(repeat, 'field') !== 'selections') {
+          if (
+            mod.type === 'set' ||
+            !count.ok ||
+            step < 1 ||
+            times < 1 ||
+            attr(repeat, 'field') !== 'selections'
+          ) {
             failed = left('repeat not expressed');
           } else if (step === 1) {
             planned.push({ field: 'max', op: 'add', value: amount, perCount: count.value });
-          } else if (when === undefined && count.value.kind === 'models' && count.value.modelGroupIds === undefined) {
+          } else if (
+            when === undefined &&
+            count.value.kind === 'models' &&
+            count.value.modelGroupIds === undefined
+          ) {
             // "Once per N models": one step at each multiple of N.
             const offset = attr(repeat, 'roundUp') === 'true' ? step - 1 : 0;
             for (let at = step - offset; at <= input.largest; at += step) {
-              planned.push({ field: 'max', op: 'add', value: amount, when: { count: count.value, op: 'atLeast', value: at } });
+              planned.push({
+                field: 'max',
+                op: 'add',
+                value: amount,
+                when: { count: count.value, op: 'atLeast', value: at },
+              });
             }
           } else {
             failed = left('repeat with a step over part of the unit');
@@ -359,7 +455,8 @@ const loosest = (max: Found): number | undefined => {
       if (mod.field !== max.id) continue;
       const by = toNumber(attr(mod.node, 'value'));
       if (mod.type === 'decrement') continue;
-      if (by === undefined || by < 0 || listOf(mod.node, 'repeats', 'repeat').length > 0) return undefined;
+      if (by === undefined || by < 0 || listOf(mod.node, 'repeats', 'repeat').length > 0)
+        return undefined;
       if (mod.type === 'set') value = Math.max(value, by);
       else if (mod.type === 'increment') added += by;
       else return undefined;
@@ -370,15 +467,25 @@ const loosest = (max: Found): number | undefined => {
 
 /** Whether a condition counts the models of some groups only, not the unit's size. */
 const countsSomeModels = (when: LimitWhen): boolean => {
-  if ('count' in when) return when.count.kind === 'models' && when.count.modelGroupIds !== undefined;
+  if ('count' in when)
+    return when.count.kind === 'models' && when.count.modelGroupIds !== undefined;
   return ('all' in when ? when.all : when.any).some(countsSomeModels);
 };
 
 /** The wrapper group's own minimum, where its members' minimums don't already give it. */
-const poolMinimum = (input: SharedReadInput, max: Found, places: { place: Place }[]): number | undefined => {
+const poolMinimum = (
+  input: SharedReadInput,
+  max: Found,
+  places: { place: Place }[]
+): number | undefined => {
   const own = Array.from(max.holders)
     .flatMap((holder) => listOf(holder, 'constraints', 'constraint'))
-    .find((c) => attr(c, 'type') === 'min' && attr(c, 'field') === 'selections' && attr(c, 'scope') === 'parent');
+    .find(
+      (c) =>
+        attr(c, 'type') === 'min' &&
+        attr(c, 'field') === 'selections' &&
+        attr(c, 'scope') === 'parent'
+    );
   const value = own === undefined ? undefined : toNumber(attr(own, 'value'));
   const given = input.models
     .filter((m) => places.some((p) => p.place.modelGroupId === m.group.id))
@@ -387,12 +494,18 @@ const poolMinimum = (input: SharedReadInput, max: Found, places: { place: Place 
 };
 
 /** The most a model group's option can be taken by, over every state. */
-const potential = (base: number | null | undefined, modifiers: LimitModifier[] | undefined, field: LimitModifier['field']): number => {
+const potential = (
+  base: number | null | undefined,
+  modifiers: LimitModifier[] | undefined,
+  field: LimitModifier['field']
+): number => {
   if (base === undefined || base === null) return Infinity;
   const mine = (modifiers ?? []).filter((m) => m.field === field);
   if (mine.some((m) => m.perCount !== undefined && m.value > 0)) return Infinity;
   const sets = mine.filter((m) => m.op === 'set').map((m) => m.value);
-  const adds = mine.filter((m) => m.op === 'add' && m.value > 0).reduce((sum, m) => sum + m.value, 0);
+  const adds = mine
+    .filter((m) => m.op === 'add' && m.value > 0)
+    .reduce((sum, m) => sum + m.value, 0);
   return Math.max(base, ...sets) + adds;
 };
 
@@ -403,13 +516,20 @@ const fewest = (group: ModelGroup): number =>
 /** The most the places can add up to (an upper bound). */
 const reachOf = (input: SharedReadInput, places: { place: Place; copies: number }[]): number => {
   const byModel = new Map<string, { place: Place; copies: number }[]>();
-  places.forEach((p) => byModel.set(p.place.modelGroupId, [...(byModel.get(p.place.modelGroupId) ?? []), p]));
+  places.forEach((p) =>
+    byModel.set(p.place.modelGroupId, [...(byModel.get(p.place.modelGroupId) ?? []), p])
+  );
   let total = 0;
   let per = 0;
   byModel.forEach((list, modelGroupId) => {
     const model = input.models.find((m) => m.group.id === modelGroupId);
     const count =
-      model === undefined ? 1 : Math.min(input.largest, potential(model.group.maxQuantity, model.group.limitModifiers, 'max'));
+      model === undefined
+        ? 1
+        : Math.min(
+            input.largest,
+            potential(model.group.maxQuantity, model.group.limitModifiers, 'max')
+          );
     const options = model === undefined ? (input.unitBuild?.options ?? []) : model.build.options;
     const groups = model === undefined ? (input.unitBuild?.groups ?? []) : model.build.groups;
     let sum = 0;
@@ -432,7 +552,8 @@ const reachOf = (input: SharedReadInput, places: { place: Place; copies: number 
     });
     picks.forEach((most, groupId) => {
       const group = groups.find((g) => g.id === groupId);
-      const cap = group === undefined ? Infinity : potential(group.max, group.limitModifiers, 'max') * count;
+      const cap =
+        group === undefined ? Infinity : potential(group.max, group.limitModifiers, 'max') * count;
       sum += Math.min(most, cap);
     });
     total += sum;
@@ -451,26 +572,42 @@ const countsOf = (places: { place: Place; copies: number }[]): LimitCount[] => {
   const models: { modelGroupId: string; copies: number }[] = [];
   places.forEach(({ place, copies }) => {
     if (place.optionId === undefined) models.push({ modelGroupId: place.modelGroupId, copies });
-    else for (let i = 0; i < copies; i += 1) options.push({ modelGroupId: place.modelGroupId, optionId: place.optionId });
+    else
+      for (let i = 0; i < copies; i += 1)
+        options.push({ modelGroupId: place.modelGroupId, optionId: place.optionId });
   });
   const counts: LimitCount[] = [];
   if (options.length > 0) counts.push({ kind: 'option', refs: options });
   // A group a model carries two of is counted in a second entry.
   for (let copy = 1; models.some((m) => m.copies >= copy); copy += 1) {
-    counts.push({ kind: 'models', modelGroupIds: models.filter((m) => m.copies >= copy).map((m) => m.modelGroupId) });
+    counts.push({
+      kind: 'models',
+      modelGroupIds: models.filter((m) => m.copies >= copy).map((m) => m.modelGroupId),
+    });
   }
   return counts;
 };
 
 /** The names a player reads on the unit's screen, within the public data's length. */
-const nameOf = (input: SharedReadInput, places: { place: Place }[], group: string | undefined): string | undefined => {
+const nameOf = (
+  input: SharedReadInput,
+  places: { place: Place }[],
+  group: string | undefined
+): string | undefined => {
   const join = (names: string[]): string => Array.from(new Set(names)).join(' / ');
   const full = join(places.map((p) => p.place.label));
   if (full.length <= MAX_NAME) return full;
   const types = join(
-    places.map((p) => input.models.find((m) => m.group.id === p.place.modelGroupId)?.group.typeName ?? p.place.label)
+    places.map(
+      (p) =>
+        input.models.find((m) => m.group.id === p.place.modelGroupId)?.group.typeName ??
+        p.place.label
+    )
   );
-  if (group !== undefined && /^[A-Za-z0-9 '’-]+$/.test(group) && group.length <= MAX_NAME) return group;
+  // A group's name serves only where it is a label, not an instruction ("Up to 2") or a size.
+  const label = group?.replace(/^\d+(\s*-\s*\d+)?\s+/, '');
+  if (label && /^(?!up to\b)[A-Za-z0-9 '’-]+$/i.test(label) && label.length <= MAX_NAME)
+    return label;
   return types.length <= MAX_NAME ? types : undefined;
 };
 
@@ -501,7 +638,11 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     min?: number
   ): void => {
     const count = countsOf(places);
-    const key = JSON.stringify([places.map((p) => placeKey(p.place) + 'x' + p.copies).sort(), max, modifiers]);
+    const key = JSON.stringify([
+      places.map((p) => placeKey(p.place) + 'x' + p.copies).sort(),
+      max,
+      modifiers,
+    ]);
     if (seen.has(key)) return;
     seen.add(key);
     const name = nameOf(input, places, group);
@@ -514,14 +655,21 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       max,
       ...(modifiers.length > 0 ? { limitModifiers: modifiers } : {}),
     });
-    diagnostics.sharedCarried.set(form, (diagnostics.sharedCarried.get(form) ?? new Set<string>()).add(unitKey));
+    diagnostics.sharedCarried.set(
+      form,
+      (diagnostics.sharedCarried.get(form) ?? new Set<string>()).add(unitKey)
+    );
   };
 
   for (const max of Array.from(found.values())) {
-    const everyUse = max.target !== undefined && !max.alone && max.scope !== 'parent' && max.scope !== 'self';
-    let places = Array.from((everyUse ? byTarget.get(max.target as string) ?? max.places : max.places).values()).map(
-      (p) => ({ place: p.place, copies: Array.from(p.by.values()).reduce((a, b) => a + b, 0) })
-    );
+    const everyUse =
+      max.target !== undefined && !max.alone && max.scope !== 'parent' && max.scope !== 'self';
+    let places = Array.from(
+      (everyUse ? (byTarget.get(max.target as string) ?? max.places) : max.places).values()
+    ).map((p) => ({
+      place: p.place,
+      copies: Array.from(p.by.values()).reduce((a, b) => a + b, 0),
+    }));
     if (places.length === 0) continue;
     const scope = max.scope;
     let form = 'unit-wide maximum';
@@ -541,7 +689,10 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       form = 'maximum of a one-model unit';
     } else if (scope !== 'unit' && scope !== 'root-entry' && scope !== datasheetId) {
       const under = models.filter(
-        (m) => (m.wrapperPath ?? []).includes(scope) || idsOf(m.node).includes(scope) || (m.linkNode !== undefined && idsOf(m.linkNode).includes(scope))
+        (m) =>
+          (m.wrapperPath ?? []).includes(scope) ||
+          idsOf(m.node).includes(scope) ||
+          (m.linkNode !== undefined && idsOf(m.linkNode).includes(scope))
       );
       // Another datasheet's scope says nothing about this unit.
       if (under.length === 0) continue;
@@ -571,7 +722,9 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       value = most;
     }
     // Never passed: below what every state allows.
-    const lowest = modifiers.some((m) => m.op === 'set' ? m.value < value : m.value < 0) ? 0 : value;
+    const lowest = modifiers.some((m) => (m.op === 'set' ? m.value < value : m.value < 0))
+      ? 0
+      : value;
     if (reachOf(input, places) <= lowest) continue;
     // `unitMax` counts an option id over every model group, and a model group has bounds of its
     // own: either may carry the limit already.
@@ -606,7 +759,10 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
   const unitScope = (s: string | undefined): boolean => s === 'unit' || s === datasheetId;
   const holdsOne = (id: string): boolean =>
     Array.from(found.values()).some(
-      (m) => m.value === 1 && (unitScope(m.scope) || (oneModel && m.scope === 'model')) && Array.from(m.holders).some((h) => idsOf(h).includes(id))
+      (m) =>
+        m.value === 1 &&
+        (unitScope(m.scope) || (oneModel && m.scope === 'model')) &&
+        Array.from(m.holders).some((h) => idsOf(h).includes(id))
     );
   const excluded = new Set<XmlNode>();
   found.forEach((max) => max.holders.forEach((h) => excluded.add(h)));
@@ -628,7 +784,12 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
           !plain ||
           tests.length !== 2 ||
           both[0] === both[1] ||
-          tests.some((t) => attr(t, 'type') !== 'atLeast' || attr(t, 'value') !== '1' || !unitScope(attr(t, 'scope'))) ||
+          tests.some(
+            (t) =>
+              attr(t, 'type') !== 'atLeast' ||
+              attr(t, 'value') !== '1' ||
+              !unitScope(attr(t, 'scope'))
+          ) ||
           !both.every(holdsOne)
         ) {
           return;
@@ -636,7 +797,8 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
         const places = both.flatMap((id) =>
           Array.from(byTarget.get(id)?.values() ?? []).map((p) => ({ place: p.place, copies: 1 }))
         );
-        if (places.length > 1 && reachOf(input, places) > 1) emit(places, 1, [], undefined, 'two entries that exclude each other');
+        if (places.length > 1 && reachOf(input, places) > 1)
+          emit(places, 1, [], undefined, 'two entries that exclude each other');
       })
   );
   return out;
