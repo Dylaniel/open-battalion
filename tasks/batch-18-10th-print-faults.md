@@ -58,23 +58,7 @@ Done 2026-12-28 (21.21 to 21.24, in the archive); this section's list at commit 
 
 ## 21.80 Weapon numbers and keywords
 
-- [ ] **21.80 Weapon numbers and keywords** *(High tier: parser, data shape and corrections; review + data QA)*. Done when: Every weapon a printed datasheet lists is on the unit with print's numbers and keywords. Design, with its split into 21.81 to 21.83 and what below is out of date: [`taskImplDesign/21.80-weapon-numbers.md`](taskImplDesign/21.80-weapon-numbers.md).
-
-- **A weapon's fixed change is not applied** *(A-03)*: 39 units, 54 entries, mostly the skill of Captains, Sorcerers and Tech-Priests with a shared weapon. The parser reads no modifiers on weapons. Techmarine on Bike [Legends] is the one case where BSData's change is wrong.
-- **Numbers and keywords BSData has wrong** *(A-04)*: 121 entries, one row each in `stat-corrections.json`. That file corrects numbers only, so keywords need it extended; close its small gaps in `parking-lot.md` at the same time.
-- **Keywords spelled so that nothing recognises them** *(A-05, low)*: 15 entries, corrected in one place.
-- **One dice value in lower case** *(from 22.00's QA; owner-approved for this task 2026-12-23)*: the superfrag profile of Hammerfall Bunker's missile launcher.
-- **Aircraft show a plain movement number** *(from 21.00 QA, 2026-12-25; there before)*: print gives it with a plus sign, as a least distance. The print check ignores the sign.
-- **The Deathstrike missile is listed as a melee weapon** *(A-09)*: a range that isn't a plain number becomes "Melee". Make the parser stop on a value it can't read, here and for the Zzap gun.
-- **Weapons print has and the unit lacks, and the reverse** *(A-10, A-11)*, **and weapons under another name** *(D-08, low)*: BSData's gaps; decide per unit whether a correction is worth it.
-- **Two versions of one weapon show as one** *(from 19.00, 2026-12-22; there before)*: where two profiles of the same kind share a name but not their numbers, the weapon table has only the first (46 units, most of them [Crucible] characters or Legends). Seen on Centurion Devastators (grav-cannon), the T'au Commanders (missile pod: suit and drone), Bike Squad [Legends], Deathwatch Terminator Squad [Legends]. Parser (`collectWeapons`).
-- **The Zzap gun shows Strength 0** *(from 19.30, 2026-12-22; there before; owner-approved for this task 2026-12-23)*: Battlewagon, Big Gunz [Legends] and Deff Rolla Battle Fortress [Legends] (Orks). Print gives a dice roll. The unit shape (`src/data/unit.schema.json`, `src/types/army.ts`) holds only a whole number for Strength, so the parser writes 0. Let it hold dice, as Attacks and Damage do, and make the parser stop on a characteristic it can't read.
-- **The Tesseract Vault has no C'tan powers** *(from 19.10 QA, 2026-12-22; there before)*: BSData gives these weapons a profile type of their own (`C'tan Powers`), which `collectWeapons` doesn't read.
-
-**From the print check** *(21.70, 2026-12-23; there before; placed here by the owner 2026-12-24)*. The title in bold is in the note of the check's entries, which hold every unit and value:
-- **Weapon numbers and keywords that print and nearly every other copy of the weapon have otherwise**: one weapon each on Corsair Skyreaver Band [Legends], Crusader Squad [Legends], Death Company Captain (both), Fellblade [Legends], Kratos [Legends], Techmarine on Bike [Legends] and Plague Marines (Chaos Space Marines); a misspelt keyword on Valkyrie Sky Talon [Legends] and Ancient in Terminator Armor. Cause: BSData. Low priority.
-- **Weapons and gear under a name that is not print's**: Daemonifuge, Fortis Kill Team, Proteus Kill Team [Legends], Goliath Truck, Knight Preceptor, Chronomancer, Kommandos, Krootox Rampagers, Chaos Thunderhawk [Legends]. On the last one and Proteus a number differs too. More units with D-08. Cause: BSData; some have the 11th edition's name. Low priority.
-- **A melee weapon's skill is shown as ballistic skill**: the plague probe of Greater Blight Drone [Legends] (Chaos Space Marines, Death Guard). The number is right, the label isn't. Cause: BSData lists it among the ranged weapons. Low priority.
+Done 2026-12-29 (21.81 to 21.83, in the archive); this section's list at commit `915bda1`.
 
 ## 21.30 Rules and datasheet parts not shown
 
