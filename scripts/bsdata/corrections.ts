@@ -31,7 +31,7 @@ const VALUE_FORMS = new Map<string, RegExp>([
   ['A', DICE],
   ['BS', /^([2-6]\+?|N\/A|n\/a)$/], // N/A: no roll to hit, the skill is left out
   ['WS', /^[2-6]\+?$/],
-  ['S', /^(0|[1-9]\d*)$/], // the data holds only a whole number
+  ['S', /^(0|[1-9]\d*|([1-9]\d*)?D[36](\+[1-9]\d*)?)$/], // whole number or upper-case dice expression
   ['AP', /^(-|0|-[1-9]\d*)$/], // an ASCII minus; "-" is 0
   ['D', DICE],
   ['Keywords', /^(-|[^,\s][^\n]*)$/], // a comma-separated list; "-" is none

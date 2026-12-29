@@ -141,6 +141,7 @@ import { partsOf } from './bsdata/crucibleEffects';
 import { finishCrucible } from './bsdata/crucibleUnit';
 import type { FinishedUnit } from './bsdata/crucibleUnit';
 import { crucibleProfileReader } from './bsdata/crucibleProfiles';
+import { collectWeaponModifiers } from './bsdata/weaponModifiers';
 import { wrapperNameLookup } from './bsdata/wrapperNames';
 
 /* ------------------------------------------------------------------ */
@@ -489,12 +490,23 @@ const buildUnit = (
   const built = character ?? { modelGroups, pointTiers, added: [] };
 
   const corrected = { run: corrections, unit: faction + ' / ' + name };
-  const reading: CrucibleWeapons =
-    crucible === undefined ? {} : { datasheetId, read: crucibleProfileReader(index, sheet, faction + ' / ' + name) };
   const weaponIndex = withoutLeftOutGroups(
     index,
     cappedModels.flatMap((model) => model.build.followed.map((followed) => followed.entry))
   );
+  const reading: CrucibleWeapons =
+    crucible === undefined
+      ? {
+          modifiers: collectWeaponModifiers(
+            weaponIndex,
+            sheet,
+            abilityContext.rootLinks.get(datasheetId) ?? [],
+            catalogueId,
+            abilityContext.forces,
+            faction + ' / ' + name
+          ),
+        }
+      : { datasheetId, read: crucibleProfileReader(index, sheet, faction + ' / ' + name) };
   let weapons = collectWeapons(weaponIndex, sheet, diagnostics, corrected, built.added, reading);
   if (weapons.length === 0) diagnostics.datasheetsWithoutWeapons.push(faction + ' / ' + name);
 
@@ -674,7 +686,10 @@ const reportFor = (faction: string, file: string, units: Unit[]): FactionReport 
       if (!Number.isFinite(unit.basePoints) || unit.basePoints <= 0) report.zeroPoints += 1;
       for (let w = 0; w < unitWeapons.length; w += 1) {
         const weapon = unitWeapons[w];
-        if (!Number.isFinite(weapon?.strength) || !Number.isFinite(weapon?.armourPenetration)) {
+        const validStrength =
+          (typeof weapon?.strength === 'number' && Number.isFinite(weapon.strength) && weapon.strength >= 1) ||
+          (typeof weapon?.strength === 'string' && /^([1-9][0-9]*)?D[36](\+[1-9][0-9]*)?$/.test(weapon.strength));
+        if (!validStrength || !Number.isFinite(weapon?.armourPenetration)) {
           report.badWeapons += 1;
           break;
         }

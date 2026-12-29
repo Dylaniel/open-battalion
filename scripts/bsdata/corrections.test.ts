@@ -78,7 +78,7 @@ describe('parseCorrections', () => {
     ['D', ['1', 'D3', 'D6+2'], ['2.5', 'D6 + 1', '*']],
     ['BS', ['3+', '3', 'N/A', 'n/a'], ['7+', '3x', '-']],
     ['WS', ['2+', '6'], ['N/A', '1+']],
-    ['S', ['0', '9', '12'], ['5x', '5.0', '8+', '-1', '2D6', '*']],
+    ['S', ['0', '9', '12', '2D6', 'D6+6'], ['5x', '5.0', '8+', '-1', '2d6', '*']],
     ['AP', ['0', '-1', '-6', '-'], ['1', '-1.0', '\u22121', '\u20131', '*']],
   ])('takes only the forms %s can have', (characteristic, good, bad) => {
     const load = (value: string) => parse([row(), row({ profileId: 'p-2', characteristic, bsdata: 'x', value })]);
@@ -186,7 +186,17 @@ describe('corrections in collectWeapons', () => {
     '@_id': id,
     '@_name': 'Glimmer Pole',
     '@_typeName': MELEE_PROFILE,
-    characteristics: { characteristic: { '@_name': 'A', '#text': attacks } },
+    characteristics: {
+      characteristic: [
+        { '@_name': 'Range', '#text': 'Melee' },
+        { '@_name': 'A', '#text': attacks },
+        { '@_name': 'WS', '#text': '3+' },
+        { '@_name': 'S', '#text': '4' },
+        { '@_name': 'AP', '#text': '0' },
+        { '@_name': 'D', '#text': '1' },
+        { '@_name': 'Keywords', '#text': '-' },
+      ],
+    },
   });
   const sheet = (id: string, ...profiles: XmlNode[]): XmlNode => ({
     '@_id': id,
@@ -198,7 +208,16 @@ describe('corrections in collectWeapons', () => {
     '@_name': 'Glimmer Pole',
     '@_typeName': RANGED_PROFILE,
     characteristics: {
-      characteristic: Object.entries(characteristics).map(([name, text]) => ({ '@_name': name, '#text': text })),
+      characteristic: Object.entries({
+        Range: '24"',
+        A: '1',
+        BS: '3+',
+        S: '4',
+        AP: '0',
+        D: '1',
+        Keywords: '-',
+        ...characteristics,
+      }).map(([name, text]) => ({ '@_name': name, '#text': text })),
     },
   });
 
@@ -253,7 +272,17 @@ describe('corrections in collectWeapons', () => {
     const rows = [row({ characteristic: 'Range', bsdata: 'Melee', value: '6' })];
     const melee: XmlNode = {
       ...profile('p-1', '7'),
-      characteristics: { characteristic: { '@_name': 'Range', '#text': 'Melee' } },
+      characteristics: {
+        characteristic: [
+          { '@_name': 'Range', '#text': 'Melee' },
+          { '@_name': 'A', '#text': '2' },
+          { '@_name': 'WS', '#text': '3+' },
+          { '@_name': 'S', '#text': '4' },
+          { '@_name': 'AP', '#text': '0' },
+          { '@_name': 'D', '#text': '1' },
+          { '@_name': 'Keywords', '#text': '-' },
+        ],
+      },
     };
     const { run } = attacksOf(rows, [sheet('d-1', melee)]);
     expect(run.applied.size).toBe(0);
@@ -449,7 +478,12 @@ describe('the name and keyword rows of a weapon', () => {
           '@_typeName': MELEE_PROFILE,
           characteristics: {
             characteristic: [
+              { '@_name': 'Range', '#text': 'Melee' },
               { '@_name': 'A', '#text': '2' },
+              { '@_name': 'WS', '#text': '3+' },
+              { '@_name': 'S', '#text': '4' },
+              { '@_name': 'AP', '#text': '0' },
+              { '@_name': 'D', '#text': '1' },
               { '@_name': 'Keywords', '#text': 'Lethal Hits' },
             ],
           },

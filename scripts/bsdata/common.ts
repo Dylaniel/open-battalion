@@ -46,6 +46,7 @@ export const listOf = (node: XmlNode, wrapper: string, item: string): XmlNode[] 
 
 export const RANGED_PROFILE = 'Ranged Weapons';
 export const MELEE_PROFILE = 'Melee Weapons';
+export const CTAN_POWERS_PROFILE = "C'tan Powers";
 
 /**
  * Meta selection groups that exist for BattleScribe roster bookkeeping (Crusade

@@ -323,11 +323,11 @@
         "id": { "$ref": "#/definitions/text" },
         "name": { "$ref": "#/definitions/text" },
         "type": { "enum": ["Pistol", "Assault", "Rapid Fire", "Heavy", "Melee", "Grenade"] },
-        "range": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "const": "Melee" }] },
+        "range": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "const": "Melee" }, { "const": "N/A" }] },
         "attacks": { "$ref": "#/definitions/diceValue" },
         "ballisticSkill": { "$ref": "#/definitions/skill" },
         "weaponSkill": { "$ref": "#/definitions/skill" },
-        "strength": { "$ref": "#/definitions/count" },
+        "strength": { "$ref": "#/definitions/diceValue" },
         "armourPenetration": { "type": "integer", "maximum": 0 },
         "damage": { "$ref": "#/definitions/diceValue" },
         "abilities": { "type": "array", "items": { "$ref": "#/definitions/text" } },
@@ -358,7 +358,12 @@
       "additionalProperties": false,
       "required": ["movement", "toughness", "save", "wounds", "leadership", "objectiveControl"],
       "properties": {
-        "movement": { "$ref": "#/definitions/count" },
+        "movement": {
+          "anyOf": [
+            { "$ref": "#/definitions/count" },
+            { "type": "string", "pattern": "^[1-9][0-9]*\\+$" }
+          ]
+        },
         "toughness": { "type": "integer", "minimum": 1 },
         "save": { "$ref": "#/definitions/rollValue" },
         "wounds": { "type": "integer", "minimum": 1 },
@@ -412,7 +417,7 @@
       "description": "A number or a dice expression such as D6+1.",
       "anyOf": [
         { "type": "integer", "minimum": 1 },
-        { "type": "string", "pattern": "^([1-9][0-9]*)?[Dd][36](\\+[1-9][0-9]*)?$" }
+        { "type": "string", "pattern": "^([1-9][0-9]*)?D[36](\\+[1-9][0-9]*)?$" }
       ]
     },
     "skill": { "description": "A hit roll target.", "type": "integer", "minimum": 2, "maximum": 6 },
