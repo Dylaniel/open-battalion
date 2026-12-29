@@ -47,7 +47,7 @@ export const modelBoundsAt = (
 /* Modifiers and conditions as BSData writes them                      */
 /* ------------------------------------------------------------------ */
 
-interface RawModifier {
+export interface RawModifier {
   node: XmlNode;
   type: string | undefined;
   field: string | undefined;
@@ -421,7 +421,8 @@ export const unitContextOf = (
   datasheetId: string | undefined,
   models: readonly LimitModelInput[],
   branchUpgradeMins?: ReadonlyMap<string, number>,
-  unitBuild?: UnitWargearBuild
+  unitBuild?: UnitWargearBuild,
+  index?: SourceIndex
 ): UnitContext => {
   let minBranchMin: number | undefined;
   if (branchUpgradeMins !== undefined && branchUpgradeMins.size > 0) {
@@ -449,6 +450,34 @@ export const unitContextOf = (
     });
     const wrapperPath = models[m].wrapperPath !== undefined ? (models[m].wrapperPath as string[]) : models[m].wrapperId === '' ? [] : [models[m].wrapperId];
     ctx.models.push({ modelGroupId: models[m].group.id, ids, wrapperId: models[m].wrapperId, wrapperPath });
+    const addMandatoryChildren = (modelGroupId: string, optionId: string, nodes: XmlNode[]): void => {
+      const seen = new Set<XmlNode>();
+      const pushRef = (ref: string | undefined): void => {
+        if (ref === undefined) return;
+        const list = ctx.options.get(ref) || [];
+        if (!list.some((r) => r.modelGroupId === modelGroupId && r.optionId === optionId)) {
+          list.push({ modelGroupId, optionId });
+          ctx.options.set(ref, list);
+        }
+      };
+      const walkChildren = (node: XmlNode): void => {
+        if (seen.has(node)) return;
+        seen.add(node);
+        const direct = listOf(node, 'entryLinks', 'entryLink').concat(listOf(node, 'selectionEntries', 'selectionEntry'));
+        direct.forEach((child) => {
+          if (attr(child, 'type') === 'selectionEntryGroup') return;
+          const childTarget = index === undefined ? undefined : index.byId.get(attr(child, 'targetId') ?? '')?.node;
+          const childNodes = childTarget === undefined ? [child] : [child, childTarget];
+          const required = constraintsOf(childNodes).some(
+            (c) => c.field === 'selections' && c.type === 'min' && (c.scope === 'parent' || c.scope === 'self') && (c.value ?? 0) >= 1
+          );
+          if (!required) return;
+          pushRef(attr(child, 'id'));
+          pushRef(attr(child, 'targetId'));
+        });
+      };
+      nodes.forEach(walkChildren);
+    };
     const sources = models[m].build.sources;
     Object.keys(sources.options).forEach((optionId) => {
       sources.options[optionId].refIds.forEach((ref) => {
@@ -456,6 +485,10 @@ export const unitContextOf = (
         list.push({ modelGroupId: models[m].group.id, optionId });
         ctx.options.set(ref, list);
       });
+    });
+    // Mandatory children inside bundle options (e.g. Overlord's tachyon arrow inside its blade bundle).
+    Object.keys(sources.options).forEach((optionId) => {
+      addMandatoryChildren(models[m].group.id, optionId, sources.options[optionId].nodes);
     });
     Object.keys(sources.groups).forEach((groupId) => {
       sources.groups[groupId].refIds.forEach((ref) => {
@@ -497,13 +530,15 @@ export const attachLimits = (
   diagnostics: RunDiagnostics,
   branchUpgradeMins?: ReadonlyMap<string, number>,
   unitBuild?: UnitWargearBuild
-): void => {
+): Set<XmlNode> => {
+  /** The error messages read here, for `sharedLimits.ts` to leave alone. */
+  const errorsRead = new Set<XmlNode>();
   const unitInfo = { key: unit.faction + ' / ' + unit.name, faction: unit.faction };
   const datasheetId = attr(datasheet, 'id');
   const carried = (label: string, mod: XmlNode): void => stat(diagnostics.limits.carried, label, mod, unitInfo);
   const dropped = (label: string, mod: XmlNode): void => stat(diagnostics.limits.notCarried, label, mod, unitInfo);
 
-  const ctx = unitContextOf(datasheetId, models, branchUpgradeMins, unitBuild);
+  const ctx = unitContextOf(datasheetId, models, branchUpgradeMins, unitBuild, index);
 
   // --- the constraints a modifier can change ---------------------------------------
   const slots = new Map<string, Slot[]>();
@@ -978,6 +1013,7 @@ export const attachLimits = (
       emit(targets[t], { field: targets[t].field as Field, op: 'set', value: cap.value, when });
       any = true;
     }
+    if (any) errorsRead.add(mod.node);
     if (any) carried('error message read as a cap (per N models)', mod.node);
     else dropped('error message: cap is not tighter than the base limit', mod.node);
   }
@@ -1012,4 +1048,5 @@ export const attachLimits = (
       }
     }
   }
+  return errorsRead;
 };

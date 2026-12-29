@@ -3729,6 +3729,7 @@
             ]
           }
         ],
+        "min": 5,
         "max": 10
       },
       {
@@ -5406,6 +5407,7 @@
             ]
           }
         ],
+        "min": 5,
         "max": 10
       },
       {
@@ -7375,7 +7377,21 @@
             ]
           }
         ],
-        "max": 2
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -20132,6 +20148,172 @@
           "acothyst": 1
         },
         "points": 120
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "torturers-tool",
+        "name": "Acothyst, Torturer's tool",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "acothyst",
+                "optionId": "ranged-weapon-torturers-tool"
+              },
+              {
+                "modelGroupId": "acothyst",
+                "optionId": "melee-weapon-torturers-tool"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "hexrifle",
+        "name": "Hexrifle",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "acothyst",
+                "optionId": "ranged-weapon-hexrifle"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "wrack-with-hexrifle"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "liquifier-gun",
+        "name": "Liquifier gun",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "acothyst",
+                "optionId": "ranged-weapon-liquifier-gun"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "wrack-with-liquifier-gun"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "ossefactor",
+        "name": "Ossefactor",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "acothyst",
+                "optionId": "ranged-weapon-ossefactor"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "wrack-with-ossefactor"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "stinger-pistol",
+        "name": "Stinger pistol",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "acothyst",
+                "optionId": "ranged-weapon-stinger-pistol"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "wrack-with-stinger-pistol"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

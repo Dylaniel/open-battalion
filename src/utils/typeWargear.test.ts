@@ -2304,3 +2304,137 @@ describe('a squad swaps ahead of the model that has to match it', () => {
     expect(add(unit, 'squad', 'revolver')).toBe(unit);
   });
 });
+
+describe('shrinking across a size-raised model-group minimum (task 21.13)', () => {
+  const stats = {
+    movement: 6,
+    toughness: 3,
+    save: '5+',
+    wounds: 1,
+    leadership: '7+',
+    objectiveControl: 1,
+  };
+  const baseUnit = (withSharedMin: boolean): Unit => ({
+    id: 'stepped',
+    name: 'Stepped Squad',
+    faction: 'Test',
+    role: 'TROOPS',
+    stats,
+    basePoints: 60,
+    abilities: [],
+    weapons: [],
+    options: [],
+    selectedOptions: [],
+    totalPoints: 120,
+    modelGroups: {
+      leader: {
+        id: 'leader',
+        name: 'Leader',
+        typeId: 'leader',
+        typeName: 'Leader',
+        category: 'leader',
+        stats,
+        minQuantity: 1,
+        maxQuantity: 2,
+        equippedWargear: [],
+        availableOptions: [],
+        limitModifiers: [
+          {
+            field: 'max',
+            op: 'set',
+            value: 1,
+            when: { count: { kind: 'models' }, op: 'atMost', value: 10 },
+          },
+          {
+            field: 'min',
+            op: 'set',
+            value: 2,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ],
+      },
+      trooper: {
+        id: 'trooper',
+        name: 'Trooper',
+        typeId: 'trooper',
+        typeName: 'Trooper',
+        category: 'follower',
+        stats,
+        minQuantity: 6,
+        maxQuantity: 18,
+        equippedWargear: [],
+        availableOptions: [],
+        limitModifiers: [
+          {
+            field: 'max',
+            op: 'set',
+            value: 9,
+            when: { count: { kind: 'models' }, op: 'atMost', value: 10 },
+          },
+          {
+            field: 'min',
+            op: 'set',
+            value: 12,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ],
+      },
+      vox: {
+        id: 'vox',
+        name: 'Trooper w/ Vox',
+        typeId: 'trooper',
+        typeName: 'Trooper',
+        category: 'follower',
+        stats,
+        minQuantity: 0,
+        maxQuantity: 2,
+        equippedWargear: ['Vox'],
+        availableOptions: [],
+        limitModifiers: [
+          {
+            field: 'max',
+            op: 'set',
+            value: 1,
+            when: { count: { kind: 'models' }, op: 'lessThan', value: 20 },
+          },
+        ],
+      },
+    },
+    ...(withSharedMin
+      ? {
+          sharedLimits: [
+            {
+              id: 'core-min',
+              name: 'Plain Troopers',
+              count: [{ kind: 'models', modelGroupIds: ['trooper'] }],
+              min: 18,
+            },
+          ],
+        }
+      : {}),
+    pointTiers: [
+      { points: 60, composition: { leader: 1, trooper: 9 } },
+      { points: 120, composition: { leader: 2, trooper: 18 } },
+    ],
+    composition: { leader: 2, trooper: 18, vox: 0 },
+  });
+
+  it('allows shrinking past a size-raised modelsUnder warning, while still refusing modelsOver', () => {
+    const unit = baseUnit(false);
+    // Shrinking leader first (2 -> 1 at 19 models) succeeds with a modelsUnder warning.
+    const minusLeader = applyTypeCountChange(unit, 'leader', -1);
+    expect(minusLeader.composition).toEqual({ leader: 1, trooper: 18, vox: 0 });
+    expect(getUnitTypeWarnings(minusLeader).some((w) => w.includes('below its minimum of 2'))).toBe(
+      true
+    );
+    // With 2 vox carriers at 20 models, shrinking refuses because vox would hit modelsOver (2 > 1).
+    const twoVox: Unit = { ...unit, composition: { leader: 2, trooper: 16, vox: 2 } };
+    expect(applyTypeCountChange(twoVox, 'trooper', -1)).toBe(twoVox);
+    expect(applyTypeCountChange(twoVox, 'leader', -1)).toBe(twoVox);
+  });
+
+  it('never ignores sharedUnder when shrinking', () => {
+    const unit = baseUnit(true);
+    expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
+  });
+});

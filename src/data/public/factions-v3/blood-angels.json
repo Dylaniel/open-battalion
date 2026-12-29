@@ -6794,6 +6794,68 @@
         },
         "points": 160
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "thunder-hammer-power-weapon-power-fist",
+        "name": "Thunder Hammer / Power weapon / Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-chainsword-thunder-hammer"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-chainsword-power-weapon"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-chainsword-power-fist"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "hand-flamer-inferno-pistol-plasma-pistol",
+        "name": "Hand flamer / Inferno Pistol / Plasma pistol",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "death-company-marine-w-eviscerator",
+                "optionId": "replace-pistol-hand-flamer"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-eviscerator",
+                "optionId": "replace-pistol-inferno-pistol"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-eviscerator",
+                "optionId": "replace-pistol-plasma-pistol"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-pistol-hand-flamer"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-pistol-inferno-pistol"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-pistol-plasma-pistol"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {

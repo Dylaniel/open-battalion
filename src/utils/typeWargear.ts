@@ -71,7 +71,12 @@ import {
 import type { Finding } from './typeFindings';
 import { readsModelsOnly } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
-import { applyModelGroupDelta, getUnitModelCeiling, moveModel } from './unitUtils';
+import {
+  applyModelGroupDelta,
+  getUnitModelCeiling,
+  hasSizeRaisedMin,
+  moveModel,
+} from './unitUtils';
 import { effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 import {
@@ -676,14 +681,14 @@ const countByRule = (
     // A new model brings its starting picks, a removed one takes a surplus one with it.
     const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
     const next = normalizeTypeState(unit, { composition, wargear }, type);
-    const after = countFindings(unit, next, allowMissing);
+    const after = countFindings(unit, next, allowMissing, delta);
     if (countPasses(judge, member, after)) return next;
     const breach = grownSharedBreach(judge.before, after);
-    // A "+" is tried again with missing models allowed: only that pass says what stands in the way.
-    if (breach !== undefined && (delta < 0 || allowMissing)) onBlocked?.(breach);
+    // Only the final pass (allowMissing = true) reports what stands in the way.
+    if (breach !== undefined && allowMissing) onBlocked?.(breach);
     return null;
   };
-  for (const allowMissing of delta > 0 ? [false, true] : [false]) {
+  for (const allowMissing of [false, true]) {
     for (let i = 0; i < candidates.length; i += 1) {
       const member = candidates[i];
       if (delta < 0 && carriers.has(member.id) && member !== getBaseMember(unit, type)) continue;
@@ -703,10 +708,27 @@ const countByRule = (
   return state;
 };
 
-/** The findings of a header click's result; a "+" may leave something missing. */
-const countFindings = (unit: Unit, s: TypeState, allowMissing: boolean): Finding[] => {
+/**
+ * The findings of a header click's result. On pass 2 (`allowMissing`), a "+" may leave any
+ * missing finding (`modelsUnder`, `typeUnder`, `sharedUnder`); a "-" may ignore ONLY a
+ * `modelsUnder` finding on a group whose minimum was raised by a conditional modifier
+ * (`hasSizeRaisedMin`), so shrinking across intermediate sizes never deadlocks while
+ * `sharedUnder`, `typeUnder`, and all over-limit findings stay strict.
+ */
+const countFindings = (
+  unit: Unit,
+  s: TypeState,
+  allowMissing: boolean,
+  delta: 1 | -1
+): Finding[] => {
   const found = collectFindings(unit, s.composition, s.wargear);
-  return allowMissing ? found.filter((f) => !isMissing(f)) : found;
+  if (!allowMissing) return found;
+  if (delta > 0) return found.filter((f) => !isMissing(f));
+  return found.filter((f) => {
+    if (f.kind !== 'modelsUnder') return true;
+    const group = ownEntry(unit.modelGroups, f.groupId);
+    return group === undefined || !hasSizeRaisedMin(group);
+  });
 };
 
 /** Whether a header click that added or removed a model of `member` may end in `after`. */
@@ -797,7 +819,7 @@ const countByAnyModel = (
     const seen = new Set<string>([JSON.stringify(first.wargear ?? {})]);
     for (let q = 0; q < queue.length; q += 1) {
       const next = normalizeTypeState(unit, queue[q], type);
-      const after = countFindings(unit, next, delta > 0);
+      const after = countFindings(unit, next, delta > 0, delta);
       // The item clicks are tried last: they cost as much as the view, and matter only now.
       if (countPasses(judge, member, after)) {
         return hasItemWay(unit, state, type, delta, items) ? state : next;

@@ -24,6 +24,7 @@ import type {
   ModelGroup,
   SharedLimit,
 } from '../../src/types/army';
+import { capModifiers, errorCapOf } from './errorCaps';
 import {
   attr,
   listOf,
@@ -43,7 +44,7 @@ import {
   unitContextOf,
   whenOf,
 } from './limits';
-import type { CondTree, HostRef, LimitModelInput, UnitContext } from './limits';
+import type { CondTree, HostRef, LimitModelInput, RawModifier, UnitContext } from './limits';
 import type { UnitWargearBuild, WargearSource } from './wargear';
 
 /** A selection that counts against a constraint: an option's pick, or a model of a group. */
@@ -79,10 +80,14 @@ export interface SharedReadInput {
   branchUpgradeMins?: ReadonlyMap<string, number>;
   /** The largest legal size of the unit. */
   largest: number;
+  /** Fewest models in any priced tier (to skip wrapper minimums that always hold). */
+  smallest?: number;
   /** The unit has two prices at one size, so a pool of models needs its minimum too. */
   pricedByMix: boolean;
   /** Wrapper groups a composition choice holds (per-size limits) or `sharedMaxLimits` carries. */
   skipWrappers: ReadonlySet<string>;
+  /** The error messages the limit modifiers already carry. */
+  errorsRead?: ReadonlySet<XmlNode>;
   diagnostics: RunDiagnostics;
 }
 
@@ -134,8 +139,14 @@ const copiesIn = (nodes: XmlNode[]): number => {
 /** The maxima of the walk, by constraint id, with the places of every BSData entry. */
 const collectPlaces = (
   input: SharedReadInput
-): { found: Map<XmlNode, Found>; byTarget: Map<string, Found['places']> } => {
+): {
+  found: Map<XmlNode, Found>;
+  byTarget: Map<string, Found['places']>;
+  holders: Set<XmlNode>;
+} => {
   const { index, datasheet, models, unitBuild } = input;
+  /** Every node walked: any of them may carry an error message. */
+  const holders = new Set<XmlNode>([datasheet]);
   const found = new Map<XmlNode, Found>();
   const byTarget = new Map<string, Found['places']>();
 
@@ -169,6 +180,7 @@ const collectPlaces = (
       out.push(entry);
     };
     nodes.forEach((node) => {
+      holders.add(node);
       const link = attr(node, 'targetId');
       listOf(node, 'constraints', 'constraint').forEach((c) =>
         add(node, c, {
@@ -233,7 +245,12 @@ const collectPlaces = (
     by: XmlNode
   ): void => {
     [...maximaOf(nodes), ...walk.open].forEach((max) => addPlace(max.places, place, by, copies));
-    [...nodes.flatMap(idsOf), ...walk.groups].forEach((id) => {
+    const categoryIds = nodes.flatMap((n) =>
+      listOf(n, 'categoryLinks', 'categoryLink')
+        .map((c) => attr(c, 'targetId'))
+        .filter((id): id is string => id !== undefined)
+    );
+    [...nodes.flatMap(idsOf), ...walk.groups, ...categoryIds].forEach((id) => {
       const places = byTarget.get(id) ?? new Map();
       addPlace(places, place, by, copies);
       byTarget.set(id, places);
@@ -359,7 +376,7 @@ const collectPlaces = (
   childrenOf(datasheet).forEach((c) =>
     visit(c.node, c.tag, { roots: new Map(), open: [], groups: [], path: new Set() })
   );
-  return { found, byTarget };
+  return { found, byTarget, holders };
 };
 
 /** The modifiers of a constraint as `LimitModifier`s, or why the limit can't be carried. */
@@ -798,7 +815,8 @@ const nameOf = (
 interface Candidate {
   id: string;
   places: { place: Place; copies: number }[];
-  max: number;
+  /** Absent: no limit until a modifier sets one. */
+  max: number | undefined;
   modifiers: LimitModifier[];
   group: string | undefined;
   form: string;
@@ -806,10 +824,21 @@ interface Candidate {
 }
 
 /** The lowest and the highest a candidate's maximum can stand at (bounds). */
-const span = ({ max, modifiers }: Candidate): { low: number; high: number } => ({
-  low: modifiers.some((m) => (m.op === 'set' ? m.value < max : m.value < 0)) ? 0 : max,
-  high: potential(max, modifiers, 'max'),
-});
+export const span = ({
+  max,
+  modifiers,
+}: Pick<Candidate, 'max' | 'modifiers'>): { low: number; high: number } => {
+  if (max === undefined && modifiers.length === 0) return { low: 0, high: Infinity };
+  return {
+    low:
+      max === undefined
+        ? Math.min(...modifiers.map((m) => m.value))
+        : modifiers.some((m) => (m.op === 'set' ? m.value < max : m.value < 0))
+          ? 0
+          : max,
+    high: potential(max, modifiers, 'max'),
+  };
+};
 
 /** Whether `wide` alone already refuses everything `narrow` does, in every state. */
 const covers = (wide: Candidate, narrow: Candidate): boolean => {
@@ -818,7 +847,7 @@ const covers = (wide: Candidate, narrow: Candidate): boolean => {
     narrow.min === undefined &&
     narrow.places.every((p) => (held.get(placeKey(p.place)) ?? 0) >= p.copies) &&
     (span(wide).high <= span(narrow).low ||
-      (wide.max <= narrow.max &&
+      ((wide.max ?? Infinity) <= (narrow.max ?? Infinity) &&
         JSON.stringify(wide.modifiers) === JSON.stringify(narrow.modifiers)))
   );
 };
@@ -836,7 +865,7 @@ const errorForm = (tree: CondTree | undefined, message: string): string => {
       : ('all' in t ? t.all : t.any).some(army);
   if (tree !== undefined && army(tree)) return 'add error on the army, not a unit limit';
   return /per\s+\d+\s+models?/i.test(message)
-    ? 'add error with a per-N-models message, left to the limit modifiers'
+    ? 'add error with a per-N-models message not read'
     : 'add error over the unit not read';
 };
 
@@ -850,8 +879,8 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     diagnostics.sharedSkipped.set(form, units);
   };
   const datasheetId = attr(datasheet, 'id');
-  const ctx = unitContextOf(datasheetId, models, input.branchUpgradeMins, input.unitBuild);
-  const { found, byTarget } = collectPlaces(input);
+  const ctx = unitContextOf(datasheetId, models, input.branchUpgradeMins, input.unitBuild, input.index);
+  const { found, byTarget, holders } = collectPlaces(input);
   const groups: ModelGroup[] = models.map((m) => m.group);
   const oneModel = groups.length === 1 && groups[0].maxQuantity === 1;
 
@@ -861,7 +890,7 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
   const unnamed = 'no name within ' + MAX_NAME + ' characters';
   const emit = (
     places: { place: Place; copies: number }[],
-    max: number,
+    max: number | undefined,
     modifiers: LimitModifier[],
     group: string | undefined,
     form: string,
@@ -892,12 +921,23 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     if (places.length === 0) continue;
     const scope = max.scope;
     let form = 'unit-wide maximum';
+    let groupFloorOnly = false;
     if (scope === 'parent' || scope === 'self') {
-      // A maximum on a group of model entries; on anything else it is per model.
-      if (max.group === undefined || places.some((p) => p.place.optionId !== undefined)) continue;
       const wrapperId = Array.from(max.holders).flatMap(idsOf);
       if (wrapperId.some((id) => input.skipWrappers.has(id))) continue;
-      form = 'maximum on a group of model entries';
+      const modelPool = max.group !== undefined && places.every((p) => p.place.optionId === undefined);
+      const groupIds = new Set(
+        places.flatMap((p) => {
+          if (p.place.optionId === undefined) return [];
+          const model = modelOf(models, p.place.modelGroupId);
+          const opt = model?.build.options.find((o) => o.id === p.place.optionId);
+          return opt === undefined ? [] : [opt.groupId ?? opt.id];
+        })
+      );
+      const singleUnitLoadout =
+        oneModel && max.group !== undefined && places.every((p) => p.place.optionId !== undefined) && groupIds.size > 1;
+      if (!modelPool && !singleUnitLoadout) continue;
+      form = modelPool ? 'maximum on a group of model entries' : 'maximum of a one-model unit';
     } else if (scope === 'force' || scope === 'roster') {
       continue;
     } else if (scope === 'model' || scope === 'model-or-unit') {
@@ -916,7 +956,10 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       // Another datasheet's scope says nothing about this unit.
       if (under.length === 0) continue;
       const isGroup = under.some((m) => (m.wrapperPath ?? []).includes(scope));
-      if (!isGroup && !oneModel) {
+      const singleGroup =
+        under.length === 1 &&
+        potential(under[0].group.maxQuantity, under[0].group.limitModifiers, 'max') === 1;
+      if (!isGroup && !oneModel && !singleGroup) {
         skip('maximum per model');
         continue;
       }
@@ -947,15 +990,36 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       modifiers = [];
       value = most;
     }
+  const floor =
+      form === 'maximum on a group of model entries'
+        ? (() => {
+            const raw = poolMinimum(input, max, places);
+            if (raw === undefined) return undefined;
+            const mgIds = new Set(places.map((p) => p.place.modelGroupId));
+            const outsideMax = models
+              .filter((m) => !mgIds.has(m.group.id))
+              .reduce((sum, m) => sum + potential(m.group.maxQuantity, m.group.limitModifiers, 'max'), 0);
+            return input.smallest !== undefined
+              ? input.smallest - outsideMax < raw
+                ? raw
+                : undefined
+              : input.pricedByMix
+                ? raw
+                : undefined;
+          })()
+        : undefined;
     // Never passed: below what every state allows.
     const lowest = modifiers.some((m) => (m.op === 'set' ? m.value < value : m.value < 0))
       ? 0
       : value;
-    if (reachOf(input, places) <= lowest) continue;
+    if (reachOf(input, places) <= lowest) {
+      if (floor === undefined) continue;
+      groupFloorOnly = true;
+    }
     // `unitMax` counts an option id over every model group, and a model group has bounds of its
     // own: either may carry the limit already.
     const optionIds = new Set(places.map((p) => p.place.optionId));
-    if (optionIds.size === 1 && places.every((p) => p.copies === 1)) {
+    if (!groupFloorOnly && optionIds.size === 1 && places.every((p) => p.copies === 1)) {
       const [optionId] = Array.from(optionIds);
       const carriesIt = ({ place }: { place: Place }): boolean => {
         const model = modelOf(models, place.modelGroupId);
@@ -973,12 +1037,7 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
         continue;
       }
     }
-    // Which mix costs what is only settled when the pool is full enough to be a legal unit.
-    const floor =
-      input.pricedByMix && form === 'maximum on a group of model entries'
-        ? poolMinimum(input, max, places)
-        : undefined;
-    emit(places, value, modifiers, max.group, form, floor);
+    emit(places, groupFloorOnly ? undefined : value, groupFloorOnly ? [] : modifiers, max.group, form, floor);
   }
 
   // "Cannot have both": an error over two entries of which the unit may hold one of each.
@@ -990,47 +1049,127 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
         (unitScope(m.scope) || (oneModel && m.scope === 'model')) &&
         Array.from(m.holders).some((h) => idsOf(h).includes(id))
     );
-  const excluded = new Set<XmlNode>();
-  found.forEach((max) => {
-    if (max.value >= 0) max.holders.forEach((h) => excluded.add(h));
-  });
-  excluded.forEach((holder) =>
+  const placesOf = (id: string): { place: Place; copies: number }[] =>
+    Array.from(byTarget.get(id)?.values() ?? []).map((p) => ({
+      place: p.place,
+      copies: Array.from(p.by.values()).reduce((a, b) => a + b, 0),
+    }));
+  const mostOf = (id: string): number => reachOf(input, placesOf(id));
+  const exclusion = (tree: CondTree | undefined): { place: Place; copies: number }[] | undefined => {
+    const tests: XmlNode[] = [];
+    let plain = true;
+    const flat = (t: CondTree): void => {
+      if ('test' in t) tests.push(t.test);
+      else if ('all' in t) t.all.forEach(flat);
+      else plain = false;
+    };
+    if (tree !== undefined) flat(tree);
+    const both = tests.map((t) => attr(t, 'childId') ?? '');
+    if (
+      !plain ||
+      tests.length !== 2 ||
+      both[0] === both[1] ||
+      tests.some(
+        (t) =>
+          attr(t, 'type') !== 'atLeast' || attr(t, 'value') !== '1' || !unitScope(attr(t, 'scope'))
+      ) ||
+      !both.every(holdsOne)
+    ) {
+      return undefined;
+    }
+    return both.flatMap((id) => placesOf(id).map((p) => ({ place: p.place, copies: 1 })));
+  };
+
+  /** A message that states a cap on one entry, whatever that entry is (`errorCaps.ts`). */
+  const isWrapperOrModelId = (id: string | undefined): boolean =>
+    id !== undefined &&
+    models.some(
+      (m) =>
+        (m.wrapperPath ?? []).includes(id) ||
+        idsOf(m.node).includes(id) ||
+        (m.linkNode !== undefined && idsOf(m.linkNode).includes(id))
+    );
+  const capScopeOk = (scope: string | undefined): boolean =>
+    unitScope(scope) ||
+    scope === 'parent' ||
+    scope === 'self' ||
+    isWrapperOrModelId(scope) ||
+    (oneModel && (scope === 'model' || scope === 'model-or-unit'));
+  const countsModels = (test: XmlNode): boolean => {
+    const cid = attr(test, 'childId');
+    return cid === 'model' || isWrapperOrModelId(cid);
+  };
+  const cap = (mod: RawModifier, tree: CondTree | undefined): boolean => {
+    const read = errorCapOf(tree, mostOf, capScopeOk, countsModels);
+    if (read === undefined) return false;
+    const places = placesOf(read.childId);
+    if (places.length === 0) return false;
+    // What `limits.ts` carries on one option or one model group needs no second copy.
+    const one = places.length === 1 && places[0].copies === 1;
+    if (input.errorsRead?.has(mod.node) && one) return true;
+    const steps: { max: number; when?: LimitWhen }[] = [];
+    for (const step of read.steps) {
+      if (step.when.length === 0) {
+        steps.push({ max: step.max });
+        continue;
+      }
+      const tests = step.when.map((test) => ({ test }));
+      const converted = whenOf(
+        ctx,
+        { modelGroupId: '', kind: 'unit' },
+        tests.length === 1 ? tests[0] : { all: tests }
+      );
+      if (!converted.ok) return false;
+      steps.push({ max: step.max, when: converted.value });
+    }
+    // Never passed: no state holds more than the tightest step allows.
+    if (reachOf(input, places) <= Math.min(...steps.map((s) => s.max))) return true;
+    const { max, modifiers } = capModifiers(steps);
+    emit(places, max, modifiers, undefined, 'error message read as a cap');
+    return true;
+  };
+
+  holders.forEach((holder) =>
     rawModifiersOf(holder)
       .filter((mod) => mod.field === 'error' && mod.type === 'add')
       .forEach((mod) => {
         const tree = conditionOf(mod);
-        const tests: XmlNode[] = [];
-        let plain = true;
-        const flat = (t: NonNullable<typeof tree>): void => {
-          if ('test' in t) tests.push(t.test);
-          else if ('all' in t) t.all.forEach(flat);
-          else plain = false;
-        };
-        if (tree !== undefined) flat(tree);
-        const both = tests.map((t) => attr(t, 'childId') ?? '');
-        // Limit modifiers (`limits.ts`) read the "Max N per M models" messages among these.
-        if (
-          !plain ||
-          tests.length !== 2 ||
-          both[0] === both[1] ||
-          tests.some(
-            (t) =>
-              attr(t, 'type') !== 'atLeast' ||
-              attr(t, 'value') !== '1' ||
-              !unitScope(attr(t, 'scope'))
-          ) ||
-          !both.every(holdsOne)
-        ) {
-          return skip(errorForm(tree, attr(mod.node, 'value') ?? ''));
+        const places = exclusion(tree);
+        if (places !== undefined) {
+          if (places.length > 1 && reachOf(input, places) > 1)
+            emit(places, 1, [], undefined, 'two entries that exclude each other');
+          return;
         }
-        const places = both.flatMap((id) =>
-          Array.from(byTarget.get(id)?.values() ?? []).map((p) => ({ place: p.place, copies: 1 }))
-        );
-        if (places.length > 1 && reachOf(input, places) > 1)
-          emit(places, 1, [], undefined, 'two entries that exclude each other');
+        if (!cap(mod, tree) && !input.errorsRead?.has(mod.node))
+          skip(errorForm(tree, attr(mod.node, 'value') ?? ''));
       })
   );
 
+  // Combine a plain constraint max with an unbased error-cap modifier list on the exact same
+  // places (e.g. Blightlord Terminators' Combi-weapon: max 6, set 3 under 10, set 0 under 5).
+  const placeSig = (places: { place: Place; copies: number }[]): string =>
+    JSON.stringify(places.map((p) => placeKey(p.place) + 'x' + p.copies).sort());
+  const merged: Candidate[] = [];
+  for (const cand of kept) {
+    if (cand.min === undefined && cand.max === undefined && cand.modifiers.every((m) => m.op === 'set')) {
+      const sig = placeSig(cand.places);
+      const base = merged.find(
+        (b) =>
+          b.min === undefined &&
+          b.max !== undefined &&
+          b.modifiers.length === 0 &&
+          placeSig(b.places) === sig &&
+          cand.modifiers.every((m) => m.value <= (b.max as number))
+      );
+      if (base !== undefined) {
+        base.modifiers = cand.modifiers.filter((m) => m.value < (base.max as number));
+        base.form = cand.form;
+        continue;
+      }
+    }
+    merged.push(cand);
+  }
+  kept = merged;
   kept.forEach((narrow) => {
     if (kept.some((wide) => wide !== narrow && covers(wide, narrow)))
       kept = kept.filter((c) => c !== narrow);
@@ -1048,7 +1187,7 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       name,
       count: countsOf(places),
       ...(min === undefined ? {} : { min }),
-      max,
+      ...(max === undefined ? {} : { max }),
       ...(modifiers.length > 0 ? { limitModifiers: modifiers } : {}),
     });
     diagnostics.sharedCarried.set(

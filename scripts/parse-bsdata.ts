@@ -380,9 +380,10 @@ const buildUnit = (
           forces: abilityContext.forces,
         })
       : undefined;
-  if (crucible === undefined) {
-    attachLimits(index, sheet, { name, faction }, limitInputs, diagnostics, squadLayout.branchUpgradeMins, unitWargear);
-  }
+  const errorsRead =
+    crucible === undefined
+      ? attachLimits(index, sheet, { name, faction }, limitInputs, diagnostics, squadLayout.branchUpgradeMins, unitWargear)
+      : new Set<XmlNode>();
   limitInputs.forEach(({ group, build }) =>
     (group.wargearGroups ?? []).filter((g) => build.locked.includes(g.id)).forEach(openLockedWhereClosed)
   );
@@ -575,10 +576,12 @@ const buildUnit = (
       unitBuild: unitWargear,
       branchUpgradeMins: squadLayout.branchUpgradeMins,
       largest,
+      smallest: Math.min(...sizes),
       pricedByMix: pointTiers.some((t, i) =>
         pointTiers.some((u, j) => j > i && t.points !== u.points && sizeOf(t.composition) === sizeOf(u.composition))
       ),
       skipWrappers,
+      errorsRead,
       diagnostics,
     });
     if (shared.length > 0) unit.sharedLimits = shared;

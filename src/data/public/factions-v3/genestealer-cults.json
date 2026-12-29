@@ -8944,6 +8944,32 @@
         "wargearNames": {
           "laspistol-and-chainsword": "Laspistol and chainsword"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 10
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 11
+            }
+          }
+        ],
         "typeId": "shock-trooper-sergeant",
         "typeName": "Shock Trooper Sergeant"
       },
@@ -8971,6 +8997,30 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 9,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 10
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 12,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 11
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -9541,6 +9591,18 @@
           "vox-caster": "Vox-caster"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -11849,6 +11911,32 @@
           "laspistol": "Laspistol",
           "close-combat-weapon": "Close combat weapon"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 10
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 11
+            }
+          }
+        ],
         "typeId": "jungle-fighter-sergeant",
         "typeName": "Jungle Fighter Sergeant"
       },
@@ -11878,6 +11966,18 @@
           "vox-caster": "Vox-caster"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -11960,6 +12060,18 @@
           "flamer": "Flamer"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -12096,6 +12208,30 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 9,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 10
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 12,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 11
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -16898,6 +17034,30 @@
           {
             "field": "max",
             "op": "set",
+            "value": 9,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 10
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 10,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 11
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
             "value": 0,
             "when": {
               "all": [
@@ -17504,6 +17664,18 @@
           {
             "field": "max",
             "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
             "value": 0,
             "when": {
               "all": [
@@ -17598,6 +17770,18 @@
           {
             "field": "max",
             "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
             "value": 0,
             "when": {
               "all": [
@@ -17687,6 +17871,18 @@
           "flamer": "Flamer"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -17898,6 +18094,18 @@
           {
             "field": "max",
             "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
             "value": 0,
             "when": {
               "all": [
@@ -18103,6 +18311,18 @@
           "long-las": "Long-las"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -18314,6 +18534,18 @@
           {
             "field": "max",
             "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
             "value": 0,
             "when": {
               "all": [
@@ -18519,6 +18751,18 @@
           "plasma-gun": "Plasma gun"
         },
         "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
           {
             "field": "max",
             "op": "set",
@@ -18825,6 +19069,32 @@
         "wargearNames": {
           "laspistol-and-chainsword": "Laspistol and chainsword"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 10
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 11
+            }
+          }
+        ],
         "typeId": "death-korps-watchmaster",
         "typeName": "Death Korps Watchmaster"
       }

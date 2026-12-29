@@ -16,6 +16,7 @@ import {
   getUnitPickerPrice,
   getUnitMinModels,
   getUsableTiers,
+  hasSizeRaisedMin,
   moveModel,
   normalizeModelGroupComposition,
   resolveModelGroupPoints,
@@ -1301,5 +1302,149 @@ describe('getDisplayStats and the models of a new squad', () => {
       }
       expect(wrong).toEqual([]);
     }, 60_000);
+  });
+});
+
+describe('hasSizeRaisedMin and shrinking across a size-stepped minimum (task 21.13)', () => {
+  const stats = {
+    movement: 6,
+    toughness: 3,
+    save: '5+',
+    wounds: 1,
+    leadership: '7+',
+    objectiveControl: 1,
+  };
+  const group = (
+    id: string,
+    minQuantity: number,
+    maxQuantity: number,
+    limitModifiers?: ModelGroup['limitModifiers']
+  ): ModelGroup => ({
+    id,
+    name: id,
+    category: 'follower',
+    stats,
+    minQuantity,
+    maxQuantity,
+    equippedWargear: [],
+    availableOptions: [],
+    ...(limitModifiers ? { limitModifiers } : {}),
+  });
+
+  it('detects only conditional modifiers that raise min above minQuantity', () => {
+    expect(hasSizeRaisedMin(group('plain', 1, 2))).toBe(false);
+    expect(
+      hasSizeRaisedMin(
+        group('set-up', 1, 2, [
+          {
+            field: 'min',
+            op: 'set',
+            value: 2,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(true);
+    expect(
+      hasSizeRaisedMin(
+        group('add-up', 1, 2, [
+          {
+            field: 'min',
+            op: 'add',
+            value: 1,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(true);
+    expect(hasSizeRaisedMin(group('uncond', 1, 2, [{ field: 'min', op: 'set', value: 2 }]))).toBe(
+      false
+    );
+    expect(
+      hasSizeRaisedMin(
+        group('set-same', 2, 4, [
+          {
+            field: 'min',
+            op: 'set',
+            value: 2,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(false);
+    expect(
+      hasSizeRaisedMin(
+        group('max-only', 1, 2, [
+          {
+            field: 'max',
+            op: 'set',
+            value: 2,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(false);
+  });
+
+  it('allows applyModelGroupDelta to shrink down to group.minQuantity when min is size-raised', () => {
+    const sgt = group('sgt', 1, 2, [
+      {
+        field: 'max',
+        op: 'set',
+        value: 1,
+        when: { count: { kind: 'models' }, op: 'atMost', value: 10 },
+      },
+      {
+        field: 'min',
+        op: 'set',
+        value: 2,
+        when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+      },
+    ]);
+    const trp = group('trp', 6, 18, [
+      {
+        field: 'max',
+        op: 'set',
+        value: 9,
+        when: { count: { kind: 'models' }, op: 'atMost', value: 10 },
+      },
+      {
+        field: 'min',
+        op: 'set',
+        value: 12,
+        when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+      },
+    ]);
+    const unit: Unit = {
+      id: 'two-size',
+      name: 'Two Size',
+      faction: 'Test',
+      role: 'TROOPS',
+      stats,
+      basePoints: 60,
+      modelGroups: { sgt, trp },
+      pointTiers: [
+        { points: 60, composition: { sgt: 1, trp: 9 } },
+        { points: 120, composition: { sgt: 2, trp: 18 } },
+      ],
+      composition: { sgt: 2, trp: 18 },
+      abilities: [],
+      weapons: [],
+      options: [],
+      selectedOptions: [],
+      totalPoints: 120,
+    };
+    // 2 sgt + 18 trp = 20 -> shrink sgt to 1 (total 19 >= 11, where sgt effective min is 2).
+    expect(applyModelGroupDelta(unit, sgt, -1)).toEqual({ sgt: 1, trp: 18 });
+    // Cannot drop sgt below its own minQuantity (1).
+    expect(applyModelGroupDelta({ ...unit, composition: { sgt: 1, trp: 18 } }, sgt, -1)).toEqual({
+      sgt: 1,
+      trp: 18,
+    });
+    // Cannot drop below unit minimum (10).
+    expect(applyModelGroupDelta({ ...unit, composition: { sgt: 2, trp: 8 } }, sgt, -1)).toEqual({
+      sgt: 2,
+      trp: 8,
+    });
   });
 });

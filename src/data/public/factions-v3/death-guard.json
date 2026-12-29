@@ -771,7 +771,211 @@
             ]
           }
         ],
-        "max": 6
+        "max": 6,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "blightlord-terminator-w-plague-spewer-and-ccw",
+        "name": "Blightlord Terminator w/ plague spewer and CCW",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "blightlord-terminator-w-plague-spewer-and-ccw"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "greaterThan",
+              "value": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "blightlord-terminator-w-flail",
+        "name": "Blightlord Terminator w/ flail",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "blightlord-terminator-w-flail"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "blightlord-terminator-w-blight-launcher",
+        "name": "Blightlord Terminator w/ blight launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "blightlord-terminator-w-blight-launcher"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "blightlord-terminator-w-reaper-autocannon",
+        "name": "Blightlord Terminator w/ reaper autocannon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "blightlord-terminator-w-reaper-autocannon"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "blightlord-terminator-w-plague-spewer-and-bubotic-blade",
+        "name": "Blightlord Terminator w/ plague spewer and bubotic blade",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "blightlord-terminator-w-plague-spewer-and-bubotic-blade"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 5
+            }
+          }
+        ]
       }
     ]
   },
@@ -16117,7 +16321,21 @@
             ]
           }
         ],
-        "max": 2
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

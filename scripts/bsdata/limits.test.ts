@@ -1407,4 +1407,52 @@ describe('attachLimits: unitBuild (task 21.22)', () => {
     const mateCombi = groups.mate.availableOptions.find((o) => o.id === 'mate-gun-combi');
     expect(mateCombi?.limitModifiers).toBeUndefined();
   });
+
+  it('resolves a condition naming a mandatory child inside a bundle option (Overlord orb/arrow)', () => {
+    const body =
+      '<selectionEntry type="model" id="d002-hero" name="Lord">' +
+      '<selectionEntryGroups>' +
+      '<selectionEntryGroup id="g002-wpn" name="Weapons">' +
+      '<constraints>' +
+      '<constraint id="c002-wmin" type="min" value="1" field="selections" scope="parent"/>' +
+      '<constraint id="c002-wmax" type="max" value="1" field="selections" scope="parent"/>' +
+      '</constraints>' +
+      '<selectionEntries>' +
+      '<selectionEntry type="upgrade" id="e002-bundle" name="Blade and arrow">' +
+      '<selectionEntries>' +
+      '<selectionEntry type="upgrade" id="e002-arrow" name="Arrow">' +
+      '<constraints><constraint id="c002-amin" type="min" value="1" field="selections" scope="parent"/></constraints>' +
+      '</selectionEntry>' +
+      '</selectionEntries>' +
+      '</selectionEntry>' +
+      '<selectionEntry type="upgrade" id="e002-staff" name="Staff"/>' +
+      '</selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '<selectionEntryGroup id="g002-orb" name="Orb">' +
+      '<constraints><constraint id="c002-omax" type="max" value="1" field="selections" scope="parent"/></constraints>' +
+      '<modifiers>' +
+      '<modifier type="set" field="c002-omax" value="0">' +
+      '<conditions><condition type="atLeast" value="1" field="selections" scope="d002-hero" childId="e002-arrow"/></conditions>' +
+      '</modifier>' +
+      '</modifiers>' +
+      '<selectionEntries><selectionEntry type="upgrade" id="e002-orb" name="Orb"/></selectionEntries>' +
+      '</selectionEntryGroup>' +
+      '</selectionEntryGroups>' +
+      '</selectionEntry>';
+
+    const { groups } = run(body, 'd002-hero', [{ groupId: 'hero', nodeId: 'd002-hero', min: 1, max: 1 }]);
+    const orb = groups.hero.wargearGroups?.find((g) => g.id === 'orb');
+    expect(orb?.limitModifiers).toEqual([
+      {
+        field: 'max',
+        op: 'set',
+        value: 0,
+        when: {
+          count: { kind: 'option', refs: [{ modelGroupId: 'hero', optionId: 'weapons-blade-and-arrow' }] },
+          op: 'atLeast',
+          value: 1,
+        },
+      },
+    ]);
+  });
 });

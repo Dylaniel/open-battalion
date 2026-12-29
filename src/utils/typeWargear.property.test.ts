@@ -36,6 +36,7 @@ import {
   createArmyUnit,
   getUnitMinModels,
   getUnitModelCeiling,
+  hasSizeRaisedMin,
   moveModel,
   normalizeModelGroupComposition,
 } from './unitUtils';
@@ -832,10 +833,26 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                 sheet.name === 'Hernkyn Yaegirs' &&
                 view.id === 'hernkyn-yaegir' &&
                 click.kind === 'item';
+              // Owner decision 2026-12-24 (tasks/taskImplDesign/21.10-wargear-limits.md §4):
+              // on a header '+' a new 'below its minimum' warning is allowed, never a refusal.
+              // On a header '-' for a unit with a size-raised model-group minimum (task 21.13),
+              // shrinking passes through intermediate sizes where the large-branch minimum warns
+              // until returning to the small branch. OVER and sharedUnder warnings stay strict.
+              const unitHasSizeRaisedMin = Object.values(unit.modelGroups ?? {}).some(
+                hasSizeRaisedMin
+              );
+              const allowUnder =
+                click.kind === 'header' && (click.delta > 0 || unitHasSizeRaisedMin);
               const judged = (warnings: string[]): string[] =>
-                squad ? warnings.filter((w) => !THEYN_WEAPON.test(w)) : warnings;
+                warnings.filter(
+                  (w) => (!squad || !THEYN_WEAPON.test(w)) && (!allowUnder || !UNDER.test(w))
+                );
               const worse = worsened(judged(beforeWarnings), judged(afterWarnings));
-              if (worse === undefined && worsened(beforeWarnings, afterWarnings) !== undefined) {
+              if (
+                worse === undefined &&
+                squad &&
+                worsened(beforeWarnings, afterWarnings) !== undefined
+              ) {
                 theynExempted += 1;
               }
               if (worse !== undefined) {

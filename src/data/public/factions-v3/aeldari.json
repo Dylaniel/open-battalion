@@ -4908,6 +4908,7 @@
             ]
           }
         ],
+        "min": 5,
         "max": 10
       },
       {
@@ -6585,6 +6586,7 @@
             ]
           }
         ],
+        "min": 5,
         "max": 10
       },
       {
@@ -8554,7 +8556,21 @@
             ]
           }
         ],
-        "max": 2
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

@@ -385,6 +385,32 @@
           "close-combat-weapon": "Close combat weapon",
           "stalker-bolt-rifle": "Stalker bolt rifle"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-stalker-bolt-rifle",
         "typeName": "Deathwatch Veteran w/ stalker bolt rifle"
       },
@@ -444,6 +470,32 @@
           "bolt-pistol": "Bolt pistol",
           "heavy-thunder-hammer": "Heavy thunder hammer"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-heavy-thunder-hammer",
         "typeName": "Deathwatch Veteran w/ heavy thunder hammer"
       },
@@ -505,6 +557,32 @@
           "special-issue-bolt-pistol": "Special-issue bolt pistol",
           "deathwatch-marksman-bolt-carbine": "Deathwatch marksman bolt carbine"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-carbine",
         "typeName": "Deathwatch Veteran w/ carbine"
       },
@@ -578,6 +656,32 @@
           "close-combat-weapon": "Close combat weapon",
           "infernus-heavy-bolter": "Infernus heavy bolter"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "gravis-veteran",
         "typeName": "Gravis Veteran"
       },
@@ -604,6 +708,32 @@
           "special-issue-bolt-pistol": "Special-issue bolt pistol",
           "xenophase-blade": "Xenophase blade"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-xenophase-blade",
         "typeName": "Deathwatch Veteran w/ xenophase blade"
       }
@@ -7234,19 +7364,35 @@
       },
       {
         "composition": {
-          "kill-team-intercessor": 5,
+          "kill-team-intercessor": 10,
           "kill-team-intercessor-w-special-weapon": 0,
           "kill-team-intercessor-w-melee-option": 0,
           "kill-team-intercessor-w-lv-ranged-weapon": 0,
-          "kill-team-intercessor-w-heavy-bolt-pistol": 4,
+          "kill-team-intercessor-w-heavy-bolt-pistol": 0,
           "kill-team-outrider": 0,
-          "kill-team-intercessor-w-plasma-pistol-and-incinerator": 1,
+          "kill-team-intercessor-w-plasma-pistol-and-incinerator": 0,
           "kill-team-intercessor-w-bolt-pistol-and-incinerator": 0
         },
         "points": 200
       }
     ],
     "sharedLimits": [
+      {
+        "id": "core",
+        "name": "Kill Team Intercessor w/ Special Weapon / Melee Option / LV Ranged Weapon and 1 more",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-intercessor",
+              "kill-team-intercessor-w-special-weapon",
+              "kill-team-intercessor-w-melee-option",
+              "kill-team-intercessor-w-lv-ranged-weapon"
+            ]
+          }
+        ],
+        "min": 5
+      },
       {
         "id": "intercessors-with-plasma-incinerator",
         "name": "Intercessors with plasma incinerator",
@@ -8645,16 +8791,60 @@
       },
       {
         "composition": {
-          "kill-team-heavy-intercessor": 5,
+          "kill-team-heavy-intercessor": 10,
           "kill-team-heavy-intercessor-w-heavy-bolter": 0,
-          "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets": 2,
-          "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets": 2,
-          "kill-team-heavy-intercessor-w-melta-rifle": 1,
+          "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets": 0,
+          "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets": 0,
+          "kill-team-heavy-intercessor-w-melta-rifle": 0,
           "kill-team-heavy-intercessor-w-multi-melta": 0,
           "kill-team-heavy-intercessor-w-jump-pack-assault-bolters": 0,
           "kill-team-heavy-intercessor-w-jump-pack-plasma-exterminators": 0
         },
         "points": 240
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "kill-team-heavy-intercessor-kill-team-heavy-intercessor-w-he",
+        "name": "Kill Team Heavy Intercessor w/ Heavy Bolter and 1 more",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-heavy-intercessor",
+              "kill-team-heavy-intercessor-w-heavy-bolter"
+            ]
+          }
+        ],
+        "min": 5
+      },
+      {
+        "id": "kill-team-heavy-intercessor",
+        "name": "Kill Team Heavy Intercessor w/ jump pack & assault bolters / jump pack & plasma exterminators",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-heavy-intercessor-w-jump-pack-assault-bolters",
+              "kill-team-heavy-intercessor-w-jump-pack-plasma-exterminators"
+            ]
+          }
+        ],
+        "max": 2
+      },
+      {
+        "id": "kill-team-heavy-intercessor-2",
+        "name": "Kill Team Heavy Intercessor w/ power fists & flamestorm gauntlets and 1 more",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets",
+              "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },
@@ -10675,6 +10865,7 @@
             ]
           }
         ],
+        "min": 5,
         "max": 10
       },
       {
@@ -10690,7 +10881,42 @@
             ]
           }
         ],
+        "min": 1,
         "max": 2
+      },
+      {
+        "id": "servitor-w-heavy-bolter-servitor-w-multi-melta-servitor-w-pl-2",
+        "name": "Servitor w/ heavy bolter / multi-melta / plasma cannon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "servitor-w-heavy-bolter",
+              "servitor-w-multi-melta",
+              "servitor-w-plasma-cannon"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models",
+                "modelGroupIds": [
+                  "agent",
+                  "agent-w-plasma-pistol",
+                  "agent-w-eviscerator",
+                  "agent-w-mystic-stave"
+                ]
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -14858,14 +15084,31 @@
       {
         "composition": {
           "kill-team-biker": 0,
-          "kill-team-terminator": 4,
+          "kill-team-terminator": 0,
           "kill-team-terminator-w-heavy-weapon": 0,
-          "kill-team-veteran-w-jump-pack": 1,
-          "kill-team-veteran": 5,
+          "kill-team-veteran-w-jump-pack": 0,
+          "kill-team-veteran": 10,
           "kill-team-veteran-w-deathwatch-thunder-hammer": 0,
           "kill-team-veteran-w-heavy-weapon": 0
         },
         "points": 320
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "core",
+        "name": "Kill Team Veteran / Kill Team Veteran w/ Deathwatch Thunder Hammer / Heavy Weapon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-veteran",
+              "kill-team-veteran-w-deathwatch-thunder-hammer",
+              "kill-team-veteran-w-heavy-weapon"
+            ]
+          }
+        ],
+        "min": 5
       }
     ]
   },

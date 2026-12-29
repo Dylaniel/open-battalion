@@ -21,21 +21,22 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/crucibleState.ts` | BSData's conditions judged with given picks held. Pure. |
 | `bsdata/cruciblePrices.ts` | A pick's price, `wargearPoints` under item keys, and the price of further weapons. Pure. |
 | `bsdata/crucibleProfiles.ts` | A weapon profile as it reads with no pick held. Pure. |
-| `bsdata/crucibleRead.ts` | For `crucible.ts`: reads a datasheet's picks and judges BSData's `hidden` and keyword conditions on them; an unread form throws. Pure; testable. |
-| `bsdata/crucibleLimits.ts` | For `crucible.ts`: one model's group bounds, copies and `limitModifiers`. Pure. |
-| `bsdata/crucibleExpress.ts` | For `crucible.ts`: writes "holds in these states" as a `LimitWhen` over the held picks. Pure. |
-| `bsdata/crucibleTable.ts` | What print says about those picks that BSData doesn't: limits, shared limits, only-with rules, added picks and names, and what print's card has of abilities and keywords, by BSData id and by name. An unused row fails the run. |
-| `bsdata/crucibleChapters.ts` | `chapterCopies`: the chapter files' own copies of the Space Marines [Crucible] characters. Pure; testable. |
-| `bsdata/crucibleFixture.ts` | The made-up character the [Crucible] tests build; only tests import it. |
-| `bsdata/wrapperNames.ts` | The wrapper group names each datasheet reaches, for `validate.ts`'s check that none became an option. Pure; testable. |
-| `bsdata/modelEntries.ts` | Model entries, bounds & tiers: `collectModelEntries`, `collectSquadLayout`, `bindSquadTree`, `isValidSquadTotal`, `modelGroupBounds`, `computeSquadBounds`, `attachBranchGroupCaps`, `readCostModifiers`, `costAtTotal`, `compositionFor`, `buildPointTiers`. Pure; testable. |
-| `bsdata/abilities.ts` | `collectAbilities`: a unit's `abilities`, its own and nothing else. Pure; testable. |
-| `bsdata/hidden.ts` | Whether a BSData node can be visible for a datasheet with no detachment chosen (`hidden` modifiers, three-valued). Pure; testable. |
-| `bsdata/weapons.ts` | `collectWeapons`: a unit's `weapons`, from the ranged and melee profiles anywhere beneath the datasheet (and an entry a [Crucible] pick is taken from), both when one name has each. Pure; testable. |
+| `bsdata/crucibleRead.ts` | Reads a datasheet's picks and judges `hidden`/keyword conditions; unread forms throw. Pure. |
+| `bsdata/crucibleLimits.ts` | One model's group bounds, copies and `limitModifiers`. Pure. |
+| `bsdata/crucibleExpress.ts` | Writes "holds in these states" as a `LimitWhen` over held picks. Pure. |
+| `bsdata/crucibleTable.ts` | Print overrides BSData lacks for [Crucible] picks/abilities/keywords; unused row fails run. |
+| `bsdata/crucibleChapters.ts` | Chapter files' copies of Space Marines [Crucible] characters. Pure. |
+| `bsdata/crucibleFixture.ts` | Test-only synthetic [Crucible] character fixture. |
+| `bsdata/wrapperNames.ts` | Wrapper group names per datasheet for `validate.ts`. Pure. |
+| `bsdata/modelEntries.ts` | Model entries, bounds & tiers (`collectModelEntries`, `collectSquadLayout`, `bindSquadTree`, `isValidSquadTotal`, `modelGroupBounds`, `computeSquadBounds`, `attachBranchGroupCaps`, `readCostModifiers`, `costAtTotal`, `compositionFor`, `buildPointTiers`). Pure. |
+| `bsdata/abilities.ts` | `collectAbilities`: a unit's own `abilities`. Pure. |
+| `bsdata/hidden.ts` | Three-valued `hidden` visibility with no detachment chosen. Pure. |
+| `bsdata/weapons.ts` | `collectWeapons`: ranged/melee profiles beneath the datasheet. Pure. |
 | `bsdata/wargear.ts` | `buildWargear`, `buildUnitWargear` and what they need (`wargearGroupsOf`, `classifyContainerEntry`, defaults, per-N limits). Also returns the BSData source nodes of every group and option they emit (`sources`). Importable by tests. |
 | `bsdata/startingLoadouts.ts` | What a model starts with where BSData's default is unusable or not print's (16.10, 21.24): `STARTING_LOADOUTS`. Pure; testable. |
 | `bsdata/gearFixes.ts` | Hand fixes to gear by datasheet id (21.24): `GEAR_FIXES`, and how it is applied. Pure; testable. |
-| `bsdata/sharedLimits.ts` | `Unit.sharedLimits` (21.12). Pure. |
+| `bsdata/sharedLimits.ts` | `Unit.sharedLimits` (21.12, 21.13), with `errorCaps.ts` for unit error-message caps. Pure. |
+| `bsdata/errorCaps.ts` | Reads tiered and per-N-models `add error` caps for `sharedLimits.ts` (21.13). Pure. |
 | `bsdata/limits.ts` | Limit modifiers (task 6.9c): `bakeStaticBounds` (as a group is built), `attachLimits` (once every model group exists) and `modelBoundsAt` (by `src/utils/wargearLimits.ts`). Testable. |
 | `bsdata/modelTypes.ts` | Model types (task 8.02): `assignModelTypes` decides which of a unit's loadout ModelGroups are one model type (same Unit profile and same model name once the loadout tail is removed; loadout-named entries; R2), and the `MODEL_TYPE_OVERRIDES` table (named models with their own loadouts) forces groups together or apart by datasheet id. Pure; testable. |
 | `bsdata/validate.ts` | `validateUnit`: the per-unit checks behind the run report and `--validate`: the unit schema, then what a schema can't express (ids, min/max, points, tiers within model and shared limits, a tier for every mix where one size has two prices, and what a [Crucible] pick, price, step, shared limit, `startOptionIds` or `equippedCounts` names). Pure; testable. |

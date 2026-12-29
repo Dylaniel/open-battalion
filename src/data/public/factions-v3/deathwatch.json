@@ -2086,6 +2086,32 @@
           "close-combat-weapon": "Close combat weapon",
           "stalker-bolt-rifle": "Stalker bolt rifle"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-stalker-bolt-rifle",
         "typeName": "Deathwatch Veteran w/ stalker bolt rifle"
       },
@@ -2145,6 +2171,32 @@
           "bolt-pistol": "Bolt pistol",
           "heavy-thunder-hammer": "Heavy thunder hammer"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-heavy-thunder-hammer",
         "typeName": "Deathwatch Veteran w/ heavy thunder hammer"
       },
@@ -2206,6 +2258,32 @@
           "special-issue-bolt-pistol": "Special-issue bolt pistol",
           "deathwatch-marksman-bolt-carbine": "Deathwatch marksman bolt carbine"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-carbine",
         "typeName": "Deathwatch Veteran w/ carbine"
       },
@@ -2279,6 +2357,32 @@
           "close-combat-weapon": "Close combat weapon",
           "infernus-heavy-bolter": "Infernus heavy bolter"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "gravis-veteran",
         "typeName": "Gravis Veteran"
       },
@@ -2305,6 +2409,32 @@
           "special-issue-bolt-pistol": "Special-issue bolt pistol",
           "xenophase-blade": "Xenophase blade"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ],
         "typeId": "deathwatch-veteran-w-xenophase-blade",
         "typeName": "Deathwatch Veteran w/ xenophase blade"
       }
@@ -3579,6 +3709,20 @@
           }
         ],
         "max": 3
+      },
+      {
+        "id": "kill-team-heavy-intercessor-kill-team-heavy-intercessor-w-he",
+        "name": "Kill Team Heavy Intercessor w/ heavy bolter and 1 more",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-heavy-intercessor",
+              "kill-team-heavy-intercessor-w-heavy-bolter"
+            ]
+          }
+        ],
+        "min": 3
       }
     ]
   },

@@ -4125,7 +4125,133 @@
             ]
           }
         ],
-        "max": 2
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "combi-weapon-power-fist-combi-bolter-power-fist-power-fist",
+        "name": "Combi-weapon, power fist / Combi-bolter, power fist / Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "weapons-combi-weapon-power-fist"
+              },
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "weapons-combi-bolter-power-fist"
+              },
+              {
+                "modelGroupId": "heavy-weapon",
+                "optionId": "melee-weapon-power-fist"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "combi-bolter-power-fist",
+              "combi-weapon-power-fist"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 6,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "combi-weapon-chainfist-combi-bolter-chainfist-chainfist",
+        "name": "Combi-weapon, chainfist / Combi-bolter, chainfist / Chainfist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "weapons-combi-weapon-chainfist"
+              },
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "weapons-combi-bolter-chainfist"
+              },
+              {
+                "modelGroupId": "heavy-weapon",
+                "optionId": "melee-weapon-chainfist"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "combi-bolter-chainfist",
+              "combi-weapon-chainfist"
+            ]
+          }
+        ],
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -10019,6 +10145,7 @@
             ]
           }
         ],
+        "min": 1,
         "max": 2
       }
     ]
@@ -10458,7 +10585,33 @@
             ]
           }
         ],
-        "max": 4
+        "max": 4,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 15
+            }
+          }
+        ]
       },
       {
         "id": "plasma-pistol",
@@ -10472,7 +10625,33 @@
             ]
           }
         ],
-        "max": 4
+        "max": 4,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 15
+            }
+          }
+        ]
       }
     ]
   },
