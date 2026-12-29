@@ -21000,7 +21000,7 @@
     "sharedLimits": [
       {
         "id": "kasrkin-trooper",
-        "name": "Kasrkin Trooper",
+        "name": "Kasrkin Trooper w/ Flamer / Plasma gun / Hot-shot volley gun / Meltagun / Grenade launcher",
         "count": [
           {
             "kind": "models",
@@ -40107,7 +40107,7 @@
     "sharedLimits": [
       {
         "id": "tempestus-scion",
-        "name": "Tempestus Scion",
+        "name": "Tempestus Scion w/ Flamer / Grenade launcher / Hot-shot volley gun / Meltagun / Plasma gun",
         "count": [
           {
             "kind": "models",

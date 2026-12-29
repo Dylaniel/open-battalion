@@ -38179,7 +38179,7 @@
     "sharedLimits": [
       {
         "id": "guardsman",
-        "name": "Guardsman",
+        "name": "Guardsman w/ flamer / plasma gun / meltagun / Cultist sniper rifle / Cultist grenade launcher",
         "count": [
           {
             "kind": "models",

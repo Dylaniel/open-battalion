@@ -9422,26 +9422,6 @@
     ],
     "sharedLimits": [
       {
-        "id": "power-scourge",
-        "name": "Power scourge",
-        "count": [
-          {
-            "kind": "option",
-            "refs": [
-              {
-                "modelGroupId": "helbrute",
-                "optionId": "replace-helbrute-fist-power-scourge"
-              },
-              {
-                "modelGroupId": "helbrute",
-                "optionId": "replace-multi-melta-power-scourge"
-              }
-            ]
-          }
-        ],
-        "max": 1
-      },
-      {
         "id": "missile-launcher",
         "name": "Missile launcher",
         "count": [
@@ -9455,26 +9435,6 @@
               {
                 "modelGroupId": "helbrute",
                 "optionId": "replace-multi-melta-missile-launcher"
-              }
-            ]
-          }
-        ],
-        "max": 1
-      },
-      {
-        "id": "helbrute-hammer",
-        "name": "Helbrute hammer",
-        "count": [
-          {
-            "kind": "option",
-            "refs": [
-              {
-                "modelGroupId": "helbrute",
-                "optionId": "replace-helbrute-fist-helbrute-hammer"
-              },
-              {
-                "modelGroupId": "helbrute",
-                "optionId": "replace-multi-melta-helbrute-hammer"
               }
             ]
           }

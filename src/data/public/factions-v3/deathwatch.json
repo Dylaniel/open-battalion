@@ -3147,7 +3147,7 @@
       },
       {
         "id": "kill-team-intercessor",
-        "name": "Kill Team Intercessor",
+        "name": "Kill Team Intercessor w/ plasma pistol and incinerator / bolt pistol and incinerator",
         "count": [
           {
             "kind": "models",
@@ -3161,7 +3161,7 @@
       },
       {
         "id": "kill-team-intercessor-2",
-        "name": "Kill Team Intercessor",
+        "name": "Kill Team Intercessor w/ vengor launcher / superfrag missile launcher / superkrak missile launcher",
         "count": [
           {
             "kind": "models",
@@ -3568,7 +3568,7 @@
       },
       {
         "id": "kill-team-heavy-intercessor",
-        "name": "Kill Team Heavy Intercessor",
+        "name": "Kill Team Heavy Intercessor w/ power fists & auto boltstorm gauntlets and 1 more",
         "count": [
           {
             "kind": "models",
@@ -4599,7 +4599,7 @@
       },
       {
         "id": "kill-team-infiltrator",
-        "name": "Kill Team Infiltrator",
+        "name": "Kill Team Infiltrator w/ instigator bolt carbine / las fusil / bolt sniper rifle",
         "count": [
           {
             "kind": "models",

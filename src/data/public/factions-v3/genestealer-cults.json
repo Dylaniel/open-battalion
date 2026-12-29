@@ -25728,7 +25728,7 @@
     "sharedLimits": [
       {
         "id": "kasrkin-trooper",
-        "name": "Kasrkin Trooper",
+        "name": "Kasrkin Trooper w/ Flamer / Plasma gun / Hot-shot volley gun / Meltagun / Grenade launcher",
         "count": [
           {
             "kind": "models",

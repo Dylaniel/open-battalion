@@ -7308,7 +7308,7 @@
     "sharedLimits": [
       {
         "id": "close-combat-weapon-power-fist-thunder-hammer-power-weapon-a",
-        "name": "Close Combat Weapon / Power Fist / Thunder Hammer / Power weapon / Astartes Chainsword",
+        "name": "Power Fist / Thunder Hammer / Power weapon / Astartes Chainsword / Close Combat Weapon",
         "count": [
           {
             "kind": "option",
@@ -7360,7 +7360,7 @@
       },
       {
         "id": "bolt-rifle-hand-flamer-inferno-pistol-plasma-pistol-astartes",
-        "name": "Bolt Rifle / Hand flamer / Inferno Pistol / Plasma pistol / Astartes Chainsword",
+        "name": "Hand flamer / Inferno Pistol / Plasma pistol / Astartes Chainsword / Bolt Rifle",
         "count": [
           {
             "kind": "option",

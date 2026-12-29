@@ -6637,7 +6637,7 @@
     "sharedLimits": [
       {
         "id": "exaction-vigilant",
-        "name": "Exaction Vigilant",
+        "name": "Exaction Vigilant w/ grenade launcher / executioner shotgun / heavy stubber / webber",
         "count": [
           {
             "kind": "models",

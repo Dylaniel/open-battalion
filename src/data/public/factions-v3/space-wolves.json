@@ -8154,7 +8154,7 @@
     "sharedLimits": [
       {
         "id": "skyclaw",
-        "name": "Skyclaw",
+        "name": "Skyclaw w/ plasma pistol / flamer / grav-gun / plasma gun / meltagun",
         "count": [
           {
             "kind": "models",
