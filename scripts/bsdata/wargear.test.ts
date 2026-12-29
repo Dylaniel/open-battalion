@@ -2333,3 +2333,21 @@ describe('buildWargear: a starting loadout on an optional addition (task 21.24)'
     expect(() => withTable([{ groupId: 'smoke', optionIds: ['other'] }])).toThrow('matches 0 options');
   });
 });
+
+describe('classifyContainerEntry: C\'tan Powers placeholder', () => {
+  it('skips an entry carrying only C\'tan Powers profiles even when min is 1', () => {
+    const idx = indexOf(`
+      <selectionEntry id="p-holder" name="Star Powers" type="upgrade">
+        <constraints>
+          <constraint id="c-min" type="min" value="1" field="selections" scope="parent"/>
+          <constraint id="c-max" type="max" value="1" field="selections" scope="parent"/>
+        </constraints>
+        <profiles>
+          <profile id="p-1" name="Star Ray" typeName="C'tan Powers"/>
+        </profiles>
+      </selectionEntry>
+    `);
+    const node = idx.byId.get('p-holder')!.node;
+    expect(classifyContainerEntry(idx, node)).toBe('skip');
+  });
+});

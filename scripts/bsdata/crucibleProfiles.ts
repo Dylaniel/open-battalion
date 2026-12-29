@@ -5,12 +5,12 @@
  * else fails the run. Pure; importable by tests.
  */
 
-import { attr, resolve } from './common';
+import { attr } from './common';
 import type { SourceIndex, XmlNode } from './common';
-import { modifiersOf } from './crucibleRead';
 import { applies } from './crucibleState';
 import type { HeldState } from './crucibleState';
 import { characteristics } from './modelEntries';
+import { applyProfileModifier, profileModifiersOf } from './weaponModifiers';
 
 export const crucibleProfileReader = (
   index: SourceIndex,
@@ -28,17 +28,11 @@ export const crucibleProfileReader = (
   };
   return (profile) => {
     const out = characteristics(profile);
-    modifiersOf(profile).forEach((modifier) => {
-      const field = attr(modifier.node, 'field') ?? '';
-      // `hidden` and `name` say whether and as what it is listed, not what it does.
-      if (field === 'hidden' || field === 'name' || field === 'annotation') return;
-      if (!applies(modifier, state)) return;
-      const node = resolve(index, field);
-      const characteristic = node === undefined ? undefined : attr(node, 'name');
-      if (attr(modifier.node, 'type') !== 'set' || characteristic === undefined || !out.has(characteristic)) {
-        throw new Error(context + ': weapon profile modifier not read: ' + (attr(profile, 'name') ?? ''));
-      }
-      out.set(characteristic, attr(modifier.node, 'value') ?? '');
+    const profileName = attr(profile, 'name') ?? '';
+    profileModifiersOf(profile).forEach((modifier) => {
+      const owners = modifier.groups.concat([modifier.node]);
+      if (!applies({ node: modifier.node, owners }, state)) return;
+      applyProfileModifier(index, profileName, modifier, out, context);
     });
     return out;
   };

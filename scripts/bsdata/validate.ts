@@ -15,10 +15,11 @@ const isValidRoll = (value: unknown): boolean =>
 export const isValidStats = (value: unknown): boolean => {
   if (!isNode(value)) return false;
   const s = value as unknown as UnitStats;
+  const validMovement =
+    (typeof s.movement === 'number' && Number.isFinite(s.movement) && s.movement >= 0) ||
+    (typeof s.movement === 'string' && /^[1-9][0-9]*\+$/.test(s.movement));
   return (
-    typeof s.movement === 'number' &&
-    Number.isFinite(s.movement) &&
-    s.movement >= 0 &&
+    validMovement &&
     typeof s.toughness === 'number' &&
     Number.isFinite(s.toughness) &&
     s.toughness > 0 &&

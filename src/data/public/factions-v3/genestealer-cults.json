@@ -19380,7 +19380,7 @@
         "id": "deathstrike-missile",
         "name": "Deathstrike Missile",
         "type": "Assault",
-        "range": "Melee",
+        "range": "N/A",
         "attacks": "2D6",
         "strength": 16,
         "armourPenetration": -4,
@@ -24329,7 +24329,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 4
@@ -24506,7 +24506,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 4
@@ -36691,7 +36691,7 @@
         "abilities": [
           "Blast",
           "Indirect Fire",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 4
       },

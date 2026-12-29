@@ -45,9 +45,19 @@ const statCharacteristic = (raw: string | undefined): number | undefined => {
   return toNumber(raw);
 };
 
+/** Keeps aircraft `N+` Move values (e.g. `20"+`, `20+"`, `20+` -> `"20+"`); `-`/`N/A` stay 0. */
+export const movementCharacteristic = (raw: string | undefined): number | string | undefined => {
+  if (raw === undefined) return undefined;
+  const trimmed = raw.trim();
+  if (trimmed === '-' || trimmed === 'N/A') return 0;
+  const plus = /^([1-9]\d*)(?:"\+|"\s*\+|\+"|\+)$/.exec(trimmed);
+  if (plus !== null) return plus[1] + '+';
+  return toNumber(raw);
+};
+
 export const statsFromProfile = (profile: XmlNode): UnitStats | undefined => {
   const c = characteristics(profile);
-  const movement = statCharacteristic(c.get('M'));
+  const movement = movementCharacteristic(c.get('M'));
   const toughness = statCharacteristic(c.get('T'));
   const wounds = statCharacteristic(c.get('W'));
   const objectiveControl = statCharacteristic(c.get('OC'));

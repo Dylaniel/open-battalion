@@ -6,7 +6,7 @@
     "role": "FLYER",
     "basePoints": 180,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -38,7 +38,7 @@
         "damage": 1,
         "abilities": [
           "Rapid Fire 6",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -53,7 +53,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -67,7 +67,7 @@
         "armourPenetration": -3,
         "damage": "D6+1",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -116,7 +116,7 @@
         "name": "Corvus Blackstar",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -3858,7 +3858,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },

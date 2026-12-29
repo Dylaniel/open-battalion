@@ -402,7 +402,8 @@ const branches: Record<string, number> = {
   condition: 3,
   limitCount: 3,
   ability: 2,
-  'weapon/properties/range': 2,
+  'weapon/properties/range': 3,
+  'stats/properties/movement': 2,
   diceValue: 2,
   rollValue: 2,
 };
@@ -562,11 +563,11 @@ const weaponTypes = {
   id: sString,
   name: sString,
   type: sEnum(['Pistol', 'Assault', 'Rapid Fire', 'Heavy', 'Melee', 'Grenade']),
-  range: sAnyOf([sInt, sConst('Melee')]),
+  range: sAnyOf([sInt, sConst('Melee'), sConst('N/A')]),
   attacks: sRef('diceValue'),
   ballisticSkill: sInt,
   weaponSkill: sInt,
-  strength: sInt,
+  strength: sRef('diceValue'),
   armourPenetration: sInt,
   damage: sRef('diceValue'),
   abilities: sArray(sString),
@@ -574,7 +575,7 @@ const weaponTypes = {
 } as const satisfies ValueMap<TenthWeapon>;
 
 const statsTypes = {
-  movement: sInt,
+  movement: sAnyOf([sInt, sString]),
   toughness: sInt,
   save: sRef('rollValue'),
   wounds: sInt,
@@ -645,11 +646,11 @@ type CharacteristicStatsOverrides = {
   invulnerableSave: number | string;
 };
 type CharacteristicWeaponOverrides = {
-  range: number | 'Melee';
+  range: number | 'Melee' | 'N/A';
   attacks: number | string;
   ballisticSkill: number;
   weaponSkill: number;
-  strength: number;
+  strength: number | string;
   armourPenetration: number;
   damage: number | string;
 };
@@ -690,7 +691,7 @@ const _verifyTypes: [
   AllTrue<VerifySpecs<LimitTest, never, typeof limitTestTypes>>,
   AllTrue<VerifySpecs<UnitPointTier, never, typeof pointTierTypes>>,
   AllTrue<VerifySpecs<TenthWeapon, never, typeof weaponTypes, CharacteristicWeaponOverrides>>,
-  AllTrue<VerifySpecs<UnitStats, never, typeof statsTypes, CharacteristicStatsOverrides>>,
+  AllTrue<VerifySpecs<UnitStats, never, typeof statsTypes, Omit<CharacteristicStatsOverrides, 'movement'> & { movement: number | string }>>,
   AllTrue<VerifySpecs<UnitOption, never, typeof unitOptionTypes>>,
   AllTrue<VerifySpecs<DetachmentBonus, never, typeof detachmentBonusTypes>>,
   AllTrue<VerifySpecs<Ability, never, typeof abilityObjectTypes>>,

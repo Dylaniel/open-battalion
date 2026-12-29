@@ -173,6 +173,9 @@ describe('isValidStats', () => {
     expect(isValidStats({ ...valid, save: '-' })).toBe(false);
     expect(isValidStats({ ...valid, save: '0+' })).toBe(false);
     expect(isValidStats({ ...valid, leadership: '-' })).toBe(false);
+    expect(isValidStats({ ...valid, movement: '20+' })).toBe(true);
+    expect(isValidStats({ ...valid, movement: '0+' })).toBe(false);
+    expect(isValidStats({ ...valid, movement: '20' })).toBe(false);
     expect(isValidStats({ ...valid, movement: -1 })).toBe(false);
     expect(isValidStats({ ...valid, objectiveControl: -1 })).toBe(false);
   });

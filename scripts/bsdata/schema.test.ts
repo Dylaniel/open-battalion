@@ -106,11 +106,23 @@ describe('the unit schema beyond the types', () => {
     ['a misspelled field', GROUP, 'typeid', 'x'],
     ['a perCount on a set', MODIFIER, 'perCount', { kind: 'models' }],
     ['a dice value that is not dice', 'weapons.0', 'attacks', 'many'],
+    ['lower-case dice value', 'weapons.0', 'attacks', '2d6+1'],
     ['positive armour penetration', 'weapons.0', 'armourPenetration', 1],
+    ['bad movement string', 'stats', 'movement', '0+'],
   ])('rejects %s', (_label, where, key, value) => {
     const unit = fixtureUnit();
     at(unit, where)[key] = value;
     expect(firstError([unit])).not.toBeNull();
+  });
+
+  it.each([
+    ['N/A range', 'weapons.0', 'range', 'N/A'],
+    ['dice strength', 'weapons.0', 'strength', '2D6+1'],
+    ['N+ movement', 'stats', 'movement', '20+'],
+  ])('accepts %s', (_label, where, key, value) => {
+    const unit = fixtureUnit();
+    at(unit, where)[key] = value;
+    expect(firstError([unit])).toBeNull();
   });
 });
 

@@ -12,6 +12,7 @@ import { GEAR_FIXES, gearFixKey } from './gearFixes';
 import type { GearFix } from './gearFixes';
 import { bakeStaticBounds } from './limits';
 import {
+  CTAN_POWERS_PROFILE,
   META_SUBTREES,
   MELEE_PROFILE,
   RANGED_PROFILE,
@@ -189,6 +190,11 @@ export const classifyContainerEntry = (
   if (target === undefined) return 'skip';
   // A linked group is followed by wargearGroupsOf (a slot or a wrapper), never an item.
   if (attr(node, 'type') === 'selectionEntryGroup') return 'skip';
+  // A placeholder entry carrying only C'tan Powers profiles is not a carried gear item
+  // (its weapon profiles are read directly by `collectWeapons`).
+  if (!hasWeaponProfile(index, target) && profilesOf(target, CTAN_POWERS_PROFILE, index).length > 0) {
+    return 'skip';
+  }
   const own = selectionBounds(node);
   const inherited: Bounds = target === node ? {} : selectionBounds(target);
   const rawBounds = mergeBounds(own, inherited);

@@ -1756,7 +1756,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Twin-Linked",
+          "Twin-linked",
           "Rapid Fire 4"
         ],
         "ballisticSkill": 3
@@ -3487,7 +3487,8 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Rapid Fire 1"
+          "Rapid Fire 1",
+          "Assault"
         ],
         "ballisticSkill": 3
       },
@@ -4603,7 +4604,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -4618,7 +4619,7 @@
         "damage": "D6",
         "abilities": [
           "Melta 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -5828,7 +5829,7 @@
         "abilities": [
           "Ignores Cover",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       },
       {
@@ -7066,7 +7067,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -7081,7 +7082,7 @@
         "damage": 1,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -7139,7 +7140,7 @@
         "abilities": [
           "Ignores Cover",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       }
     ],
@@ -7570,7 +7571,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-supercharge",
@@ -7706,7 +7707,7 @@
         "damage": 1,
         "abilities": [
           "Rapid Fire 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -7720,7 +7721,7 @@
         "armourPenetration": -2,
         "damage": "D3",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8121,7 +8122,7 @@
           "Assault",
           "Ignores Cover",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       },
       {
@@ -8135,7 +8136,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 4
       },
@@ -8150,7 +8151,7 @@
         "damage": 1,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 4
       },
@@ -10036,7 +10037,7 @@
         "abilities": [
           "Ignores Cover",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       },
       {

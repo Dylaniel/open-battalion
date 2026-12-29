@@ -2028,7 +2028,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti Vehicle 3+"
+          "Anti-Vehicle 3+"
         ],
         "weaponSkill": 3
       },
@@ -12004,7 +12004,7 @@
     "role": "FLYER",
     "basePoints": 215,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 18,
@@ -12053,7 +12053,7 @@
         "damage": "D6",
         "abilities": [
           "Melta 4",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -12073,7 +12073,7 @@
         "name": "Caestus Assault Ram [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 18,
@@ -13007,7 +13007,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-standard",
@@ -13021,7 +13021,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       }
     ],
     "abilities": [
@@ -15927,7 +15927,7 @@
         "abilities": [
           "Rapid Fire 2"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "combi-weapon",
@@ -15943,7 +15943,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "relic-fist",
@@ -16890,7 +16890,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "power-fist",
@@ -16940,7 +16940,7 @@
         "abilities": [
           "Rapid Fire 2"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "hand-flamer",
@@ -16970,7 +16970,7 @@
           "Melta 2",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "bolt-pistol",
@@ -16999,7 +16999,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-standard",
@@ -17013,7 +17013,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "thunder-hammer",
@@ -18321,7 +18321,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "hand-flamer",
@@ -18351,7 +18351,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-standard",
@@ -18365,7 +18365,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "astartes-chainsword",
@@ -31959,7 +31959,7 @@
     "role": "FLYER",
     "basePoints": 290,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 18,
@@ -32021,7 +32021,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 3
@@ -32067,7 +32067,7 @@
         "name": "Fire Raptor Gunship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 18,
@@ -32424,7 +32424,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -32637,7 +32637,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -32808,7 +32808,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -32941,7 +32941,7 @@
         "name": "➤ Hammerfall Missile Launcher - Superfrag",
         "type": "Assault",
         "range": 48,
-        "attacks": "2d6+2",
+        "attacks": "2D6+2",
         "strength": 5,
         "armourPenetration": 0,
         "damage": 1,
@@ -33535,7 +33535,7 @@
         "armourPenetration": -3,
         "damage": "D6+2",
         "abilities": [
-          "Anti-Fly 3+",
+          "Anti-FLY 3+",
           "Devastating Wounds",
           "Heavy"
         ],
@@ -34592,7 +34592,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Fly 4+",
+          "Anti-FLY 4+",
           "Sustained Hits 1"
         ],
         "ballisticSkill": 3
@@ -34621,7 +34621,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -39498,7 +39498,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Fly 3+"
+          "Anti-FLY 3+"
         ],
         "ballisticSkill": 3
       },
@@ -39660,7 +39660,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -48516,7 +48516,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-standard",
@@ -48530,7 +48530,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "master-crafted-bolter",
@@ -51328,7 +51328,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -54193,7 +54193,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       }
@@ -56404,7 +56404,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -59231,7 +59231,7 @@
     "role": "FLYER",
     "basePoints": 900,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 13,
       "save": "2+",
       "wounds": 40,
@@ -59262,7 +59262,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 3+"
+          "Anti-FLY 3+"
         ],
         "ballisticSkill": 3
       },
@@ -59310,7 +59310,7 @@
         "name": "Sokar-pattern Stormbird [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 13,
           "save": "2+",
           "wounds": 40,
@@ -59697,7 +59697,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -60239,7 +60239,7 @@
     "role": "FLYER",
     "basePoints": 250,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 18,
@@ -60328,7 +60328,7 @@
         "armourPenetration": -3,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 3
@@ -60374,7 +60374,7 @@
         "name": "Storm Eagle Gunship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 18,
@@ -60775,7 +60775,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 3
@@ -60848,7 +60848,7 @@
     "role": "FLYER",
     "basePoints": 155,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 10,
@@ -60867,7 +60867,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -60934,7 +60934,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -60978,7 +60978,7 @@
         "name": "Stormhawk Interceptor",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 10,
@@ -61095,7 +61095,7 @@
     "role": "FLYER",
     "basePoints": 280,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -61275,7 +61275,7 @@
         "name": "Stormraven Gunship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -61421,7 +61421,7 @@
     "role": "FLYER",
     "basePoints": 165,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 8,
       "save": "3+",
       "wounds": 10,
@@ -61440,7 +61440,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Twin-linked"
         ],
         "ballisticSkill": 3
@@ -61541,7 +61541,7 @@
         "name": "Stormtalon Gunship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 8,
           "save": "3+",
           "wounds": 10,
@@ -62962,7 +62962,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Blast"
         ],
         "ballisticSkill": 4
@@ -64930,7 +64930,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-standard",
@@ -64944,7 +64944,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "combi-weapon",
@@ -64974,7 +64974,7 @@
         "abilities": [
           "Rapid Fire 2"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-cutter",
@@ -65904,7 +65904,7 @@
         "armourPenetration": -3,
         "damage": "D6+1",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -65919,7 +65919,7 @@
         "damage": "D6+3",
         "abilities": [
           "Hazardous",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -66469,7 +66469,7 @@
     "role": "FLYER",
     "basePoints": 840,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "2+",
       "wounds": 30,
@@ -66575,7 +66575,7 @@
         "name": "Thunderhawk Gunship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "2+",
           "wounds": 30,
@@ -66686,7 +66686,7 @@
     "role": "FLYER",
     "basePoints": 495,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "2+",
       "wounds": 30,
@@ -66752,7 +66752,7 @@
         "name": "Thunderhawk Transporter [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "2+",
           "wounds": 30,
@@ -68087,7 +68087,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 2
       }
@@ -69834,7 +69834,7 @@
     "role": "FLYER",
     "basePoints": 115,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 12,
@@ -69897,7 +69897,7 @@
         "name": "Xiphon Interceptor [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 12,

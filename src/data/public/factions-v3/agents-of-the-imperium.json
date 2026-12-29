@@ -871,7 +871,7 @@
     "role": "FLYER",
     "basePoints": 180,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -903,7 +903,7 @@
         "damage": 1,
         "abilities": [
           "Rapid Fire 6",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -918,7 +918,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -932,7 +932,7 @@
         "armourPenetration": -3,
         "damage": "D6+1",
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -980,7 +980,7 @@
         "name": "Corvus Blackstar",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -1401,14 +1401,14 @@
       {
         "id": "boltgun",
         "name": "Boltgun",
-        "type": "Rapid Fire",
+        "type": "Assault",
         "range": 24,
         "attacks": 1,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Rapid Fire 1"
+          "Ignores Cover"
         ],
         "ballisticSkill": 3
       },
@@ -4167,7 +4167,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -6984,7 +6984,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8411,7 +8411,7 @@
         "abilities": [
           "Ignores Cover",
           "Torrent",
-          "Twin-Linked"
+          "Twin-linked"
         ]
       },
       {
@@ -8424,7 +8424,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 4
       },
@@ -8438,7 +8438,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8499,7 +8499,7 @@
           "Assault",
           "Pistol",
           "Sustained Hits 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8515,7 +8515,7 @@
         "abilities": [
           "Assault",
           "Pistol",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8532,7 +8532,7 @@
           "Assault",
           "Hazardous",
           "Pistol",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -11078,7 +11078,7 @@
         "abilities": [
           "One Shot"
         ],
-        "ballisticSkill": 2
+        "ballisticSkill": 4
       }
     ],
     "abilities": [
@@ -11632,7 +11632,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -14193,7 +14193,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -14245,7 +14245,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "weaponSkill": 3
       },
@@ -16024,7 +16024,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -16039,7 +16039,7 @@
         "damage": "D6",
         "abilities": [
           "Melta 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -16067,7 +16067,7 @@
         "abilities": [
           "Sustained Hits 1"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "hunter-killer-missile",
@@ -17651,7 +17651,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },

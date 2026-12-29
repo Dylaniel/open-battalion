@@ -22,6 +22,7 @@ import {
   inheritedMaxFromWrappers,
   modelEntryBounds,
   modelGroupBounds,
+  movementCharacteristic,
   ptsCostOf,
   readCostModifiers,
   sharedMaxLimits,
@@ -2010,5 +2011,20 @@ describe('attachBranchGroupCaps per-branch model bounds and core-first tiers (ta
       ],
     };
     expect(compositionFor(groups, 10, tree)).toEqual({ 'extra-a': 0, 'extra-b': 0, core: 10 });
+  });
+});
+
+describe('movementCharacteristic', () => {
+  it('keeps aircraft N+ move across quote forms and preserves -, N/A, and plain numbers', () => {
+    expect(movementCharacteristic('20"+')).toBe('20+');
+    expect(movementCharacteristic('20+"')).toBe('20+');
+    expect(movementCharacteristic('20+')).toBe('20+');
+    expect(movementCharacteristic('20" +')).toBe('20+');
+    expect(movementCharacteristic('-')).toBe(0);
+    expect(movementCharacteristic('N/A')).toBe(0);
+    expect(movementCharacteristic('10')).toBe(10);
+    expect(movementCharacteristic('8')).toBe(8);
+    expect(movementCharacteristic('6"')).toBe(6);
+    expect(movementCharacteristic(undefined)).toBeUndefined();
   });
 });

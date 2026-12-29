@@ -186,7 +186,7 @@
     "role": "FLYER",
     "basePoints": 315,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 11,
       "save": "3+",
       "wounds": 18,
@@ -300,7 +300,7 @@
         "name": "AX-1-0 Tiger Shark",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 11,
           "save": "3+",
           "wounds": 18,
@@ -392,7 +392,7 @@
     "role": "FLYER",
     "basePoints": 220,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -546,7 +546,7 @@
         "name": "Barracuda [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -13012,7 +13012,7 @@
     "role": "FLYER",
     "basePoints": 2100,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 14,
       "save": "2+",
       "wounds": 60,
@@ -13135,7 +13135,7 @@
         "name": "Manta",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 14,
           "save": "2+",
           "wounds": 60,
@@ -13188,7 +13188,7 @@
     "role": "FLYER",
     "basePoints": 275,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "3+",
       "wounds": 28,
@@ -13252,7 +13252,7 @@
         "name": "Orca Dropship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "3+",
           "wounds": 28,
@@ -14092,7 +14092,7 @@
     "role": "FLYER",
     "basePoints": 170,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 12,
@@ -14193,7 +14193,7 @@
         "name": "Razorshark Strike Fighter",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 12,
@@ -16014,7 +16014,7 @@
         "abilities": [
           "Heavy",
           "Indirect Fire",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 4
       },
@@ -16501,7 +16501,7 @@
     "role": "FLYER",
     "basePoints": 160,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 12,
@@ -16604,7 +16604,7 @@
         "name": "Sun Shark Bomber",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 12,
@@ -17614,7 +17614,7 @@
     "role": "FLYER",
     "basePoints": 325,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 11,
       "save": "3+",
       "wounds": 18,
@@ -17740,7 +17740,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Fly 3+",
+          "Anti-FLY 3+",
           "Blast"
         ],
         "ballisticSkill": 4
@@ -17789,7 +17789,7 @@
         "name": "Tiger Shark",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 11,
           "save": "3+",
           "wounds": 18,

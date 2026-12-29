@@ -19,7 +19,7 @@
  * that profile and is not listed; a wargear entry with nothing but a rule link is reported.
  */
 
-import { META_SUBTREES, MELEE_PROFILE, RANGED_PROFILE, attr, listOf, newDiagnostics, resolve } from './common';
+import { CTAN_POWERS_PROFILE, META_SUBTREES, MELEE_PROFILE, RANGED_PROFILE, attr, listOf, newDiagnostics, resolve } from './common';
 import type { RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { DATASHEET_LIBRARIES, importsRootEntries } from './datasheets';
 import { EXCLUDED_MODEL_ENTRIES } from './excludedModels';
@@ -50,7 +50,7 @@ export const CHOICE_ABILITY_PROFILES: readonly string[] = [
 const ABILITY_PROFILES: readonly string[] = [ABILITY_PROFILE, ...CHOICE_ABILITY_PROFILES];
 
 /** What the parser reads; every other type met on a datasheet goes into the run report. */
-const READ_PROFILES: ReadonlySet<string> = new Set([...ABILITY_PROFILES, UNIT_PROFILE, RANGED_PROFILE, MELEE_PROFILE]);
+const READ_PROFILES: ReadonlySet<string> = new Set([...ABILITY_PROFILES, UNIT_PROFILE, RANGED_PROFILE, MELEE_PROFILE, CTAN_POWERS_PROFILE]);
 
 const isAbilityProfile = (profile: XmlNode): boolean => ABILITY_PROFILES.indexOf(attr(profile, 'typeName') ?? '') !== -1;
 
@@ -671,7 +671,7 @@ const walkDatasheet = (
 
     // Reported only for an entry with no ability or weapon profile of its own.
     const wargear =
-      modelBearing || hasProfile(index, holders, [...ABILITY_PROFILES, RANGED_PROFILE, MELEE_PROFILE]) ? '' : names[0];
+      modelBearing || hasProfile(index, holders, [...ABILITY_PROFILES, RANGED_PROFILE, MELEE_PROFILE, CTAN_POWERS_PROFILE]) ? '' : names[0];
     // Beside a wargear entry's own Abilities profile, its rules only explain that text.
     const explained = !modelBearing && hasProfile(index, holders, ABILITY_PROFILES);
     const frameOf = (i: number): Frame => (isSheet && i > 0 ? { ...frame, rootLink: true } : frame);

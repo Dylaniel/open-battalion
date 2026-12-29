@@ -5108,7 +5108,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -5137,7 +5137,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -5352,7 +5352,7 @@
     "role": "FLYER",
     "basePoints": 805,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 12,
       "save": "2+",
       "wounds": 30,
@@ -5423,7 +5423,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Fly 4+"
+          "Anti-FLY 4+"
         ],
         "ballisticSkill": 3
       },
@@ -5438,7 +5438,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -5456,7 +5456,7 @@
         "name": "Grey Knights Thunderhawk Gunship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 12,
           "save": "2+",
           "wounds": 30,
@@ -6043,7 +6043,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -6415,7 +6415,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -6442,7 +6442,7 @@
         "damage": 1,
         "abilities": [
           "Rapid Fire 6",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -6622,7 +6622,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8063,7 +8063,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8576,7 +8576,7 @@
     "role": "FLYER",
     "basePoints": 160,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 10,
@@ -8596,7 +8596,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8636,7 +8636,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -8662,7 +8662,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -8677,7 +8677,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8705,7 +8705,7 @@
         "name": "Stormhawk Interceptor",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 10,
@@ -8822,7 +8822,7 @@
     "role": "FLYER",
     "basePoints": 280,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -8842,7 +8842,7 @@
         "damage": 1,
         "abilities": [
           "Rapid Fire 6",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8912,7 +8912,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8956,7 +8956,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -8999,7 +8999,7 @@
         "name": "Stormraven Gunship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -9145,7 +9145,7 @@
     "role": "FLYER",
     "basePoints": 170,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 9,
       "save": "3+",
       "wounds": 10,
@@ -9179,7 +9179,7 @@
         "damage": 2,
         "abilities": [
           "Sustained Hits 1",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -9219,7 +9219,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -9234,7 +9234,7 @@
         "damage": 1,
         "abilities": [
           "Devastating Wounds",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -9262,7 +9262,7 @@
         "name": "Stormtalon Gunship",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 9,
           "save": "3+",
           "wounds": 10,

@@ -31,7 +31,8 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/modelEntries.ts` | Model entries, bounds & tiers (`collectModelEntries`, `collectSquadLayout`, `bindSquadTree`, `isValidSquadTotal`, `modelGroupBounds`, `computeSquadBounds`, `attachBranchGroupCaps`, `readCostModifiers`, `costAtTotal`, `compositionFor`, `buildPointTiers`). Pure. |
 | `bsdata/abilities.ts` | `collectAbilities`: a unit's own `abilities`. Pure. |
 | `bsdata/hidden.ts` | Three-valued `hidden` visibility with no detachment chosen. Pure. |
-| `bsdata/weapons.ts` | `collectWeapons`: ranged/melee profiles beneath the datasheet. Pure. |
+| `bsdata/weapons.ts` | `collectWeapons`: ranged, `C'tan Powers`, melee profiles; checks kept values, normalizes dice/keywords. Pure. |
+| `bsdata/weaponModifiers.ts` | Path-carrying modifier pass (`collectWeaponModifiers`); shared helper for `crucibleProfiles.ts`. Pure. |
 | `bsdata/wargear.ts` | `buildWargear`, `buildUnitWargear` and what they need (`wargearGroupsOf`, `classifyContainerEntry`, defaults, per-N limits). Also returns the BSData source nodes of every group and option they emit (`sources`). Importable by tests. |
 | `bsdata/startingLoadouts.ts` | What a model starts with where BSData's default is unusable or not print's (16.10, 21.24): `STARTING_LOADOUTS`. Pure; testable. |
 | `bsdata/gearFixes.ts` | Hand fixes to gear and limits by datasheet id (21.24, 21.14): `GEAR_FIXES`, and how it is applied. Pure; testable. |

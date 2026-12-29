@@ -209,7 +209,7 @@
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Anti-Fly 2+",
+          "Anti-FLY 2+",
           "Heavy"
         ],
         "ballisticSkill": 3
@@ -2184,7 +2184,7 @@
         "damage": "D6",
         "abilities": [
           "Melta 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -2214,7 +2214,7 @@
         "damage": 1,
         "abilities": [
           "Blast",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -2524,8 +2524,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+",
-          "Twin-Linked"
+          "Anti-FLY 2+",
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -3600,8 +3600,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+",
-          "Twin-Linked"
+          "Anti-FLY 2+",
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -4060,8 +4060,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+",
-          "Twin-Linked"
+          "Anti-FLY 2+",
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -4415,8 +4415,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+",
-          "Twin-Linked"
+          "Anti-FLY 2+",
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -4875,8 +4875,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+",
-          "Twin-Linked"
+          "Anti-FLY 2+",
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -5305,7 +5305,7 @@
         "damage": "D6",
         "abilities": [
           "Melta 2",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -5335,7 +5335,7 @@
         "damage": 1,
         "abilities": [
           "Blast",
-          "Twin-Linked"
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       }
@@ -5606,8 +5606,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Fly 2+",
-          "Twin-Linked"
+          "Anti-FLY 2+",
+          "Twin-linked"
         ],
         "ballisticSkill": 3
       },
@@ -6695,7 +6695,7 @@
           "Devastating Wounds",
           "Pistol"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [

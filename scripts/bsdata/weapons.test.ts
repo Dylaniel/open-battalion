@@ -1,20 +1,52 @@
 import { describe, expect, it } from 'vitest';
 
-import { MELEE_PROFILE, RANGED_PROFILE, newDiagnostics } from './common';
+import { CTAN_POWERS_PROFILE, MELEE_PROFILE, RANGED_PROFILE, newDiagnostics } from './common';
 import type { SourceIndex, XmlNode } from './common';
-import { collectWeapons } from './weapons';
+import { newCorrectionRun } from './corrections';
+import { collectWeapons, normalizeDice, normalizeWeaponKeyword } from './weapons';
 
 /* Invented names and numbers. */
 
 const index: SourceIndex = { byId: new Map(), catalogues: new Map(), ptsTypeId: '' };
 
-const profile = (name: string, typeName: string, attacks: number): XmlNode => ({
-  '@_name': name,
-  '@_typeName': typeName,
-  characteristics: { characteristic: { '@_name': 'A', '#text': String(attacks) } },
-});
-const ranged = (name: string, attacks = 1): XmlNode => profile(name, RANGED_PROFILE, attacks);
-const melee = (name: string, attacks = 1): XmlNode => profile(name, MELEE_PROFILE, attacks);
+const profile = (
+  name: string,
+  typeName: string,
+  attacks: number | string,
+  extra: Partial<Record<'Range' | 'BS' | 'WS' | 'S' | 'AP' | 'D' | 'Keywords', string>> = {},
+  id?: string
+): XmlNode => {
+  const isMelee = typeName === MELEE_PROFILE;
+  const values: Record<string, string> = {
+    Range: extra.Range ?? (isMelee ? 'Melee' : '24"'),
+    A: String(attacks),
+    [isMelee ? 'WS' : 'BS']: extra[isMelee ? 'WS' : 'BS'] ?? '3+',
+    S: extra.S ?? '4',
+    AP: extra.AP ?? '0',
+    D: extra.D ?? '1',
+    Keywords: extra.Keywords ?? '-',
+  };
+  return {
+    ...(id === undefined ? {} : { '@_id': id }),
+    '@_name': name,
+    '@_typeName': typeName,
+    characteristics: {
+      characteristic: Object.entries(values).map(([k, v]) => ({ '@_name': k, '#text': v })),
+    },
+  };
+};
+const ranged = (
+  name: string,
+  attacks: number | string = 1,
+  extra: Partial<Record<'Range' | 'BS' | 'WS' | 'S' | 'AP' | 'D' | 'Keywords', string>> = {},
+  id?: string
+): XmlNode => profile(name, RANGED_PROFILE, attacks, extra, id);
+const melee = (
+  name: string,
+  attacks: number | string = 1,
+  extra: Partial<Record<'Range' | 'BS' | 'WS' | 'S' | 'AP' | 'D' | 'Keywords', string>> = {},
+  id?: string
+): XmlNode => profile(name, MELEE_PROFILE, attacks, extra, id);
 
 const entry = (...profiles: XmlNode[]): XmlNode => ({ profiles: { profile: profiles } });
 
@@ -95,5 +127,121 @@ describe('collectWeapons', () => {
         entry(melee('Glimmer Pole'))
       ).map(([id]) => id)
     ).toEqual(['glimmer-pole', 'glimmer-pole-melee', 'stub-gun', 'stub-fork']);
+  });
+
+  it('keeps N/A range as ranged, upper-cases dice, and allows dice Strength', () => {
+    const sheet: XmlNode = {
+      selectionEntries: {
+        selectionEntry: [
+          entry(ranged('Signal Lance', '2d6+2', { Range: 'N/A', S: 'd6+4', D: 'd3', BS: 'N/A' })),
+        ],
+      },
+    };
+    const [w] = collectWeapons(index, sheet, newDiagnostics());
+    expect(w).toMatchObject({
+      name: 'Signal Lance',
+      range: 'N/A',
+      type: 'Assault',
+      attacks: '2D6+2',
+      strength: 'D6+4',
+      damage: 'D3',
+    });
+    expect(w.ballisticSkill).toBeUndefined();
+    expect(w.weaponSkill).toBeUndefined();
+  });
+
+  it('treats a ranged profile with range Melee as melee and moves BS to weaponSkill', () => {
+    const sheet: XmlNode = {
+      selectionEntries: {
+        selectionEntry: [entry(ranged('Probe Claw', 3, { Range: 'Melee', BS: '3+' }))],
+      },
+    };
+    const [w] = collectWeapons(index, sheet, newDiagnostics());
+    expect(w).toMatchObject({ name: 'Probe Claw', type: 'Melee', range: 'Melee', weaponSkill: 3 });
+    expect(w.ballisticSkill).toBeUndefined();
+  });
+
+  it('reads C\'tan Powers profiles as ranged and adds the C\'tan Power keyword once', () => {
+    const sheet: XmlNode = {
+      selectionEntries: {
+        selectionEntry: [
+          entry(
+            profile('Star Ray', CTAN_POWERS_PROFILE, '3d6', { Range: '18"', BS: 'N/A', Keywords: 'Torrent' }),
+            profile('Time Lash', CTAN_POWERS_PROFILE, 1, { Range: '24"', BS: '2+', Keywords: "C'tan Power, Precision" })
+          ),
+        ],
+      },
+    };
+    const weapons = collectWeapons(index, sheet, newDiagnostics());
+    expect(weapons).toHaveLength(2);
+    expect(weapons[0].abilities).toEqual(['Torrent', "C'tan Power"]);
+    expect(weapons[0].attacks).toBe('3D6');
+    expect(weapons[1].abilities).toEqual(["C'tan Power", 'Precision']);
+  });
+
+  it('normalizes keyword spellings and dice casing', () => {
+    expect(normalizeWeaponKeyword('Twin Linked')).toBe('Twin-linked');
+    expect(normalizeWeaponKeyword('Twin-Linked')).toBe('Twin-linked');
+    expect(normalizeWeaponKeyword('Anti Vehicle 3+')).toBe('Anti-Vehicle 3+');
+    expect(normalizeWeaponKeyword('Anti-fly 2')).toBe('Anti-FLY 2+');
+    expect(normalizeWeaponKeyword('Anti-FLY 2')).toBe('Anti-FLY 2+');
+    expect(normalizeWeaponKeyword('Anti-Fly 3+')).toBe('Anti-FLY 3+');
+    expect(normalizeWeaponKeyword('Anti-Infantry 4+')).toBe('Anti-Infantry 4+');
+    expect(normalizeDice('2d6+2')).toBe('2D6+2');
+    expect(normalizeDice('d3')).toBe('D3');
+  });
+
+  it('throws on unreadable values for kept profiles only', () => {
+    const badKept: XmlNode = {
+      selectionEntries: { selectionEntry: [entry(ranged('Broken Gun', 1, { S: '8+' }))] },
+    };
+    expect(() => collectWeapons(index, badKept, newDiagnostics())).toThrow(/unreadable weapon S/);
+
+    const badRange: XmlNode = {
+      selectionEntries: { selectionEntry: [entry(ranged('Bad Range', 1, { Range: 'far' }))] },
+    };
+    expect(() => collectWeapons(index, badRange, newDiagnostics())).toThrow(/unreadable weapon Range/);
+
+    const badAp: XmlNode = {
+      selectionEntries: { selectionEntry: [entry(ranged('Bad AP', 1, { AP: '2' }))] },
+    };
+    expect(() => collectWeapons(index, badAp, newDiagnostics())).toThrow(/unreadable weapon AP/);
+
+    const badSkill: XmlNode = {
+      selectionEntries: { selectionEntry: [entry(ranged('Bad BS', 1, { BS: '7+' }))] },
+    };
+    expect(() => collectWeapons(index, badSkill, newDiagnostics())).toThrow(/unreadable weapon BS/);
+
+    const badDup: XmlNode = {
+      selectionEntries: {
+        selectionEntry: [
+          entry(ranged('Dup Gun', 2, { S: '4' })),
+          entry(ranged('Dup Gun', 2, { S: '8+' })),
+        ],
+      },
+    };
+    expect(() => collectWeapons(index, badDup, newDiagnostics())).not.toThrow();
+  });
+
+  it('applies modifiers before stat corrections so bsdata reflects the modified value', () => {
+    const sheet: XmlNode = {
+      '@_id': 'ds-1',
+      selectionEntries: {
+        selectionEntry: [entry(ranged('Mod Gun', 1, { BS: '4+' }, 'p-mod'))],
+      },
+    };
+    const modifiers = new Map([['p-mod', new Map([['Range', '24"'], ['A', '1'], ['BS', '3+'], ['S', '4'], ['AP', '0'], ['D', '1'], ['Keywords', '-']])]]);
+    const run = newCorrectionRun([
+      { profileId: 'p-mod', characteristic: 'BS', bsdata: '3+', value: '2+', source: 'test' },
+    ]);
+    const [w] = collectWeapons(index, sheet, newDiagnostics(), { run, unit: 'Test' }, [], { modifiers });
+    expect(w.ballisticSkill).toBe(2);
+    expect(run.problems.size).toBe(0);
+
+    const stale = newCorrectionRun([
+      { profileId: 'p-mod', characteristic: 'BS', bsdata: '4+', value: '2+', source: 'test' },
+    ]);
+    collectWeapons(index, sheet, newDiagnostics(), { run: stale, unit: 'Test' }, [], { modifiers });
+    expect(stale.problems.size).toBe(1);
   });
 });

@@ -6285,7 +6285,7 @@
         "abilities": [
           "Rapid Fire 2"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "axe-morkai-sweep",
@@ -6426,7 +6426,7 @@
         "abilities": [
           "Rapid Fire 2"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       }
     ],
     "abilities": [
@@ -8178,7 +8178,7 @@
     "role": "FLYER",
     "basePoints": 300,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -8252,7 +8252,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -8312,7 +8312,7 @@
         "name": "Stormfang Gunship [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -8429,7 +8429,7 @@
     "role": "FLYER",
     "basePoints": 250,
     "stats": {
-      "movement": 20,
+      "movement": "20+",
       "toughness": 10,
       "save": "3+",
       "wounds": 14,
@@ -8476,7 +8476,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -8550,7 +8550,7 @@
         "name": "Stormwolf [Legends]",
         "category": "follower",
         "stats": {
-          "movement": 20,
+          "movement": "20+",
           "toughness": 10,
           "save": "3+",
           "wounds": 14,
@@ -9294,7 +9294,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-fly 2+"
+          "Anti-FLY 2+"
         ],
         "ballisticSkill": 2
       }
@@ -17509,7 +17509,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "master-crafted-boltgun",
@@ -17536,7 +17536,7 @@
           "Hazardous",
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "plasma-pistol-standard",
@@ -17550,7 +17550,7 @@
         "abilities": [
           "Pistol"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "storm-bolter",
@@ -17564,7 +17564,7 @@
         "abilities": [
           "Rapid Fire 2"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 2
       },
       {
         "id": "power-fist",
