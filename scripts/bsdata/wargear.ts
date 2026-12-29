@@ -1408,7 +1408,9 @@ export const buildWargear = (
   groups.forEach((group) => (group.replaces ?? []).forEach((id) => delete counts[id]));
   for (const carried of fix?.carried ?? []) {
     if (carried.modelId !== attr(modelNode, 'id')) continue;
-    carried.items.forEach((item) => add(item));
+    const itemCounts = new Map<string, number>();
+    carried.items.forEach((item) => itemCounts.set(item, (itemCounts.get(item) ?? 0) + 1));
+    itemCounts.forEach((copies, item) => add(item, copies));
     noteFix('carried', carried.modelId);
   }
   // A locked item's group takes it: one of it, always, and it is what the model starts with.

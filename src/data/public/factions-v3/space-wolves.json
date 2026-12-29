@@ -8866,6 +8866,35 @@
         },
         "points": 230
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "plasma-pistol",
+        "name": "Plasma pistol",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "thunderwolf-w-plasma-pistol"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ]
+      }
     ]
   },
   {

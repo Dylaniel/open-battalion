@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ModelGroup, WargearChoiceGroup } from '../../src/types/army';
+import type { ModelGroup, SharedLimit, WargearChoiceGroup } from '../../src/types/army';
 import { attr, listOf, newDiagnostics } from './common';
 import type { IndexedNode, SourceIndex, XmlNode } from './common';
 import {
   applyGearPatches,
   applyGearRenames,
+  applyHandLimits,
   applyNotOffered,
+  applyOptionMax,
   GEAR_FIXES,
   gearFixKey,
   openLockedWhereClosed,
@@ -205,10 +207,12 @@ describe('gear fixes read by buildWargear', () => {
     return { result, used: diagnostics.gearFixes };
   };
 
-  it('adds carried items to the named model', () => {
-    const fix = fixOf({ carried: [{ modelId: 'm', items: ['Test hull'] }] });
+  it('adds carried items to the named model, counting repeated names', () => {
+    const fix = fixOf({ carried: [{ modelId: 'm', items: ['Test hull', 'Test gun', 'Test gun'] }] });
     const { result, used } = run(fix);
     expect(result.equipped).toContain('test-hull');
+    expect(result.equipped).toContain('test-gun');
+    expect(result.counts['test-gun']).toBe(2);
     expect(used).toContain(gearFixKey(fix, 'carried', 'm'));
   });
 
@@ -319,6 +323,149 @@ describe('what print does not give (notOffered)', () => {
   it('refuses an option whose cap a rule changes: it would not stay at 0', () => {
     const limitModifiers = [{ field: 'max', op: 'set', value: 1 }];
     expect(() => applyNotOffered(unitOf({ limitModifiers }), fix, new Set())).toThrow(/a cap a rule changes/);
+  });
+
+  it('scopes notOffered to one modelGroupId when specified, leaving the other group alone', () => {
+    const unit = unitOf();
+    const scoped = fixOf({ notOffered: { options: [{ modelGroupId: 'a', optionId: 'x' }] } });
+    const used = new Set<string>(['sheet']);
+    applyNotOffered(unit, scoped, used);
+    expect(unit.modelGroups?.a.availableOptions[0].max).toBe(0);
+    expect(unit.modelGroups?.b.availableOptions[0].max).toBeUndefined();
+    expect(unusedGearFixes([scoped], used)).toEqual([]);
+  });
+
+  it('reports a scoped notOffered option missing from the named group', () => {
+    const stale = fixOf({ notOffered: { options: [{ modelGroupId: 'b', optionId: 'y' }] } });
+    const used = new Set<string>(['sheet']);
+    applyNotOffered(unitOf(), stale, used);
+    expect(unusedGearFixes([stale], used)).toEqual(['Test unit: notOffered b/y']);
+  });
+});
+
+describe('hand option maxima (optionMax)', () => {
+  const unitOf = (extra: object = {}, bExtra: object = {}) =>
+    ({
+      modelGroups: {
+        a: { availableOptions: [{ id: 'x', max: 2, ...extra }, { id: 'y' }] },
+        b: { availableOptions: [{ id: 'x', ...bExtra }] },
+      },
+    }) as unknown as Parameters<typeof applyOptionMax>[0];
+
+  it('lowers the option max across all matching groups or a single scoped group', () => {
+    const unit = unitOf();
+    const allFix = fixOf({ optionMax: [{ optionId: 'x', max: 1 }] });
+    const used = new Set<string>(['sheet']);
+    applyOptionMax(unit, allFix, used);
+    expect(unit.modelGroups?.a.availableOptions[0].max).toBe(1);
+    expect(unit.modelGroups?.b.availableOptions[0].max).toBe(1);
+    expect(unusedGearFixes([allFix], used)).toEqual([]);
+
+    const unit2 = unitOf();
+    const scopedFix = fixOf({ optionMax: [{ modelGroupId: 'a', optionId: 'x', max: 1 }] });
+    const used2 = new Set<string>(['sheet']);
+    applyOptionMax(unit2, scopedFix, used2);
+    expect(unit2.modelGroups?.a.availableOptions[0].max).toBe(1);
+    expect(unit2.modelGroups?.b.availableOptions[0].max).toBeUndefined();
+    expect(unusedGearFixes([scopedFix], used2)).toEqual([]);
+  });
+
+  it('throws when the option is missing, already at or below max, or has a max modifier', () => {
+    expect(() => applyOptionMax(unitOf(), fixOf({ optionMax: [{ optionId: 'gone', max: 1 }] }), new Set())).toThrow(
+      /matches no option/
+    );
+    expect(() => applyOptionMax(unitOf(), fixOf({ optionMax: [{ modelGroupId: 'b', optionId: 'y', max: 1 }] }), new Set())).toThrow(
+      /matches no option/
+    );
+    expect(() => applyOptionMax(unitOf({}, { max: 1 }), fixOf({ optionMax: [{ optionId: 'x', max: 1 }] }), new Set())).toThrow(
+      /already has max 1/
+    );
+    expect(() =>
+      applyOptionMax(unitOf({ limitModifiers: [{ field: 'max', op: 'set', value: 1 }] }), fixOf({ optionMax: [{ optionId: 'x', max: 1 }] }), new Set())
+    ).toThrow(/has a max modifier/);
+  });
+
+  it('reports an unused optionMax row in unusedGearFixes', () => {
+    const fix = fixOf({ optionMax: [{ modelGroupId: 'a', optionId: 'x', max: 1 }] });
+    expect(unusedGearFixes([fix], new Set(['sheet']))).toEqual(['Test unit: optionMax a/x']);
+  });
+});
+
+describe('hand shared limits (applyHandLimits)', () => {
+  const unitOf = (sharedLimits?: SharedLimit[]) =>
+    ({
+      modelGroups: {
+        a: { availableOptions: [{ id: 'opt-1' }, { id: 'opt-2' }], wargearGroups: [{ id: 'grp-1' }] },
+        b: { availableOptions: [{ id: 'opt-3' }], wargearGroups: [] },
+      },
+      ...(sharedLimits === undefined ? {} : { sharedLimits }),
+    }) as unknown as Parameters<typeof applyHandLimits>[0];
+
+  const baseLimit: SharedLimit = {
+    id: 'pair',
+    name: 'Test pair',
+    count: [{ kind: 'option', refs: [{ modelGroupId: 'a', optionId: 'opt-1' }, { modelGroupId: 'a', optionId: 'opt-2' }] }],
+    max: 1,
+  };
+
+  it('appends a new shared limit and marks it used', () => {
+    const unit = unitOf();
+    const fix = fixOf({ sharedLimits: [baseLimit] });
+    const used = new Set<string>(['sheet']);
+    applyHandLimits(unit, fix, used);
+    expect(unit.sharedLimits).toEqual([baseLimit]);
+    expect(unusedGearFixes([fix], used)).toEqual([]);
+  });
+
+  it('replaces an existing parsed limit when replaces: true', () => {
+    const unit = unitOf([{ ...baseLimit, max: 2 }]);
+    const fix = fixOf({ sharedLimits: [{ ...baseLimit, replaces: true, max: 1 }] });
+    const used = new Set<string>(['sheet']);
+    applyHandLimits(unit, fix, used);
+    expect(unit.sharedLimits).toEqual([baseLimit]);
+    expect(unusedGearFixes([fix], used)).toEqual([]);
+  });
+
+  it('throws on duplicate id, duplicate counted places, missing replaces target, or missing target refs', () => {
+    expect(() => applyHandLimits(unitOf([baseLimit]), fixOf({ sharedLimits: [baseLimit] }), new Set())).toThrow(
+      /conflicts with parsed limit pair/
+    );
+    expect(() =>
+      applyHandLimits(
+        unitOf([{ ...baseLimit, id: 'other', count: [{ kind: 'option', refs: [{ modelGroupId: 'a', optionId: 'opt-2' }, { modelGroupId: 'a', optionId: 'opt-1' }] }] }]),
+        fixOf({ sharedLimits: [baseLimit] }),
+        new Set()
+      )
+    ).toThrow(/conflicts with parsed limit other/);
+    expect(() =>
+      applyHandLimits(unitOf(), fixOf({ sharedLimits: [{ ...baseLimit, replaces: true }] }), new Set())
+    ).toThrow(/replaces no parsed limit/);
+    expect(() =>
+      applyHandLimits(
+        unitOf(),
+        fixOf({ sharedLimits: [{ id: 'bad', name: 'Bad', count: [{ kind: 'models', modelGroupIds: ['missing'] }], max: 1 }] }),
+        new Set()
+      )
+    ).toThrow(/missing model group missing/);
+    expect(() =>
+      applyHandLimits(
+        unitOf(),
+        fixOf({ sharedLimits: [{ id: 'bad', name: 'Bad', count: [{ kind: 'option', refs: [{ modelGroupId: 'a', optionId: 'nope' }] }], max: 1 }] }),
+        new Set()
+      )
+    ).toThrow(/missing option a\/nope/);
+    expect(() =>
+      applyHandLimits(
+        unitOf(),
+        fixOf({ sharedLimits: [{ id: 'bad', name: 'Bad', count: [{ kind: 'group', refs: [{ modelGroupId: 'a', groupId: 'nope' }] }], max: 1 }] }),
+        new Set()
+      )
+    ).toThrow(/missing group a\/nope/);
+  });
+
+  it('reports an unused sharedLimit row in unusedGearFixes', () => {
+    const fix = fixOf({ sharedLimits: [baseLimit] });
+    expect(unusedGearFixes([fix], new Set(['sheet']))).toEqual(['Test unit: sharedLimit pair']);
   });
 });
 

@@ -9,7 +9,7 @@
  * `patches` change the datasheet's own BSData nodes before anything reads them; a shared node is
  * changed for that datasheet only. The other fields are read by `buildWargear` and `buildUnit`.
  */
-import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '../../src/types/army';
+import type { LimitCount, LimitModifier, ModelGroup, SharedLimit, Unit, WargearChoiceGroup, WargearOption } from '../../src/types/army';
 import { attr, isNode, listOf, resolve } from './common';
 import type { IndexedNode, SourceIndex, XmlNode } from './common';
 
@@ -38,6 +38,19 @@ export type NodePatch = { id: string } & (
     }
 );
 
+/** A `notOffered` entry: either an option id on every model group, or scoped to one model group. */
+export type NotOfferedOption = string | { modelGroupId: string; optionId: string };
+
+/** A fixed upper bound on an option's `max` (optionally scoped to one model group). */
+export interface OptionMaxFix {
+  modelGroupId?: string;
+  optionId: string;
+  max: number;
+}
+
+/** A hand-added `SharedLimit`, or one replacing a parsed limit with the same `id`. */
+export type HandSharedLimit = SharedLimit & { replaces?: true };
+
 export interface GearFix {
   datasheetId: string;
   /** For messages only. */
@@ -51,11 +64,16 @@ export interface GearFix {
   /** Built options renamed, keeping their ids: a default bundle that holds one item more. */
   renames?: { modelGroupId: string; optionId: string; name: string }[];
   /**
-   * What print does not give the datasheet. An option (by built id, on every model group that has it)
-   * keeps its id with `max: 0`: not offered, while a pick saved earlier stays and is warned about.
-   * Deleting it would drop that pick on load. `weapons` are the profiles only such an option brought.
+   * What print does not give the datasheet. An option (by built id, on every model group that has it,
+   * or scoped to one `modelGroupId`) keeps its id with `max: 0`: not offered, while a pick saved
+   * earlier stays and is warned about. Deleting it would drop that pick on load. `weapons` are the
+   * profiles only such an option brought.
    */
-  notOffered?: { options: string[]; weapons?: string[] };
+  notOffered?: { options: NotOfferedOption[]; weapons?: string[] };
+  /** Lower per-option maxima that BSData does not state on the option node itself. */
+  optionMax?: OptionMaxFix[];
+  /** Shared limits BSData lacks or gets wrong; `replaces: true` swaps a parsed limit by `id`. */
+  sharedLimits?: HandSharedLimit[];
 }
 
 const link = (id: string, name: string, targetId: string, extra: XmlNode = {}): XmlNode => ({
@@ -126,7 +144,8 @@ const fewerDrones = (
   datasheetId: string,
   unit: string,
   drones: readonly ('guardian' | 'missile' | 'shield')[],
-  losesPod = false
+  losesPod = false,
+  extra: Pick<GearFix, 'optionMax' | 'sharedLimits'> = {}
 ): GearFix => ({
   datasheetId,
   unit,
@@ -135,22 +154,141 @@ const fewerDrones = (
     options: drones.map((drone) => 'drones-0-2-' + drone + '-drone'),
     ...(losesPod ? { weapons: ['missile-pod'] } : {}),
   },
+  ...extra,
 });
+
+const addAt = (value: number, models: number): LimitModifier => ({
+  field: 'max',
+  op: 'add',
+  value,
+  when: { count: { kind: 'models' }, op: 'atLeast', value: models },
+});
+
+const setMaxBelow = (value: number, models: number): LimitModifier => ({
+  field: 'max',
+  op: 'set',
+  value,
+  when: { count: { kind: 'models' }, op: 'lessThan', value: models },
+});
+
+const twoDifferentWeapons = (
+  modelGroupId: string,
+  firstPrefix: string,
+  secondPrefix: string,
+  owner?: string
+): HandSharedLimit[] =>
+  (
+    [
+      ['astartes-chainsword', 'Astartes chainsword'],
+      ['power-fist', 'Power fist'],
+      ['power-weapon', 'Power weapon'],
+      ['thunder-hammer', 'Thunder hammer'],
+    ] as const
+  ).map(([item, label]) => ({
+    id: item,
+    name: owner === undefined ? label : owner + ', ' + label,
+    count: [
+      {
+        kind: 'option',
+        refs: [
+          { modelGroupId, optionId: firstPrefix + item },
+          { modelGroupId, optionId: secondPrefix + item },
+        ],
+      },
+    ],
+    max: 1,
+  }));
+
+const crisisDroneMax: OptionMaxFix[] = (['gun', 'marker', 'shield'] as const).map((drone) => ({
+  optionId: 'drones-0-2-' + drone + '-drone',
+  max: 1,
+}));
+
+const broadsideLimit = (modelGroupId: string, label: string, perModel: boolean): HandSharedLimit => ({
+  id: modelGroupId + '-support-and-secondary',
+  name: label,
+  count: [
+    {
+      kind: 'option',
+      refs: [
+        { modelGroupId, optionId: 'support-systems-0-2-weapon-support-system' },
+        { modelGroupId, optionId: 'support-systems-0-2-seeker-missile' },
+        { modelGroupId, optionId: 'secondary-weapons-twin-plasma-rifle' },
+        { modelGroupId, optionId: 'secondary-weapons-twin-smart-missile-system' },
+      ],
+    },
+  ],
+  max: perModel ? 0 : 2,
+  ...(perModel
+    ? { limitModifiers: [{ field: 'max', op: 'add', value: 2, perCount: { kind: 'models', modelGroupIds: [modelGroupId] } }] }
+    : {}),
+});
+
+const CORSAIR_SPECIALS = [
+  'aeldari-missile-launcher',
+  'blaster',
+  'dark-lance',
+  'flamer',
+  'fusion-gun',
+  'shredder',
+  'shuriken-cannon',
+  'splinter-cannon',
+] as const;
+
+const corsairSpecialLimit = (
+  id: string,
+  felarchGroup: string,
+  modelPrefix: string
+): HandSharedLimit => ({
+  replaces: true,
+  id,
+  name: 'Special or heavy weapon',
+  count: [
+    {
+      kind: 'option',
+      refs: CORSAIR_SPECIALS.map((w) => ({ modelGroupId: felarchGroup, optionId: 'main-weapon-' + w })),
+    },
+    {
+      kind: 'models',
+      modelGroupIds: CORSAIR_SPECIALS.map((w) => modelPrefix + w),
+    },
+  ],
+  max: 1,
+  limitModifiers: [addAt(1, 10)],
+});
+
+const berzerkerSteps: LimitModifier[] = [setMaxBelow(3, 20), setMaxBelow(2, 15)];
 
 export const GEAR_FIXES: readonly GearFix[] = [
   fewerDrones('de16-2476-9749-b603', 'Crisis Battlesuits [Legends]', ['guardian', 'missile']),
-  fewerDrones('9373-d0b3-94c9-e47', 'Crisis Fireknife Battlesuits', ['guardian', 'missile']),
-  fewerDrones('fb32-c683-b38f-d339', 'Crisis Starscythe Battlesuits', ['guardian', 'missile'], true),
-  fewerDrones('e88f-bc7a-c3f5-8e47', 'Crisis Sunforge Battlesuits', ['guardian', 'missile'], true),
+  fewerDrones('9373-d0b3-94c9-e47', 'Crisis Fireknife Battlesuits', ['guardian', 'missile'], false, {
+    optionMax: crisisDroneMax,
+  }),
+  fewerDrones('fb32-c683-b38f-d339', 'Crisis Starscythe Battlesuits', ['guardian', 'missile'], true, {
+    optionMax: crisisDroneMax,
+  }),
+  fewerDrones('e88f-bc7a-c3f5-8e47', 'Crisis Sunforge Battlesuits', ['guardian', 'missile'], true, {
+    optionMax: crisisDroneMax,
+  }),
   fewerDrones('afc0-2b21-8ddc-3b2a', 'Breacher Team', ['missile'], true),
-  fewerDrones('a594-317-b90a-a226', 'Broadside Battlesuits', ['guardian']),
+  fewerDrones('a594-317-b90a-a226', 'Broadside Battlesuits', ['guardian'], false, {
+    sharedLimits: [
+      broadsideLimit('broadside-shasvre', "Broadside Shas'vre support & secondary", false),
+      broadsideLimit('broadside-shasui', "Broadside Shas'ui support & secondary", true),
+    ],
+  }),
   fewerDrones('8f32-9697-ed41-6e3', 'Cadre Fireblade', ['guardian', 'missile'], true),
   fewerDrones('3a73-7255-c639-e89e', 'Commander in Coldstar Battlesuit', ['guardian', 'missile']),
   fewerDrones('6de0-279f-b471-65ca', 'Commander in Crisis Battlesuit [Legends]', ['guardian', 'missile']),
   fewerDrones('99fa-35-ba6e-5354', 'Commander in Enforcer Battlesuit', ['guardian', 'missile']),
   fewerDrones('5e66-6f0-a181-cc4d', 'Ethereal', ['guardian', 'missile'], true),
   fewerDrones('2598-d700-9952-e439', 'Pathfinder Team', ['guardian', 'missile'], true),
-  fewerDrones('5d3a-803e-7cbc-b2f1', 'Stealth Battlesuits', ['guardian', 'missile', 'shield'], true),
+  fewerDrones('5d3a-803e-7cbc-b2f1', 'Stealth Battlesuits', ['guardian', 'missile', 'shield'], true, {
+    optionMax: [
+      { modelGroupId: 'stealth-shasvre', optionId: 'drones-0-2-gun-drone', max: 1 },
+      { modelGroupId: 'stealth-shasvre', optionId: 'drones-0-2-marker-drone', max: 1 },
+    ],
+  }),
   fewerDrones('acdd-2901-1a75-99f4', 'Strike Team', ['missile'], true),
   {
     datasheetId: '4b94-c22e-84f9-8d32',
@@ -199,10 +337,11 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: '2da2-ad08-6057-5a1c',
     unit: 'Crusader Squad [Legends]',
-    why: 'BSData gives an Initiate no close combat weapon',
+    why: 'BSData gives an Initiate no close combat weapon, and leaves the Sword Brother free to pick one weapon twice',
     carried: ['9c32-3649-fecb-f0e5', 'a2f6-3946-52df-35f5', '91ac-edc7-b6b0-a0cb', '12dc-5d6c-abcf-1fd'].map(
       (modelId) => ({ modelId, items: ['Close combat weapon'] })
     ),
+    sharedLimits: twoDifferentWeapons('sword-brother', 'weapon-option-1-', 'weapon-option-2-', 'Sword Brother'),
   },
   {
     datasheetId: '78ae-14b4-56d0-cc9d',
@@ -296,8 +435,9 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: '3f4c-1e67-66dc-ffa5',
     unit: 'Devastator Squad',
-    why: 'a new squad starts with boltguns; BSData fills the heavy weapon model first',
+    why: 'a new squad starts with boltguns (BSData fills the heavy weapon model first), and BSData leaves the Sergeant free to pick one weapon twice',
     patches: [{ id: '2cdd-be22-d95d-aacb', op: 'default', entryId: '9724-313-f5d0-e06c' }],
+    sharedLimits: twoDifferentWeapons('devastator-sergeant', 'weapon-1-', 'weapon-2-'),
   },
   {
     datasheetId: 'cc68-ad19-7285-7a11',
@@ -364,6 +504,239 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Wolf Guard Pack Leader with Jump Pack [Legends]',
     why: 'BSData gives the Pack Leader a close combat weapon print does not',
     patches: [{ id: '9667-cfaf-767f-1cee', op: 'drop', childIds: ['e34e-ce3a-7eec-aa5b'] }],
+  },
+  // Task 21.14: limits BSData lacks or gets wrong (checked against print).
+  {
+    datasheetId: 'ca4e-47d5-a704-8e5a',
+    unit: 'Assault Squad [Legends]',
+    why: 'BSData lets the eviscerator marine take a plain plasma pistol and counts the sergeant eviscerator separately from the squad cap',
+    notOffered: { options: [{ modelGroupId: 'assault-marine-w-eviscerator', optionId: 'pistol-option-plasma-pistol' }] },
+    sharedLimits: [
+      {
+        id: 'eviscerator',
+        name: 'Eviscerator',
+        count: [
+          { kind: 'option', refs: [{ modelGroupId: 'assault-sergeant', optionId: 'melee-option-eviscerator' }] },
+          { kind: 'models', modelGroupIds: ['assault-marine-w-eviscerator'] },
+        ],
+        max: 1,
+        limitModifiers: [addAt(1, 10)],
+      },
+    ],
+  },
+  {
+    datasheetId: 'bfe7-b726-9158-d5ad',
+    unit: 'Assault Squad with Jump Packs [Legends]',
+    why: 'BSData lets the eviscerator marine take a plain plasma pistol and counts the sergeant eviscerator separately from the squad cap',
+    notOffered: {
+      options: [{ modelGroupId: 'assault-marine-with-jump-pack-w-eviscerator', optionId: 'pistol-option-plasma-pistol' }],
+    },
+    sharedLimits: [
+      {
+        id: 'eviscerator',
+        name: 'Eviscerator',
+        count: [
+          {
+            kind: 'option',
+            refs: [{ modelGroupId: 'assault-sergeant-with-jump-pack', optionId: 'melee-option-eviscerator' }],
+          },
+          { kind: 'models', modelGroupIds: ['assault-marine-with-jump-pack-w-eviscerator'] },
+        ],
+        max: 1,
+        limitModifiers: [addAt(1, 10)],
+      },
+    ],
+  },
+  {
+    datasheetId: 'c09a-6504-d25f-477',
+    unit: 'Tactical Squad',
+    why: 'BSData leaves the Sergeant free to pick the same weapon in both hand slots',
+    sharedLimits: twoDifferentWeapons('tactical-marine-sergeant', 'weapon-1-', 'weapon-2-'),
+  },
+  {
+    datasheetId: '7a50-3722-8195-5877',
+    unit: 'Thunderwolf Cavalry',
+    why: 'BSData caps the plasma pistol model only at the largest squad size instead of scaling by unit size',
+    sharedLimits: [
+      {
+        id: 'plasma-pistol',
+        name: 'Plasma pistol',
+        count: [{ kind: 'models', modelGroupIds: ['thunderwolf-w-plasma-pistol'] }],
+        max: 1,
+        limitModifiers: [addAt(1, 6)],
+      },
+    ],
+  },
+  {
+    datasheetId: 'c679-f252-32b1-ebcc',
+    unit: 'Talonstrike Kill Team',
+    why: 'BSData omits the zero cap on the non-sergeant plasma pistol model below five models',
+    sharedLimits: [
+      {
+        id: 'intercessor-plasma-pistol',
+        name: 'Intercessor plasma pistol',
+        count: [{ kind: 'models', modelGroupIds: ['intercessor-w-plasma-pistol-and-jump-pack'] }],
+        max: 1,
+        limitModifiers: [setMaxBelow(0, 5), addAt(1, 10)],
+      },
+    ],
+  },
+  {
+    datasheetId: 'a077-e1c9-f8f0-d38',
+    unit: 'Fortis Kill Team',
+    why: 'BSData omits the zero cap on the grenade launcher model below five models',
+    sharedLimits: [
+      {
+        replaces: true,
+        id: 'astartes-grenade-launcher',
+        name: 'Astartes grenade launcher',
+        count: [{ kind: 'models', modelGroupIds: ['kill-team-intercessor-w-grenade-launcher'] }],
+        max: 1,
+        limitModifiers: [setMaxBelow(0, 5), addAt(1, 10)],
+      },
+    ],
+  },
+  {
+    datasheetId: '758b-bfd2-96ed-52b',
+    unit: 'Corsair Reaver Band [Legends]',
+    why: 'BSData excludes the Felarch special or heavy weapon pick from the squad cap',
+    sharedLimits: [corsairSpecialLimit('reaver', 'reaver-felarch', 'reaver-w-')],
+  },
+  {
+    datasheetId: '4146-4127-52f7-5786',
+    unit: 'Corsair Skyreaver Band [Legends]',
+    why: 'BSData excludes the Felarch special or heavy weapon pick from the squad cap',
+    sharedLimits: [corsairSpecialLimit('skyreaver', 'skyreaver-felarch', 'skyreaver-w-')],
+  },
+  {
+    datasheetId: '0744-61ce-619d-ffe1',
+    unit: 'Deathwatch Kill Team',
+    why: 'BSData scopes the shared infernus heavy bolter cap with an army condition the parser skips',
+    sharedLimits: [
+      {
+        id: 'infernus-heavy-bolter',
+        name: 'Infernus heavy bolter / Infernus heavy bolter and close combat weapon',
+        count: [
+          {
+            kind: 'option',
+            refs: [{ modelGroupId: 'watch-sergeant', optionId: 'wargear-infernus-heavy-bolter-and-close-combat-weapon' }],
+          },
+          { kind: 'models', modelGroupIds: ['veteran-w-infernus-heavy-bolter-and-ccw'] },
+        ],
+        max: 1,
+        limitModifiers: [addAt(1, 10)],
+      },
+    ],
+  },
+  {
+    datasheetId: '3832-4208-11e9-ca22',
+    unit: 'Khorne Berzerkers',
+    why: 'the Chaos Space Marines allied copy lacks the size steps carried on the World Eaters datasheet',
+    sharedLimits: [
+      {
+        replaces: true,
+        id: 'plasma-pistol',
+        name: 'Khorne Berzerker w/ Plasma pistol',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: ['berzerker-w-chainblade-and-plasma-pistol', 'berzerker-w-eviscerator-and-plasma-pistol'],
+          },
+        ],
+        max: 4,
+        limitModifiers: berzerkerSteps,
+      },
+      {
+        replaces: true,
+        id: 'khornate-eviscerator',
+        name: 'Khornate eviscerator',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: ['berzerker-w-eviscerator-and-plasma-pistol', 'berzerker-w-eviscerator-and-bolt-pistol'],
+          },
+        ],
+        max: 4,
+        limitModifiers: berzerkerSteps,
+      },
+    ],
+  },
+  {
+    datasheetId: '2078-97ce-8793-3382',
+    unit: 'Red Corsairs Raiders',
+    why: 'BSData omits the shared squad cap across single-weapon and combined-weapon loadout models',
+    sharedLimits: [
+      {
+        id: 'meltagun',
+        name: 'Meltagun',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: ['red-corsairs-raider-w-meltagun', 'red-corsairs-raider-w-power-fist-and-meltagun'],
+          },
+        ],
+        max: 1,
+        limitModifiers: [addAt(1, 10)],
+      },
+      {
+        id: 'power-fist',
+        name: 'Power fist',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: ['red-corsairs-raider-w-power-fist', 'red-corsairs-raider-w-power-fist-and-meltagun'],
+          },
+        ],
+        max: 1,
+        limitModifiers: [addAt(1, 10)],
+      },
+    ],
+  },
+  {
+    datasheetId: '5704-ffe4-4a53-8789',
+    unit: 'Gladiator Valiant',
+    why: 'BSData encodes the two carried multi-meltas and the optional third inside one 0-3 pintle group',
+    carried: [{ modelId: '5704-ffe4-4a53-8789', items: ['Multi-melta', 'Multi-melta'] }],
+    patches: [
+      { id: '9b10-aced-7aeb-ba29', op: 'bounds', max: 1 },
+      { id: '3144-17de-9e9c-18fe', op: 'bounds', min: 0, max: 1 },
+    ],
+  },
+  {
+    datasheetId: '6f81-4538-a414-251e',
+    unit: 'Jakhals',
+    why: 'BSData gates the Dishonoured and Jakhals counts on branch upgrade ids that sharedLimits cannot express',
+    sharedLimits: [
+      {
+        replaces: true,
+        id: 'dishonoured-w-skullsmasher-and-mangler-dishonoured-w-paired-',
+        name: 'Dishonoured w/ skullsmasher and mangler / Dishonoured w/ paired manglers',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: ['dishonoured-w-skullsmasher-and-mangler', 'dishonoured-w-paired-manglers'],
+          },
+        ],
+        min: 1,
+        max: 2,
+        limitModifiers: [
+          { field: 'min', op: 'set', value: 2, when: { count: { kind: 'models' }, op: 'atLeast', value: 11 } },
+          setMaxBelow(1, 11),
+        ],
+      },
+      {
+        id: 'jakhals',
+        name: 'Jakhals',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: ['jakhal', 'jakhal-w-mauler-chainblade'],
+          },
+        ],
+        max: 17,
+        limitModifiers: [setMaxBelow(8, 11)],
+      },
+    ],
   },
 ];
 
@@ -606,6 +979,60 @@ export const applyGearRenames = (
   });
 };
 
+const notOfferedKey = (entry: NotOfferedOption): string =>
+  typeof entry === 'string' ? entry : entry.modelGroupId + '/' + entry.optionId;
+
+const optionMaxKey = (entry: OptionMaxFix): string => (entry.modelGroupId ?? '*') + '/' + entry.optionId;
+
+const countSignature = (counts: readonly LimitCount[]): string => {
+  const places = new Set<string>();
+  counts.forEach((count) => {
+    if (count.kind === 'models') {
+      (count.modelGroupIds ?? []).forEach((id) => places.add('m:' + id));
+    } else if (count.kind === 'option') {
+      count.refs.forEach((r) => places.add('o:' + r.modelGroupId + '/' + r.optionId));
+    } else {
+      count.refs.forEach((r) => places.add('g:' + r.modelGroupId + '/' + r.groupId));
+    }
+  });
+  return Array.from(places).sort().join('|');
+};
+
+const checkLimitTargets = (
+  unit: Pick<Unit, 'modelGroups'>,
+  fix: GearFix,
+  limit: SharedLimit
+): void => {
+  const groups = unit.modelGroups ?? {};
+  limit.count.forEach((count) => {
+    if (count.kind === 'models') {
+      (count.modelGroupIds ?? []).forEach((id) => {
+        if (!Object.prototype.hasOwnProperty.call(groups, id)) {
+          throw new Error('gear fix: ' + fix.unit + ': sharedLimit ' + limit.id + ' names missing model group ' + id);
+        }
+      });
+    } else if (count.kind === 'option') {
+      count.refs.forEach(({ modelGroupId, optionId }) => {
+        const group = Object.prototype.hasOwnProperty.call(groups, modelGroupId) ? groups[modelGroupId] : undefined;
+        if (group === undefined || !group.availableOptions.some((o) => o.id === optionId)) {
+          throw new Error(
+            'gear fix: ' + fix.unit + ': sharedLimit ' + limit.id + ' names missing option ' + modelGroupId + '/' + optionId
+          );
+        }
+      });
+    } else {
+      count.refs.forEach(({ modelGroupId, groupId }) => {
+        const group = Object.prototype.hasOwnProperty.call(groups, modelGroupId) ? groups[modelGroupId] : undefined;
+        if (group === undefined || !(group.wargearGroups ?? []).some((g) => g.id === groupId)) {
+          throw new Error(
+            'gear fix: ' + fix.unit + ': sharedLimit ' + limit.id + ' names missing group ' + modelGroupId + '/' + groupId
+          );
+        }
+      });
+    }
+  });
+};
+
 /** Applies the fix's `notOffered` to the built unit. A cap a rule could raise can't be locked. */
 export const applyNotOffered = (
   unit: Pick<Unit, 'modelGroups' | 'weapons'>,
@@ -613,16 +1040,25 @@ export const applyNotOffered = (
   used: Set<string>
 ): void => {
   if (fix?.notOffered === undefined) return;
-  const groups = Object.values(unit.modelGroups ?? {});
-  fix.notOffered.options.forEach((optionId) => {
-    groups.forEach((group) => {
+  const groupsById = unit.modelGroups ?? {};
+  const allGroups = Object.values(groupsById);
+  fix.notOffered.options.forEach((entry) => {
+    const optionId = typeof entry === 'string' ? entry : entry.optionId;
+    const key = notOfferedKey(entry);
+    const targets =
+      typeof entry === 'string'
+        ? allGroups
+        : Object.prototype.hasOwnProperty.call(groupsById, entry.modelGroupId)
+          ? [groupsById[entry.modelGroupId]]
+          : [];
+    targets.forEach((group) => {
       const option = group.availableOptions.find((o) => o.id === optionId);
       if (option === undefined) return;
       if ((option.limitModifiers ?? []).some((m) => m.field !== 'min')) {
-        throw new Error('gear fix: ' + fix.unit + ': ' + optionId + ' has a cap a rule changes');
+        throw new Error('gear fix: ' + fix.unit + ': ' + key + ' has a cap a rule changes');
       }
       option.max = 0;
-      used.add(gearFixKey(fix, 'notOffered', optionId));
+      used.add(gearFixKey(fix, 'notOffered', key));
     });
   });
   (fix.notOffered.weapons ?? []).forEach((weaponId) => {
@@ -631,6 +1067,77 @@ export const applyNotOffered = (
     unit.weapons = kept;
     used.add(gearFixKey(fix, 'weapon', weaponId));
   });
+};
+
+/** Applies the fix's `optionMax` caps to the built unit, failing loudly on stale or conflicting rows. */
+export const applyOptionMax = (
+  unit: Pick<Unit, 'modelGroups'>,
+  fix: GearFix | undefined,
+  used: Set<string>
+): void => {
+  if (fix?.optionMax === undefined) return;
+  const groupsById = unit.modelGroups ?? {};
+  const allGroups = Object.values(groupsById);
+  fix.optionMax.forEach((entry) => {
+    const key = optionMaxKey(entry);
+    const targets =
+      entry.modelGroupId === undefined
+        ? allGroups
+        : Object.prototype.hasOwnProperty.call(groupsById, entry.modelGroupId)
+          ? [groupsById[entry.modelGroupId]]
+          : [];
+    let matched = 0;
+    targets.forEach((group) => {
+      const option = group.availableOptions.find((o) => o.id === entry.optionId);
+      if (option === undefined) return;
+      if (option.max !== undefined && option.max <= entry.max) {
+        throw new Error(
+          'gear fix: ' + fix.unit + ': optionMax ' + key + ' already has max ' + String(option.max)
+        );
+      }
+      if ((option.limitModifiers ?? []).some((m) => m.field === 'max')) {
+        throw new Error('gear fix: ' + fix.unit + ': optionMax ' + key + ' has a max modifier');
+      }
+      option.max = entry.max;
+      matched += 1;
+    });
+    if (matched === 0) {
+      throw new Error('gear fix: ' + fix.unit + ': optionMax ' + key + ' matches no option');
+    }
+    used.add(gearFixKey(fix, 'optionMax', key));
+  });
+};
+
+/** Adds or replaces hand-written `sharedLimits` after `readSharedLimits`, failing loudly when stale. */
+export const applyHandLimits = (
+  unit: Pick<Unit, 'modelGroups' | 'sharedLimits'>,
+  fix: GearFix | undefined,
+  used: Set<string>
+): void => {
+  if (fix?.sharedLimits === undefined || fix.sharedLimits.length === 0) return;
+  const list = [...(unit.sharedLimits ?? [])];
+  fix.sharedLimits.forEach((entry) => {
+    const { replaces, ...limit } = entry;
+    checkLimitTargets(unit, fix, limit);
+    if (replaces === true) {
+      const at = list.findIndex((existing) => existing.id === limit.id);
+      if (at === -1) {
+        throw new Error('gear fix: ' + fix.unit + ': sharedLimit ' + limit.id + ' replaces no parsed limit');
+      }
+      list[at] = limit;
+    } else {
+      const sig = countSignature(limit.count);
+      const conflict = list.find((existing) => existing.id === limit.id || countSignature(existing.count) === sig);
+      if (conflict !== undefined) {
+        throw new Error(
+          'gear fix: ' + fix.unit + ': sharedLimit ' + limit.id + ' conflicts with parsed limit ' + conflict.id
+        );
+      }
+      list.push(limit);
+    }
+    used.add(gearFixKey(fix, 'sharedLimit', limit.id));
+  });
+  unit.sharedLimits = list;
 };
 
 /** Every datasheet and every id of the table that the run never found, as `unit: kind id`. */
@@ -643,8 +1150,10 @@ export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<str
       ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
       ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.modelGroupId + '/' + r.optionId]),
-      ...(fix.notOffered?.options ?? []).map((id): [string, string] => ['notOffered', id]),
+      ...(fix.notOffered?.options ?? []).map((opt): [string, string] => ['notOffered', notOfferedKey(opt)]),
       ...(fix.notOffered?.weapons ?? []).map((id): [string, string] => ['weapon', id]),
+      ...(fix.optionMax ?? []).map((entry): [string, string] => ['optionMax', optionMaxKey(entry)]),
+      ...(fix.sharedLimits ?? []).map((limit): [string, string] => ['sharedLimit', limit.id]),
     ];
     return expected
       .filter(([kind, id]) => !used.has(gearFixKey(fix, kind, id)))

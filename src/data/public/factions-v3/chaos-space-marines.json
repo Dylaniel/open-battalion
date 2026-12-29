@@ -19127,7 +19127,33 @@
             ]
           }
         ],
-        "max": 4
+        "max": 4,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 15
+            }
+          }
+        ]
       },
       {
         "id": "khornate-eviscerator",
@@ -19141,7 +19167,33 @@
             ]
           }
         ],
-        "max": 4
+        "max": 4,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 20
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 15
+            }
+          }
+        ]
       }
     ]
   },
@@ -27380,6 +27432,62 @@
               "modelGroupIds": [
                 "red-corsairs-raider-w-power-fist-and-meltagun"
               ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "red-corsairs-raider-w-meltagun",
+              "red-corsairs-raider-w-power-fist-and-meltagun"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "red-corsairs-raider-w-power-fist",
+              "red-corsairs-raider-w-power-fist-and-meltagun"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
             }
           }
         ]
