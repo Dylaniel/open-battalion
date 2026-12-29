@@ -31583,7 +31583,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -32972,7 +32972,6 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Defensive Array",
           "Sustained Hits 1",
           "Twin-linked"
         ],
@@ -32988,7 +32987,6 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Defensive Array",
           "Ignores Cover",
           "Torrent",
           "Twin-linked"
@@ -38028,7 +38026,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -64896,7 +64894,7 @@
         "attacks": 1,
         "strength": 4,
         "armourPenetration": -1,
-        "damage": 1,
+        "damage": 2,
         "abilities": [
           "Anti-vehicle 2+",
           "Pistol"

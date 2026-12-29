@@ -4152,13 +4152,15 @@
       {
         "id": "heavy-bolt-pistol",
         "name": "Heavy Bolt Pistol",
-        "type": "Assault",
+        "type": "Pistol",
         "range": 18,
         "attacks": 1,
         "strength": 4,
         "armourPenetration": -1,
         "damage": 1,
-        "abilities": [],
+        "abilities": [
+          "Pistol"
+        ],
         "ballisticSkill": 2
       },
       {
@@ -5133,13 +5135,15 @@
       {
         "id": "heavy-bolt-pistol",
         "name": "Heavy Bolt Pistol",
-        "type": "Assault",
+        "type": "Pistol",
         "range": 18,
         "attacks": 1,
         "strength": 4,
         "armourPenetration": -1,
         "damage": 1,
-        "abilities": [],
+        "abilities": [
+          "Pistol"
+        ],
         "ballisticSkill": 2
       },
       {

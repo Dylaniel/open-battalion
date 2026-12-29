@@ -6590,7 +6590,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -7511,7 +7511,7 @@
         "range": 48,
         "attacks": 2,
         "strength": 9,
-        "armourPenetration": -1,
+        "armourPenetration": -2,
         "damage": 3,
         "abilities": [
           "Twin-linked"
@@ -9079,7 +9079,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -15778,12 +15778,12 @@
         "name": "Accursed weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 6,
+        "attacks": 4,
         "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "combi-bolter",
@@ -15804,12 +15804,12 @@
         "name": "Power fist",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 5,
+        "attacks": 3,
         "strength": 8,
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [],
-        "weaponSkill": 2
+        "weaponSkill": 3
       },
       {
         "id": "plasma-pistol-standard",
@@ -15854,7 +15854,7 @@
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 2
+        "ballisticSkill": 4
       },
       {
         "id": "astartes-chainsword",

@@ -4338,7 +4338,7 @@
         "type": "Melee",
         "range": "Melee",
         "attacks": 3,
-        "strength": 4,
+        "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [

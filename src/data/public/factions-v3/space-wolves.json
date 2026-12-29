@@ -8934,7 +8934,7 @@
         "range": 12,
         "attacks": 1,
         "strength": 8,
-        "armourPenetration": -2,
+        "armourPenetration": -3,
         "damage": 2,
         "abilities": [
           "Hazardous",

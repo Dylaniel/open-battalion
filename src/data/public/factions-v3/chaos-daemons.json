@@ -153,6 +153,7 @@
         "armourPenetration": -2,
         "damage": "D3",
         "abilities": [
+          "Hazardous",
           "Psychic"
         ],
         "ballisticSkill": 2
@@ -13759,7 +13760,7 @@
         "name": "Astartes chainsword",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 4,
+        "attacks": 5,
         "strength": 4,
         "armourPenetration": -1,
         "damage": 1,
@@ -21730,7 +21731,7 @@
         "id": "shotgun",
         "name": "Shotgun",
         "type": "Assault",
-        "range": 18,
+        "range": 12,
         "attacks": 2,
         "strength": 4,
         "armourPenetration": 0,
@@ -22004,14 +22005,14 @@
       {
         "id": "missile-launcher-krak",
         "name": "➤ Missile launcher - krak",
-        "type": "Assault",
+        "type": "Heavy",
         "range": 48,
         "attacks": 1,
         "strength": 9,
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Blast"
+          "Heavy"
         ],
         "ballisticSkill": 5
       },

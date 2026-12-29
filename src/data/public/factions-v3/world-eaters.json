@@ -5532,7 +5532,7 @@
         "damage": 1,
         "abilities": [
           "Blast",
-          "Rapid Fire 1"
+          "Rapid Fire 3"
         ],
         "ballisticSkill": 4
       },
@@ -7541,7 +7541,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -9338,22 +9338,21 @@
         "abilities": [
           "Blast"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "twin-lascannon",
         "name": "Twin lascannon",
-        "type": "Rapid Fire",
+        "type": "Assault",
         "range": 48,
         "attacks": 1,
         "strength": 12,
         "armourPenetration": -3,
         "damage": "D6+1",
         "abilities": [
-          "Rapid Fire 1",
           "Twin-linked"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       }
     ],
     "abilities": [
@@ -11094,7 +11093,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-INFANTRY 3+",
+          "Anti-Infantry 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],

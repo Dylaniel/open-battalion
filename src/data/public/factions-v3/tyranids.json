@@ -9707,9 +9707,7 @@
         "strength": 5,
         "armourPenetration": -1,
         "damage": 2,
-        "abilities": [
-          "Hive Defences"
-        ],
+        "abilities": [],
         "ballisticSkill": 4
       }
     ],

@@ -1403,7 +1403,7 @@
         "name": "Boltgun",
         "type": "Assault",
         "range": 24,
-        "attacks": 1,
+        "attacks": 2,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
@@ -4230,22 +4230,21 @@
       {
         "id": "plasma-cannon-standard",
         "name": "➤ Plasma cannon - standard",
-        "type": "Heavy",
+        "type": "Assault",
         "range": 36,
         "attacks": "D3",
         "strength": 7,
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Blast",
-          "Heavy"
+          "Blast"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "plasma-cannon-supercharge",
         "name": "➤ Plasma cannon - supercharge",
-        "type": "Heavy",
+        "type": "Assault",
         "range": 36,
         "attacks": "D3",
         "strength": 8,
@@ -4253,10 +4252,9 @@
         "damage": 2,
         "abilities": [
           "Blast",
-          "Hazardous",
-          "Heavy"
+          "Hazardous"
         ],
-        "ballisticSkill": 4
+        "ballisticSkill": 3
       },
       {
         "id": "cyclone-missile-launcher-frag",
@@ -6964,7 +6962,7 @@
         "id": "heavy-bolt-pistol",
         "name": "Heavy bolt pistol",
         "type": "Pistol",
-        "range": 12,
+        "range": 18,
         "attacks": 1,
         "strength": 4,
         "armourPenetration": -1,
@@ -11695,11 +11693,13 @@
         "name": "Deathwatch twin boltgun",
         "type": "Assault",
         "range": 24,
-        "attacks": 4,
+        "attacks": 2,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
-        "abilities": [],
+        "abilities": [
+          "Twin-linked"
+        ],
         "ballisticSkill": 3
       }
     ],
@@ -15557,7 +15557,7 @@
         "abilities": [
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "plasma-gun-supercharge",
@@ -15572,7 +15572,7 @@
           "Hazardous",
           "Rapid Fire 1"
         ],
-        "ballisticSkill": 3
+        "ballisticSkill": 4
       },
       {
         "id": "meltagun",

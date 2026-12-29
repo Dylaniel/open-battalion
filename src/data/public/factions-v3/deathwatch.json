@@ -2646,7 +2646,7 @@
         "id": "heavy-bolt-pistol",
         "name": "Heavy bolt pistol",
         "type": "Pistol",
-        "range": 12,
+        "range": 18,
         "attacks": 1,
         "strength": 4,
         "armourPenetration": -1,
@@ -3921,11 +3921,13 @@
         "name": "Deathwatch twin boltgun",
         "type": "Assault",
         "range": 24,
-        "attacks": 4,
+        "attacks": 2,
         "strength": 4,
         "armourPenetration": 0,
         "damage": 1,
-        "abilities": [],
+        "abilities": [
+          "Twin-linked"
+        ],
         "ballisticSkill": 3
       }
     ],
@@ -4873,7 +4875,7 @@
         "name": "Power weapon",
         "type": "Melee",
         "range": "Melee",
-        "attacks": 3,
+        "attacks": 4,
         "strength": 5,
         "armourPenetration": -2,
         "damage": 1,
