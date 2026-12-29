@@ -2579,6 +2579,15 @@ export const attachBranchGroupCaps = (
     });
     const allIds = new Set<string>();
     perBranch.forEach((m) => m.forEach((_, id) => allIds.add(id)));
+    const isOptionalEverywhere = (gid: string): boolean =>
+      perBranch.every((m) => (m.get(gid)?.min ?? 0) === 0);
+    const requiredMaxSumFor = (nextBranchIdx: number): number => {
+      let sum = 0;
+      perBranch[nextBranchIdx].forEach((b, gid) => {
+        if (!isOptionalEverywhere(gid)) sum += b.max;
+      });
+      return sum;
+    };
     allIds.forEach((id) => {
       const mg = modelGroups[id];
       if (mg === undefined) return;
@@ -2586,25 +2595,48 @@ export const attachBranchGroupCaps = (
       const hasMaxPerCount = existing.some((m) => m.field === 'max' && m.perCount !== undefined);
       const hasMinPerCount = existing.some((m) => m.field === 'min' && m.perCount !== undefined);
       // Prepend branch `set` bounds so existing per-model/per-pool modifiers inside a branch apply after.
-      // For the smallest branch's `max`, gate at `<= br.max` (not `< branches[1].min`): otherwise
-      // every member hits its small-size cap before the total can reach the next branch, locking
-      // the player out of growing the squad (e.g. Cadian Shock Troops stuck at 13 of 20 models).
+      // `whenMin` steps at `branches[k - 1].max + 1` so moving past branch `k - 1`'s max immediately
+      // activates branch `k`'s minimum (warning for a missing 2nd leader/wolf while growing between
+      // sizes, e.g. Cadian Shock Troops at 11..19 or Wolf Scouts at 7..11).
+      // For `whenMax`, optional-everywhere weapon-carrier groups stay gated at `< branches[k + 1].min`
+      // whenever required groups alone can reach `branches[k + 1].min`, keeping extra specials/vox/
+      // carbines locked until the larger branch's minimum size; required/core/leader groups use
+      // `whenMin` (`<= br.max`) so the squad can grow smoothly through intermediate sizes.
+      const optionalEverywhere = isOptionalEverywhere(id);
       const branchMods: LimitModifier[] = [];
+      let prevGateOptional = false;
       for (let k = 0; k < branches.length; k += 1) {
         const br = branches[k];
         const whenMin: LimitWhen =
           k === 0
-            ? { count: { kind: 'models' }, op: 'lessThan', value: branches[1].min }
+            ? { count: { kind: 'models' }, op: 'atMost', value: br.max }
             : k === branches.length - 1
-              ? { count: { kind: 'models' }, op: 'atLeast', value: br.min }
+              ? { count: { kind: 'models' }, op: 'atLeast', value: branches[k - 1].max + 1 }
               : {
                   all: [
-                    { count: { kind: 'models' }, op: 'atLeast', value: br.min },
-                    { count: { kind: 'models' }, op: 'lessThan', value: branches[k + 1].min },
+                    { count: { kind: 'models' }, op: 'atLeast', value: branches[k - 1].max + 1 },
+                    { count: { kind: 'models' }, op: 'atMost', value: br.max },
                   ],
                 };
-        const whenMax: LimitWhen =
-          k === 0 ? { count: { kind: 'models' }, op: 'atMost', value: br.max } : whenMin;
+        const gateOptional =
+          k < branches.length - 1 &&
+          optionalEverywhere &&
+          requiredMaxSumFor(k + 1) >= branches[k + 1].min;
+        const whenMax: LimitWhen = gateOptional
+          ? k === 0
+            ? { count: { kind: 'models' }, op: 'lessThan', value: branches[1].min }
+            : {
+                all: [
+                  {
+                    count: { kind: 'models' },
+                    op: 'atLeast',
+                    value: prevGateOptional ? br.min : branches[k - 1].max + 1,
+                  },
+                  { count: { kind: 'models' }, op: 'lessThan', value: branches[k + 1].min },
+                ],
+              }
+          : whenMin;
+        prevGateOptional = gateOptional;
         const b = perBranch[k].get(id) ?? { min: 0, max: 0 };
         if (!hasMaxPerCount && b.max < mg.maxQuantity) {
           branchMods.push({ field: 'max', op: 'set', value: b.max, when: whenMax });

@@ -138,6 +138,21 @@ const getPotentialBounds = (group: ModelGroup): { min: number; max: number } => 
 };
 
 /**
+ * Whether a ModelGroup carries a conditional modifier that raises its minimum
+ * above `group.minQuantity` (e.g. a two-size squad's 2nd Sergeant or Hunting Wolf
+ * once total models passes the smaller branch's max). Shrinking back through
+ * intermediate sizes may dip below that raised minimum (down to `group.minQuantity`)
+ * and warn until the squad returns to the smaller branch.
+ */
+export const hasSizeRaisedMin = (group: ModelGroup): boolean =>
+  (group.limitModifiers ?? []).some(
+    (m) =>
+      m.field === 'min' &&
+      m.when !== undefined &&
+      (m.op === 'set' ? m.value > group.minQuantity : m.value > 0)
+  );
+
+/**
  * A ModelGroup's limits in a given composition (task 6.9b): `minQuantity` / `maxQuantity` after
  * its modifiers (`effectiveModelBounds` in `wargearLimits.ts`), read with the wargear the unit
  * carries in that composition. Counters use these, never the raw fields. Units without modifiers
@@ -288,7 +303,10 @@ export const applyModelGroupDelta = (
   let next = current;
 
   if (wanted < current) {
-    next = Math.min(current, Math.max(wanted, Math.min(before.min, after.min)));
+    const minFloor = hasSizeRaisedMin(group)
+      ? Math.min(before.min, after.min, group.minQuantity)
+      : Math.min(before.min, after.min);
+    next = Math.min(current, Math.max(wanted, minFloor));
     // Never go below the unit minimum (e.g. a unit whose groups all allow 0).
     next = Math.max(next, current - Math.max(0, total - getUnitMinModels(unit)));
   } else if (wanted > current) {

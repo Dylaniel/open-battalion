@@ -45,12 +45,13 @@ describe('shared limits and size bounds on 21.13 real public units', () => {
     expect(total).toBe(10);
   });
 
-  it('grows Cadian Shock Troops from 10 to 20 with a warning for the 2nd sergeant, then back to 10', () => {
+  it('grows Cadian Shock Troops from 10 to 20 with warnings and gated vox, then shrinks cleanly in both orders', () => {
     const sheet = loadUnit('astra-militarum', 'Cadian Shock Troops');
     let u = createArmyUnit(sheet);
     expect(getUnitTypeWarnings(u)).toEqual([]);
     const trooper = 'shock-trooper';
     const sergeant = 'shock-trooper-sergeant';
+    const vox = 'shock-trooper-w-vox-caster';
     // At 10 models, adding a 2nd sergeant moves to 11 models (the 20-model tier), where
     // the branch-0 cap (<= 10 models) lifts so the player can build toward 20.
     const tier20 = sheet.pointTiers?.find(
@@ -60,36 +61,156 @@ describe('shared limits and size bounds on 21.13 real public units', () => {
     const at11 = applyTypeCountChange(u, sergeant, 1);
     expect(at11.composition?.[sergeant]).toBe(2);
     expect(at11.totalPoints).toBe(tier20!.points);
-    // Growing troopers 10 -> 19 works cleanly (1 sergeant + 18 troopers; branch-0 max is <= 10).
+    // Take 1 vox-caster at 10 models, then grow troopers 10 -> 19: emits a non-blocking
+    // minimum warning for the 2nd sergeant AND keeps the 2nd vox-caster locked until 20 models.
+    const voxItem = (unit: Unit) =>
+      getUnitTypeView(unit)
+        .find((v) => v.id === trooper)
+        ?.items.find((i) => i.name.toLowerCase().includes('vox-caster'));
+    const voxKey = voxItem(u)!.key;
+    let withVox = applyTypeItemChange(u, trooper, voxKey, 'add');
+    expect(withVox.composition?.[vox]).toBe(1);
+    for (let i = 0; i < 9; i += 1) {
+      withVox = applyTypeCountChange(withVox, trooper, 1);
+      const total = Object.values(withVox.composition ?? {}).reduce((a, b) => a + b, 0);
+      expect(total).toBe(11 + i);
+      const warnings = getUnitTypeWarnings(withVox);
+      expect(
+        warnings.some(
+          (w) => w.includes('Shock Trooper Sergeant') && w.includes('below its minimum of 2')
+        )
+      ).toBe(true);
+      expect(voxItem(withVox)?.canAdd).toBe(false);
+      expect(applyTypeItemChange(withVox, trooper, voxKey, 'add')).toBe(withVox);
+    }
+    expect(Object.values(withVox.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(19);
+    // Starting with 0 vox-casters and growing to 19 allows adding the 1st vox-caster, not a 2nd.
     for (let i = 0; i < 9; i += 1) {
       u = applyTypeCountChange(u, trooper, 1);
+      expect(
+        getUnitTypeWarnings(u).some(
+          (w) => w.includes('Shock Trooper Sergeant') && w.includes('below its minimum of 2')
+        )
+      ).toBe(true);
     }
     expect(Object.values(u.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(19);
-    // Reaches 20 by adding the 2nd sergeant, with no warning.
+    const oneVox19 = applyTypeItemChange(u, trooper, voxKey, 'add');
+    expect(oneVox19.composition?.[vox]).toBe(1);
+    expect(voxItem(oneVox19)?.canAdd).toBe(false);
+    // Reaches 20 by adding the 2nd sergeant, clearing warnings and unlocking the 2nd vox-caster.
     const with2 = applyTypeCountChange(u, sergeant, 1);
     expect(Object.values(with2.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(20);
     expect(with2.composition?.[sergeant]).toBe(2);
     expect(getUnitTypeWarnings(with2)).toEqual([]);
-    // At 20 models with only 1 sergeant (e.g. a saved unit or adding a 2nd vox-caster -> 20 models),
-    // the branch-1 minimum warns instead of refusing to load.
-    const oneSgt20: Unit = {
-      ...with2,
-      composition: {
-        ...with2.composition,
-        [sergeant]: 1,
-        'shock-trooper-w-vox-caster': 1,
-      },
-    };
-    expect(Object.values(oneSgt20.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(20);
-    expect(getUnitTypeWarnings(oneSgt20).some((w) => w.includes('minimum'))).toBe(true);
-    // Shrinking back to 10 works cleanly.
-    let cur = with2;
-    for (let i = 0; i < 10; i += 1) {
+    let twoVox = applyTypeItemChange(with2, trooper, voxKey, 'add');
+    twoVox = applyTypeItemChange(twoVox, trooper, voxKey, 'add');
+    expect(twoVox.composition?.[vox]).toBe(2);
+    expect(getUnitTypeWarnings(twoVox)).toEqual([]);
+    // With 2 vox-casters at 20 models, shrinking refuses until the 2nd vox-caster is removed.
+    expect(applyTypeCountChange(twoVox, trooper, -1)).toBe(twoVox);
+    expect(applyTypeCountChange(twoVox, sergeant, -1)).toBe(twoVox);
+    // Removing the 2nd vox-caster unlocks shrinking again.
+    const oneVox20 = applyTypeItemChange(twoVox, trooper, voxKey, 'remove');
+    expect(oneVox20.composition?.[vox]).toBe(1);
+    expect(applyTypeCountChange(oneVox20, trooper, -1)).not.toBe(oneVox20);
+    // Shrinking 20 -> 10 works cleanly Troopers-first with 0 warnings at 10.
+    let troopersFirst = with2;
+    for (let i = 0; i < 9; i += 1) {
+      troopersFirst = applyTypeCountChange(troopersFirst, trooper, -1);
+    }
+    expect(Object.values(troopersFirst.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(11);
+    troopersFirst = applyTypeCountChange(troopersFirst, sergeant, -1);
+    expect(Object.values(troopersFirst.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(10);
+    expect(getUnitTypeWarnings(troopersFirst)).toEqual([]);
+    // Shrinking 20 -> 10 works cleanly Sergeant-first with 0 warnings at 10.
+    let sgtFirst = applyTypeCountChange(with2, sergeant, -1);
+    expect(sgtFirst.composition?.[sergeant]).toBe(1);
+    expect(getUnitTypeWarnings(sgtFirst).some((w) => w.includes('below its minimum of 2'))).toBe(
+      true
+    );
+    for (let i = 0; i < 9; i += 1) {
+      sgtFirst = applyTypeCountChange(sgtFirst, trooper, -1);
+    }
+    expect(Object.values(sgtFirst.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(10);
+    expect(getUnitTypeWarnings(sgtFirst)).toEqual([]);
+  });
+
+  it('warns for the 2nd Hunting Wolf and gates Instigator Bolt Carbine on Wolf Scouts', () => {
+    const sheet = loadUnit('space-wolves', 'Wolf Scouts');
+    let u = createArmyUnit(sheet);
+    expect(getUnitTypeWarnings(u)).toEqual([]);
+    const scout = 'wolf-scout';
+    const wolf = 'hunting-wolf';
+    const carbineItem = (unit: Unit) =>
+      getUnitTypeView(unit)
+        .find((v) => v.id === scout)
+        ?.items.find((i) => i.name.toLowerCase().includes('instigator'));
+    // Growing Wolf Scouts 6 -> 11 emits a minimum warning for the 2nd Hunting Wolf and keeps
+    // Instigator Bolt Carbine locked (max 0) until 12 models.
+    for (let i = 0; i < 5; i += 1) {
+      u = applyTypeCountChange(u, scout, 1);
+      expect(Object.values(u.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(7 + i);
+      expect(
+        getUnitTypeWarnings(u).some(
+          (w) => w.includes('Hunting Wolf') && w.includes('below its minimum of 2')
+        )
+      ).toBe(true);
+      expect(carbineItem(u)?.canAdd ?? false).toBe(false);
+    }
+    // Adding the 2nd Hunting Wolf reaches 12 models, clears the warning, and unlocks the carbine.
+    const at12 = applyTypeCountChange(u, wolf, 1);
+    expect(Object.values(at12.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(12);
+    expect(getUnitTypeWarnings(at12)).toEqual([]);
+    expect(carbineItem(at12)?.canAdd).toBe(true);
+    // Shrinking 12 -> 6 works cleanly with 0 warnings at 6.
+    let cur = at12;
+    for (let i = 0; i < 6; i += 1) {
       const dec = getUnitTypeView(cur).find((v) => v.showsCounter && v.canDecrease);
       expect(dec).toBeDefined();
       cur = applyTypeCountChange(cur, dec!.id, -1);
     }
-    expect(Object.values(cur.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(10);
+    expect(Object.values(cur.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(6);
+    expect(getUnitTypeWarnings(cur)).toEqual([]);
+  });
+
+  it.each([
+    ['agents-of-the-imperium', 'Aquila Kill Team'],
+    ['astra-militarum', 'Cadian Shock Troops'],
+    ['astra-militarum', 'Catachan Jungle Fighters'],
+    ['astra-militarum', 'Death Korps of Krieg'],
+    ['deathwatch', 'Decimus Kill Team'],
+    ['genestealer-cults', 'Cadian Shock Troops'],
+    ['genestealer-cults', 'Catachan Jungle Fighters'],
+    ['genestealer-cults', 'Death Korps of Krieg'],
+    ['orks', 'Burna Boyz'],
+    ['orks', 'Gretchin'],
+    ['orks', 'Lootas'],
+    ['orks', 'Squighog Boyz'],
+    ['space-wolves', 'Wolf Scouts'],
+  ])('grows min -> max and shrinks max -> min cleanly by clicks on %s / %s', (slug, name) => {
+    const sheet = loadUnit(slug, name);
+    const tierTotals = (sheet.pointTiers ?? []).map((t) =>
+      Object.values(t.composition).reduce((a, b) => a + b, 0)
+    );
+    const minTotal = Math.min(...tierTotals);
+    const maxTotal = Math.max(...tierTotals);
+    let u = createArmyUnit(sheet);
+    expect(Object.values(u.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(minTotal);
+    expect(getUnitTypeWarnings(u)).toEqual([]);
+    for (let i = minTotal; i < maxTotal; i += 1) {
+      const inc = getUnitTypeView(u).find((v) => v.canIncrease);
+      expect(inc, `step ${i} -> ${i + 1} on ${slug}/${name}`).toBeDefined();
+      u = applyTypeCountChange(u, inc!.id, 1);
+    }
+    expect(Object.values(u.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(maxTotal);
+    expect(getUnitTypeWarnings(u)).toEqual([]);
+    for (let i = maxTotal; i > minTotal; i -= 1) {
+      const dec = getUnitTypeView(u).find((v) => v.canDecrease);
+      expect(dec, `step ${i} -> ${i - 1} on ${slug}/${name}`).toBeDefined();
+      u = applyTypeCountChange(u, dec!.id, -1);
+    }
+    expect(Object.values(u.composition ?? {}).reduce((a, b) => a + b, 0)).toBe(minTotal);
+    expect(getUnitTypeWarnings(u)).toEqual([]);
   });
 
   it('enforces the shared Core minimum on Deathwatch Indomitor Kill Team and Proteus Kill Team [Legends]', () => {

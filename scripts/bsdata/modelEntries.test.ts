@@ -1884,11 +1884,104 @@ describe('attachBranchGroupCaps per-branch model bounds and core-first tiers (ta
     expect(modelBoundsAt(modelGroups.sgt, { sgt: 1, trooper: 9 })).toEqual({ min: 1, max: 1 });
     expect(modelBoundsAt(modelGroups.vox, { sgt: 1, trooper: 9 })).toEqual({ min: 0, max: 1 });
     expect(modelBoundsAt(modelGroups.carbine, { sgt: 1, trooper: 9 })).toEqual({ min: 0, max: 0 });
-    // At 11 models (between 10 and 20): branch-0 max lifts so the squad can grow to 20.
-    expect(modelBoundsAt(modelGroups.trooper, { sgt: 1, trooper: 10 }).max).toBe(18);
-    expect(modelBoundsAt(modelGroups.carbine, { sgt: 1, trooper: 10 }).max).toBe(1);
-    // At 20 models: 2nd sergeant is required.
+    // At 11..19 models: branch-1 min activates immediately (warning for 2nd sergeant),
+    // required groups lift max so the squad grows smoothly, and optional-everywhere groups
+    // stay capped at branch-0's max until total reaches branches[1].min (20).
+    expect(modelBoundsAt(modelGroups.sgt, { sgt: 1, trooper: 10 })).toEqual({ min: 2, max: 2 });
+    expect(modelBoundsAt(modelGroups.trooper, { sgt: 1, trooper: 10 })).toEqual({ min: 12, max: 18 });
+    expect(modelBoundsAt(modelGroups.vox, { sgt: 1, trooper: 10 })).toEqual({ min: 0, max: 1 });
+    expect(modelBoundsAt(modelGroups.carbine, { sgt: 1, trooper: 10 })).toEqual({ min: 0, max: 0 });
+    // At 20 models: 2nd sergeant is required, and optional weapon carriers unlock.
     expect(modelBoundsAt(modelGroups.sgt, { sgt: 1, trooper: 19 })).toEqual({ min: 2, max: 2 });
+    expect(modelBoundsAt(modelGroups.vox, { sgt: 2, trooper: 18 })).toEqual({ min: 0, max: 2 });
+    expect(modelBoundsAt(modelGroups.carbine, { sgt: 2, trooper: 18 })).toEqual({ min: 0, max: 1 });
+  });
+
+  it('lifts optional-group max at br0.max + 1 when required groups alone cannot reach br1.min', () => {
+    const mk = (id: string, min: number, max: number): ModelGroup => ({
+      id,
+      name: id,
+      category: 'follower',
+      stats: { movement: 6, toughness: 3, save: '5+', wounds: 1, leadership: '7+', objectiveControl: 2 },
+      minQuantity: min,
+      maxQuantity: max,
+      availableOptions: [],
+      equippedWargear: [],
+    });
+    const modelGroups: Record<string, ModelGroup> = {
+      lead: mk('lead', 1, 2),
+      opt: mk('opt', 0, 8),
+    };
+    const m = (groupId: string, min: number, max: number): SquadNode => ({
+      kind: 'model',
+      groupId,
+      min,
+      max,
+      sourceIds: [groupId],
+    });
+    const tree: SquadTree = {
+      children: [
+        {
+          kind: 'choice',
+          id: 'size',
+          sourceIds: ['size'],
+          branches: [
+            { upgradeId: 'b5', min: 5, max: 5, children: [m('lead', 1, 1), m('opt', 0, 4)] },
+            { upgradeId: 'b10', min: 10, max: 10, children: [m('lead', 2, 2), m('opt', 0, 8)] },
+          ],
+        },
+      ],
+    };
+    attachBranchGroupCaps(tree, modelGroups);
+    // Required group `lead` has max 2 < 10, so `opt` must lift at 6 models (br0.max + 1).
+    expect(modelBoundsAt(modelGroups.opt, { lead: 1, opt: 4 })).toEqual({ min: 0, max: 4 });
+    expect(modelBoundsAt(modelGroups.opt, { lead: 2, opt: 4 })).toEqual({ min: 0, max: 8 });
+  });
+
+  it('gates 3-branch middle-branch optional groups with atLeast prev.max+1 and lessThan next.min', () => {
+    const mk = (id: string, min: number, max: number): ModelGroup => ({
+      id,
+      name: id,
+      category: 'follower',
+      stats: { movement: 6, toughness: 3, save: '5+', wounds: 1, leadership: '7+', objectiveControl: 2 },
+      minQuantity: min,
+      maxQuantity: max,
+      availableOptions: [],
+      equippedWargear: [],
+    });
+    const modelGroups: Record<string, ModelGroup> = {
+      core: mk('core', 5, 15),
+      spec: mk('spec', 0, 3),
+    };
+    const m = (groupId: string, min: number, max: number): SquadNode => ({
+      kind: 'model',
+      groupId,
+      min,
+      max,
+      sourceIds: [groupId],
+    });
+    const tree: SquadTree = {
+      children: [
+        {
+          kind: 'choice',
+          id: 'size',
+          sourceIds: ['size'],
+          branches: [
+            { upgradeId: 'b5', min: 5, max: 5, children: [m('core', 5, 5), m('spec', 0, 1)] },
+            { upgradeId: 'b10', min: 10, max: 10, children: [m('core', 10, 10), m('spec', 0, 2)] },
+            { upgradeId: 'b15', min: 15, max: 15, children: [m('core', 15, 15), m('spec', 0, 3)] },
+          ],
+        },
+      ],
+    };
+    attachBranchGroupCaps(tree, modelGroups);
+    expect(modelBoundsAt(modelGroups.spec, { core: 5 })).toEqual({ min: 0, max: 1 });
+    expect(modelBoundsAt(modelGroups.spec, { core: 6 })).toEqual({ min: 0, max: 1 });
+    expect(modelBoundsAt(modelGroups.spec, { core: 10 })).toEqual({ min: 0, max: 2 });
+    expect(modelBoundsAt(modelGroups.spec, { core: 11 })).toEqual({ min: 0, max: 2 });
+    expect(modelBoundsAt(modelGroups.spec, { core: 15 })).toEqual({ min: 0, max: 3 });
+    expect(modelBoundsAt(modelGroups.core, { core: 6 })).toEqual({ min: 10, max: 10 });
+    expect(modelBoundsAt(modelGroups.core, { core: 11 })).toEqual({ min: 15, max: 15 });
   });
 
   it('fills a required core sibling before an optional additional sibling when pricing sizes', () => {
