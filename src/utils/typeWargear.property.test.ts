@@ -2,7 +2,20 @@ import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 
-import type { Unit } from '@/types/army';
+import type { SharedLimit, Unit } from '@/types/army';
+import { findSharedBreaches } from './sharedLimits';
+import {
+  CHAMP,
+  duel,
+  onModels,
+  onOptions,
+  SPECIALS,
+  squad,
+  SUIT,
+  suits,
+  TROOPER,
+  TUBE,
+} from './testSharedUnit';
 import { findModelType, getModelTypes, isPlainMember } from './modelTypes';
 import { sanitizeWargear } from './storedArmyShape';
 import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
@@ -488,6 +501,87 @@ const oldSaveState = (sheet: Unit, random: () => number): Unit => {
   }
   return unit;
 };
+
+/**
+ * No data carries shared limits yet (task 21.11), so made-up units are walked for them: no click
+ * may take a shared maximum further over, from a fresh unit or from one saved outside a limit.
+ */
+describe('type actions over made-up units with shared limits (random walks)', () => {
+  it('never creates or worsens a shared over, and offers only clicks that change the unit', () => {
+    const atTen = { count: { kind: 'models' }, op: 'atLeast', value: 10 } as const;
+    const stepped = (limit: SharedLimit, field: 'min' | 'max', value: number): SharedLimit => ({
+      ...limit,
+      limitModifiers: [{ field, op: 'set', value, when: atTen }],
+    });
+    const sheets: Unit[] = [
+      squad([
+        stepped(onOptions('specials', 'Flamer / Melta', SPECIALS, { max: 1 }), 'max', 3),
+        onModels('tubes', 'Tube', [TUBE], { max: 2 }),
+        stepped(onModels('need', 'Tube', [TUBE], { min: 0 }), 'min', 1),
+        onOptions('rifles', 'Rifle', [`${TROOPER}:rifle`, `${TUBE}:rifle`], { max: 12 }),
+      ]),
+      duel([
+        onOptions(
+          'fists',
+          'Fist / Bomb / Flamer',
+          [`${CHAMP}:fist`, `${CHAMP}:bomb`, `${TROOPER}:flamer`],
+          {
+            max: 2,
+          }
+        ),
+      ]),
+      suits([onOptions('cannons', 'Cannon', [`${SUIT}:cannon`], { max: 5 })]),
+    ];
+    const excess = (unit: Unit): Record<string, number> => {
+      const composition = normalizeModelGroupComposition(unit, unit.composition);
+      const effective = effectiveWargear(unit, composition, unit.wargear);
+      return Object.fromEntries(
+        findSharedBreaches(unit, { composition, wargear: effective })
+          .filter((b) => b.kind === 'sharedOver')
+          .map((b) => [b.limitId, b.count - b.limit])
+      );
+    };
+    let accepted = 0;
+    let refusedByShared = 0;
+    let savedOver = 0;
+    sheets.forEach((sheet) => {
+      for (let walk = 0; walk < 60; walk += 1) {
+        const random = rng(hash(`shared|${sheet.id}|${walk}`));
+        const pick = <T>(items: T[]): T => items[Math.floor(random() * items.length)];
+        const free: Unit = { ...sheet, sharedLimits: undefined };
+        // Half the walks start as an army saved before the limit existed might.
+        let unit: Unit = { ...createArmyUnit(sheet) };
+        if (walk % 2 === 1) {
+          const loose = oldSaveState(free, random);
+          unit = { ...loose, sharedLimits: sheet.sharedLimits };
+          if (Object.keys(excess(unit)).length > 0) savedOver += 1;
+        }
+        const typeIds = getModelTypes(sheet).map((t) => t.id);
+        for (let step = 0; step < 40; step += 1) {
+          const view = getUnitTypeView(unit, pick(typeIds))[0];
+          if (view.increaseBlockedBy !== undefined || view.decreaseBlockedBy !== undefined) {
+            refusedByShared += 1;
+          }
+          const click = pick(clicksOf(unit, view));
+          const after = click.run();
+          expect(after !== unit, `${sheet.id} ${click.what} on ${view.id}`).toBe(click.flag);
+          if (after === unit) continue;
+          accepted += 1;
+          const was = excess(unit);
+          Object.entries(excess(after)).forEach(([id, over]) => {
+            expect(over, `${sheet.id} ${click.what} on ${view.id}: ${id}`).toBeLessThanOrEqual(
+              was[id] ?? 0
+            );
+          });
+          unit = after;
+        }
+      }
+    });
+    expect(accepted).toBeGreaterThan(1500);
+    expect(refusedByShared).toBeGreaterThan(50);
+    expect(savedOver).toBeGreaterThan(10);
+  }, 120_000);
+});
 
 describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)', () => {
   it('keeps every invariant of the type layer for all units of factions-v3', () => {

@@ -23,7 +23,7 @@ const sumOf = (counts: Record<string, number>): number =>
 /**
  * The reasons for every type's disabled header buttons, by type id. "+": the unit is at its most
  * models (the largest priced tier), or the type is at its most; otherwise the engine refused it
- * (a limit or a choice stands in the way). "-": the unit or the type is at its fewest; otherwise
+ * (a limit or a choice stands in the way, a shared limit by name). "-": the unit or the type is at its fewest; otherwise
  * weapon swaps still hold models (the click only removes a plain model); otherwise the engine
  * refused it. An enabled button has no entry.
  */
@@ -42,12 +42,14 @@ export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, 
       } else if (totals !== undefined && view.models >= totals.max) {
         reasons.increase = 'At the most models of this type';
       } else {
-        reasons.increase = "Can't add more with the current choices";
+        reasons.increase = view.increaseBlockedBy ?? "Can't add more with the current choices";
       }
     }
     if (!view.canDecrease) {
       if (total <= floor || (totals !== undefined && view.models <= totals.min)) {
         reasons.decrease = 'At the fewest models';
+      } else if (view.decreaseBlockedBy !== undefined) {
+        reasons.decrease = view.decreaseBlockedBy;
       } else if (
         view.items.some((i) => i.itemClass !== 'fixed' && i.itemClass !== 'default' && i.count > 0)
       ) {

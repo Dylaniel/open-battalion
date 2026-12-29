@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 
-import type { Unit } from '@/types/army';
+import type { SharedLimit, Unit } from '@/types/army';
 import { collectFindings } from './typeFindings';
 import type { Finding } from './typeFindings';
 import { getUnitGearWarnings } from './unitGear';
@@ -28,6 +28,9 @@ import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
  *   `getUnitTypeWarnings`.
  * The warning for a unit above its largest size is the type screen's own (task 21.00), so it is
  * left out of the comparison.
+ * No data carries shared limits yet (task 21.11), so each unit gets made-up ones here (a maximum
+ * over its first options, a maximum and a minimum over its first model group): their sentences
+ * are compared as the other limit warnings are.
  */
 
 const DATA = REAL_DATA_DIR;
@@ -50,8 +53,28 @@ const hash = (text: string): number => {
   return h >>> 0;
 };
 
+const madeUpShared = (sheet: Unit): SharedLimit[] => {
+  const groups = Object.values(sheet.modelGroups ?? {});
+  const refs = groups
+    .flatMap((g) => g.availableOptions.map((o) => ({ modelGroupId: g.id, optionId: o.id })))
+    .slice(0, 3);
+  const limits: SharedLimit[] = [
+    {
+      id: 'models',
+      name: 'Made-up models',
+      count: [{ kind: 'models', modelGroupIds: [groups[0].id] }],
+      min: 1,
+      max: 3,
+    },
+  ];
+  if (refs.length > 0) {
+    limits.push({ id: 'picks', name: 'Made-up picks', count: [{ kind: 'option', refs }], max: 1 });
+  }
+  return limits;
+};
+
 const OVER = /(\d+)(?: models| in the unit| chosen)?,? over its limit of (\d+)/;
-const UNDER = /(\d+) models, below its minimum of (\d+)/;
+const UNDER = /(\d+) (?:models|in the unit), below its minimum of (\d+)/;
 const MISSING = / \((\d+) more\)/;
 
 const pair = (a: number, b: number): string => `${a}/${b}`;
@@ -87,10 +110,16 @@ const findingNumbers = (
   const under: string[] = [];
   let missing = 0;
   findings.forEach((f) => {
-    if (f.kind === 'modelsOver' || f.kind === 'optionOver' || f.kind === 'unitOptionOver') {
+    if (
+      f.kind === 'modelsOver' ||
+      f.kind === 'optionOver' ||
+      f.kind === 'unitOptionOver' ||
+      f.kind === 'sharedOver'
+    ) {
       over.push(pair(f.count, f.limit));
     } else if (f.kind === 'groupOver') over.push(pair(f.total, f.limit));
-    else if (f.kind === 'modelsUnder') under.push(pair(f.count, f.limit));
+    else if (f.kind === 'modelsUnder' || f.kind === 'sharedUnder')
+      under.push(pair(f.count, f.limit));
     else if (f.kind === 'choose') missing += f.missing;
   });
   return { over: sorted(over), under: sorted(under), missing };
@@ -103,6 +132,7 @@ describe.runIf(HAS_REAL_DATA)(
       let states = 0;
       let withLimitWarnings = 0;
       let withChoose = 0;
+      let withShared = 0;
       const failures: string[] = [];
       readdirSync(DATA)
         .filter((f) => f.endsWith('.json'))
@@ -112,7 +142,7 @@ describe.runIf(HAS_REAL_DATA)(
           list.forEach((sheet, index) => {
             if (sheet.modelGroups === undefined) return;
             const random = rng(hash(`parity|${file}|${sheet.id}|${index}`));
-            const base = createArmyUnit(sheet);
+            const base = { ...createArmyUnit(sheet), sharedLimits: madeUpShared(sheet) };
             const groups = Object.values(sheet.modelGroups);
             for (let n = 0; n < STATES_PER_UNIT; n += 1) {
               const composition: Record<string, number> = {};
@@ -139,7 +169,11 @@ describe.runIf(HAS_REAL_DATA)(
                 getUnitGearWarnings(unit, normal, effectiveWargear(unit, normal, wargear))
               );
               const scopedTypeW = typeW.filter((w) => !unitGearW.has(w));
-              const found = findingNumbers(collectFindings(unit, normal, wargear));
+              const findings = collectFindings(unit, normal, wargear);
+              if (findings.some((f) => f.kind === 'sharedOver' || f.kind === 'sharedUnder')) {
+                withShared += 1;
+              }
+              const found = findingNumbers(findings);
               const old = oldNumbers(oldW);
               states += 1;
               if (old.limits > 0) withLimitWarnings += 1;
@@ -169,10 +203,11 @@ describe.runIf(HAS_REAL_DATA)(
         });
       // eslint-disable-next-line no-console
       console.log(
-        `parity states: ${states}, with limit warnings ${withLimitWarnings}, with Choose ${withChoose}`
+        `parity states: ${states}, with limit warnings ${withLimitWarnings}, with Choose ${withChoose}, with shared ${withShared}`
       );
       expect(failures.slice(0, 10)).toEqual([]);
       expect(states).toBeGreaterThan(49000);
+      expect(withShared).toBeGreaterThan(states / 4);
       // The states must really carry warnings, or the comparison proves nothing.
       // The floor was states / 4 until task 16.10: a random pick of a default option in a group
       // its defaults fill is one of those copies, not one over the limit (9,831 states, 19.8%).
