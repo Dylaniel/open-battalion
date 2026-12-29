@@ -8,6 +8,7 @@ import {
   countArmyItems,
   countCrucibleUnits,
 } from './armyCompositionWarnings';
+import { getCopyGrowthError } from './unitCopyLimits';
 
 export { CRUCIBLE_LIMIT_MESSAGE, MAX_CRUCIBLE_UNITS, countArmyItems, countCrucibleUnits };
 
@@ -116,6 +117,12 @@ export const getCrucibleLimitError = (currentArmy: Army, nextArmy: Army): string
   return nextCount > MAX_CRUCIBLE_UNITS && nextCount > currentCount ? CRUCIBLE_LIMIT_MESSAGE : null;
 };
 
+/** Error message if `nextArmy` adds a unit over its edition's limit on copies, else `null`. */
+export const getCopyLimitError = (currentArmy: Army, nextArmy: Army): string | null => {
+  const { copyLimits } = getEdition(nextArmy.edition);
+  return copyLimits === null ? null : getCopyGrowthError(currentArmy, nextArmy, copyLimits);
+};
+
 /** Error message if `nextArmy` pushes any `armyMax` item above its limit, else `null`. */
 export const getArmyItemLimitError = (currentArmy: Army, nextArmy: Army): string | null => {
   const currentUnits = getArmyUnits(currentArmy);
@@ -139,15 +146,20 @@ export const getArmyItemLimitError = (currentArmy: Army, nextArmy: Army): string
   return error;
 };
 
-/** Reason adding, duplicating or editing a unit in `nextArmy` is refused, or `null`. */
+/**
+ * Reason adding, duplicating or editing a unit in `nextArmy` is refused, or `null`. When several
+ * apply, the first wins: [Crucible], copies of a datasheet, `armyMax`, points ceiling.
+ */
 export const getArmyChangeError = (currentArmy: Army, nextArmy: Army): string | null =>
   getCrucibleLimitError(currentArmy, nextArmy) ??
+  getCopyLimitError(currentArmy, nextArmy) ??
   getArmyItemLimitError(currentArmy, nextArmy) ??
   getCeilingGrowthError(getArmyTotalPoints(currentArmy), getArmyTotalPoints(nextArmy));
 
-/** `nextArmy`, unless it breaks the [Crucible] limit, an `armyMax` limit or the points ceiling. */
+/** `nextArmy`, unless it breaks the [Crucible], copies or `armyMax` limit, or the points ceiling. */
 export const keepWithinArmyLimits = (prevArmy: Army, nextArmy: Army): Army => {
   if (getCrucibleLimitError(prevArmy, nextArmy) !== null) return prevArmy;
+  if (getCopyLimitError(prevArmy, nextArmy) !== null) return prevArmy;
   if (getArmyItemLimitError(prevArmy, nextArmy) !== null) return prevArmy;
   return keepWithinCeiling(prevArmy, nextArmy);
 };
