@@ -137,6 +137,22 @@ export interface LimitModifier {
 }
 
 /**
+ * A limit over several model groups or options together (task 21.11): the `count` entries are
+ * summed (a ref listed twice counts twice) and held between `min` and `max`, after the
+ * `limitModifiers` for those two fields. Judged by `src/utils/sharedLimits.ts`.
+ */
+export interface SharedLimit {
+  /** Unique within the unit. */
+  id: string;
+  /** Item or model names only, never rules text. */
+  name: string;
+  count: LimitCount[];
+  min?: number;
+  max?: number;
+  limitModifiers?: LimitModifier[];
+}
+
+/**
  * What a pick of a [Crucible] character does to its datasheet (task 20.20). Read only by
  * `resolveUnit` and `describePickChanges` (src/utils/resolveUnit.ts); it never decides what can
  * be picked (`limitModifiers` do that).
@@ -345,6 +361,8 @@ interface Unit {
    * holding one still loads.
    */
   inPlayOnly?: boolean;
+  /** Limits over several model groups or options together (task 21.11). */
+  sharedLimits?: SharedLimit[];
 
   // --- Task 6.4 schema: per-model-group composition ---
   modelGroups?: Record<string, ModelGroup>; // Distinct model types making up this unit, keyed by ModelGroup id

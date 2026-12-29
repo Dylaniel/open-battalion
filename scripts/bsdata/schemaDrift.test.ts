@@ -22,6 +22,7 @@ import type {
   LimitWhen,
   ModelGroup,
   PickEffect,
+  SharedLimit,
   Unit,
   UnitOption,
   UnitPointTier,
@@ -112,6 +113,7 @@ interface RefTypeMap {
   unitOption: UnitOption;
   detachmentBonus: DetachmentBonus;
   gamePhase: GamePhase;
+  sharedLimit: SharedLimit;
   diceValue: number | string;
   rollValue: number | string;
 }
@@ -198,6 +200,7 @@ const unit: Fields<TenthUnit> = {
   wargearPoints: 'optional',
   crucible: 'optional',
   inPlayOnly: 'optional',
+  sharedLimits: 'optional',
 };
 const modelGroup: Fields<ModelGroup> = {
   id: 'required',
@@ -356,9 +359,19 @@ const anyWhen: Fields<AnyWhen> = {
   any: 'required',
 };
 
+const sharedLimit: Fields<SharedLimit> = {
+  id: 'required',
+  name: 'required',
+  count: 'required',
+  min: 'optional',
+  max: 'optional',
+  limitModifiers: 'optional',
+};
+
 /** The record of every object shape, by its path under the schema's `definitions`. */
 const shapes: Record<string, Record<string, 'required' | 'optional' | 'army'>> = {
   unit,
+  sharedLimit,
   modelGroup,
   wargearOption,
   pickEffect,
@@ -420,6 +433,7 @@ const unitTypes = {
   unitWargearOptions: sArray(sRef('wargearOption')),
   crucible: sBool,
   inPlayOnly: sBool,
+  sharedLimits: sArray(sRef('sharedLimit')),
 } as const satisfies ValueMap<
   TenthUnit,
   | 'selectedOptions'
@@ -433,6 +447,15 @@ const unitTypes = {
   | 'roster'
   | 'missingDatasheet'
 >;
+
+const sharedLimitTypes = {
+  id: sString,
+  name: sString,
+  count: sArray(sRef('limitCount')),
+  min: sInt,
+  max: sInt,
+  limitModifiers: sArray(sRef('limitModifier')),
+} as const satisfies ValueMap<SharedLimit>;
 
 const modelGroupTypes = {
   id: sString,
@@ -647,6 +670,7 @@ const _verifyTypes: [
       typeof unitTypes
     >
   >,
+  AllTrue<VerifySpecs<SharedLimit, never, typeof sharedLimitTypes>>,
   AllTrue<VerifySpecs<ModelGroup, never, typeof modelGroupTypes>>,
   AllTrue<VerifySpecs<WargearOption, never, typeof wargearOptionTypes>>,
   AllTrue<VerifySpecs<PickEffect, never, typeof pickEffectTypes>>,
@@ -704,11 +728,13 @@ const _verifyTypes: [
   true,
   true,
   true,
+  true,
 ];
 expect(_verifyTypes.every(Boolean)).toBe(true);
 
 const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
   unit: unitTypes,
+  sharedLimit: sharedLimitTypes,
   modelGroup: modelGroupTypes,
   wargearOption: wargearOptionTypes,
   pickEffect: pickEffectTypes,
@@ -734,6 +760,7 @@ const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
 
 /** Named schema definitions whose internal ref name is checked directly instead of expanding inline. */
 const NAMED_REFS = new Set<string>([
+  'sharedLimit',
   'stats',
   'unitOption',
   'weapon',
