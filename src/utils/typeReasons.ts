@@ -23,9 +23,9 @@ const sumOf = (counts: Record<string, number>): number =>
 /**
  * The reasons for every type's disabled header buttons, by type id. "+": the unit is at its most
  * models (the largest priced tier), or the type is at its most; otherwise the engine refused it
- * (a limit or a choice stands in the way, a shared limit by name). "-": the unit or the type is at its fewest; otherwise
- * weapon swaps still hold models (the click only removes a plain model); otherwise the engine
- * refused it. An enabled button has no entry.
+ * (a limit or a choice stands in the way, a shared limit by name). "-": the unit or the type is at
+ * its fewest; otherwise there is no smaller legal squad (a shared limit by name). An enabled
+ * button has no entry.
  */
 export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, HeaderReasons> => {
   const result: Record<string, HeaderReasons> = {};
@@ -50,17 +50,6 @@ export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, 
         reasons.decrease = 'At the fewest models';
       } else if (view.decreaseBlockedBy !== undefined) {
         reasons.decrease = view.decreaseBlockedBy;
-      } else if (
-        view.items.some(
-          (i) =>
-            i.itemClass !== 'fixed' &&
-            i.itemClass !== 'default' &&
-            i.count > 0 &&
-            // A shared minimum can hold a swap: then "take it off" is not something to ask.
-            (i.canRemove || (unit.sharedLimits?.length ?? 0) === 0)
-        )
-      ) {
-        reasons.decrease = 'Take off a weapon swap first';
       } else {
         reasons.decrease = "Can't remove more with the current choices";
       }

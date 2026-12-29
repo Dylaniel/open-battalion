@@ -184,7 +184,7 @@ describe('unitGear engine (task 21.22)', () => {
     });
   });
 
-  it('refuses shrinking squad below held unit-level limit, allows when already over or after lowering', () => {
+  it('takes a unit-level pick off when a smaller squad no longer allows it', () => {
     const sheet = makeUnit({
       unitWargearGroups: [
         {
@@ -218,7 +218,9 @@ describe('unitGear engine (task 21.22)', () => {
       'trooper',
       -1
     );
-    expect(shrunk.composition).toEqual({ trooper: 10 });
+    // The smaller squad allows one helper, so one comes off with the model (task 21.93).
+    expect(shrunk.composition).toEqual({ trooper: 9 });
+    expect(shrunk.unitWargear).toEqual({ helper: 1 });
 
     // Lowering helper to 1 allows shrinking 10 -> 9
     const lowered = applyUnitGearChange(at10, 'helper', 'remove');

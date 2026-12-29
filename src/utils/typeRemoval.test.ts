@@ -1,0 +1,376 @@
+import { describe, expect, it } from 'vitest';
+
+import type {
+  LimitModifier,
+  ModelGroup,
+  SharedLimit,
+  Unit,
+  UnitPointTier,
+  WargearChoiceGroup,
+} from '@/types/army';
+import { findRealUnit, HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
+import { onOptions } from './testSharedUnit';
+import { lostNames } from './typeRemoval';
+import {
+  applyTypeCountChange,
+  applyTypeItemChange,
+  applyTypeWargearChange,
+  describeRemovedPicks,
+  getUnitTypeView,
+  getUnitTypeWarnings,
+} from './unitTypeWargear';
+import { calculateUnitPoints, createArmyUnit } from './unitUtils';
+
+const stats = {
+  movement: 6,
+  toughness: 4,
+  save: '3+',
+  wounds: 2,
+  leadership: '6+',
+  objectiveControl: 2,
+};
+
+const option = (id: string, name: string, groupId: string) => ({
+  id,
+  name,
+  groupId,
+  description: name,
+});
+
+const choice = (
+  id: string,
+  min: number,
+  max: number,
+  defaults: string[],
+  extra: Partial<WargearChoiceGroup> = {}
+): WargearChoiceGroup => ({ id, name: id, min, max, defaultOptionIds: defaults, ...extra });
+
+const member = (id: string, typeId: string, extra: Partial<ModelGroup>): ModelGroup => ({
+  id,
+  name: id,
+  typeId,
+  typeName: typeId,
+  category: 'follower',
+  stats,
+  minQuantity: 0,
+  maxQuantity: 20,
+  equippedWargear: [],
+  availableOptions: [],
+  ...extra,
+});
+
+const tier = (composition: Record<string, number>): UnitPointTier => ({
+  composition,
+  points: 10 * Object.values(composition).reduce((sum, n) => sum + n, 0),
+});
+
+const sheet = (
+  modelGroups: ModelGroup[],
+  sizes: Record<string, number>[],
+  extra: Partial<Unit> = {}
+): Unit => ({
+  id: 'test-squad',
+  name: 'Test Squad',
+  faction: 'Space Marines',
+  role: 'TROOPS',
+  basePoints: 10,
+  stats,
+  options: [],
+  weapons: [],
+  abilities: [],
+  modelGroups: Object.fromEntries(modelGroups.map((m) => [m.id, m])),
+  pointTiers: sizes.map(tier),
+  ...extra,
+});
+
+const unitOf = (
+  base: Unit,
+  composition: Record<string, number>,
+  wargear?: Unit['wargear']
+): Unit => ({ ...createArmyUnit(base), composition, wargear });
+
+/** While the unit has fewer than `size` models, the limit is `value`. */
+const below = (size: number, value: number): LimitModifier => ({
+  field: 'max',
+  op: 'set',
+  value,
+  when: { count: { kind: 'models' }, op: 'lessThan', value: size },
+});
+
+/** A header "-" with what it said about itself. */
+const minus = (unit: Unit, typeId: string) => {
+  let takenOff: string[] = [];
+  let withModel: string[] = [];
+  const next = applyTypeCountChange(unit, typeId, -1, (a, b) => {
+    takenOff = a;
+    withModel = b;
+  });
+  return { next, takenOff, withModel };
+};
+
+const gun = (): ModelGroup =>
+  member('trooper', 'trooper', {
+    availableOptions: ['rifle', 'flamer', 'melta'].map((id) =>
+      option(id, id[0].toUpperCase() + id.slice(1), 'gun')
+    ),
+    wargearGroups: [choice('gun', 1, 1, ['rifle'])],
+  });
+
+const plainSquad = sheet([gun()], [{ trooper: 2 }, { trooper: 10 }]);
+
+describe('which model a header "-" takes', () => {
+  it('takes the model with the most common weapon, standard or chosen', () => {
+    const mostChosen = unitOf(plainSquad, { trooper: 5 }, { trooper: { flamer: 3 } });
+    const chosen = minus(mostChosen, 'trooper');
+    expect(chosen.next.wargear).toEqual({ trooper: { flamer: 2 } });
+    expect(chosen.withModel).toEqual(['Flamer']);
+    expect(chosen.takenOff).toEqual([]);
+    const mostStandard = unitOf(plainSquad, { trooper: 5 }, { trooper: { flamer: 2 } });
+    const standard = minus(mostStandard, 'trooper');
+    expect(standard.next.wargear).toEqual({ trooper: { flamer: 2 } });
+    expect(standard.withModel).toEqual([]);
+  });
+
+  it('takes a standard weapon first on a tie, then the one later in the data', () => {
+    const even = minus(unitOf(plainSquad, { trooper: 4 }, { trooper: { flamer: 2 } }), 'trooper');
+    expect(even.next.wargear).toEqual({ trooper: { flamer: 2 } });
+    const chosen = minus(
+      unitOf(plainSquad, { trooper: 4 }, { trooper: { flamer: 2, melta: 2 } }),
+      'trooper'
+    );
+    expect(chosen.next.wargear).toEqual({ trooper: { flamer: 2, melta: 1 } });
+    expect(chosen.withModel).toEqual(['Melta']);
+  });
+
+  it('takes the limited weapon instead where the others would break a limit', () => {
+    const limited = sheet(
+      [
+        member('trooper', 'trooper', {
+          availableOptions: [option('rifle', 'Rifle', 'gun'), option('heavy', 'Heavy', 'heavy')],
+          wargearGroups: [choice('gun', 1, 1, ['rifle']), choice('heavy', 0, 1, [])],
+        }),
+      ],
+      [{ trooper: 2 }, { trooper: 10 }]
+    );
+    limited.modelGroups!.trooper.wargearGroups![1].limitModifiers = [below(10, 0)];
+    const at10 = unitOf(limited, { trooper: 10 }, { trooper: { heavy: 1 } });
+    const crossing = minus(at10, 'trooper');
+    expect(crossing.next.composition).toEqual({ trooper: 9 });
+    expect(crossing.next.wargear).toBeUndefined();
+    expect(crossing.withModel).toEqual(['Heavy']);
+  });
+
+  it('takes off as few picks as needed when no single model will do', () => {
+    // Two each of flamer and melta from 10 models, one of each below that.
+    const oneBelow10 = (optionId: string): SharedLimit => ({
+      ...onOptions(optionId, optionId, [`trooper:${optionId}`], { max: 2 }),
+      limitModifiers: [below(10, 1)],
+    });
+    const two = sheet([gun()], [{ trooper: 2 }, { trooper: 10 }], {
+      sharedLimits: [oneBelow10('flamer'), oneBelow10('melta')],
+    });
+    const at10 = unitOf(two, { trooper: 10 }, { trooper: { flamer: 2, melta: 2 } });
+    const result = minus(at10, 'trooper');
+    expect(result.next.composition).toEqual({ trooper: 9 });
+    // Nine models allow one of each. Six rifles are the most common, so a rifle model would be
+    // first; it solves nothing, and the model of one limited weapon leaves instead.
+    expect(result.next.wargear).toEqual({ trooper: { flamer: 1, melta: 1 } });
+    expect(result.withModel).toEqual(['Melta']);
+    expect(result.takenOff).toEqual(['Flamer']);
+    expect(describeRemovedPicks(result.takenOff, result.withModel)).toBe(
+      'Removed with the model: Melta. Removed, no longer possible: Flamer.'
+    );
+  });
+
+  it('takes a variant model, and names its weapon, when it is the most common', () => {
+    const variants = sheet(
+      [
+        member('plain', 'trooper', { equippedWargear: ['rifle'] }),
+        member('with-halberd', 'trooper', {
+          name: 'Trooper w/ Halberd',
+          equippedWargear: ['halberd'],
+        }),
+      ],
+      [{ plain: 3 }, { plain: 8 }]
+    );
+    const unit = unitOf(variants, { plain: 1, 'with-halberd': 5 });
+    const result = minus(unit, 'trooper');
+    expect(result.next.composition).toEqual({ plain: 1, 'with-halberd': 4 });
+    expect(result.withModel).toEqual(['halberd']);
+  });
+
+  it('is off only at the fewest models', () => {
+    const all = unitOf(plainSquad, { trooper: 2 }, { trooper: { flamer: 2 } });
+    expect(applyTypeCountChange(all, 'trooper', -1)).toBe(all);
+    const three = unitOf(plainSquad, { trooper: 3 }, { trooper: { flamer: 3 } });
+    expect(applyTypeCountChange(three, 'trooper', -1)).not.toBe(three);
+  });
+});
+
+describe('what a click names', () => {
+  it('says nothing for standard gear or the starting gear a model takes with it', () => {
+    const armed = sheet([gun()], [{ trooper: 2 }, { trooper: 10 }]);
+    armed.modelGroups!.trooper.wargearGroups![0].defaultOptionIds = [];
+    armed.modelGroups!.trooper.wargearGroups![0].startOptionIds = ['flamer'];
+    const unit = unitOf(armed, { trooper: 4 }, { trooper: { flamer: 4 } });
+    const result = minus(unit, 'trooper');
+    expect(result.next.wargear).toEqual({ trooper: { flamer: 3 } });
+    expect([result.takenOff, result.withModel]).toEqual([[], []]);
+    expect(describeRemovedPicks([], [])).toBeNull();
+  });
+
+  it('keeps the model count, the points and the picks through "-" and "+"', () => {
+    let unit = unitOf(plainSquad, { trooper: 6 }, { trooper: { flamer: 4, melta: 2 } });
+    for (let i = 0; i < 4; i += 1) {
+      const down = applyTypeCountChange(unit, 'trooper', -1);
+      expect(down.composition!.trooper).toBe(unit.composition!.trooper - 1);
+      expect(down.totalPoints).toBe(calculateUnitPoints(down, down.selectedOptions));
+      const up = applyTypeCountChange(down, 'trooper', 1);
+      expect(up.composition!.trooper).toBe(unit.composition!.trooper);
+      expect(up.wargear).toEqual(down.wargear);
+      unit = down;
+    }
+    expect(unit.composition).toEqual({ trooper: 2 });
+    // Rapid clicks at the floor change nothing.
+    for (let i = 0; i < 5; i += 1) expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
+  });
+
+  it('names a pick only when it is gone and no longer carried', () => {
+    const before = { composition: { trooper: 5 }, wargear: { trooper: { flamer: 2, melta: 1 } } };
+    const after = { composition: { trooper: 6 }, wargear: { trooper: { flamer: 2 } } };
+    // What a "+" that had to take a pick off says (the shared-limit fallback).
+    expect(lostNames(plainSquad, before, after)).toEqual(['Melta']);
+    expect(lostNames(plainSquad, before, { ...before, composition: { trooper: 6 } })).toEqual([]);
+  });
+});
+
+/** A sergeant whose weapon pick closes the squad's, and a squad with a capped pick. */
+const led = (extra: Partial<Unit> = {}): Unit => {
+  const withSword: LimitModifier = {
+    field: 'max',
+    op: 'set',
+    value: 0,
+    when: {
+      count: { kind: 'option', refs: [{ modelGroupId: 'sergeant', optionId: 'sword' }] },
+      op: 'atLeast',
+      value: 1,
+    },
+  };
+  const sergeant = member('sergeant', 'sergeant', {
+    minQuantity: 1,
+    maxQuantity: 1,
+    availableOptions: [option('knife', 'Knife', 'arm'), option('sword', 'Sword', 'arm')],
+    wargearGroups: [choice('arm', 1, 1, ['knife'])],
+  });
+  // The squad's flamer is closed by the sergeant's sword.
+  const troopers = gun();
+  troopers.availableOptions[1].limitModifiers = [withSword];
+  return sheet(
+    [sergeant, troopers],
+    [
+      { sergeant: 1, trooper: 4 },
+      { sergeant: 1, trooper: 9 },
+    ],
+    extra
+  );
+};
+
+describe('a pick on a one-model type', () => {
+  it('takes off what it closes in another model group and names it, not the choice it replaces', () => {
+    const unit = unitOf(led(), { sergeant: 1, trooper: 4 }, { trooper: { flamer: 1, melta: 1 } });
+    let names: string[] = [];
+    const next = applyTypeWargearChange(unit, 'sergeant', 'sword', 'select', (a) => (names = a));
+    expect(next.wargear).toEqual({ sergeant: { sword: 1 }, trooper: { melta: 1 } });
+    expect(names).toEqual(['Flamer']);
+    expect(getUnitTypeWarnings(next)).toEqual([]);
+  });
+
+  it('leaves a pick that was over before the click, also when an unrelated one changes', () => {
+    const over = unitOf(
+      led(),
+      { sergeant: 1, trooper: 4 },
+      { sergeant: { sword: 1 }, trooper: { flamer: 1 } }
+    );
+    let told = false;
+    const changed = applyTypeItemChange(over, 'trooper', 'melta', 'add', () => (told = true));
+    expect(changed.wargear!.trooper).toEqual({ flamer: 1, melta: 1 });
+    const smaller = minus(unitOf(led(), { sergeant: 1, trooper: 5 }, over.wargear), 'trooper');
+    expect(smaller.next.wargear).toEqual(over.wargear);
+    expect(told).toBe(false);
+  });
+
+  it('takes off and names a unit-level pick it closes', () => {
+    const unit = led({
+      unitWargearGroups: [choice('banner', 0, 1, [])],
+      unitWargearOptions: [
+        {
+          ...option('banner', 'Banner', 'banner'),
+          limitModifiers: [
+            {
+              field: 'max',
+              op: 'set',
+              value: 0,
+              when: {
+                count: { kind: 'option', refs: [{ modelGroupId: 'sergeant', optionId: 'sword' }] },
+                op: 'atLeast',
+                value: 1,
+              },
+            },
+          ],
+        },
+      ],
+    });
+    const held: Unit = {
+      ...unitOf(unit, { sergeant: 1, trooper: 4 }),
+      unitWargear: { banner: 1 },
+    };
+    let names: string[] = [];
+    const next = applyTypeWargearChange(held, 'sergeant', 'sword', 'select', (a) => (names = a));
+    expect(next.unitWargear).toBeUndefined();
+    expect(names).toEqual(['Banner']);
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('the two click-test squads (task 21.93)', () => {
+  const full = (slug: string, id: string, typeId: string): Unit => {
+    let unit = createArmyUnit(findRealUnit(loadRealFactionSync(slug), id));
+    for (let i = 0; i < 20; i += 1) unit = applyTypeCountChange(unit, typeId, 1);
+    return unit;
+  };
+  const addAll = (start: Unit, typeId: string, itemKey: string): Unit => {
+    let unit = start;
+    for (let i = 0; i < 20; i += 1) unit = applyTypeItemChange(unit, typeId, itemKey, 'add');
+    return unit;
+  };
+  const count = (unit: Unit, typeId: string, itemKey: string): number =>
+    getUnitTypeView(unit, typeId)[0].items.find((i) => i.key === itemKey)!.count;
+
+  it('Heavy Intercessors: a Heavy Bolter goes at the line, the common rifle above it', () => {
+    const type = 'heavy-intercessors';
+    const unit = addAll(
+      full('space-marines', 'heavy-intercessor-squad', type),
+      type,
+      'heavy bolter'
+    );
+    expect(count(unit, type, 'heavy bolter')).toBe(2);
+    const first = minus(unit, type);
+    expect(count(first.next, type, 'heavy bolter')).toBe(1);
+    expect(first.withModel).toEqual(['Heavy Bolter']);
+    const second = minus(first.next, type);
+    expect(count(second.next, type, 'heavy bolter')).toBe(1);
+    expect(second.withModel).toEqual([]);
+  });
+
+  it('Celestian Sacresants: "-" works with every model on halberds', () => {
+    const type = 'celestian-sacresant';
+    const unit = addAll(
+      full('adepta-sororitas', 'celestian-sacresants', type),
+      type,
+      'anointed halberd'
+    );
+    const models = count(unit, type, 'anointed halberd');
+    const result = minus(unit, type);
+    expect(count(result.next, type, 'anointed halberd')).toBe(models - 1);
+    expect(result.withModel).toEqual(['Anointed Halberd']);
+  });
+});

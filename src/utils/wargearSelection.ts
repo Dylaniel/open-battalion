@@ -29,7 +29,7 @@
  * - **A click clears what it closes** (task 21.24): where a click lowers a group or option cap of
  *   its ModelGroup, stored picks are taken off down to it (`trimToLoweredCaps`); an "add" or
  *   "select" never takes the option it was for. Not for a [Crucible] character
- *   (`dropImpossiblePicks` takes its picks off and names them).
+ *   (`dropImpossiblePicks` takes its picks off). The type layer names what went (`lostNames`).
  * - **Starting picks** (`startOptionIds`) are stored picks a new model is given, not defaults
  *   (`startingWargear`, `shiftStartPicks`).
  * - **Effective state** = derived defaults + stored picks, only for ModelGroups that currently
@@ -80,7 +80,7 @@ const optionsOf = (modelGroup: ModelGroup, group: WargearChoiceGroup): WargearOp
   modelGroup.availableOptions.filter((option) => option.groupId === group.id);
 
 /** Choice groups ordered topologically: top-level (`parentOptionId === undefined`) first, then children by depth. */
-const orderedGroups = (modelGroup: ModelGroup): WargearChoiceGroup[] => {
+export const orderedGroups = (modelGroup: ModelGroup): WargearChoiceGroup[] => {
   const groups = modelGroup.wargearGroups ?? [];
   if (!groups.some((g) => g.parentOptionId !== undefined)) return groups;
   const optToGroup = new Map<string, string>();

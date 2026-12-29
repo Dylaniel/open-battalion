@@ -298,6 +298,25 @@ const anyWorse = (before: Map<string, number>, after: Map<string, number>): bool
 export const introducesViolation = (before: Finding[], after: Finding[]): boolean =>
   anyWorse(excessByKey(before, false), excessByKey(after, false));
 
+/**
+ * How far `after` is past its limits beyond where `before` already was, summed over the findings
+ * `counts` accepts. Something missing and an unpicked choice are not counted: 0 means the click
+ * made no new or larger excess.
+ */
+export const excessAdded = (
+  before: Finding[],
+  after: Finding[],
+  counts: (f: Finding) => boolean = () => true
+): number => {
+  const was = excessByKey(before, false);
+  return after.reduce((sum, f) => {
+    if (isMissing(f) || f.kind === 'choose' || f.kind === 'unitGearChoose' || !counts(f)) {
+      return sum;
+    }
+    return sum + Math.max(0, excessOf(f) - (was.get(keyOf(f)) ?? 0));
+  }, 0);
+};
+
 /** The first shared limit `after` breaks that `before` did not break as far, if any. */
 export const grownSharedBreach = (
   before: Finding[],

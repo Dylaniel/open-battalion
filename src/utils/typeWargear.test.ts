@@ -175,11 +175,14 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad by type', { timeout: 30_
     expect(itemOf(two, VET, 'combi weapon').canAdd).toBe(true);
   });
 
-  it('at 10 models the header "-" is refused with two special weapons, and allowed with one', () => {
+  it('at 10 models the header "-" takes a special weapon model, or a plain one with one special', () => {
     const one = add(squadAt(10), VET, HEAVY);
     const two = add(one, VET, PYRE);
-    expect(typeOf(two, VET).canDecrease).toBe(false);
-    expect(applyTypeCountChange(two, VET, -1)).toBe(two);
+    expect(typeOf(two, VET).canDecrease).toBe(true);
+    // Nine models allow one special weapon: a model holding one goes, the last in the data first.
+    const down = applyTypeCountChange(two, VET, -1);
+    expect(typeOf(down, VET).models).toBe(8);
+    expect(itemOf(down, VET, HEAVY).count + itemOf(down, VET, PYRE).count).toBe(1);
     expect(typeOf(one, VET).canDecrease).toBe(true);
     const nine = applyTypeCountChange(one, VET, -1);
     expect(typeOf(nine, VET).models).toBe(8);
@@ -695,8 +698,10 @@ describe('perModels through the type layer', { timeout: 30_000 }, () => {
     unit = add(unit, 'trooper', 'melta');
     expect(unit.wargear).toEqual({ trooper: { flamer: 1, melta: 1 } });
     expect(add(unit, 'trooper', 'flamer')).toBe(unit);
-    // At 10 models with 2 picks, the header "-" would put the group over its cap: refused.
-    expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
+    // At 10 models with 2 picks, the header "-" takes a model that holds one: at 9 one is allowed.
+    const down = applyTypeCountChange(unit, 'trooper', -1);
+    expect(typeOf(down, 'trooper').models).toBe(9);
+    expect(down.wargear).toEqual({ trooper: { flamer: 1 } });
     const less = remove(unit, 'trooper', 'melta');
     expect(applyTypeCountChange(less, 'trooper', -1)).not.toBe(less);
   });
@@ -1985,7 +1990,8 @@ describe('starting picks through the header counter', () => {
     expect(bare.wargear).toBeUndefined();
     expect(applyTypeCountChange(bare, 'gunner', -1).wargear).toBeUndefined();
     const one = remove(unit, 'gunner', 'gun');
-    expect(applyTypeCountChange(one, 'gunner', -1).wargear).toEqual({ gunner: { gun: 1 } });
+    // One model has the gun and one does not: on a tie the standard weapon's model goes first.
+    expect(applyTypeCountChange(one, 'gunner', -1).wargear).toBeUndefined();
   });
 });
 
@@ -2427,10 +2433,19 @@ describe('shrinking across a size-raised model-group minimum (task 21.13)', () =
     expect(getUnitTypeWarnings(minusLeader).some((w) => w.includes('below its minimum of 2'))).toBe(
       true
     );
-    // With 2 vox carriers at 20 models, shrinking refuses because vox would hit modelsOver (2 > 1).
+    // With 2 vox carriers at 20 models, 19 allow one: "-" takes a vox model, not a plain one.
     const twoVox: Unit = { ...unit, composition: { leader: 2, trooper: 16, vox: 2 } };
-    expect(applyTypeCountChange(twoVox, 'trooper', -1)).toBe(twoVox);
-    expect(applyTypeCountChange(twoVox, 'leader', -1)).toBe(twoVox);
+    expect(applyTypeCountChange(twoVox, 'trooper', -1).composition).toEqual({
+      leader: 2,
+      trooper: 16,
+      vox: 1,
+    });
+    // A leader cannot solve it alone, so one vox model goes back to being a plain one too.
+    expect(applyTypeCountChange(twoVox, 'leader', -1).composition).toEqual({
+      leader: 1,
+      trooper: 17,
+      vox: 1,
+    });
   });
 
   it('never ignores sharedUnder when shrinking', () => {

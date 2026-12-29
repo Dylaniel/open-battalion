@@ -106,10 +106,13 @@ describe('shared limits and size bounds on 21.13 real public units', () => {
     twoVox = applyTypeItemChange(twoVox, trooper, voxKey, 'add');
     expect(twoVox.composition?.[vox]).toBe(2);
     expect(getUnitTypeWarnings(twoVox)).toEqual([]);
-    // With 2 vox-casters at 20 models, shrinking refuses until the 2nd vox-caster is removed.
-    expect(applyTypeCountChange(twoVox, trooper, -1)).toBe(twoVox);
-    expect(applyTypeCountChange(twoVox, sergeant, -1)).toBe(twoVox);
-    // Removing the 2nd vox-caster unlocks shrinking again.
+    // With 2 vox-casters at 20 models, 19 allow one: a "-" takes a vox-caster model, or, for the
+    // sergeant, puts one back to being a plain trooper (task 21.93).
+    expect(applyTypeCountChange(twoVox, trooper, -1).composition?.[vox]).toBe(1);
+    const lessSergeant = applyTypeCountChange(twoVox, sergeant, -1);
+    expect(lessSergeant.composition?.[sergeant]).toBe(1);
+    expect(lessSergeant.composition?.[vox]).toBe(1);
+    // Removing the 2nd vox-caster first works too.
     const oneVox20 = applyTypeItemChange(twoVox, trooper, voxKey, 'remove');
     expect(oneVox20.composition?.[vox]).toBe(1);
     expect(applyTypeCountChange(oneVox20, trooper, -1)).not.toBe(oneVox20);

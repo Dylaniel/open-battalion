@@ -44,13 +44,14 @@ The screen works by model type; the per-group modules underneath judge every lim
 | File | Owns |
 |---|---|
 | `wargearLimits.ts` | Effective limits from a datasheet's `limitModifiers` and the unit's state (`effectiveModelBounds`, `effectiveGroupBounds`, `effectiveOptionLimits`, `effectiveUnitGroupBounds`, `effectiveUnitOptionLimits`). The parser imports it too: keep its imports type-only, and run `repro-check.mjs` (`data-audit`) after changing what it computes, because the point tiers rest on it |
-| `wargearSelection.ts` | The per-group engine: stored picks, derived defaults (which give way to a lowered cap), starting picks (`startingWargear`), `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` (every click takes off the picks over a cap it lowered), warnings, and `dropImpossiblePicks` ([Crucible]: the same after any click, naming what went) |
-| `sharedLimits.ts` | Limits over several model groups or options together (`Unit.sharedLimits`): counts, breaches, warning text. Read by both engines. The header's way out of a dead end is `countByAnyModel` (`typeWargear.ts`; `sharedLimits.reach.test.ts`; its cost, `sharedLimits.cost.test.ts`), only for a type with header buttons |
+| `wargearSelection.ts` | The per-group engine: stored picks, derived defaults (which give way to a lowered cap), starting picks (`startingWargear`), `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` (every click takes off the picks over a cap it lowered), warnings, and `dropImpossiblePicks` ([Crucible] only: picks over a lowered cap, and every pick whose cap is 0) |
+| `sharedLimits.ts` | Limits over several model groups or options together (`Unit.sharedLimits`): counts, breaches, warning text. Read by both engines. The header "+"'s way out of a dead end is `countByAnyModel` (`typeWargear.ts`; `sharedLimits.reach.test.ts`; its cost, `sharedLimits.cost.test.ts`), only for a type with header buttons |
 | `unitGear.ts` | The unit-level gear and keyword choice engine (task 21.22): `effectiveUnitWargear`, `stripRedundantUnitDefaults`, `changeUnitWargear`, `buildUnitGearView`, `collectUnitGearFindings`, `formatUnitGearWarning`, `getUnitGearWarnings`. Never imports `unitUtils.ts` |
 | `modelTypes.ts` | Which model groups are one model type, its kind and its base member |
 | `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what breaks a limit (model, per-group wargear, and unit-level gear), a required model that is missing included |
-| `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` |
-| `unitTypeWargear.ts` | The same over an army unit, plus unit-level gear (`getUnitGearView`, `applyUnitGearChange`). The screen calls this one |
+| `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` ("-": `removeTypeModel`) |
+| `typeRemoval.ts` | What a click takes away: which model leaves on a "-", which picks come off with a lowered limit, and the names to show (sweep: `typeRemoval.sweep.test.ts`) |
+| `unitTypeWargear.ts` | The same over an army unit, plus unit-level gear (`getUnitGearView`, `applyUnitGearChange`) and the line for what a click took away (`describeRemovedPicks`). The screen calls this one |
 | `typeWarnings.ts`, `typeLabels.ts`, `typeReasons.ts` | The screen's warnings, type names and disabled-button reasons |
 | `unitWargear.ts`, `unitWarnings.ts` | The older per-group screen modules. No screen calls them; tests check the type layer against them |
 
@@ -132,4 +133,4 @@ The rules files hold the storage, import and points invariants. Also:
 - Test at the boundaries: minimum size, tier round-up, non-finite and negative points, unreadable stored text, oversize or hostile import.
 - Use `FakeStorage` (set `quota` or `failSet` to refuse writes), never the real `localStorage`.
 - For real units use `testRealData.ts`: `HAS_REAL_DATA` reads the tracked `src/data/public/` dataset (always present on a public clone); gate only tests that need `raw-data/` or verbatim prose on `HAS_PRIVATE_DATA`. Give a test over every unit its own timeout: 5 seconds is too short on a loaded machine.
-- `typeWargear.property.test.ts` walks every real unit and takes about 30 seconds.
+- `typeWargear.property.test.ts` and `typeRemoval.sweep.test.ts` walk every real unit and take about 30 seconds each (`SWEEP=full` adds states to the sweep and prints its numbers).

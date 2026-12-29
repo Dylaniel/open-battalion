@@ -280,7 +280,7 @@ describe('a click never creates or worsens a shared over', () => {
     );
   });
 
-  it('refuses a header "-" that lowers a cap below what is held', () => {
+  it('takes a limited model on a "-" that lowers a cap below what is held', () => {
     const limit = specials(1);
     limit.limitModifiers = [
       {
@@ -291,10 +291,10 @@ describe('a click never creates or worsens a shared over', () => {
       },
     ];
     const two = squadAt(squad([limit]), 9, { [TROOPER]: { flamer: 2 } });
-    expect(applyTypeCountChange(two, 'trooper', -1)).toBe(two);
-    expect(headerReason(two, 'trooper').decrease).toBe(
-      'Would put Flamer / Melta over its limit of 1'
-    );
+    const down = applyTypeCountChange(two, 'trooper', -1);
+    expect(down.composition![TROOPER]).toBe(8);
+    expect(down.wargear).toEqual({ [TROOPER]: { flamer: 1 } });
+    expect(headerReason(two, 'trooper').decrease).toBeUndefined();
     const one = squadAt(squad([limit]), 9, { [TROOPER]: { flamer: 1 } });
     expect(applyTypeCountChange(one, 'trooper', -1).composition![TROOPER]).toBe(8);
   });
