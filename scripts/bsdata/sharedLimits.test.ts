@@ -188,11 +188,13 @@ describe('readSharedLimits', () => {
       'leader',
       'Leader',
       groups(
-        group('pick', 'Arm', links(link('l1', 'Sword', 'sword'), link('l2', 'Axe', 'axe', cons(max('same', 1))))),
-        group('other', 'Off hand', links(link('l3', 'Gun', 'gun'), link('l4', 'Maul', 'maul', cons(max('same', 1)))))
+        group('pick', 'Arm', links(link('l1', 'Sword', 'sword'), link('l2', 'Axe', 'axe'))),
+        group('other', 'Off hand', links(link('l3', 'Gun', 'gun'), link('l4', 'Maul', 'maul')))
       )
     )}</selectionEntries>`;
-    const weapons = ['sword', 'axe', 'gun', 'maul'].map((id) => weapon(id, id)).join('');
+    const weapons = ['sword', 'axe', 'gun', 'maul']
+      .map((id) => weapon(id, id, id === 'axe' || id === 'maul' ? cons(max('same', 1)) : ''))
+      .join('');
     expect(run(body, weapons, [{ id: 'leader', node: 'leader', max: 9 }]).limits.map(places)).toEqual([]);
   });
 
