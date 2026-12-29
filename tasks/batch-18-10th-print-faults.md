@@ -102,7 +102,7 @@ Done 2026-12-28 (21.21 to 21.24, in the archive); this section's list at commit 
 
 ## 21.40 Missing units: Titans and Unaligned Forces
 
-- [ ] **21.40 Missing units: Titans and Unaligned Forces** *(Standard tier: parser; review + data QA)*. Done when: The four Titans and the Legends fortifications and creatures are in the factions that may take them.
+- [ ] **21.40 Missing units: Titans and Unaligned Forces** *(Standard tier: parser; review + data QA)*. Done when: The four Titans and the Legends fortifications and creatures are in the factions that may take them. Design, split into 21.41 and 21.42: [`taskImplDesign/21.40-missing-units.md`](taskImplDesign/21.40-missing-units.md).
 
 - **The audit's list is A-13:** what print has and no file of ours holds.
 - **Titans and Unaligned Forces are in no 10th file** *(2026-12-22)*: four Titan names from `Library - Titans`, and 23 entries of `Unaligned Forces` (mostly Legends fortifications). Many factions import both. 18.00 left them out: it gave Chaos Daemons and both Knights factions their own units only.
