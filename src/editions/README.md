@@ -1,6 +1,6 @@
 # `src/editions/`
 
-What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition)` gives an `EditionDefinition`: factions, sub-factions, detachments, chapter overlays, the faction file importer, generic units, the army total, the limits on copies of a datasheet (`copyLimits`) and the composition warnings. 10th is complete; 11th is empty and not selectable until its data exists. Every army names its edition (`Army.edition`) and everything about it is read from that definition. `selectable` is the one switch: import refuses an edition that is not selectable, and accepts it as soon as it is. A stored army loads as its own edition either way.
+What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition)` gives an `EditionDefinition`: factions, sub-factions, detachments, chapter overlays, the faction file importer, generic units, the army total, the limits on copies of a datasheet (`copyLimits`), the Warlord and exclusion rules (`armyRules`) and the composition warnings. 10th is complete; 11th is empty and not selectable until its data exists. Every army names its edition (`Army.edition`) and everything about it is read from that definition. `selectable` is the one switch: import refuses an edition that is not selectable, and accepts it as soon as it is. A stored army loads as its own edition either way.
 
 ## Files
 
@@ -11,11 +11,12 @@ What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition
 | `tenth.ts` | The 10th definition, including the faction file importer and `getGenericUnits` (which excludes `src/data/units.json` when `NODE_ENV === 'production'`). Its tables are the `src/data/` objects themselves, not copies |
 | `tenthCopyLimits.ts` | 10th's `copyLimits`: the numbers, the names that count as one datasheet (each a print or same-character pair) and the datasheets a Warlord makes Battleline (`warlordBattleline`). A module of its own so the composition warnings can read it without a cycle |
 | `tenthUniqueDatasheets.ts` | Names of the datasheets an army may hold once. Its test compares them with BSData; after a data update that adds or renames a character, update this list |
-| `eleventh.ts` | The empty 11th definition (`copyLimits` null: no copy is refused). It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
+| `tenthWarlordRules.ts` | 10th's `armyRules`: units that must or can't be Warlord (some only in one faction) and units that exclude others. Made by hand from print (some faction bars from BSData only); its test checks the names against the data and BSData. A module of its own, like `tenthCopyLimits.ts` |
+| `eleventh.ts` | The empty 11th definition (`copyLimits` and `armyRules` null: nothing is refused or marked). It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
 | `chapterOverlays.ts` | `ChapterOverlay` and `parseChapterOverlays`, which narrows an overlay JSON file |
 | `armyPoints.ts` | `sumArmyUnitPoints`, the army total both editions use |
 
-Who reads the definitions: `utils/subFactions.ts`, `utils/chapterRoster.ts` and `utils/rosterLoader.ts` take the edition as a required argument; `utils/armyLimits.ts` (`getArmyTotalPoints`), `ArmyDetailTab` (warnings), `FactionSelects` (faction list) and `utils/armyIO.ts` (import checks) use the army's or the file's; `utils/editionView.ts` (the Armies tab's toggle) reads the labels and `selectable`; `ArmyCard`, `ArmyHeaderCard` and `EditArmyModal` show a label; `hooks/factionUnitsDecision.ts` takes the generic units.
+Who reads the definitions: `utils/subFactions.ts`, `utils/chapterRoster.ts` and `utils/rosterLoader.ts` take the edition as a required argument; `utils/armyLimits.ts` (`getArmyTotalPoints`, the copy and exclusion limits), `utils/armyActions.ts` (`armyRules`), `ArmyDetailTab` (warnings), `FactionSelects` (faction list) and `utils/armyIO.ts` (import checks) use the army's or the file's; `utils/editionView.ts` (the Armies tab's toggle) reads the labels and `selectable`; `ArmyCard`, `ArmyHeaderCard` and `EditArmyModal` show a label; `hooks/factionUnitsDecision.ts` takes the generic units.
 
 Stored chapters of an edition with no factions yet: see `isStoredChapter` in `.claude/rules/persistence.md`.
 
@@ -23,8 +24,8 @@ Stored chapters of an edition with no factions yet: see `isStoredChapter` in `.c
 
 No cycles, so imports go one way:
 
-- A definition may import `src/data/*`, `utils/unitUtils.ts`, `utils/armyDefinitions.ts` and `utils/armyCompositionWarnings.ts`. None of those may import the registry. `armyCompositionWarnings.ts` imports `tenthCopyLimits.ts`, which imports only types and names.
-- `utils/subFactions.ts`, `chapterRoster.ts`, `rosterLoader.ts`, `armyLimits.ts`, `armyIO.ts`, `storedArmyShape.ts` and `editionView.ts` import the registry, so nothing in this folder may import them.
+- A definition may import `src/data/*`, `utils/unitUtils.ts`, `utils/armyDefinitions.ts` and `utils/armyCompositionWarnings.ts`. None of those may import the registry. `armyCompositionWarnings.ts` imports `tenthCopyLimits.ts` and `tenthWarlordRules.ts`, which import only types and names.
+- `utils/subFactions.ts`, `chapterRoster.ts`, `rosterLoader.ts`, `armyLimits.ts`, `armyActions.ts`, `armyIO.ts`, `storedArmyShape.ts` and `editionView.ts` import the registry, so nothing in this folder may import them.
 
 ## Adding an edition
 

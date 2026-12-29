@@ -22,7 +22,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
     NewArmyModal             create form, inline in the list; contains ImportArmyPanel
     EditArmyModal            overlay; opened from a list card or from ArmyHeaderCard
     ArmyDetailTab            one army; unit add, delete, duplicate, warlord; the 4,000-point ceiling
-      ArmyTopBar, ArmyHeaderCard (ExportArmyControl, DownloadArmyButton), WarlordWarningBanner, CeilingAlert
+      ArmyTopBar, ArmyHeaderCard (ExportArmyControl, DownloadArmyButton), WarlordWarningBanner, CeilingAlert, ArmyNotice
       CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
       UnitDetailTab          one unit; draws `resolveUnit(unit)`, its clicks change the stored unit
         MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
@@ -71,7 +71,8 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 
 ## Patterns to reuse
 
-- **Inline errors:** `role="alert"` text under the form. A change refused by the points ceiling or the [Crucible], copies-of-a-datasheet or `armyMax` limits uses `CeilingAlert`, with `getCeilingGrowthError` / `getArmyChangeError` (`armyLimits.ts`).
+- **Inline errors:** `role="alert"` text under the form. A change refused by the points ceiling or the [Crucible], the copies-of-a-datasheet or `armyMax` limits, units that can't be together or a Warlord rule uses `CeilingAlert`; add, Duplicate, Make Warlord and delete get the line from `utils/armyActions.ts`, a unit change from `getArmyChangeError` (`armyLimits.ts`).
+- **What a change did besides what was asked** (the Warlord mark moved): `ArmyNotice`, a `status` region that stays mounted and sticks below the top bar.
 - **Advisories** never block: `WarlordWarningBanner` (`role="status"`), the unit screen's warnings, and the amber badge on `ArmyUnitRow`, which lists the same `getUnitTypeWarnings`.
 - **⋮ menu** (`ArmyUnitRow`, content in `UnitMenu`): the button, the closing overlay and the menu box all call `e.stopPropagation()`, or the row opens. The open id lives in `ArmyDetailTab`, so only one menu is open. `UnitMenu` is mounted only while open, so its delete question resets on close; the question takes the menu's place, and Cancel closes the menu.
 - **Delete asks first** (owner decision 2026-12-23): an army always (`ArmyCard`), a unit only when `isUnitChanged` (`utils/unitChanges.ts`), Clear All and a backup's Delete always. Every delete question uses `ConfirmDialog`, always in the centre of the screen (heading, line and buttons centred; "DELETE" stacked above a slightly larger "CANCEL"; the owner made "DELETE" smaller and kept it off the bottom on purpose, so it is harder to press by accident); mount it only while asking. It guards against a double tap itself (clicks in its first 500 ms are ignored), so no caller has to.
