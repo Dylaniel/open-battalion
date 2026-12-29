@@ -9,6 +9,7 @@ import { Army, ArmyEdition } from '../types/army';
 import ArmyDetailTab from './ArmyDetailTab';
 import EditArmyModal from './EditArmyModal';
 import { applyArmyEdit } from '../utils/armyForm';
+import { inListOrder } from '../utils/armyDefinitions';
 import { withNewArmyId } from '../utils/armyId';
 import { describeFullList, MAX_ARMIES } from '../utils/armyLimits';
 import {
@@ -165,27 +166,25 @@ export default function OpenForgeTab({
       )}
 
       <div>
-        {armiesOfEdition(armies, edition)
-          .reverse()
-          .map((army) => (
-            <ArmyCard
-              key={army.id}
-              army={army}
-              // Resolve against the army this card renders by its id, not a render-time
-              // index, so several updates queued in one tick each hit their own army.
-              onDelete={() => setArmies((prevArmies) => prevArmies.filter((a) => a.id !== army.id))}
-              onView={() => {
-                setIsModalOpen(false);
-                setEditingArmyId(null);
-                setViewingArmyId(army.id);
-              }}
-              onEdit={() => {
-                setIsModalOpen(false);
-                setEditingArmyId(army.id);
-              }}
-              readOnly={readOnly}
-            />
-          ))}
+        {inListOrder(armiesOfEdition(armies, edition)).map((army) => (
+          <ArmyCard
+            key={army.id}
+            army={army}
+            // Resolve against the army this card renders by its id, not a render-time
+            // index, so several updates queued in one tick each hit their own army.
+            onDelete={() => setArmies((prevArmies) => prevArmies.filter((a) => a.id !== army.id))}
+            onView={() => {
+              setIsModalOpen(false);
+              setEditingArmyId(null);
+              setViewingArmyId(army.id);
+            }}
+            onEdit={() => {
+              setIsModalOpen(false);
+              setEditingArmyId(army.id);
+            }}
+            readOnly={readOnly}
+          />
+        ))}
       </div>
 
       {editingArmyId !== null && editingArmy !== undefined && (

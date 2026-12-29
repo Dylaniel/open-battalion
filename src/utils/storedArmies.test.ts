@@ -1542,14 +1542,21 @@ describe.runIf(HAS_REAL_DATA)('a saved unit moves to its section (task 21.92)', 
     expect(second.armies).toEqual(first.armies);
   });
 
-  it('names each of two armies that share a name', async () => {
-    const twin = (id: string) => templars({ id, otherDatasheets: [grimaldus] });
-    const outcome = await loadArmiesFromStorage(storedAs([twin('a'), twin('b')]), load);
-    const moved = 'Chaplain Grimaldus to Characters.';
+  it('numbers armies that share a name as the cards show them, newest first', async () => {
+    const outcome = await loadArmiesFromStorage(
+      storedAs([
+        templars({ id: 'a', armyName: 'Dawn Host', otherDatasheets: [grimaldus] }),
+        ultras({ id: 'b', armyName: 'Dawn Host' }),
+        ultras({ id: 'c', armyName: 'dawn HOST', otherDatasheets: [calgar] }),
+      ]),
+      load
+    );
+    const which = (number: number) =>
+      `(army ${number} of the 3 with this name, counted from the top of your list)`;
     expect(outcome.notice).toBe(
       'Some units have moved to a different section of the army. ' +
-        `In "Test Army" (army 1 of the 2 with this name in your list): ${moved} ` +
-        `In "Test Army" (army 2 of the 2 with this name in your list): ${moved}`
+        `In "Dawn Host" ${which(3)}: Chaplain Grimaldus to Characters. ` +
+        `In "dawn HOST" ${which(1)}: Marneus Calgar to Characters.`
     );
   });
 

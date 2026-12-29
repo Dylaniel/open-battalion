@@ -12,7 +12,7 @@ Business logic lives here, not in components. Components render and call these f
 
 | File | Owns |
 |---|---|
-| `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits` and `isValidPoints`. Imports types only, so any module may import it |
+| `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits`, `isValidPoints` and `inListOrder` (the card order). Imports types only, so any module may import it |
 | `unitUtils.ts` | Points, model counts, minimum size, unit ids, `SUPPORTED_FACTIONS` (re-exported from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit` (Duplicate), `describeUnitComposition` (the roster line: one entry per type name, so same-named types are added up). Imports the type layer (`typeItems.ts`, `modelTypes.ts`) to price paid wargear, so neither may import it, nor anything that does |
 | `resolveUnit.ts` | A [Crucible] character as its picks make it: `resolveUnit` (statlines, abilities, weapons), `describePickChanges`, `getStatlines`. For drawing only |
 | `crucibleView.ts` | [Crucible] unit screen helpers: pick change/keyword/weapon-profile lines, companion limit notes, `weaponStep` footers, empty-section text, ordered `getCrucibleSections` |

@@ -83,13 +83,28 @@ describe('moveUnitsToRoleSections', () => {
     ]);
     expect(describeSectionMoves(moves)).toBe(
       'Some units have moved to a different section of the army. ' +
-        `In "New Army" (army 1 of the 3 with this name in your list): ${line} ` +
-        `In "New  Army" (army 3 of the 3 with this name in your list): ${line}`
+        `In "New Army" (army 3 of the 3 with this name, counted from the top of your list): ${line} ` +
+        `In "New  Army" (army 1 of the 3 with this name, counted from the top of your list): ${line}`
     );
     const long = 'x'.repeat(40);
     const cut = moveArmiesToRoleSections([lost(`${long}a`), lost(`${long}b`)]).moves;
     expect(describeSectionMoves(cut, 'the file')).toContain(
       `In "${long}…" (army 2 of the 2 with this name in the file): ${line}`
+    );
+  });
+
+  it.each([
+    ['older', 0, 2, 1],
+    ['newer', 1, 1, 2],
+  ])('numbers the %s of two armies with one name when only it moves', (_, at, top, inFile) => {
+    const stored: Army[] = [army(), army()];
+    stored[at] = army({ otherDatasheets: [unit('p', 'HQ')] });
+    const { moves } = moveArmiesToRoleSections(stored);
+    expect(describeSectionMoves(moves)).toContain(
+      `In "Test" (army ${top} of the 2 with this name, counted from the top of your list):`
+    );
+    expect(describeSectionMoves(moves, 'the file')).toContain(
+      `In "Test" (army ${inFile} of the 2 with this name in the file):`
     );
   });
 

@@ -1747,6 +1747,19 @@ describe.runIf(HAS_REAL_DATA)('importArmy: a unit moves to its section (task 21.
     );
   });
 
+  it.each([
+    ['older', 0, 1],
+    ['newer', 1, 2],
+  ])('keeps the file order for the %s of two same-named armies', async (_, at, number) => {
+    const armies = [stored('Two'), { ...stored('Two'), id: 'b' }];
+    armies[at] = { ...stored('Two', { otherDatasheets: [calgar] }), id: armies[at].id };
+    const result = await importAllArmies(file({ armies }, ARMIES_FILE_FORMAT), load);
+    if (!result.ok) throw new Error(result.error);
+    expect(result.warning).toContain(
+      `In "Two" (army ${number} of the 2 with this name in the file): Marneus Calgar`
+    );
+  });
+
   it('names each of two armies in a file that share a name', async () => {
     const twin = stored('Two', { otherDatasheets: [calgar] });
     const result = await importAllArmies(

@@ -1,4 +1,5 @@
 import { Army, Unit } from '../types/army';
+import { inListOrder } from './armyDefinitions';
 
 // Map category names to unit roles for filtering
 export const getCategoryRoles = (category: string): Unit['role'][] | null => {
@@ -70,7 +71,9 @@ export interface SectionMove {
   /** The army's position in the list moved together: two armies may share a name. */
   armyIndex: number;
   /** Which of the `nameCount` 10th edition armies that look alike by name it is, from 1. */
-  nameNumber: number;
+  nameNumberInFile: number;
+  /** The same, counted from the top of the Armies tab (`inListOrder`). */
+  nameNumberFromTop: number;
   nameCount: number;
   unitName: string;
   /** The section it is in now, as the screen names it. */
@@ -108,7 +111,8 @@ export const moveUnitsToRoleSections = (army: Army): { army: Army; moves: Sectio
       moves.push({
         armyName: army.armyName,
         armyIndex: 0,
-        nameNumber: 1,
+        nameNumberInFile: 1,
+        nameNumberFromTop: 1,
         nameCount: 1,
         unitName: unit.name,
         section,
@@ -141,20 +145,30 @@ export const moveArmiesToRoleSections = (
   const results = armies.map(moveUnitsToRoleSections);
   // Only 10th edition armies move, and the list shows one edition at a time.
   const counts = new Map<string, number>();
-  const numbers: number[] = armies.map((army) => {
-    if (army.edition !== '10th') return 0;
-    const key: string = nameKey(army.armyName);
-    const next: number = (counts.get(key) ?? 0) + 1;
-    counts.set(key, next);
-    return next;
-  });
+  /** Each army's number among those with its name, counting in `order`. */
+  const numberByName = (order: readonly number[]): number[] => {
+    counts.clear();
+    const numbers: number[] = [];
+    for (const index of order) {
+      if (armies[index].edition !== '10th') continue;
+      const key: string = nameKey(armies[index].armyName);
+      const next: number = (counts.get(key) ?? 0) + 1;
+      counts.set(key, next);
+      numbers[index] = next;
+    }
+    return numbers;
+  };
+  const stored: number[] = armies.map((_, index) => index);
+  const inFile: number[] = numberByName(stored);
+  const fromTop: number[] = numberByName(inListOrder(stored));
   return {
     armies: results.map((result) => result.army),
     moves: results.flatMap((result, armyIndex) =>
       result.moves.map((move) => ({
         ...move,
         armyIndex,
-        nameNumber: numbers[armyIndex],
+        nameNumberInFile: inFile[armyIndex],
+        nameNumberFromTop: fromTop[armyIndex],
         nameCount: counts.get(nameKey(move.armyName)) ?? 1,
       }))
     ),
@@ -164,7 +178,7 @@ export const moveArmiesToRoleSections = (
 /**
  * The one message for any number of moves, one sentence for each army, identical lines counted
  * once (`Chaplain Grimaldus to Characters ×2`). Armies that share a name are told apart by their
- * order in `place`. Null when nothing moved.
+ * order in `place`: in the list as the cards show them, from the top. Null when nothing moved.
  */
 export const describeSectionMoves = (
   moves: readonly SectionMove[],
@@ -173,10 +187,15 @@ export const describeSectionMoves = (
   if (moves.length === 0) return null;
   const byArmy = new Map<number, { heading: string; lines: Map<string, number> }>();
   for (const move of moves) {
-    const which: string =
-      move.nameCount > 1
-        ? ` (army ${move.nameNumber} of the ${move.nameCount} with this name in ${place})`
-        : '';
+    const counted = (number: number): string =>
+      ` (army ${number} of the ${move.nameCount} with this name`;
+    let which = '';
+    if (move.nameCount > 1) {
+      which =
+        place === 'the file'
+          ? `${counted(move.nameNumberInFile)} in the file)`
+          : `${counted(move.nameNumberFromTop)}, counted from the top of your list)`;
+    }
     const entry = byArmy.get(move.armyIndex) ?? {
       heading: `In "${shortArmyName(move.armyName)}"${which}`,
       lines: new Map<string, number>(),
