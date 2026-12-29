@@ -102,7 +102,9 @@ import {
 import {
   applyGearPatches,
   applyGearRenames,
+  applyHandLimits,
   applyNotOffered,
+  applyOptionMax,
   GEAR_FIXES,
   openLockedWhereClosed,
   unusedGearFixes,
@@ -566,6 +568,7 @@ const buildUnit = (
   if (crucible !== undefined) unit.crucible = true;
   applyGearRenames(unit.modelGroups ?? {}, gearFix, diagnostics.gearFixes);
   applyNotOffered(unit, gearFix, diagnostics.gearFixes);
+  applyOptionMax(unit, gearFix, diagnostics.gearFixes);
   // Read once the model types and printed names exist: a limit is named after them.
   if (crucible === undefined) {
     const shared = readSharedLimits({
@@ -586,6 +589,7 @@ const buildUnit = (
     });
     if (shared.length > 0) unit.sharedLimits = shared;
   }
+  applyHandLimits(unit, gearFix, diagnostics.gearFixes);
   markInPlayOnly(unit, datasheetId);
   return unit;
 };

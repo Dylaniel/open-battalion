@@ -131,9 +131,6 @@ export const STARTING_LOADOUTS: readonly StartingLoadout[] = [
   { groupId: '3dc9-6bc8-0575-c1c4', optionIds: ['7ad3-2853-6bba-c6b4'] },
   // AX-1-0 Tiger Shark: Burst Cannons
   { groupId: 'c468-7140-2a88-0286', optionIds: ['efc7-7546-a4eb-d2e4'] },
-  // Gladiator Valiant (Black Templars): Pintle Mount Option. One option is fixed gear, as on
-  // the Space Marines datasheet, which carries it and offers no choice of it.
-  { groupId: '9b10-aced-7aeb-ba29', fixedIds: ['3144-17de-9e9c-18fe'] },
   // Ancient in Terminator Armor: inner Melee Weapon (dangling default id)
   { groupId: 'e265-27f8-eedb-1e6', optionIds: ['3512-1f5a-010d-a51f'] },
   // Furioso Dreadnought [Legends]: inner Underslung Weapons (BSData default gives only 1 Storm bolter)

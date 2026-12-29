@@ -150,13 +150,13 @@ describe.runIf(HAS_REAL_DATA)('equipped and offered pairs', () => {
     ].forEach((pair) => expect(pairs).toContain(pair));
   });
 
-  it('no longer has the two in-group min 1 items that task 16.10 settled', () => {
-    expect(pairs).not.toContain('black-templars/gladiator-valiant/gladiator-valiant/multi-melta');
+  it('keeps the Tankbustas item settled by 16.10, while Gladiator Valiant offers an optional third multi-melta beside its two carried copies (21.14)', () => {
+    expect(pairs).toContain('black-templars/gladiator-valiant/gladiator-valiant/multi-melta');
     expect(pairs).not.toContain('orks/tankbustas/boss-nob/rokkit-pistol');
   });
 
-  it('is 13 pairs now (9 prior plus the 4 Rhino/Repressor additional-weapon pairs kept out of Change D)', () => {
-    expect(pairs).toHaveLength(13);
+  it('is 14 pairs now (13 prior plus Black Templars Gladiator Valiant optional third multi-melta, 21.14)', () => {
+    expect(pairs).toHaveLength(14);
     // 18.00: the Knight carries one heavy stubber and may swap another weapon for a second.
     expect(pairs).toContain('imperial-knights/knight-paladin/knight-paladin/questoris-heavy-stubber');
   });
