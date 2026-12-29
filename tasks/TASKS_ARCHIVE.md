@@ -132,6 +132,7 @@
 | 21.31 Chapter rule and picker statline | `2c41a77` | Review REQUEST_CHANGES (22 base datasheets kept the wrong rule after a chapter change) -> APPROVE (0 blocking); live browser QA PASS in pass 1; CI green on `5e3cc82`. |
 | 21.60 Full audit of 10th edition against print | `c8adcfc` | Report only; end check of ten findings (nine held, one corrected) and five clean units. |
 | 21.70 A permanent print check | `c16c940` | REQUEST_CHANGES (17 findings; app half 3 low), then BLOCK (1 medium, 2 low); re-scoped, then APPROVE twice (code, then lists); QA failed pass 1 and both loops, each time on less, then PASS in one more round the owner allowed; app half PASS; CI green on `193ac27`. |
+| 21.91 Copies of a unit | `7dc2a35` | Review REQUEST_CHANGES (a legal list with Wazdakka's Warbikers was refused) -> APPROVE (0 findings); live browser QA PASS in pass 1; CI green on `1f1e4f7`. |
 | 22.00 Weapon skill on the 10th edition cards | `a3458a0` | APPROVE, no findings; QA PASS in pass 1; CI green on `4cd1efa`. |
 | 22.10 Weapon keywords on the 10th edition cards | `85c6f58` | APPROVE, two low notes that need no change; QA PASS in pass 1; CI green on `2973161`. |
 | 22.20 Ask before a delete that loses work | `79c54d5` | APPROVE three times (first version, pop-up, final look), low notes only; QA: the first version failed pass 1 and was replaced on the owner's design, whose behaviour passed, and the final look was measured in all four places; CI green on `97cd0e4`. |
@@ -1042,6 +1043,13 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Can't check: [Crucible] characters and seven other units (not in the export), enhancements, who a leader may join, which weapon a choice takes off. Full list: "What it can't check" in the data repo's `data-checks/SKILL.md`.
   - Withdrawn on the way: D-07 (the squads without a leader at the start are as print has them).
   - Docs: `data-audit` and `reviewer-checklist` skills, `scripts/README.md`, `21.60-audit-log.md`, `batch-18-10th-print-faults.md`, `parking-lot.md`; data repo `AGENTS.md`, `README.md`, `data-checks` skill, `docs/21.60-print-audit.md`. Caught by: implementer the data repo's and `data-audit`; reviewer and QA the limits in `data-checks`; sync the rest.
+
+- [x] **21.91 Copies of a unit** *(first part of 21.90, app only; owner decision 2026-12-24; merged 2026-12-28)*
+  - `countUnitCopies` (`src/utils/unitCopyLimits.ts`) counts every datasheet of an army; the warnings and the refusal of Add and Duplicate (`getCopyLimitError`, `armyLimits.ts`) both read it. A count is refused only when it is over its limit and grows, so an army saved over a limit stays editable. The first message wins: [Crucible], copies, one per army, points ceiling.
+  - The numbers and names sit on the edition (`CopyLimits`, `tenthCopyLimits.ts`); 11th has none yet. `tenthUniqueDatasheets.ts` lists 207 unique names: 202 confirmed by print, five have no printed datasheet (21.41 stops offering three of them). Left out: Victrix Honour Guard, whose heroes are optional.
+  - `warlordBattleline`: Wazdakka Gutsmek as Warlord makes Warbikers Battleline, the only rule of its kind found in print, searched twice.
+  - Leftovers: a unit saved in the wrong section changes its datasheet's limit until 21.92 moves it; "No Battleline units" ignores Battleline a Warlord grants (parking lot); 11.40 must add what detachments grant; two Victrix Honour Guard units that both take the Chapter Champion are not refused. `Datasheets_keywords.csv`, downloaded for the check, goes into the data repo with 21.12.
+  - Docs: `src/utils/README.md`, `src/editions/README.md`, `src/components/README.md`, `.claude/rules/points-and-unit-size.md`. The full doc sync runs with 21.90. Caught by: implementer all four; reviewer the Warlord line.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 
