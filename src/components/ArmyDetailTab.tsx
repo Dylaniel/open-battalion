@@ -27,6 +27,8 @@ import ArmyNotice from './ArmyNotice';
 
 interface ArmyDetailTabProps {
   army: Army;
+  /** Changes only when a refused save reverted the stored list, clearing local notices. */
+  revertToken: number;
   onBack: () => void;
   // Functional updater rather than a plain Army: the caller (OpenForgeTab)
   // resolves this against the latest committed armies state, not a
@@ -45,6 +47,7 @@ interface ArmyDetailTabProps {
 
 export default function ArmyDetailTab({
   army,
+  revertToken,
   onBack,
   onArmyUpdate,
   isEditing,
@@ -62,6 +65,12 @@ export default function ArmyDetailTab({
   const [ceilingError, setCeilingError] = useState<string | null>(null);
   // What the last change did besides what was asked (the Warlord mark moved).
   const [notice, setNotice] = useState<string | null>(null);
+  // Clear local action notices when a refused save reverts the list (adjust during render).
+  const [lastRevertToken, setLastRevertToken] = useState(revertToken);
+  if (lastRevertToken !== revertToken) {
+    setLastRevertToken(revertToken);
+    setNotice(null);
+  }
   const { units: allUnits, loading } = useFactionUnits(army.edition, army.faction, army.subFaction);
 
   const allArmyUnits = getArmyUnits(army);
@@ -98,7 +107,9 @@ export default function ArmyDetailTab({
     return filteredUnits;
   };
 
-  // Says what `action` does to the army as shown, then applies it to the latest one.
+  // Feedback (`error`/`notice`) reflects the rendered `army` snapshot, while `onArmyUpdate`
+  // always runs `action(prevArmy)` against the latest state (so rapid same-tick double clicks
+  // stay state-safe even if feedback lags by one click).
   const runAction = (action: (target: Army) => ArmyAction): void => {
     const { error, notice } = action(army);
     setCeilingError(error);

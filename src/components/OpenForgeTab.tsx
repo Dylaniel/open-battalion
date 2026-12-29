@@ -28,6 +28,8 @@ interface OpenForgeTabProps {
   setArmies: Dispatch<SetStateAction<Army[]>>;
   /** Changes only when another tab replaced the stored list. */
   replaceToken: number;
+  /** Changes only when a refused save reverted the stored list. */
+  revertToken: number;
   /** Shows a notice on this tab (the army view or edit closed because another tab changed the army). */
   onNotice: (message: string) => void;
   /** The list is shown but nothing may change (task 8.31). */
@@ -41,6 +43,7 @@ export default function OpenForgeTab({
   armies,
   setArmies,
   replaceToken,
+  revertToken,
   onNotice,
   readOnly,
   edition,
@@ -103,6 +106,7 @@ export default function OpenForgeTab({
     return (
       <ArmyDetailTab
         army={viewingArmy}
+        revertToken={revertToken}
         onBack={() => {
           setEditingArmyId(null);
           setViewingArmyId(null);
