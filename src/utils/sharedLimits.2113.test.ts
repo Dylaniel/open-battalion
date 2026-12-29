@@ -51,11 +51,15 @@ describe('shared limits and size bounds on 21.13 real public units', () => {
     expect(getUnitTypeWarnings(u)).toEqual([]);
     const trooper = 'shock-trooper';
     const sergeant = 'shock-trooper-sergeant';
-    // At 10 models, adding a 2nd sergeant moves to 11 models (20-model tier: 120 pts), where
+    // At 10 models, adding a 2nd sergeant moves to 11 models (the 20-model tier), where
     // the branch-0 cap (<= 10 models) lifts so the player can build toward 20.
+    const tier20 = sheet.pointTiers?.find(
+      (tier) => Object.values(tier.composition).reduce((a, b) => a + b, 0) === 20
+    );
+    expect(tier20?.points).toBeDefined();
     const at11 = applyTypeCountChange(u, sergeant, 1);
     expect(at11.composition?.[sergeant]).toBe(2);
-    expect(at11.totalPoints).toBe(120);
+    expect(at11.totalPoints).toBe(tier20!.points);
     // Growing troopers 10 -> 19 works cleanly (1 sergeant + 18 troopers; branch-0 max is <= 10).
     for (let i = 0; i < 9; i += 1) {
       u = applyTypeCountChange(u, trooper, 1);
