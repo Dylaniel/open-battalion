@@ -35,7 +35,22 @@
         "unitWargearGroups": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/choiceGroup" } },
         "unitWargearOptions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/wargearOption" } },
         "crucible": { "type": "boolean" },
-        "inPlayOnly": { "type": "boolean" }
+        "inPlayOnly": { "type": "boolean" },
+        "sharedLimits": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/sharedLimit" } }
+      }
+    },
+    "sharedLimit": {
+      "description": "A limit over several model groups or options together.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "count"],
+      "properties": {
+        "id": { "$ref": "#/definitions/text" },
+        "name": { "$ref": "#/definitions/text" },
+        "count": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/limitCount" } },
+        "min": { "$ref": "#/definitions/count" },
+        "max": { "$ref": "#/definitions/count" },
+        "limitModifiers": { "$ref": "#/definitions/limitModifierList" }
       }
     },
     "modelGroup": {

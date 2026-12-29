@@ -86,6 +86,16 @@ const cleanUnit = () => ({
 });
 
 describe('publicDataShape paths & UNIT_KEYS', () => {
+  it('checks the names of shared limits for prose (task 21.11)', () => {
+    const unit = (name: string) => [
+      { id: 'u', name: 'U', faction: 'F', sharedLimits: [{ id: 's', name, count: [], max: 1 }] },
+    ];
+    expect(findProse('faction', unit('Flamer / Meltagun'))).toEqual([]);
+    expect(findProse('faction', unit('a b '.repeat(40)))).toEqual([
+      expect.stringContaining('.sharedLimits[0].name'),
+    ]);
+  });
+
   it('pins UNIT_KEYS to unit.schema.json properties', () => {
     const schemaPath = path.resolve(__dirname, '..', 'src', 'data', 'unit.schema.json');
     const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8')) as {

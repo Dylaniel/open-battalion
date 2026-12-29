@@ -11,11 +11,14 @@
  * `typeFindings.parity.test.ts` checks the findings and the type warnings against
  * the per-group engine's numbers over 50,000 random over-limit states of every real unit. The limit
  * helpers repeat the private ones of `wargearSelection.ts` on purpose: that file is the
- * per-group engine and stays untouched until the screen moves to types (8.04).
+ * per-group engine and stays untouched until the screen moves to types (8.04). Shared limits
+ * (`sharedOver` / `sharedUnder`, task 21.11) come from `sharedLimits.ts`, which both use.
  */
 
 import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
 import { getModelTypes, isRequiredSplitModel } from './modelTypes';
+import { findSharedBreaches } from './sharedLimits';
+import type { SharedBreach } from './sharedLimits';
 import { getUnitModelCeiling } from './unitUtils';
 import {
   effectiveGroupBounds,
@@ -40,6 +43,7 @@ export type Finding =
   | { kind: 'groupOver'; groupId: string; choiceGroupId: string; total: number; limit: number }
   | { kind: 'optionOver'; groupId: string; optionId: string; count: number; limit: number }
   | { kind: 'unitOptionOver'; optionId: string; count: number; limit: number }
+  | SharedBreach
   | UnitGearFinding;
 
 const groupList = (unit: Pick<Unit, 'modelGroups'>): ModelGroup[] =>
@@ -211,6 +215,7 @@ export const collectFindings = (
       }
     });
   });
+  findings.push(...findSharedBreaches(unit, ctx));
   findings.push(...collectUnitGearFindings(unit, composition, effective, unitPicks));
   return findings;
 };
@@ -236,6 +241,9 @@ const keyOf = (f: Finding): string => {
       return `${f.kind}|${f.choiceGroupId}`;
     case 'unitGearOptionOver':
       return `${f.kind}|${f.optionId}`;
+    case 'sharedOver':
+    case 'sharedUnder':
+      return `${f.kind}|${f.limitId}`;
   }
 };
 
@@ -247,9 +255,11 @@ const excessOf = (f: Finding): number => {
     case 'optionOver':
     case 'unitOptionOver':
     case 'unitGearOptionOver':
+    case 'sharedOver':
       return f.count - f.limit;
     case 'modelsUnder':
     case 'typeUnder':
+    case 'sharedUnder':
       return f.limit - f.count;
     case 'groupOver':
     case 'unitGearGroupOver':
@@ -287,6 +297,23 @@ const anyWorse = (before: Map<string, number>, after: Map<string, number>): bool
  */
 export const introducesViolation = (before: Finding[], after: Finding[]): boolean =>
   anyWorse(excessByKey(before, false), excessByKey(after, false));
+
+/** The first shared limit `after` breaks that `before` did not break as far, if any. */
+export const grownSharedBreach = (
+  before: Finding[],
+  after: Finding[]
+): SharedBreach | undefined => {
+  const was = excessByKey(before, false);
+  return after.find(
+    (f): f is SharedBreach =>
+      (f.kind === 'sharedOver' || f.kind === 'sharedUnder') &&
+      excessOf(f) > (was.get(keyOf(f)) ?? 0)
+  );
+};
+
+/** Whether the finding is something missing: fewer than a minimum. */
+export const isMissing = (f: Finding): boolean =>
+  f.kind === 'modelsUnder' || f.kind === 'typeUnder' || f.kind === 'sharedUnder';
 
 /** Whether `after` has a required choice unpicked that is new or larger than in `before`. */
 export const introducesUnpicked = (before: Finding[], after: Finding[]): boolean =>

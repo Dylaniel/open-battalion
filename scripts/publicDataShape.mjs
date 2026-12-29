@@ -34,6 +34,7 @@ export const UNIT_KEYS = [
   'unitWargearOptions',
   'crucible',
   'inPlayOnly',
+  'sharedLimits',
 ];
 
 /** Most violations `findProse` returns. */

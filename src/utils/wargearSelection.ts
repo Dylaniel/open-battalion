@@ -56,6 +56,7 @@ import type {
   WargearOption,
 } from '@/types/army';
 import { getItemPrice, itemKeyOf } from './itemPrice';
+import { findSharedBreaches, formatSharedBreach, growsSharedOver } from './sharedLimits';
 import { countValue, effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 
@@ -63,7 +64,7 @@ import type { LimitContext } from './wargearLimits';
 export type WargearCounts = Record<string, Record<string, number>>;
 
 /** What the functions need of a unit: its datasheet's model groups and item prices. */
-export type WargearSheet = Pick<Unit, 'modelGroups' | 'wargearPoints'>;
+export type WargearSheet = Pick<Unit, 'modelGroups' | 'wargearPoints' | 'sharedLimits'>;
 
 const groupEntries = (unit: WargearSheet): [string, ModelGroup][] =>
   unit.modelGroups === undefined ? [] : Object.entries(unit.modelGroups);
@@ -779,7 +780,9 @@ const trimToLoweredCaps = (
  * The stored picks after one change, or `picks` itself when the change is not possible (an
  * unknown id, no models in the group, nothing stored to remove, or a limit it would break; the
  * limits are those of the state the click starts from). Any change also takes off the picks it
- * closed (`trimToLoweredCaps`). Never throws.
+ * closed (`trimToLoweredCaps`). A change whose result is further over a shared limit is refused
+ * too (`sharedLimits.ts`); `judgeShared: false` leaves that to a caller that judges the whole
+ * click it is one step of (`typeWargear.ts`). Never throws.
  */
 export const changeWargear = (
   unit: WargearSheet & Pick<Unit, 'crucible'>,
@@ -787,7 +790,8 @@ export const changeWargear = (
   picks: WargearCounts | undefined,
   modelGroupId: string,
   optionId: string,
-  action: WargearAction
+  action: WargearAction,
+  judgeShared = true
 ): WargearCounts | undefined => {
   const modelGroup = ownEntry(unit.modelGroups, modelGroupId);
   const option = modelGroup?.availableOptions.find((o) => o.id === optionId);
@@ -844,9 +848,16 @@ export const changeWargear = (
         : candidate;
     return trimDescendantPicks(unit, modelGroup, modelGroupId, composition, leaned, ctx);
   };
+  /** The result, or `picks` when it is further over a shared limit (task 21.11). */
+  const judged = (result: WargearCounts | undefined): WargearCounts | undefined =>
+    judgeShared &&
+    unit.sharedLimits !== undefined &&
+    growsSharedOver(unit, ctx, ctxOf(composition, effectiveWargear(unit, composition, result)))
+      ? picks
+      : result;
   const kept = action === 'remove' ? undefined : optionId;
   next = trimToLoweredCaps(unit, modelGroup, modelGroupId, composition, next, ctx, kept);
-  if (action === 'remove') return finalize(next);
+  if (action === 'remove') return judged(finalize(next));
 
   const after = effectiveWargear(unit, composition, next);
   if (group !== undefined) {
@@ -859,7 +870,7 @@ export const changeWargear = (
   if (own !== null && countAt(after, modelGroupId, optionId) > own) return picks;
   const unitCap = optionUnitMax(unit, modelGroupId, option, ctx);
   if (unitCap !== null && unitTotal(unit, after, optionId) > unitCap) return picks;
-  return finalize(next);
+  return judged(finalize(next));
 };
 
 // ---------------------------------------------------------------------------
@@ -1178,5 +1189,6 @@ export const getWargearWarnings = (
       }
     });
   });
+  warnings.push(...findSharedBreaches(unit, ctx).map(formatSharedBreach));
   return warnings;
 };

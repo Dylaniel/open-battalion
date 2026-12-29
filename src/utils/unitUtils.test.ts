@@ -681,13 +681,27 @@ describe.runIf(HAS_REAL_DATA)('moveModel (task 8.03)', () => {
   });
 
   it('refuses a move past the range a group can ever take (Sword Brethren second claws)', () => {
-    // Two stacked "+1" maximums make the effective limit 2 at 10 models, but the potential
-    // maximum, which load clamps to, is 1: a count of 2 would not survive a save.
+    // Task 21.11: two stacked "+1" maximums add up, so a second pair at 10 models is within the
+    // range load clamps to (it was 1 before, and the second pair could not be clicked).
     const sword = (blackTemplars as unknown as Unit[]).find(
       (u) => u.id === 'sword-brethren-squad'
     ) as Unit;
-    const c = { 'sword-brother': 9, 'sword-brother-w-twin-lightning-claws': 1 };
+    const c = { 'sword-brother': 8, 'sword-brother-w-twin-lightning-claws': 2 };
     expect(moveModel(sword, c, 'sword-brother', 'sword-brother-w-twin-lightning-claws')).toBe(c);
+    const one = { 'sword-brother': 9, 'sword-brother-w-twin-lightning-claws': 1 };
+    expect(moveModel(sword, one, 'sword-brother', 'sword-brother-w-twin-lightning-claws')).toEqual(
+      c
+    );
+    // The header's engine and load read the same bounds.
+    const claws = sword.modelGroups!['sword-brother-w-twin-lightning-claws'];
+    expect(applyModelGroupDelta({ ...sword, composition: one }, claws, 1)).toEqual({
+      'sword-brother': 9,
+      'sword-brother-w-twin-lightning-claws': 1,
+    });
+    const nine = { 'sword-brother': 8, 'sword-brother-w-twin-lightning-claws': 1 };
+    const added = applyModelGroupDelta({ ...sword, composition: nine }, claws, 1);
+    expect(added['sword-brother-w-twin-lightning-claws']).toBe(2);
+    expect(normalizeModelGroupComposition(sword, added)).toEqual(added);
     const none = { 'sword-brother': 10, 'sword-brother-w-twin-lightning-claws': 0 };
     expect(moveModel(sword, none, 'sword-brother', 'sword-brother-w-twin-lightning-claws')).toEqual(
       { 'sword-brother': 9, 'sword-brother-w-twin-lightning-claws': 1 }

@@ -118,8 +118,8 @@ const raiseToUnitMinimum = (
 
 /**
  * The widest range a ModelGroup's count can take in any state (task 6.9b): its own
- * `minQuantity` / `maxQuantity`, widened by its `limitModifiers` (a `set` value, a positive
- * `add`; a lowering modifier lets the minimum fall to 0). Load-time clamping uses this, so a
+ * `minQuantity` / `maxQuantity`, widened by its `limitModifiers` in the order they apply (a
+ * `set` value, and every positive `add` on top, so two "+1 max" make 2; a lowering modifier lets the minimum fall to 0). Load-time clamping uses this, so a
  * count the app itself allowed (a second special weapon at exactly 10 models) is not clamped
  * away by the base maximum. The live limits are `getModelGroupBounds`.
  */
@@ -129,8 +129,7 @@ const getPotentialBounds = (group: ModelGroup): { min: number; max: number } => 
   (group.limitModifiers ?? []).forEach((mod) => {
     if (mod.field === 'max') {
       if (mod.op === 'set') max = Math.max(max, mod.value);
-      else if (mod.value > 0 && mod.perCount === undefined)
-        max = Math.max(max, group.maxQuantity + mod.value);
+      else if (mod.value > 0 && mod.perCount === undefined) max += mod.value;
     } else if (mod.field === 'min') {
       if (mod.op === 'set' ? mod.value < group.minQuantity : mod.value < 0) min = 0;
     }
@@ -342,8 +341,8 @@ export const moveModel = (
   if (fromCount < 1) return composition;
   const after = { ...composition, [fromGroupId]: fromCount - 1, [toGroupId]: toCount + 1 };
   // A count outside the range a group can ever take is clamped by `normalizeModelGroupComposition`
-  // at the next load (Sword Brethren's twin lightning claws: two stacked "+1" modifiers, but a
-  // potential maximum of 1), so such a move would not survive a save: refuse it.
+  // at the next load (it adds up stacked "+" modifiers: Sword Brethren's twin lightning claws
+  // have two, a potential maximum of 2), so such a move would not survive a save: refuse it.
   if (fromCount - 1 < getPotentialBounds(from).min) return composition;
   if (toCount + 1 > getPotentialBounds(to).max) return composition;
   const fromBefore = getModelGroupBounds(unit, from, composition);

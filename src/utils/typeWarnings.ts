@@ -11,6 +11,7 @@ import type { ModelGroup, Unit, WargearChoiceGroup } from '@/types/army';
 import { getModelTypes } from './modelTypes';
 import type { ModelType } from './modelTypes';
 import { loadoutTail } from './typeItems';
+import { formatSharedBreach } from './sharedLimits';
 import { collectFindings, optionLabel } from './typeFindings';
 import { formatUnitGearWarning } from './unitGear';
 import type { WargearCounts } from './wargearSelection';
@@ -131,6 +132,10 @@ export const getTypeWarnings = (
         );
         break;
       }
+      case 'sharedOver':
+      case 'sharedUnder':
+        lines.push(formatSharedBreach(f));
+        break;
       case 'unitGearChoose':
       case 'unitGearGroupOver':
       case 'unitGearOptionOver':
