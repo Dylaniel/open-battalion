@@ -625,7 +625,8 @@ export const changeTypeItem = (
  * type that must choose a weapon) uses its first member. A click that would put a count
  * further over a limit is refused (a "-" from 10 models with two Sternguard special weapons).
  * On a unit above its size a "-" that finds no such model takes a swapped one, and a `fixed` or
- * one-model type at its number refuses "+".
+ * one-model type at its number refuses "+". A unit with shared limits gets one more try where that
+ * would leave the player stuck (`countByAnyModel`).
  * Something missing is a warning, never a refusal (task 21.11): where every "+" would leave a
  * model group, type or shared limit below its minimum (a second leader a larger size requires),
  * the first member that breaks no maximum takes it, and the warnings say what to add.
@@ -642,7 +643,7 @@ export const changeTypeCount = (
   return applyCount(unit, state, type, delta);
 };
 
-const applyCount = (
+const countByRule = (
   unit: Unit,
   state: TypeState,
   type: ModelType,
@@ -673,14 +674,8 @@ const applyCount = (
     // A new model brings its starting picks, a removed one takes a surplus one with it.
     const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
     const next = normalizeTypeState(unit, { composition, wargear }, type);
-    const found = collectFindings(unit, next.composition, next.wargear);
-    const after = allowMissing ? found.filter((f) => !isMissing(f)) : found;
-    if (
-      !introducesViolation(judge.before, after) &&
-      (!isPlainMember(member) || !introducesUnpicked(judge.before, after))
-    ) {
-      return next;
-    }
+    const after = countFindings(unit, next, allowMissing);
+    if (countPasses(judge, member, after)) return next;
     const breach = grownSharedBreach(judge.before, after);
     // A "+" is tried again with missing models allowed: only that pass says what stands in the way.
     if (breach !== undefined && (delta < 0 || allowMissing)) onBlocked?.(breach);
@@ -704,6 +699,114 @@ const applyCount = (
     }
   }
   return state;
+};
+
+/** The findings of a header click's result; a "+" may leave something missing. */
+const countFindings = (unit: Unit, s: TypeState, allowMissing: boolean): Finding[] => {
+  const found = collectFindings(unit, s.composition, s.wargear);
+  return allowMissing ? found.filter((f) => !isMissing(f)) : found;
+};
+
+/** Whether a header click that added or removed a model of `member` may end in `after`. */
+const countPasses = (judge: Judge, member: ModelGroup, after: Finding[]): boolean =>
+  !introducesViolation(judge.before, after) &&
+  (!isPlainMember(member) || !introducesUnpicked(judge.before, after));
+
+/** Pick states tried per model at most. */
+const ANY_MODEL_CAP = 300;
+
+/** Whether an item click of the type gives the player the way to the header click. */
+const hasItemWay = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  delta: 1 | -1,
+  items: ItemModel[]
+): boolean => {
+  if (isSingleModelType(unit, type)) return false;
+  // "-": any weapon that comes off is the way ("Take off a weapon swap first").
+  if (delta < 0) {
+    return items.some(
+      (item) =>
+        (item.itemClass === 'option' || item.itemClass === 'label') &&
+        applyItem(unit, state, type, items, item, 'remove') !== state
+    );
+  }
+  // "+": an item click has to free the place, so that the rule's own "+" then works.
+  return items.some((item) =>
+    (['add', 'remove'] as const).some((action) => {
+      const next = applyItem(unit, state, type, items, item, action);
+      return next !== state && countByRule(unit, next, type, delta, items) !== next;
+    })
+  );
+};
+
+/**
+ * The header click's last try, only on a unit with shared limits (task 21.11): the rule above keeps
+ * swapped models and picks, which can leave no way to another size (a shared minimum holds a
+ * weapon that the smaller size does not allow; a new model's own weapon is one too many). So where
+ * no item click gives a way, any member gains or loses the model and, one at a time, as few picks
+ * as needed go (for a "+", also come) until the result passes. `state` when nothing does.
+ */
+const countByAnyModel = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  delta: 1 | -1,
+  items: ItemModel[]
+): TypeState => {
+  if ((unit.sharedLimits?.length ?? 0) === 0) return state;
+  const start = pruneStale(state, type);
+  const members = getMemberPriority(unit, type);
+  if (delta < 0) members.reverse();
+  const moved = members.flatMap((member) => {
+    const composition = applyModelGroupDelta(asUnit(unit, start), member, delta);
+    if (composition[member.id] === start.composition[member.id]) return [];
+    const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
+    return [{ member, first: { composition, wargear } as TypeState }];
+  });
+  if (moved.length === 0 || hasItemWay(unit, state, type, delta, items)) return state;
+  const judge = judgeFor(unit, start);
+  const actions: WargearAction[] = delta > 0 ? ['remove', 'add'] : ['remove'];
+  for (const { member, first } of moved) {
+    const queue: TypeState[] = [first];
+    const seen = new Set<string>([JSON.stringify(first.wargear ?? {})]);
+    for (let q = 0; q < queue.length; q += 1) {
+      const next = normalizeTypeState(unit, queue[q], type);
+      if (countPasses(judge, member, countFindings(unit, next, delta > 0))) return next;
+      for (const other of type.members) {
+        for (const option of other.availableOptions) {
+          for (const action of actions) {
+            if (queue.length >= ANY_MODEL_CAP) break;
+            const step = stepPick(unit, queue[q], other, option.id, action);
+            const key = JSON.stringify(step?.wargear ?? {});
+            if (step === null || seen.has(key)) continue;
+            seen.add(key);
+            queue.push(step);
+          }
+        }
+      }
+    }
+  }
+  return state;
+};
+
+const applyCount = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  delta: 1 | -1,
+  items: ItemModel[] = buildItems(unit, type),
+  onBlocked?: (breach: SharedBreach) => void
+): TypeState => {
+  // A fixed or one-model type never grows past its number (checked by the rule too).
+  const kind = delta > 0 ? getModelTypeKind(unit, type) : undefined;
+  if (kind === 'fixed' || kind === 'oneModel') {
+    const held = type.members.reduce((sum, m) => sum + modelsOf(state.composition, m.id), 0);
+    if (held >= getModelTypeTotals(unit, type).max) return state;
+  }
+  const next = countByRule(unit, state, type, delta, items, onBlocked);
+  return next === state ? countByAnyModel(unit, state, type, delta, items) : next;
 };
 
 /** Why a header button is disabled when a shared limit is the reason. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Army, Unit } from '@/types/army';
+import type { Army, SharedLimit, Unit } from '@/types/army';
 import { evaluateSharedLimits, findSharedBreaches } from './sharedLimits';
 import { loadArmiesFromStorage, saveArmiesToStorage } from './storedArmies';
 import { FakeStorage } from './fakeStorage';
@@ -173,9 +173,22 @@ describe('a click never creates or worsens a shared over', () => {
     expect(applyTypeItemChange(four, 'suit', 'cannon', 'add')).toBe(four);
   });
 
-  it('refuses a header "+" whose new model brings one default too many', () => {
+  it('gives a new model the other weapon where its default is one too many', () => {
     const cannons = onOptions('cannons', 'Cannon', [`${SUIT}:cannon`], { max: 3 });
     const unit = at(suits([cannons]), { [SUIT]: 3 });
+    const four = applyTypeCountChange(unit, 'suit', 1);
+    expect(four.composition).toEqual({ [SUIT]: 4 });
+    expect(evaluateSharedLimits(four, ctxOf(four))[0].count).toBe(3);
+  });
+
+  it('refuses a header "+" that no weapon can make legal, and names the limit', () => {
+    const unit = at(
+      suits([
+        onOptions('cannons', 'Cannon', [`${SUIT}:cannon`], { max: 3 }),
+        onOptions('pods', 'Pod', [`${SUIT}:pod`], { max: 3 }),
+      ]),
+      { [SUIT]: 3 }
+    );
     expect(applyTypeCountChange(unit, 'suit', 1)).toBe(unit);
     expect(headerReason(unit, 'suit').increase).toBe('Would put Cannon over its limit of 3');
   });
@@ -297,6 +310,61 @@ describe('missing is a warning, never a refusal', () => {
     expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
     expect(headerReason(unit, 'trooper').decrease).toBe(
       'Would take Test Trooper below its minimum of 5'
+    );
+  });
+});
+
+describe('no click leaves a dead end', () => {
+  const atTen = { count: { kind: 'models' }, op: 'atLeast', value: 10 } as const;
+  /** A Trooper w/ Tube is allowed from 10 models only. */
+  const lateTube = (limit: SharedLimit): Unit => {
+    const sheet = squad([limit]);
+    const groups = sheet.modelGroups!;
+    const tube = {
+      ...groups[TUBE],
+      maxQuantity: 0,
+      limitModifiers: [{ field: 'max' as const, op: 'set' as const, value: 6, when: atTen }],
+    };
+    return { ...sheet, modelGroups: { ...groups, [TUBE]: tube } };
+  };
+  const need = onModels('need', 'Tube', [TUBE], {});
+
+  it('takes the required loadout model itself off, and lets the squad grow again', () => {
+    const sheet = lateTube({
+      ...need,
+      limitModifiers: [{ field: 'min', op: 'set', value: 1, when: atTen }],
+    });
+    let unit = createArmyUnit(sheet);
+    for (let i = 0; i < 5; i += 1) unit = applyTypeCountChange(unit, 'trooper', 1);
+    expect(unit.composition).toEqual({ [SARGE]: 1, [TROOPER]: 8, [TUBE]: 1 });
+    expect(item(unit, 'trooper', 'tube').canRemove).toBe(false);
+    expect(headerReason(unit, 'trooper').decrease).toBeUndefined();
+    unit = applyTypeCountChange(unit, 'trooper', -1);
+    expect(unit.composition).toEqual({ [SARGE]: 1, [TROOPER]: 8, [TUBE]: 0 });
+    for (let i = 0; i < 4; i += 1) unit = applyTypeCountChange(unit, 'trooper', -1);
+    expect(unit.composition).toEqual({ [SARGE]: 1, [TROOPER]: 4, [TUBE]: 0 });
+    for (let i = 0; i < 5; i += 1) unit = applyTypeCountChange(unit, 'trooper', 1);
+    expect(unit.composition).toEqual({ [SARGE]: 1, [TROOPER]: 8, [TUBE]: 1 });
+  });
+
+  it('takes picks off with the model where a minimum falls with the size', () => {
+    const flamers = onOptions('flamers', 'Flamer', [`${TROOPER}:flamer`], {});
+    const sheet = squad([
+      { ...flamers, limitModifiers: [{ field: 'min', op: 'set', value: 9, when: atTen }] },
+    ]);
+    const unit = squadAt(sheet, 9, { [TROOPER]: { flamer: 9 } });
+    const down = applyTypeCountChange(unit, 'trooper', -1);
+    expect(down.composition).toEqual({ [SARGE]: 1, [TROOPER]: 8, [TUBE]: 0 });
+    expect(down.wargear).toEqual({ [TROOPER]: { flamer: 8 } });
+  });
+
+  it('does not ask to take off a swap that cannot come off', () => {
+    // A limit that contradicts itself: a tube is required at a size that allows none.
+    const unit = squadAt(lateTube({ ...need, min: 1 }), 8, undefined, 1);
+    expect(item(unit, 'trooper', 'tube').canRemove).toBe(false);
+    expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
+    expect(headerReason(unit, 'trooper').decrease).toBe(
+      "Can't remove more with the current choices"
     );
   });
 });

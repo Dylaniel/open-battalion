@@ -51,7 +51,14 @@ export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, 
       } else if (view.decreaseBlockedBy !== undefined) {
         reasons.decrease = view.decreaseBlockedBy;
       } else if (
-        view.items.some((i) => i.itemClass !== 'fixed' && i.itemClass !== 'default' && i.count > 0)
+        view.items.some(
+          (i) =>
+            i.itemClass !== 'fixed' &&
+            i.itemClass !== 'default' &&
+            i.count > 0 &&
+            // A shared minimum can hold a swap: then "take it off" is not something to ask.
+            (i.canRemove || (unit.sharedLimits?.length ?? 0) === 0)
+        )
       ) {
         reasons.decrease = 'Take off a weapon swap first';
       } else {
