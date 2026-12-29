@@ -49,6 +49,7 @@ The order of 1 to 2 is the owner's (2026-12-22, 23 and 24); **Batch 23** (`25.00
 These block nothing.
 
 - **One faction pack, when convenient:** Orks 1.2 (26 August 2026; perhaps only Legends units). The owner has the direct link; whether it still opens is unknown. Space Marines and Adeptus Custodes have no pack on the official site, only an 11th edition Codex, and nothing more is needed for them.
+- **21.30, two questions (asked 2026-12-28; needed before 21.32):** (1) a transport's and an officer's box: show the number alone (recommended), or nothing, since the text saying who may embark or be ordered can't be public? (2) About 50 differences are in rule texts no player can see: accept them in the print check (recommended), or correct the private texts one by one?
 - **Defaults they can change any time:** three display choices, in [`parking-lot.md`](parking-lot.md).
 
 ---
@@ -65,6 +66,7 @@ The other tasks of this batch, and what applies to all of them: [`batch-18-10th-
 - [/] **21.12 Shared caps in the parser** (causes A and C, 228 differences): BSData's maxima over a group of entries or on a shared weapon. Repeats 21.11's speed measurement on the real limits (over 50 ms for a screen: report it).
 - [ ] **21.13 Limits by squad size in the parser** (causes B, D, G and Proteus, 102): "for every N models", squads with two sizes, shared minimums.
 - [ ] **21.14 Limits BSData lacks** (cause E and Grenadiers, 70): hand fixes from print; also the Gladiator Valiant's mount and the Assault Squad's plasma pistol (`known-issues.md`), and the 13 Wraith entries accepted (two of the same weapon are allowed).
+- [/] **21.31 Chapter rule and picker statline** (first part of 21.30, app only, built beside 21.12): a Space Marines unit shows Templar Vows in a Black Templars army and Oath of Moment in any other, never both; the picker's preview shows a model a new squad really has. Design: [`taskImplDesign/21.30-rules-not-shown.md`](taskImplDesign/21.30-rules-not-shown.md).
 
 ---
 

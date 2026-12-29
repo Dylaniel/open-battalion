@@ -78,7 +78,7 @@ Done 2026-12-28 (21.21 to 21.24, in the archive); this section's list at commit 
 
 ## 21.30 Rules and datasheet parts not shown
 
-- [ ] **21.30 Rules and datasheet parts not shown** *(High tier: parser and screens; review, then QA)*. Done when: Each unit shows every rule and value its datasheet prints.
+- [ ] **21.30 Rules and datasheet parts not shown** *(High tier: parser and screens; review, then QA)*. Done when: Each unit shows every rule and value its datasheet prints. Since Batch 23 the app shows names and numbers only, never a rule's text. Design, split into 21.31 to 21.33: [`taskImplDesign/21.30-rules-not-shown.md`](taskImplDesign/21.30-rules-not-shown.md).
 
 - **The "Damaged" rule is missing** *(B-02)*, **and an invulnerable save** on Nightwing [Legends], Wulfen with Storm Shields and Cerastus Knight Acheron *(A-08)*: not in BSData, or not where the app looks. The text needs a place in the private repo, as `stat-corrections.json` is for numbers.
 - **What a weapon's special rule does is shown nowhere** *(B-03)*: 19.10 took these texts out of the abilities; they belong with the weapon.
