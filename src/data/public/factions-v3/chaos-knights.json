@@ -3064,6 +3064,23 @@
         },
         "points": 100
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "cultist-w-flamer-cultist-w-cultist-grenade-launcher-cultist-",
+        "name": "Cultist w/ flamer / Cultist w/ cultist grenade launcher / Cultist w/ heavy stubber",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "cultist-w-flamer",
+              "cultist-w-cultist-grenade-launcher",
+              "cultist-w-heavy-stubber"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -8667,6 +8684,25 @@
           "guardsman-w-cultist-grenade-launcher": 0
         },
         "points": 70
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "guardsman",
+        "name": "Guardsman",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "guardsman-w-flamer",
+              "guardsman-w-plasma-gun",
+              "guardsman-w-meltagun",
+              "guardsman-w-cultist-sniper-rifle",
+              "guardsman-w-cultist-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 3
       }
     ]
   },

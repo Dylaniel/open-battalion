@@ -4123,6 +4123,126 @@
         },
         "points": 360
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "heavy-weapon",
+                "optionId": "melee-weapon-power-fist"
+              },
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "accursed-weapon-power-fist"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "power-fist-and-combi-weapon",
+              "power-fist-and-combi-bolter"
+            ]
+          }
+        ],
+        "max": 6,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "heavy-weapon",
+                "optionId": "melee-weapon-chainfist"
+              },
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "accursed-weapon-chainfist"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "chainfist-and-combi-bolter",
+              "chainfist-and-combi-weapon"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "wargear-paired-accursed-weapons"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "paired-accursed-weapons"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -4785,6 +4905,158 @@
         "exclusiveWith": [],
         "name": "Chaos icon",
         "groupId": "chaos-icon"
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "plasma-pistol",
+        "name": "Plasma pistol",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "chosen-champion",
+                "optionId": "bolt-pistol-plasma-pistol"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "chosen-w-boltgun-and-plasma-pistol",
+              "chosen-w-paired-accursed-weapons-and-plasma-pistol",
+              "chosen-w-combi-weapon-and-plasma-pistol",
+              "chosen-w-power-fist-and-plasma-pistol"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "chosen-champion",
+                "optionId": "boltgun-combi-weapon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "chosen-w-combi-weapon-and-bolt-pistol",
+              "chosen-w-combi-weapon-and-plasma-pistol"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "chosen-champion",
+                "optionId": "boltgun-and-accursed-weapon-paired-accursed-weapons"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "chosen-w-paired-accursed-weapons-and-plasma-pistol",
+              "chosen-w-paired-accursed-weapons-and-bolt-pistol"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "chosen-champion",
+                "optionId": "accursed-weapon-power-fist"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "chosen-w-power-fist-and-bolt-pistol",
+              "chosen-w-power-fist-and-plasma-pistol"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -5969,6 +6241,23 @@
           "cultist-w-heavy-stubber": 0
         },
         "points": 100
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "cultist-w-flamer-cultist-w-cultist-grenade-launcher-cultist-",
+        "name": "Cultist w/ flamer / Cultist w/ cultist grenade launcher / Cultist w/ heavy stubber",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "cultist-w-flamer",
+              "cultist-w-cultist-grenade-launcher",
+              "cultist-w-heavy-stubber"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },
@@ -18042,6 +18331,52 @@
         "name": "Chaos icon",
         "groupId": "chaos-icon"
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "legionary",
+        "name": "Legionary",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-flamer"
+              },
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-havoc-autocannon"
+              },
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-heavy-bolter"
+              },
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-lascannon"
+              },
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-missile-launcher"
+              },
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-plasma-gun"
+              },
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-reaper-chaincannon"
+              },
+              {
+                "modelGroupId": "legionary-w-other-weapon",
+                "optionId": "weapon-meltagun"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -20790,6 +21125,23 @@
           "raptor-w-flamer": 0
         },
         "points": 210
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "raptor-w-meltagun-raptor-w-plasma-gun-raptor-w-flamer",
+        "name": "Raptor w/ meltagun / Raptor w/ plasma gun / Raptor w/ flamer",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "raptor-w-meltagun",
+              "raptor-w-plasma-gun",
+              "raptor-w-flamer"
+            ]
+          }
+        ],
+        "max": 4
       }
     ]
   },
@@ -26981,6 +27333,25 @@
           "guardsman-w-cultist-grenade-launcher": 0
         },
         "points": 70
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "guardsman",
+        "name": "Guardsman",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "guardsman-w-flamer",
+              "guardsman-w-plasma-gun",
+              "guardsman-w-meltagun",
+              "guardsman-w-cultist-sniper-rifle",
+              "guardsman-w-cultist-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 3
       }
     ]
   },

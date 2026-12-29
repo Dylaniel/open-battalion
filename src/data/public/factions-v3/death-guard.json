@@ -749,6 +749,30 @@
         },
         "points": 370
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "blightlord-champion",
+                "optionId": "ranged-weapon-combi-weapon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "blightlord-terminator-w-combi-weapon"
+            ]
+          }
+        ],
+        "max": 6
+      }
     ]
   },
   {
@@ -5321,6 +5345,23 @@
         },
         "points": 100
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "cultist-w-flamer-cultist-w-heavy-stubber-cultist-w-grenade-l",
+        "name": "Cultist w/ flamer / Cultist w/ heavy stubber / Cultist w/ grenade launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "cultist-w-flamer",
+              "cultist-w-heavy-stubber",
+              "cultist-w-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -6515,6 +6556,28 @@
           "defiler": 1
         },
         "points": 250
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "electroscourge",
+        "name": "Electroscourge",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-missile-launcher-electroscourge"
+              },
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-baleflamer-electroscourge"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -9372,6 +9435,96 @@
           "helbrute": 1
         },
         "points": 115
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "power-scourge",
+        "name": "Power scourge",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-helbrute-fist-power-scourge"
+              },
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-multi-melta-power-scourge"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "missile-launcher",
+        "name": "Missile launcher",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-helbrute-fist-missile-launcher"
+              },
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-multi-melta-missile-launcher"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "helbrute-hammer",
+        "name": "Helbrute hammer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-helbrute-fist-helbrute-hammer"
+              },
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-multi-melta-helbrute-hammer"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-scourge-helbrute-hammer",
+        "name": "Power scourge / Helbrute hammer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-helbrute-fist-power-scourge"
+              },
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-multi-melta-power-scourge"
+              },
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-helbrute-fist-helbrute-hammer"
+              },
+              {
+                "modelGroupId": "helbrute",
+                "optionId": "replace-multi-melta-helbrute-hammer"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -16005,6 +16158,23 @@
           "plague-marine-w-plague-belcher": 0
         },
         "points": 190
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "plague-marine-w-meltagun-plague-marine-w-plasma-gun-plague-m",
+        "name": "Plague Marine w/ meltagun / Plague Marine w/ plasma gun / Plague Marine w/ plague belcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "plague-marine-w-meltagun",
+              "plague-marine-w-plasma-gun",
+              "plague-marine-w-plague-belcher"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },

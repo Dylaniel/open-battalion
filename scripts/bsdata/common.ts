@@ -181,6 +181,9 @@ export interface RunDiagnostics {
   datasheetsWithoutStats: string[];
   /** Wrapper groups whose shared max the unit's size can pass and no limit carries. */
   uncarriedSharedMax: string[];
+  /** Shared limits emitted, and maxima left out, per form (`sharedLimits.ts`), with their units. */
+  sharedCarried: Map<string, Set<string>>;
+  sharedSkipped: Map<string, Set<string>>;
   /** What the bounds of the point tier search left out, as "faction / unit: what: why". */
   leftOutAtSearchBounds: string[];
   datasheetsWithoutWeapons: string[];
@@ -267,6 +270,8 @@ export const newDiagnostics = (): RunDiagnostics => ({
   perModelCostedUnits: [],
   datasheetsWithoutStats: [],
   uncarriedSharedMax: [],
+  sharedCarried: new Map<string, Set<string>>(),
+  sharedSkipped: new Map<string, Set<string>>(),
   leftOutAtSearchBounds: [],
   datasheetsWithoutWeapons: [],
   datasheetsWithoutPoints: [],

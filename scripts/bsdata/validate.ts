@@ -291,13 +291,6 @@ const checkSharedLimits = (unit: Unit, where: string, errors: string[]): void =>
 export const MAX_CHECKED_MIXES = 100_000;
 
 /**
- * Units left out of the priced-mix check, by id and faction, while their data lacks a limit:
- * each mix found is one BSData forbids through a shared pool of models the data doesn't carry
- * yet. The entry stops applying once the unit has `sharedLimits`.
- */
-const UNCHECKED_PRICED_MIXES = new Set(['Space Marines|bike-squad-legends']);
-
-/**
  * Where a unit has more than one price at a size, its price depends on which models it has, so
  * every mix its limits allow needs its own tier (`resolveModelGroupPoints` would otherwise charge another mix's price).
  */
@@ -312,10 +305,6 @@ const checkPricedMixes = (unit: Unit, where: string, errors: string[]): void => 
     prices.set(size, (prices.get(size) ?? new Set<number>()).add(tier.points));
   });
   if (!Array.from(prices.values()).some((set) => set.size > 1)) return;
-  if (unit.sharedLimits === undefined && UNCHECKED_PRICED_MIXES.has(unit.faction + '|' + unit.id)) {
-    console.warn(where + 'priced mixes not checked: a shared pool of models is missing from the data');
-    return;
-  }
   const largest = Math.max(...Array.from(prices.keys()));
   // The sizes to try run from the groups' own minimums to their maximums, so a unit whose
   // smallest or largest tier is missing is still caught.

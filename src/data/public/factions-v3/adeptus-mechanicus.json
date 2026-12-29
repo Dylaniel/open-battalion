@@ -8226,6 +8226,36 @@
         },
         "points": 155
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "4-9-sicarian-infiltrators",
+        "name": "4-9 Sicarian Infiltrators",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "sicarian-infiltrator-power-weapon-stubcarbine",
+              "sicarian-infiltrator-taser-goad-flechette-blaster"
+            ]
+          }
+        ],
+        "max": 9
+      },
+      {
+        "id": "sicarian-infiltrator-princeps",
+        "name": "Sicarian Infiltrator Princeps",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "sicarian-infiltrator-princeps-power-weapon-stub-carbine",
+              "sicarian-infiltrator-princeps-taser-goad-flechette-blaster"
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -8413,6 +8443,36 @@
           "sicarian-ruststalker-princeps-transonic-razor-chordclaw": 1
         },
         "points": 165
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "sicarian-ruststalker-transonic-razor-chordclaw-sicarian-rust",
+        "name": "Sicarian Ruststalker (Transonic razor & chordclaw) / Sicarian Ruststalker (Transonic blades)",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "sicarian-ruststalker-transonic-razor-chordclaw",
+              "sicarian-ruststalker-transonic-blades"
+            ]
+          }
+        ],
+        "max": 9
+      },
+      {
+        "id": "sicarian-ruststalker-princeps",
+        "name": "Sicarian Ruststalker Princeps",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "sicarian-ruststalker-princeps-transonic-blades-chordclaw",
+              "sicarian-ruststalker-princeps-transonic-razor-chordclaw"
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },

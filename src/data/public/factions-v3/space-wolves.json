@@ -8150,6 +8150,25 @@
         },
         "points": 240
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "up-to-2",
+        "name": "Up to 2",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyclaw-w-plasma-pistol",
+              "skyclaw-w-flamer",
+              "skyclaw-w-grav-gun",
+              "skyclaw-w-plasma-gun",
+              "skyclaw-w-meltagun"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -19909,6 +19928,22 @@
           "wolf-scout-w-plasma-pistol": 0
         },
         "points": 160
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "wolf-scout-w-power-weapon-wolf-scout-w-plasma-pistol",
+        "name": "Wolf Scout w/ power weapon / Wolf Scout w/ plasma pistol",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "wolf-scout-w-power-weapon",
+              "wolf-scout-w-plasma-pistol"
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },

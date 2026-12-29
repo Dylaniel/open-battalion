@@ -11302,6 +11302,23 @@
         },
         "points": 85
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "kroot-farstalker-w-dvorgite-skinner-kroot-farstalker-w-londa",
+        "name": "Kroot Farstalker w/ Dvorgite skinner / Kroot Farstalker w/ Londaxi tribalest / Kroot Farstalker",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kroot-farstalker-w-dvorgite-skinner",
+              "kroot-farstalker-w-londaxi-tribalest",
+              "kroot-farstalker-2"
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -13621,6 +13638,44 @@
         },
         "points": 90
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "semi-automatic-grenade-launcher",
+        "name": "Semi-automatic grenade launcher",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "pathfinder-shasui",
+                "optionId": "semi-automatic-grenade-launcher"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "pathfinders-w-pulse-carbine-and-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "pathfinders-w-ion-rifle-pathfinders-w-rail-rifle",
+        "name": "Pathfinders w/ ion rifle / Pathfinders w/ rail rifle",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "pathfinders-w-ion-rifle",
+              "pathfinders-w-rail-rifle"
+            ]
+          }
+        ],
+        "max": 3
+      }
     ]
   },
   {
@@ -15771,6 +15826,30 @@
           "stealth-shasvre": 1
         },
         "points": 100
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "fusion-blaster",
+        "name": "Fusion blaster",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "stealth-shasvre",
+                "optionId": "burst-cannon-fusion-blaster"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "stealth-shasui-w-fusion-blaster"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },

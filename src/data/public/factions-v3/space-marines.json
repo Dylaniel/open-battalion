@@ -10587,6 +10587,25 @@
         },
         "points": 215
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "space-marine-bikers",
+        "name": "Space Marine Bikers",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "biker-sergeant",
+              "space-marine-bikers-w-bolt-pistol",
+              "space-marine-bikers-w-astartes-chainsword",
+              "space-marine-bikers-w-special-weapon"
+            ]
+          }
+        ],
+        "min": 3,
+        "max": 6
+      }
     ]
   },
   {
@@ -17390,6 +17409,28 @@
           "captain-on-bike-legends": 1
         },
         "points": 95
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "relic-shield-close-combat-weapon-and-relic-shield",
+        "name": "Relic Shield / Close Combat Weapon and Relic Shield",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "captain-on-bike-legends",
+                "optionId": "replace-bolt-pistol-relic-shield"
+              },
+              {
+                "modelGroupId": "captain-on-bike-legends",
+                "optionId": "replace-astartes-chainsword-close-combat-weapon-and-relic-shield"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -35871,6 +35912,30 @@
           "intercessor-w-grenade-launcher": 0
         },
         "points": 160
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "bolt-rifle-w-grenade-launcher-astartes-grenade-launcher",
+        "name": "Bolt Rifle w/ Grenade Launcher / Astartes grenade launcher",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "intercessor-sergeant",
+                "optionId": "weapon-1-bolt-rifle-w-grenade-launcher"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "intercessor-w-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },

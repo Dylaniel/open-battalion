@@ -2000,6 +2000,92 @@
         },
         "points": 145
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "chainfist-and-combi-bolter-chainfist-and-combi-weapon-chainf",
+        "name": "Chainfist and combi-bolter / Chainfist and combi-weapon / Chainfist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "wargear-chainfist-and-combi-bolter"
+              },
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "wargear-chainfist-and-combi-weapon"
+              },
+              {
+                "modelGroupId": "heavy-weapon",
+                "optionId": "melee-weapon-chainfist"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "chainfist-and-combi-bolter",
+              "chainfist-and-combi-weapon"
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-fist-and-combi-bolter-power-fist-and-combi-weapon-powe",
+        "name": "Power fist and combi-bolter / Power fist and combi-weapon / Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "wargear-power-fist-and-combi-bolter"
+              },
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "wargear-power-fist-and-combi-weapon"
+              },
+              {
+                "modelGroupId": "heavy-weapon",
+                "optionId": "melee-weapon-power-fist"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "power-fist-and-combi-weapon",
+              "power-fist-and-combi-bolter"
+            ]
+          }
+        ],
+        "max": 3
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "wargear-paired-accursed-weapons"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "paired-accursed-weapons"
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -3699,6 +3785,28 @@
           "defiler": 1
         },
         "points": 250
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "electroscourge",
+        "name": "Electroscourge",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-missile-launcher-electroscourge"
+              },
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-baleflamer-electroscourge"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },

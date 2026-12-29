@@ -5268,6 +5268,28 @@
         },
         "points": 250
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "electroscourge",
+        "name": "Electroscourge",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-missile-launcher-electroscourge"
+              },
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-baleflamer-electroscourge"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -13998,6 +14020,22 @@
           "scarab-occult-terminator-w-soulreaper-cannon": 0
         },
         "points": 360
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "scarab-occult-terminator-w-heavy-warpflamer-scarab-occult-te",
+        "name": "Scarab Occult Terminator w/ heavy warpflamer / Scarab Occult Terminator w/ soulreaper cannon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "scarab-occult-terminator-w-heavy-warpflamer",
+              "scarab-occult-terminator-w-soulreaper-cannon"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },

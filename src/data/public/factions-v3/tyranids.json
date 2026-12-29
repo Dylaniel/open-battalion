@@ -2654,6 +2654,96 @@
         },
         "points": 195
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "heavy-venom-cannon",
+        "name": "Heavy venom cannon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "hive-tyrant",
+                "optionId": "monstrous-bonesword-and-lash-whip-heavy-venom-cannon"
+              },
+              {
+                "modelGroupId": "hive-tyrant",
+                "optionId": "monstrous-scything-talons-heavy-venom-cannon"
+              }
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "option",
+                "refs": [
+                  {
+                    "modelGroupId": "hive-tyrant",
+                    "optionId": "monstrous-bonesword-and-lash-whip-stranglethorn-cannon"
+                  },
+                  {
+                    "modelGroupId": "hive-tyrant",
+                    "optionId": "monstrous-scything-talons-stranglethorn-cannon"
+                  }
+                ]
+              },
+              "op": "atLeast",
+              "value": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "stranglethorn-cannon",
+        "name": "Stranglethorn cannon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "hive-tyrant",
+                "optionId": "monstrous-bonesword-and-lash-whip-stranglethorn-cannon"
+              },
+              {
+                "modelGroupId": "hive-tyrant",
+                "optionId": "monstrous-scything-talons-stranglethorn-cannon"
+              }
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "option",
+                "refs": [
+                  {
+                    "modelGroupId": "hive-tyrant",
+                    "optionId": "monstrous-bonesword-and-lash-whip-heavy-venom-cannon"
+                  },
+                  {
+                    "modelGroupId": "hive-tyrant",
+                    "optionId": "monstrous-scything-talons-heavy-venom-cannon"
+                  }
+                ]
+              },
+              "op": "atLeast",
+              "value": 1
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -9959,6 +10049,125 @@
           "termagant-w-strangleweb": 0
         },
         "points": 120
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "shardlauncher",
+        "name": "Shardlauncher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "termagant-w-shardlauncher"
+            ]
+          }
+        ],
+        "max": 0,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "spike-rifle",
+        "name": "Spike rifle",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "termagant-w-spike-rifle"
+            ]
+          }
+        ],
+        "max": 0,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "strangleweb",
+        "name": "Strangleweb",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "termagant-w-strangleweb"
+            ]
+          }
+        ],
+        "max": 0,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 20
+            }
+          }
+        ]
       }
     ]
   },

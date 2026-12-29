@@ -7304,6 +7304,112 @@
         },
         "points": 160
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "close-combat-weapon-power-fist-thunder-hammer-power-weapon-a",
+        "name": "Close Combat Weapon / Power Fist / Thunder Hammer / Power weapon / Astartes Chainsword",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-close-combat-weapon-close-combat-weapon"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-close-combat-weapon-power-fist"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-close-combat-weapon-thunder-hammer"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-close-combat-weapon-power-weapon"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-close-combat-weapon-astartes-chainsword"
+              }
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "option",
+                "refs": [
+                  {
+                    "modelGroupId": "death-company-marine-w-alternate-weapons",
+                    "optionId": "replace-close-combat-weapon-close-combat-weapon"
+                  }
+                ]
+              },
+              "op": "equalTo",
+              "value": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "bolt-rifle-hand-flamer-inferno-pistol-plasma-pistol-astartes",
+        "name": "Bolt Rifle / Hand flamer / Inferno Pistol / Plasma pistol / Astartes Chainsword",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-bolt-rifle-bolt-rifle"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-bolt-rifle-hand-flamer"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-bolt-rifle-inferno-pistol"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-bolt-rifle-plasma-pistol"
+              },
+              {
+                "modelGroupId": "death-company-marine-w-alternate-weapons",
+                "optionId": "replace-bolt-rifle-astartes-chainsword"
+              }
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "option",
+                "refs": [
+                  {
+                    "modelGroupId": "death-company-marine-w-alternate-weapons",
+                    "optionId": "replace-bolt-rifle-bolt-rifle"
+                  }
+                ]
+              },
+              "op": "equalTo",
+              "value": 0
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -11501,6 +11607,38 @@
         "exclusiveWith": [],
         "name": "Sanguinary Banner",
         "groupId": "sanguinary-banner"
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno Pistol",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "sanguinary-guard",
+                "optionId": "ranged-weapon-inferno-pistol"
+              }
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 6
+            }
+          }
+        ]
       }
     ]
   },

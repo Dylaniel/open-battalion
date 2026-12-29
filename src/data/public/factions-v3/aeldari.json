@@ -4886,6 +4886,352 @@
         },
         "points": 275
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "5-10-corsair-reavers",
+        "name": "5-10 Corsair Reavers",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-corsair-firearm",
+              "reaver-w-sparglaive",
+              "reaver-w-dark-lance",
+              "reaver-w-blaster",
+              "reaver-w-flamer",
+              "reaver-w-fusion-gun",
+              "reaver-w-shredder",
+              "reaver-w-shuriken-cannon",
+              "reaver-w-splinter-cannon",
+              "reaver-w-aeldari-missile-launcher"
+            ]
+          }
+        ],
+        "max": 10
+      },
+      {
+        "id": "reaver",
+        "name": "Reaver",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-dark-lance",
+              "reaver-w-blaster",
+              "reaver-w-flamer",
+              "reaver-w-fusion-gun",
+              "reaver-w-shredder",
+              "reaver-w-shuriken-cannon",
+              "reaver-w-splinter-cannon",
+              "reaver-w-aeldari-missile-launcher"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-dark-lance"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-dark-lance"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "blaster",
+        "name": "Blaster",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-blaster"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-blaster"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "flamer",
+        "name": "Flamer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-flamer"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-flamer"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "fusion-gun",
+        "name": "Fusion gun",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-fusion-gun"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-fusion-gun"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "shredder",
+        "name": "Shredder",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-shredder"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-shredder"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "shuriken-cannon",
+        "name": "Shuriken cannon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-shuriken-cannon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-shuriken-cannon"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "splinter-cannon",
+        "name": "Splinter cannon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-splinter-cannon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-splinter-cannon"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "aeldari-missile-launcher",
+        "name": "Aeldari missile launcher",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-aeldari-missile-launcher"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "reaver-w-aeldari-missile-launcher"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -6215,6 +6561,354 @@
         },
         "points": 275
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "5-10-corsair-skyreavers",
+        "name": "5-10 Corsair Skyreavers",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-corsair-firearm",
+              "skyreaver-w-shardcarbine",
+              "skyreaver-w-shuriken-catapult",
+              "skyreaver-w-sparglaive",
+              "skyreaver-w-dark-lance",
+              "skyreaver-w-blaster",
+              "skyreaver-w-flamer",
+              "skyreaver-w-fusion-gun",
+              "skyreaver-w-shredder",
+              "skyreaver-w-shuriken-cannon",
+              "skyreaver-w-splinter-cannon",
+              "skyreaver-w-aeldari-missile-launcher"
+            ]
+          }
+        ],
+        "max": 10
+      },
+      {
+        "id": "skyreaver",
+        "name": "Skyreaver",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-dark-lance",
+              "skyreaver-w-blaster",
+              "skyreaver-w-flamer",
+              "skyreaver-w-fusion-gun",
+              "skyreaver-w-shredder",
+              "skyreaver-w-shuriken-cannon",
+              "skyreaver-w-splinter-cannon",
+              "skyreaver-w-aeldari-missile-launcher"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-dark-lance"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-dark-lance"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "blaster",
+        "name": "Blaster",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-blaster"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-blaster"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "flamer",
+        "name": "Flamer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-flamer"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-flamer"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "fusion-gun",
+        "name": "Fusion gun",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-fusion-gun"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-fusion-gun"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "shredder",
+        "name": "Shredder",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-shredder"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-shredder"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "shuriken-cannon",
+        "name": "Shuriken cannon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-shuriken-cannon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-shuriken-cannon"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "splinter-cannon",
+        "name": "Splinter cannon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-splinter-cannon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-splinter-cannon"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "aeldari-missile-launcher",
+        "name": "Aeldari missile launcher",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-aeldari-missile-launcher"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-aeldari-missile-launcher"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -7016,6 +7710,38 @@
         },
         "points": 150
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "skyreaver-w-blaster-skyreaver-w-flamer-skyreaver-w-fusion-gu",
+        "name": "Skyreaver w/ blaster / Skyreaver w/ flamer / Skyreaver w/ fusion gun / Skyreaver w/ shredder",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "skyreaver-w-blaster",
+              "skyreaver-w-flamer",
+              "skyreaver-w-fusion-gun",
+              "skyreaver-w-shredder"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -7813,6 +8539,22 @@
           "voidreaver-felarch": 1
         },
         "points": 110
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "voidreaver-with-blaster-voidreaver-with-shredder",
+        "name": "Voidreaver with Blaster / Voidreaver with Shredder",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "voidreaver-with-blaster",
+              "voidreaver-with-shredder"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },
@@ -23610,6 +24352,51 @@
         },
         "points": 110
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "flamer",
+        "name": "Flamer",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "storm-guardian-with-flamer",
+              "storm-guardian-with-flamer-power-sword"
+            ]
+          }
+        ],
+        "max": 2
+      },
+      {
+        "id": "fusion-gun",
+        "name": "Fusion gun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "storm-guardian-with-fusion-gun",
+              "storm-guardian-with-fusion-gun-power-sword"
+            ]
+          }
+        ],
+        "max": 2
+      },
+      {
+        "id": "power-sword",
+        "name": "Power sword",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "storm-guardian-with-power-sword",
+              "storm-guardian-with-flamer-power-sword",
+              "storm-guardian-with-fusion-gun-power-sword"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -24804,6 +25591,80 @@
           "lead-player": 1
         },
         "points": 205
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "fusion-pistol",
+        "name": "Fusion Pistol",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "lead-player",
+                "optionId": "pistol-fusion-pistol"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "player-with-fusion-pistol"
+            ]
+          }
+        ],
+        "max": 4,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "neuro-disruptor",
+        "name": "Neuro Disruptor",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "lead-player",
+                "optionId": "pistol-neuro-disruptor"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "player-with-neuro-disruptor"
+            ]
+          }
+        ],
+        "max": 4,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -31741,6 +32602,66 @@
           "arena-champion": 1
         },
         "points": 120
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "cluster-caltrops-grav-talon",
+        "name": "Cluster Caltrops / Grav Talon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver",
+                "optionId": "reaver-wargear-cluster-caltrops"
+              },
+              {
+                "modelGroupId": "reaver",
+                "optionId": "reaver-wargear-grav-talon"
+              },
+              {
+                "modelGroupId": "reaver-with-blaster",
+                "optionId": "reaver-wargear-cluster-caltrops"
+              },
+              {
+                "modelGroupId": "reaver-with-blaster",
+                "optionId": "reaver-wargear-grav-talon"
+              },
+              {
+                "modelGroupId": "reaver-with-heat-lance",
+                "optionId": "reaver-wargear-cluster-caltrops"
+              },
+              {
+                "modelGroupId": "reaver-with-heat-lance",
+                "optionId": "reaver-wargear-grav-talon"
+              },
+              {
+                "modelGroupId": "arena-champion",
+                "optionId": "reaver-wargear-cluster-caltrops"
+              },
+              {
+                "modelGroupId": "arena-champion",
+                "optionId": "reaver-wargear-grav-talon"
+              }
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "equalTo",
+              "value": 6
+            }
+          }
+        ]
       }
     ]
   },

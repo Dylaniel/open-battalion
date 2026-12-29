@@ -4103,6 +4103,30 @@
         },
         "points": 350
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "terminator-champion",
+                "optionId": "weapons-paired-accursed-weapons"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "paired-accursed-weapons"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -5744,6 +5768,28 @@
           "defiler": 1
         },
         "points": 250
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "electroscourge",
+        "name": "Electroscourge",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-missile-launcher-electroscourge"
+              },
+              {
+                "modelGroupId": "defiler",
+                "optionId": "replace-heavy-baleflamer-electroscourge"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -9959,6 +10005,22 @@
         "name": "Icon of Khorne",
         "groupId": "icon-of-khorne"
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "dishonoured-w-skullsmasher-and-mangler-dishonoured-w-paired-",
+        "name": "Dishonoured w/ skullsmasher and mangler / Dishonoured w/ paired manglers",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "dishonoured-w-skullsmasher-and-mangler",
+              "dishonoured-w-paired-manglers"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -10381,6 +10443,36 @@
         "exclusiveWith": [],
         "name": "Icon of Khorne",
         "groupId": "icon-of-khorne"
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "khornate-eviscerator",
+        "name": "Khornate eviscerator",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "khorne-berzerker-w-eviscerator-and-bolt-pistol",
+              "khorne-berzerker-w-eviscerator-and-plasma-pistol"
+            ]
+          }
+        ],
+        "max": 4
+      },
+      {
+        "id": "plasma-pistol",
+        "name": "Plasma pistol",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "khorne-berzerker-w-eviscerator-and-plasma-pistol",
+              "khorne-berzerker-w-chainblade-and-plasma-pistol"
+            ]
+          }
+        ],
+        "max": 4
       }
     ]
   },
