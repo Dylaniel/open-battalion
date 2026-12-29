@@ -37,10 +37,15 @@ const alternatives = (tree: CondTree): XmlNode[][] => {
  * The most of the counted entry a test leaves. "Exactly K" is "more than K - 1" only where K is
  * all there can be (`mostOf`).
  */
-const capOf = (test: XmlNode, mostOf: (childId: string) => number): number | undefined => {
+const capOf = (
+  test: XmlNode,
+  mostOf: (childId: string) => number,
+  scopeOk: (scope: string | undefined) => boolean
+): number | undefined => {
   const type = attr(test, 'type');
   const value = toNumber(attr(test, 'value'));
   if (value === undefined || attr(test, 'field') !== 'selections') return undefined;
+  if (!scopeOk(attr(test, 'scope'))) return undefined;
   if (type === 'greaterThan') return value;
   if (type === 'atLeast' && value >= 1) return value - 1;
   if (type === 'equalTo' && value >= 1 && mostOf(attr(test, 'childId') ?? '') === value) {
@@ -59,25 +64,37 @@ const countsAnyModel = (test: XmlNode): boolean => attr(test, 'childId') === 'mo
  */
 export const errorCapOf = (
   tree: CondTree | undefined,
-  mostOf: (childId: string) => number
+  mostOf: (childId: string) => number,
+  scopeOk: (scope: string | undefined) => boolean = () => true,
+  countsModels: (test: XmlNode) => boolean = countsAnyModel
 ): ErrorCap | undefined => {
   if (tree === undefined) return undefined;
   let childId: string | undefined;
   const steps: CapStep[] = [];
   for (const tests of alternatives(tree)) {
     const items = tests.filter((t) => !countsAnyModel(t));
-    const above = items.filter((t) => (capOf(t, mostOf) ?? 0) >= 1);
-    const counted = items.length === 1 ? items[0] : above.length === 1 ? above[0] : undefined;
+    const above = items.filter((t) => (capOf(t, mostOf, scopeOk) ?? 0) >= 1);
+    const nonUpperModel = items.filter(
+      (t) => !(countsModels(t) && (attr(t, 'type') === 'lessThan' || attr(t, 'type') === 'atMost'))
+    );
+    const counted =
+      items.length === 1
+        ? items[0]
+        : nonUpperModel.length === 1
+          ? nonUpperModel[0]
+          : above.length === 1
+            ? above[0]
+            : undefined;
     if (counted === undefined) return undefined;
     const rest = tests.filter((t) => t !== counted);
     if (
       rest.some(
-        (t) => !countsAnyModel(t) && !(attr(t, 'type') === 'atLeast' && attr(t, 'value') === '1')
+        (t) => !countsModels(t) && !(attr(t, 'type') === 'atLeast' && attr(t, 'value') === '1')
       )
     ) {
       return undefined;
     }
-    const max = capOf(counted, mostOf);
+    const max = capOf(counted, mostOf, scopeOk);
     const id = attr(counted, 'childId');
     if (max === undefined || id === undefined) return undefined;
     if (childId !== undefined && childId !== id) return undefined;

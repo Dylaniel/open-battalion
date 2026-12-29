@@ -80,6 +80,8 @@ export interface SharedReadInput {
   branchUpgradeMins?: ReadonlyMap<string, number>;
   /** The largest legal size of the unit. */
   largest: number;
+  /** Fewest models in any priced tier (to skip wrapper minimums that always hold). */
+  smallest?: number;
   /** The unit has two prices at one size, so a pool of models needs its minimum too. */
   pricedByMix: boolean;
   /** Wrapper groups a composition choice holds (per-size limits) or `sharedMaxLimits` carries. */
@@ -243,7 +245,12 @@ const collectPlaces = (
     by: XmlNode
   ): void => {
     [...maximaOf(nodes), ...walk.open].forEach((max) => addPlace(max.places, place, by, copies));
-    [...nodes.flatMap(idsOf), ...walk.groups].forEach((id) => {
+    const categoryIds = nodes.flatMap((n) =>
+      listOf(n, 'categoryLinks', 'categoryLink')
+        .map((c) => attr(c, 'targetId'))
+        .filter((id): id is string => id !== undefined)
+    );
+    [...nodes.flatMap(idsOf), ...walk.groups, ...categoryIds].forEach((id) => {
       const places = byTarget.get(id) ?? new Map();
       addPlace(places, place, by, copies);
       byTarget.set(id, places);
@@ -866,7 +873,7 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     diagnostics.sharedSkipped.set(form, units);
   };
   const datasheetId = attr(datasheet, 'id');
-  const ctx = unitContextOf(datasheetId, models, input.branchUpgradeMins, input.unitBuild);
+  const ctx = unitContextOf(datasheetId, models, input.branchUpgradeMins, input.unitBuild, input.index);
   const { found, byTarget, holders } = collectPlaces(input);
   const groups: ModelGroup[] = models.map((m) => m.group);
   const oneModel = groups.length === 1 && groups[0].maxQuantity === 1;
@@ -908,12 +915,23 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
     if (places.length === 0) continue;
     const scope = max.scope;
     let form = 'unit-wide maximum';
+    let groupFloorOnly = false;
     if (scope === 'parent' || scope === 'self') {
-      // A maximum on a group of model entries; on anything else it is per model.
-      if (max.group === undefined || places.some((p) => p.place.optionId !== undefined)) continue;
       const wrapperId = Array.from(max.holders).flatMap(idsOf);
       if (wrapperId.some((id) => input.skipWrappers.has(id))) continue;
-      form = 'maximum on a group of model entries';
+      const modelPool = max.group !== undefined && places.every((p) => p.place.optionId === undefined);
+      const groupIds = new Set(
+        places.flatMap((p) => {
+          if (p.place.optionId === undefined) return [];
+          const model = modelOf(models, p.place.modelGroupId);
+          const opt = model?.build.options.find((o) => o.id === p.place.optionId);
+          return opt === undefined ? [] : [opt.groupId ?? opt.id];
+        })
+      );
+      const singleUnitLoadout =
+        oneModel && max.group !== undefined && places.every((p) => p.place.optionId !== undefined) && groupIds.size > 1;
+      if (!modelPool && !singleUnitLoadout) continue;
+      form = modelPool ? 'maximum on a group of model entries' : 'maximum of a one-model unit';
     } else if (scope === 'force' || scope === 'roster') {
       continue;
     } else if (scope === 'model' || scope === 'model-or-unit') {
@@ -932,7 +950,10 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       // Another datasheet's scope says nothing about this unit.
       if (under.length === 0) continue;
       const isGroup = under.some((m) => (m.wrapperPath ?? []).includes(scope));
-      if (!isGroup && !oneModel) {
+      const singleGroup =
+        under.length === 1 &&
+        potential(under[0].group.maxQuantity, under[0].group.limitModifiers, 'max') === 1;
+      if (!isGroup && !oneModel && !singleGroup) {
         skip('maximum per model');
         continue;
       }
@@ -963,15 +984,36 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       modifiers = [];
       value = most;
     }
+  const floor =
+      form === 'maximum on a group of model entries'
+        ? (() => {
+            const raw = poolMinimum(input, max, places);
+            if (raw === undefined) return undefined;
+            const mgIds = new Set(places.map((p) => p.place.modelGroupId));
+            const outsideMax = models
+              .filter((m) => !mgIds.has(m.group.id))
+              .reduce((sum, m) => sum + potential(m.group.maxQuantity, m.group.limitModifiers, 'max'), 0);
+            return input.smallest !== undefined
+              ? input.smallest - outsideMax < raw
+                ? raw
+                : undefined
+              : input.pricedByMix
+                ? raw
+                : undefined;
+          })()
+        : undefined;
     // Never passed: below what every state allows.
     const lowest = modifiers.some((m) => (m.op === 'set' ? m.value < value : m.value < 0))
       ? 0
       : value;
-    if (reachOf(input, places) <= lowest) continue;
+    if (reachOf(input, places) <= lowest) {
+      if (floor === undefined) continue;
+      groupFloorOnly = true;
+    }
     // `unitMax` counts an option id over every model group, and a model group has bounds of its
     // own: either may carry the limit already.
     const optionIds = new Set(places.map((p) => p.place.optionId));
-    if (optionIds.size === 1 && places.every((p) => p.copies === 1)) {
+    if (!groupFloorOnly && optionIds.size === 1 && places.every((p) => p.copies === 1)) {
       const [optionId] = Array.from(optionIds);
       const carriesIt = ({ place }: { place: Place }): boolean => {
         const model = modelOf(models, place.modelGroupId);
@@ -989,12 +1031,7 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
         continue;
       }
     }
-    // Which mix costs what is only settled when the pool is full enough to be a legal unit.
-    const floor =
-      input.pricedByMix && form === 'maximum on a group of model entries'
-        ? poolMinimum(input, max, places)
-        : undefined;
-    emit(places, value, modifiers, max.group, form, floor);
+    emit(places, groupFloorOnly ? undefined : value, groupFloorOnly ? [] : modifiers, max.group, form, floor);
   }
 
   // "Cannot have both": an error over two entries of which the unit may hold one of each.
@@ -1038,8 +1075,26 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
   };
 
   /** A message that states a cap on one entry, whatever that entry is (`errorCaps.ts`). */
+  const isWrapperOrModelId = (id: string | undefined): boolean =>
+    id !== undefined &&
+    models.some(
+      (m) =>
+        (m.wrapperPath ?? []).includes(id) ||
+        idsOf(m.node).includes(id) ||
+        (m.linkNode !== undefined && idsOf(m.linkNode).includes(id))
+    );
+  const capScopeOk = (scope: string | undefined): boolean =>
+    unitScope(scope) ||
+    scope === 'parent' ||
+    scope === 'self' ||
+    isWrapperOrModelId(scope) ||
+    (oneModel && (scope === 'model' || scope === 'model-or-unit'));
+  const countsModels = (test: XmlNode): boolean => {
+    const cid = attr(test, 'childId');
+    return cid === 'model' || isWrapperOrModelId(cid);
+  };
   const cap = (mod: RawModifier, tree: CondTree | undefined): boolean => {
-    const read = errorCapOf(tree, mostOf);
+    const read = errorCapOf(tree, mostOf, capScopeOk, countsModels);
     if (read === undefined) return false;
     const places = placesOf(read.childId);
     if (places.length === 0) return false;
@@ -1084,6 +1139,31 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
       })
   );
 
+  // Combine a plain constraint max with an unbased error-cap modifier list on the exact same
+  // places (e.g. Blightlord Terminators' Combi-weapon: max 6, set 3 under 10, set 0 under 5).
+  const placeSig = (places: { place: Place; copies: number }[]): string =>
+    JSON.stringify(places.map((p) => placeKey(p.place) + 'x' + p.copies).sort());
+  const merged: Candidate[] = [];
+  for (const cand of kept) {
+    if (cand.min === undefined && cand.max === undefined && cand.modifiers.every((m) => m.op === 'set')) {
+      const sig = placeSig(cand.places);
+      const base = merged.find(
+        (b) =>
+          b.min === undefined &&
+          b.max !== undefined &&
+          b.modifiers.length === 0 &&
+          placeSig(b.places) === sig &&
+          cand.modifiers.every((m) => m.value <= (b.max as number))
+      );
+      if (base !== undefined) {
+        base.modifiers = cand.modifiers.filter((m) => m.value < (base.max as number));
+        base.form = cand.form;
+        continue;
+      }
+    }
+    merged.push(cand);
+  }
+  kept = merged;
   kept.forEach((narrow) => {
     if (kept.some((wide) => wide !== narrow && covers(wide, narrow)))
       kept = kept.filter((c) => c !== narrow);

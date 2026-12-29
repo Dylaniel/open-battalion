@@ -2054,6 +2054,9 @@ const allocateResolvedNode = (
       }))
       .sort((a, b) => {
         if (a.isDefault !== b.isDefault) return a.isDefault ? -1 : 1;
+        const aReq = children[a.idx].min > 0;
+        const bReq = children[b.idx].min > 0;
+        if (aReq !== bReq) return aReq ? -1 : 1;
         if (b.headroom !== a.headroom) return b.headroom - a.headroom;
         return a.idx - b.idx;
       });
@@ -2539,6 +2542,85 @@ export const attachBranchGroupCaps = (
         }
       }
     }
+    // Per-branch model bounds: where a model group's min or max differs between disjoint `[1..1]`
+    // size branches (including absent = 0..0 in one branch, e.g. Wolf Scouts' carbine, Guard
+    // squads' sergeants/vox/flamers/specials, Jakhals' Dishonoured), emit `set` steps by unit size.
+    const branchModelBounds = (nodes: ReadonlyArray<SquadNode>, out: Map<string, { min: number; max: number }>): void => {
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        if (n.kind === 'model') {
+          const prev = out.get(n.groupId);
+          out.set(
+            n.groupId,
+            prev === undefined
+              ? { min: n.min, max: n.max }
+              : { min: Math.min(prev.min, n.min), max: Math.max(prev.max, n.max) }
+          );
+        } else if (n.kind === 'group') {
+          const inner = new Map<string, { min: number; max: number }>();
+          branchModelBounds(n.children, inner);
+          inner.forEach((b, gid) => {
+            const clampedMax = n.bounds.max === undefined ? b.max : Math.min(b.max, n.bounds.max);
+            const prev = out.get(gid);
+            out.set(
+              gid,
+              prev === undefined
+                ? { min: b.min, max: clampedMax }
+                : { min: Math.min(prev.min, b.min), max: Math.max(prev.max, clampedMax) }
+            );
+          });
+        }
+      }
+    };
+    const perBranch = branches.map((br) => {
+      const m = new Map<string, { min: number; max: number }>();
+      branchModelBounds(br.children, m);
+      return m;
+    });
+    const allIds = new Set<string>();
+    perBranch.forEach((m) => m.forEach((_, id) => allIds.add(id)));
+    allIds.forEach((id) => {
+      const mg = modelGroups[id];
+      if (mg === undefined) return;
+      const existing = mg.limitModifiers ?? [];
+      const hasMaxPerCount = existing.some((m) => m.field === 'max' && m.perCount !== undefined);
+      const hasMinPerCount = existing.some((m) => m.field === 'min' && m.perCount !== undefined);
+      // Prepend branch `set` bounds so existing per-model/per-pool modifiers inside a branch apply after.
+      // For the smallest branch's `max`, gate at `<= br.max` (not `< branches[1].min`): otherwise
+      // every member hits its small-size cap before the total can reach the next branch, locking
+      // the player out of growing the squad (e.g. Cadian Shock Troops stuck at 13 of 20 models).
+      const branchMods: LimitModifier[] = [];
+      for (let k = 0; k < branches.length; k += 1) {
+        const br = branches[k];
+        const whenMin: LimitWhen =
+          k === 0
+            ? { count: { kind: 'models' }, op: 'lessThan', value: branches[1].min }
+            : k === branches.length - 1
+              ? { count: { kind: 'models' }, op: 'atLeast', value: br.min }
+              : {
+                  all: [
+                    { count: { kind: 'models' }, op: 'atLeast', value: br.min },
+                    { count: { kind: 'models' }, op: 'lessThan', value: branches[k + 1].min },
+                  ],
+                };
+        const whenMax: LimitWhen =
+          k === 0 ? { count: { kind: 'models' }, op: 'atMost', value: br.max } : whenMin;
+        const b = perBranch[k].get(id) ?? { min: 0, max: 0 };
+        if (!hasMaxPerCount && b.max < mg.maxQuantity) {
+          branchMods.push({ field: 'max', op: 'set', value: b.max, when: whenMax });
+        }
+        if (!hasMinPerCount && b.min > mg.minQuantity) {
+          branchMods.push({ field: 'min', op: 'set', value: b.min, when: whenMin });
+        }
+      }
+      if (branchMods.length > 0) {
+        const deduped = branchMods.filter((bm) => {
+          const s = JSON.stringify(bm);
+          return !existing.some((em) => JSON.stringify(em) === s);
+        });
+        if (deduped.length > 0) mg.limitModifiers = deduped.concat(existing);
+      }
+    });
   }
 };
 

@@ -576,6 +576,7 @@ const buildUnit = (
       unitBuild: unitWargear,
       branchUpgradeMins: squadLayout.branchUpgradeMins,
       largest,
+      smallest: Math.min(...sizes),
       pricedByMix: pointTiers.some((t, i) =>
         pointTiers.some((u, j) => j > i && t.points !== u.points && sizeOf(t.composition) === sizeOf(u.composition))
       ),
