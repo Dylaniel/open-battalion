@@ -58,12 +58,27 @@ describe('parseCorrections', () => {
 
   it.each<[string, unknown, RegExp]>([
     ['not an array', { rows: [] }, /array of rows/],
+    ['an empty list', [], /must not be empty/],
     ['a row that is no object', ['x'], /row 1: not an object/],
     ['a missing field', [{ ...row(), source: undefined }], /"source" is missing/],
     ['an empty datasheet id', [{ ...row(), datasheetId: '' }], /"datasheetId" is missing or empty/],
     ['a misspelt key', [{ ...row(), datasheetID: 'd-1' }], /unknown key "datasheetID"/],
     ['an unknown characteristic', [row({ characteristic: 'Q' })], /unknown characteristic "Q"/],
     ['a value that changes nothing', [row({ value: '7' })], /same as "bsdata"/],
+    ['Range with equal spellings', [row({ characteristic: 'Range', bsdata: '12"', value: '12' })], /same as "bsdata"/],
+    ['Range N/A case-insensitively equal', [row({ characteristic: 'Range', bsdata: 'n/a', value: 'N/A' })], /same as "bsdata"/],
+    ['BS with and without plus', [row({ characteristic: 'BS', bsdata: '3+', value: '3' })], /same as "bsdata"/],
+    ['WS with and without plus', [row({ characteristic: 'WS', bsdata: '4', value: '4+' })], /same as "bsdata"/],
+    ['AP dash vs zero', [row({ characteristic: 'AP', bsdata: '-', value: '0' })], /same as "bsdata"/],
+    ['AP zero vs dash', [row({ characteristic: 'AP', bsdata: '0', value: '-' })], /same as "bsdata"/],
+    ['dice case difference in A', [row({ characteristic: 'A', bsdata: '2d6', value: '2D6' })], /same as "bsdata"/],
+    ['Keywords whitespace difference', [row({ characteristic: 'Keywords', bsdata: 'Alpha,  Beta', value: 'Alpha, Beta' })], /same as "bsdata"/],
+    ['M with and without quotes', [row({ characteristic: 'M', bsdata: '6"', value: '6' })], /same as "bsdata"/],
+    ['M dash vs zero', [row({ characteristic: 'M', bsdata: '-', value: '0' })], /same as "bsdata"/],
+    ['M aircraft plus variants', [row({ characteristic: 'M', bsdata: '20"+', value: '20+' })], /same as "bsdata"/],
+    ['SV with and without plus', [row({ characteristic: 'SV', bsdata: '3', value: '3+' })], /same as "bsdata"/],
+    ['LD with and without plus', [row({ characteristic: 'LD', bsdata: '6+', value: '6' })], /same as "bsdata"/],
+    ['constraint leading zero', [{ constraintId: 'c-1', bsdata: '07', value: '7', source: 'invented' }], /same as "bsdata"/],
     ['"ability" beside a BSData value', [row({ ability: 'X' })], /"ability" belongs to a row/],
     ['a null row without "ability"', [row({ bsdata: null, characteristic: 'Description', value: 'T.' })], /"ability" is missing/],
     ['a null row for a number', [row({ bsdata: null, ability: 'X' })], /must be "Description"/],
@@ -120,7 +135,7 @@ describe('loadCorrections', () => {
   it('names the data folder to link again when the copy is missing', () => {
     const { data, original, load } = setup();
     fs.writeFileSync(original, '[]');
-    expect(load).toThrow('is missing. Run `npm run link:data -- --source "' + data + '"`');
+    expect(load).toThrow('is missing. Run `node scripts/link-data.mjs --source "' + data + '"`');
   });
 
   it('refuses a leftover copy when the data folder has no file', () => {
@@ -177,6 +192,34 @@ describe('correctCharacteristics', () => {
     expect(other.problems).toEqual([expect.stringMatching(/does not have the value/)]);
     const lacking = correctCharacteristics([row({ characteristic: 'WS' })], 'p-1', 'd-1', chars, false);
     expect(lacking.problems).toEqual([expect.stringMatching(/no such characteristic/)]);
+  });
+
+  it('refuses Melee as a ranged weapon Range correction', () => {
+    const rangedChars = new Map([['Range', '12"']]);
+    const bad = correctCharacteristics(
+      [row({ characteristic: 'Range', bsdata: '12"', value: 'Melee' })],
+      'p-1',
+      'd-1',
+      rangedChars,
+      false
+    );
+    expect(bad.characteristics.get('Range')).toBe('12"');
+    expect(bad.applied).toEqual([]);
+    expect(bad.problems).toEqual([expect.stringMatching(/ranged weapon cannot have range Melee/)]);
+  });
+
+  it('allows correcting a ranged weapon whose BSData Range is wrongly Melee', () => {
+    const rangedChars = new Map([['Range', 'Melee']]);
+    const fixed = correctCharacteristics(
+      [row({ characteristic: 'Range', bsdata: 'Melee', value: '12"' })],
+      'p-1',
+      'd-1',
+      rangedChars,
+      false
+    );
+    expect(fixed.characteristics.get('Range')).toBe('12"');
+    expect(fixed.applied).toHaveLength(1);
+    expect(fixed.problems).toEqual([]);
   });
 });
 
@@ -294,6 +337,15 @@ describe('corrections in collectWeapons', () => {
       unit: 'd-1',
     });
     expect(weapon.range).toBe(18);
+
+    const meleeOnGun = newCorrectionRun([row({ characteristic: 'Range', bsdata: '12"', value: 'Melee' })]);
+    const [unchanged] = collectWeapons(index, sheet('d-1', shot('p-1', { Range: '12"' })), newDiagnostics(), {
+      run: meleeOnGun,
+      unit: 'd-1',
+    });
+    expect(unchanged.range).toBe(12);
+    expect(meleeOnGun.applied.size).toBe(0);
+    expect(correctionProblems(meleeOnGun)).toEqual([expect.stringMatching(/ranged weapon cannot have range Melee/)]);
   });
 
   it('reports a row that matches no profile, or no datasheet', () => {

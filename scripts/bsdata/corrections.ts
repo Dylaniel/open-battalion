@@ -27,7 +27,7 @@ const DICE = /^([1-9]\d*|([1-9]\d*)?[Dd][36](\+[1-9]\d*)?)$/;
  * would be written as 0 or dropped (`toNumber`), so it is refused.
  */
 const VALUE_FORMS = new Map<string, RegExp>([
-  ['Range', /^([1-9]\d*"?|N\/A|Melee)$/], // N/A and Melee are written as "Melee"
+  ['Range', /^([1-9]\d*"?|N\/A|Melee)$/], // N/A stays N/A on a ranged weapon
   ['A', DICE],
   ['BS', /^([2-6]\+?|N\/A|n\/a)$/], // N/A: no roll to hit, the skill is left out
   ['WS', /^[2-6]\+?$/],
@@ -83,6 +83,64 @@ const textValue = (value: unknown): string | undefined => {
   return typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined;
 };
 
+/**
+ * Comparable form of a characteristic value as the parser reads it, so rows whose `bsdata` and
+ * `value` are one value in two spellings (e.g. `12"` and `12`, `3+` and `3`, `-` and `0` for AP)
+ * are refused as no-ops.
+ */
+const normalizeForCompare = (characteristic: string, raw: string, constraint: boolean): string => {
+  const s = raw.trim();
+  if (constraint) return WHOLE_NUMBER.test(s) ? String(parseInt(s, 10)) : s;
+  switch (characteristic) {
+    case 'Range': {
+      if (/^(melee|n\/a)$/i.test(s)) return s.toLowerCase();
+      const stripped = s.replace(/["\u2033]$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    case 'A':
+    case 'D':
+    case 'S': {
+      if (DICE.test(s)) return s.replace(/d/g, 'D');
+      return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+    }
+    case 'BS':
+    case 'WS': {
+      if (/^n\/a$/i.test(s)) return 'n/a';
+      const stripped = s.replace(/\+$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    case 'AP':
+      return s === '-' || s === '0' ? '0' : s;
+    case 'Keywords': {
+      if (s === '-') return '';
+      return s
+        .split(',')
+        .map((k) => k.trim().replace(/\s+/g, ' '))
+        .filter((k) => k !== '' && k !== '-')
+        .join(', ');
+    }
+    case 'M': {
+      if (s === '-' || /^n\/a$/i.test(s)) return '0';
+      const plus = /^([1-9]\d*)(?:"\+|"\s*\+|\+"|\+)$/.exec(s);
+      if (plus !== null) return plus[1] + '+';
+      const stripped = s.replace(/["\u2033]$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    case 'T':
+    case 'W':
+    case 'OC':
+      if (s === '-' || /^n\/a$/i.test(s)) return '0';
+      return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+    case 'SV':
+    case 'LD': {
+      const stripped = s.replace(/\+$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    default:
+      return s;
+  }
+};
+
 /** The rows of the file's text. Throws, naming every fault, if anything about it is wrong. */
 export const parseCorrections = (text: string): Correction[] => {
   let parsed: unknown;
@@ -92,6 +150,7 @@ export const parseCorrections = (text: string): Correction[] => {
     throw new Error('not valid JSON: ' + (error instanceof Error ? error.message : String(error)));
   }
   if (!Array.isArray(parsed)) throw new Error('the top level must be an array of rows');
+  if (parsed.length === 0) throw new Error('the corrections list must not be empty');
 
   const problems: string[] = [];
   const rows: Correction[] = [];
@@ -142,7 +201,14 @@ export const parseCorrections = (text: string): Correction[] => {
     if (form !== undefined && row.value !== '' && !form.test(row.value)) {
       problems.push(where + '"value" "' + row.value + '" is not a form ' + row.characteristic + ' can take');
     }
-    if (row.value !== '' && row.value === row.bsdata) problems.push(where + '"value" is the same as "bsdata"');
+    if (
+      row.value !== '' &&
+      row.bsdata !== null &&
+      normalizeForCompare(row.characteristic, row.value, constraint) ===
+        normalizeForCompare(row.characteristic, row.bsdata, constraint)
+    ) {
+      problems.push(where + '"value" is the same as "bsdata"');
+    }
     const overlaps = rows.some(
       (other) =>
         other.profileId === row.profileId &&
@@ -170,8 +236,8 @@ const dataSourceOf = (outDir: string, root: string): string | undefined => {
 /** Relinking without `--source` picks the main data folder, whatever this checkout was linked to. */
 const relink = (source: string | undefined): string =>
   source === undefined
-    ? '`npm run link:data` (with the same `--source` as before, if it was given one)'
-    : '`npm run link:data -- --source "' + source + '"`';
+    ? '`node scripts/link-data.mjs` (with the same `--source` as before, if it was given one)'
+    : '`node scripts/link-data.mjs --source "' + source + '"`';
 
 /** Where a row is to be changed, for the messages about a row that is wrong. */
 export const editHint = (outDir: string, root: string): string => {
@@ -255,7 +321,9 @@ export const correctCharacteristics = (
     if (row.datasheetId !== undefined && row.datasheetId !== datasheetId) return;
     const now = characteristics.get(row.characteristic);
     if (melee && row.characteristic === 'Range') problems.push(describeRow(row) + ': a melee weapon has no range');
-    else if (now === undefined) problems.push(describeRow(row) + ': the profile has no such characteristic');
+    else if (!melee && row.characteristic === 'Range' && /^melee$/i.test(row.value.trim())) {
+      problems.push(describeRow(row) + ': a ranged weapon cannot have range Melee');
+    } else if (now === undefined) problems.push(describeRow(row) + ': the profile has no such characteristic');
     else if (now !== row.bsdata) problems.push(describeRow(row) + ': BSData does not have the value the row expects');
     else {
       result.set(row.characteristic, row.value);
