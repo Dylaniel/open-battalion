@@ -3,7 +3,7 @@ import { Army, Unit } from '../types/army';
 import { getArmyUnits } from './armyDefinitions';
 import { itemKeyOf } from './itemPrice';
 import { countUnitItems } from './typeItems';
-import { countUnitCopies } from './unitCopyLimits';
+import { countUnitCopies, joinNames } from './unitCopyLimits';
 import { getWarlordStatus, normalizeModelGroupComposition, WarlordStatus } from './unitUtils';
 import { effectiveWargear } from './wargearSelection';
 
@@ -122,7 +122,7 @@ export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[]
 
   countUnitCopies(army, TENTH_COPY_LIMITS).forEach(({ names, count, limit }) => {
     if (count > limit) {
-      const datasheetName = names.join(' and ');
+      const datasheetName = joinNames(names);
       warnings.push({
         kind: 'datasheet-limit',
         datasheetName,

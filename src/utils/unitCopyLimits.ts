@@ -93,9 +93,13 @@ export const countUnitCopies = (army: Army, limits: CopyLimits): Map<string, Uni
   return counts;
 };
 
+/** "A", "A and B", "A, B and C". */
+export const joinNames = (names: readonly string[]): string =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
 /** Why another copy is refused, naming the unit (or the units that count together) and the number. */
 export const formatCopyRefusal = ({ names, limit }: UnitCopyCount): string => {
-  const who = names.join(' and ');
+  const who = joinNames(names);
   if (limit === 1) {
     return `An army can have only one ${names.length > 1 ? 'of ' : ''}${who}.`;
   }

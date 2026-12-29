@@ -87,7 +87,7 @@ describe('getCopyGrowthError', () => {
     );
     const marks = [unit('Khorne Soul Grinder'), ...copies('Nurgle Soul Grinder', 2)];
     expect(refusal(marks, unit('Tzeentch Soul Grinder'))).toBe(
-      'An army can have no more than 3 units of Khorne Soul Grinder and Nurgle Soul Grinder and Tzeentch Soul Grinder in total.'
+      'An army can have no more than 3 units of Khorne Soul Grinder, Nurgle Soul Grinder and Tzeentch Soul Grinder in total.'
     );
   });
 
