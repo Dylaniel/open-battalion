@@ -107,6 +107,7 @@ const run = (
       availableOptions: build.options,
       equippedWargear: build.equipped,
       wargearGroups: build.groups,
+      wargearNames: build.names,
     };
     return {
       group: built,
@@ -195,6 +196,8 @@ describe('readSharedLimits', () => {
     expect(places(run(body(''), weapons, squad).limits[0])).toEqual(['leader/arm-axe', 'trooper']);
     const alone = run(body('shared="false"'), weapons, squad).limits;
     expect(places(alone[0])).toEqual(['trooper']);
+    // The leader's Axe is not counted, so the name says whose it is.
+    expect(alone[0].name).toBe('trooper w/ Axe');
   });
 
   it('keeps a base of 0 that the size raises, one step per model count', () => {
@@ -411,14 +414,70 @@ describe('readSharedLimits: names', () => {
     expect(named([...many, 'Captain'], [], 'Storm Troopers')).toEqual(['Storm Trooper / Captain']);
   });
 
-  it('uses the group label where a listed name is also that of an uncounted model type', () => {
+  it('leaves a plain model it cannot name to the "and N more", not to a group label', () => {
     expect(
       named(
         ['Storm Trooper w/ Flamer', 'Storm Trooper'],
         ['Storm Trooper w/ Vox'],
         'Special Weapon'
       )
-    ).toEqual(['Special Weapon']);
+    ).toEqual(['Storm Trooper w/ Flamer and 1 more']);
+  });
+
+  /** An "alternate" model picking from `slots`, beside a plain one that carries `carried`. */
+  const loadouts = (slot: string[], carried: string[], counted = slot): string[] => {
+    const offered = slot.map((name, i) =>
+      link(`o${i}`, name, `w${i}`, counted.includes(name) ? cons(max(`c${i}`, 9)) : '')
+    );
+    const capped = `<selectionEntryGroup id="pick" name="Arm">${cons(one('gp'))}${links(...offered)}</selectionEntryGroup>`;
+    const body = `<selectionEntries>${model('alt', 'Alternate', groups(capped))}${model(
+      'plain',
+      'Plain',
+      links(...carried.map((name, i) => link(`p${i}`, name, `u${i}`, cons(one(`p${i}`)))))
+    )}</selectionEntries>`;
+    const pool = `<categoryEntry id="abc-cat" name="Up to 2">${cons(max('k', 2))}</categoryEntry>`;
+    const weapons = slot
+      .map((name, i) =>
+        weapon(
+          `w${i}`,
+          name,
+          counted.includes(name)
+            ? '<categoryLinks><categoryLink id="cl' + i + '" targetId="abc-cat"/></categoryLinks>'
+            : ''
+        )
+      )
+      .join('');
+    const others = carried.map((name, i) => weapon(`u${i}`, name)).join('');
+    return run(body, weapons + others + pool, [
+      { id: 'alt', node: 'alt', name: 'Marine w/ alternate weapons', max: 9 },
+      { id: 'plain', node: 'plain', name: 'Marine w/ Rifle', max: 9 },
+    ]).limits.map((l) => l.name);
+  };
+
+  it("says which loadout's items where another model carries one of them", () => {
+    expect(loadouts(['Fist', 'Rifle'], ['Rifle'])).toContain(
+      'Marine w/ alternate weapons, Fist / Rifle'
+    );
+  });
+});
+
+describe('readSharedLimits: names that cannot be built', () => {
+  it('fails the run rather than use an untrue name', () => {
+    // The only counted pick's name is also carried, and two types share no owner to say.
+    const body = `<selectionEntries>${model('abc-a', 'A', links(link('l1', 'Axe', 'axe', cons(one('a')))))}${model(
+      'abc-b',
+      'B',
+      links(link('l2', 'Axe', 'axe', cons(one('b'))))
+    )}${model('abc-c', 'C', links(link('l3', 'Axe', 'axe', cons(one('c')))))}</selectionEntries>`;
+    const pool = `<selectionEntryGroups><selectionEntryGroup id="abc-pool" name="Up to 2">${cons(max('p', 2, 'parent'))}<selectionEntries>${model('abc-d', 'D', links(link('l4', 'Axe', 'axe', cons(one('d')))))}${model('abc-e', 'E', links(link('l5', 'Axe', 'axe', cons(one('e')))))}</selectionEntries></selectionEntryGroup></selectionEntryGroups>`;
+    const fixtures: Fixture[] = ['a', 'b', 'c', 'd', 'e'].map((id) => ({
+      id,
+      node: `abc-${id}`,
+      name: 'Twin',
+      max: 3,
+      wrapperPath: id > 'c' ? ['abc-pool'] : [],
+    }));
+    expect(() => run(body + pool, weapon('axe', 'Axe'), fixtures)).toThrow('no true name');
   });
 
   it("lists a slot's starting pick last", () => {

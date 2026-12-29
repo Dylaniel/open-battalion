@@ -642,11 +642,93 @@ const factored = (labels: string[]): string[] => {
   return plain;
 };
 
+/** A name or item as compared: case and spaces don't count. */
+const plainly = (text: string): string => text.replace(/\s+/g, '').toLowerCase();
+
+/** Whether a name is that of a model type, or its plural. */
+const namesType = (name: string, type: string | undefined): boolean =>
+  type !== undefined && [type, type + 's'].some((t) => plainly(t) === plainly(name));
+
+/** Whether an item is one a name describes; a "w/" tail does not make it another item. */
+const namesItem = (name: string, item: string): boolean =>
+  [item, item.replace(/\s*\bw\/.*$/i, '')].some((i) => plainly(i) === plainly(name));
+
+/**
+ * Whether everything `name` describes among `scope` (absent: the whole unit) is counted: the model
+ * groups of that name or type, the items carried under it and the options offering it.
+ */
+const isTrue = (
+  input: SharedReadInput,
+  places: { place: Place }[],
+  name: string,
+  scope?: ReadonlySet<string>
+): boolean => {
+  const counted = new Set(places.map((p) => placeKey(p.place)));
+  const owners = input.models.filter((m) => scope === undefined || scope.has(m.group.id));
+  const optionsCounted = (
+    modelGroupId: string,
+    options: { id: string; name?: string }[]
+  ): boolean =>
+    options.every(
+      (o) =>
+        !namesItem(name, o.name ?? o.id) ||
+        counted.has(placeKey({ modelGroupId, optionId: o.id, label: name }))
+    );
+  const modelsTrue = owners.every(({ group, build }) => {
+    if (!optionsCounted(group.id, build.options)) return false;
+    if (counted.has(placeKey({ modelGroupId: group.id, label: name }))) return true;
+    // A carried item a choice group replaces is one of that group's options, judged above.
+    const replaced = new Set((group.wargearGroups ?? []).flatMap((g) => g.replaces ?? []));
+    return !(
+      plainly(group.name) === plainly(name) ||
+      namesType(name, group.typeName) ||
+      group.equippedWargear.some(
+        (id) => !replaced.has(id) && namesItem(name, group.wargearNames?.[id] ?? id)
+      )
+    );
+  });
+  return modelsTrue && (scope !== undefined || optionsCounted('', input.unitBuild?.options ?? []));
+};
+
+/** Whose the items are, where they alone say too much: the models' type, or the one loadout. */
+const ownerOf = (
+  input: SharedReadInput,
+  places: { place: Place }[]
+): { head: string; scope: Set<string> } | undefined => {
+  const ids = new Set(places.map((p) => p.place.modelGroupId));
+  const owners = Array.from(ids).map((id) => modelOf(input.models, id)?.group);
+  if (places.every((p) => p.place.optionId !== undefined)) {
+    const [only] = owners;
+    return owners.length === 1 && only !== undefined
+      ? { head: only.name + ', ', scope: ids }
+      : undefined;
+  }
+  // A group without a `typeName` is its own type.
+  const typeOf = (g: ModelGroup | undefined): string | undefined => g?.typeName ?? g?.name;
+  const type = typeOf(owners[0]);
+  const itemsOfOneType =
+    type !== undefined &&
+    owners.every((g) => typeOf(g) === type) &&
+    places.every(
+      (p) =>
+        p.place.optionId === undefined &&
+        p.place.label !== modelOf(input.models, p.place.modelGroupId)?.group.name
+    );
+  return itemsOfOneType
+    ? {
+        head: type + ' w/ ',
+        scope: new Set(input.models.filter((m) => typeOf(m.group) === type).map((m) => m.group.id)),
+      }
+    : undefined;
+};
+
 /**
  * The name a player reads in warnings and on blocked buttons: the counted picks and models, a
- * slot's starting pick last. It never names a model type that has uncounted groups. A list too long
- * gives way to the BSData group's label, then shares its "X w/" heads, then names the model types
- * it counts whole, then ends in "and N more".
+ * slot's starting pick last. Everything it describes is counted (`isTrue`), and every counted
+ * place is described by it or by its "and N more". A list too long gives way to the BSData group's
+ * label (only where that describes every counted place), then shares its "X w/" heads, then names
+ * the model types it counts whole, then ends in "and N more". Where the bare items describe more
+ * than is counted, it says whose they are instead ("Type w/ item"; "Loadout, item / item").
  */
 const nameOf = (
   input: SharedReadInput,
@@ -654,9 +736,6 @@ const nameOf = (
   group: string | undefined,
   taken: ReadonlySet<string>
 ): string | undefined => {
-  const counted = new Set(places.map((p) => p.place.modelGroupId));
-  const vague = (label: string): boolean =>
-    input.models.some((m) => m.group.typeName === label && !counted.has(m.group.id));
   const starts = ({ modelGroupId, optionId }: Place): boolean => {
     const build = modelOf(input.models, modelGroupId)?.build ?? input.unitBuild;
     return (build?.groups ?? []).some((g) => g.defaultOptionIds?.includes(optionId ?? ''));
@@ -668,34 +747,50 @@ const nameOf = (
         .map((p) => p.place.label.replace(/\s+/g, ' ').trim())
     )
   );
-  const clear = !labels.some(vague);
-  const items = factored([...labels].sort((a, b) => Number(vague(a)) - Number(vague(b))));
+  /** The whole list after `head`, then ever shorter ones ending in "and N more". */
+  const listed = (
+    head: string,
+    scope?: ReadonlySet<string>
+  ): { whole: string[]; cut: string[] } => {
+    const sayable = labels.filter((l) => isTrue(input, places, l, scope));
+    const items = factored(sayable);
+    const cut: string[] = [];
+    for (let shown = Math.min(items.length, labels.length - 1); shown > 0; shown -= 1) {
+      const more = String(labels.length - shown);
+      cut.push(head + joined(items.slice(0, shown)) + ' and ' + more + ' more');
+    }
+    return { whole: sayable.length === labels.length ? [head + joined(items)] : [], cut };
+  };
+  const bare = listed('');
+  const clear = bare.whole.length > 0;
   const label = labelOfGroup(group);
   const types = places.map((p) =>
     p.place.optionId === undefined
       ? modelOf(input.models, p.place.modelGroupId)?.group.typeName
       : undefined
   );
-  const whole = types.every((t): t is string => t !== undefined && !vague(t));
-  // A label that is a model type's name, or its plural, must count that type and nothing else.
-  const misleads = (name: string): boolean =>
-    [name, name.replace(/s$/, '')].some(
-      (n) =>
-        input.models.some((m) => m.group.typeName === n) &&
-        (vague(n) ||
-          Array.from(counted).some((id) => modelOf(input.models, id)?.group.typeName !== n))
-    );
+  const whole = types.every((t): t is string => t !== undefined && isTrue(input, places, t));
+  // A group's label speaks of loadouts, not of a plain model (one named as its type is); a label
+  // that is a type's name, or its plural, must count that type and nothing else.
+  const describesAll = (name: string): boolean => {
+    const typed = input.models.some((m) => namesType(name, m.group.typeName));
+    return places.every(({ place }) => {
+      const own = modelOf(input.models, place.modelGroupId)?.group;
+      if (typed) return namesType(name, own?.typeName);
+      return place.optionId !== undefined || own?.name !== own?.typeName;
+    });
+  };
+  const owner = clear ? undefined : ownerOf(input, places);
+  const owned = owner === undefined ? undefined : listed(owner.head, owner.scope);
   const candidates = [
     ...(clear ? [joined(labels)] : []),
-    ...(label === undefined || misleads(label) ? [] : [label]),
-    ...(clear ? [joined(items)] : []),
+    // Before the group's label, which over one slot is often an instruction ("Replace ...").
+    ...(owned === undefined ? [] : [...owned.whole, ...owned.cut]),
+    ...(label !== undefined && isTrue(input, places, label) && describesAll(label) ? [label] : []),
+    ...bare.whole,
     ...(whole ? [joined(types as string[])] : []),
+    ...bare.cut,
   ];
-  for (let shown = items.length - 1; shown > 0; shown -= 1) {
-    const list = items.slice(0, shown);
-    if (!list.some(vague))
-      candidates.push(joined(list) + ' and ' + String(items.length - shown) + ' more');
-  }
   return candidates.find((name) => name.length <= MAX_NAME && !taken.has(name));
 };
 
@@ -944,7 +1039,9 @@ export const readSharedLimits = (input: SharedReadInput): SharedLimit[] => {
   const names = new Set<string>();
   kept.forEach(({ id, places, max, modifiers, group, form, min }) => {
     const name = nameOf(input, places, group, names);
-    if (name === undefined) return skip(unnamed);
+    if (name === undefined) {
+      throw new Error(unitKey + ': no true name within ' + MAX_NAME + ' characters for ' + id);
+    }
     names.add(name);
     out.push({
       id,
