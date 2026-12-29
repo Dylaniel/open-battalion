@@ -101,10 +101,10 @@ Models are named by **tier**, a relative size within one provider's lineup, so a
 | Tier | Claude | Gemini | GPT |
 |---|---|---|---|
 | **Light** | Haiku | Flash Lite | Luna |
-| **Standard** | Sonnet | Flash; Hydrogen | Terra |
-| **Heavy** | Opus | Pro; Neon | Sol |
+| **Standard** | Sonnet | Helium; Hydrogen; Flash | Terra |
+| **Heavy** | Opus | Pro; Neon; Carbon | Sol |
 
-- Pass a family alias (`haiku`, `sonnet`), never a version id. Commit signatures name the model that actually did the work.
+- Pass a family alias (`haiku`, `sonnet`) in Claude Code, never a version id; in Antigravity, follow `.agents/ANTIGRAVITY.md` (which prefers Gemini Helium with the effort level from §1b). Commit signatures name the model that actually did the work.
 - The orchestrator runs on whatever the owner selected; this policy governs the sub-agents it starts.
 - Where this file names a Claude Code mechanism (agent types, `skills:` preloading, `model`, `effort`), use your tool's equivalent, or follow the rule by hand. **In an Antigravity session,** also read `.agents/ANTIGRAVITY.md` before starting a sub-agent.
 
