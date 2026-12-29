@@ -8,6 +8,7 @@ import type { HydrationResult, RosterLoad } from './storedArmyHydration';
 import { parseStoredEnvelope } from './storedArmyShape';
 
 export { ARMIES_V2_KEY };
+/** Starts every backup key, whatever the reason for the backup; stored keys keep this name. */
 export const ARMIES_BACKUP_PREFIX = 'armies-unreadable-backup';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -319,7 +320,7 @@ export const saveArmiesToStorage = (storage: Storage, armies: Army[]): string | 
   }
 };
 
-/** One backup of unreadable stored armies (`armies-unreadable-backup-<time>`), as the Profile tab lists it. */
+/** One backup of the stored armies (`armies-unreadable-backup-<time>`), as the Profile tab lists it. */
 export interface BackupInfo {
   /** The storage key. */
   key: string;
