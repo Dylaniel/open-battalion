@@ -12485,8 +12485,8 @@
     "options": [],
     "weapons": [
       {
-        "id": "hunting-blades",
-        "name": "Hunting blades",
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
         "type": "Melee",
         "range": "Melee",
         "attacks": 3,
@@ -12514,8 +12514,8 @@
         "ballisticSkill": 4
       },
       {
-        "id": "rampager-fists",
-        "name": "Rampager fists",
+        "id": "krootox-fists",
+        "name": "Krootox fists",
         "type": "Melee",
         "range": "Melee",
         "attacks": 4,

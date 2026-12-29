@@ -2882,8 +2882,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "the-outcasts-blades",
-        "name": "The Outcast's Blades",
+        "id": "the-outcasts-weapons",
+        "name": "The Outcast's Weapons",
         "type": "Melee",
         "range": "Melee",
         "attacks": 6,
@@ -2956,7 +2956,7 @@
           "the-outcasts-blades"
         ],
         "wargearNames": {
-          "the-outcasts-blades": "The Outcast's Blades"
+          "the-outcasts-blades": "The Outcast's Weapons"
         },
         "typeId": "kyganil-of-the-bloody-tears",
         "typeName": "Kyganil of the Bloody Tears"
@@ -10069,18 +10069,6 @@
         "ballisticSkill": 3
       },
       {
-        "id": "armoured-tracks",
-        "name": "Armoured tracks",
-        "type": "Melee",
-        "range": "Melee",
-        "attacks": 3,
-        "strength": 6,
-        "armourPenetration": 0,
-        "damage": 1,
-        "abilities": [],
-        "weaponSkill": 4
-      },
-      {
         "id": "hunter-killer-missile",
         "name": "Hunter-killer missile",
         "type": "Assault",
@@ -10147,7 +10135,6 @@
           }
         ],
         "equippedWargear": [
-          "armoured-tracks",
           "storm-bolter",
           "dozer-ram",
           "repressor-twin-heavy-flamer"
@@ -10176,7 +10163,6 @@
           }
         ],
         "wargearNames": {
-          "armoured-tracks": "Armoured tracks",
           "storm-bolter": "Storm bolter",
           "dozer-ram": "Dozer Ram",
           "repressor-twin-heavy-flamer": "Repressor twin heavy flamer"

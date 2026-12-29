@@ -2509,8 +2509,8 @@
     ],
     "weapons": [
       {
-        "id": "chronomancers-stave",
-        "name": "Chronomancer's stave",
+        "id": "aeonstave",
+        "name": "Aeonstave",
         "type": "Assault",
         "range": 18,
         "attacks": "D6",
@@ -2523,8 +2523,8 @@
         "ballisticSkill": 4
       },
       {
-        "id": "chronomancers-stave-melee",
-        "name": "Chronomancer's stave",
+        "id": "aeonstave-melee",
+        "name": "Aeonstave",
         "type": "Melee",
         "range": "Melee",
         "attacks": 3,
@@ -2562,7 +2562,7 @@
           "chronomancers-stave"
         ],
         "wargearNames": {
-          "chronomancers-stave": "Chronomancer's stave"
+          "chronomancers-stave": "Aeonstave"
         },
         "typeId": "chronomancer",
         "typeName": "Chronomancer"

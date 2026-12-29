@@ -2732,8 +2732,8 @@
         "ballisticSkill": 2
       },
       {
-        "id": "superfrag-missile-launcher",
-        "name": "Superfrag missile launcher",
+        "id": "superfrag-rocket-launcher",
+        "name": "Superfrag rocket launcher",
         "type": "Heavy",
         "range": 48,
         "attacks": "D6+1",
@@ -2747,8 +2747,8 @@
         "ballisticSkill": 4
       },
       {
-        "id": "superkrak-missile-launcher",
-        "name": "Superkrak missile launcher",
+        "id": "superkrak-rocket-launcher",
+        "name": "Superkrak rocket launcher",
         "type": "Heavy",
         "range": 48,
         "attacks": 1,
@@ -3179,7 +3179,7 @@
           "close-combat-weapon": "Close combat weapon",
           "bolt-pistol": "Bolt pistol",
           "castellan-launcher": "Castellan Launcher",
-          "superfrag-missile-launcher": "Superfrag missile launcher"
+          "superfrag-missile-launcher": "Superfrag rocket launcher"
         },
         "typeId": "kill-team-intercessor",
         "typeName": "Kill Team Intercessor"
@@ -3209,7 +3209,7 @@
           "close-combat-weapon": "Close combat weapon",
           "bolt-pistol": "Bolt pistol",
           "castellan-launcher": "Castellan Launcher",
-          "superkrak-missile-launcher": "Superkrak missile launcher"
+          "superkrak-missile-launcher": "Superkrak rocket launcher"
         },
         "typeId": "kill-team-intercessor",
         "typeName": "Kill Team Intercessor"
