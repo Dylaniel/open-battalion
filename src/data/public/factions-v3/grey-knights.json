@@ -5819,6 +5819,37 @@
         },
         "points": 250
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "interceptor-w-incinerator-interceptor-w-psilencer-intercepto",
+        "name": "Interceptor w/ incinerator / Interceptor w/ psilencer / Interceptor w/ psycannon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "interceptor-w-incinerator",
+              "interceptor-w-psilencer",
+              "interceptor-w-psycannon"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -7654,6 +7685,23 @@
         },
         "points": 230
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "purgator-w-incinerator-purgator-w-psilencer-purgator-w-psyca",
+        "name": "Purgator w/ incinerator / Purgator w/ psilencer / Purgator w/ psycannon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "purgator-w-incinerator",
+              "purgator-w-psilencer",
+              "purgator-w-psycannon"
+            ]
+          }
+        ],
+        "max": 4
+      }
     ]
   },
   {
@@ -7940,6 +7988,37 @@
           "knight-of-the-flame": 1
         },
         "points": 250
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "purifier-w-incinerator-purifier-w-psilencer-purifier-w-psyca",
+        "name": "Purifier w/ incinerator / Purifier w/ psilencer / Purifier w/ psycannon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "purifier-w-incinerator",
+              "purifier-w-psilencer",
+              "purifier-w-psycannon"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

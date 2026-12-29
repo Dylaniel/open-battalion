@@ -3726,6 +3726,215 @@
         },
         "points": 190
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "deathwatch-thunder-hammer",
+        "name": "Deathwatch thunder hammer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "wargear-deathwatch-thunder-hammer"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-deathwatch-thunder-hammer"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "frag-cannon-frag-cannon-and-close-combat-weapon",
+        "name": "Frag cannon / Frag cannon and close combat weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "wargear-frag-cannon-and-close-combat-weapon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-frag-cannon-and-ccw"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "astartes-shield",
+        "name": "Astartes shield",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "boltgun-astartes-shield"
+              },
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "power-weapon-astartes-shield"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-astartes-shield-and-boltgun",
+              "veteran-w-astartes-shield-and-power-weapon"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "stalker-pattern-boltgun-stalker-pattern-boltgun-and-close-co",
+        "name": "Stalker-pattern boltgun / Stalker-pattern boltgun and close combat weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "wargear-stalker-pattern-boltgun-and-close-combat-weapon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-stalker-pattern-boltgun-and-ccw"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "deathwatch-shotgun-deathwatch-shotgun-and-close-combat-weapo",
+        "name": "Deathwatch shotgun / Deathwatch shotgun and close combat weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "wargear-deathwatch-shotgun-and-close-combat-weapon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-deathwatch-shotgun-and-ccw"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "black-shield-blades",
+        "name": "Black Shield blades",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "wargear-black-shield-blades"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-black-shield-blades"
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -6424,6 +6633,24 @@
         },
         "points": 90
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "exaction-vigilant",
+        "name": "Exaction Vigilant w/ grenade launcher / executioner shotgun / heavy stubber / webber",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "exaction-vigilant-w-grenade-launcher",
+              "exaction-vigilant-w-executioner-shotgun",
+              "exaction-vigilant-w-heavy-stubber",
+              "exaction-vigilant-w-webber"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -7017,6 +7244,22 @@
           "kill-team-intercessor-w-bolt-pistol-and-incinerator": 0
         },
         "points": 200
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "intercessors-with-plasma-incinerator",
+        "name": "Intercessors with plasma incinerator",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-intercessor-w-plasma-pistol-and-incinerator",
+              "kill-team-intercessor-w-bolt-pistol-and-incinerator"
+            ]
+          }
+        ],
+        "max": 4
       }
     ]
   },
@@ -10415,6 +10658,39 @@
         "exclusiveWith": [],
         "name": "Tome-skull",
         "groupId": "tome-skull"
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "agent-agent-w-plasma-pistol-agent-w-eviscerator-agent-w-myst",
+        "name": "Agent / Agent w/ plasma pistol / Agent w/ eviscerator / Agent w/ mystic stave",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "agent",
+              "agent-w-plasma-pistol",
+              "agent-w-eviscerator",
+              "agent-w-mystic-stave"
+            ]
+          }
+        ],
+        "max": 10
+      },
+      {
+        "id": "servitor-w-heavy-bolter-servitor-w-multi-melta-servitor-w-pl",
+        "name": "Servitor w/ heavy bolter / Servitor w/ multi-melta / Servitor w/ plasma cannon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "servitor-w-heavy-bolter",
+              "servitor-w-multi-melta",
+              "servitor-w-plasma-cannon"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },

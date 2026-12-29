@@ -187,7 +187,7 @@ const worse = (a: Reason, b: Reason): Reason => (REASON_RANK[a] >= REASON_RANK[b
 type Outcome<T> = { ok: true; value: T } | { ok: false; reason: Reason };
 
 type HostKind = 'unit' | 'wrapper' | 'model' | 'group' | 'option' | 'loadout' | 'unitGroup' | 'unitOption';
-interface HostRef {
+export interface HostRef {
   modelGroupId: string;
   kind: HostKind;
   unitScoped?: boolean;
@@ -206,7 +206,7 @@ interface Slot {
   note?: string;
 }
 
-interface UnitContext {
+export interface UnitContext {
   datasheetId: string | undefined;
   models: { modelGroupId: string; ids: string[]; wrapperId: string; wrapperPath: string[] }[];
   options: Map<string, { modelGroupId: string; optionId: string }[]>;
@@ -280,7 +280,7 @@ const whenUsesOtherOption = (w: LimitWhen, ownModelGroupId: string): boolean => 
 };
 
 /** What a condition or repeat counts: its scope and the child entry it names. */
-const countOf = (
+export const countOf = (
   ctx: UnitContext,
   host: HostRef,
   scope: string | undefined,
@@ -343,7 +343,7 @@ const testOf = (
   return { ok: true, value: { count: count.value, op, value } };
 };
 
-const whenOf = (
+export const whenOf = (
   ctx: UnitContext,
   host: HostRef,
   tree: CondTree
@@ -416,26 +416,13 @@ const constraintsOf = (nodes: XmlNode[]): { id: string; type: string; scope: str
 
 const sameJson = (a: LimitModifier, b: LimitModifier): boolean => JSON.stringify(a) === JSON.stringify(b);
 
-/**
- * Reads the limit modifiers around the model groups of one unit and attaches them as
- * `limitModifiers` on the groups, options and model groups they change. Everything a modifier
- * does not fit (see the labels below) is counted, never guessed.
- */
-export const attachLimits = (
-  index: SourceIndex,
-  datasheet: XmlNode,
-  unit: { name: string; faction: string },
-  models: LimitModelInput[],
-  diagnostics: RunDiagnostics,
+/** The ids a condition or repeat of the unit can name, for `whenOf` and `countOf`. */
+export const unitContextOf = (
+  datasheetId: string | undefined,
+  models: readonly LimitModelInput[],
   branchUpgradeMins?: ReadonlyMap<string, number>,
   unitBuild?: UnitWargearBuild
-): void => {
-  const unitInfo = { key: unit.faction + ' / ' + unit.name, faction: unit.faction };
-  const datasheetId = attr(datasheet, 'id');
-  const carried = (label: string, mod: XmlNode): void => stat(diagnostics.limits.carried, label, mod, unitInfo);
-  const dropped = (label: string, mod: XmlNode): void => stat(diagnostics.limits.notCarried, label, mod, unitInfo);
-
-  // --- ids a condition can name -------------------------------------------------
+): UnitContext => {
   let minBranchMin: number | undefined;
   if (branchUpgradeMins !== undefined && branchUpgradeMins.size > 0) {
     branchUpgradeMins.forEach((v) => {
@@ -494,6 +481,29 @@ export const attachLimits = (
       });
     });
   }
+  return ctx;
+};
+
+/**
+ * Reads the limit modifiers around the model groups of one unit and attaches them as
+ * `limitModifiers` on the groups, options and model groups they change. Everything a modifier
+ * does not fit (see the labels below) is counted, never guessed.
+ */
+export const attachLimits = (
+  index: SourceIndex,
+  datasheet: XmlNode,
+  unit: { name: string; faction: string },
+  models: LimitModelInput[],
+  diagnostics: RunDiagnostics,
+  branchUpgradeMins?: ReadonlyMap<string, number>,
+  unitBuild?: UnitWargearBuild
+): void => {
+  const unitInfo = { key: unit.faction + ' / ' + unit.name, faction: unit.faction };
+  const datasheetId = attr(datasheet, 'id');
+  const carried = (label: string, mod: XmlNode): void => stat(diagnostics.limits.carried, label, mod, unitInfo);
+  const dropped = (label: string, mod: XmlNode): void => stat(diagnostics.limits.notCarried, label, mod, unitInfo);
+
+  const ctx = unitContextOf(datasheetId, models, branchUpgradeMins, unitBuild);
 
   // --- the constraints a modifier can change ---------------------------------------
   const slots = new Map<string, Slot[]>();

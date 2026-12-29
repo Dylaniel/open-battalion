@@ -1648,6 +1648,56 @@
         },
         "points": 190
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "astartes-shield",
+        "name": "Astartes shield",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-astartes-shield-and-boltgun",
+              "veteran-w-astartes-shield-and-power-weapon",
+              "sgt-w-astartes-shield-and-xenophase-blade",
+              "sgt-w-astartes-shield-and-combi-weapon"
+            ]
+          }
+        ],
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "watch-sergeant-loadout",
+        "name": "Watch Sergeant loadout",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "sgt-w-astartes-shield-and-xenophase-blade",
+              "sgt-w-boltgun-and-xenophase-blade",
+              "sgt-w-combi-weapon-and-power-weapon",
+              "sgt-w-combi-weapon-and-xenophase-blade",
+              "sgt-w-astartes-shield-and-combi-weapon",
+              "sgt-w-boltgun-and-power-weapon"
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -3066,6 +3116,64 @@
         },
         "points": 180
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "astartes-grenade-launcher",
+        "name": "Astartes grenade launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-intercessor-w-grenade-launcher"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "kill-team-intercessor",
+        "name": "Kill Team Intercessor w/ plasma pistol and incinerator / bolt pistol and incinerator",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-intercessor-w-plasma-pistol-and-incinerator",
+              "kill-team-intercessor-w-bolt-pistol-and-incinerator"
+            ]
+          }
+        ],
+        "max": 4
+      },
+      {
+        "id": "kill-team-intercessor-2",
+        "name": "Kill Team Intercessor w/ vengor launcher / superfrag missile launcher / superkrak missile launcher",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-intercessor-w-vengor-launcher",
+              "kill-team-intercessor-w-superfrag-missile-launcher",
+              "kill-team-intercessor-w-superkrak-missile-launcher"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -3441,6 +3549,36 @@
           "kill-team-heavy-intercessor-w-heavy-bolter": 0
         },
         "points": 265
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "kill-team-heavy-intercessor-w-melta-rifle-kill-team-heavy-in",
+        "name": "Kill Team Heavy Intercessor w/ melta rifle / Kill Team Heavy Intercessor w/ multi-melta",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-heavy-intercessor-w-melta-rifle",
+              "kill-team-heavy-intercessor-w-multi-melta"
+            ]
+          }
+        ],
+        "max": 3
+      },
+      {
+        "id": "kill-team-heavy-intercessor",
+        "name": "Kill Team Heavy Intercessor w/ power fists & auto boltstorm gauntlets and 1 more",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-heavy-intercessor-w-power-fists-auto-boltstorm-gauntlets",
+              "kill-team-heavy-intercessor-w-power-fists-flamestorm-gauntlets"
+            ]
+          }
+        ],
+        "max": 3
       }
     ]
   },
@@ -4442,6 +4580,37 @@
           "kill-team-infiltrator-w-bolt-sniper-rifle": 0
         },
         "points": 180
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "kill-team-infiltrator-w-combat-knife-kill-team-infiltrator-w",
+        "name": "Kill Team Infiltrator w/ combat knife / Kill Team Infiltrator w/ bolt carbine",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-infiltrator-w-combat-knife",
+              "kill-team-infiltrator-w-bolt-carbine"
+            ]
+          }
+        ],
+        "max": 4
+      },
+      {
+        "id": "kill-team-infiltrator",
+        "name": "Kill Team Infiltrator w/ instigator bolt carbine / las fusil / bolt sniper rifle",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "kill-team-infiltrator-w-instigator-bolt-carbine",
+              "kill-team-infiltrator-w-las-fusil",
+              "kill-team-infiltrator-w-bolt-sniper-rifle"
+            ]
+          }
+        ],
+        "max": 3
       }
     ]
   },

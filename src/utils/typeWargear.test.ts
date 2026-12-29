@@ -895,7 +895,7 @@ describe.runIf(HAS_REAL_DATA)(
     const effects = (list: { key: string; delta: number }[]): Record<string, number> =>
       Object.fromEntries(list.map((e) => [e.key, e.delta]));
 
-    it('Storm Guardians: a clean power sword while one exists, the bundled one only after, listed', () => {
+    it('Storm Guardians: a clean power sword while one exists, never a third beyond the shared limit', () => {
       const id = 'storm-guardian';
       let unit = createArmyUnit(realUnit(aeldari, 'storm-guardians'));
       expect(itemOf(unit, id, 'power sword').addEffects).toEqual([]);
@@ -903,16 +903,8 @@ describe.runIf(HAS_REAL_DATA)(
       expect(itemOf(unit, id, 'power sword').addEffects).toEqual([]);
       unit = add(unit, id, 'power sword');
       expect(unit.composition).toMatchObject({ 'storm-guardian-with-power-sword': 2 });
-      // The two plain sword models are used; the third has to be the flamer-and-sword model.
-      const third = itemOf(unit, id, 'power sword');
-      expect(third.canAdd).toBe(true);
-      expect(effects(third.addEffects)).toEqual({ flamer: 1 });
-      expect(third.addEffects[0].name).toBe('Flamer');
-      const bundled = add(unit, id, 'power sword');
-      expect(bundled.composition).toMatchObject({ 'storm-guardian-with-flamer-power-sword': 1 });
-      expect(counts(bundled, id)).toMatchObject({ flamer: 1, 'power sword': 3 });
-      // Taking the Flamer back also takes the sword, and says so beforehand.
-      expect(effects(itemOf(bundled, id, 'flamer').removeEffects)).toEqual({ 'power sword': -1 });
+      // Print allows two power swords in the unit (the shared limit), so no third, bundled or not.
+      expect(itemOf(unit, id, 'power sword').canAdd).toBe(false);
       // Clean items and fixed items carry no effects.
       expect(
         itemOf(createArmyUnit(realUnit(aeldari, 'storm-guardians')), id, 'flamer').addEffects

@@ -3308,6 +3308,25 @@
         },
         "points": 100
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "heavy-weapons",
+        "name": "Heavy weapons",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "hearthkyn-warrior-w-hylas-rotary-cannon",
+              "hearthkyn-warrior-w-hylas-auto-rifle",
+              "hearthkyn-warrior-w-l7-missile-launcher",
+              "hearthkyn-warrior-w-magna-rail-rifle",
+              "hearthkyn-warrior-w-etacarn-plasma-beamer"
+            ]
+          }
+        ],
+        "max": 2
+      }
     ]
   },
   {
@@ -3907,6 +3926,22 @@
           "hernkyn-pioneer-w-ion-beamer": 0
         },
         "points": 160
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "hernkyn-pioneer-w-hylas-rotary-cannon-hernkyn-pioneer-w-ion-",
+        "name": "Hernkyn Pioneer w/ HYLas rotary cannon / Hernkyn Pioneer w/ ion beamer",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "hernkyn-pioneer-w-hylas-rotary-cannon",
+              "hernkyn-pioneer-w-ion-beamer"
+            ]
+          }
+        ],
+        "max": 2
       }
     ]
   },

@@ -3988,6 +3988,38 @@
         },
         "points": 300
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "initiates",
+        "name": "Initiates",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "initiate-w-bolt-rifle",
+              "initiate-w-chainsword-heavy-bolt-pistol",
+              "initiate-w-power-fist-heavy-bolt-pistol",
+              "initiate-w-pyreblaster"
+            ]
+          }
+        ],
+        "max": 11
+      },
+      {
+        "id": "neophyte-w-firearm-neophyte-w-astartes-chainsword",
+        "name": "Neophyte w/ Firearm / Neophyte w/ Astartes Chainsword",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "neophyte-w-firearm",
+              "neophyte-w-astartes-chainsword"
+            ]
+          }
+        ],
+        "max": 8
+      }
     ]
   },
   {
@@ -5167,6 +5199,39 @@
           "sword-brother": 1
         },
         "points": 150
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "neophyte-w-combat-knife-neophyte-w-astartes-shotgun-neophyte",
+        "name": "Neophyte w/Combat Knife / Neophyte w/Astartes Shotgun / Neophyte w/Boltgun",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "neophyte-w-combat-knife",
+              "neophyte-w-astartes-shotgun",
+              "neophyte-w-boltgun"
+            ]
+          }
+        ],
+        "max": 10
+      },
+      {
+        "id": "initiate-w-astartes-chainsword-initiate-w-boltgun-initiate-w",
+        "name": "Initiate w/Astartes Chainsword / Initiate w/Boltgun / Initiate w/Heavy / Initiate w/Special",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "initiate-w-astartes-chainsword",
+              "initiate-w-boltgun",
+              "initiate-w-heavy",
+              "initiate-w-special"
+            ]
+          }
+        ],
+        "max": 9
       }
     ]
   },
@@ -11556,6 +11621,50 @@
           "sword-brother-w-twin-lightning-claws": 0
         },
         "points": 260
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "melee-option-thunder-hammer"
+              }
+            ]
+          }
+        ],
+        "max": 0,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          },
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 5
+            }
+          }
+        ]
       }
     ]
   },

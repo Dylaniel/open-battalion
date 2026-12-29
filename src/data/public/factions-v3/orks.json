@@ -4851,6 +4851,36 @@
         },
         "points": 170
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "boy-w-big-shoota-and-close-combat-weapon-boy-w-rokkit-launch",
+        "name": "Boy w/ Big shoota and close combat weapon / Boy w/ Rokkit launcha and close combat weapon",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "boy-w-big-shoota-and-close-combat-weapon",
+              "boy-w-rokkit-launcha-and-close-combat-weapon"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 20
+            }
+          }
+        ]
+      }
     ]
   },
   {

@@ -8335,6 +8335,32 @@
         },
         "points": 120
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "astartes-grenade-launcher",
+        "name": "Astartes grenade launcher",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "ravenwing-ancient",
+                "optionId": "plasma-talon-replacement-astartes-grenade-launcher"
+              },
+              {
+                "modelGroupId": "ravenwing-apothecary",
+                "optionId": "plasma-talon-replacement-astartes-grenade-launcher"
+              },
+              {
+                "modelGroupId": "ravenwing-champion",
+                "optionId": "plasma-talon-astartes-grenade-launcher"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {

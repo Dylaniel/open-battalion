@@ -1552,23 +1552,23 @@ describe('point tiers and the limits that change with the unit (task 21.00)', ()
     const limit: LimitModifier = { field: 'max', op: 'add', value: -1, perCount: models(...others) };
 
     it('puts the wrapper max on the member that can hold that many, less the others', () => {
-      expect(sharedOf(unitGroups(true))).toEqual({ limits: [{ groupId: 'plain', modifier: limit }], uncarried: [] });
+      expect(sharedOf(unitGroups(true))).toEqual({ limits: [{ groupId: 'plain', modifier: limit }], carried: ['w0'], uncarried: [] });
     });
 
     it('adds nothing where no modifier raises the size', () => {
-      expect(sharedOf(unitGroups(false))).toEqual({ limits: [], uncarried: [] });
+      expect(sharedOf(unitGroups(false))).toEqual({ limits: [], carried: [], uncarried: [] });
     });
 
     it('does not repeat a limit BSData wrote itself', () => {
       const groups = unitGroups(true);
       groups[0].limitModifiers = [limit];
-      expect(sharedOf(groups)).toEqual({ limits: [], uncarried: [] });
+      expect(sharedOf(groups)).toEqual({ limits: [], carried: ['w0'], uncarried: [] });
     });
 
     it('reports a wrapper with no member that may hold its whole max', () => {
       const groups = unitGroups(true);
       groups[0].maxQuantity = 6;
-      expect(sharedOf(groups)).toEqual({ limits: [], uncarried: [{ wrapperId: 'w0', max: 8 }] });
+      expect(sharedOf(groups)).toEqual({ limits: [], carried: [], uncarried: [{ wrapperId: 'w0', max: 8 }] });
     });
 
     /** Every composition that type-level clicks reach from a fresh unit. */
