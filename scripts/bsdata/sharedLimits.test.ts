@@ -6,7 +6,7 @@ import { attr, isNode, newDiagnostics } from './common';
 import type { IndexedNode, RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { attachLimits } from './limits';
 import type { LimitModelInput } from './limits';
-import { readSharedLimits } from './sharedLimits';
+import { readSharedLimits, span } from './sharedLimits';
 import { buildWargear } from './wargear';
 
 /* Small invented BSData fragments, run through the parser's own wargear and limit steps. */
@@ -653,5 +653,13 @@ describe('readSharedLimits: 21.13 forms', () => {
     expect(core).toBeDefined();
     expect(core?.max).toBeUndefined();
     expect(places(core!).sort()).toEqual(['vet', 'vet-h']);
+  });
+
+  it('guards span() when max is undefined and modifiers is empty', () => {
+    expect(span({ max: undefined, modifiers: [] })).toEqual({ low: 0, high: Infinity });
+    expect(span({ max: undefined, modifiers: [{ field: 'max', op: 'set', value: 2 }] })).toEqual({
+      low: 2,
+      high: Infinity,
+    });
   });
 });

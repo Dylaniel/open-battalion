@@ -824,15 +824,21 @@ interface Candidate {
 }
 
 /** The lowest and the highest a candidate's maximum can stand at (bounds). */
-const span = ({ max, modifiers }: Candidate): { low: number; high: number } => ({
-  low:
-    max === undefined
-      ? Math.min(...modifiers.map((m) => m.value))
-      : modifiers.some((m) => (m.op === 'set' ? m.value < max : m.value < 0))
-        ? 0
-        : max,
-  high: potential(max, modifiers, 'max'),
-});
+export const span = ({
+  max,
+  modifiers,
+}: Pick<Candidate, 'max' | 'modifiers'>): { low: number; high: number } => {
+  if (max === undefined && modifiers.length === 0) return { low: 0, high: Infinity };
+  return {
+    low:
+      max === undefined
+        ? Math.min(...modifiers.map((m) => m.value))
+        : modifiers.some((m) => (m.op === 'set' ? m.value < max : m.value < 0))
+          ? 0
+          : max,
+    high: potential(max, modifiers, 'max'),
+  };
+};
 
 /** Whether `wide` alone already refuses everything `narrow` does, in every state. */
 const covers = (wide: Candidate, narrow: Candidate): boolean => {
