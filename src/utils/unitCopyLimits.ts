@@ -15,7 +15,8 @@ export interface UnitCopyCount {
   limit: number;
 }
 
-const normalizeName = (name: string): string =>
+/** A name as units are matched: case, apostrophes and the [Legends] tag don't count. */
+export const normalizeName = (name: string): string =>
   name
     .trim()
     .replace(/[‘’]/g, "'")
@@ -136,15 +137,20 @@ export const formatCopyRefusal = ({ names, limit }: UnitCopyCount): string => {
     : `An army can have no more than ${limit} ${who} units.`;
 };
 
-/** The first datasheet `next` takes over its limit, or further over it, as a message; else null. */
+/**
+ * The first datasheet `next` takes over its limit, or further over it, as a message; else null.
+ * Further over means more units, or the same units against a limit a Warlord change lowered.
+ */
 export const getCopyGrowthError = (
   current: Army,
   next: Army,
   limits: CopyLimits
 ): string | null => {
   const before = countUnitCopies(current, limits);
-  const grown = Array.from(countUnitCopies(next, limits)).find(
-    ([key, { count, limit }]) => count > limit && count > (before.get(key)?.count ?? 0)
-  );
+  const grown = Array.from(countUnitCopies(next, limits)).find(([key, { count, limit }]) => {
+    const prev = before.get(key);
+    const excess = prev === undefined ? 0 : Math.max(0, prev.count - prev.limit);
+    return count > limit && (count > (prev?.count ?? 0) || count - limit > excess);
+  });
   return grown === undefined ? null : formatCopyRefusal(grown[1]);
 };
