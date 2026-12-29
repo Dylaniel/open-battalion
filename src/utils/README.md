@@ -23,7 +23,7 @@ Business logic lives here, not in components. Components render and call these f
 | `subFactions.ts` | Faction and chapter rules: `getRosterName`, `unitMatchesArmy`, `resolveFactionSelection`, `getDetachmentOptions`. Tables come from `../editions/`, for the edition each call passes |
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
-| `armyCategories.ts` | Category name to unit roles and army arrays |
+| `armyCategories.ts` | Category name to unit roles and army arrays, and the inverse: `moveUnitsToRoleSections` moves a saved or imported unit to its datasheet's section, with the message for it |
 | `armyLimits.ts` | The 4,000-point ceiling, the 10-army limit (with the per-edition counts shown when full), `getArmyTotalPoints`, and the [Crucible] / `armyMax` army limits (`keepWithinArmyLimits`) |
 | `armyForm.ts` | Army form checks, `buildNewArmy`, `applyArmyEdit` (keeps the id and the edition), reading typed points (digits only, never rounded) |
 | `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, Rule of 3 / 6, and loaded/imported armies over 3 [Crucible] units or `armyMax` |
@@ -83,7 +83,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 - **Adding a unit:** `createArmyUnit` starts at the minimum size with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
 - **In memory:** `OpenForgeApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
-- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`) -> compare and warn.
+- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`) -> compare and warn -> move units to their section (`moveUnitsToRoleSections`; after the comparison, which matches by section and position).
 
 ## Invariants
 
