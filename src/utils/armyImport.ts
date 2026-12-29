@@ -1,6 +1,11 @@
 import type { Army, ArmyEdition, Unit } from '../types/army';
 import type { StoredArmy } from '../types/storedArmy';
 import { ARMY_POINTS_CEILING, getArmyTotalPoints } from './armyLimits';
+import {
+  describeSectionMoves,
+  moveArmiesToRoleSections,
+  moveUnitsToRoleSections,
+} from './armyCategories';
 import { parseAndValidateArmiesJson, parseAndValidateArmyJson } from './armyIO';
 import { CATEGORIES } from './armyDefinitions';
 import type { UnitCategory } from './armyDefinitions';
@@ -225,10 +230,14 @@ export const importArmy = async (
     const warnings: string[] = [];
     if (parsed.warning !== undefined) warnings.push(parsed.warning);
     warnings.push(...collectArmyWarnings(parsed.army, army, hydrated.failedRosters));
+    // After the comparison, which matches units by section and position (task 21.92).
+    const moved = moveUnitsToRoleSections(army);
+    const moveWarning: string | null = describeSectionMoves(moved.moves);
+    if (moveWarning !== null) warnings.push(moveWarning);
 
     return warnings.length > 0
-      ? { ok: true, army, warning: warnings.join(' ') }
-      : { ok: true, army };
+      ? { ok: true, army: moved.army, warning: warnings.join(' ') }
+      : { ok: true, army: moved.army };
   } catch {
     return { ok: false, error: IMPORT_FAILED_MESSAGE };
   }
@@ -278,9 +287,13 @@ export const importAllArmies = async (
       }
     }
 
+    const moved = moveArmiesToRoleSections(hydrated.armies);
+    const moveWarning: string | null = describeSectionMoves(moved.moves);
+    if (moveWarning !== null) warnings.push(moveWarning);
+
     return warnings.length > 0
-      ? { ok: true, armies: hydrated.armies, warning: warnings.join(' ') }
-      : { ok: true, armies: hydrated.armies };
+      ? { ok: true, armies: moved.armies, warning: warnings.join(' ') }
+      : { ok: true, armies: moved.armies };
   } catch {
     return { ok: false, error: IMPORT_ALL_FAILED_MESSAGE };
   }
