@@ -64,9 +64,16 @@ describe('shownAbilities', () => {
     }
   });
 
-  it("keeps the single rule of a chapter's own datasheet", () => {
-    expect(shown([VOWS], 'Black Templars', marines('Ultramarines'))).toEqual([VOWS]);
-    expect(shown([OATH], 'Ultramarines', marines('Black Templars'))).toEqual([OATH]);
+  it("replaces the single rule of another chapter's datasheet after a chapter change", () => {
+    expect(shown([VOWS], 'Black Templars', marines('Ultramarines'))).toEqual([OATH]);
+    expect(shown([VOWS], 'Black Templars', marines())).toEqual([OATH]);
+    expect(shown([OATH], 'Ultramarines', marines('Black Templars'))).toEqual([VOWS]);
+  });
+
+  it('gives neither rule to a unit that lists neither, whatever roster it is stamped with', () => {
+    const neither = ['First', 'Last'];
+    expect(shown(neither, 'Black Templars', marines('Ultramarines'))).toEqual(neither);
+    expect(shown(neither, 'Ultramarines', marines('Black Templars'))).toEqual(neither);
   });
 
   it('matches the names exactly', () => {
@@ -85,7 +92,7 @@ describe('shownAbilities', () => {
 });
 
 describe.skipIf(!HAS_REAL_DATA)('shownAbilities over the public data', () => {
-  it('never lists both rules, and lists the chapter rule of the unit it was given', async () => {
+  it('never lists a rule of the wrong chapter, whatever roster a unit is stamped with', async () => {
     const { loadRoster } = createRealDataLoader();
     const armies: ArmyChoice[] = [marines(), ...CHAPTERS.map((c) => marines(c)), guard];
     const wrong: string[] = [];
@@ -93,21 +100,19 @@ describe.skipIf(!HAS_REAL_DATA)('shownAbilities over the public data', () => {
     for (const roster of ['Space Marines', ...CHAPTERS]) {
       const units: Unit[] = await loadRoster(roster, '10th');
       for (const army of armies) {
+        // An ally goes by its own roster, a Space Marines army's unit by the army's chapter.
         const templars =
           army === guard ? roster === 'Black Templars' : army.subFaction === 'Black Templars';
-        // A roster held by its own army: every datasheet lists that army's rule or neither.
-        const own = (army.subFaction ?? army.faction) === roster;
         for (const unit of units) {
-          const names = shownAbilities(unit, army) as string[];
-          const oath = names.includes(OATH);
-          const vows = names.includes(VOWS);
+          const names = shownAbilities({ ...unit, roster }, army) as string[];
           checked += 1;
-          if (oath && vows) wrong.push(`both: ${unit.id} in ${army.subFaction ?? army.faction}`);
-          if (own && (templars ? oath : vows)) wrong.push(`other: ${unit.id} in ${roster}`);
+          if (names.includes(templars ? OATH : VOWS)) {
+            wrong.push(`${unit.id} of ${roster} in ${army.subFaction ?? army.faction}`);
+          }
         }
       }
     }
     expect(checked).toBeGreaterThan(10000);
     expect(wrong).toEqual([]);
-  });
+  }, 60_000);
 });

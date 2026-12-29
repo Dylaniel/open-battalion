@@ -2,8 +2,9 @@
  * Which of Oath of Moment and Templar Vows a unit shows. Pure: no I/O, no React.
  *
  * A datasheet of the Space Marines base roster lists both, because it keeps what any chapter could
- * show; a Black Templars army has the Vows and every other Space Marines army has the Oath. Only
- * what is shown changes: the stored army and the exported file hold no abilities.
+ * show; a Black Templars army has the Vows and every other Space Marines army has the Oath. No unit
+ * shows the other one, whichever roster it came from. Only what is shown changes: the stored army
+ * and the exported file hold no abilities.
  */
 import type { Army, ArmyEdition, Unit } from '../types/army';
 import { abilityParts } from './abilityDisplay';
@@ -23,9 +24,8 @@ const isSpaceMarines = (roster: string, edition: ArmyEdition): boolean =>
  *
  * The chapter is the army's when it is a Space Marines army, else (the unit is an ally) the
  * unit's own roster. A datasheet with both rules shows the chapter's. One with only the other
- * rule keeps it when it can be that chapter's own datasheet; a base roster datasheet shows the
- * chapter's rule in its place. A base datasheet stamped with another chapter's roster (the army
- * changed chapter) can't be told from that chapter's own, so it keeps what it lists.
+ * rule shows the chapter's in its place, another chapter's own datasheet included (one left in
+ * the army after it changed chapter). A datasheet with neither rule gets neither.
  */
 export const shownAbilities = (
   unit: Pick<Unit, 'abilities' | 'roster' | 'faction'>,
@@ -44,9 +44,5 @@ export const shownAbilities = (
   if (names.includes(wanted)) {
     return abilities.filter((ability) => abilityParts(ability).name !== other);
   }
-  // The Vows are the Templars' own rule and the Oath every other chapter's.
-  const ownRule: boolean =
-    unitRoster !== BASE_ROSTER && (unitRoster === TEMPLARS) === (other === VOWS);
-  if (ownRule) return abilities;
   return abilities.map((ability) => (abilityParts(ability).name === other ? wanted : ability));
 };
