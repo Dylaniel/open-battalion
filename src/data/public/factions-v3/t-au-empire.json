@@ -4193,6 +4193,77 @@
         },
         "points": 270
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "broadside-shasvre-support-and-secondary",
+        "name": "Broadside Shas'vre support & secondary",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "broadside-shasvre",
+                "optionId": "support-systems-0-2-weapon-support-system"
+              },
+              {
+                "modelGroupId": "broadside-shasvre",
+                "optionId": "support-systems-0-2-seeker-missile"
+              },
+              {
+                "modelGroupId": "broadside-shasvre",
+                "optionId": "secondary-weapons-twin-plasma-rifle"
+              },
+              {
+                "modelGroupId": "broadside-shasvre",
+                "optionId": "secondary-weapons-twin-smart-missile-system"
+              }
+            ]
+          }
+        ],
+        "max": 2
+      },
+      {
+        "id": "broadside-shasui-support-and-secondary",
+        "name": "Broadside Shas'ui support & secondary",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "broadside-shasui",
+                "optionId": "support-systems-0-2-weapon-support-system"
+              },
+              {
+                "modelGroupId": "broadside-shasui",
+                "optionId": "support-systems-0-2-seeker-missile"
+              },
+              {
+                "modelGroupId": "broadside-shasui",
+                "optionId": "secondary-weapons-twin-plasma-rifle"
+              },
+              {
+                "modelGroupId": "broadside-shasui",
+                "optionId": "secondary-weapons-twin-smart-missile-system"
+              }
+            ]
+          }
+        ],
+        "max": 0,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 2,
+            "perCount": {
+              "kind": "models",
+              "modelGroupIds": [
+                "broadside-shasui"
+              ]
+            }
+          }
+        ]
+      }
     ]
   },
   {
@@ -6763,21 +6834,24 @@
             "description": "Drones (0-2): Marker Drone",
             "exclusiveWith": [],
             "name": "Marker Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-shield-drone",
             "description": "Drones (0-2): Shield Drone",
             "exclusiveWith": [],
             "name": "Shield Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-gun-drone",
             "description": "Drones (0-2): Gun Drone",
             "exclusiveWith": [],
             "name": "Gun Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-missile-drone",
@@ -6858,14 +6932,16 @@
             "description": "Drones (0-2): Marker Drone",
             "exclusiveWith": [],
             "name": "Marker Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-shield-drone",
             "description": "Drones (0-2): Shield Drone",
             "exclusiveWith": [],
             "name": "Shield Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-guardian-drone",
@@ -6888,7 +6964,8 @@
             "description": "Drones (0-2): Gun Drone",
             "exclusiveWith": [],
             "name": "Gun Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           }
         ],
         "equippedWargear": [
@@ -7051,21 +7128,24 @@
             "description": "Drones (0-2): Marker Drone",
             "exclusiveWith": [],
             "name": "Marker Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-shield-drone",
             "description": "Drones (0-2): Shield Drone",
             "exclusiveWith": [],
             "name": "Shield Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-gun-drone",
             "description": "Drones (0-2): Gun Drone",
             "exclusiveWith": [],
             "name": "Gun Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-missile-drone",
@@ -7146,14 +7226,16 @@
             "description": "Drones (0-2): Marker Drone",
             "exclusiveWith": [],
             "name": "Marker Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-shield-drone",
             "description": "Drones (0-2): Shield Drone",
             "exclusiveWith": [],
             "name": "Shield Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-guardian-drone",
@@ -7176,7 +7258,8 @@
             "description": "Drones (0-2): Gun Drone",
             "exclusiveWith": [],
             "name": "Gun Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           }
         ],
         "equippedWargear": [
@@ -7313,21 +7396,24 @@
             "description": "Drones (0-2): Marker Drone",
             "exclusiveWith": [],
             "name": "Marker Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-shield-drone",
             "description": "Drones (0-2): Shield Drone",
             "exclusiveWith": [],
             "name": "Shield Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-gun-drone",
             "description": "Drones (0-2): Gun Drone",
             "exclusiveWith": [],
             "name": "Gun Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-missile-drone",
@@ -7381,14 +7467,16 @@
             "description": "Drones (0-2): Marker Drone",
             "exclusiveWith": [],
             "name": "Marker Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-shield-drone",
             "description": "Drones (0-2): Shield Drone",
             "exclusiveWith": [],
             "name": "Shield Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-guardian-drone",
@@ -7411,7 +7499,8 @@
             "description": "Drones (0-2): Gun Drone",
             "exclusiveWith": [],
             "name": "Gun Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           }
         ],
         "equippedWargear": [
@@ -15745,7 +15834,8 @@
             "description": "Drones (0-2): Marker Drone",
             "exclusiveWith": [],
             "name": "Marker Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           },
           {
             "id": "drones-0-2-shield-drone",
@@ -15776,7 +15866,8 @@
             "description": "Drones (0-2): Gun Drone",
             "exclusiveWith": [],
             "name": "Gun Drone",
-            "groupId": "drones-0-2"
+            "groupId": "drones-0-2",
+            "max": 1
           }
         ],
         "equippedWargear": [

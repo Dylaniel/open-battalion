@@ -7235,7 +7235,8 @@
               "pistol-option-bolt-pistol"
             ],
             "name": "Plasma pistol",
-            "groupId": "pistol-option"
+            "groupId": "pistol-option",
+            "max": 0
           }
         ],
         "equippedWargear": [
@@ -7395,6 +7396,44 @@
           "assault-marine": 9
         },
         "points": 190
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "eviscerator",
+        "name": "Eviscerator",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "assault-sergeant",
+                "optionId": "melee-option-eviscerator"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "assault-marine-w-eviscerator"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -7951,7 +7990,8 @@
               "pistol-option-bolt-pistol"
             ],
             "name": "Plasma pistol",
-            "groupId": "pistol-option"
+            "groupId": "pistol-option",
+            "max": 0
           }
         ],
         "equippedWargear": [
@@ -8111,6 +8151,44 @@
           "assault-marine-with-jump-pack": 9
         },
         "points": 230
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "eviscerator",
+        "name": "Eviscerator",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "assault-sergeant-with-jump-pack",
+                "optionId": "melee-option-eviscerator"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "assault-marine-with-jump-pack-w-eviscerator"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -30094,6 +30172,88 @@
           "devastator-sergeant": 1
         },
         "points": 200
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-1-astartes-chainsword"
+              },
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-2-astartes-chainsword"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-1-power-fist"
+              },
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-2-power-fist"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-1-power-weapon"
+              },
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-2-power-weapon"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-1-thunder-hammer"
+              },
+              {
+                "modelGroupId": "devastator-sergeant",
+                "optionId": "weapon-2-thunder-hammer"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -62658,6 +62818,88 @@
           "tactical-marine-w-heavy-or-special-weapon": 0
         },
         "points": 140
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-1-astartes-chainsword"
+              },
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-2-astartes-chainsword"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-1-power-fist"
+              },
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-2-power-fist"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-1-power-weapon"
+              },
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-2-power-weapon"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-1-thunder-hammer"
+              },
+              {
+                "modelGroupId": "tactical-marine-sergeant",
+                "optionId": "weapon-2-thunder-hammer"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },

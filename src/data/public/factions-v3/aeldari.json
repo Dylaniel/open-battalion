@@ -4913,19 +4913,56 @@
       },
       {
         "id": "reaver",
-        "name": "Reaver w/ dark lance / blaster / flamer / fusion gun / shredder / shuriken cannon and 2 more",
+        "name": "Special or heavy weapon",
         "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-aeldari-missile-launcher"
+              },
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-blaster"
+              },
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-dark-lance"
+              },
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-flamer"
+              },
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-fusion-gun"
+              },
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-shredder"
+              },
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-shuriken-cannon"
+              },
+              {
+                "modelGroupId": "reaver-felarch",
+                "optionId": "main-weapon-splinter-cannon"
+              }
+            ]
+          },
           {
             "kind": "models",
             "modelGroupIds": [
-              "reaver-w-dark-lance",
+              "reaver-w-aeldari-missile-launcher",
               "reaver-w-blaster",
+              "reaver-w-dark-lance",
               "reaver-w-flamer",
               "reaver-w-fusion-gun",
               "reaver-w-shredder",
               "reaver-w-shuriken-cannon",
-              "reaver-w-splinter-cannon",
-              "reaver-w-aeldari-missile-launcher"
+              "reaver-w-splinter-cannon"
             ]
           }
         ],
@@ -6591,19 +6628,56 @@
       },
       {
         "id": "skyreaver",
-        "name": "Skyreaver w/ dark lance / blaster / flamer / fusion gun / shredder / shuriken cannon and 2 more",
+        "name": "Special or heavy weapon",
         "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-aeldari-missile-launcher"
+              },
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-blaster"
+              },
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-dark-lance"
+              },
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-flamer"
+              },
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-fusion-gun"
+              },
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-shredder"
+              },
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-shuriken-cannon"
+              },
+              {
+                "modelGroupId": "skyreaver-felarch",
+                "optionId": "main-weapon-splinter-cannon"
+              }
+            ]
+          },
           {
             "kind": "models",
             "modelGroupIds": [
-              "skyreaver-w-dark-lance",
+              "skyreaver-w-aeldari-missile-launcher",
               "skyreaver-w-blaster",
+              "skyreaver-w-dark-lance",
               "skyreaver-w-flamer",
               "skyreaver-w-fusion-gun",
               "skyreaver-w-shredder",
               "skyreaver-w-shuriken-cannon",
-              "skyreaver-w-splinter-cannon",
-              "skyreaver-w-aeldari-missile-launcher"
+              "skyreaver-w-splinter-cannon"
             ]
           }
         ],

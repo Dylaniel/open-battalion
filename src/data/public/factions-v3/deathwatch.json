@@ -3263,6 +3263,18 @@
         "limitModifiers": [
           {
             "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 5
+            }
+          },
+          {
+            "field": "max",
             "op": "add",
             "value": 1,
             "when": {
@@ -5209,6 +5221,47 @@
           "intercessor-w-plasma-pistol-and-jump-pack": 0
         },
         "points": 275
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "intercessor-plasma-pistol",
+        "name": "Intercessor plasma pistol",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "intercessor-w-plasma-pistol-and-jump-pack"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 0,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 5
+            }
+          },
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

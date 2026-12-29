@@ -5235,6 +5235,86 @@
         ],
         "min": 4,
         "max": 9
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Sword Brother, Astartes chainsword",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-1-astartes-chainsword"
+              },
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-2-astartes-chainsword"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-fist",
+        "name": "Sword Brother, Power fist",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-1-power-fist"
+              },
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-2-power-fist"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "power-weapon",
+        "name": "Sword Brother, Power weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-1-power-weapon"
+              },
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-2-power-weapon"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Sword Brother, Thunder hammer",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-1-thunder-hammer"
+              },
+              {
+                "modelGroupId": "sword-brother",
+                "optionId": "weapon-option-2-thunder-hammer"
+              }
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },
@@ -8573,8 +8653,19 @@
           {
             "id": "pintle-mount-option-ironhail-heavy-stubber",
             "description": "Pintle Mount Option: Ironhail Heavy Stubber",
-            "exclusiveWith": [],
+            "exclusiveWith": [
+              "pintle-mount-option-multi-melta"
+            ],
             "name": "Ironhail Heavy Stubber",
+            "groupId": "pintle-mount-option"
+          },
+          {
+            "id": "pintle-mount-option-multi-melta",
+            "description": "Pintle Mount Option: Multi-melta",
+            "exclusiveWith": [
+              "pintle-mount-option-ironhail-heavy-stubber"
+            ],
+            "name": "Multi-melta",
             "groupId": "pintle-mount-option"
           }
         ],

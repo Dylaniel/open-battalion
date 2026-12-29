@@ -4064,6 +4064,42 @@
           }
         ],
         "max": 1
+      },
+      {
+        "id": "infernus-heavy-bolter",
+        "name": "Infernus heavy bolter / Infernus heavy bolter and close combat weapon",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "watch-sergeant",
+                "optionId": "wargear-infernus-heavy-bolter-and-close-combat-weapon"
+              }
+            ]
+          },
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "veteran-w-infernus-heavy-bolter-and-ccw"
+            ]
+          }
+        ],
+        "max": 1,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "add",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
