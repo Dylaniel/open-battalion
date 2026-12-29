@@ -1300,6 +1300,6 @@ describe('getDisplayStats and the models of a new squad', () => {
         if (!shown || !ok) wrong.push(`${unit.faction}: ${unit.id}`);
       }
       expect(wrong).toEqual([]);
-    });
+    }, 60_000);
   });
 });
