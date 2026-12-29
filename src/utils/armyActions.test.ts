@@ -228,6 +228,44 @@ describe.runIf(HAS_REAL_DATA)('a unit that cannot be Warlord', () => {
   });
 });
 
+describe.runIf(HAS_REAL_DATA)('a detachment that lifts a bar', () => {
+  const inDetachment = (faction: string, slug: string, detachment: string): Army => ({
+    ...army(faction, { characters: [real(slug, 'Deathleaper')] }),
+    detachment,
+  });
+  const mark = (target: Army): ReturnType<typeof makeWarlord> =>
+    makeWarlord(target, target.characters[0].id);
+
+  it('lets Deathleaper be Warlord, and only warns once the detachment changes', () => {
+    const allowed = mark(inDetachment('Tyranids', 'tyranids', 'Vanguard Onslaught'));
+    expect(allowed.error).toBeNull();
+    expect(rulesWarnings(allowed.army)).toEqual([]);
+    const changed = { ...allowed.army, detachment: 'Invasion Fleet' };
+    expect(warlords(changed)).toEqual(['Deathleaper']);
+    expect(rulesWarnings(changed)).toContain("Deathleaper can't be your Warlord.");
+  });
+
+  it('refuses it in another detachment, and in Genestealer Cults', () => {
+    const refusal = "Deathleaper can't be your Warlord.";
+    expect(mark(inDetachment('Tyranids', 'tyranids', 'Invasion Fleet')).error).toBe(refusal);
+    const cults = inDetachment('Genestealer Cults', 'genestealer-cults', 'Vanguard Onslaught');
+    expect(mark(cults).error).toBe(refusal);
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('the [Crucible] characters of another army', () => {
+  it.each([
+    ['Genestealer Cults', 'genestealer-cults', 'Front-line Commander [Crucible]'],
+    ['Genestealer Cults', 'genestealer-cults', 'Prime Organism [Crucible]'],
+    ["Emperor's Children", 'emperor-s-children', 'Daemonic Herald [Crucible]'],
+  ])('bars them from being Warlord of %s (%s, %s)', (faction, slug, name) => {
+    const target = army(faction, { characters: [real(slug, name)] });
+    expect(makeWarlord(target, target.characters[0].id).error).toBe(
+      `${name} can't be your Warlord.`
+    );
+  });
+});
+
 describe.runIf(HAS_REAL_DATA)('a Warlord change against the copies limit', () => {
   const bikes = (count: number): Unit[] => Array.from({ length: count }, () => ork('Warbikers'));
 

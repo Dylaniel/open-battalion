@@ -63,7 +63,13 @@ export const TENTH_ARMY_RULES: ArmyRules = {
       'Troupe Master',
     ],
     // Legions of Excess.
-    "Emperor's Children": ['Keeper of Secrets', 'Shalaxi Helbane'],
+    "Emperor's Children": [
+      'Keeper of Secrets',
+      'Shalaxi Helbane',
+      'Daemonic Charioteer [Crucible]',
+      'Daemonic Herald [Crucible]',
+      'Immortal Champion [Crucible]',
+    ],
     'Genestealer Cults': [
       // Astra Militarum.
       'Cadian Castellan',
@@ -74,15 +80,25 @@ export const TENTH_ARMY_RULES: ArmyRules = {
       'Primaris Psyker',
       'Quartermaster Cadre Squad [Legends]',
       'Rogal Dorn Commander',
+      "Augmented Bone 'Ead [Crucible]",
+      'Front-line Commander [Crucible]',
+      'Sentinel Commander [Crucible]',
       // Tyranids.
       'Hyperadapted Raveners',
       'Parasite of Mortrex',
       'The Red Terror',
       'Winged Hive Tyrant',
       'Winged Tyranid Prime',
+      'Macro Organism [Crucible]',
+      'Node Organism [Crucible]',
+      'Prime Organism [Crucible]',
     ],
     // Adeptus Mechanicus.
     'Imperial Knights': ['Skitarii Marshal', 'Tech-Priest Dominus', 'Tech-Priest Manipulus'],
+  },
+  // BSData only: print holds no detachment rules.
+  warlordBarLiftedBy: {
+    Tyranids: { 'Vanguard Onslaught': ['Deathleaper'] },
   },
   exclusions: [
     {

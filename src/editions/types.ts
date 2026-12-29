@@ -28,6 +28,10 @@ export interface ArmyRules {
   readonly neverWarlord: readonly string[];
   /** Bars that hold only in one army faction (`Army.faction`). */
   readonly neverWarlordIn: Readonly<Record<string, readonly string[]>>;
+  /** `neverWarlord` names a detachment lets be Warlord, by army faction, then detachment. */
+  readonly warlordBarLiftedBy: Readonly<
+    Record<string, Readonly<Record<string, readonly string[]>>>
+  >;
   /** No unit of `units` may be in an army with any unit of `excludes`. */
   readonly exclusions: readonly {
     readonly units: readonly string[];

@@ -14,6 +14,7 @@ const rules: ArmyRules = {
   mustBeWarlord: ['Boss', 'Chief', 'Both'],
   neverWarlord: ['Grot', 'Both'],
   neverWarlordIn: { Orks: ['Guest'] },
+  warlordBarLiftedBy: { Orks: { Sneaky: ['Grot'] } },
   exclusions: [{ units: ['Loner [Legends]'], excludes: ['Rival', 'Foe'] }],
 };
 
@@ -64,6 +65,22 @@ describe('the Warlord', () => {
     expect(getWarlordRefusal(army([]), unit('Guest'), rules)).not.toBeNull();
     expect(getWarlordRefusal(army([], 'Necrons'), unit('Guest'), rules)).toBeNull();
     expect(getWarlordRefusal(army([], '__proto__'), unit('Guest'), rules)).toBeNull();
+  });
+
+  it('lifts a bar only for that faction and detachment', () => {
+    const inDetachment = (faction: string, detachment: string): Army => ({
+      ...army([], faction),
+      detachment,
+    });
+    expect(getWarlordRefusal(inDetachment('Orks', 'Sneaky'), unit('Grot'), rules)).toBeNull();
+    for (const [faction, detachment] of [
+      ['Orks', 'Loud'],
+      ['Necrons', 'Sneaky'],
+      ['Orks', 'constructor'],
+    ]) {
+      const target = inDetachment(faction, detachment);
+      expect(getWarlordRefusal(target, unit('Grot'), rules)).not.toBeNull();
+    }
   });
 
   it('reports a barred Warlord and an unmarked unit that must be', () => {

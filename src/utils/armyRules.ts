@@ -28,10 +28,18 @@ const has = (names: readonly string[], unit: Unit): boolean => {
 const charactersOf = (army: Army): Unit[] =>
   Array.isArray(army.characters) ? army.characters.filter((unit) => Boolean(unit)) : [];
 
+/** `table[key]` only when the table itself holds it: faction and detachment are stored text. */
+const entryOf = <T>(table: Readonly<Record<string, T>>, key: string): T | undefined =>
+  Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+
+const isLifted = (army: Army, unit: Unit, rules: ArmyRules): boolean => {
+  const byDetachment = entryOf(rules.warlordBarLiftedBy, army.faction);
+  return has((byDetachment && entryOf(byDetachment, army.detachment)) ?? [], unit);
+};
+
 export const isBarredFromWarlord = (army: Army, unit: Unit, rules: ArmyRules): boolean =>
-  has(rules.neverWarlord, unit) ||
-  (Object.prototype.hasOwnProperty.call(rules.neverWarlordIn, army.faction) &&
-    has(rules.neverWarlordIn[army.faction], unit));
+  (has(rules.neverWarlord, unit) && !isLifted(army, unit, rules)) ||
+  has(entryOf(rules.neverWarlordIn, army.faction) ?? [], unit);
 
 /** The army's Characters that must be Warlord (one of them, when there are several). */
 export const getForcedWarlords = (army: Army, rules: ArmyRules): Unit[] =>
