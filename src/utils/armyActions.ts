@@ -41,7 +41,7 @@ export const addUnit = (prev: Army, category: string, unit: Unit): ArmyAction =>
   const error = getArmyChangeError(prev, army);
   if (error === null) return { army, error, notice };
   // Refused only because the mark moves: say what moved it.
-  if (getArmyChangeError(prev, appended) === null && getCopyLimitError(prev, army) === error) {
+  if (getCopyLimitError(prev, appended) === null && getCopyLimitError(prev, army) === error) {
     return refuse(
       prev,
       `${unit.name} must be your Warlord, which takes the mark off ${lostWarlords(prev, army)}. ${error}`

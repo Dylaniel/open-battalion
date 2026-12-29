@@ -293,6 +293,24 @@ describe.runIf(HAS_REAL_DATA)('a Warlord change against the copies limit', () =>
       'Ghazghkull Thraka must be your Warlord, which takes the mark off Wazdakka Gutsmek. An army can have no more than 3 Warbikers units.'
     );
   });
+
+  it('keeps the Warlord-move explanation when both Warbikers limit and 4,000-pt ceiling apply', () => {
+    const filler: Unit = {
+      ...anyUnit('Pad'),
+      id: 'pad',
+      basePoints: 3900,
+      totalPoints: 3900,
+    };
+    const before = army('Orks', {
+      characters: [led(ork('Wazdakka Gutsmek'))],
+      otherDatasheets: [...bikes(4), filler],
+    });
+    const result = add(before, ork('Ghazghkull Thraka'));
+    expect(result.army).toBe(before);
+    expect(result.error).toBe(
+      'Ghazghkull Thraka must be your Warlord, which takes the mark off Wazdakka Gutsmek. An army can have no more than 3 Warbikers units.'
+    );
+  });
 });
 
 describe('an edition without Warlord rules', () => {
