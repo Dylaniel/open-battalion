@@ -321,8 +321,8 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Proteus Kill Team [Legends]',
     why:
       'BSData gives a Kill Team Veteran no close combat weapon; other bundles of its group ' +
-      'already hold one, so it goes into the bundles that lack it, not beside them; ' +
-      'the Terminator thunder hammer option uses the plain name',
+      'already hold one, so it goes into the bundles that lack it, not beside them; BSData names ' +
+      'the Terminator thunder hammer a plain thunder hammer',
     carried: [{ modelId: '64ea-9061-6196-a72b', items: ['Close combat weapon'] }],
     renames: [
       {
@@ -433,32 +433,18 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Captain on Bike [Legends]',
     why:
       "BSData's claws link allows none while either group it replaces is filled, which is " +
-      'always; the groups it replaces close instead; grav-pistol is missing from the pistol slot',
+      'always; the groups it replaces close instead',
     patches: [
       { id: '648f-ecc6-5e0b-3018', op: 'dropModifiers' },
       { id: 'ff9b-7d31-69e6-1ef0', op: 'closedWhile', childId: 'fd43-829-68bc-b28f', scope: 'faf9-bf62-8eb5-a3cb' },
       { id: '9024-1cd9-2377-3627', op: 'closedWhile', childId: 'fd43-829-68bc-b28f', scope: 'faf9-bf62-8eb5-a3cb' },
-      {
-        id: 'ff9b-7d31-69e6-1ef0',
-        op: 'append',
-        links: [link('fix-captain-bike-grav-pistol', 'Grav-pistol', '1963-8e82-d06d-3b67')],
-      },
     ],
   },
   {
     datasheetId: '3f4c-1e67-66dc-ffa5',
     unit: 'Devastator Squad',
-    why:
-      'a new squad starts with boltguns (BSData fills the heavy weapon model first), BSData leaves ' +
-      'the Sergeant free to pick one weapon twice, and omits the Sergeant storm bolter',
-    patches: [
-      { id: '2cdd-be22-d95d-aacb', op: 'default', entryId: '9724-313-f5d0-e06c' },
-      {
-        id: 'a870-498c-e5b5-e7ac',
-        op: 'append',
-        links: [link('fix-devastator-sgt-storm-bolter', 'Storm bolter', 'eb61-5cd0-5242-74cc')],
-      },
-    ],
+    why: 'a new squad starts with boltguns (BSData fills the heavy weapon model first), and BSData leaves the Sergeant free to pick one weapon twice',
+    patches: [{ id: '2cdd-be22-d95d-aacb', op: 'default', entryId: '9724-313-f5d0-e06c' }],
     sharedLimits: twoDifferentWeapons('devastator-sergeant', 'weapon-1-', 'weapon-2-'),
   },
   {
@@ -647,7 +633,21 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: 'a077-e1c9-f8f0-d38',
     unit: 'Fortis Kill Team',
-    why: 'BSData omits the zero cap on the grenade launcher model below five models',
+    why:
+      'BSData omits the zero cap on the grenade launcher model below five models, and names the ' +
+      'two rocket launchers missile launchers',
+    itemRenames: [
+      {
+        modelGroupId: 'kill-team-intercessor-w-superfrag-missile-launcher',
+        id: 'superfrag-missile-launcher',
+        name: 'Superfrag rocket launcher',
+      },
+      {
+        modelGroupId: 'kill-team-intercessor-w-superkrak-missile-launcher',
+        id: 'superkrak-missile-launcher',
+        name: 'Superkrak rocket launcher',
+      },
+    ],
     sharedLimits: [
       {
         replaces: true,
@@ -899,7 +899,9 @@ export const GEAR_FIXES: readonly GearFix[] = [
   {
     datasheetId: '5c5f-8f23-7f13-2af6',
     unit: 'Munitorum Servitors [Legends]',
-    why: 'BSData omits the close combat weapon listed in print on Munitorum Servitors',
+    why:
+      'print lists a close combat weapon that only a servitor without its servo-arm can hold; ' +
+      'BSData gives the heavy weapon servitor none',
     patches: [
       {
         id: '7d97-1421-c456-d7b8',
@@ -937,6 +939,18 @@ export const GEAR_FIXES: readonly GearFix[] = [
             ])
           ),
         ],
+      },
+    ],
+  },
+  {
+    datasheetId: 'd298-eb55-5779-f90e',
+    unit: 'Tarantula Sentry Battery [Legends]',
+    why: 'BSData omits the armoured hull; the linked profile is corrected to print in the data repo',
+    patches: [
+      {
+        id: 'd298-eb55-5779-f90e',
+        op: 'append',
+        links: [link('fix-tarantula-armoured-hull', 'Armoured hull', 'e5b8-6658-2888-3f56')],
       },
     ],
   },
@@ -995,39 +1009,10 @@ export const GEAR_FIXES: readonly GearFix[] = [
     itemRenames: [{ modelGroupId: 'zodgrod-wortsnagga', id: 'squigstoppa', name: 'Slugga' }],
   },
   {
-    datasheetId: 'a077-e1c9-f8f0-d38',
-    unit: 'Fortis Kill Team',
-    why: 'BSData names the Desolation rocket launchers as missile launchers',
-    itemRenames: [
-      {
-        modelGroupId: 'kill-team-intercessor-w-superfrag-missile-launcher',
-        id: 'superfrag-missile-launcher',
-        name: 'Superfrag rocket launcher',
-      },
-      {
-        modelGroupId: 'kill-team-intercessor-w-superkrak-missile-launcher',
-        id: 'superkrak-missile-launcher',
-        name: 'Superkrak rocket launcher',
-      },
-    ],
-  },
-  {
     datasheetId: '303-267f-e45c-6aa9',
     unit: 'Kommandos',
     why: 'BSData names speshul Kommando shoota as kustom shoota',
     itemRenames: [{ modelGroupId: 'kommandos-w-kustom-shoota', id: 'kustom-shoota', name: 'Speshul Kommando shoota' }],
-  },
-  {
-    datasheetId: 'ebd9-7175-3f0c-72a9',
-    unit: 'Knight Preceptor',
-    why: 'BSData names Questoris multi-laser as Preceptor multi-laser in the weapon option',
-    renames: [
-      {
-        modelGroupId: 'knight-preceptor',
-        optionId: 'preceptor-multi-laser-preceptor-multi-laser',
-        name: 'Questoris multi-laser',
-      },
-    ],
   },
   {
     datasheetId: '6844-986c-b0ea-6dd5',
@@ -1046,15 +1031,6 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Plague Marines',
     why: 'BSData names the Plague Champion bolt pistol as plague bolt pistol',
     renames: [{ modelGroupId: 'plague-champion', optionId: 'boltgun-plague-bolt-pistol', name: 'Bolt pistol' }],
-  },
-  {
-    datasheetId: '7f73-6728-df6f-1446',
-    unit: 'Krootox Rampagers',
-    why: 'BSData names close combat weapon and Krootox fists as hunting blades and Rampager fists',
-    itemRenames: [
-      { modelGroupId: 'krootox-rampagers', id: 'hunting-blades', name: 'Close combat weapon' },
-      { modelGroupId: 'krootox-rampagers', id: 'rampager-fists', name: 'Krootox fists' },
-    ],
   },
 ];
 
