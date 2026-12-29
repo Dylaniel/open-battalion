@@ -341,8 +341,8 @@ export const moveModel = (
   if (fromCount < 1) return composition;
   const after = { ...composition, [fromGroupId]: fromCount - 1, [toGroupId]: toCount + 1 };
   // A count outside the range a group can ever take is clamped by `normalizeModelGroupComposition`
-  // at the next load (Sword Brethren's twin lightning claws: two stacked "+1" modifiers, but a
-  // potential maximum of 1), so such a move would not survive a save: refuse it.
+  // at the next load (it adds up stacked "+" modifiers: Sword Brethren's twin lightning claws
+  // have two, a potential maximum of 2), so such a move would not survive a save: refuse it.
   if (fromCount - 1 < getPotentialBounds(from).min) return composition;
   if (toCount + 1 > getPotentialBounds(to).max) return composition;
   const fromBefore = getModelGroupBounds(unit, from, composition);
