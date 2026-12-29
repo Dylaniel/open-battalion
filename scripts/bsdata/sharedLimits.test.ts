@@ -249,7 +249,7 @@ describe('readSharedLimits', () => {
 
   it('names a long list by the group only where its name is a label', () => {
     const [body, models] = pool(max('p', 2, 'parent'));
-    const long = (groupName: string): string =>
+    const long = (groupName: string): string[] =>
       run(
         body.replace('name="Specials"', `name="${groupName}"`),
         '',
