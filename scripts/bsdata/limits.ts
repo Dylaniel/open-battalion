@@ -47,7 +47,7 @@ export const modelBoundsAt = (
 /* Modifiers and conditions as BSData writes them                      */
 /* ------------------------------------------------------------------ */
 
-interface RawModifier {
+export interface RawModifier {
   node: XmlNode;
   type: string | undefined;
   field: string | undefined;
@@ -497,7 +497,9 @@ export const attachLimits = (
   diagnostics: RunDiagnostics,
   branchUpgradeMins?: ReadonlyMap<string, number>,
   unitBuild?: UnitWargearBuild
-): void => {
+): Set<XmlNode> => {
+  /** The error messages read here, for `sharedLimits.ts` to leave alone. */
+  const errorsRead = new Set<XmlNode>();
   const unitInfo = { key: unit.faction + ' / ' + unit.name, faction: unit.faction };
   const datasheetId = attr(datasheet, 'id');
   const carried = (label: string, mod: XmlNode): void => stat(diagnostics.limits.carried, label, mod, unitInfo);
@@ -978,6 +980,7 @@ export const attachLimits = (
       emit(targets[t], { field: targets[t].field as Field, op: 'set', value: cap.value, when });
       any = true;
     }
+    if (any) errorsRead.add(mod.node);
     if (any) carried('error message read as a cap (per N models)', mod.node);
     else dropped('error message: cap is not tighter than the base limit', mod.node);
   }
@@ -1012,4 +1015,5 @@ export const attachLimits = (
       }
     }
   }
+  return errorsRead;
 };
