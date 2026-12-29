@@ -35693,7 +35693,21 @@
               "weapon-1-bolt-rifle"
             ],
             "name": "Bolt Rifle w/ Grenade Launcher",
-            "groupId": "weapon-1"
+            "groupId": "weapon-1",
+            "limitModifiers": [
+              {
+                "field": "unitMax",
+                "op": "set",
+                "value": 1,
+                "when": {
+                  "count": {
+                    "kind": "models"
+                  },
+                  "op": "lessThan",
+                  "value": 10
+                }
+              }
+            ]
           },
           {
             "id": "weapon-2-power-weapon",
@@ -35878,20 +35892,6 @@
           "bolt-rifle": "Bolt Rifle",
           "astartes-grenade-launcher": "Astartes grenade launcher"
         },
-        "limitModifiers": [
-          {
-            "field": "max",
-            "op": "set",
-            "value": 1,
-            "when": {
-              "count": {
-                "kind": "models"
-              },
-              "op": "lessThan",
-              "value": 10
-            }
-          }
-        ],
         "typeId": "intercessor",
         "typeName": "Intercessor"
       }
@@ -35935,7 +35935,21 @@
             ]
           }
         ],
-        "max": 2
+        "max": 2,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

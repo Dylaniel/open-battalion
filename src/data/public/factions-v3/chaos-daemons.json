@@ -18314,6 +18314,28 @@
         "name": "Chaos icon",
         "groupId": "chaos-icon"
       }
+    ],
+    "sharedLimits": [
+      {
+        "id": "plasma-pistol",
+        "name": "Plasma pistol",
+        "count": [
+          {
+            "kind": "option",
+            "refs": [
+              {
+                "modelGroupId": "aspiring-champion",
+                "optionId": "replace-bolt-pistol-plasma-pistol"
+              },
+              {
+                "modelGroupId": "aspiring-champion",
+                "optionId": "replace-boltgun-plasma-pistol"
+              }
+            ]
+          }
+        ],
+        "max": 1
+      }
     ]
   },
   {
@@ -21078,7 +21100,21 @@
             ]
           }
         ],
-        "max": 4
+        "max": 4,
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "lessThan",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },

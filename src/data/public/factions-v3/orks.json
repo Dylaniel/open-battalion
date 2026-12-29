@@ -5251,6 +5251,32 @@
           "burna": "Burna",
           "cuttin-flames": "Cuttin’ flames"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 8,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ],
         "typeId": "burna-boyz",
         "typeName": "Burna Boyz"
       },
@@ -5322,6 +5348,32 @@
           "close-combat-weapon": "Close combat weapon",
           "big-shoota": "Big shoota"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ],
         "typeId": "spanner",
         "typeName": "Spanner"
       }
@@ -8145,6 +8197,32 @@
           "close-combat-weapon": "Close combat weapon",
           "grot-blasta": "Grot blasta"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 10,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 11
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 20,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 22
+            }
+          }
+        ],
         "typeId": "gretchin",
         "typeName": "Gretchin"
       },
@@ -8171,6 +8249,32 @@
           "slugga": "Slugga",
           "grot-smacka": "Grot-smacka"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 11
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 22
+            }
+          }
+        ],
         "typeId": "runtherd",
         "typeName": "Runtherd"
       }
@@ -8993,6 +9097,25 @@
           "grot-tank-w-additional-weapon": 0
         },
         "points": 310
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "grot-tanks",
+        "name": "Grot Tanks",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "grot-tank-w-grot-tank-shoota",
+              "grot-tank-w-grotzooka",
+              "grot-tank-w-kustom-mega-blasta",
+              "grot-tank-w-rokkit-launcha",
+              "grot-tank-w-skorcha"
+            ]
+          }
+        ],
+        "min": 4
       }
     ]
   },
@@ -12483,6 +12606,32 @@
           "close-combat-weapon": "Close combat weapon",
           "big-shoota": "Big shoota"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ],
         "typeId": "spanner",
         "typeName": "Spanner"
       },
@@ -12509,6 +12658,32 @@
           "close-combat-weapon": "Close combat weapon",
           "deffgun": "Deffgun"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 4,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 5
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 8,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 10
+            }
+          }
+        ],
         "typeId": "loota",
         "typeName": "Loota"
       }
@@ -16759,6 +16934,32 @@
           "slugga": "Slugga",
           "big-choppa": "Big choppa"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 1,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 4
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 2,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 8
+            }
+          }
+        ],
         "typeId": "nob-on-smasha-squig",
         "typeName": "Nob on Smasha Squig"
       },
@@ -16787,6 +16988,32 @@
           "squig-jaws": "Squig jaws",
           "stikka": "Stikka"
         },
+        "limitModifiers": [
+          {
+            "field": "max",
+            "op": "set",
+            "value": 3,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atMost",
+              "value": 4
+            }
+          },
+          {
+            "field": "min",
+            "op": "set",
+            "value": 6,
+            "when": {
+              "count": {
+                "kind": "models"
+              },
+              "op": "atLeast",
+              "value": 8
+            }
+          }
+        ],
         "typeId": "squighog-boy",
         "typeName": "Squighog Boy"
       }
