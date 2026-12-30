@@ -45,6 +45,25 @@ const writable = (unit: Unit): boolean => usable(unit) && !isResolvedUnit(unit);
  */
 export type OnPicksRemoved = (takenOff: string[], withModel: string[]) => void;
 
+/** What a click took away, as `OnPicksRemoved` told it. */
+export interface RemovedPicks {
+  takenOff: string[];
+  withModel: string[];
+}
+
+export const NOTHING_REMOVED: RemovedPicks = { takenOff: [], withModel: [] };
+
+/**
+ * What the screen's line tells after a click: the click's own losses when it was accepted and took
+ * something, else the standing ones, which stay until dismissed or the unit is left.
+ */
+export const nextRemovedPicks = (
+  standing: RemovedPicks,
+  said: RemovedPicks,
+  accepted: boolean
+): RemovedPicks =>
+  accepted && (said.takenOff.length > 0 || said.withModel.length > 0) ? said : standing;
+
 /** The line the unit screen shows for what a click took away, or `null` for nothing. */
 export const describeRemovedPicks = (
   takenOff: readonly string[],

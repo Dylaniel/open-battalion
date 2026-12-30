@@ -13,8 +13,10 @@ import {
   getUnitGearView,
   getUnitTypeView,
   getUnitTypeWarnings,
+  nextRemovedPicks,
+  NOTHING_REMOVED,
 } from '../utils/unitTypeWargear';
-import type { OnPicksRemoved } from '../utils/unitTypeWargear';
+import type { OnPicksRemoved, RemovedPicks } from '../utils/unitTypeWargear';
 import { describePickChanges, resolveUnit } from '../utils/resolveUnit';
 import type { WargearAction } from '../utils/wargearSelection';
 import ActionButton from './ActionButton';
@@ -26,10 +28,6 @@ import UnitAbilitiesSection from './UnitAbilitiesSection';
 import UnitCompositionSection from './UnitCompositionSection';
 import UnitModelsSection from './UnitModelsSection';
 import UnitStatsCard from './UnitStatsCard';
-
-/** What the last click took away, for the banner. */
-type Removed = { takenOff: string[]; withModel: string[] };
-const NOTHING_REMOVED: Removed = { takenOff: [], withModel: [] };
 
 interface UnitDetailTabProps {
   unit: Unit;
@@ -56,7 +54,8 @@ export default function UnitDetailTab({
   const typeReasons = useMemo(() => getHeaderReasons(unit, typeViews), [unit, typeViews]);
   const pickChanges = useMemo(() => describePickChanges(unit), [unit]);
   const drawn = useMemo(() => resolveUnit(unit), [unit]);
-  const [removed, setRemoved] = useState<Removed>(NOTHING_REMOVED);
+  // What the last click that took something away took, for the banner.
+  const [removed, setRemoved] = useState<RemovedPicks>(NOTHING_REMOVED);
 
   if (unit.missingDatasheet === true) {
     return <MissingDatasheetView name={unit.name} onBack={onBack} />;
@@ -68,7 +67,8 @@ export default function UnitDetailTab({
   const change = (apply: (from: Unit, onRemoved?: OnPicksRemoved) => Unit) => {
     let said = NOTHING_REMOVED;
     apply(unit, (takenOff, withModel) => (said = { takenOff, withModel }));
-    setRemoved(onUpdate((prevUnit) => apply(prevUnit)) ? said : NOTHING_REMOVED);
+    const accepted = onUpdate((prevUnit) => apply(prevUnit));
+    setRemoved((standing) => nextRemovedPicks(standing, said, accepted));
   };
   const handleItemChange = (typeId: string, itemKey: string, action: 'add' | 'remove') =>
     change((from, onRemoved) => applyTypeItemChange(from, typeId, itemKey, action, onRemoved));

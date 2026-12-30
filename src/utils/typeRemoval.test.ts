@@ -19,6 +19,8 @@ import {
   describeRemovedPicks,
   getUnitTypeView,
   getUnitTypeWarnings,
+  nextRemovedPicks,
+  NOTHING_REMOVED,
 } from './unitTypeWargear';
 import { calculateUnitPoints, createArmyUnit } from './unitUtils';
 
@@ -659,5 +661,21 @@ describe.runIf(HAS_REAL_DATA)("a pick a click takes from another type's model (t
     expect(next).not.toBe(unit);
     expect(blasters(next)).toBe(1);
     expect(names).toEqual([]);
+  });
+});
+
+describe('the line naming what went (task 21.93)', () => {
+  const bolter = { takenOff: [], withModel: ['Heavy bolter'] };
+  const fist = { takenOff: ['Power fist'], withModel: [] };
+
+  it('stays over a click that takes nothing, and over a refused one', () => {
+    expect(nextRemovedPicks(bolter, NOTHING_REMOVED, true)).toBe(bolter);
+    expect(nextRemovedPicks(bolter, fist, false)).toBe(bolter);
+    expect(nextRemovedPicks(NOTHING_REMOVED, NOTHING_REMOVED, true)).toBe(NOTHING_REMOVED);
+  });
+
+  it('gives way to a newer accepted loss of either kind', () => {
+    expect(nextRemovedPicks(bolter, fist, true)).toBe(fist);
+    expect(nextRemovedPicks(fist, bolter, true)).toBe(bolter);
   });
 });

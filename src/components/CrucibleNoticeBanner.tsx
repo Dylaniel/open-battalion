@@ -6,8 +6,8 @@ interface CrucibleNoticeBannerProps {
 }
 
 /**
- * Persistent `role="status"` / `aria-live="polite"` region that names what the last click took
- * away (`describeRemovedPicks`): stays mounted so screen readers reliably announce updates, and
+ * Persistent `role="status"` / `aria-live="polite"` region that names what the last click that
+ * took something away took (`describeRemovedPicks`): stays mounted so screen readers reliably announce updates, and
  * sticks below the unit header so phone users scrolled to lower sections never miss it.
  */
 export default function CrucibleNoticeBanner({ notice, onDismiss }: CrucibleNoticeBannerProps) {
