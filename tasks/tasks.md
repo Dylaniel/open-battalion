@@ -35,11 +35,12 @@ The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`2
 | Folder | Static role / link |
 |---|---|
 | `warhammer-army-builder` | App main checkout (on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
-| `openforge-wt` | Paused 11th edition work until `23.40`; relink data after merging `main` |
+| `openforge-wt-11th-edition` | *(was `openforge-wt` until 2026-12-30)* On hold until Batch 8: 11th edition work until `23.40`; relink data after merging `main` |
 | `openforge-wt2`, `openforge-wt3` | Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
 | `warhammerEditionData/warhammerEditionData` | Private data repo, on its branch `task-11.56-all-factions` (merge data `main` into it after every data merge). The public export reads this folder unless `--source` says otherwise |
+| `warhammerEditionData-wt2` | Data worktree added 2026-12-30 for the closing tasks of Batch 18; remove it when they are done |
 | `warhammerEditionData-wt10` | Data worktree for 10th parser work — on data `main` or the running task's data branch; agent guard blocks deleting it |
-| `warhammerEditionData-wt` | Paused 11th edition checker until `23.40` |
+| `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 8: 11th edition checker until `23.40` |
 
 **10th edition rules questions already looked up:** data repo `docs/10th-open-questions-lookup.md`, only on branch `task-11.56-all-factions`, so read it in the main data folder above.
 
