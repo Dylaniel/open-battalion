@@ -110,6 +110,13 @@ describe('hasInvulnerableSave', () => {
     expect(hasInvulnerableSave(unitWith(statline, [statline, withSave(5)]))).toBe(true);
   });
 
+  it('is true when only an extra statline has one', () => {
+    for (const unit of [unitWith(statline), unitWith(statline, [statline])]) {
+      const ridden = { ...unit, extraProfiles: [{ name: 'Rider', stats: withSave('5+') }] };
+      expect(hasInvulnerableSave(ridden)).toBe(true);
+    }
+  });
+
   it('judges a unit with model groups by them, not by its flat stats', () => {
     expect(hasInvulnerableSave(unitWith(withSave(4), [statline]))).toBe(false);
   });

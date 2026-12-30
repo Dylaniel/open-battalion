@@ -60,7 +60,25 @@ interface UnitStats {
   invulnerableSave?: Characteristic;
   /** 11th: when the invulnerable save applies, as printed. Absent when it always does. */
   invulnerableSaveCondition?: string;
+  /** 10th: the save holds only against these attacks. */
+  invulnerableSaveAgainst?: 'ranged' | 'melee';
+  /** 10th: a better roll against one kind of attack; with `invulnerableSaveBetterAgainst`, or neither. */
+  invulnerableSaveBetter?: string;
+  invulnerableSaveBetterAgainst?: 'melee' | 'psychic';
+  /** 10th: the unit's ability (an item) that limits the save. */
+  invulnerableSaveSee?: string;
 }
+
+/** The invulnerable save of one statline as the 10th data holds it. */
+export type InvulnerableSaveFields = {
+  invulnerableSave: string;
+} & Pick<
+  UnitStats,
+  | 'invulnerableSaveAgainst'
+  | 'invulnerableSaveBetter'
+  | 'invulnerableSaveBetterAgainst'
+  | 'invulnerableSaveSee'
+>;
 
 interface UnitOption {
   id: string;
@@ -166,7 +184,7 @@ export interface PickEffect {
   /** Names of the unit's abilities the pick takes away, before `abilities` are added. */
   removeAbilities?: string[];
   /** Characteristics the pick replaces (invulnerable save included), applied first. */
-  set?: Partial<UnitStats>;
+  set?: Partial<Omit<UnitStats, keyof Omit<InvulnerableSaveFields, 'invulnerableSave'>>>;
   /** Characteristics the pick raises, applied after every `set`. */
   add?: Partial<Record<'movement' | 'toughness' | 'wounds', number>>;
   /** Weapon profiles (`Unit.weapons` ids) the pick puts on the sheet. */
@@ -301,6 +319,23 @@ export interface AttachTarget {
   targetFaction: string | null; // The faction of that datasheet; null with `targetId`
 }
 
+/** The capacity that holds while a model carries one option (`Unit.transportCapacityWith`). */
+export interface LoadoutCapacity {
+  modelGroupId: string;
+  optionId: string;
+  capacity: number;
+}
+
+/**
+ * A statline the datasheet prints for something that is not one of the unit's models (a pilot, a
+ * model added during play). It never counts: no model, points, limits or wargear.
+ */
+export interface ExtraProfile {
+  name: string;
+  stats: UnitStats;
+  weapons?: Weapon[];
+}
+
 interface Unit {
   id: string;
   name: string;
@@ -372,6 +407,16 @@ interface Unit {
   allyGroup?: AllyGroup;
   /** Limits over several model groups or options together (task 21.11). */
   sharedLimits?: SharedLimit[];
+  /** Datasheet only: the number of the datasheet's Transport box. */
+  transportCapacity?: number;
+  /** Datasheet only: set where that number counts whole units; every other counts models. */
+  transportCountsUnits?: boolean;
+  /** Datasheet only: the capacity in its place while the option is held (`src/utils/unitNumbers.ts`). */
+  transportCapacityWith?: LoadoutCapacity;
+  /** Datasheet only: how many Orders the unit can issue. */
+  orders?: number;
+  /** Datasheet only: further statlines the datasheet prints (task 21.33). */
+  extraProfiles?: ExtraProfile[];
 
   // --- Task 6.4 schema: per-model-group composition ---
   modelGroups?: Record<string, ModelGroup>; // Distinct model types making up this unit, keyed by ModelGroup id

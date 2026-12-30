@@ -37,7 +37,34 @@
         "crucible": { "type": "boolean" },
         "inPlayOnly": { "type": "boolean" },
         "allyGroup": { "enum": ["titan", "unaligned"] },
-        "sharedLimits": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/sharedLimit" } }
+        "sharedLimits": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/sharedLimit" } },
+        "transportCapacity": { "type": "integer", "minimum": 1 },
+        "transportCountsUnits": { "type": "boolean" },
+        "transportCapacityWith": { "$ref": "#/definitions/loadoutCapacity" },
+        "orders": { "type": "integer", "minimum": 1 },
+        "extraProfiles": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/extraProfile" } }
+      }
+    },
+    "loadoutCapacity": {
+      "description": "The transport capacity that holds while a model carries one option.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modelGroupId", "optionId", "capacity"],
+      "properties": {
+        "modelGroupId": { "$ref": "#/definitions/text" },
+        "optionId": { "$ref": "#/definitions/text" },
+        "capacity": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "extraProfile": {
+      "description": "A statline the datasheet prints for something that is not one of the unit's models.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "stats"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "stats": { "$ref": "#/definitions/stats" },
+        "weapons": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/weapon" } }
       }
     },
     "sharedLimit": {
@@ -371,7 +398,11 @@
         "leadership": { "$ref": "#/definitions/rollValue" },
         "objectiveControl": { "$ref": "#/definitions/count" },
         "invulnerableSave": { "$ref": "#/definitions/rollValue" },
-        "invulnerableSaveCondition": { "$ref": "#/definitions/text" }
+        "invulnerableSaveCondition": { "$ref": "#/definitions/text" },
+        "invulnerableSaveAgainst": { "enum": ["ranged", "melee"] },
+        "invulnerableSaveBetter": { "$ref": "#/definitions/rollValue" },
+        "invulnerableSaveBetterAgainst": { "enum": ["melee", "psychic"] },
+        "invulnerableSaveSee": { "$ref": "#/definitions/text" }
       }
     },
     "unitOption": {

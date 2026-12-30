@@ -26,7 +26,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
       CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
       UnitDetailTab          one unit; draws `resolveUnit(unit)`, its clicks change the stored unit
         MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
-        UnitStatsCard        StatGrid per model type (`changed` highlights [Crucible] changes), WeaponRows (both also used by AvailableUnitRow); StatCell is one labelled value of a statline or a weapon
+        UnitStatsCard        StatGrid per model type (`changed` highlights [Crucible] changes), WeaponRows (both also used by AvailableUnitRow), then each extra statline with its weapons and the transport and Orders line (`utils/unitNumbers.ts`); StatCell is one labelled value of a statline or a weapon
         UnitModelsSection    "Models and Wargear": a WargearTypeBlock per model type, then UnitWargearBlock
           WargearTypeBlock   WargearItemRow per item; a one-model type adds a WargearGroupBlock per top-level choice group; WargearEffectNote
             WargearGroupBlock  WargearGroupOptionRow per option; WargearChildGroups renders nested bundle choice groups (`parentOptionId`) indented below the option row
@@ -85,7 +85,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 - **Clicks derive from `prevUnit`** inside `onUpdate((prevUnit) => ...)`, through `applyTypeCountChange`, `applyTypeItemChange`, `applyTypeWargearChange` or `applyUnitGearChange`. They set `totalPoints` themselves: a header click changes the tier, and any click can add or take a paid item.
 - **What a click took away:** the `apply...` functions report it through `onRemoved`; `CrucibleNoticeBanner` is the one place it shows (the name is from 20.20, when only [Crucible] characters had it). The line stays until it is dismissed, a newer loss replaces it or the unit is left, however the unit changes meanwhile (`nextRemovedPicks`).
 - **Paid items:** `WargearItemRow` and `WargearGroupBlock` show the view's `points` with `WargearPriceChip`, on items that can't be changed too. What a one-model type lists: `.claude/rules/points-and-unit-size.md`.
-- **Characteristics:** show a statline or weapon value only through `formatCharacteristic` (`src/utils/characteristics.ts`): 11th data holds `null` for unknown, text, and rolls without their "+". A weapon's skill goes through `formatHitRoll`. A weapon with no `type` is 11th data.
+- **Characteristics:** show a statline or weapon value only through `formatCharacteristic` (`src/utils/characteristics.ts`): 11th data holds `null` for unknown, text, and rolls without their "+". A weapon's skill goes through `formatHitRoll`. A weapon with no `type` is 11th data. The INV cell and the lines under a statline come from `utils/invulnerableSave.ts`, as do the picker's extra lines.
 - **A button draws a flag the view computed by running the click** (`canIncrease`, `canDecrease`, `canAdd`, `canRemove`), so the two never disagree.
 - **How an item class is drawn** is `ITEM_PRESENTATION` in `WargearItemRow.tsx` (owner questions Q1 and Q2 in `tasks/parking-lot.md`). Change the answer there only.
 - **Names:** use the `getTypeLabels` label, never `view.name`, in anything the user reads: two types can share a name. Accessible names carry the item and the type ("Add Pyrecannon to Sternguard Veteran"); QA finds buttons by them.

@@ -519,6 +519,31 @@ describe('the ability rows of one datasheet', () => {
   });
 });
 
+describe('the rows of a Transport or Orders box', () => {
+  const box = (type: string, text: string) => ({
+    '@_name': 'Test Walker',
+    '@_typeName': type,
+    characteristics: { characteristic: [{ '@_name': 'Capacity', '#text': text }] },
+  });
+
+  it('corrects the text of a box profile', () => {
+    const node = box('Transport', 'Old words.');
+    const textRow = row({ profileId: 'a', characteristic: 'Description', bsdata: 'Old words.', value: 'New words.' });
+    const run = newCorrectionRun([textRow]);
+    correctProfiles(run, 'd', indexOf({ a: node }));
+    expect(node.characteristics.characteristic[0]['#text']).toBe('New words.');
+    expect(correctionProblems(run)).not.toContainEqual(expect.stringMatching(/not an ability profile/));
+  });
+
+  it('fails a null row whose entry holds the box under another name', () => {
+    const run = newCorrectionRun([
+      row({ profileId: 'e', characteristic: 'Description', bsdata: null, value: 'Added.', ability: 'Orders' }),
+    ]);
+    correctProfiles(run, 'd', indexOf({ e: { profiles: { profile: [box('Orders', 'Words.')] } } })).restore();
+    expect(correctionProblems(run)).toEqual([expect.stringMatching(/has this ability after all/)]);
+  });
+});
+
 describe('the name and keyword rows of a weapon', () => {
   const sheet = {
     '@_id': 'd-1',

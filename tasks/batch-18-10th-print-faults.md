@@ -62,27 +62,7 @@ Done 2026-12-29 (21.81 to 21.83, in the archive); this section's list at commit 
 
 ## 21.30 Rules and datasheet parts not shown
 
-- [ ] **21.30 Rules and datasheet parts not shown** *(High tier: parser and screens; review, then QA)*. Done when: each unit shows the name of every rule and every value its datasheet prints, except who a transport may carry or an officer may order (owner, 2026-12-29). Since Batch 23 the app shows names and numbers only, never a rule's text. Design, split into 21.31 to 21.33: [`taskImplDesign/21.30-rules-not-shown.md`](taskImplDesign/21.30-rules-not-shown.md).
-
-- **The "Damaged" rule is missing** *(B-02)*, **and an invulnerable save** on Nightwing [Legends], Wulfen with Storm Shields and Cerastus Knight Acheron *(A-08)*: not in BSData, or not where the app looks. The text needs a place in the private repo, as `stat-corrections.json` is for numbers.
-- **What a weapon's special rule does is shown nowhere** *(B-03)*: 19.10 took these texts out of the abilities; they belong with the weapon.
-- **Texts that say something else than print** *(B-06)*, **rules print doesn't give** *(B-07, low)* **and other names** *(B-08, low)*.
-- The items below are B-01 (lost numbers), B-04 (whole rules missing) and B-05 (missing boxes) in the log, which has the current lists.
-- **About 55 units still lack a rule print gives them** *(from 19.10's print check, 2026-12-22; there before)*: BSData doesn't attach it. The Pact rules on the Daemons that Death Guard, Emperor's Children, Thousand Sons and World Eaters borrow (22 or so; the text is nowhere in BSData), a faction rule on about ten others, and a core rule on a dozen Legends units (Deep Strike, Hover). List in the data repo's `docs/19.10-print-check.md`. Needs a small table of additions, with the texts in the private repo.
-- **Rules lose their value** *(from 19.10, 2026-12-22; there before)*: "Deadly Demise", "Scouts" and "Feel No Pain" are listed without the number print gives. BSData adds it with a modifier on the name (about 830), which the parser doesn't read.
-- **Space Marines units list both Oath of Moment and Templar Vows** *(from 19.10; there before)*: a base unit keeps what any chapter could show, and the app doesn't narrow it to the army's chapter. Black Templars should see only the Vows, everyone else only the Oath.
-- **Canis Rex's pilot is shown nowhere** *(from 18.00 review)*: Sir Hekhtur's statline and weapons apply once the Knight is destroyed. He is left out as a model (`EXCLUDED_MODEL_ENTRIES`), or he would count as a second one. The comment there says he has his own datasheet: true in print, not in the app.
-- **The picker's preview shows the wrong model's statline** *(from 21.00 review and QA, 2026-12-25; there before)*: Outrider Squad shows its ATV's and Bike Squad [Legends] its Attack Bike's, with their guns, though a new squad has neither. `getDisplayStats` takes the first leader group in the data. On the unit screen every statline has its name, but the ATV's shows without one in the squad.
-- **Transport capacity and officers' Orders are shown nowhere** *(same)*: print has a box for each; BSData has them as profile types `Transport` (148 units) and `Orders` (28). The parser's run report counts them.
-
-**From the print check** *(21.70, 2026-12-23; there before; placed here by the owner 2026-12-24)*. The title in bold is in the note of the check's entries, which hold every unit and value:
-- **More units with B-06: the rule differs from print and the 11th edition has print's**: Ynnari Succubus, Inquisitor Eisenhorn [Legends], Inquisitorial Agents, Spectrus Kill Team [Legends], Kasrkin, High Marshal Helbrecht, Traitor Enforcer, Lord of Poxes, Magus, Brôkhyr Iron-master, Grimnyr, Hexmark Destroyer, Helbrute and Screamers (Thousand Sons), Tervigon, Chaos Terminators (World Eaters), Pink Horrors (Chaos Daemons). Cause: BSData. Medium priority.
-- **More units with B-07: a rule print does not give**: Parasite of Mortrex, Crisis Battlesuits [Legends], Chaos Spawn (Flesh Change). Low priority.
-- **Invulnerable save shown without its condition**: Proteus Kill Team [Legends], Wazbom Blastajet. Medium priority.
-- **A printed statline for models added during play is not on the unit**: Pink Horrors (the Blue and Brimstone Horrors they turn into). Low priority.
-- **A designer's note that adds a ruling is not shown**: Hellblaster Squad. Low priority.
-- **Unsettled: a rule differs from print and the 11th edition matches neither**: Terminator Squad, Ravenwing Dark Talon, Attack Bike Squad [Legends], Librarian with Jump Pack [Legends], Harpy. Low priority. Follow print.
-- **Unsettled: a once-per-turn limit is per model in one text and per army in the other**: Land Speeder Vengeance, Invictor Tactical Warsuit. Low priority. Follow print.
+Done 2026-12-30 (21.31 to 21.34, in the archive); this section's list at commit `e0a70f7`.
 
 ## 21.40 Missing units: Titans and Unaligned Forces
 

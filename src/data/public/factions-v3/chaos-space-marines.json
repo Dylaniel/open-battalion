@@ -11,7 +11,8 @@
       "save": "2+",
       "wounds": 9,
       "leadership": "5+",
-      "objectiveControl": 4
+      "objectiveControl": 4,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -81,7 +82,8 @@
           "save": "2+",
           "wounds": 9,
           "leadership": "5+",
-          "objectiveControl": 4
+          "objectiveControl": 4,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -475,6 +477,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -566,6 +569,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -580,7 +584,8 @@
       "save": "3+",
       "wounds": 10,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -644,7 +649,8 @@
           "save": "3+",
           "wounds": 10,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -2051,6 +2057,7 @@
     ],
     "abilities": [
       "Assault Ramp",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Deadly Demise D6",
       "Dark Pacts"
@@ -2137,7 +2144,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "chaos-lord",
@@ -2151,7 +2159,8 @@
       "save": "3+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -2554,7 +2563,8 @@
           "save": "3+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -2667,7 +2677,8 @@
       "save": "2+",
       "wounds": 6,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -3074,7 +3085,8 @@
           "save": "2+",
           "wounds": 6,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -3239,7 +3251,8 @@
       "save": "3+",
       "wounds": 6,
       "leadership": "6+",
-      "objectiveControl": 2
+      "objectiveControl": 2,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -3698,7 +3711,8 @@
           "save": "3+",
           "wounds": 6,
           "leadership": "6+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -3961,7 +3975,8 @@
       "save": "3+",
       "wounds": 6,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -4420,7 +4435,8 @@
           "save": "3+",
           "wounds": 6,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -4681,7 +4697,8 @@
       "save": "2+",
       "wounds": 7,
       "leadership": "6+",
-      "objectiveControl": 2
+      "objectiveControl": 2,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -5155,7 +5172,8 @@
           "save": "2+",
           "wounds": 7,
           "leadership": "6+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -5418,7 +5436,8 @@
       "save": "3+",
       "wounds": 8,
       "leadership": "6+",
-      "objectiveControl": 2
+      "objectiveControl": 2,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -5897,7 +5916,8 @@
           "save": "3+",
           "wounds": 8,
           "leadership": "6+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -6160,7 +6180,8 @@
       "save": "3+",
       "wounds": 6,
       "leadership": "6+",
-      "objectiveControl": 2
+      "objectiveControl": 2,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -6634,7 +6655,8 @@
           "save": "3+",
           "wounds": 6,
           "leadership": "6+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -6897,7 +6919,8 @@
       "save": "3+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -7303,7 +7326,8 @@
           "save": "3+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -7968,6 +7992,7 @@
           "Command"
         ]
       },
+      "Transport",
       "Deadly Demise D3",
       "Dark Pacts",
       "Firing Deck 2"
@@ -8049,7 +8074,8 @@
         },
         "points": 75
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "chaos-spawn",
@@ -8132,7 +8158,8 @@
       "save": "2+",
       "wounds": 3,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -8265,7 +8292,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 9,
@@ -8291,7 +8319,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 9,
@@ -8317,7 +8346,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 6,
@@ -8343,7 +8373,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 2,
@@ -8369,7 +8400,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 2,
@@ -8507,7 +8539,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 6,
@@ -8533,7 +8566,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 2,
@@ -8559,7 +8593,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 0,
         "maxQuantity": 2,
@@ -8583,7 +8618,8 @@
           "save": "2+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -8996,6 +9032,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Aerial Assault",
+      "Transport",
       "Thunderhawk cluster bombs",
       "Deadly Demise D6+2",
       "Hover",
@@ -9109,7 +9146,8 @@
         },
         "points": 840
       }
-    ]
+    ],
+    "transportCapacity": 30
   },
   {
     "id": "chaos-vindicator",
@@ -11077,7 +11115,8 @@
       "save": "3+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -11165,7 +11204,8 @@
           "save": "3+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -11203,7 +11243,8 @@
       "save": "3+",
       "wounds": 4,
       "leadership": "5+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -11566,7 +11607,8 @@
           "save": "3+",
           "wounds": 4,
           "leadership": "5+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -11592,7 +11634,8 @@
           "save": "6+",
           "wounds": 1,
           "leadership": "7+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 2,
         "maxQuantity": 2,
@@ -12154,7 +12197,8 @@
       "save": "3+",
       "wounds": 12,
       "leadership": "6+",
-      "objectiveControl": 4
+      "objectiveControl": 4,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -12287,7 +12331,8 @@
           "save": "3+",
           "wounds": 12,
           "leadership": "6+",
-          "objectiveControl": 4
+          "objectiveControl": 4,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -12442,7 +12487,8 @@
       "save": "3+",
       "wounds": 18,
       "leadership": "6+",
-      "objectiveControl": 5
+      "objectiveControl": 5,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -12626,7 +12672,8 @@
           "save": "3+",
           "wounds": 18,
           "leadership": "6+",
-          "objectiveControl": 5
+          "objectiveControl": 5,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -12869,7 +12916,8 @@
       "save": "2+",
       "wounds": 12,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -13028,7 +13076,8 @@
           "save": "2+",
           "wounds": 12,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -13200,6 +13249,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Dreadclaw Assault",
       "Deadly Demise 1",
       "Deep Strike",
@@ -13238,7 +13288,8 @@
         },
         "points": 115
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "exalted-champion-crucible",
@@ -16160,6 +16211,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -16281,6 +16333,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -16295,7 +16348,8 @@
       "save": "3+",
       "wounds": 12,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -16368,7 +16422,8 @@
           "save": "3+",
           "wounds": 12,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -16529,6 +16584,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -16591,6 +16647,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -16752,7 +16809,8 @@
       "save": "3+",
       "wounds": 10,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -16817,7 +16875,8 @@
           "save": "3+",
           "wounds": 10,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -16857,7 +16916,8 @@
       "save": "3+",
       "wounds": 26,
       "leadership": "6+",
-      "objectiveControl": 10
+      "objectiveControl": 10,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -16947,7 +17007,8 @@
           "save": "3+",
           "wounds": 26,
           "leadership": "6+",
-          "objectiveControl": 10
+          "objectiveControl": 10,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -17091,7 +17152,8 @@
       "save": "3+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -17165,7 +17227,8 @@
           "save": "3+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -18194,7 +18257,8 @@
       "save": "3+",
       "wounds": 12,
       "leadership": "6+",
-      "objectiveControl": 0
+      "objectiveControl": 0,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -18259,7 +18323,8 @@
           "save": "3+",
           "wounds": 12,
           "leadership": "6+",
-          "objectiveControl": 0
+          "objectiveControl": 0,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -18330,7 +18395,8 @@
       "save": "3+",
       "wounds": 14,
       "leadership": "6+",
-      "objectiveControl": 0
+      "objectiveControl": 0,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -18405,7 +18471,8 @@
           "save": "3+",
           "wounds": 14,
           "leadership": "6+",
-          "objectiveControl": 0
+          "objectiveControl": 0,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -18478,7 +18545,8 @@
       "save": "3+",
       "wounds": 10,
       "leadership": "6+",
-      "objectiveControl": 0
+      "objectiveControl": 0,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -18540,7 +18608,8 @@
           "save": "3+",
           "wounds": 10,
           "leadership": "6+",
-          "objectiveControl": 0
+          "objectiveControl": 0,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -18611,7 +18680,8 @@
       "save": "2+",
       "wounds": 10,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -18977,7 +19047,8 @@
           "save": "2+",
           "wounds": 10,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -19015,7 +19086,8 @@
       "save": "2+",
       "wounds": 10,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -19381,7 +19453,8 @@
           "save": "2+",
           "wounds": 10,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -19419,7 +19492,8 @@
       "save": "3+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -19471,7 +19545,8 @@
           "save": "3+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -19569,6 +19644,7 @@
     "abilities": [
       "Kharybdis Assault",
       "Damaged: 1-7 wounds remaining",
+      "Transport",
       "Deadly Demise D6+2",
       "Deep Strike",
       "Dark Pacts"
@@ -19613,7 +19689,8 @@
         },
         "points": 300
       }
-    ]
+    ],
+    "transportCapacity": 22
   },
   {
     "id": "khorne-berzerkers",
@@ -20024,7 +20101,8 @@
       "save": "3+",
       "wounds": 24,
       "leadership": "6+",
-      "objectiveControl": 8
+      "objectiveControl": 8,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -20144,7 +20222,8 @@
           "save": "3+",
           "wounds": 24,
           "leadership": "6+",
-          "objectiveControl": 8
+          "objectiveControl": 8,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -20799,7 +20878,8 @@
       "save": "2+",
       "wounds": 6,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -20880,7 +20960,8 @@
           "save": "2+",
           "wounds": 6,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -20922,7 +21003,8 @@
       "save": "3+",
       "wounds": 24,
       "leadership": "6+",
-      "objectiveControl": 10
+      "objectiveControl": 10,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -20982,7 +21064,8 @@
           "save": "3+",
           "wounds": 24,
           "leadership": "6+",
-          "objectiveControl": 10
+          "objectiveControl": 10,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -21020,7 +21103,8 @@
       "save": "2+",
       "wounds": 16,
       "leadership": "6+",
-      "objectiveControl": 5
+      "objectiveControl": 5,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -21124,6 +21208,7 @@
     ],
     "abilities": [
       "Invulnerable Save",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Deadly Demise D6",
@@ -21140,7 +21225,8 @@
           "save": "2+",
           "wounds": 16,
           "leadership": "6+",
-          "objectiveControl": 5
+          "objectiveControl": 5,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -21282,7 +21368,8 @@
         },
         "points": 230
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-proteus-legends",
@@ -21414,6 +21501,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Explorator Augury Web",
@@ -21554,7 +21642,13 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 12,
+    "transportCapacityWith": {
+      "modelGroupId": "land-raider-proteus-legends",
+      "optionId": "explorator-augury-web",
+      "capacity": 6
+    }
   },
   {
     "id": "legionaries",
@@ -22405,7 +22499,8 @@
       "save": "2+",
       "wounds": 12,
       "leadership": "6+",
-      "objectiveControl": 4
+      "objectiveControl": 4,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -22566,7 +22661,8 @@
           "save": "2+",
           "wounds": 12,
           "leadership": "6+",
-          "objectiveControl": 4
+          "objectiveControl": 4,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -22700,7 +22796,8 @@
       "save": "2+",
       "wounds": 10,
       "leadership": "6+",
-      "objectiveControl": 4
+      "objectiveControl": 4,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -23130,7 +23227,8 @@
           "save": "2+",
           "wounds": 10,
           "leadership": "6+",
-          "objectiveControl": 4
+          "objectiveControl": 4,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -23275,6 +23373,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -23334,6 +23433,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -23738,7 +23838,8 @@
       "save": "3+",
       "wounds": 4,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "5+"
     },
     "options": [
       {
@@ -24126,7 +24227,8 @@
           "save": "3+",
           "wounds": 4,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -24578,6 +24680,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Inviolable Transport",
+      "Transport",
       "Deadly Demise 2D6",
       "Dark Pacts"
     ],
@@ -24737,7 +24840,8 @@
         },
         "points": 540
       }
-    ]
+    ],
+    "transportCapacity": 45
   },
   {
     "id": "maulerfiend",
@@ -24751,7 +24855,8 @@
       "save": "3+",
       "wounds": 12,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -24814,7 +24919,8 @@
           "save": "3+",
           "wounds": 12,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -24885,7 +24991,8 @@
       "save": "2+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 2
+      "objectiveControl": 2,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -24943,7 +25050,8 @@
           "save": "2+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 3,
         "maxQuantity": 3,
@@ -25050,7 +25158,8 @@
       "save": "7+",
       "wounds": 1,
       "leadership": "7+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -25087,7 +25196,8 @@
           "save": "7+",
           "wounds": 1,
           "leadership": "7+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 4,
         "maxQuantity": 4,
@@ -26136,7 +26246,8 @@
       "save": "2+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 2
+      "objectiveControl": 2,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -26217,7 +26328,8 @@
           "save": "2+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 2,
         "maxQuantity": 2,
@@ -27013,6 +27125,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -27054,6 +27167,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -27068,7 +27182,8 @@
       "save": "3+",
       "wounds": 3,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -27102,7 +27217,8 @@
           "save": "3+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 5,
         "maxQuantity": 10,
@@ -27162,7 +27278,8 @@
       "save": "3+",
       "wounds": 18,
       "leadership": "7+",
-      "objectiveControl": 0
+      "objectiveControl": 0,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -27373,7 +27490,8 @@
           "save": "3+",
           "wounds": 18,
           "leadership": "7+",
-          "objectiveControl": 0
+          "objectiveControl": 0,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -28527,7 +28645,9 @@
       "save": "2+",
       "wounds": 60,
       "leadership": "6+",
-      "objectiveControl": 20
+      "objectiveControl": 20,
+      "invulnerableSave": "5+",
+      "invulnerableSaveAgainst": "ranged"
     },
     "options": [],
     "weapons": [
@@ -28660,7 +28780,9 @@
           "save": "2+",
           "wounds": 60,
           "leadership": "6+",
-          "objectiveControl": 20
+          "objectiveControl": 20,
+          "invulnerableSave": "5+",
+          "invulnerableSaveAgainst": "ranged"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -29171,7 +29293,8 @@
       "save": "3+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -29565,7 +29688,8 @@
           "save": "3+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -29650,7 +29774,8 @@
       "save": "2+",
       "wounds": 10,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -29934,7 +30059,8 @@
           "save": "2+",
           "wounds": 10,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -30164,7 +30290,8 @@
       "save": "5+",
       "wounds": 3,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "5+"
     },
     "options": [
       {
@@ -30580,7 +30707,8 @@
           "save": "5+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -31718,7 +31846,8 @@
       "save": "3+",
       "wounds": 3,
       "leadership": "6+",
-      "objectiveControl": 2
+      "objectiveControl": 2,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -31851,7 +31980,8 @@
           "save": "3+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -31912,7 +32042,8 @@
           "save": "3+",
           "wounds": 2,
           "leadership": "7+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 0,
         "maxQuantity": 9,
@@ -31938,7 +32069,8 @@
           "save": "3+",
           "wounds": 2,
           "leadership": "7+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 0,
         "maxQuantity": 9,
@@ -31964,7 +32096,8 @@
           "save": "3+",
           "wounds": 2,
           "leadership": "7+",
-          "objectiveControl": 2
+          "objectiveControl": 2,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 0,
         "maxQuantity": 1,
@@ -32626,7 +32759,8 @@
       "save": "3+",
       "wounds": 16,
       "leadership": "7+",
-      "objectiveControl": 0
+      "objectiveControl": 0,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [],
@@ -32655,7 +32789,8 @@
           "save": "3+",
           "wounds": 16,
           "leadership": "7+",
-          "objectiveControl": 0
+          "objectiveControl": 0,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -32687,7 +32822,9 @@
       "save": "2+",
       "wounds": 40,
       "leadership": "6+",
-      "objectiveControl": 0
+      "objectiveControl": 0,
+      "invulnerableSave": "5+",
+      "invulnerableSaveAgainst": "ranged"
     },
     "options": [],
     "weapons": [
@@ -32751,6 +32888,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Aerial Assault",
+      "Transport",
       "Deadly Demise 2D6",
       "Dark Pacts",
       "Hover"
@@ -32766,7 +32904,9 @@
           "save": "2+",
           "wounds": 40,
           "leadership": "6+",
-          "objectiveControl": 0
+          "objectiveControl": 0,
+          "invulnerableSave": "5+",
+          "invulnerableSaveAgainst": "ranged"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -32798,7 +32938,8 @@
         },
         "points": 900
       }
-    ]
+    ],
+    "transportCapacity": 55
   },
   {
     "id": "sorcerer",
@@ -33233,7 +33374,8 @@
       "save": "2+",
       "wounds": 5,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
     },
     "options": [
       {
@@ -33633,7 +33775,8 @@
           "save": "2+",
           "wounds": 5,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -38579,6 +38722,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-6 wounds remaining",
       "Assault Ramp",
       "Deadly Demise D6",
@@ -38735,7 +38879,8 @@
         },
         "points": 300
       }
-    ]
+    ],
+    "transportCapacity": 28
   },
   {
     "id": "spindle-drones-legends",
@@ -38953,6 +39098,7 @@
     ],
     "abilities": [
       "Armoured Resilience",
+      "Transport",
       "Damaged: 1-6 wounds remaining",
       "Deadly Demise D6",
       "Hover",
@@ -39072,7 +39218,8 @@
         },
         "points": 250
       }
-    ]
+    ],
+    "transportCapacity": 22
   },
   {
     "id": "terrax-pattern-termite-legends",
@@ -39164,6 +39311,7 @@
     ],
     "abilities": [
       "Termite Assault",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Deadly Demise D3",
       "Deep Strike",
@@ -39251,7 +39399,8 @@
         },
         "points": 200
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "the-archivist-legends",
@@ -39358,7 +39507,8 @@
       "save": "5+",
       "wounds": 3,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "5+"
     },
     "options": [
       {
@@ -39720,7 +39870,8 @@
           "save": "5+",
           "wounds": 3,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -40506,7 +40657,8 @@
       "save": "2+",
       "wounds": 14,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [
@@ -40576,7 +40728,8 @@
           "save": "2+",
           "wounds": 14,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -40760,7 +40913,8 @@
       "save": "3+",
       "wounds": 9,
       "leadership": "6+",
-      "objectiveControl": 3
+      "objectiveControl": 3,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -40806,7 +40960,8 @@
           "save": "3+",
           "wounds": 9,
           "leadership": "6+",
-          "objectiveControl": 3
+          "objectiveControl": 3,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -40847,7 +41002,8 @@
       "save": "3+",
       "wounds": 16,
       "leadership": "7+",
-      "objectiveControl": 0
+      "objectiveControl": 0,
+      "invulnerableSave": "4+"
     },
     "options": [],
     "weapons": [],
@@ -40870,7 +41026,8 @@
           "save": "3+",
           "wounds": 16,
           "leadership": "7+",
-          "objectiveControl": 0
+          "objectiveControl": 0,
+          "invulnerableSave": "4+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -40939,6 +41096,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -41004,6 +41162,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -41054,6 +41213,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -41136,6 +41296,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {
@@ -41285,7 +41446,9 @@
       "save": "2+",
       "wounds": 80,
       "leadership": "6+",
-      "objectiveControl": 20
+      "objectiveControl": 20,
+      "invulnerableSave": "5+",
+      "invulnerableSaveAgainst": "ranged"
     },
     "options": [],
     "weapons": [
@@ -41439,7 +41602,9 @@
           "save": "2+",
           "wounds": 80,
           "leadership": "6+",
-          "objectiveControl": 20
+          "objectiveControl": 20,
+          "invulnerableSave": "5+",
+          "invulnerableSaveAgainst": "ranged"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -41565,7 +41730,9 @@
       "save": "2+",
       "wounds": 40,
       "leadership": "6+",
-      "objectiveControl": 16
+      "objectiveControl": 16,
+      "invulnerableSave": "5+",
+      "invulnerableSaveAgainst": "ranged"
     },
     "options": [],
     "weapons": [
@@ -41672,7 +41839,9 @@
           "save": "2+",
           "wounds": 40,
           "leadership": "6+",
-          "objectiveControl": 16
+          "objectiveControl": 16,
+          "invulnerableSave": "5+",
+          "invulnerableSaveAgainst": "ranged"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -41758,7 +41927,9 @@
       "save": "2+",
       "wounds": 100,
       "leadership": "6+",
-      "objectiveControl": 30
+      "objectiveControl": 30,
+      "invulnerableSave": "5+",
+      "invulnerableSaveAgainst": "ranged"
     },
     "options": [],
     "weapons": [
@@ -41962,7 +42133,9 @@
           "save": "2+",
           "wounds": 100,
           "leadership": "6+",
-          "objectiveControl": 30
+          "objectiveControl": 30,
+          "invulnerableSave": "5+",
+          "invulnerableSaveAgainst": "ranged"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -42095,7 +42268,8 @@
       "save": "3+",
       "wounds": 2,
       "leadership": "6+",
-      "objectiveControl": 1
+      "objectiveControl": 1,
+      "invulnerableSave": "5+"
     },
     "options": [],
     "weapons": [
@@ -42136,7 +42310,8 @@
           "save": "3+",
           "wounds": 2,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 1,
         "maxQuantity": 1,
@@ -42160,7 +42335,8 @@
           "save": "3+",
           "wounds": 2,
           "leadership": "6+",
-          "objectiveControl": 1
+          "objectiveControl": 1,
+          "invulnerableSave": "5+"
         },
         "minQuantity": 4,
         "maxQuantity": 9,

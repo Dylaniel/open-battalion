@@ -15,11 +15,13 @@ import type {
   Ability,
   Characteristic,
   DetachmentBonus,
+  ExtraProfile,
   GamePhase,
   LimitCount,
   LimitModifier,
   LimitTest,
   LimitWhen,
+  LoadoutCapacity,
   ModelGroup,
   PickEffect,
   SharedLimit,
@@ -114,6 +116,8 @@ interface RefTypeMap {
   detachmentBonus: DetachmentBonus;
   gamePhase: GamePhase;
   sharedLimit: SharedLimit;
+  loadoutCapacity: LoadoutCapacity;
+  extraProfile: ExtraProfile;
   diceValue: number | string;
   rollValue: number | string;
 }
@@ -202,6 +206,21 @@ const unit: Fields<TenthUnit> = {
   inPlayOnly: 'optional',
   allyGroup: 'optional',
   sharedLimits: 'optional',
+  transportCapacity: 'optional',
+  transportCountsUnits: 'optional',
+  transportCapacityWith: 'optional',
+  orders: 'optional',
+  extraProfiles: 'optional',
+};
+const loadoutCapacity: Fields<LoadoutCapacity> = {
+  modelGroupId: 'required',
+  optionId: 'required',
+  capacity: 'required',
+};
+const extraProfile: Fields<ExtraProfile> = {
+  name: 'required',
+  stats: 'required',
+  weapons: 'optional',
 };
 const modelGroup: Fields<ModelGroup> = {
   id: 'required',
@@ -316,6 +335,10 @@ const stats: Fields<UnitStats> = {
   objectiveControl: 'required',
   invulnerableSave: 'optional',
   invulnerableSaveCondition: 'optional',
+  invulnerableSaveAgainst: 'optional',
+  invulnerableSaveBetter: 'optional',
+  invulnerableSaveBetterAgainst: 'optional',
+  invulnerableSaveSee: 'optional',
 };
 const unitOption: Fields<UnitOption> = {
   id: 'required',
@@ -373,6 +396,8 @@ const sharedLimit: Fields<SharedLimit> = {
 const shapes: Record<string, Record<string, 'required' | 'optional' | 'army'>> = {
   unit,
   sharedLimit,
+  loadoutCapacity,
+  extraProfile,
   modelGroup,
   wargearOption,
   pickEffect,
@@ -437,6 +462,11 @@ const unitTypes = {
   inPlayOnly: sBool,
   allyGroup: sEnum(['titan', 'unaligned']),
   sharedLimits: sArray(sRef('sharedLimit')),
+  transportCapacity: sInt,
+  transportCountsUnits: sBool,
+  transportCapacityWith: sRef('loadoutCapacity'),
+  orders: sInt,
+  extraProfiles: sArray(sRef('extraProfile')),
 } as const satisfies ValueMap<
   TenthUnit,
   | 'selectedOptions'
@@ -450,6 +480,18 @@ const unitTypes = {
   | 'roster'
   | 'missingDatasheet'
 >;
+
+const loadoutCapacityTypes = {
+  modelGroupId: sString,
+  optionId: sString,
+  capacity: sInt,
+} as const satisfies ValueMap<LoadoutCapacity>;
+
+const extraProfileTypes = {
+  name: sString,
+  stats: sRef('stats'),
+  weapons: sArray(sRef('weapon')),
+} as const satisfies ValueMap<ExtraProfile>;
 
 const sharedLimitTypes = {
   id: sString,
@@ -585,6 +627,10 @@ const statsTypes = {
   objectiveControl: sInt,
   invulnerableSave: sRef('rollValue'),
   invulnerableSaveCondition: sString,
+  invulnerableSaveAgainst: sEnum(['ranged', 'melee']),
+  invulnerableSaveBetter: sRef('rollValue'),
+  invulnerableSaveBetterAgainst: sEnum(['melee', 'psychic']),
+  invulnerableSaveSee: sString,
 } as const satisfies ValueMap<UnitStats>;
 
 const unitOptionTypes = {
@@ -674,6 +720,8 @@ const _verifyTypes: [
     >
   >,
   AllTrue<VerifySpecs<SharedLimit, never, typeof sharedLimitTypes>>,
+  AllTrue<VerifySpecs<LoadoutCapacity, never, typeof loadoutCapacityTypes>>,
+  AllTrue<VerifySpecs<ExtraProfile, never, typeof extraProfileTypes>>,
   AllTrue<VerifySpecs<ModelGroup, never, typeof modelGroupTypes>>,
   AllTrue<VerifySpecs<WargearOption, never, typeof wargearOptionTypes>>,
   AllTrue<VerifySpecs<PickEffect, never, typeof pickEffectTypes>>,
@@ -732,12 +780,16 @@ const _verifyTypes: [
   true,
   true,
   true,
+  true,
+  true,
 ];
 expect(_verifyTypes.every(Boolean)).toBe(true);
 
 const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
   unit: unitTypes,
   sharedLimit: sharedLimitTypes,
+  loadoutCapacity: loadoutCapacityTypes,
+  extraProfile: extraProfileTypes,
   modelGroup: modelGroupTypes,
   wargearOption: wargearOptionTypes,
   pickEffect: pickEffectTypes,
@@ -764,6 +816,8 @@ const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
 /** Named schema definitions whose internal ref name is checked directly instead of expanding inline. */
 const NAMED_REFS = new Set<string>([
   'sharedLimit',
+  'loadoutCapacity',
+  'extraProfile',
   'stats',
   'unitOption',
   'weapon',
