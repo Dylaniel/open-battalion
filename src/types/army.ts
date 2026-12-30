@@ -357,8 +357,8 @@ interface Unit {
   crucible?: boolean;
   /**
    * Datasheet only, never stored or exported: a model that only appears during a game (a spore
-   * mine another unit launches). The unit picker leaves it out; a roster keeps it, so a saved army
-   * holding one still loads.
+   * mine another unit launches), or a datasheet print does not give. The unit picker leaves it
+   * out; a roster keeps it, so a saved army holding one still loads.
    */
   inPlayOnly?: boolean;
   /** Limits over several model groups or options together (task 21.11). */
