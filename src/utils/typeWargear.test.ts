@@ -11,6 +11,7 @@ import type {
 } from '@/types/army';
 import { getArmyTotalPoints, getCeilingGrowthError, keepWithinCeiling } from './armyLimits';
 import { buildRosterIndex, hydrateUnit, toStoredArmy, toStoredUnit } from './storedArmyHydration';
+import { swapUnit } from './testMakeupUnits';
 import { CHIEF, HOOK, paidUnit, WALKER } from './testPaidUnit';
 import { normalizeStoredUnit } from './unitNormalize';
 import type { WargearOptionView } from './wargearSelection';
@@ -2524,5 +2525,127 @@ describe('heldByOthers on huge imported counts (task 21.93)', () => {
     };
     const views = getUnitTypeView(unit, 'trooper');
     expect(views[0].items.find((i) => i.key === 'heavy')?.canAdd).toBe(false);
+  });
+});
+
+describe('two make-ups one click apart (modelSwap, task 21.97)', () => {
+  const NINE = { trooper: 9, 'gun-team': 0, 'trooper-w-melta': 0, 'trooper-w-flamer': 0, chief: 1 };
+  const SEVEN = { ...NINE, trooper: 7, 'gun-team': 1 };
+  const view = (unit: Unit, typeId: string): TypeView => getUnitTypeView(unit, typeId)[0];
+  const armed = (unit: Unit): Unit =>
+    applyTypeItemChange(
+      applyTypeItemChange(unit, 'trooper', 'melta', 'add'),
+      'trooper',
+      'flamer',
+      'add'
+    );
+
+  it.each([
+    ['ticking the team', NINE, SEVEN, 'gun-team', 1],
+    ['"-" on the troopers', NINE, SEVEN, 'trooper', -1],
+    ['unticking the team', SEVEN, NINE, 'gun-team', -1],
+    ['"+" on the troopers', SEVEN, NINE, 'trooper', 1],
+  ])('%s swaps the make-up', (_, from, to, typeId, delta) => {
+    const unit = { ...createArmyUnit(swapUnit()), composition: from };
+    const button = delta > 0 ? 'canIncrease' : 'canDecrease';
+    expect(view(unit, typeId)[button]).toBe(true);
+    const next = applyTypeCountChange(unit, typeId, delta);
+    expect(next.composition).toEqual(to);
+    expect(next.totalPoints).toBe(unit.totalPoints);
+    expect(getUnitTypeWarnings(next)).toEqual([]);
+  });
+
+  it('offers no other header click in either make-up', () => {
+    const nine = createArmyUnit(swapUnit());
+    expect(view(nine, 'trooper').canIncrease).toBe(false);
+    const seven = applyTypeCountChange(nine, 'gun-team', 1);
+    expect(view(seven, 'trooper').canDecrease).toBe(false);
+    expect(applyTypeCountChange(seven, 'gun-team', 1)).toBe(seven);
+    expect(applyTypeCountChange(nine, 'gun-team', -1)).toBe(nine);
+  });
+
+  it('keeps the special weapons both ways, and still allows no third', () => {
+    const nine = armed(createArmyUnit(swapUnit()));
+    const seven = applyTypeCountChange(nine, 'trooper', -1);
+    expect(seven.composition).toEqual({
+      ...SEVEN,
+      trooper: 5,
+      'trooper-w-melta': 1,
+      'trooper-w-flamer': 1,
+    });
+    expect(applyTypeCountChange(seven, 'trooper', 1).composition).toEqual(nine.composition);
+    for (const unit of [nine, seven]) {
+      expect(view(unit, 'trooper').items.find((i) => i.name === 'Melta')?.canAdd).toBe(false);
+      expect(applyTypeItemChange(unit, 'trooper', 'melta', 'add')).toBe(unit);
+    }
+  });
+
+  it('is refused when the result would break a limit or run out of models', () => {
+    const barred = swapUnit();
+    barred.sharedLimits = [
+      ...(barred.sharedLimits ?? []),
+      {
+        id: 'no-team',
+        name: 'Team',
+        count: [{ kind: 'models', modelGroupIds: ['gun-team'] }],
+        max: 0,
+      },
+    ];
+    const unit = createArmyUnit(barred);
+    expect(view(unit, 'gun-team').canIncrease).toBe(false);
+    expect(view(unit, 'trooper').canDecrease).toBe(false);
+    expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
+
+    // A hand-made save with one plain trooper left has none to give up for the team.
+    const thin = swapUnit();
+    delete thin.sharedLimits;
+    const save = {
+      ...createArmyUnit(thin),
+      composition: { ...NINE, trooper: 1, 'trooper-w-melta': 4, 'trooper-w-flamer': 4 },
+    };
+    expect(applyTypeCountChange(save, 'gun-team', 1)).toBe(save);
+  });
+
+  it('names what a swapping click also moves, before the click', () => {
+    const nine = createArmyUnit(swapUnit());
+    expect(view(nine, 'gun-team').increaseEffects).toEqual([
+      { key: 'model:trooper', name: 'Test Trooper', delta: -2 },
+    ]);
+    expect(view(nine, 'trooper').decreaseEffects).toEqual([
+      { key: 'model:trooper', name: 'Test Trooper', delta: -1 },
+      { key: 'model:gun-team', name: 'Test Gun Team', delta: 1 },
+    ]);
+    const seven = applyTypeCountChange(nine, 'gun-team', 1);
+    expect(view(seven, 'gun-team').decreaseEffects).toEqual([
+      { key: 'model:trooper', name: 'Test Trooper', delta: 2 },
+    ]);
+    expect(view(seven, 'trooper').increaseEffects).toEqual([
+      { key: 'model:trooper', name: 'Test Trooper', delta: 1 },
+      { key: 'model:gun-team', name: 'Test Gun Team', delta: -1 },
+    ]);
+  });
+
+  it('says a chosen weapon left with the team, whichever button took it away', () => {
+    const seven = applyTypeCountChange(createArmyUnit(swapUnit()), 'gun-team', 1);
+    const mortar = applyTypeWargearChange(seven, 'gun-team', 'mortar', 'select');
+    for (const [typeId, delta] of [
+      ['trooper', 1],
+      ['gun-team', -1],
+    ] as const) {
+      const told: string[][] = [];
+      applyTypeCountChange(mortar, typeId, delta, (takenOff, withModel) =>
+        told.push(takenOff, withModel)
+      );
+      expect(told).toEqual([[], ['Mortar']]);
+    }
+  });
+
+  it('adds nothing to a click on a unit without a swap', () => {
+    const plain = swapUnit();
+    delete plain.modelSwap;
+    const unit = createArmyUnit(plain);
+    expect(unit.composition).toEqual(SEVEN);
+    expect(applyTypeCountChange(unit, 'gun-team', -1)).toBe(unit);
+    expect(view(unit, 'gun-team').decreaseEffects).toEqual([]);
   });
 });

@@ -10,6 +10,7 @@ import {
   describeUnitComposition,
   generateArmyUnitId,
   getModelGroupBounds,
+  getStartingComposition,
   getDisplayStats,
   getSafeUnitPoints,
   getUnitModelCeiling,
@@ -22,6 +23,8 @@ import {
   resolveModelGroupPoints,
 } from './unitUtils';
 import { HERO, heroWith } from './testCrucibleUnit';
+import { byTypeUnit, swapUnit } from './testMakeupUnits';
+import { isUnitChanged } from './unitChanges';
 import { getItemPrice } from './itemPrice';
 import { getModelTypes } from './modelTypes';
 import { buildItems, countItem, countUnitItems } from './typeItems';
@@ -1446,5 +1449,95 @@ describe('hasSizeRaisedMin and shrinking across a size-stepped minimum (task 21.
       sgt: 2,
       trp: 8,
     });
+  });
+});
+
+describe('pricing by model type (pointsByType, task 21.97)', () => {
+  /** The made-up unit's price lines, written out apart from the code under test. */
+  const expected = (veterans: number, recruits: number): number => {
+    if (veterans <= 4 && recruits === 0) return 100;
+    if (veterans <= 4 && recruits <= 5) return 150;
+    return recruits === 0 ? 180 : 300;
+  };
+
+  it('charges every make-up the cheapest line that holds each type, over any loadouts', () => {
+    const unit = byTypeUnit();
+    for (let veterans = 4; veterans <= 9; veterans += 1) {
+      for (let recruits = 0; recruits <= 10; recruits += 1) {
+        for (const axes of [0, 1, veterans]) {
+          const composition = {
+            chief: 1,
+            veteran: veterans - axes,
+            'veteran-w-axe': axes,
+            recruit: recruits,
+          };
+          expect([veterans, recruits, axes, resolveModelGroupPoints(unit, composition)]).toEqual([
+            veterans,
+            recruits,
+            axes,
+            expected(veterans, recruits),
+          ]);
+        }
+      }
+    }
+  });
+
+  it('rounds a make-up no line lists up, per type and not by the total', () => {
+    const unit = byTypeUnit();
+    // 10 models, as many as the smallest 5-Veteran line has, but Recruits it does not hold.
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 5, recruit: 4 })).toBe(300);
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 4, recruit: 6 })).toBe(300);
+  });
+
+  it('charges the line with the most models when none holds the squad', () => {
+    expect(resolveModelGroupPoints(byTypeUnit(), { chief: 1, veteran: 11, recruit: 0 })).toBe(300);
+  });
+
+  it('leaves a unit without the flag priced by its total', () => {
+    const unit = byTypeUnit();
+    delete unit.pointsByType;
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 5, recruit: 4 })).toBe(150);
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 5 })).toBe(150);
+  });
+});
+
+describe('a new unit with two make-ups (modelSwap, task 21.97)', () => {
+  it('starts as the standard squad, not as the smaller one', () => {
+    const unit = swapUnit();
+    expect(getUnitMinModels(unit)).toBe(9);
+    expect(getStartingComposition(unit)).toEqual({
+      trooper: 9,
+      'gun-team': 0,
+      'trooper-w-melta': 0,
+      'trooper-w-flamer': 0,
+      chief: 1,
+    });
+    const added = createArmyUnit(unit);
+    expect(added.composition).toEqual(getStartingComposition(unit));
+    expect(added.totalPoints).toBe(100);
+    expect(getUnitPickerPrice(unit)).toBe(100);
+  });
+
+  it('is unchanged until a make-up or a count differs (the delete question)', () => {
+    const added = createArmyUnit(swapUnit());
+    expect(isUnitChanged(added)).toBe(false);
+    const smaller = { ...added, composition: { ...added.composition, trooper: 7, 'gun-team': 1 } };
+    expect(isUnitChanged(smaller)).toBe(true);
+  });
+
+  it('keeps a saved smaller squad as it is', () => {
+    const composition = {
+      trooper: 6,
+      'gun-team': 1,
+      'trooper-w-melta': 1,
+      'trooper-w-flamer': 0,
+      chief: 1,
+    };
+    expect(normalizeModelGroupComposition(swapUnit(), composition)).toEqual(composition);
+  });
+
+  it('leaves a unit without a swap starting at its fewest', () => {
+    const unit = byTypeUnit();
+    expect(getStartingComposition(unit)).toEqual(normalizeModelGroupComposition(unit, undefined));
   });
 });

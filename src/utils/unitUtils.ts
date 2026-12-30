@@ -7,6 +7,7 @@ import { isValidPoints } from './armyDefinitions';
 import { getItemPrice, itemKeyOf } from './itemPrice';
 import { getUsableTiers } from './pointTiers';
 import { countUnitItems } from './typeItems';
+import { getModelTypes } from './modelTypes';
 
 export { getUsableTiers };
 
@@ -211,6 +212,50 @@ export const normalizeModelGroupComposition = (
 };
 
 /**
+ * The composition a new unit starts with: the fewest models. A unit with a `modelSwap` (task
+ * 21.97) has its smaller make-up as its fewest, so a new one is the standard squad instead: the
+ * swap reversed.
+ */
+export const getStartingComposition = (unit: Unit): Record<string, number> => {
+  const fewest = normalizeModelGroupComposition(unit, undefined);
+  const swap = unit.modelSwap;
+  if (swap === undefined) return fewest;
+  const incoming = Object.entries(swap.in);
+  if (incoming.some(([groupId, n]) => (fewest[groupId] ?? 0) < n)) return fewest;
+  const standard = { ...fewest };
+  for (const [groupId, n] of incoming) standard[groupId] -= n;
+  for (const [groupId, n] of Object.entries(swap.out))
+    standard[groupId] = (standard[groupId] ?? 0) + n;
+  return standard;
+};
+
+/**
+ * The price of a unit whose tiers are read per model type (`Unit.pointsByType`, task 21.97): each
+ * tier holds up to so many of every type, and a squad pays the cheapest tier that holds all of its
+ * types; one that no tier holds pays the tier with the most models. There is no exact-match step:
+ * which loadout group of a type a model is in never counts.
+ */
+const resolvePointsByType = (
+  unit: Unit,
+  tiers: UnitPointTier[],
+  composition: Record<string, number>
+): number => {
+  const types = getModelTypes(unit);
+  const perType = (counts: Record<string, number>): number[] =>
+    types.map((type) => type.members.reduce((sum, m) => sum + (ownEntry(counts, m.id) ?? 0), 0));
+  const wanted = perType(composition);
+  let cheapest: number | undefined;
+  let largest = tiers[0];
+  for (const tier of tiers) {
+    if (sumCounts(tier.composition) >= sumCounts(largest.composition)) largest = tier;
+    if (perType(tier.composition).every((held, i) => held >= wanted[i])) {
+      cheapest = Math.min(cheapest ?? tier.points, tier.points);
+    }
+  }
+  return cheapest ?? largest.points;
+};
+
+/**
  * Resolve the total points for a unit's current model-group composition
  * against its `pointTiers` (Task 6.4 schema).
  *
@@ -225,6 +270,8 @@ export const normalizeModelGroupComposition = (
  * Squad silently priced at the 5-model tier). Only falls back to the
  * largest-total tier if the composition's total exceeds every defined
  * tier's total. Malformed tiers (no composition object) are skipped.
+ *
+ * A unit with `pointsByType` is priced by `resolvePointsByType` instead.
  */
 export const resolveModelGroupPoints = (
   unit: Unit,
@@ -234,6 +281,7 @@ export const resolveModelGroupPoints = (
   if (tiers.length === 0) {
     return unit.basePoints;
   }
+  if (unit.pointsByType === true) return resolvePointsByType(unit, tiers, composition);
 
   const exactMatch = tiers.find((tier) => compositionsMatch(tier.composition, composition));
   if (exactMatch) return exactMatch.points;
@@ -394,14 +442,14 @@ export const getModelGroupCounterState = (
 /**
  * Resolve a representative statline for display purposes (e.g. the
  * unit-picker preview stat block), taken from a model a new squad has
- * (`createArmyUnit`'s composition): the first such `leader` group, else the
+ * (`getStartingComposition`): the first such `leader` group, else the
  * first such group, else the first defined one. A unit with no model groups
  * shows its flat `stats`.
  */
 export const getDisplayStats = (unit: Unit): UnitStats => {
   const groups = unit.modelGroups ? Object.values(unit.modelGroups) : [];
   if (groups.length > 0) {
-    const composition = normalizeModelGroupComposition(unit, undefined);
+    const composition = getStartingComposition(unit);
     const fielded = Object.entries(unit.modelGroups ?? {})
       .filter(([groupId]) => composition[groupId] > 0)
       .map(([, group]) => group);
@@ -428,7 +476,7 @@ export const getDisplayStats = (unit: Unit): UnitStats => {
 export const getUnitPickerPrice = (unit: Unit): number => {
   if (!unit || typeof unit !== 'object') return 0;
   if (unit.wargearPoints && unit.modelGroups && Object.keys(unit.modelGroups).length > 0) {
-    const composition = normalizeModelGroupComposition(unit, undefined);
+    const composition = getStartingComposition(unit);
     const wargear = startingWargear(unit, composition);
     return toFinitePoints(calculateUnitPoints({ ...unit, composition, wargear })) ?? 0;
   }
@@ -610,12 +658,9 @@ export const createArmyUnit = (
   selectedOptionIds: string[] = [],
   quantity: number = 1
 ): Unit => {
-  // Task 6.4 schema: seed composition at each model group's minQuantity so
-  // points resolve correctly the moment the unit is added, before the user
-  // touches any counters.
-  const initialComposition = unit.modelGroups
-    ? normalizeModelGroupComposition(unit, undefined)
-    : unit.composition;
+  // Task 6.4 schema: seed the composition so points resolve correctly the moment the unit is
+  // added, before the user touches any counters.
+  const initialComposition = unit.modelGroups ? getStartingComposition(unit) : unit.composition;
 
   // The picks a new unit starts with (`startOptionIds`) are stored like any other pick.
   const wargear = startingWargear(unit, initialComposition ?? {});

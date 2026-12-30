@@ -13,7 +13,7 @@ Business logic lives here, not in components. Components render and call these f
 | File | Owns |
 |---|---|
 | `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits`, `isValidPoints` and `inListOrder` (the card order). Imports types only, so any module may import it |
-| `unitUtils.ts` | Points, model counts, minimum size, `hasSizeRaisedMin`, unit ids, `SUPPORTED_FACTIONS` (re-exported from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit` (Duplicate), `describeUnitComposition` (the roster line: one entry per type name, so same-named types are added up). Imports the type layer (`typeItems.ts`, `modelTypes.ts`) to price paid wargear, so neither may import it, nor anything that does |
+| `unitUtils.ts` | Points, model counts, minimum size, `hasSizeRaisedMin`, unit ids, `SUPPORTED_FACTIONS` (re-exported from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit` (Duplicate), `describeUnitComposition` (the roster line: one entry per type name, so same-named types are added up), `getStartingComposition` (a new unit's models). Imports the type layer (`typeItems.ts`, `modelTypes.ts`) to price paid wargear, so neither may import it, nor anything that does |
 | `resolveUnit.ts` | A [Crucible] character as its picks make it: `resolveUnit` (statlines, abilities, weapons), `describePickChanges`, `getStatlines`. For drawing only |
 | `crucibleView.ts` | [Crucible] unit screen helpers: pick change/keyword/weapon-profile lines, companion limit notes, `weaponStep` footers, empty-section text, ordered `getCrucibleSections` |
 | `pointTiers.ts`, `itemPrice.ts` | Leaf modules both sides import: the usable point tiers; an item's key and the price of one copy (`Unit.wargearPoints`) |
@@ -52,7 +52,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `unitGear.ts` | The unit-level gear and keyword choice engine (task 21.22): `effectiveUnitWargear`, `stripRedundantUnitDefaults`, `changeUnitWargear`, `buildUnitGearView`, `collectUnitGearFindings`, `formatUnitGearWarning`, `getUnitGearWarnings`. Never imports `unitUtils.ts` |
 | `modelTypes.ts` | Which model groups are one model type, its kind and its base member |
 | `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what breaks a limit (model, per-group wargear, and unit-level gear), a required model that is missing included |
-| `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` ("-": `removeTypeModel`) |
+| `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` ("-": `removeTypeModel`; the swap between two make-ups of `Unit.modelSwap`: its header) |
 | `typeRemoval.ts` | What a click takes away: which model leaves on a "-", which picks come off with a lowered limit, and the names to show, the "-" hint's included (sweep: `typeRemoval.sweep.test.ts`) |
 | `unitTypeWargear.ts` | The same over an army unit, plus unit-level gear (`getUnitGearView`, `applyUnitGearChange`) and the line for what a click took away (`describeRemovedPicks`, `nextRemovedPicks`). The screen calls this one |
 | `typeWarnings.ts`, `typeLabels.ts`, `typeReasons.ts` | The screen's warnings, type names and disabled-button reasons |
@@ -83,7 +83,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load, and whether the loaded units are current |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
 | `hooks/useRemovedPicks.ts` | The unit screen's "Removed" line: cleared when the stored list is put back or replaced |
-| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testRemovalOracle.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; made-up units with shared limits; `testCrucibleUnit.ts`: a made-up [Crucible] character; independent model/name oracle for `typeRemoval.sweep.test.ts` |
+| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; made-up units with shared limits; made-up units for `pointsByType` and `modelSwap`; `testCrucibleUnit.ts`: a made-up [Crucible] character; independent model/name oracle for `typeRemoval.sweep.test.ts` |
 
 ## Data flow
 

@@ -14,7 +14,9 @@
  *   come off too. So it is refused only at the fewest models, or where no smaller legal squad
  *   exists. A base member's size-raised minimum does not count against it
  *   (`isRaisedBaseShortfall`). A dead end under shared limits can give a "+" another pick
- *   (`countByAnyModel`).
+ *   (`countByAnyModel`). Where no one model answers a header click and the datasheet has a second
+ *   make-up (`Unit.modelSwap`), the click swaps to it or back (`swapState`), and its hint names
+ *   what else moves (`swapEffects`).
  * - **The engine is the judge.** Every click is built as a candidate per-group state and asked
  *   of `changeWargear`, `moveModel` and `applyModelGroupDelta`, which stay the only judges of
  *   limits. On top, a multi-model item or header click is refused when its after-state has any
@@ -75,12 +77,13 @@ import {
   isRaisedBaseShortfall,
   modelsOf,
   optionsOfGroup,
+  totalModelsOf,
 } from './typeFindings';
 import type { Finding } from './typeFindings';
 import { copiesGone, leavingModels, onceEach, removalNames, trimExcess } from './typeRemoval';
 import { readsModelsOnly } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
-import { applyModelGroupDelta, hasSizeRaisedMin, moveModel } from './unitUtils';
+import { applyModelGroupDelta, getUnitMinModels, hasSizeRaisedMin, moveModel } from './unitUtils';
 import { effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 import {
@@ -737,7 +740,8 @@ const countDown = (
  * The header "-" (owner decision 2026-12-29): the first model of `leavingModels` whose leaving
  * breaks no limit; a squad that needs a smaller size's missing model is let through on a second
  * pass. Where no single model will do, the model that needs the fewest picks taken off as well
- * (`trimExcess`). `undefined` when there is no smaller legal squad.
+ * (`trimExcess`), and last the datasheet's swap (`swapState`). `undefined` when there is no
+ * smaller legal squad.
  */
 const searchRemoval = (
   unit: Unit,
@@ -789,14 +793,17 @@ const searchRemoval = (
     if (best[0]?.taken === 1) break;
   }
   const found = best[0] ?? best[1];
-  if (found === undefined && leaving.length > 0) {
+  if (found !== undefined) return { state: found.state, left: found.left };
+  const swapped = swapState(unit, state, type, -1);
+  if (swapped !== undefined) return { state: swapped, left: swapped };
+  if (leaving.length > 0) {
     const breach = grownSharedBreach(
       judge.before,
       countFindings(unit, leaving[0].state(), true, -1)
     );
     if (breach !== undefined) onBlocked(breach);
   }
-  return found === undefined ? undefined : { state: found.state, left: found.left };
+  return undefined;
 };
 
 /**
@@ -926,6 +933,63 @@ const countByAnyModel = (
   return state;
 };
 
+/**
+ * The state after the datasheet's one swap between its two make-ups (`Unit.modelSwap`, task
+ * 21.97), for a header click that no single model answers: "-" on a type that leaves, or "+" on
+ * one that comes in, goes to the smaller make-up, and the reverse clicks go back. Only the groups
+ * the swap names move, so a squad keeps its special weapons. `undefined` for any other click, and
+ * where the result would have too few models or break a limit.
+ */
+const swapState = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  delta: 1 | -1
+): TypeState | undefined => {
+  const swap = unit.modelSwap;
+  if (swap === undefined) return undefined;
+  const isOn = (side: Record<string, number>): boolean =>
+    type.members.some((m) => ownEntry(side, m.id) !== undefined);
+  const leaves = isOn(swap.out);
+  const comes = isOn(swap.in);
+  if (!leaves && !comes) return undefined;
+  const shrinks = delta < 0 ? leaves : comes;
+  const [from, to] = shrinks ? [swap.out, swap.in] : [swap.in, swap.out];
+  const start = pruneStale(state, type);
+  const composition = { ...start.composition };
+  for (const [id, n] of Object.entries(from)) composition[id] = modelsOf(composition, id) - n;
+  if (Object.keys(from).some((id) => composition[id] < 0)) return undefined;
+  for (const [id, n] of Object.entries(to)) composition[id] = modelsOf(composition, id) + n;
+  if (totalModelsOf(unit, composition) < getUnitMinModels(unit)) return undefined;
+  const next = getModelTypes(unit).reduce<TypeState>(
+    (s, each) => normalizeTypeState(unit, s, each),
+    { composition, wargear: start.wargear }
+  );
+  const judge = judgeFor(unit, start);
+  return passes(judge, next, false) ? next : undefined;
+};
+
+/**
+ * What a header click that swapped make-ups moves besides its own one model, by type: the hint's
+ * lines. Empty for every other click, which changes its own type by one and no other.
+ */
+const swapEffects = (
+  unit: Unit,
+  from: TypeState,
+  to: TypeState,
+  clicked: ModelType,
+  delta: 1 | -1
+): ItemEffect[] => {
+  if (unit.modelSwap === undefined || to === from) return [];
+  return getModelTypes(unit).flatMap((type) => {
+    const change = type.members.reduce(
+      (sum, m) => sum + modelsOf(to.composition, m.id) - modelsOf(from.composition, m.id),
+      type.id === clicked.id ? -delta : 0
+    );
+    return change === 0 ? [] : [{ key: `model:${type.id}`, name: type.name, delta: change }];
+  });
+};
+
 const applyCount = (
   unit: Unit,
   state: TypeState,
@@ -941,8 +1005,9 @@ const applyCount = (
     const held = type.members.reduce((sum, m) => sum + modelsOf(state.composition, m.id), 0);
     if (held >= getModelTypeTotals(unit, type).max) return state;
   }
-  const next = countByRule(unit, state, type, onBlocked);
-  return next === state ? countByAnyModel(unit, state, type, items) : next;
+  const ruled = countByRule(unit, state, type, onBlocked);
+  const next = ruled === state ? countByAnyModel(unit, state, type, items) : ruled;
+  return next === state ? (swapState(unit, state, type, 1) ?? state) : next;
 };
 
 /** The header "-" of a type, with the leaving model's own state (to say what went with it). */
@@ -1230,9 +1295,16 @@ const typeViewOf = (
     showsCounter: hasCounter(unit, state, type),
     canIncrease: up !== state,
     canDecrease: down !== state,
-    increaseEffects: up === state ? [] : effectsBetween(unit, items, before, up),
+    increaseEffects:
+      up === state
+        ? []
+        : effectsBetween(unit, items, before, up).concat(swapEffects(unit, state, up, type, 1)),
     decreaseEffects:
-      removal === undefined ? [] : removalEffects(unit, items, before, state, removal, type.id),
+      removal === undefined
+        ? []
+        : removalEffects(unit, items, before, state, removal, type.id).concat(
+            swapEffects(unit, state, down, type, -1)
+          ),
     items: itemViews,
     ...(up === state && upBlock !== undefined ? { increaseBlockedBy: blockedReason(upBlock) } : {}),
     ...(down === state && downBlock !== undefined

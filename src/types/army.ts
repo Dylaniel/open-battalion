@@ -293,6 +293,16 @@ export interface ModelGroup {
 }
 
 /**
+ * The one step from a datasheet's standard squad to its smaller make-up (`Unit.modelSwap`, task
+ * 21.97): the models of `out` leave and those of `in` take their place. No single model's "-"
+ * reaches the smaller squad, so a header click takes the whole step (`typeWargear.ts`).
+ */
+export interface ModelSwap {
+  out: Record<string, number>; // ModelGroup id to the models that leave
+  in: Record<string, number>; // ModelGroup id to the models that come in
+}
+
+/**
  * A valid combination of ModelGroup counts and the total points cost for
  * that exact configuration. Points in 10th edition are strictly tier-based
  * by total composition, never computed per-model.
@@ -421,6 +431,13 @@ interface Unit {
   // --- Task 6.4 schema: per-model-group composition ---
   modelGroups?: Record<string, ModelGroup>; // Distinct model types making up this unit, keyed by ModelGroup id
   pointTiers?: UnitPointTier[]; // Valid ModelGroup-count combinations and their total points
+  /**
+   * Datasheet only, never stored: the price depends on how many models of each type the unit has,
+   * not on its size. A tier then holds "up to this many of each type" (`resolveModelGroupPoints`).
+   */
+  pointsByType?: true;
+  /** Datasheet only, never stored: the unit's second make-up, one step from the standard one. */
+  modelSwap?: ModelSwap;
 
   // --- 11th edition datasheet fields (from the data, never stored) ---
   copyPointTiers?: CopyPointBracket[]; // Prices that depend on which copy the unit is
