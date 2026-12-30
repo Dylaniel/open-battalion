@@ -13,6 +13,7 @@ import {
   getUnitTypeWarnings,
 } from './unitTypeWargear';
 import { createArmyUnit } from './unitUtils';
+import { normalizeStoredUnit } from './unitNormalize';
 
 const sheetOf = (faction: string, id: string): Unit => {
   const found = loadRealFactionSync(faction).find((u) => u.id === id);
@@ -130,6 +131,26 @@ describe.runIf(HAS_REAL_DATA)('Crusader Squad [Legends], every make-up (task 21.
 describe.runIf(HAS_REAL_DATA)('Death Korps Grenadier Squad [Legends] (task 21.97)', () => {
   const ID = 'death-korps-grenadier-squad-legends';
   const specials = (unit: Unit): number => modelsOfKind(unit.composition, 'grenadier-w-');
+
+  it.each(['astra-militarum', 'genestealer-cults'])(
+    'in %s loads a stored Sergeant and 2 special weapons as the standard squad',
+    (faction) => {
+      const start = createArmyUnit(sheetOf(faction, ID));
+      const loaded = normalizeStoredUnit({
+        ...start,
+        composition: { 'grenadier-sergeant': 1, 'grenadier-w-meltagun': 2 },
+      });
+      expect(loaded.composition).toMatchObject({
+        'grenadier-sergeant': 1,
+        grenadier: 7,
+        'grenadier-w-meltagun': 2,
+        'heavy-weapons-team': 0,
+      });
+      expect(getUnitTypeWarnings(loaded)).toEqual([]);
+      const none = normalizeStoredUnit({ ...start, composition: undefined });
+      expect(none.composition).toEqual(start.composition);
+    }
+  );
 
   it.each(['astra-militarum', 'genestealer-cults'])(
     'in %s reaches both make-ups with any 0 to 2 special weapons, and nothing else',

@@ -696,7 +696,7 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
           // Only a "-" that makes the squad smaller: on a swap unit one of them makes it larger.
           const typeId = types.find((id) => {
             const next = applyTypeCountChange(unit, id, -1);
-            return next !== unit && totalOf(next) < totalOf(unit);
+            return next !== unit && (unit.modelSwap === undefined || totalOf(next) < totalOf(unit));
           });
           if (typeId === undefined) break;
           unit = check(unit, headerClick(typeId, -1), true);

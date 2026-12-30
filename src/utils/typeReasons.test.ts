@@ -6,6 +6,7 @@ import { getHeaderReasons, getItemReason, isUnavailableType } from './typeReason
 import type { TypeItemView, TypeView } from './typeWargear';
 import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './unitTypeWargear';
 import { createArmyUnit } from './unitUtils';
+import { swapUnit } from './testMakeupUnits';
 import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 
 const real = (list: unknown, id: string): Unit =>
@@ -272,6 +273,18 @@ describe('a traded default has an item’s reasons', () => {
     expect(getItemReason(left, 'add')).toBe('At its limit');
     expect(right).toMatchObject({ count: 0, canRemove: false, canAdd: true });
     expect(getItemReason(right, 'remove')).toBeUndefined();
+  });
+});
+
+describe('a type that cannot be had', () => {
+  it('is unavailable: no models, and "+" would pass the most models of the unit', () => {
+    const sheet = swapUnit();
+    delete sheet.modelSwap;
+    const composition = createArmyUnit(swapUnit()).composition;
+    const views = getUnitTypeView({ ...createArmyUnit(sheet), composition });
+    const team = views.find((v) => v.name === 'Test Gun Team');
+    expect(team).toMatchObject({ models: 0, canIncrease: false });
+    expect(views.filter(isUnavailableType)).toEqual([team]);
   });
 });
 

@@ -25,6 +25,8 @@ import {
 import { HERO, heroWith } from './testCrucibleUnit';
 import { byTypeUnit, swapUnit } from './testMakeupUnits';
 import { isUnitChanged } from './unitChanges';
+import { normalizeStoredUnit } from './unitNormalize';
+import { getUnitTypeWarnings } from './unitTypeWargear';
 import { getItemPrice } from './itemPrice';
 import { getModelTypes } from './modelTypes';
 import { buildItems, countItem, countUnitItems } from './typeItems';
@@ -1534,6 +1536,40 @@ describe('a new unit with two make-ups (modelSwap, task 21.97)', () => {
       chief: 1,
     };
     expect(normalizeModelGroupComposition(swapUnit(), composition)).toEqual(composition);
+  });
+
+  const stored = (composition: Record<string, number> | undefined): Unit => ({
+    ...createArmyUnit(swapUnit()),
+    composition,
+  });
+  const squad = (trooper: number, team: number, melta = 0, flamer = 0) => ({
+    trooper,
+    'gun-team': team,
+    'trooper-w-melta': melta,
+    'trooper-w-flamer': flamer,
+    chief: 1,
+  });
+
+  it.each<[string, Record<string, number> | undefined, Record<string, number>]>([
+    ['no composition', undefined, squad(9, 0)],
+    ['an empty composition', {}, squad(9, 0)],
+    ['the Chief and 2 special weapons', { chief: 1, 'trooper-w-melta': 2 }, squad(7, 0, 2)],
+    ['a short squad with the Team at 0', squad(6, 0, 1, 1), squad(7, 0, 1, 1)],
+    ['a complete standard squad', squad(7, 0, 1, 1), squad(7, 0, 1, 1)],
+    ['a complete squad with the Team', squad(6, 1, 1), squad(6, 1, 1)],
+    ['a partial squad with the Team', { 'gun-team': 1 }, squad(7, 1)],
+  ])('loads %s without swapping make-ups', (_label, composition, expected) => {
+    const loaded = normalizeStoredUnit(stored(composition));
+    expect(loaded.composition).toEqual(expected);
+    expect(getUnitTypeWarnings(loaded)).toEqual([]);
+  });
+
+  it('raises a unit without a swap only to its smallest tier, as before', () => {
+    const unit = swapUnit();
+    delete unit.modelSwap;
+    expect(normalizeModelGroupComposition(unit, { chief: 1, 'trooper-w-melta': 2 })).toEqual(
+      squad(6, 0, 2)
+    );
   });
 
   it('leaves a unit without a swap starting at its fewest', () => {

@@ -92,13 +92,23 @@ export const getUnitMinModels = (unit: Unit): number => {
  * as are missing, so a unit that is already large enough is never touched.
  * If tier counts exceed a group's own maximum, or there is no tier, any group
  * with headroom is raised instead.
+ *
+ * A unit with a `modelSwap` (task 21.97) has its smaller make-up as its smallest tier. A
+ * composition with none of the models that make-up brings in is raised to the standard squad
+ * (the swap reversed) instead: it must not gain them by being loaded.
  */
 const raiseToUnitMinimum = (
   unit: Unit,
   groups: Record<string, ModelGroup>,
   composition: Record<string, number>
 ): void => {
-  const min = getUnitMinModels(unit);
+  const swap = unit.modelSwap;
+  const standard =
+    swap !== undefined && Object.keys(swap.in).every((id) => !(composition[id] > 0))
+      ? swap
+      : undefined;
+  const min =
+    getUnitMinModels(unit) + (standard ? sumCounts(standard.out) - sumCounts(standard.in) : 0);
   let total = sumCounts(composition);
   if (total >= min) return;
   const raise = (groupId: string, target: number): void => {
@@ -113,7 +123,12 @@ const raiseToUnitMinimum = (
   };
   const tier = getSmallestTier(unit);
   if (tier) {
-    for (const [groupId, count] of Object.entries(tier.composition)) raise(groupId, count);
+    const counts = { ...tier.composition };
+    if (standard) {
+      for (const [id, n] of Object.entries(standard.in)) counts[id] = (counts[id] ?? 0) - n;
+      for (const [id, n] of Object.entries(standard.out)) counts[id] = (counts[id] ?? 0) + n;
+    }
+    for (const [groupId, count] of Object.entries(counts)) raise(groupId, count);
   }
   for (const groupId of Object.keys(groups)) raise(groupId, Infinity);
 };
@@ -213,22 +228,11 @@ export const normalizeModelGroupComposition = (
 };
 
 /**
- * The composition a new unit starts with: the fewest models. A unit with a `modelSwap` (task
- * 21.97) has its smaller make-up as its fewest, so a new one is the standard squad instead: the
- * swap reversed.
+ * The composition a new unit starts with: the fewest models, and for a unit with a `modelSwap`
+ * (task 21.97) the standard squad, not its smaller make-up (`raiseToUnitMinimum`).
  */
-export const getStartingComposition = (unit: Unit): Record<string, number> => {
-  const fewest = normalizeModelGroupComposition(unit, undefined);
-  const swap = unit.modelSwap;
-  if (swap === undefined) return fewest;
-  const incoming = Object.entries(swap.in);
-  if (incoming.some(([groupId, n]) => (fewest[groupId] ?? 0) < n)) return fewest;
-  const standard = { ...fewest };
-  for (const [groupId, n] of incoming) standard[groupId] -= n;
-  for (const [groupId, n] of Object.entries(swap.out))
-    standard[groupId] = (standard[groupId] ?? 0) + n;
-  return standard;
-};
+export const getStartingComposition = (unit: Unit): Record<string, number> =>
+  normalizeModelGroupComposition(unit, undefined);
 
 /**
  * The price of a unit whose tiers are read per model type (`Unit.pointsByType`, task 21.97): each
