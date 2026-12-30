@@ -280,7 +280,7 @@ describe('a click never creates or worsens a shared over', () => {
     );
   });
 
-  it('refuses a header "-" that lowers a cap below what is held', () => {
+  it('takes a limited model on a "-" that lowers a cap below what is held', () => {
     const limit = specials(1);
     limit.limitModifiers = [
       {
@@ -291,10 +291,10 @@ describe('a click never creates or worsens a shared over', () => {
       },
     ];
     const two = squadAt(squad([limit]), 9, { [TROOPER]: { flamer: 2 } });
-    expect(applyTypeCountChange(two, 'trooper', -1)).toBe(two);
-    expect(headerReason(two, 'trooper').decrease).toBe(
-      'Would put Flamer / Melta over its limit of 1'
-    );
+    const down = applyTypeCountChange(two, 'trooper', -1);
+    expect(down.composition![TROOPER]).toBe(8);
+    expect(down.wargear).toEqual({ [TROOPER]: { flamer: 1 } });
+    expect(headerReason(two, 'trooper').decrease).toBeUndefined();
     const one = squadAt(squad([limit]), 9, { [TROOPER]: { flamer: 1 } });
     expect(applyTypeCountChange(one, 'trooper', -1).composition![TROOPER]).toBe(8);
   });
@@ -319,7 +319,7 @@ describe('missing is a warning, never a refusal', () => {
     for (let i = 0; i < 6; i += 1) unit = applyTypeCountChange(unit, 'trooper', 1);
     expect(unit.composition).toEqual({ [SARGE]: 1, [TROOPER]: 10, [TUBE]: 0 });
     expect(getUnitTypeWarnings(unit)).toEqual([
-      'Test Sergeant: 1 models, below its minimum of 2',
+      'Test Sergeant: 1 model, below its minimum of 2',
       'Test Trooper w/ Tube: 0 in the unit, below its minimum of 1',
     ]);
     unit = applyTypeCountChange(unit, 'sarge', 1);

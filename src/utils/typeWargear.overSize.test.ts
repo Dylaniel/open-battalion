@@ -165,9 +165,10 @@ describe('other types of a unit above its size', () => {
     expect(sizeOf(applyTypeCountChange(unit, 'shooter', -1))).toBe(3);
   });
 
-  it('still keeps the swapped models of a unit at its size', () => {
+  it('takes a swapped model from a unit at its size too', () => {
     const unit = saved(shooters, { special: 3 });
-    expect(view(unit, 'shooter').canDecrease).toBe(false);
+    expect(view(unit, 'shooter').canDecrease).toBe(true);
+    expect(sizeOf(applyTypeCountChange(unit, 'shooter', -1))).toBe(2);
   });
 });
 

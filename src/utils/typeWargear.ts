@@ -8,8 +8,13 @@
  * - **Edit by moves.** An item's "+" / "-" never changes the type's model count: it moves one
  *   model between the type's loadout groups (`moveModel`) and sets or clears a pick, so the price
  *   changes only through paid items. The header "+" / "-" changes the count, on a plain member
- *   (`getMemberPriority`); only a unit above its size, or a dead end under shared limits, may lose a
- *   swapped model (`applyCount`, `countByAnyModel`).
+ *   (`getMemberPriority`). The header "-" takes the model holding the most common weapon,
+ *   standard or chosen (owner decision, task 21.93; `countDown`, `typeRemoval.ts`): where that
+ *   would break a limit, the next model instead, and only where no single model will do, picks
+ *   come off too. So it is refused only at the fewest models, or where no smaller legal squad
+ *   exists. A base member's size-raised minimum does not count against it
+ *   (`isRaisedBaseShortfall`). A dead end under shared limits can give a "+" another pick
+ *   (`countByAnyModel`).
  * - **The engine is the judge.** Every click is built as a candidate per-group state and asked
  *   of `changeWargear`, `moveModel` and `applyModelGroupDelta`, which stay the only judges of
  *   limits. On top, a multi-model item or header click is refused when its after-state has any
@@ -22,9 +27,10 @@
  *   does it bundle (a "+" may bring another item along but never takes away one the type can
  *   choose; a "-" may take the model's other equipment with it). The view lists those side effects
  *   (`addEffects`, `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show
- *   them. Two defaults of one group that are traded for each other (`isTradedDefault`) name each
- *   other on their own buttons, so a "+" there does take one away. A "-" on another item that
- *   would undo such a trade, which no effect names, is refused (`takesUnlisted`).
+ *   them; the losses of a header "-" are `removalNames`, from any type. Two defaults of one
+ *   group that are traded for each other (`isTradedDefault`) name each other on their own buttons,
+ *   so a "+" there does take one away. A "-" on another item that would undo such a trade, which
+ *   no effect names, is refused (`takesUnlisted`).
  * - **Stale picks are pruned.** Picks stored on a member that has no models are invisible in
  *   the type view. Before any click on a type, the picks on its 0-model members are dropped
  *   (never on other types), so a model moved into an empty "w/ Special Weapon" group takes the
@@ -35,7 +41,8 @@
  * A one-model type (min = max = 1, or an optional single, with one member) is drawn with
  * checkboxes: its view carries the per-group choice view (`getWargearView`) and its clicks are
  * `changeWargear` (`changeTypeWargear`), with no extra refusal: the picks a choice closes are
- * taken off by it, and whatever else it leaves over a limit is warned, not prevented. Its item
+ * taken off by it, wherever in the unit they are (not on a [Crucible] character:
+ * `dropImpossiblePicks`), and whatever else it leaves wrong is warned, not prevented. Its item
  * rows are the `fixed` items, plus the equipped copies of an item that a group offers too (shown
  * as `fixed`; the group shows the picked copies). Pure, no React.
  */
@@ -65,18 +72,15 @@ import {
   introducesUnpicked,
   introducesViolation,
   isMissing,
+  isRaisedBaseShortfall,
   modelsOf,
   optionsOfGroup,
 } from './typeFindings';
 import type { Finding } from './typeFindings';
+import { copiesGone, leavingModels, onceEach, removalNames, trimExcess } from './typeRemoval';
 import { readsModelsOnly } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
-import {
-  applyModelGroupDelta,
-  getUnitModelCeiling,
-  hasSizeRaisedMin,
-  moveModel,
-} from './unitUtils';
+import { applyModelGroupDelta, hasSizeRaisedMin, moveModel } from './unitUtils';
 import { effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 import {
@@ -98,6 +102,8 @@ import type {
 export interface TypeState {
   composition: Record<string, number>;
   wargear: WargearCounts | undefined;
+  /** The unit-level picks, only where a click took some off; `{}` when none is left. */
+  unitWargear?: Record<string, number>;
 }
 
 /** Another item's count change that a click brings with it ("also adds a Flamer"). */
@@ -174,6 +180,7 @@ const asUnit = (unit: Unit, s: TypeState): Unit => ({
   ...unit,
   composition: s.composition,
   wargear: s.wargear,
+  ...(s.unitWargear === undefined ? {} : { unitWargear: s.unitWargear }),
 });
 
 /** `s` without the picks stored on the type's members that have no models. */
@@ -187,7 +194,7 @@ const pruneStale = (s: TypeState, type: ModelType): TypeState => {
   Object.entries(s.wargear).forEach(([id, counts]) => {
     if (stale.indexOf(id) < 0) next[id] = counts;
   });
-  return { composition: s.composition, wargear: Object.keys(next).length > 0 ? next : undefined };
+  return { ...s, wargear: Object.keys(next).length > 0 ? next : undefined };
 };
 
 const typeSheet = (unit: Unit, type: ModelType): WargearSheet => ({
@@ -199,9 +206,7 @@ const typeSheet = (unit: Unit, type: ModelType): WargearSheet => ({
 const normalizeTypeState = (unit: Unit, s: TypeState, type: ModelType): TypeState => {
   const pruned = pruneStale(s, type);
   const wargear = stripRedundantDefaults(typeSheet(unit, type), pruned.composition, pruned.wargear);
-  return sameWargear(wargear, pruned.wargear)
-    ? pruned
-    : { composition: pruned.composition, wargear };
+  return sameWargear(wargear, pruned.wargear) ? pruned : { ...pruned, wargear };
 };
 
 /** What a click is judged against: the state it starts from. */
@@ -268,7 +273,7 @@ const passes = (
   effective?: WargearCounts,
   move?: Move
 ): boolean => {
-  const found = collectFindings(judge.unit, s.composition, s.wargear, effective);
+  const found = collectFindings(judge.unit, s.composition, s.wargear, effective, s.unitWargear);
   const after =
     move === undefined ? found : found.filter((f) => !followsMove(judge.unit, move, s, f));
   if (introducesViolation(judge.before, after)) return false;
@@ -625,15 +630,13 @@ export const changeTypeItem = (
 
 /**
  * The header "+" / "-" of a type (`delta` 1 or -1), or `state` itself when nothing changes.
- * "+" goes to the first plain member (tier-priority order) whose bound allows it, "-" comes off
- * the last plain member above its effective minimum that carries no variant (so the total
- * never drops below what the items need). The unit minimum, the tier ceiling and the members'
- * effective bounds are those of `applyModelGroupDelta`. A type with no plain member (a one-model
- * type that must choose a weapon) uses its first member. A click that would put a count
- * further over a limit is refused (a "-" from 10 models with two Sternguard special weapons).
- * On a unit above its size a "-" that finds no such model takes a swapped one, and a `fixed` or
- * one-model type at its number refuses "+". A unit with shared limits gets one more try where that
- * would leave the player stuck (`countByAnyModel`).
+ * "+" goes to the first plain member (tier-priority order) whose bound allows it, and "-" takes
+ * the model `countDown` picks. The unit minimum, the tier ceiling and the members' effective
+ * bounds are those of `applyModelGroupDelta`. A type with no plain member (a one-model type that
+ * must choose a weapon) uses its first member for a "+". A "+" that would put a count further
+ * over a limit is refused, and a `fixed` or one-model type at its number refuses "+". A unit
+ * with shared limits gets one more try where that would leave the player stuck
+ * (`countByAnyModel`).
  * Something missing is a warning, never a refusal (task 21.11): where every "+" would leave a
  * model group, type or shared limit below its minimum (a second leader a larger size requires),
  * the first member that breaks no maximum takes it, and the warnings say what to add.
@@ -650,38 +653,25 @@ export const changeTypeCount = (
   return applyCount(unit, state, type, delta);
 };
 
+/** The header "+" by the rule: a new plain model, with its starting picks. */
 const countByRule = (
   unit: Unit,
   state: TypeState,
   type: ModelType,
-  delta: 1 | -1,
-  items: ItemModel[] = buildItems(unit, type),
   onBlocked?: (breach: SharedBreach) => void
 ): TypeState => {
-  // A fixed or one-model type never grows past its number, whatever room the unit and its groups leave.
-  const kind = delta > 0 ? getModelTypeKind(unit, type) : undefined;
-  if (kind === 'fixed' || kind === 'oneModel') {
-    const held = type.members.reduce((sum, m) => sum + modelsOf(state.composition, m.id), 0);
-    if (held >= getModelTypeTotals(unit, type).max) return state;
-  }
   const start = pruneStale(state, type);
   const priority = getMemberPriority(unit, type);
   const plain = priority.filter(isPlainMember);
-  const carriers = new Set<string>();
-  items.forEach((item) =>
-    item.providers.forEach((p) => {
-      if (p.kind === 'move') carriers.add(p.member.id);
-    })
-  );
-  const candidates = plain.length === 0 ? [priority[0]] : delta > 0 ? plain : plain.reverse();
+  const candidates = plain.length === 0 ? [priority[0]] : plain;
   const judge = judgeFor(unit, start);
-  const tryMember = (member: ModelGroup, allowMissing = false): TypeState | null => {
-    const composition = applyModelGroupDelta(asUnit(unit, start), member, delta);
+  const tryMember = (member: ModelGroup, allowMissing: boolean): TypeState | null => {
+    const composition = applyModelGroupDelta(asUnit(unit, start), member, 1);
     if (composition[member.id] === start.composition[member.id]) return null;
-    // A new model brings its starting picks, a removed one takes a surplus one with it.
-    const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
+    // A new model brings its starting picks.
+    const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, 1);
     const next = normalizeTypeState(unit, { composition, wargear }, type);
-    const after = countFindings(unit, next, allowMissing, delta);
+    const after = countFindings(unit, next, allowMissing, 1);
     if (countPasses(judge, member, after)) return next;
     const breach = grownSharedBreach(judge.before, after);
     // Only the final pass (allowMissing = true) reports what stands in the way.
@@ -689,23 +679,124 @@ const countByRule = (
     return null;
   };
   for (const allowMissing of [false, true]) {
-    for (let i = 0; i < candidates.length; i += 1) {
-      const member = candidates[i];
-      if (delta < 0 && carriers.has(member.id) && member !== getBaseMember(unit, type)) continue;
+    for (const member of candidates) {
       const next = tryMember(member, allowMissing);
       if (next !== null) return next;
     }
   }
-  // A saved unit above its size may hold nothing but swapped models, with no "Remove" that can
-  // move one back: there "-" takes a swapped model itself, so the unit can always come down.
-  if (delta < 0 && isOverSize(unit, start.composition)) {
-    const swapped = [...priority].reverse().filter((m) => carriers.has(m.id));
-    for (let i = 0; i < swapped.length; i += 1) {
-      const next = tryMember(swapped[i]);
-      if (next !== null) return next;
+  return state;
+};
+
+/** A header "-": the state after it, and the state with only the leaving model and its gear gone. */
+export interface TypeRemoval {
+  state: TypeState;
+  left: TypeState;
+}
+
+/** Leaving models tried with picks coming off too, at most. */
+const TRIM_MODELS = 40;
+
+/** What `countDown` last answered for a type: the question, and the answer, both as text. */
+interface Answer {
+  asked: string;
+  removal: string | undefined;
+  breach: SharedBreach | undefined;
+}
+
+/**
+ * The last answer of `countDown` per unit object and type. The screen's "-" button and the click
+ * on it ask the same question, and a handler asks it twice. An answer is used only while the whole
+ * unit and the state read the same as when it was found, and it is kept as text, so no caller can
+ * change it.
+ */
+const answers = new WeakMap<Unit, Map<string, Answer>>();
+
+/** `searchRemoval`, not repeated while the question stays the same. */
+const countDown = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  items: ItemModel[],
+  onBlocked?: (breach: SharedBreach) => void
+): TypeRemoval | undefined => {
+  let known = answers.get(unit);
+  if (known === undefined) answers.set(unit, (known = new Map()));
+  const asked = JSON.stringify([unit, state]);
+  let answer = known.get(type.id);
+  if (answer?.asked !== asked) {
+    let breach: SharedBreach | undefined;
+    const found = searchRemoval(unit, state, type, items, (b) => (breach = b));
+    answer = { asked, removal: found === undefined ? undefined : JSON.stringify(found), breach };
+    known.set(type.id, answer);
+  }
+  if (answer.breach !== undefined) onBlocked?.({ ...answer.breach });
+  return answer.removal === undefined ? undefined : (JSON.parse(answer.removal) as TypeRemoval);
+};
+
+/**
+ * The header "-" (owner decision 2026-12-29): the first model of `leavingModels` whose leaving
+ * breaks no limit; a squad that needs a smaller size's missing model is let through on a second
+ * pass. Where no single model will do, the model that needs the fewest picks taken off as well
+ * (`trimExcess`). `undefined` when there is no smaller legal squad.
+ */
+const searchRemoval = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  items: ItemModel[],
+  onBlocked: (breach: SharedBreach) => void
+): TypeRemoval | undefined => {
+  const start = pruneStale(state, type);
+  const judge = judgeFor(unit, start);
+  const leaving = leavingModels(unit, type, items, start);
+  // A "-" never leaves a required choice newly unpicked: the leaving model takes its own.
+  const passesDown = (member: ModelGroup, after: Finding[]): boolean =>
+    countPasses(judge, member, after) && !introducesUnpicked(judge.before, after);
+  // Models no limit tells apart (`LeavingModel.kind`) are judged once, and refused once a pass.
+  const judged = new Map<string, Finding[]>();
+  for (const allowMissing of [false, true]) {
+    const refused = new Set<string>();
+    for (const { member, state: without, kind } of leaving) {
+      if (refused.has(kind)) continue;
+      let next: TypeState | undefined;
+      let found = judged.get(kind);
+      if (found === undefined) {
+        next = normalizeTypeState(unit, without(), type);
+        found = collectFindings(unit, next.composition, next.wargear, undefined, next.unitWargear);
+        judged.set(kind, found);
+      }
+      if (passesDown(member, allowedFindings(unit, found, allowMissing, -1))) {
+        next ??= normalizeTypeState(unit, without(), type);
+        return { state: next, left: next };
+      }
+      refused.add(kind);
     }
   }
-  return state;
+  /** The fewest picks, strict first and then with something missing. */
+  const best: ((TypeRemoval & { taken: number }) | undefined)[] = [undefined, undefined];
+  for (const { member, state: without } of leaving.slice(0, TRIM_MODELS)) {
+    const left = normalizeTypeState(unit, without(), type);
+    const trimmed = trimExcess(unit, judge.before, left);
+    if (trimmed.taken === 0) continue;
+    const next = normalizeTypeState(unit, trimmed.state, type);
+    [false, true].forEach((allowMissing, pass) => {
+      const known = best[pass];
+      if (known !== undefined && known.taken <= trimmed.taken) return;
+      if (passesDown(member, countFindings(unit, next, allowMissing, -1))) {
+        best[pass] = { state: next, left, taken: trimmed.taken };
+      }
+    });
+    if (best[0]?.taken === 1) break;
+  }
+  const found = best[0] ?? best[1];
+  if (found === undefined && leaving.length > 0) {
+    const breach = grownSharedBreach(
+      judge.before,
+      countFindings(unit, leaving[0].state(), true, -1)
+    );
+    if (breach !== undefined) onBlocked(breach);
+  }
+  return found === undefined ? undefined : { state: found.state, left: found.left };
 };
 
 /**
@@ -713,7 +804,8 @@ const countByRule = (
  * missing finding (`modelsUnder`, `typeUnder`, `sharedUnder`); a "-" may ignore ONLY a
  * `modelsUnder` finding on a group whose minimum was raised by a conditional modifier
  * (`hasSizeRaisedMin`), so shrinking across intermediate sizes never deadlocks while
- * `sharedUnder`, `typeUnder`, and all over-limit findings stay strict.
+ * `sharedUnder`, `typeUnder`, and all over-limit findings stay strict. A "-" ignores such a
+ * finding on a base member on both passes (`isRaisedBaseShortfall`), so it never costs a weapon.
  */
 const countFindings = (
   unit: Unit,
@@ -721,11 +813,21 @@ const countFindings = (
   allowMissing: boolean,
   delta: 1 | -1
 ): Finding[] => {
-  const found = collectFindings(unit, s.composition, s.wargear);
-  if (!allowMissing) return found;
-  if (delta > 0) return found.filter((f) => !isMissing(f));
+  const found = collectFindings(unit, s.composition, s.wargear, undefined, s.unitWargear);
+  return allowedFindings(unit, found, allowMissing, delta);
+};
+
+/** Those of a result's findings a header click is judged on, by pass (`countFindings`). */
+const allowedFindings = (
+  unit: Unit,
+  found: Finding[],
+  allowMissing: boolean,
+  delta: 1 | -1
+): Finding[] => {
+  if (delta > 0) return allowMissing ? found.filter((f) => !isMissing(f)) : found;
   return found.filter((f) => {
-    if (f.kind !== 'modelsUnder') return true;
+    if (isRaisedBaseShortfall(unit, f)) return false;
+    if (!allowMissing || f.kind !== 'modelsUnder') return true;
     const group = ownEntry(unit.modelGroups, f.groupId);
     return group === undefined || !hasSizeRaisedMin(group);
   });
@@ -761,68 +863,50 @@ const beyondPicks = (unit: Unit, before: Finding[], after: Finding[]): boolean =
 /** Pick states tried per model at most. */
 const ANY_MODEL_CAP = 300;
 
-/** Whether an item click of the type gives the player the way to the header click. */
-const hasItemWay = (
-  unit: Unit,
-  state: TypeState,
-  type: ModelType,
-  delta: 1 | -1,
-  items: ItemModel[]
-): boolean => {
+/** Whether an item click of the type gives the player the way to the header "+". */
+const hasItemWay = (unit: Unit, state: TypeState, type: ModelType, items: ItemModel[]): boolean => {
   if (isSingleModelType(unit, type)) return false;
-  // "-": any weapon that comes off is the way ("Take off a weapon swap first").
-  if (delta < 0) {
-    return items.some(
-      (item) =>
-        (item.itemClass === 'option' || item.itemClass === 'label') &&
-        applyItem(unit, state, type, items, item, 'remove') !== state
-    );
-  }
-  // "+": an item click has to free the place, so that the rule's own "+" then works.
+  // An item click has to free the place, so that the rule's own "+" then works.
   return items.some((item) =>
     (['add', 'remove'] as const).some((action) => {
       const next = applyItem(unit, state, type, items, item, action);
-      return next !== state && countByRule(unit, next, type, delta, items) !== next;
+      return next !== state && countByRule(unit, next, type) !== next;
     })
   );
 };
 
 /**
- * The header click's last try, only on a unit with shared limits (task 21.11): the rule above keeps
- * swapped models and picks, which can leave no way to another size (a shared minimum holds a
- * weapon that the smaller size does not allow; a new model's own weapon is one too many). So where
- * no item click gives a way, any member gains or loses the model and, one at a time, as few picks
- * as needed go (for a "+", also come) until the result passes. `state` when nothing does, and
- * for a type without header buttons.
+ * The header "+"'s last try, only on a unit with shared limits (task 21.11): the rule above keeps
+ * swapped models and picks, which can leave no way to another size (a new model's own weapon is
+ * one too many). So where no item click gives a way, any member gains the model and, one at a
+ * time, as few picks as needed go or come until the result passes. `state` when nothing does,
+ * and for a type without header buttons.
  */
 const countByAnyModel = (
   unit: Unit,
   state: TypeState,
   type: ModelType,
-  delta: 1 | -1,
   items: ItemModel[]
 ): TypeState => {
   if ((unit.sharedLimits?.length ?? 0) === 0 || !hasCounter(unit, state, type)) return state;
   const start = pruneStale(state, type);
-  const members = getMemberPriority(unit, type);
-  if (delta < 0) members.reverse();
-  const moved = members.flatMap((member) => {
-    const composition = applyModelGroupDelta(asUnit(unit, start), member, delta);
+  const moved = getMemberPriority(unit, type).flatMap((member) => {
+    const composition = applyModelGroupDelta(asUnit(unit, start), member, 1);
     if (composition[member.id] === start.composition[member.id]) return [];
-    const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, delta);
+    const wargear = shiftStartPicks(member, modelsOf(composition, member.id), start.wargear, 1);
     return [{ member, first: { composition, wargear } as TypeState }];
   });
   const judge = judgeFor(unit, start);
-  const actions: WargearAction[] = delta > 0 ? ['remove', 'add'] : ['remove'];
+  const actions: WargearAction[] = ['remove', 'add'];
   for (const { member, first } of moved) {
     const queue: TypeState[] = [first];
     const seen = new Set<string>([JSON.stringify(first.wargear ?? {})]);
     for (let q = 0; q < queue.length; q += 1) {
       const next = normalizeTypeState(unit, queue[q], type);
-      const after = countFindings(unit, next, delta > 0, delta);
+      const after = countFindings(unit, next, true, 1);
       // The item clicks are tried last: they cost as much as the view, and matter only now.
       if (countPasses(judge, member, after)) {
-        return hasItemWay(unit, state, type, delta, items) ? state : next;
+        return hasItemWay(unit, state, type, items) ? state : next;
       }
       if (q === 0 && beyondPicks(unit, judge.before, after)) break;
       for (const other of type.members) {
@@ -850,14 +934,25 @@ const applyCount = (
   items: ItemModel[] = buildItems(unit, type),
   onBlocked?: (breach: SharedBreach) => void
 ): TypeState => {
-  // A fixed or one-model type never grows past its number (checked by the rule too).
-  const kind = delta > 0 ? getModelTypeKind(unit, type) : undefined;
+  if (delta < 0) return countDown(unit, state, type, items, onBlocked)?.state ?? state;
+  // A fixed or one-model type never grows past its number, whatever room the unit and groups leave.
+  const kind = getModelTypeKind(unit, type);
   if (kind === 'fixed' || kind === 'oneModel') {
     const held = type.members.reduce((sum, m) => sum + modelsOf(state.composition, m.id), 0);
     if (held >= getModelTypeTotals(unit, type).max) return state;
   }
-  const next = countByRule(unit, state, type, delta, items, onBlocked);
-  return next === state ? countByAnyModel(unit, state, type, delta, items) : next;
+  const next = countByRule(unit, state, type, onBlocked);
+  return next === state ? countByAnyModel(unit, state, type, items) : next;
+};
+
+/** The header "-" of a type, with the leaving model's own state (to say what went with it). */
+export const removeTypeModel = (
+  unit: Unit,
+  state: TypeState,
+  typeId: string
+): TypeRemoval | undefined => {
+  const type = findModelType(unit, typeId);
+  return type === undefined ? undefined : countDown(unit, state, type, buildItems(unit, type));
 };
 
 /** Why a header button is disabled when a shared limit is the reason. */
@@ -866,23 +961,15 @@ const blockedReason = (b: SharedBreach): string =>
     ? `Would put ${b.name} over its limit of ${b.limit}`
     : `Would take ${b.name} below its minimum of ${b.limit}`;
 
-/** Whether the unit holds more models than its largest priced tier. */
-const isOverSize = (unit: Unit, composition: Record<string, number>): boolean => {
-  const ceiling = getUnitModelCeiling(unit);
-  return (
-    ceiling !== undefined && Object.values(composition).reduce((sum, n) => sum + n, 0) > ceiling
-  );
-};
-
 // ---------------------------------------------------------------------------
 // One-model types
 // ---------------------------------------------------------------------------
 
 /**
- * A pick on a one-model type's ModelGroup: exactly what `changeWargear` returns for that group
- * (design section 4, "a cascade is warned, not prevented"; section 10). A pick that takes another
- * choice's maximum down takes the picks over it off (a Sternguard Sergeant's combi-weapon drops a
- * held melee pick; task 21.24); one that makes a choice required that is not yet picked (a
+ * A pick on a one-model type's ModelGroup: what `changeWargear` returns for that group (design
+ * section 4; section 10). A pick that takes another choice's maximum down, in any model group or
+ * at unit level, takes the picks over it off (a Sternguard Sergeant's combi-weapon drops a held
+ * melee pick; tasks 21.24 and 21.93); one that makes a choice required that is not yet picked (a
  * conditional minimum) is taken and the warnings say so; only `changeWargear`'s own limits
  * refuse. The type's stale picks are pruned first (design section 3.5). `state` itself when
  * refused.
@@ -906,8 +993,32 @@ export const changeTypeWargear = (
     action
   );
   if (sameWargear(next, start.wargear)) return state;
-  return normalizeTypeState(unit, { composition: start.composition, wargear: next }, type);
+  const clicked: TypeState = { composition: start.composition, wargear: next };
+  // A limit the pick lowered anywhere in the unit takes its own excess off (task 21.93).
+  const settled =
+    unit.crucible === true
+      ? clicked
+      : trimExcess(
+          unit,
+          judgeFor(unit, start).before,
+          clicked,
+          isOverCap,
+          action === 'remove' ? undefined : `${type.members[0].id}|${optionId}`
+        ).state;
+  return normalizeTypeState(unit, settled, type);
 };
+
+/**
+ * What a one-model type's click takes something off for: a cap on picks, or on the models of a
+ * variant (a Reaver Champion's blaster counts against the squad's).
+ */
+const isOverCap = (f: Finding): boolean =>
+  f.kind === 'modelsOver' ||
+  f.kind === 'groupOver' ||
+  f.kind === 'optionOver' ||
+  f.kind === 'unitOptionOver' ||
+  f.kind === 'unitGearGroupOver' ||
+  f.kind === 'unitGearOptionOver';
 
 // ---------------------------------------------------------------------------
 // The view
@@ -953,6 +1064,28 @@ const effectsBetween = (
 };
 
 /**
+ * The hint of a header "-": the items it brings in, and what it takes from any model type or the
+ * unit gear, by the names the screen's line gives after the click (`removalNames`). So a leaving
+ * model's standard gear is said by neither.
+ */
+const removalEffects = (
+  unit: Unit,
+  items: ItemModel[],
+  before: number[],
+  state: TypeState,
+  removal: TypeRemoval,
+  typeId: string
+): ItemEffect[] => {
+  const from = asUnit(unit, state);
+  const to = asUnit(unit, removal.state);
+  const gained = effectsBetween(unit, items, before, removal.state).filter((e) => e.delta > 0);
+  const { withModel, takenOff } = removalNames(from, removal.left, to, typeId);
+  const names = onceEach(withModel.concat(takenOff));
+  const gone = copiesGone(names, from, to);
+  return gained.concat(names.map((name, i) => ({ key: itemKeyOf(name), name, delta: -gone[i] })));
+};
+
+/**
  * Whether a model of the type has no picked item: one of the base or another member no option or
  * label item moves a model into, beyond the picks stored on it.
  */
@@ -994,16 +1127,26 @@ const heldByOthers = (
     const next = takeOff(state, other);
     if (next !== state && addable(next)) return { takeOff: other.name };
   }
-  // One is not enough: take everything off that comes off, one at a time.
+  // One is not enough: take off what comes off, stopping at a cap so absurd imported counts can't hang.
   let s = state;
+  let steps = 0;
   for (const other of others) {
-    for (let next = takeOff(s, other); next !== s; next = takeOff(s, other)) {
+    for (
+      let next = takeOff(s, other);
+      next !== s && steps < HELD_BY_STEPS;
+      next = takeOff(s, other)
+    ) {
       s = next;
+      steps += 1;
       if (addable(s)) return {};
     }
+    if (steps >= HELD_BY_STEPS) return undefined;
   }
   return undefined;
 };
+
+/** Most removals `heldByOthers` tries when checking whether taking other items off frees a model. */
+const HELD_BY_STEPS = 200;
 
 const typeViewOf = (
   unit: Unit,
@@ -1076,7 +1219,8 @@ const typeViewOf = (
   let upBlock: SharedBreach | undefined;
   let downBlock: SharedBreach | undefined;
   const up = applyCount(unit, state, type, 1, items, (b) => (upBlock ??= b));
-  const down = applyCount(unit, state, type, -1, items, (b) => (downBlock ??= b));
+  const removal = countDown(unit, state, type, items, (b) => (downBlock ??= b));
+  const down = removal?.state ?? state;
   const view: TypeView = {
     id: type.id,
     name: type.name,
@@ -1087,7 +1231,8 @@ const typeViewOf = (
     canIncrease: up !== state,
     canDecrease: down !== state,
     increaseEffects: up === state ? [] : effectsBetween(unit, items, before, up),
-    decreaseEffects: down === state ? [] : effectsBetween(unit, items, before, down),
+    decreaseEffects:
+      removal === undefined ? [] : removalEffects(unit, items, before, state, removal, type.id),
     items: itemViews,
     ...(up === state && upBlock !== undefined ? { increaseBlockedBy: blockedReason(upBlock) } : {}),
     ...(down === state && downBlock !== undefined

@@ -29,7 +29,7 @@
  * - **A click clears what it closes** (task 21.24): where a click lowers a group or option cap of
  *   its ModelGroup, stored picks are taken off down to it (`trimToLoweredCaps`); an "add" or
  *   "select" never takes the option it was for. Not for a [Crucible] character
- *   (`dropImpossiblePicks` takes its picks off and names them).
+ *   (`dropImpossiblePicks` takes its picks off). The type layer names what went (`lostNames`).
  * - **Starting picks** (`startOptionIds`) are stored picks a new model is given, not defaults
  *   (`startingWargear`, `shiftStartPicks`).
  * - **Effective state** = derived defaults + stored picks, only for ModelGroups that currently
@@ -80,7 +80,7 @@ const optionsOf = (modelGroup: ModelGroup, group: WargearChoiceGroup): WargearOp
   modelGroup.availableOptions.filter((option) => option.groupId === group.id);
 
 /** Choice groups ordered topologically: top-level (`parentOptionId === undefined`) first, then children by depth. */
-const orderedGroups = (modelGroup: ModelGroup): WargearChoiceGroup[] => {
+export const orderedGroups = (modelGroup: ModelGroup): WargearChoiceGroup[] => {
   const groups = modelGroup.wargearGroups ?? [];
   if (!groups.some((g) => g.parentOptionId !== undefined)) return groups;
   const optToGroup = new Map<string, string>();
@@ -578,13 +578,28 @@ const leanDefaults = (
     lowered = false;
     defaultsPerModel(group, options).forEach((_, id) => {
       const stored = countAt(result, modelGroupId, id);
-      for (let n = 0; n < stored; n += 1) {
-        const lower = withCount(result, modelGroupId, id, n);
-        if (sameChoice(wanted, choiceCounts(group, options, models, lower, modelGroupId))) {
-          result = lower;
-          lowered = true;
-          break;
+      if (stored <= 0) return;
+      const matches = (n: number): boolean =>
+        sameChoice(
+          wanted,
+          choiceCounts(group, options, models, withCount(result, modelGroupId, id, n), modelGroupId)
+        );
+      let found: number | undefined;
+      if (matches(0)) {
+        found = 0;
+      } else if (matches(stored - 1)) {
+        let low = 0;
+        let high = stored - 1;
+        while (high - low > 1) {
+          const middle = Math.floor((low + high) / 2);
+          if (matches(middle)) high = middle;
+          else low = middle;
         }
+        found = high;
+      }
+      if (found !== undefined) {
+        result = withCount(result, modelGroupId, id, found);
+        lowered = true;
       }
     });
   }
@@ -760,17 +775,49 @@ const trimToLoweredCaps = (
     const was = cap(before);
     const overBefore =
       was === null ? 0 : Math.max(0, groupTotal(before.wargear, modelGroupId, options) - was);
-    // Each turn takes one stored copy off, so this ends.
+    // Each turn takes off at once the stored copies that change nothing, or as many as keep the
+    // cap and total moving together. Neither may go one copy at a time: an imported count has no
+    // bound.
     for (;;) {
       const effective = effectiveWargear(unit, composition, result);
       const now = cap(ctxOf(composition, effective));
       if (now === null || (was !== null && now >= was)) return;
-      if (groupTotal(effective, modelGroupId, options) - now <= overBefore) return;
+      const total = groupTotal(effective, modelGroupId, options);
+      const over = total - now - overBefore;
+      if (over <= 0) return;
       const last = [...options]
         .reverse()
         .find((o) => o.id !== kept && countAt(result, modelGroupId, o.id) > 0);
       if (last === undefined) return;
-      result = withCount(result, modelGroupId, last.id, countAt(result, modelGroupId, last.id) - 1);
+      const stored = countAt(result, modelGroupId, last.id);
+      /** Whether taking `n` copies off leaves the cap as it is and lowers the total by `fall`. */
+      const leaves = (n: number, fall: number): boolean => {
+        const next = withCount(result, modelGroupId, last.id, stored - n);
+        const nextEff = effectiveWargear(unit, composition, next);
+        return (
+          cap(ctxOf(composition, nextEff)) === now &&
+          groupTotal(nextEff, modelGroupId, options) === total - fall
+        );
+      };
+      /** The most copies up to `high` that `fits` holds for, where it holds for 1. */
+      const most = (high: number, fits: (n: number) => boolean): number => {
+        if (high <= 1 || fits(high)) return high;
+        let low = 1;
+        let upper = high;
+        while (upper - low > 1) {
+          const middle = Math.floor((low + upper) / 2);
+          if (fits(middle)) low = middle;
+          else upper = middle;
+        }
+        return low;
+      };
+      // Copies past what the group counts (a default pick of a group its defaults fill): each
+      // would come off alone in its own turn, the refilled total never falling.
+      const unchanged = (n: number): boolean => leaves(n, 0);
+      const take = unchanged(1)
+        ? most(stored, unchanged)
+        : most(Math.min(stored, over), (n) => leaves(n, n));
+      result = withCount(result, modelGroupId, last.id, stored - take);
     }
   });
   return result;

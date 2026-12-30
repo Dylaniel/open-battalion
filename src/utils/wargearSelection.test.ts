@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import type {
@@ -19,6 +20,7 @@ import {
   isFilledByDefaults,
   shiftStartPicks,
   startingWargear,
+  stripRedundantDefaults,
 } from './wargearSelection';
 import type { WargearCounts, WargearSheet } from './wargearSelection';
 import { buildRosterIndex, hydrateUnit, toStoredUnit } from './storedArmyHydration';
@@ -1229,5 +1231,165 @@ describe('copies of fixed gear (task 21.24)', () => {
       '2x Twin thing',
       'Single thing',
     ]);
+  });
+});
+
+describe('huge stored counts from imported files (task 21.93)', () => {
+  it('trimToLoweredCaps batches removals when a cap drops from null to 0', () => {
+    const unit: Unit = {
+      id: 'huge-trim',
+      name: 'Huge Trim',
+      faction: 'Test',
+      role: 'HQ',
+      basePoints: 10,
+      stats: STATS,
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        m: {
+          id: 'm',
+          name: 'Leader',
+          category: 'leader',
+          stats: STATS,
+          minQuantity: 1,
+          maxQuantity: 1,
+          equippedWargear: [],
+          wargearGroups: [
+            { id: 'main', name: 'Main', min: 1, max: 1, defaultOptionIds: ['a'] },
+            { id: 'extra', name: 'Extra', min: 0, max: 1, defaultOptionIds: [] },
+          ],
+          availableOptions: [
+            { id: 'a', name: 'A', description: 'A', groupId: 'main' },
+            { id: 'b', name: 'B', description: 'B', groupId: 'main' },
+            {
+              id: 'x',
+              name: 'X',
+              description: 'X',
+              groupId: 'extra',
+              limitModifiers: [
+                {
+                  field: 'max',
+                  op: 'set',
+                  value: 0,
+                  when: {
+                    count: { kind: 'option', refs: [{ modelGroupId: 'm', optionId: 'a' }] },
+                    op: 'equalTo',
+                    value: 0,
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      },
+    };
+    const huge = 1_000_000_000;
+    const picks = { m: { a: huge, x: huge } };
+    const next = changeWargear(unit, { m: 1 }, picks, 'm', 'b', 'select');
+    expect(next).toEqual({ m: { b: 1 } });
+  });
+
+  it('stripRedundantDefaults finishes quickly on a filled child group with huge parent counts', () => {
+    const unit: Unit = {
+      id: 'huge-lean',
+      name: 'Huge Lean',
+      faction: 'Test',
+      role: 'HQ',
+      basePoints: 10,
+      stats: STATS,
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        m: {
+          id: 'm',
+          name: 'Walker',
+          category: 'leader',
+          stats: STATS,
+          minQuantity: 1,
+          maxQuantity: 1,
+          equippedWargear: [],
+          wargearGroups: [
+            { id: 'outer', name: 'Outer', min: 1, max: 1, defaultOptionIds: ['p1'] },
+            {
+              id: 'inner',
+              name: 'Inner',
+              min: 2,
+              max: 2,
+              defaultOptionIds: ['d1', 'd2'],
+              parentOptionId: 'p2',
+            },
+          ],
+          availableOptions: [
+            { id: 'p1', name: 'P1', description: 'P1', groupId: 'outer' },
+            { id: 'p2', name: 'P2', description: 'P2', groupId: 'outer' },
+            { id: 'd1', name: 'D1', description: 'D1', groupId: 'inner' },
+            { id: 'd2', name: 'D2', description: 'D2', groupId: 'inner' },
+          ],
+        },
+      },
+    };
+    const huge = 1_000_000_000;
+    const next = stripRedundantDefaults(
+      unit,
+      { m: 1 },
+      { m: { p1: huge, p2: huge, d1: huge, d2: huge } }
+    );
+    expect(next).toEqual({ m: { p2: huge } });
+  });
+});
+
+describe('a lowered cap over a huge stored count (task 21.93)', () => {
+  /** Runs `run`, failing after two seconds: a test timeout cannot stop a loop that never yields. */
+  const inTime = <T>(run: () => T): T => runInNewContext('run()', { run }, { timeout: 2000 }) as T;
+  /** `held` default weapons fill a slot of each model; the great weapon leaves `cap` of them. */
+  const closing = (held: string[], cap: number): Unit =>
+    fixtureUnit({}, [], {
+      wargearGroups: [
+        {
+          id: 'g',
+          name: 'Weapon',
+          min: held.length,
+          max: held.length,
+          defaultOptionIds: held,
+          limitModifiers: [
+            {
+              field: 'max',
+              op: 'set',
+              value: cap,
+              when: {
+                count: { kind: 'option', refs: [{ modelGroupId: 'm', optionId: 'great' }] },
+                op: 'atLeast',
+                value: 1,
+              },
+            },
+          ],
+        },
+        { id: 'h', name: 'Great weapon', min: 0, max: 1, defaultOptionIds: [] },
+      ],
+      availableOptions: [
+        ...held.map((id) => ({ id, description: id, groupId: 'g' })),
+        { id: 'great', description: 'great', groupId: 'h' },
+      ],
+    });
+  const huge = 1_000_000_000;
+
+  it.each(['add', 'select'] as const)('takes a stored default off on "%s"', (action) => {
+    const unit = closing(['a'], 0);
+    const picks = { m: { a: huge } };
+    const next = inTime(() => changeWargear(unit, { m: 1 }, picks, 'm', 'great', action));
+    expect(next).toEqual({ m: { great: 1 } });
+  });
+
+  it.each([
+    { cap: 0, left: { great: 1 } },
+    { cap: 1, left: { a: 1, great: 1 } },
+  ])('takes two stored defaults down to a cap of $cap', ({ cap, left }) => {
+    const unit = closing(['a', 'b'], cap);
+    const picks = { m: { a: huge, b: huge } };
+    const next = inTime(() => changeWargear(unit, { m: 1 }, picks, 'm', 'great', 'select'));
+    expect(next).toEqual({ m: left });
+    expect(effectiveWargear(unit, { m: 1 }, next).m).toEqual(left);
   });
 });

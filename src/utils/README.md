@@ -32,7 +32,7 @@ Business logic lives here, not in components. Components render and call these f
 | `armyForm.ts` | Army form checks, `buildNewArmy`, `applyArmyEdit` (keeps the id and the edition), reading typed points (digits only, never rounded) |
 | `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, allied units (via optional `allyRules` from the edition definition, default `null`), and loaded or imported armies that break a Warlord or exclusion rule or are over a copies, [Crucible] or `armyMax` limit |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |
-| `invulnerableSave.ts` | How the invulnerable save is shown, built from the statline fields: the starred value, the lines under a statline, the picker's lines where models differ or only an extra statline has one, Battle Mode's cards, and which ability lines the number replaces |
+| `invulnerableSave.ts` | How the invulnerable save is shown, built from the statline fields: the starred value, the lines under a statline, the picker's lines where models differ or only an extra statline has one, Battle Mode's cards, and which ability lines the number replaces. Why: `designs/21.30-names-and-numbers-shown.md` |
 | `abilityDisplay.ts` | `abilityParts`: a rule's name and trimmed text, omitting text when absent or blank so views print `Name:` only when text exists and never invent filler |
 | `chapterRule.ts` | `shownAbilities`: the abilities to list for a unit in an army. A Space Marines datasheet can list both Oath of Moment and Templar Vows; only the chapter's one is shown, in place of the other where a datasheet lists just that. Every view that lists a unit's abilities goes through it, so it also leaves out the Transport and Orders lines whose number is shown and, in 10th, the invulnerable save line |
 | `unitNumbers.ts` | The line under the statlines, "Transport capacity" (of the current picks) and "Orders", and the ability lines it replaces |
@@ -47,13 +47,14 @@ The screen works by model type; the per-group modules underneath judge every lim
 | File | Owns |
 |---|---|
 | `wargearLimits.ts` | Effective limits from a datasheet's `limitModifiers` and the unit's state (`effectiveModelBounds`, `effectiveGroupBounds`, `effectiveOptionLimits`, `effectiveUnitGroupBounds`, `effectiveUnitOptionLimits`). The parser imports it too: keep its imports type-only, and run `repro-check.mjs` (`data-audit`) after changing what it computes, because the point tiers rest on it |
-| `wargearSelection.ts` | The per-group engine: stored picks, derived defaults (which give way to a lowered cap), starting picks (`startingWargear`), `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` (every click takes off the picks over a cap it lowered), warnings, and `dropImpossiblePicks` ([Crucible]: the same after any click, naming what went) |
-| `sharedLimits.ts` | Limits over several model groups or options together (`Unit.sharedLimits`): counts, breaches, warning text. Read by both engines. The header's way out of a dead end is `countByAnyModel` (`typeWargear.ts`; `sharedLimits.reach.test.ts`; its cost, `sharedLimits.cost.test.ts`), only for a type with header buttons |
+| `wargearSelection.ts` | The per-group engine: stored picks, derived defaults (which give way to a lowered cap), starting picks (`startingWargear`), `carrierCount` for bundle child groups (`parentOptionId`), `changeWargear` (every click takes off the picks over a cap it lowered), warnings, and `dropImpossiblePicks` ([Crucible] only: picks over a lowered cap, and every pick whose cap is 0) |
+| `sharedLimits.ts` | Limits over several model groups or options together (`Unit.sharedLimits`): counts, breaches, warning text. Read by both engines. The header "+"'s way out of a dead end is `countByAnyModel` (`typeWargear.ts`; `sharedLimits.reach.test.ts`; its cost, `sharedLimits.cost.test.ts`), only for a type with header buttons |
 | `unitGear.ts` | The unit-level gear and keyword choice engine (task 21.22): `effectiveUnitWargear`, `stripRedundantUnitDefaults`, `changeUnitWargear`, `buildUnitGearView`, `collectUnitGearFindings`, `formatUnitGearWarning`, `getUnitGearWarnings`. Never imports `unitUtils.ts` |
 | `modelTypes.ts` | Which model groups are one model type, its kind and its base member |
 | `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what breaks a limit (model, per-group wargear, and unit-level gear), a required model that is missing included |
-| `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` |
-| `unitTypeWargear.ts` | The same over an army unit, plus unit-level gear (`getUnitGearView`, `applyUnitGearChange`). The screen calls this one |
+| `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` ("-": `removeTypeModel`) |
+| `typeRemoval.ts` | What a click takes away: which model leaves on a "-", which picks come off with a lowered limit, and the names to show, the "-" hint's included (sweep: `typeRemoval.sweep.test.ts`) |
+| `unitTypeWargear.ts` | The same over an army unit, plus unit-level gear (`getUnitGearView`, `applyUnitGearChange`) and the line for what a click took away (`describeRemovedPicks`, `nextRemovedPicks`). The screen calls this one |
 | `typeWarnings.ts`, `typeLabels.ts`, `typeReasons.ts` | The screen's warnings, type names and disabled-button reasons |
 | `unitWargear.ts`, `unitWarnings.ts` | The older per-group screen modules. No screen calls them; tests check the type layer against them |
 
@@ -81,7 +82,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `armyFileName.ts` | Safe download file names |
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load, and whether the loaded units are current |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
-| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts`, `testSharedUnit.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; made-up units with shared limits; `testCrucibleUnit.ts`: a made-up [Crucible] character |
+| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testRemovalOracle.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; made-up units with shared limits; `testCrucibleUnit.ts`: a made-up [Crucible] character; independent model/name oracle for `typeRemoval.sweep.test.ts` |
 
 ## Data flow
 
@@ -135,4 +136,4 @@ The rules files hold the storage, import and points invariants. Also:
 - Test at the boundaries: minimum size, tier round-up, non-finite and negative points, unreadable stored text, oversize or hostile import.
 - Use `FakeStorage` (set `quota` or `failSet` to refuse writes), never the real `localStorage`.
 - For real units use `testRealData.ts`: `HAS_REAL_DATA` reads the tracked `src/data/public/` dataset (always present on a public clone); gate only tests that need `raw-data/` or verbatim prose on `HAS_PRIVATE_DATA`. Give a test over every unit its own timeout: 5 seconds is too short on a loaded machine.
-- `typeWargear.property.test.ts` walks every real unit and takes about 30 seconds.
+- `typeWargear.property.test.ts` and `typeRemoval.sweep.test.ts` walk every real unit and take about 30 seconds each. `SWEEP=full` adds states and checks every "-" (about 2 minutes); any `SWEEP` value prints the sweep's numbers.

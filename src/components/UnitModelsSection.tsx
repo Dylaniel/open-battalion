@@ -17,8 +17,6 @@ interface UnitModelsSectionProps {
   reasons: Record<string, HeaderReasons>;
   /** What is over a limit or still to choose (`getUnitTypeWarnings`). Never blocks anything. */
   warnings: string[];
-  /** The line naming the picks the last click took off (`describeRemovedPicks`), or `null`. */
-  notice: string | null;
   unitGearViews: UnitGearGroupView[];
   totalPoints: number;
   onItemChange: (typeId: string, itemKey: string, action: 'add' | 'remove') => void;
@@ -37,7 +35,6 @@ export default function UnitModelsSection({
   labels,
   reasons,
   warnings,
-  notice,
   unitGearViews,
   totalPoints,
   onItemChange,
@@ -50,11 +47,6 @@ export default function UnitModelsSection({
   return (
     <AccordionCard title="Models and Wargear" open={isOpen} onToggle={() => setIsOpen(!isOpen)}>
       <div className="space-y-4 text-sm text-of-ink dark:text-of-ink-dark">
-        {notice !== null && (
-          <p role="status" className="text-xs text-of-muted dark:text-of-muted-dark">
-            {notice}
-          </p>
-        )}
         {warnings.length > 0 && (
           <ul
             role="status"
