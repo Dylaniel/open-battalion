@@ -1802,6 +1802,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -1893,6 +1894,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -9971,6 +9973,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -10092,6 +10095,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -10819,6 +10823,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -10881,6 +10886,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -13774,6 +13780,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -13833,6 +13840,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -14010,6 +14018,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -14051,6 +14060,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -15048,6 +15058,7 @@
     "abilities": [
       "Invulnerable Save",
       "Aethersails",
+      "Transport",
       {
         "name": "Splinter Racks (Pain)",
         "phase": [
@@ -15131,7 +15142,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "transportCapacity": 11
   },
   {
     "id": "ravager",
@@ -18827,6 +18839,7 @@
           "Fight"
         ]
       },
+      "Transport",
       "Deadly Demise 1",
       "Firing Deck 6",
       "Battle Focus",
@@ -18870,7 +18883,8 @@
         },
         "points": 80
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "succubus",
@@ -19699,6 +19713,7 @@
       "Invulnerable Save",
       "Damaged: 1-6 Wounds Remaining",
       "Scything Charge",
+      "Transport",
       {
         "name": "Engine of Destruction (Pain)",
         "phase": [
@@ -19745,7 +19760,8 @@
         },
         "points": 230
       }
-    ]
+    ],
+    "transportCapacity": 16
   },
   {
     "id": "the-archivist-legends",
@@ -21248,6 +21264,7 @@
           "Fight"
         ]
       },
+      "Transport",
       "Rapid Deployment (Pain)",
       "Deadly Demise 1",
       "Firing Deck 6",
@@ -21325,7 +21342,8 @@
         },
         "points": 70
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "void-shield-generator-legends",
@@ -21777,6 +21795,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -21842,6 +21861,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -21892,6 +21912,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -21974,6 +21995,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

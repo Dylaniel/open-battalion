@@ -1133,6 +1133,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -1224,6 +1225,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -1361,6 +1363,47 @@
           "canis-rex": 1
         },
         "points": 415
+      }
+    ],
+    "extraProfiles": [
+      {
+        "name": "Sir Hekhtur",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "4+",
+          "wounds": 3,
+          "leadership": "5+",
+          "objectiveControl": 1
+        },
+        "weapons": [
+          {
+            "id": "close-combat-weapon",
+            "name": "Close combat weapon",
+            "type": "Melee",
+            "range": "Melee",
+            "attacks": 2,
+            "strength": 3,
+            "armourPenetration": 0,
+            "damage": 1,
+            "abilities": [],
+            "weaponSkill": 2
+          },
+          {
+            "id": "hekhturs-pistol",
+            "name": "Hekhtur's pistol",
+            "type": "Pistol",
+            "range": 12,
+            "attacks": 1,
+            "strength": 5,
+            "armourPenetration": -1,
+            "damage": 2,
+            "abilities": [
+              "Pistol"
+            ],
+            "ballisticSkill": 2
+          }
+        ]
       }
     ]
   },
@@ -2416,6 +2459,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -2537,6 +2581,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -2611,6 +2656,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -2673,6 +2719,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -6711,6 +6758,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -6770,6 +6818,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -6820,6 +6869,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -6861,6 +6911,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -10354,6 +10405,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -10419,6 +10471,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -10469,6 +10522,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -10551,6 +10605,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

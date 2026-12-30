@@ -85,6 +85,30 @@ export const fixtureUnit = (): Unit => ({
     },
   },
   pointTiers: [{ composition: { trooper: 5 }, points: 100 }],
+  transportCapacity: 7,
+  transportCountsUnits: true,
+  transportCapacityWith: { modelGroupId: 'trooper', optionId: 'gun-big-gun', capacity: 3 },
+  orders: 2,
+  extraProfiles: [
+    {
+      name: 'Test Pilot',
+      stats: stats(),
+      weapons: [
+        {
+          id: 'test-pistol',
+          name: 'Test pistol',
+          type: 'Pistol',
+          range: 12,
+          attacks: 1,
+          ballisticSkill: 3,
+          strength: 3,
+          armourPenetration: 0,
+          damage: 1,
+          abilities: [],
+        },
+      ],
+    },
+  ],
 });
 
 /** A small invented unit as the public prose-free data has it: rules are names, never text (tests only). */

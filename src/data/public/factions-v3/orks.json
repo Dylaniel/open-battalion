@@ -373,6 +373,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -464,6 +465,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -618,6 +620,7 @@
     ],
     "abilities": [
       "Ramshackle but Rugged",
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Invulnerable Save (6+)",
       "’Ard Case",
@@ -798,7 +801,13 @@
         },
         "points": 160
       }
-    ]
+    ],
+    "transportCapacity": 22,
+    "transportCapacityWith": {
+      "modelGroupId": "battlewagon",
+      "optionId": "big-gun-killkannon",
+      "capacity": 12
+    }
   },
   {
     "id": "beast-snagga-boyz",
@@ -4247,6 +4256,7 @@
     ],
     "abilities": [
       "Spiked Ram",
+      "Transport",
       "Invulnerable Save (6+)",
       "Damaged: 1-4 Wounds Remaining",
       "Deadly Demise D3",
@@ -4319,7 +4329,8 @@
         },
         "points": 90
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "biged-bossbunka",
@@ -4384,6 +4395,7 @@
     "abilities": [
       "Ramshackle Cover",
       "Shoutin’ Pole (Aura)",
+      "Transport",
       "Fortification",
       "Deadly Demise D3",
       "Firing Deck 11",
@@ -4446,7 +4458,8 @@
         },
         "points": 135
       }
-    ]
+    ],
+    "transportCapacity": 11
   },
   {
     "id": "blitza-bommer",
@@ -5993,6 +6006,7 @@
     ],
     "abilities": [
       "Aerial Deployment",
+      "Transport",
       "Invulnerable Save (6+)",
       "Big Bomms",
       "Waaagh!",
@@ -6140,7 +6154,8 @@
         },
         "points": 105
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "da-red-gobbo-legends",
@@ -6868,6 +6883,7 @@
     ],
     "abilities": [
       "Rolling Fortress",
+      "Transport",
       "Invulnerable Save (6+)",
       "Damaged: 1-7 Wounds Remaining",
       "Deadly Demise D6+2",
@@ -6999,7 +7015,8 @@
         },
         "points": 250
       }
-    ]
+    ],
+    "transportCapacity": 22
   },
   {
     "id": "deffkilla-wartrike",
@@ -7944,6 +7961,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -8065,6 +8083,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -8277,6 +8296,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -8339,6 +8359,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -8428,6 +8449,7 @@
       "Gargantuan",
       "Walking Bastion",
       "Damaged: 1-10 Wounds Remaining",
+      "Transport",
       "Firing Deck 20",
       "Deadly Demise 2D6",
       "Waaagh!"
@@ -8493,7 +8515,13 @@
         },
         "points": 440
       }
-    ]
+    ],
+    "transportCapacity": 20,
+    "transportCapacityWith": {
+      "modelGroupId": "gargantuan-squiggoth",
+      "optionId": "wargear-options-supa-kannon",
+      "capacity": 15
+    }
   },
   {
     "id": "ghazghkull-thraka",
@@ -8736,6 +8764,7 @@
     "abilities": [
       "Clankin’ Forward",
       "Big an’ Stompy",
+      "Transport",
       "Damaged: 1-7 Wounds Remaining",
       "Invulnerable Save (6+)",
       "Deadly Demise D6",
@@ -8786,7 +8815,8 @@
         },
         "points": 265
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "gretchin",
@@ -11411,6 +11441,7 @@
     ],
     "abilities": [
       "On Da Hunt",
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Deadly Demise D6",
       "Feel No Pain 6+",
@@ -11458,7 +11489,8 @@
         },
         "points": 135
       }
-    ]
+    ],
+    "transportCapacity": 21
   },
   {
     "id": "kannonwagon-legends",
@@ -11536,6 +11568,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Invulnerable Save (6+)",
       "Damaged: 1-5 Wounds Remaining",
       "Deadly Demise D6",
@@ -11594,7 +11627,8 @@
         },
         "points": 115
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "kaptin-badrukk-legends",
@@ -11823,6 +11857,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Invulnerable Save (6+)",
       "Damaged: 1-7 Wounds Remaining",
       "Firing Deck 12",
@@ -11895,7 +11930,8 @@
         },
         "points": 230
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "kill-rig",
@@ -12004,6 +12040,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       {
         "name": "Spirit of Gork (Psychic)",
@@ -12058,7 +12095,8 @@
         },
         "points": 155
       }
-    ]
+    ],
+    "transportCapacity": 11
   },
   {
     "id": "kill-tank-legends",
@@ -12149,6 +12187,7 @@
     "abilities": [
       "Wall of Dakka",
       "Damaged: 1-8 Wounds Remaining",
+      "Transport",
       "Deadly Demise D6+2",
       "Waaagh!"
     ],
@@ -12224,7 +12263,8 @@
         },
         "points": 295
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "killa-kans",
@@ -13551,6 +13591,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -13610,6 +13651,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -15218,6 +15260,7 @@
     "abilities": [
       "Clankin’ Forward",
       "Big an’ Shooty",
+      "Transport",
       "Damaged: 1-7 Wounds Remaining",
       "Invulnerable Save (5+)",
       "Deadly Demise D6",
@@ -15268,7 +15311,8 @@
         },
         "points": 280
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "mozrog-skragbad",
@@ -17324,6 +17368,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -17365,6 +17410,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -18355,6 +18401,7 @@
     "abilities": [
       "Trample",
       "Damaged: 1-6 Wounds Remaining",
+      "Transport",
       "Deadly Demise D6",
       "Firing Deck 10",
       "Waaagh!"
@@ -18409,7 +18456,13 @@
         },
         "points": 150
       }
-    ]
+    ],
+    "transportCapacity": 10,
+    "transportCapacityWith": {
+      "modelGroupId": "squiggoth-legends",
+      "optionId": "kannon",
+      "capacity": 6
+    }
   },
   {
     "id": "squighog-boyz",
@@ -18812,6 +18865,7 @@
       "Damaged: 1-10 Wounds Remaining",
       "Waaagh! Effigy (Aura)",
       "Stompin’ Forward",
+      "Transport",
       "Invulnerable Save (6+)",
       "Deadly Demise 2D6",
       "Waaagh!"
@@ -18864,7 +18918,8 @@
         },
         "points": 800
       }
-    ]
+    ],
+    "transportCapacity": 22
   },
   {
     "id": "stormboyz",
@@ -19435,6 +19490,7 @@
           "Command"
         ]
       },
+      "Transport",
       "Invulnerable Save (6+)",
       "Deadly Demise D3",
       "Firing Deck 12",
@@ -19492,7 +19548,8 @@
         },
         "points": 70
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "ufthak-blackhawk-legends",
@@ -20092,6 +20149,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -20157,6 +20215,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -20207,6 +20266,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -20289,6 +20349,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

@@ -727,6 +727,7 @@
           "Command"
         ]
       },
+      "Transport",
       "Daughters of the Abyss",
       "Deadly Demise D3",
       "Firing Deck 2"
@@ -783,7 +784,8 @@
         },
         "points": 75
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "aquilon-custodians",
@@ -1223,6 +1225,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -1314,6 +1317,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -2252,6 +2256,7 @@
         ]
       },
       "Damaged: 1-5 wounds remaining",
+      "Transport",
       "Invulnerable Save",
       "Martial Ka'tah",
       "Deadly Demise D6"
@@ -2293,7 +2298,8 @@
         },
         "points": 200
       }
-    ]
+    ],
+    "transportCapacity": 8
   },
   {
     "id": "custodian-guard",
@@ -2915,6 +2921,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -3036,6 +3043,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -3110,6 +3118,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -3172,6 +3181,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -4671,6 +4681,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -4730,6 +4741,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -5073,6 +5085,7 @@
     "abilities": [
       "Damaged: 1-7 wounds remaining",
       "Assault Dropship",
+      "Transport",
       "Invulnerable Save",
       "Martial Ka'tah",
       "Deadly Demise D6",
@@ -5122,7 +5135,8 @@
         },
         "points": 690
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "pallas-grav-attack",
@@ -5264,6 +5278,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -5305,6 +5320,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -8365,6 +8381,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 Wounds remaining",
+      "Transport",
       "Martial Ka'tah",
       "Deadly Demise D6"
     ],
@@ -8439,7 +8456,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "vengeance-weapon-battery-legends",
@@ -8945,6 +8963,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -9010,6 +9029,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -9060,6 +9080,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -9142,6 +9163,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

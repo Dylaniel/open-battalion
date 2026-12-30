@@ -253,6 +253,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -344,6 +345,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -1467,6 +1469,7 @@
     ],
     "abilities": [
       "Assault Ramp",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Deadly Demise D6",
       "Thrill Seekers"
@@ -1553,7 +1556,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 14
   },
   {
     "id": "chaos-rhino",
@@ -1630,6 +1634,7 @@
     ],
     "abilities": [
       "Assault Vehicle",
+      "Transport",
       "Deadly Demise D3",
       "Thrill Seekers",
       "Firing Deck 2"
@@ -1711,7 +1716,8 @@
         },
         "points": 80
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "chaos-spawn",
@@ -5451,6 +5457,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -5572,6 +5579,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -6753,6 +6761,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -6815,6 +6824,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -8967,6 +8977,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -9026,6 +9037,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -9436,6 +9448,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -9477,6 +9490,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -11690,6 +11704,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -11755,6 +11770,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -11805,6 +11821,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -11887,6 +11904,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

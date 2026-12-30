@@ -37,6 +37,7 @@ import { EXCLUDED_MODEL_ENTRIES } from './excludedModels';
 import { categoryAdds, hiddenState } from './hidden';
 import type { Forces, HiddenResult, PathStep } from './hidden';
 import { UNIT_PROFILE, characteristics } from './modelEntries';
+import { BOX_ABILITY_PROFILES } from './unitNumbers';
 
 export const ABILITY_PROFILE = 'Abilities';
 
@@ -58,7 +59,10 @@ export const CHOICE_ABILITY_PROFILES: readonly string[] = [
   'Wrathful Presence',
 ];
 
-const ABILITY_PROFILES: readonly string[] = [ABILITY_PROFILE, ...CHOICE_ABILITY_PROFILES];
+/** Beside one of these, a rule link only explains its text. */
+const EXPLAINING_PROFILES: readonly string[] = [ABILITY_PROFILE, ...CHOICE_ABILITY_PROFILES];
+/** What is read as an ability, the Transport and Orders boxes among them (`unitNumbers.ts`). */
+const ABILITY_PROFILES: readonly string[] = [...EXPLAINING_PROFILES, ...BOX_ABILITY_PROFILES];
 
 /** What the parser reads; every other type met on a datasheet goes into the run report. */
 const READ_PROFILES: ReadonlySet<string> = new Set([...ABILITY_PROFILES, UNIT_PROFILE, RANGED_PROFILE, MELEE_PROFILE, CTAN_POWERS_PROFILE]);
@@ -75,7 +79,7 @@ const abilityText = (profile: XmlNode): string | undefined => {
 /** The listed types no datasheet held. */
 export const unusedAbilityProfiles = (
   met: ReadonlyMap<string, unknown>,
-  listed: readonly string[] = CHOICE_ABILITY_PROFILES
+  listed: readonly string[] = [...CHOICE_ABILITY_PROFILES, ...BOX_ABILITY_PROFILES]
 ): string[] => listed.filter((type) => !met.has(type));
 
 /** The profile types met that the parser does not read, sorted, with the number of units each. */
@@ -555,7 +559,7 @@ const walkDatasheet = (
     if (type === undefined) return;
     profileTypes.add(type);
     // A choice profile with no single text cannot be read, so it is reported like an unread type.
-    if (CHOICE_ABILITY_PROFILES.indexOf(type) !== -1 && abilityText(profile) === undefined) {
+    if (type !== ABILITY_PROFILE && ABILITY_PROFILES.indexOf(type) !== -1 && abilityText(profile) === undefined) {
       profileTypes.add(type + ' (not one characteristic)');
     }
   };
@@ -608,9 +612,11 @@ const walkDatasheet = (
     if (listed) diagnostics.listedHiddenProfiles.add(id);
     // A listed profile is judged without its `hidden` attribute; its modifiers still apply.
     const judged = judge(listed ? { ...profile, '@_hidden': 'false' } : profile, frame);
+    // BSData names a box's profile after the unit: the ability is named after the box.
+    const type = attr(profile, 'typeName') ?? '';
     add(
       found,
-      attr(profile, 'name'),
+      BOX_ABILITY_PROFILES.includes(type) ? type : attr(profile, 'name'),
       abilityText(profile),
       judged,
       { infoGroup, inlineRule: false, ruleLink: false },
@@ -698,7 +704,7 @@ const walkDatasheet = (
       if (stack.has(group)) return;
       stack.add(group);
       const inner = judge(group, link === undefined ? frame : judge(link, frame));
-      read(group, inner, true, hasProfile(index, [group], ABILITY_PROFILES), wargear);
+      read(group, inner, true, hasProfile(index, [group], EXPLAINING_PROFILES), wargear);
       stack.delete(group);
     });
 
@@ -751,7 +757,7 @@ const walkDatasheet = (
     const wargear =
       modelBearing || hasProfile(index, holders, [...ABILITY_PROFILES, RANGED_PROFILE, MELEE_PROFILE, CTAN_POWERS_PROFILE]) ? '' : names[0];
     // Beside a wargear entry's own Abilities profile, its rules only explain that text.
-    const explained = !modelBearing && hasProfile(index, holders, ABILITY_PROFILES);
+    const explained = !modelBearing && hasProfile(index, holders, EXPLAINING_PROFILES);
     const frameOf = (i: number): Frame => (isSheet && i > 0 ? { ...frame, rootLink: true } : frame);
     holders.forEach((holder, i) => read(holder, frameOf(i), false, explained, wargear));
     holders.forEach((holder, i) => {

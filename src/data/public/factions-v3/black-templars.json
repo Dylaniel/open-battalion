@@ -9130,7 +9130,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "transportCapacity": 7
   },
   {
     "id": "land-raider-crusader",
@@ -9347,7 +9348,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 16
   },
   {
     "id": "marshal",
@@ -10559,7 +10561,8 @@
         },
         "points": 180
       }
-    ]
+    ],
+    "transportCapacity": 14
   },
   {
     "id": "repulsor-executioner",
@@ -10875,7 +10878,8 @@
         },
         "points": 235
       }
-    ]
+    ],
+    "transportCapacity": 7
   },
   {
     "id": "sternguard-veteran-squad",

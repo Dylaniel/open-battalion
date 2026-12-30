@@ -631,3 +631,31 @@ describe('rule links that only explain another ability', () => {
     expect(surveyAbilities(index, other, context, newDiagnostics()).abilities.map((a) => a.name)).toEqual(['Ward', 'Guard']);
   });
 });
+
+describe('the Transport and Orders boxes', () => {
+  const box = (typeName: string, name: string, text: string): XmlNode => ({
+    ...entry('b-' + typeName, name),
+    '@_typeName': typeName,
+    characteristics: { characteristic: [{ '@_name': 'Capacity', '#text': text }] },
+  });
+
+  it('reads a box profile as an ability named after the box, not after the unit', () => {
+    const walker = sheet({
+      profiles: [box('Transport', 'Test Walker', 'Carries widgets.'), box('Orders', 'Test Walker', 'Gives cogs.')],
+    });
+    expect(survey(walker).abilities).toEqual([
+      { name: 'Transport', description: 'Carries widgets.' },
+      { name: 'Orders', description: 'Gives cogs.' },
+    ]);
+  });
+
+  it('keeps a rule link beside a box, which the box does not explain', () => {
+    const walker = sheet({
+      entries: [upgrade('rack', { profiles: [box('Transport', 'Rack', 'Carries widgets.')] })],
+      infoGroups: [
+        entry('group', 'Group', { profiles: [box('Orders', 'Test Walker', 'Gives cogs.')], rules: [rule('Hardy')] }),
+      ],
+    });
+    expect(names(walker)).toContain('Hardy');
+  });
+});

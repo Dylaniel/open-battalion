@@ -10,6 +10,7 @@ import type { Army, ArmyEdition, Unit } from '../types/army';
 import { abilityParts } from './abilityDisplay';
 import { getChapterOverlay } from './chapterRoster';
 import { getStoredRosterName } from './subFactions';
+import { withoutNumberedAbilities } from './unitNumbers';
 
 const OATH = 'Oath of Moment';
 const VOWS = 'Templar Vows';
@@ -26,12 +27,15 @@ const isSpaceMarines = (roster: string, edition: ArmyEdition): boolean =>
  * unit's own roster. A datasheet with both rules shows the chapter's. One with only the other
  * rule shows the chapter's in its place, another chapter's own datasheet included (one left in
  * the army after it changed chapter). A datasheet with neither rule gets neither.
+ *
+ * In every army and edition, a Transport or Orders line whose number is shown is left out
+ * (`unitNumbers.ts`).
  */
 export const shownAbilities = (
-  unit: Pick<Unit, 'abilities' | 'roster' | 'faction'>,
+  unit: Pick<Unit, 'abilities' | 'roster' | 'faction' | 'transportCapacity' | 'orders'>,
   army: Pick<Army, 'faction' | 'subFaction' | 'edition'>
 ): Unit['abilities'] => {
-  const abilities: Unit['abilities'] = unit.abilities ?? [];
+  const abilities: Unit['abilities'] = withoutNumberedAbilities(unit.abilities ?? [], unit);
   if (army.edition !== '10th') return abilities;
   const unitRoster: string = unit.roster ?? unit.faction;
   if (!isSpaceMarines(unitRoster, army.edition)) return abilities;

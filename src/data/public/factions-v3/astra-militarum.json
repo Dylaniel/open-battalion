@@ -75,6 +75,7 @@
     ],
     "abilities": [
       "Been There, Seen it, Killed it",
+      "Orders",
       "Leader",
       "Cold Steel and Courage",
       "Invulnerable Save (4+)",
@@ -118,7 +119,8 @@
         },
         "points": 55
       }
-    ]
+    ],
+    "orders": 2
   },
   {
     "id": "aegis-defence-line",
@@ -435,6 +437,7 @@
     ],
     "abilities": [
       "Aerial Deployment",
+      "Transport",
       "Damaged: 1-4 Wounds Remaining",
       "Deadly Demise D3",
       "Hover"
@@ -519,7 +522,8 @@
         },
         "points": 120
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "arkurian-stormhammer-legends",
@@ -1812,6 +1816,7 @@
     ],
     "abilities": [
       "Aerial Deployment",
+      "Transport",
       "Deadly Demise 1",
       "Hover"
     ],
@@ -1848,7 +1853,8 @@
         },
         "points": 95
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "atlas-recovery-vehicle-legends",
@@ -4071,7 +4077,8 @@
         },
         "points": 420
       }
-    ]
+    ],
+    "transportCapacity": 26
   },
   {
     "id": "banesword",
@@ -4687,6 +4694,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -4778,6 +4786,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -5360,6 +5369,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Senior Officer",
       "Get Back in the Fight",
       "Invulnerable Save (5+)",
@@ -5502,7 +5512,8 @@
         },
         "points": 55
       }
-    ]
+    ],
+    "orders": 2
   },
   {
     "id": "cadian-command-squad",
@@ -5724,6 +5735,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Cadia Stands!",
       "Leader",
       "Regimental Standard",
@@ -6200,7 +6212,8 @@
         },
         "points": 65
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "cadian-heavy-weapons-squad",
@@ -9312,6 +9325,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Leader",
       "Gung-ho Command",
       "Master Vox",
@@ -9752,7 +9766,8 @@
         },
         "points": 65
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "catachan-heavy-weapons-squad",
@@ -11037,6 +11052,7 @@
     ],
     "abilities": [
       "Blistering Advance",
+      "Transport",
       "Deadly Demise 1"
     ],
     "modelGroups": {
@@ -11094,7 +11110,8 @@
         },
         "points": 40
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "centaur-rsv",
@@ -11141,6 +11158,7 @@
     ],
     "abilities": [
       "Rapid Strike Vehicle",
+      "Transport",
       "Firing Deck 12",
       "Deadly Demise D3"
     ],
@@ -11179,7 +11197,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "chimera",
@@ -11313,6 +11332,7 @@
           "Command"
         ]
       },
+      "Transport",
       "Deadly Demise D3",
       "Firing Deck 2"
     ],
@@ -11469,7 +11489,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "colossus-legends",
@@ -11909,6 +11930,7 @@
     "abilities": [
       "Summary Execution",
       "Political Overwatch",
+      "Orders",
       "Invulnerable Save (5+)",
       "Leader",
       "Voice Of Command"
@@ -12011,7 +12033,8 @@
         },
         "points": 30
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "commissar-graves",
@@ -12100,6 +12123,7 @@
     ],
     "abilities": [
       "Brutal Disciplinarian",
+      "Orders",
       {
         "name": "Mechanised Spearhead",
         "phase": [
@@ -12155,7 +12179,8 @@
         },
         "points": 110
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "commissar-graves-on-foot",
@@ -12202,6 +12227,7 @@
     ],
     "abilities": [
       "Brutal Disciplinarian",
+      "Orders",
       "Leader",
       "Icon of Discipline",
       "Using Commissar Graves",
@@ -12243,7 +12269,8 @@
         },
         "points": 65
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "commissar-yarrick",
@@ -12330,6 +12357,7 @@
     ],
     "abilities": [
       "Will of Iron",
+      "Orders",
       "Leader",
       "Inspiring Hero (Aura)",
       "Hero of Hades Hive",
@@ -12379,7 +12407,8 @@
         },
         "points": 150
       }
-    ]
+    ],
+    "orders": 2
   },
   {
     "id": "crassus-legends",
@@ -12459,6 +12488,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Damaged: 1-6 Wounds Remaining",
       "Deadly Demise D6"
     ],
@@ -12528,7 +12558,8 @@
         },
         "points": 180
       }
-    ]
+    ],
+    "transportCapacity": 35
   },
   {
     "id": "cyclops-demolition-vehicle",
@@ -15684,6 +15715,7 @@
     "abilities": [
       "Summary Execution",
       "Political Overwatch",
+      "Orders",
       "Invulnerable Save (5+)",
       "Leader",
       "Voice Of Command"
@@ -15725,7 +15757,8 @@
         },
         "points": 35
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "death-riders",
@@ -16798,6 +16831,7 @@
     ],
     "abilities": [
       "Close-range Titan Killer",
+      "Transport",
       "Damaged: 1-8 Wounds Remaining",
       "Firing Deck 6",
       "Deadly Demise D6+2"
@@ -16904,7 +16938,8 @@
         },
         "points": 415
       }
-    ]
+    ],
+    "transportCapacity": 26
   },
   {
     "id": "earthshaker-carriage-battery-legends",
@@ -17645,6 +17680,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -17766,6 +17802,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -17840,6 +17877,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -17902,6 +17940,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -18209,6 +18248,7 @@
     "abilities": [
       "Get Back in the Fight",
       "Leader",
+      "Orders",
       "Voice Of Command",
       "Crucible"
     ],
@@ -18696,7 +18736,8 @@
         "points": 55
       }
     ],
-    "crucible": true
+    "crucible": true,
+    "orders": 2
   },
   {
     "id": "gaunts-ghosts",
@@ -18841,6 +18882,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Covert Stealth Team",
       "Tanith Camo-cloaks",
       "Invulnerable Save 5+",
@@ -19020,7 +19062,8 @@
         },
         "points": 100
       }
-    ]
+    ],
+    "orders": 2
   },
   {
     "id": "gorgon-heavy-transport-legends",
@@ -19320,6 +19363,7 @@
     ],
     "abilities": [
       "Invulnerable Save",
+      "Transport",
       {
         "name": "Mount Up!",
         "phase": [
@@ -19442,7 +19486,8 @@
         },
         "points": 275
       }
-    ]
+    ],
+    "transportCapacity": 30
   },
   {
     "id": "griffon-mortar-carrier-legends",
@@ -20100,6 +20145,7 @@
       "Lesk’s Heroes",
       "Heroic Example",
       "Invulnerable Save 5+",
+      "Orders",
       "Leader",
       "Regimental Banner",
       "Voice Of Command"
@@ -20247,7 +20293,8 @@
         },
         "points": 80
       }
-    ]
+    ],
+    "orders": 2
   },
   {
     "id": "hellhammer",
@@ -22782,6 +22829,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Grim Determination",
       "Leader",
       "Alchemyk Counteragents",
@@ -23215,7 +23263,8 @@
         },
         "points": 65
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "krieg-heavy-weapons-squad",
@@ -24228,6 +24277,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Death Befitting An Officer",
       "Vox-net",
       "Damaged: 1-4 Wounds Remaining",
@@ -24516,7 +24566,8 @@
         },
         "points": 235
       }
-    ]
+    ],
+    "orders": 2
   },
   {
     "id": "leman-russ-demolisher",
@@ -26680,6 +26731,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Tough to Kill",
       "Leader",
       "Invulnerable Save (4+)",
@@ -26724,7 +26776,8 @@
         },
         "points": 100
       }
-    ]
+    ],
+    "orders": 3
   },
   {
     "id": "lord-solar-leontus",
@@ -26784,6 +26837,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       {
         "name": "The Lord Solar",
         "phase": [
@@ -26833,7 +26887,8 @@
         },
         "points": 130
       }
-    ]
+    ],
+    "orders": 3
   },
   {
     "id": "macharius-legends",
@@ -28646,6 +28701,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -28705,6 +28761,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -31038,6 +31095,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Leader",
       "Tempestor Prime",
       "Regimental Standard",
@@ -31342,7 +31400,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "ministorum-priest",
@@ -32855,6 +32914,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -32896,6 +32956,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -35567,6 +35628,7 @@
     "abilities": [
       "Called Shots",
       "Vox-net",
+      "Orders",
       "Damaged: 1-6 Wounds Remaining",
       "Deadly Demise D6",
       "Voice Of Command"
@@ -35723,7 +35785,8 @@
         },
         "points": 290
       }
-    ]
+    ],
+    "orders": 2
   },
   {
     "id": "sabre-weapons-battery-legends",
@@ -37012,6 +37075,7 @@
     "abilities": [
       "Mobile Firebase",
       "Leader",
+      "Orders",
       "Voice Of Command",
       "Deadly Demise 1",
       "Crucible",
@@ -37589,7 +37653,8 @@
         "points": 75
       }
     ],
-    "crucible": true
+    "crucible": true,
+    "orders": 1
   },
   {
     "id": "sentinel-powerlifter-legends",
@@ -37704,6 +37769,7 @@
     ],
     "abilities": [
       "Harker’s Hellraisers",
+      "Orders",
       "Leader",
       "Payback Time",
       "Feel No Pain 6+",
@@ -37745,7 +37811,8 @@
         },
         "points": 40
       }
-    ]
+    ],
+    "orders": 1
   },
   {
     "id": "shadowsword",
@@ -38480,6 +38547,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Mobile Command Vehicle",
         "phase": [
@@ -38598,7 +38666,8 @@
         },
         "points": 90
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "stormblade-legends",
@@ -39356,6 +39425,7 @@
           "Movement"
         ]
       },
+      "Transport",
       "Damaged: 1-8 Wounds Remaining",
       "Firing Deck 12",
       "Deadly Demise D6+2"
@@ -39465,7 +39535,8 @@
         },
         "points": 430
       }
-    ]
+    ],
+    "transportCapacity": 40
   },
   {
     "id": "stormsword",
@@ -40547,6 +40618,7 @@
     ],
     "abilities": [
       "Rapid Deployment",
+      "Transport",
       "Deadly Demise D3"
     ],
     "modelGroups": {
@@ -40601,7 +40673,8 @@
         },
         "points": 75
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "taurox-prime",
@@ -40740,6 +40813,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Deadly Demise D3"
     ],
     "modelGroups": {
@@ -40868,7 +40942,8 @@
         },
         "points": 90
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "tech-priest-enginseer",
@@ -42727,6 +42802,7 @@
       }
     ],
     "abilities": [
+      "Orders",
       "Lord Castellan",
       "Tactical Genius",
       "Leader",
@@ -42768,7 +42844,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "orders": 3
   },
   {
     "id": "valdor-legends",
@@ -43333,6 +43410,7 @@
         ]
       },
       "Damaged: 1-5 Wounds Remaining",
+      "Transport",
       "Hover",
       "Deadly Demise D6"
     ],
@@ -43450,7 +43528,8 @@
         },
         "points": 190
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "valkyrie-sky-talon-legends",
@@ -43524,6 +43603,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Fire Support",
         "phase": [
@@ -43604,7 +43684,8 @@
         },
         "points": 185
       }
-    ]
+    ],
+    "transportCapacity": 1
   },
   {
     "id": "vendetta-gunship-legends",
@@ -44019,6 +44100,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -44084,6 +44166,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -44419,6 +44502,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -44501,6 +44585,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {
