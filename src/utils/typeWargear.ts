@@ -711,18 +711,30 @@ const countDown = (
   // A "-" never leaves a required choice newly unpicked: the leaving model takes its own.
   const passesDown = (member: ModelGroup, after: Finding[]): boolean =>
     countPasses(judge, member, after) && !introducesUnpicked(judge.before, after);
+  // Models no limit tells apart (`LeavingModel.kind`) are judged once, and refused once a pass.
+  const judged = new Map<string, Finding[]>();
   for (const allowMissing of [false, true]) {
-    for (const { member, state: without } of leaving) {
-      const next = normalizeTypeState(unit, without, type);
-      if (passesDown(member, countFindings(unit, next, allowMissing, -1))) {
+    const refused = new Set<string>();
+    for (const { member, state: without, kind } of leaving) {
+      if (refused.has(kind)) continue;
+      let next: TypeState | undefined;
+      let found = judged.get(kind);
+      if (found === undefined) {
+        next = normalizeTypeState(unit, without(), type);
+        found = collectFindings(unit, next.composition, next.wargear, undefined, next.unitWargear);
+        judged.set(kind, found);
+      }
+      if (passesDown(member, allowedFindings(unit, found, allowMissing, -1))) {
+        next ??= normalizeTypeState(unit, without(), type);
         return { state: next, left: next };
       }
+      refused.add(kind);
     }
   }
   /** The fewest picks, strict first and then with something missing. */
   const best: ((TypeRemoval & { taken: number }) | undefined)[] = [undefined, undefined];
   for (const { member, state: without } of leaving.slice(0, TRIM_MODELS)) {
-    const left = normalizeTypeState(unit, without, type);
+    const left = normalizeTypeState(unit, without(), type);
     const trimmed = trimExcess(unit, judge.before, left);
     if (trimmed.taken === 0) continue;
     const next = normalizeTypeState(unit, trimmed.state, type);
@@ -737,8 +749,10 @@ const countDown = (
   }
   const found = best[0] ?? best[1];
   if (found === undefined && leaving.length > 0) {
-    const { state: without } = leaving[0];
-    const breach = grownSharedBreach(judge.before, countFindings(unit, without, true, -1));
+    const breach = grownSharedBreach(
+      judge.before,
+      countFindings(unit, leaving[0].state(), true, -1)
+    );
     if (breach !== undefined) onBlocked?.(breach);
   }
   return found === undefined ? undefined : { state: found.state, left: found.left };
@@ -758,6 +772,16 @@ const countFindings = (
   delta: 1 | -1
 ): Finding[] => {
   const found = collectFindings(unit, s.composition, s.wargear, undefined, s.unitWargear);
+  return allowedFindings(unit, found, allowMissing, delta);
+};
+
+/** Those of a result's findings a header click is judged on, by pass (`countFindings`). */
+const allowedFindings = (
+  unit: Unit,
+  found: Finding[],
+  allowMissing: boolean,
+  delta: 1 | -1
+): Finding[] => {
   if (!allowMissing) return found;
   if (delta > 0) return found.filter((f) => !isMissing(f));
   return found.filter((f) => {

@@ -9,6 +9,11 @@
  *   order, last first. A weapon every model carries (`fixed`) tells nothing apart. The caller
  *   takes the first that breaks no limit, so a limited weapon's model leaves only when the
  *   others would.
+ *   There can be thousands of loadouts, and a click and a redraw each look at all of them, so:
+ *   where no group has a default, the copies that go are counted from the picks that go; a state
+ *   is built only when asked for; and loadouts no limit can tell apart (`alikeOptions`,
+ *   `LeavingModel.kind`) are judged once, as `trimExcess` tries one of alike picks. Held by
+ *   `typeRemoval.cost.test.ts`.
  * - **What else has to come off** (`trimExcess`): picks (a model's or a unit-level one; where a
  *   variant member is over, one of its models goes back to the base), only what brings down the
  *   excess the click made, last in data order first. An excess the state already had stays.
@@ -83,6 +88,61 @@ const standardKeys = (unit: Unit, type: ModelType, items: ItemModel[]): Set<stri
       .map((item) => item.key)
   );
 };
+
+/** The fields an option may have and still be like any other: none of them is read by a limit. */
+const PLAIN_FIELDS = ['id', 'description', 'name', 'groupId', 'exclusiveWith'];
+
+/** Every text the unit's limits, groups and models hold, but the options' own ids. */
+const namedByRules = (unit: Unit): Set<string> => {
+  const named = new Set<string>();
+  const walk = (value: unknown, isOption: boolean): void => {
+    if (typeof value === 'string') named.add(value);
+    if (typeof value !== 'object' || value === null) return;
+    Object.entries(value).forEach(([key, inner]) => {
+      if (isOption && key === 'id') return;
+      if (key === 'availableOptions') (inner as unknown[]).forEach((o) => walk(o, true));
+      else walk(inner, false);
+    });
+  };
+  walk(
+    [unit.modelGroups, unit.sharedLimits, unit.unitWargearGroups, unit.unitWargearOptions],
+    false
+  );
+  return named;
+};
+
+/**
+ * The options no limit can tell apart, per member: option id to its choice group. Such an option
+ * has no limit of its own, no rule or group names it, and its group has no default, so only the
+ * group's total of picks is ever read.
+ */
+const alikeOptions = (unit: Unit): Map<string, Map<string, string>> => {
+  const known = alikeByUnit.get(unit);
+  if (known !== undefined) return known;
+  const named = namedByRules(unit);
+  const result = new Map(
+    Object.values(unit.modelGroups ?? {}).map((member) => {
+      const groups = new Set(
+        (member.wargearGroups ?? []).filter((g) => g.defaultOptionIds.length === 0).map((g) => g.id)
+      );
+      const ids = member.availableOptions.map((o) => o.id);
+      const alike = new Map<string, string>();
+      member.availableOptions.forEach((o) => {
+        const { groupId } = o;
+        if (groupId === undefined || !groups.has(groupId) || named.has(o.id)) return;
+        if (ids.indexOf(o.id) !== ids.lastIndexOf(o.id) || (o.exclusiveWith?.length ?? 0) > 0)
+          return;
+        if (Object.keys(o).every((key) => PLAIN_FIELDS.includes(key))) alike.set(o.id, groupId);
+      });
+      return [member.id, alike] as const;
+    })
+  );
+  alikeByUnit.set(unit, result);
+  return result;
+};
+
+/** `alikeOptions` per unit object: it reads the datasheet only, and one click asks often. */
+const alikeByUnit = new WeakMap<Unit, Map<string, Map<string, string>>>();
 
 /** One way a model of a member can be armed: the picks that are its own, and every option it holds. */
 interface Holding {
@@ -170,8 +230,38 @@ const compareModels = (a: Weight[], b: Weight[]): number => {
 /** A model that could leave on a "-": its member, and the state without it. */
 export interface LeavingModel {
   member: ModelGroup;
-  state: TypeState;
+  state: () => TypeState;
+  /** The same for the models whose leaving no limit can tell apart (`alikeOptions`). */
+  kind: string;
 }
+
+/** The starting picks `member` can have. */
+const startPicksOf = (member: ModelGroup): string[] =>
+  Array.from(new Set((member.wargearGroups ?? []).flatMap((g) => g.startOptionIds ?? [])));
+
+/**
+ * The picks a leaving model takes, sorted: those `taken`, and a starting pick that goes besides
+ * (`withoutModel`, read here on the starting picks alone).
+ */
+const picksGone = (
+  picks: WargearCounts | undefined,
+  member: ModelGroup,
+  starts: string[],
+  taken: string[],
+  left: number
+): string[] => {
+  if (starts.length === 0) return [...taken].sort();
+  const held = Object.fromEntries(
+    starts.map((id) => [id, countAt(picks, member.id, id) - taken.filter((t) => t === id).length])
+  );
+  const kept = shiftStartPicks(member, left, { [member.id]: held }, -1);
+  const gone = taken.filter((id) => !starts.includes(id));
+  starts.forEach((id) => {
+    const n = countAt(picks, member.id, id) - countAt(kept, member.id, id);
+    for (let i = 0; i < n; i += 1) gone.push(id);
+  });
+  return gone.sort();
+};
 
 /** Every model of the type that could leave, the one to take first. */
 export const leavingModels = (
@@ -192,8 +282,17 @@ export const leavingModels = (
     chosen: standard.has(item.key) ? 0 : 1,
     index,
   }));
+  const ordered = [...weights].sort(compareWeights);
+  /** The rank of a model whose leaving leaves `after` copies of each item. */
+  const rankOf = (after: number[]): Weight[] =>
+    ordered.filter((w) => w.count > 0 && after[w.index] < before[w.index]);
   const found: (LeavingModel & { rank: Weight[] })[] = [];
   const seen = new Set<string>();
+  // With no default anywhere, the picks stored are the picks in effect.
+  const plain = Object.values(unit.modelGroups ?? {}).every((member) =>
+    (member.wargearGroups ?? []).every((group) => group.defaultOptionIds.length === 0)
+  );
+  const alike = alikeOptions(unit);
   getMemberPriority(unit, type)
     .reverse()
     .forEach((member) => {
@@ -201,23 +300,55 @@ export const leavingModels = (
       const left = composition[member.id];
       if (left === start.composition[member.id]) return;
       const stored = Object.values(start.wargear?.[member.id] ?? {}).reduce((sum, n) => sum + n, 0);
+      // A starting pick goes besides only where more are stored than models stay.
+      const starts = startPicksOf(member).filter(
+        (id) => countAt(start.wargear, member.id, id) > left
+      );
+      // With picks in effect as stored, one that goes takes one copy off its item: counting every
+      // loadout's state apart is then not needed. The last model takes picks by another route.
+      const unpicked =
+        !plain || left === 0
+          ? undefined
+          : items.map((item) => countItem(item, composition, start.wargear ?? {}));
+      const itemsOf = new Map<string, number[]>();
+      items.forEach((item, index) => {
+        item.options.forEach(({ member: of, option }) => {
+          if (of === member) itemsOf.set(option.id, (itemsOf.get(option.id) ?? []).concat(index));
+        });
+      });
+      const groups = alike.get(member.id);
       holdingsOf(member, start.wargear, defaults, left).forEach(({ taken }) => {
-        const wargear = withoutModel(start.wargear, member, taken, left);
-        // The same state again ranks the same: the rank is read off the state alone.
-        const key = JSON.stringify([member.id, wargear ?? {}]);
+        // Every pick that goes, in one order: the same ones give the same state.
+        const gone = picksGone(start.wargear, member, starts, taken, left);
+        const key = [member.id, ...gone].join('\n');
         if (seen.has(key)) return;
         seen.add(key);
-        const state = { ...start, composition, wargear };
-        const after = carried(state);
-        const rank = weights
-          .filter((w, i) => w.count > 0 && after[i] < before[i])
-          .sort(compareWeights);
+        // Built only when asked for: most of many loadouts are never looked at.
+        const state = (): TypeState => ({
+          ...start,
+          composition,
+          wargear: withoutModel(start.wargear, member, taken, left),
+        });
+        let after: number[];
+        if (unpicked === undefined) after = carried(state());
+        else {
+          const copies = unpicked.slice();
+          gone.forEach((id) => itemsOf.get(id)?.forEach((index) => (copies[index] -= 1)));
+          after = copies;
+        }
+        const rank = rankOf(after);
         // A model with nothing that tells it apart counts as the models with no pick.
         if (rank.length === 0) {
           const bare = modelsOf(start.composition, member.id) - stored;
           rank.push({ count: Math.max(0, bare), chosen: 0, index: -1 });
         }
-        found.push({ member, state, rank });
+        // A group's total is marked with a character no option id has.
+        const marked = taken.map((id) => {
+          const group = groups?.get(id);
+          return group === undefined ? id : `\t${group}`;
+        });
+        const kind = [member.id, ...marked.sort()].join('\n');
+        found.push({ member, state, rank, kind });
       });
     });
   return found.sort((a, b) => compareModels(a.rank, b.rank));
@@ -278,6 +409,8 @@ const withoutModel = (
 interface Step {
   copies: number;
   take: (n: number) => TypeState;
+  /** The same for steps that take one of a member's alike options of one group (`alikeOptions`). */
+  kind?: string;
 }
 
 /**
@@ -287,6 +420,7 @@ interface Step {
  */
 const takeOffSteps = (unit: Unit, s: TypeState, kept: string | undefined): Step[] => {
   const picks: Step[] = [];
+  const alike = alikeOptions(unit);
   Object.values(unit.modelGroups ?? {})
     .filter((member) => modelsOf(s.composition, member.id) > 0)
     .forEach((member) => {
@@ -294,8 +428,10 @@ const takeOffSteps = (unit: Unit, s: TypeState, kept: string | undefined): Step[
         if (`${member.id}|${option.id}` === kept) return;
         const copies = countAt(s.wargear, member.id, option.id);
         if (copies === 0) return;
+        const group = alike.get(member.id)?.get(option.id);
         picks.push({
           copies,
+          ...(group === undefined ? {} : { kind: `${member.id}\n${group}` }),
           take: (n) => ({
             ...s,
             wargear: dropOrphans(
@@ -411,7 +547,13 @@ export const trimExcess = (
     let best: Step | undefined;
     let least = over;
     let cost = 0;
+    const tried = new Set<string>();
     for (const step of takeOffSteps(unit, current, kept)) {
+      // One of a kind stands for all: the others bring the same, at the same price, and come later.
+      if (step.kind !== undefined) {
+        if (tried.has(step.kind)) continue;
+        tried.add(step.kind);
+      }
       const next = step.take(1);
       const value = excess(next);
       if (value >= over) continue;
