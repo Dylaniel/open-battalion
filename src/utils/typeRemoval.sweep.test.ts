@@ -42,7 +42,8 @@ import {
  * app's rules for a "-" (`smallerSquad`). It proves nothing unless it finds the squads that do
  * exist, so it is checked against enabled "-" clicks: a tenth of them, chosen by the squad alone
  * so that new data does not move the choice, or every one with `SWEEP=full`, which also adds
- * the in-between states. A search that runs out of room is "undecided", never "none".
+ * the in-between states. A search that runs out of room is "undecided", never "none". Neither may
+ * the oracle's list of removals be cut short without the sweep failing on it by name.
  */
 
 const FULL = process.env.SWEEP === 'full';
@@ -452,6 +453,63 @@ const smallerSquad = (unit: Unit, typeId: string): Answer => {
   return 'undecided';
 };
 
+describe('the removals the oracle lists (task 21.93)', () => {
+  /** Two models that may each hold any of `options` single additions, all of them stored. */
+  const squadWith = (options: number): Unit => {
+    const ids = Array.from({ length: options }, (_, i) => `o${i}`);
+    const stats = {
+      movement: 6,
+      toughness: 4,
+      save: '3+',
+      wounds: 1,
+      leadership: '6+',
+      objectiveControl: 1,
+    };
+    return {
+      id: 'listed',
+      name: 'Listed',
+      faction: 'Test',
+      role: 'ELITES',
+      basePoints: 10,
+      stats,
+      options: [],
+      weapons: [],
+      abilities: [],
+      composition: { m: 2 },
+      wargear: { m: Object.fromEntries(ids.map((id) => [id, 1])) },
+      modelGroups: {
+        m: {
+          id: 'm',
+          name: 'Model',
+          category: 'follower',
+          stats,
+          minQuantity: 1,
+          maxQuantity: 2,
+          equippedWargear: [],
+          wargearGroups: ids.map((id) => ({
+            id,
+            name: id,
+            min: 0,
+            max: 1,
+            defaultOptionIds: [],
+          })),
+          availableOptions: ids.map((id) => ({ id, name: id, description: id, groupId: id })),
+        },
+      },
+    };
+  };
+
+  it.each([
+    { options: 12, named: [] },
+    { options: 13, named: ['Listed m'] },
+  ])('names a member only when its list is cut: $options additions', ({ options, named }) => {
+    const unit = squadWith(options);
+    const cut = new Set<string>();
+    betterRemoval(unit, getModelTypes(unit)[0].id, cut);
+    expect(Array.from(cut)).toEqual(named);
+  });
+});
+
 describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', () => {
   it('keeps squads legal, shrinkable and honest about what went', () => {
     const counts = { units: 0, states: 0, legal: 0, lone: 0, clicks: 0, shrinks: 0, named: 0 };
@@ -466,6 +524,8 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
     const wrongModel = new Map<string, string>();
     const wrongName = new Map<string, string>();
     const disabled = new Set<string>();
+    /** Members whose removals the oracle could not all list. */
+    const cut = new Set<string>();
 
     /** The search has to find a squad where the app does, or its "none" proves nothing. */
     const control = (unit: Unit, typeId: string): void => {
@@ -524,7 +584,7 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
         counts.shrinks += 1;
         if (before.length === 0) {
           if (searched) control(state, click.typeId!);
-          const wrong = betterRemoval(state, click.typeId!);
+          const wrong = betterRemoval(state, click.typeId!, cut);
           if (wrong !== null) wrongModel.set(state.name, `${wrong} :: ${at}`);
           if (after.length > 0) {
             if (after.every((f) => sizeRaised(next, f))) underMinimum.add(state.name);
@@ -595,6 +655,7 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
           follows: Array.from(follows),
           disabled: Array.from(disabled),
           undecided: Array.from(undecided),
+          cut: Array.from(cut),
           wrongModel: wrongModel.size,
           wrongName: wrongName.size,
         })
@@ -610,6 +671,7 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
     }).toEqual({ wrongModel: [], wrongName: [], failures: [] });
     expect(Array.from(disabled)).toEqual([]);
     expect(Array.from(undecided)).toEqual([]);
+    expect(Array.from(cut)).toEqual([]);
     expect(counts.shrinks).toBeGreaterThan(3000);
     expect(searches.controls).toBeGreaterThan(FULL ? 3000 : 150);
   }, 900_000);

@@ -24,7 +24,7 @@ import { getUnitMinModels, hasSizeRaisedMin } from './unitUtils';
 import { effectiveWargear } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 
-/** Removals of one model listed at most, per member. */
+/** Removals of one model listed at most, per member. A list cut here is reported, never silent. */
 const LIST_CAP = 5000;
 
 interface Lost {
@@ -68,30 +68,31 @@ const goesBefore = (a: Lost[], b: Lost[], models: number): boolean => {
   return chosen(a) < chosen(b);
 };
 
-/** Each selection of the member's stored picks that one model could hold. */
+/** Each selection of the member's stored picks that one model could hold; `cut` when not all. */
 const loadoutsOf = (
   member: ModelGroup,
   picks: Record<string, number>
-): Record<string, number>[] => {
+): { list: Record<string, number>[]; cut: boolean } => {
   let found: Record<string, number>[] = [{}];
+  let cut = false;
   member.availableOptions.forEach((option) => {
     const stored = picks[option.id] ?? 0;
     if (stored <= 0) return;
     const group = member.wargearGroups?.find((g) => g.id === option.groupId);
     const slots = !group || group.perModels ? 1 : Math.max(group.max ?? 1, 1);
-    found = found
-      .flatMap((loadout) => {
-        const held = member.availableOptions
-          .filter((o) => group !== undefined && o.groupId === group.id)
-          .reduce((sum, o) => sum + (loadout[o.id] ?? 0), 0);
-        const room = Math.max(0, Math.min(stored, slots - held));
-        return Array.from({ length: room + 1 }, (_, n) =>
-          n === 0 ? loadout : { ...loadout, [option.id]: n }
-        );
-      })
-      .slice(0, LIST_CAP);
+    const longer = found.flatMap((loadout) => {
+      const held = member.availableOptions
+        .filter((o) => group !== undefined && o.groupId === group.id)
+        .reduce((sum, o) => sum + (loadout[o.id] ?? 0), 0);
+      const room = Math.max(0, Math.min(stored, slots - held));
+      return Array.from({ length: room + 1 }, (_, n) =>
+        n === 0 ? loadout : { ...loadout, [option.id]: n }
+      );
+    });
+    cut = cut || longer.length > LIST_CAP;
+    found = longer.slice(0, LIST_CAP);
   });
-  return found;
+  return { list: found, cut };
 };
 
 /** The unit's picks with one model of `member` gone, holding `loadout`; `left` models stay. */
@@ -116,8 +117,10 @@ const without = (
 /**
  * After a header "-" on `typeId` of a legal `unit`: what is wrong with the model that left, or
  * `null`. Removals that only leave a size-raised minimum count when none is legal outright.
+ * A member whose removals could not all be listed is named in `cut`: a `null` then proves
+ * nothing about it.
  */
-export const betterRemoval = (unit: Unit, typeId: string): string | null => {
+export const betterRemoval = (unit: Unit, typeId: string, cut: Set<string>): string | null => {
   const type: ModelType = findModelType(unit, typeId)!;
   const composition = unit.composition!;
   const total = Object.values(composition).reduce((sum, n) => sum + n, 0);
@@ -169,8 +172,10 @@ export const betterRemoval = (unit: Unit, typeId: string): string | null => {
     const held = composition[member.id] ?? 0;
     if (held === 0) continue;
     const next = { ...composition, [member.id]: held - 1 };
-    const loadouts = held === 1 ? [{}] : loadoutsOf(member, unit.wargear?.[member.id] ?? {});
-    for (const loadout of loadouts) {
+    const loadouts =
+      held === 1 ? { list: [{}], cut: false } : loadoutsOf(member, unit.wargear?.[member.id] ?? {});
+    if (loadouts.cut) cut.add(`${unit.name} ${member.id}`);
+    for (const loadout of loadouts.list) {
       const wargear = without(unit.wargear, member, loadout, held - 1);
       const theirs = lost(next, wargear);
       if (!trimmed && !goesBefore(theirs, mine, models)) continue;
