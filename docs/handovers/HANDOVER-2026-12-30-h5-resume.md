@@ -4,6 +4,8 @@ For the same session after the 5-hour limit resets (03:00 local time), or for an
 
 `P` = `C:/Users/xboxl/AppData/Local/Temp/claude/s/843009463430/scratchpad`. Every brief named here is a file there. If the folder is gone, the reports are summed up below and in `tasks/tasks.md`.
 
+The owner approved an automatic restart in this session: a one-time message at 03:05 (in memory only, gone if the app closes; then any "continue" does the same). They may be asleep: hold only what truly needs them.
+
 ## First, on resuming
 1. `git status` and `git log --oneline -3` in the main checkout, `openforge-wt2`, `openforge-wt3` and `warhammerEditionData-wt10`. An agent that was cut off may have left uncommitted edits: check them, never throw them away.
 2. In the same session, continue a cut-off agent with `SendMessage` to its id and tell it to check its partial edits first. In a new session, start a fresh agent with the same brief.
