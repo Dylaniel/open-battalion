@@ -11,7 +11,10 @@ The owner approved an automatic restart in this session: a one-time message at 0
 2. In the same session, continue a cut-off agent with `SendMessage` to its id and tell it to check its partial edits first. In a new session, start a fresh agent with the same brief.
 3. The dev server may still run on port 3000: stop it before a merge or a build.
 
-## One sub-agent at a time, until the reset only (owner, 2026-12-30)
+## Resumed at 03:05: the one-at-a-time rule is over
+Under way since 03:10, in parallel: the speed fix (step 4), 21.95 (agent `adbf1d71d91b06943`, `openforge-wt2`) and the 21.30 doc draft. Next: the speed review, and fix loop 1 with `P/h5-2193-loop1-brief.md`.
+
+The order before the reset was:
 Usage is short, so the parallel work was stopped at 00:18. **After the reset at 03:00 this rule is gone: work in parallel again, up to the usual caps** (at once then: steps 1 or 2, 3, 4 and the 21.30 doc draft; step 5 after 4). Until then one agent runs at a time, in this order, each continued by its id:
 1. Done: the 21.34 fix (app `f75e863`, data `38f5cab`, pushed; its checks pass, print check as expected).
 2. Done: 21.34 is reviewed, merged (app `09b3bd7`, data `961e133`, 11.56 `ce1e2d7`) and archived.
