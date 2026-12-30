@@ -8,6 +8,7 @@ import { getItemPrice, itemKeyOf } from './itemPrice';
 import { getUsableTiers } from './pointTiers';
 import { countUnitItems } from './typeItems';
 import { getModelTypes } from './modelTypes';
+import type { ModelType } from './modelTypes';
 
 export { getUsableTiers };
 
@@ -241,16 +242,15 @@ const resolvePointsByType = (
   composition: Record<string, number>
 ): number => {
   const types = getModelTypes(unit);
-  const perType = (counts: Record<string, number>): number[] =>
-    types.map((type) => type.members.reduce((sum, m) => sum + (ownEntry(counts, m.id) ?? 0), 0));
-  const wanted = perType(composition);
+  const held = (counts: Record<string, number>, type: ModelType): number =>
+    type.members.reduce((sum, m) => sum + (ownEntry(counts, m.id) ?? 0), 0);
+  const wanted = types.map((type) => held(composition, type));
   let cheapest: number | undefined;
   let largest = tiers[0];
   for (const tier of tiers) {
     if (sumCounts(tier.composition) >= sumCounts(largest.composition)) largest = tier;
-    if (perType(tier.composition).every((held, i) => held >= wanted[i])) {
-      cheapest = Math.min(cheapest ?? tier.points, tier.points);
-    }
+    if (cheapest !== undefined && tier.points >= cheapest) continue;
+    if (types.every((type, i) => held(tier.composition, type) >= wanted[i])) cheapest = tier.points;
   }
   return cheapest ?? largest.points;
 };
