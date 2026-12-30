@@ -1,5 +1,5 @@
 /**
- * `collectAbilities`: a unit's `abilities`, its own, all of them, and nothing else. No side
+ * `recordAbilities`: a unit's `abilities`, its own, all of them, and nothing else. No side
  * effects, so tests can import it.
  *
  * Read: `Abilities` profiles, and those of the `CHOICE_ABILITY_PROFILES` types, anywhere
@@ -906,12 +906,3 @@ export const recordAbilities = (
   });
   return survey;
 };
-
-/** `surveyAbilities`' list, with what was left out recorded in the run's diagnostics. */
-export const collectAbilities = (
-  index: SourceIndex,
-  datasheet: XmlNode,
-  context: AbilityContext,
-  diagnostics: RunDiagnostics,
-  unitLabel: string
-): NamedAbility[] => recordAbilities(index, datasheet, context, diagnostics, unitLabel).abilities;

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import {
   abilityContextFor,
-  collectAbilities,
   isEnhancementGroup,
   judgedInProblems,
+  recordAbilities,
   surveyAbilities,
   unreadProfiles,
   unusedAbilityProfiles,
@@ -416,7 +416,7 @@ describe('the walk', () => {
   });
 });
 
-describe('collectAbilities', () => {
+describe('recordAbilities: the abilities', () => {
   it('records what was left out, once per unit and name, with the most telling cause', () => {
     const library = entry('lib', 'Enhancements', { entries: [upgrade('e', { profiles: [ability('Gift')] })] });
     const unit = sheet({
@@ -426,7 +426,7 @@ describe('collectAbilities', () => {
     const index = indexOf([unit, library]);
     const diagnostics = newDiagnostics();
     const context = abilityContextFor(index, 'a.cat', 'a.cat', ['a.cat']);
-    expect(collectAbilities(index, unit, context, diagnostics, 'F / Unit')).toEqual([{ name: 'Pick', description: 'x' }]);
+    expect(recordAbilities(index, unit, context, diagnostics, 'F / Unit').abilities).toEqual([{ name: 'Pick', description: 'x' }]);
     expect(Array.from(diagnostics.abilitiesLeftOut)).toEqual([['never-shown', new Set(['F / Unit | Gift'])]]);
     expect(Array.from(diagnostics.abilityUnknownConditions)).toEqual([['atLeast 1 thing in self', 1]]);
   });
@@ -436,7 +436,7 @@ describe('collectAbilities', () => {
     const index = indexOf([unit]);
     const diagnostics = newDiagnostics();
     const context = abilityContextFor(index, 'a.cat', 'a.cat', ['a.cat']);
-    expect(collectAbilities(index, unit, context, diagnostics, 'F / Unit')).toEqual([{ name: 'Ward', description: 'new' }]);
+    expect(recordAbilities(index, unit, context, diagnostics, 'F / Unit').abilities).toEqual([{ name: 'Ward', description: 'new' }]);
     expect(Array.from(diagnostics.abilitiesLeftOut)).toEqual([]);
   });
 
@@ -452,7 +452,7 @@ describe('collectAbilities', () => {
     const index = indexOf([unit]);
     const diagnostics = newDiagnostics();
     const context = abilityContextFor(index, 'a.cat', 'a.cat', ['a.cat']);
-    const listed = collectAbilities(index, unit, context, diagnostics, 'F / Unit').map((a) => a.name);
+    const listed = recordAbilities(index, unit, context, diagnostics, 'F / Unit').abilities.map((a) => a.name);
     expect(listed).toEqual(['Repeated', 'Local']);
     expect(Array.from(diagnostics.abilityUnknownConditions)).toEqual([
       ['repeats 1 thing in self', 1],
@@ -489,7 +489,7 @@ describe('what print says and BSData does not', () => {
     const rows = [{ catalogue: 'a.cat', files: ['b.cat'], rules: [id], reason: 'invented' }];
     const context = abilityContextFor(index, 'a.cat', 'base.cat', ['a.cat'], rows);
     const diagnostics = newDiagnostics();
-    const listed = collectAbilities(index, unit, context, diagnostics, 'F / Unit').map((a) => a.name);
+    const listed = recordAbilities(index, unit, context, diagnostics, 'F / Unit').abilities.map((a) => a.name);
     expect(listed).toEqual(['Shared Rule']);
     expect(unusedJudgedRules(diagnostics.judgedRulesMet, rows)).toEqual([]);
     expect(unusedJudgedRules(diagnostics.judgedRulesMet, [{ ...rows[0], rules: [id, 'no-such-id'] }])).toEqual([
@@ -512,7 +512,7 @@ describe('what print says and BSData does not', () => {
     const id = String(kept['@_id']);
     const diagnostics = newDiagnostics();
     const listing = { ...context, listedAlthoughHidden: new Set([id]) };
-    expect(collectAbilities(index, unit, listing, diagnostics, 'F / Unit').map((a) => a.name)).toEqual(['Kept']);
+    expect(recordAbilities(index, unit, listing, diagnostics, 'F / Unit').abilities.map((a) => a.name)).toEqual(['Kept']);
     expect(unusedListedProfiles(diagnostics.listedHiddenProfiles, [id, 'no-such-id'])).toEqual(['no-such-id']);
   });
 
@@ -593,8 +593,8 @@ describe('profile types of their own', () => {
     const index = indexOf([unit, profile('Linked Box', 'Far', ['z'])]);
     const diagnostics = newDiagnostics();
     const context = abilityContextFor(index, 'a.cat', 'a.cat', ['a.cat']);
-    expect(collectAbilities(index, unit, context, diagnostics, 'F / One')).toEqual([]);
-    collectAbilities(index, unit, context, diagnostics, 'F / Two');
+    expect(recordAbilities(index, unit, context, diagnostics, 'F / One').abilities).toEqual([]);
+    recordAbilities(index, unit, context, diagnostics, 'F / Two').abilities;
     expect(unreadProfiles(diagnostics.profileTypes)).toEqual(
       [
         ['Linked Box', 2],
@@ -623,7 +623,7 @@ describe('rule links that only explain another ability', () => {
     const base = abilityContextFor(index, 'a.cat', 'a.cat', ['a.cat']);
     const diagnostics = newDiagnostics();
     const context = { ...base, explainingLinks: new Set([id]) };
-    expect(collectAbilities(index, unit, context, diagnostics, 'F / Unit').map((a) => a.name)).toEqual(['Ward']);
+    expect(recordAbilities(index, unit, context, diagnostics, 'F / Unit').abilities.map((a) => a.name)).toEqual(['Ward']);
     expect(Array.from(diagnostics.abilitiesLeftOut)).toEqual([['explains-another', new Set(['F / Unit | Guard'])]]);
     expect(unusedExplainingLinks(diagnostics.explainingLinksMet, [id, 'no-such-id'])).toEqual(['no-such-id']);
 

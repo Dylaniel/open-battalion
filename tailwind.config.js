@@ -9,7 +9,6 @@ module.exports = {
   // Without this, every dark: utility across all components is silently dead.
   darkMode: 'class',
   content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
@@ -42,10 +41,6 @@ module.exports = {
           'primary-dark': '#38bdf8',
           'primary-ink': '#ffffff',
           'primary-ink-dark': '#082f49',
-          'primary-soft': '#eff6ff',
-          'primary-soft-dark': '#0c4a6e',
-          'primary-soft-ink': '#1d4ed8',
-          'primary-soft-ink-dark': '#bae6fd',
           create: '#ecfdf5',
           'create-dark': '#052e22',
           'create-hover': '#d1fae5',

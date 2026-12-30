@@ -23,7 +23,6 @@ import {
   most,
   pick,
   ranged,
-  tableOf,
   wrap,
 } from './crucibleFixture';
 import type { CruciblePagePick } from './crucibleTable';

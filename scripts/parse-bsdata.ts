@@ -1017,7 +1017,7 @@ const buildChapterOverlays = (
   return out;
 };
 
-/** What `collectAbilities` left out, per cause, and what it could not decide. */
+/** What `recordAbilities` left out, per cause, and what it could not decide. */
 const printAbilityStats = (diagnostics: RunDiagnostics): void => {
   console.log('  abilities left out, per cause (unit and ability name pairs):');
   LEFT_OUT_CAUSES.forEach((cause) => {

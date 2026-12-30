@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { XMLParser } from 'fast-xml-parser';
 
-import type { LimitCount, LimitModifier, LimitWhen, ModelGroup } from '../../src/types/army';
+import type { LimitModifier, ModelGroup } from '../../src/types/army';
 import { attr, isNode, newDiagnostics } from './common';
 import type { IndexedNode, RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { attachLimits, modelBoundsAt } from './limits';

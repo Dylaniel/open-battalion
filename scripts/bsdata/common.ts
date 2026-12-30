@@ -244,7 +244,7 @@ export interface RunDiagnostics {
   unitMaxOptions: number;
   /** Abilities left out of a unit, per cause (`abilities.ts`), as "faction / unit | ability". */
   abilitiesLeftOut: Map<string, Set<string>>;
-  /** Conditions `collectAbilities` could not decide, in words, with the number of units each was met on. */
+  /** Conditions `recordAbilities` could not decide, in words, with the number of units each was met on. */
   abilityUnknownConditions: Map<string, number>;
   /** Ids of the listed hidden profiles a datasheet held, to catch a listed id that matches none. */
   listedHiddenProfiles: Set<string>;

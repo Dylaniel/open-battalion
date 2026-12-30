@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { abilityContextFor, collectAbilities, surveyAbilities } from './abilities';
+import { abilityContextFor, recordAbilities, surveyAbilities } from './abilities';
 import { newDiagnostics } from './common';
 import { unusedCrucibleRows } from './crucible';
 import { partsOf, unitSaveOf } from './crucibleEffects';
@@ -68,7 +68,7 @@ describe('an ability named with its value', () => {
   it('holds the valued name on both a [Crucible] character and an ordinary unit', () => {
     const { built, context, names } = finish(sheet);
     expect(names()).toEqual(['Boom D3', 'Crucible']);
-    const ordinary = collectAbilities(built.index, built.sheet, context, newDiagnostics(), 'u');
+    const ordinary = recordAbilities(built.index, built.sheet, context, newDiagnostics(), 'u').abilities;
     expect(ordinary.map((ability) => ability.name)).toContain('Boom D3');
     expect(ordinary.map((ability) => ability.name)).not.toContain('Boom');
   });
