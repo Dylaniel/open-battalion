@@ -387,7 +387,7 @@ export interface LostSkip {
   /** Item keys of one type that the click itself takes or replaces. */
   typeId?: string;
   keys?: ReadonlySet<string>;
-  /** The starting picks: a model that leaves takes its own. */
+  /** One copy of each starting pick: a model that leaves takes its own. */
   startGear?: boolean;
 }
 
@@ -413,10 +413,12 @@ export const lostNames = (
       if (skip.typeId === type.id && skip.keys?.has(item.key)) return;
       let stored = 0;
       let carried = 0;
+      let own = 0;
       item.options.forEach(({ member, option }) => {
         if (modelsOf(from.composition, member.id) === 0) return;
         const group = member.wargearGroups?.find((g) => g.id === option.groupId);
-        if (skip.startGear && group?.startOptionIds?.includes(option.id)) return;
+        // A second copy of a starting weapon was chosen, and is named.
+        if (skip.startGear && group?.startOptionIds?.includes(option.id)) own = 1;
         stored += countAt(from.wargear, member.id, option.id);
         stored -= countAt(to.wargear, member.id, option.id);
         carried += countAt(effFrom, member.id, option.id) - countAt(effTo, member.id, option.id);
@@ -424,8 +426,8 @@ export const lostNames = (
       const gone =
         !standard.has(item.key) &&
         (item.itemClass === 'option' || item.itemClass === 'label') &&
-        countItem(item, from.composition, effFrom) > countItem(item, to.composition, effTo);
-      if ((stored > 0 && carried > 0) || gone) names.set(item.key, item.name);
+        countItem(item, from.composition, effFrom) - countItem(item, to.composition, effTo) > own;
+      if ((stored > own && carried > own) || gone) names.set(item.key, item.name);
     });
   });
   const unitFrom = from.unitWargear ?? unit.unitWargear;

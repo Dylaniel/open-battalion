@@ -133,4 +133,4 @@ The rules files hold the storage, import and points invariants. Also:
 - Test at the boundaries: minimum size, tier round-up, non-finite and negative points, unreadable stored text, oversize or hostile import.
 - Use `FakeStorage` (set `quota` or `failSet` to refuse writes), never the real `localStorage`.
 - For real units use `testRealData.ts`: `HAS_REAL_DATA` reads the tracked `src/data/public/` dataset (always present on a public clone); gate only tests that need `raw-data/` or verbatim prose on `HAS_PRIVATE_DATA`. Give a test over every unit its own timeout: 5 seconds is too short on a loaded machine.
-- `typeWargear.property.test.ts` and `typeRemoval.sweep.test.ts` walk every real unit and take about 30 seconds each (`SWEEP=full` adds states to the sweep and prints its numbers).
+- `typeWargear.property.test.ts` and `typeRemoval.sweep.test.ts` walk every real unit and take about 30 seconds each. `SWEEP=full` adds states and checks every "-" (about 2 minutes); any `SWEEP` value prints the sweep's numbers.

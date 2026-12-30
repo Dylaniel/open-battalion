@@ -219,6 +219,16 @@ describe('what a click names', () => {
     expect(describeRemovedPicks([], [])).toBeNull();
   });
 
+  it('names a starting weapon the leaving model held a second of', () => {
+    const twin = sheet([gun()], [{ trooper: 2 }, { trooper: 10 }]);
+    twin.modelGroups!.trooper.wargearGroups![0] = choice('gun', 1, 2, [], {
+      startOptionIds: ['flamer'],
+    });
+    const result = minus(unitOf(twin, { trooper: 4 }, { trooper: { flamer: 8 } }), 'trooper');
+    expect(result.next.wargear).toEqual({ trooper: { flamer: 6 } });
+    expect(result.withModel).toEqual(['Flamer']);
+  });
+
   it('keeps the model count, the points and the picks through "-" and "+"', () => {
     let unit = unitOf(plainSquad, { trooper: 6 }, { trooper: { flamer: 4, melta: 2 } });
     for (let i = 0; i < 4; i += 1) {

@@ -33,10 +33,18 @@ import { effectiveWargear } from './wargearSelection';
  * several states each: a header "-" from a legal state gives a legal squad one model smaller; a
  * "-" is disabled only where no smaller legal squad exists; no enabled click makes a new or larger
  * "over" finding; every stored pick a click removes is named; every change is repriced.
- * `SWEEP=full` adds the in-between states (more units' worth of minutes).
+ *
+ * "Disabled only where no smaller legal squad exists" rests on a search that knows none of the
+ * app's rules for a "-" (`smallerSquad`). It proves nothing unless it finds the squads that do
+ * exist, so it is checked against enabled "-" clicks: a tenth of them, chosen by the squad alone
+ * so that new data does not move the choice, or every one with `SWEEP=full`, which also adds
+ * the in-between states. A search that runs out of room is "undecided", never "none".
  */
 
 const FULL = process.env.SWEEP === 'full';
+
+/** The squads the search may look at before it gives up. */
+const SEARCH_CAP = 4000;
 
 /** A matching model follows its squad and is only warned about (task 21.24, the Yaegir Theyn). */
 const FOLLOWS = ['Hernkyn Yaegirs'];
@@ -234,7 +242,7 @@ const clicksOf = (unit: Unit, views: TypeView[]): Click[] => {
   return clicks;
 };
 
-/** The names of the start options of a type's members: a model that leaves takes its own. */
+/** The names of the start options of a type's members: a model that leaves takes one of each. */
 const startKeys = (unit: Unit, typeId: string): Set<string> =>
   new Set(
     findModelType(unit, typeId)!.members.flatMap((member) =>
@@ -246,82 +254,192 @@ const startKeys = (unit: Unit, typeId: string): Set<string> =>
     )
   );
 
-/** The squad with no picks and every model of a type on one of its members. */
-const bare = (unit: Unit): Unit =>
-  getModelTypes(unit).reduce<Unit>(
-    (state, type) => {
-      let composition = state.composition!;
-      type.members.slice(1).forEach((from) => {
-        for (let next = composition; ; composition = next) {
-          next = moveModel(state, composition, from.id, type.members[0].id);
-          if (next === composition) break;
-        }
-      });
-      return { ...state, composition };
-    },
-    { ...unit, wargear: undefined, unitWargear: undefined }
-  );
+/** Most ways to share a squad's models over its members that are listed. */
+const COMPOSITION_CAP = 20_000;
 
 /**
- * A smaller legal squad for a type whose "-" is off, searched without the code under test's
- * rules: one model off any member, then any picks off and any models moved inside their types,
- * the squad stripped to nothing first.
+ * Every way to share each type's models over its members, `typeId` with one model less, or
+ * `undefined` when there are too many to list.
  */
-const smallerSquad = (unit: Unit, typeId: string): boolean => {
+const compositionsOf = (unit: Unit, typeId: string): Record<string, number>[] | undefined => {
+  let found: Record<string, number>[] = [{}];
+  for (const type of getModelTypes(unit)) {
+    const total =
+      type.members.reduce((sum, m) => sum + (unit.composition![m.id] ?? 0), 0) -
+      (type.id === typeId ? 1 : 0);
+    let shares: { counts: Record<string, number>; left: number }[] = [{ counts: {}, left: total }];
+    for (let i = 0; i < type.members.length; i += 1) {
+      const member = type.members[i];
+      const last = i === type.members.length - 1;
+      shares = shares.flatMap(({ counts, left }) =>
+        Array.from({ length: left + 1 }, (_, n) => n)
+          .filter((n) => !last || n === left)
+          .map((n) => ({ counts: { ...counts, [member.id]: n }, left: left - n }))
+      );
+      if (shares.length > COMPOSITION_CAP) return undefined;
+    }
+    found = found.flatMap((done) => shares.map(({ counts }) => ({ ...done, ...counts })));
+    if (found.length > COMPOSITION_CAP) return undefined;
+  }
+  return found;
+};
+
+/** Whether no pick can change what these limit rules say: they count models only. */
+const readsModels = (rules: unknown): boolean =>
+  (JSON.stringify(rules ?? []).match(/"kind":"\w+"/g) ?? []).every((k) => k === '"kind":"models"');
+
+/** Whether the squad breaks a limit that no pick can change. */
+const brokenByModels = (unit: Unit): boolean =>
+  findingsOf(unit).some((f) => {
+    if (sizeRaised(unit, f)) return false;
+    if (f.kind === 'totalOver' || f.kind === 'typeUnder') return true;
+    if (f.kind === 'modelsOver' || f.kind === 'modelsUnder') {
+      return readsModels(unit.modelGroups![f.groupId].limitModifiers);
+    }
+    if (f.kind !== 'sharedOver' && f.kind !== 'sharedUnder') return false;
+    const limit = unit.sharedLimits!.find((l) => l.id === f.limitId)!;
+    return readsModels([limit.count, limit.limitModifiers]);
+  });
+
+/** How far a squad is from legal: every finding's distance to its limit, added up. */
+const distance = (unit: Unit): number =>
+  findingsOf(unit).reduce((sum, f) => {
+    if (sizeRaised(unit, f)) return sum;
+    if (f.kind === 'choose' || f.kind === 'unitGearChoose') return sum + f.missing;
+    if (f.kind === 'groupOver' || f.kind === 'unitGearGroupOver') return sum + f.total - f.limit;
+    return sum + Math.abs(f.count - f.limit);
+  }, 0);
+
+/** Every squad one step away: a pick off or on, or a model moved inside its type. */
+const neighbours = (unit: Unit): Unit[] => {
+  const found: Unit[] = [];
+  const added: Unit[] = [];
+  getModelTypes(unit).forEach((type) =>
+    type.members.forEach((member) => {
+      const models = unit.composition![member.id] ?? 0;
+      const picks = unit.wargear?.[member.id] ?? {};
+      member.availableOptions.forEach((option) => {
+        const n = picks[option.id] ?? 0;
+        const wargear = (count: number): Unit => ({
+          ...unit,
+          wargear: { ...unit.wargear, [member.id]: { ...picks, [option.id]: count } },
+        });
+        if (n > 0) found.push(wargear(n - 1));
+        if (models > 0 && n < models * 4) added.push(wargear(n + 1));
+      });
+      type.members.forEach((to) => {
+        const composition = moveModel(unit, unit.composition!, member.id, to.id);
+        if (composition !== unit.composition) found.push({ ...unit, composition });
+      });
+    })
+  );
+  (unit.unitWargearOptions ?? []).forEach((option) => {
+    const n = unit.unitWargear?.[option.id] ?? 0;
+    const gear = (count: number): Unit => ({
+      ...unit,
+      unitWargear: { ...unit.unitWargear, [option.id]: count },
+    });
+    if (n > 0) found.push(gear(n - 1));
+    if (n < totalOf(unit)) added.push(gear(n + 1));
+  });
+  return found.concat(added);
+};
+
+type Answer = 'found' | 'none' | 'undecided';
+
+/**
+ * A smaller legal squad with one model less of a type: one model off any member, then picks off
+ * or on and models moved inside their types, the squad nearest to legal looked at first. "none"
+ * only at the fewest models, when every way to share the models over the members breaks a limit
+ * that picks cannot change, or when every squad in reach has been looked at.
+ */
+const smallerSquad = (unit: Unit, typeId: string): Answer => {
   const type = findModelType(unit, typeId)!;
   const count = type.members.reduce((sum, m) => sum + (unit.composition![m.id] ?? 0), 0);
   if (totalOf(unit) <= getUnitMinModels(unit) || count <= getModelTypeTotals(unit, type).min) {
-    return false;
+    return 'none';
   }
-  const queue: Unit[] = type.members
+  let seeds: Unit[] = type.members
     .filter((m) => (unit.composition![m.id] ?? 0) > 0)
     .map((m) => ({
       ...unit,
       composition: { ...unit.composition, [m.id]: unit.composition![m.id] - 1 },
     }));
-  queue.push(...queue.map(bare));
-  const seen = new Set<string>();
-  const push = (next: Unit): void => {
-    const key = JSON.stringify([next.composition, next.wargear, next.unitWargear]);
-    if (seen.has(key) || seen.size >= 1500) return;
-    seen.add(key);
-    queue.push(next);
-  };
-  for (let q = 0; q < queue.length; q += 1) {
-    const state = queue[q];
-    if (findingsOf(state).every((f) => sizeRaised(state, f))) return true;
-    Object.entries(state.wargear ?? {}).forEach(([groupId, picks]) =>
-      Object.entries(picks).forEach(([optionId, n]) =>
-        push({
-          ...state,
-          wargear: { ...state.wargear, [groupId]: { ...picks, [optionId]: n - 1 } },
-        })
-      )
+  const compositions = compositionsOf(unit, typeId);
+  if (compositions !== undefined) {
+    const possible = compositions.filter(
+      (composition) => !brokenByModels({ ...unit, composition, wargear: undefined })
     );
-    Object.entries(state.unitWargear ?? {}).forEach(([optionId, n]) => {
-      if (n > 0) push({ ...state, unitWargear: { ...state.unitWargear, [optionId]: n - 1 } });
-    });
-    getModelTypes(state).forEach((t) =>
-      t.members.forEach((from) =>
-        t.members.forEach((to) => {
-          const composition = moveModel(state, state.composition!, from.id, to.id);
-          if (composition !== state.composition) push({ ...state, composition });
-        })
-      )
+    if (possible.length === 0) return 'none';
+    // Each with the picks as they are, and with none.
+    seeds = seeds.concat(
+      possible.slice(0, SEARCH_CAP / 4).flatMap((composition) => [
+        { ...unit, composition },
+        { ...unit, composition, wargear: undefined, unitWargear: undefined },
+      ])
     );
   }
-  return false;
+  const seen = new Set<string>();
+  /** Squads still to look around, by their distance from legal. */
+  const open: Unit[][] = [];
+  /** Whether `next` is legal; otherwise it waits to be looked around. */
+  const reached = (next: Unit): boolean => {
+    const key = JSON.stringify([next.composition, next.wargear, next.unitWargear]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    const far = distance(next);
+    if (far === 0) return true;
+    (open[far] = open[far] ?? []).push(next);
+    return false;
+  };
+  if (seeds.some(reached)) return 'found';
+  while (seen.size < SEARCH_CAP) {
+    const nearest = open.find((squads) => squads !== undefined && squads.length > 0);
+    if (nearest === undefined) return 'none';
+    if (neighbours(nearest.shift()!).some(reached)) return 'found';
+  }
+  return 'undecided';
 };
 
 describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', () => {
   it('keeps squads legal, shrinkable and honest about what went', () => {
-    const counts = { units: 0, states: 0, legal: 0, clicks: 0, shrinks: 0, named: 0, controls: 0 };
+    const counts = { units: 0, states: 0, legal: 0, clicks: 0, shrinks: 0, named: 0 };
+    const searches = { controls: 0, disabled: 0 };
     const namedBy = { '+': 0, '-': 0, pick: 0 };
-    let sized = 0;
+    const controlled = new Set<string>();
+    const undecided = new Set<string>();
     const failures: string[] = [];
     const underMinimum = new Set<string>();
     const follows = new Set<string>();
     const disabled = new Set<string>();
+
+    /** The search has to find a squad where the app does, or its "none" proves nothing. */
+    const control = (unit: Unit, typeId: string): void => {
+      const key = JSON.stringify([unit.name, typeId, unit.composition, unit.wargear]);
+      const sampled =
+        Array.from(key).reduce((hash, c) => (hash * 31 + c.charCodeAt(0)) % 9973, 0) % 10;
+      if ((!FULL && sampled !== 0) || controlled.has(key)) return;
+      controlled.add(key);
+      searches.controls += 1;
+      const answer = smallerSquad(unit, typeId);
+      if (answer !== 'found') {
+        failures.push(`the search says ${answer} where "-" works: ${key}`);
+      }
+    };
+
+    /** Every "-" that is off above the fewest models must have no smaller legal squad. */
+    const searchDisabled = (unit: Unit, shown: TypeView[]): void =>
+      shown.forEach((view) => {
+        if (view.canDecrease || view.models === 0) return;
+        const type = findModelType(unit, view.id)!;
+        if (view.models <= getModelTypeTotals(unit, type).min) return;
+        if (totalOf(unit) <= getUnitMinModels(unit)) return;
+        searches.disabled += 1;
+        const answer = smallerSquad(unit, view.id);
+        const what = `${unit.name} ${view.id} ${JSON.stringify(unit.wargear)}`;
+        if (answer === 'found') disabled.add(what);
+        if (answer === 'undecided') undecided.add(what);
+      });
 
     const check = (state: Unit, click: Click): Unit => {
       counts.clicks += 1;
@@ -349,6 +467,7 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
       if (delta !== (click.header ?? 0)) failures.push(`models ${delta}: ${at}`);
       if (click.header === -1) {
         counts.shrinks += 1;
+        if (before.length === 0) control(state, click.typeId);
         if (before.length === 0 && after.length > 0) {
           if (after.every((f) => sizeRaised(next, f))) underMinimum.add(state.name);
           else failures.push(`legal to illegal: ${at} -> ${JSON.stringify(after)}`);
@@ -359,9 +478,10 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
       const was = picksByName(state);
       const start = click.header === -1 ? startKeys(state, click.typeId) : new Set<string>();
       was.stored.forEach((n, key) => {
-        const gone = (now.stored.get(key) ?? 0) < n;
-        const lost = (now.carried.get(key) ?? 0) < (was.carried.get(key) ?? 0);
-        if (!gone || !lost || click.asked.has(key) || start.has(key)) return;
+        const own = start.has(key) ? 1 : 0;
+        const gone = n - (now.stored.get(key) ?? 0) > own;
+        const lost = (was.carried.get(key) ?? 0) - (now.carried.get(key) ?? 0) > own;
+        if (!gone || !lost || click.asked.has(key)) return;
         const name = key.slice(key.indexOf('|') + 1);
         if (!names.some((x) => itemKeyOf(x) === name)) failures.push(`unnamed ${name}: ${at}`);
       });
@@ -376,22 +496,7 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
         if (legal) counts.legal += 1;
         const views = getUnitTypeView(state);
         for (const click of clicksOf(state, views)) check(state, click);
-        const searchDisabled = (unit: Unit, shown: TypeView[]): void =>
-          shown.forEach((view) => {
-            if (!view.canDecrease && view.models > 0 && smallerSquad(unit, view.id)) {
-              disabled.add(`${unit.name} ${view.id} ${JSON.stringify(unit.wargear)}`);
-            }
-          });
         if (legal) searchDisabled(state, views);
-        // The search has to find a squad where the app does, or its "none" proves nothing.
-        const open = legal && sized % 10 === 0 ? views.find((v) => v.canDecrease) : undefined;
-        sized += 1;
-        if (open !== undefined) {
-          counts.controls += 1;
-          if (!smallerSquad(state, open.id)) {
-            failures.push(`the search misses a smaller squad: ${state.name} ${open.id}`);
-          }
-        }
         // Down to the fewest models, one "-" at a time, through every size on the way.
         let unit = state;
         for (let i = 0; i < 60; i += 1) {
@@ -406,8 +511,9 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
             asked: new Set(),
             run: (on) => applyTypeCountChange(unit, type.id, -1, on),
           });
+          if (FULL && findingsOf(unit).length === 0) searchDisabled(unit, getUnitTypeView(unit));
         }
-        if (unit !== state && findingsOf(unit).length === 0) {
+        if (!FULL && unit !== state && findingsOf(unit).length === 0) {
           searchDisabled(unit, getUnitTypeView(unit));
         }
       }
@@ -418,16 +524,19 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
       console.info(
         JSON.stringify({
           ...counts,
+          searches,
           namedBy,
           underMinimum: Array.from(underMinimum),
           follows: Array.from(follows),
           disabled: Array.from(disabled),
+          undecided: Array.from(undecided),
         })
       );
     }
     expect(failures.slice(0, 30)).toEqual([]);
     expect(Array.from(disabled)).toEqual([]);
+    expect(Array.from(undecided)).toEqual([]);
     expect(counts.shrinks).toBeGreaterThan(3000);
-    expect(counts.controls).toBeGreaterThan(50);
+    expect(searches.controls).toBeGreaterThan(FULL ? 3000 : 150);
   }, 900_000);
 });
