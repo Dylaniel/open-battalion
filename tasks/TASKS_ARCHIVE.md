@@ -154,6 +154,7 @@
 | 21.94 Warlord rules and army restrictions | `29b96f4` | Review `review-2194` REQUEST_CHANGES (revert notice + Wazdakka/ceiling edge, fixed in `642e748`/`6ee85df`) + `review-2194-r2` APPROVE (0 findings); QA live Chrome Pass 1 PASS (6 scenarios, 0 console errors; 2 low UX notes in `parking-lot.md`); CI green on `6ee85df`. |
 | 21.95 Batch 18 review and QA leftovers | `70cc10e`, data `66d5bed` | Review APPROVE (3 low); patch REQUEST_CHANGES (2 low) -> fixed -> APPROVE; last fixes APPROVE; browser QA Pass 1 PASS, re-test PASS; print check NEW 0, GONE 0, accepted 1974 -> 1970; CI green on `144f2a3`. |
 | 21.96 A faction change can't leave units behind | `5eb5f76` | Review REQUEST_CHANGES (1 medium, layout) -> fixed -> APPROVE; dialog fix APPROVE; browser QA Pass 1 FAIL (1 major, 2 minor) -> loop 1 PASS; CI green on `c233e97`. |
+| 21.97 Two [Legends] squads | `aa2b206`, data `d03d916` | Review REQUEST_CHANGES (1 medium in a test, 2 low) -> fixed -> APPROVE; browser QA Pass 1 PASS; print check NEW 0, GONE 0, WAITING 6 -> 0, `21.10` 4 -> 0, accepted 1970; CI green on `c2f0ec0`. |
 | 22.00 Weapon skill on the 10th edition cards | `a3458a0` | APPROVE, no findings; QA PASS in pass 1; CI green on `4cd1efa`. |
 | 22.10 Weapon keywords on the 10th edition cards | `85c6f58` | APPROVE, two low notes that need no change; QA PASS in pass 1; CI green on `2973161`. |
 | 22.20 Ask before a delete that loses work | `79c54d5` | APPROVE three times (first version, pop-up, final look), low notes only; QA: the first version failed pass 1 and was replaced on the owner's design, whose behaviour passed, and the final look was measured in all four places; CI green on `97cd0e4`. |
@@ -1211,6 +1212,15 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Checked: 47,722 name matches over all 34 rosters agree with the ids; 1,122 roster pairs and 2,793 units through change, save, load, export and import. Not verified: a real phone (Android's back gesture, the on-screen keyboard), a screen reader.
   - Follow-up: 69 datasheets differ between rosters and keep their old version after a change: 21.43.
   - Docs: `src/components/README.md`, `src/utils/README.md` in the branch; `designs/21.90-army-limits.md` and the parking lot's pop-up line in the sync. Caught by: implementers; sync the last two.
+
+- [x] **21.97 Two [Legends] squads** *(parser, engine, data; owner 2026-12-30: "2 - 4 also fix"; merged 2026-12-30: app `aa2b206`, data `d03d916`)*
+  - Crusader Squad: print prices it by its Initiates and its Neophytes, in brackets, up to 20 models; BSData can't state that. The new datasheet flag `pointsByType` makes the cheapest tier that holds enough of every type the price (`resolvePointsByType`). All 66 mixes are reachable.
+  - Death Korps Grenadier Squad (Astra Militarum, Genestealer Cults): print lets a Heavy Weapons Team take two Grenadiers' place, a squad one model smaller that no single "-" reaches. The new datasheet field `modelSwap` is that step: a header click no one model answers swaps the two make-ups (`swapState` in `typeWargear.ts`), keeps the special weapons, and its hint says what else moves. A new squad, and a stored one without its model list, is the standard one.
+  - Both squads' make-ups are listed by hand in `scripts/bsdata/makeups.ts`, counts only; a row that matches nothing stops the parser. Three data records changed. Nothing new is stored.
+  - Checked: 2,259 other units unchanged against `main` (452,000 prices, 76,000 clicks); both Death Korps squads over all 56 states and 1,680 clicks. The slowest Crusader screen takes about 17 ms, was 14.5: the squad is larger, the code isn't slower.
+  - Not verified: print's own datasheets (the source is a transcription); header buttons of the Crusader by keyboard.
+  - The first run of the tests after the merge had one timeout (62 s of 60, `validate.test.ts`) with three heavy checks beside it; alone it takes 7 s.
+  - Docs: `.claude/rules/points-and-unit-size.md`, `src/data/README.md`, `src/utils/README.md`, `scripts/README.md`, `scripts/bsdata/README.md`, `.agents/TABLETOP_RULES.md` and the data repo's `DATA-NOTES.md` in the branches; `designs/8.00` in the sync. The task design `21.97-two-legends-squads.md` (last at `8d6aa09`) is deleted: what it decided is in those. Caught by: implementers; the reviewer `designs/8.00`; orchestrator the tabletop rules.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 

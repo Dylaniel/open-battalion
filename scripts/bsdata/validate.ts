@@ -354,6 +354,43 @@ const checkPricedMixes = (unit: Unit, where: string, errors: string[]): void => 
   }
 };
 
+/**
+ * A unit priced by model type (`Unit.pointsByType`) is not tried mix by mix: a squad pays the
+ * cheapest tier that holds it, so one tier must hold as many of every type as any other does.
+ */
+const checkPricedTypes = (unit: Unit, where: string, errors: string[]): void => {
+  const groups = Object.values(unit.modelGroups ?? {});
+  const perType = (composition: Record<string, number>): Map<string, number> => {
+    const sums = new Map<string, number>();
+    groups.forEach((g) => {
+      const type = g.typeId ?? g.id;
+      sums.set(type, (sums.get(type) ?? 0) + (composition[g.id] ?? 0));
+    });
+    return sums;
+  };
+  const tiers = (unit.pointTiers ?? []).map((tier) => perType(tier.composition));
+  const holdsEvery = tiers.some((top) =>
+    tiers.every((other) => Array.from(other).every(([type, n]) => (top.get(type) ?? 0) >= n))
+  );
+  if (!holdsEvery) errors.push(where + 'pointsByType: no pointTier holds the most of every model type');
+};
+
+/** A `modelSwap` is the step between the unit's two make-ups: two tiers that differ by it alone. */
+const checkModelSwap = (unit: Unit, where: string, errors: string[]): void => {
+  const swap = unit.modelSwap;
+  if (swap === undefined) return;
+  const ids = Object.keys(unit.modelGroups ?? {});
+  for (const id of [...Object.keys(swap.out), ...Object.keys(swap.in)]) {
+    if (!ids.includes(id)) errors.push(where + 'modelSwap names an unknown model group ' + id);
+  }
+  const tiers = (unit.pointTiers ?? []).map((tier) => tier.composition);
+  const leadsTo = (from: Record<string, number>, to: Record<string, number>): boolean =>
+    ids.every((id) => (to[id] ?? 0) === (from[id] ?? 0) - (swap.out[id] ?? 0) + (swap.in[id] ?? 0));
+  if (tiers.length !== 2 || !(leadsTo(tiers[0], tiers[1]) || leadsTo(tiers[1], tiers[0]))) {
+    errors.push(where + 'modelSwap needs two pointTiers that differ exactly by it');
+  }
+};
+
 const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: Set<string>): void => {
   checkPickReferences(unit, where, errors);
   checkSharedLimits(unit, where, errors);
@@ -419,11 +456,18 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
         }
       }
       for (const shared of (unit.sharedLimits ?? []).filter(readsModelsOnly)) {
-        const { count, max } = modelLimitAt(unit, shared, composition);
+        const { count, min, max } = modelLimitAt(unit, shared, composition);
         if (max !== null && count > max) {
           errors.push(
             where + 'pointTier ' + String(i) + ' breaks sharedLimit ' + shared.id + ': ' +
               String(count) + ' models, at most ' + String(max)
+          );
+        }
+        // Between a swap's two make-ups a minimum would refuse one of them.
+        if (unit.modelSwap !== undefined && min !== null && count < min) {
+          errors.push(
+            where + 'pointTier ' + String(i) + ' breaks sharedLimit ' + shared.id + ': ' +
+              String(count) + ' models, at least ' + String(min)
           );
         }
       }
@@ -439,6 +483,8 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
         }
       });
     }
-    checkPricedMixes(unit, where, errors);
+    if (unit.pointsByType === true) checkPricedTypes(unit, where, errors);
+    else checkPricedMixes(unit, where, errors);
+    checkModelSwap(unit, where, errors);
   }
 };

@@ -209,6 +209,8 @@ export interface RunDiagnostics {
   datasheetIds: Set<string>;
   /** Datasheets and ids of `gearFixes.ts` the run has applied. */
   gearFixes: Set<string>;
+  /** Datasheets whose row of `makeups.ts` the run has applied. */
+  makeups: Set<string>;
   /** Ids of the listed model entries a datasheet held and was built without (`excludedModels.ts`). */
   excludedModels: Set<string>;
   /** Invulnerable saves that could not be read or placed (`invulnerableSaves.ts`). */
@@ -316,6 +318,7 @@ export const newDiagnostics = (): RunDiagnostics => ({
   startingLoadouts: new Map<StartingLoadout, string[]>(),
   datasheetIds: new Set<string>(),
   gearFixes: new Set<string>(),
+  makeups: new Set<string>(),
   excludedModels: new Set<string>(),
   invulnerableProblems: new Set<string>(),
   unitNumbers: { met: new Set<string>(), problems: new Set<string>() },

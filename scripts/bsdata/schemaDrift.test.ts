@@ -23,6 +23,7 @@ import type {
   LimitWhen,
   LoadoutCapacity,
   ModelGroup,
+  ModelSwap,
   PickEffect,
   SharedLimit,
   Unit,
@@ -80,8 +81,7 @@ type ValueSpec =
   | { kind: 'integer' }
   | { kind: 'integerOrNull' }
   | { kind: 'boolean' }
-  | { kind: 'const'; value: string }
-  | { kind: 'true' }
+  | { kind: 'const'; value: string | boolean }
   | { kind: 'enum'; values: readonly string[] }
   | { kind: 'array'; items: ValueSpec }
   | { kind: 'record'; values: ValueSpec }
@@ -92,8 +92,7 @@ const sString = { kind: 'string' } as const;
 const sInt = { kind: 'integer' } as const;
 const sIntOrNull = { kind: 'integerOrNull' } as const;
 const sBool = { kind: 'boolean' } as const;
-const sTrue = { kind: 'true' } as const;
-const sConst = <const V extends string>(value: V) => ({ kind: 'const', value }) as const;
+const sConst = <const V extends string | boolean>(value: V) => ({ kind: 'const', value }) as const;
 const sEnum = <const V extends readonly string[]>(values: V) => ({ kind: 'enum', values }) as const;
 const sArray = <const I extends ValueSpec>(items: I) => ({ kind: 'array', items }) as const;
 const sRecord = <const V extends ValueSpec>(values: V) => ({ kind: 'record', values }) as const;
@@ -126,6 +125,7 @@ interface RefTypeMap {
   unitOption: UnitOption;
   detachmentBonus: DetachmentBonus;
   gamePhase: GamePhase;
+  modelSwap: ModelSwap;
   sharedLimit: SharedLimit;
   loadoutCapacity: LoadoutCapacity;
   extraProfile: ExtraProfile;
@@ -141,9 +141,7 @@ type TsOf<S> = S extends { kind: 'string' }
       ? number | null
       : S extends { kind: 'boolean' }
         ? boolean
-        : S extends { kind: 'true' }
-          ? true
-          : S extends { kind: 'const'; value: infer V }
+        : S extends { kind: 'const'; value: infer V }
           ? V
           : S extends { kind: 'enum'; values: readonly (infer E)[] }
             ? E
@@ -214,6 +212,8 @@ const unit: Fields<TenthUnit> = {
   missingDatasheet: 'army',
   modelGroups: 'optional',
   pointTiers: 'optional',
+  pointsByType: 'optional',
+  modelSwap: 'optional',
   wargearPoints: 'optional',
   crucible: 'optional',
   inPlayOnly: 'optional',
@@ -420,6 +420,10 @@ const anyWhen: Fields<AnyWhen> = {
   any: 'required',
 };
 
+const modelSwap: Fields<ModelSwap> = {
+  out: 'required',
+  in: 'required',
+};
 const sharedLimit: Fields<SharedLimit> = {
   id: 'required',
   name: 'required',
@@ -432,6 +436,7 @@ const sharedLimit: Fields<SharedLimit> = {
 /** The record of every object shape, by its path under the schema's `definitions`. */
 const shapes: Record<string, Record<string, 'required' | 'optional' | 'army'>> = {
   unit,
+  modelSwap,
   sharedLimit,
   loadoutCapacity,
   extraProfile,
@@ -495,6 +500,8 @@ const unitTypes = {
   detachmentBonuses: sArray(sRef('detachmentBonus')),
   modelGroups: sRecord(sRef('modelGroup')),
   pointTiers: sArray(sRef('pointTier')),
+  pointsByType: sConst(true),
+  modelSwap: sRef('modelSwap'),
   wargearPoints: sRecord(sInt),
   unitWargearGroups: sArray(sRef('choiceGroup')),
   unitWargearOptions: sArray(sRef('wargearOption')),
@@ -532,6 +539,11 @@ const extraProfileTypes = {
   stats: sRef('stats'),
   weapons: sArray(sRef('weapon')),
 } as const satisfies ValueMap<ExtraProfile>;
+
+const modelSwapTypes = {
+  out: sRecord(sInt),
+  in: sRecord(sInt),
+} as const satisfies ValueMap<ModelSwap>;
 
 const sharedLimitTypes = {
   id: sString,
@@ -605,10 +617,10 @@ const itemEffectTypes = {
   set: sRef('itemSet'),
   add: sRef('itemAdd'),
   optionIds: sArray(sString),
-  wholeUnit: sTrue,
+  wholeUnit: sConst(true),
   against: sEnum(['ranged']),
   when: sEnum(['leading', 'objective']),
-  inStatline: sTrue,
+  inStatline: sConst(true),
 } as const satisfies ValueMap<ItemEffect>;
 
 const itemSetTypes = {
@@ -786,6 +798,7 @@ const _verifyTypes: [
       typeof unitTypes
     >
   >,
+  AllTrue<VerifySpecs<ModelSwap, never, typeof modelSwapTypes>>,
   AllTrue<VerifySpecs<SharedLimit, never, typeof sharedLimitTypes>>,
   AllTrue<VerifySpecs<LoadoutCapacity, never, typeof loadoutCapacityTypes>>,
   AllTrue<VerifySpecs<ExtraProfile, never, typeof extraProfileTypes>>,
@@ -862,6 +875,7 @@ const _verifyTypes: [
   true,
   true,
   true,
+  true,
 ];
 expect(_verifyTypes.every(Boolean)).toBe(true);
 
@@ -898,6 +912,7 @@ const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
 
 /** Named schema definitions whose internal ref name is checked directly instead of expanding inline. */
 const NAMED_REFS = new Set<string>([
+  'modelSwap',
   'sharedLimit',
   'loadoutCapacity',
   'extraProfile',
@@ -944,8 +959,7 @@ function schemaNodeToSpec(root: Record<string, unknown>, node: Record<string, un
   if (Array.isArray(node.enum)) {
     return { kind: 'enum', values: node.enum.map(String) };
   }
-  if (node.const === true) return sTrue;
-  if (typeof node.const === 'string') {
+  if (typeof node.const === 'string' || typeof node.const === 'boolean') {
     return { kind: 'const', value: node.const };
   }
   if (Array.isArray(node.anyOf)) {

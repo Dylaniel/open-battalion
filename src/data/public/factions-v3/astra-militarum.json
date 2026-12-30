@@ -13082,6 +13082,20 @@
     "pointTiers": [
       {
         "composition": {
+          "grenadier": 7,
+          "heavy-weapons-team": 1,
+          "grenadier-w-grenade-launcher": 0,
+          "grenadier-w-heavy-stubber": 0,
+          "grenadier-w-meltagun": 0,
+          "grenadier-w-plasma-gun": 0,
+          "grenadier-w-sniper-rifle": 0,
+          "grenadier-w-flamer": 0,
+          "grenadier-sergeant": 1
+        },
+        "points": 110
+      },
+      {
+        "composition": {
           "grenadier": 9,
           "heavy-weapons-team": 0,
           "grenadier-w-grenade-launcher": 0,
@@ -13095,7 +13109,67 @@
         "points": 110
       }
     ],
+    "modelSwap": {
+      "out": {
+        "grenadier": 2
+      },
+      "in": {
+        "heavy-weapons-team": 1
+      }
+    },
     "sharedLimits": [
+      {
+        "id": "unit-composition",
+        "name": "Grenadiers",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "grenadier",
+              "grenadier-w-grenade-launcher",
+              "grenadier-w-heavy-stubber",
+              "grenadier-w-meltagun",
+              "grenadier-w-plasma-gun",
+              "grenadier-w-sniper-rifle",
+              "grenadier-w-flamer"
+            ]
+          }
+        ],
+        "min": 9,
+        "max": 9,
+        "limitModifiers": [
+          {
+            "field": "min",
+            "op": "set",
+            "value": 7,
+            "when": {
+              "count": {
+                "kind": "models",
+                "modelGroupIds": [
+                  "heavy-weapons-team"
+                ]
+              },
+              "op": "atLeast",
+              "value": 1
+            }
+          },
+          {
+            "field": "max",
+            "op": "set",
+            "value": 7,
+            "when": {
+              "count": {
+                "kind": "models",
+                "modelGroupIds": [
+                  "heavy-weapons-team"
+                ]
+              },
+              "op": "atLeast",
+              "value": 1
+            }
+          }
+        ]
+      },
       {
         "id": "special-weapons",
         "name": "Special Weapons",

@@ -20,12 +20,13 @@ Unit and detachment data for the army builder: what each file is for and the sha
 
 ## Shape of a unit
 
-Types live in `src/types/army.ts`. `unit.schema.json` (JSON Schema draft-07, one faction file) is the same shape in a form any tool can check: it lists every field, which are required and their allowed values, and rejects unknown fields, including the ones only a unit in an army has. When the shape changes, update the type, the schema and the field list in `scripts/bsdata/schemaDrift.test.ts` together. The schema describes the 10th-edition faction files only: the drift test omits by name the fields only 11th-edition data has, and keeps `Weapon.type` (optional for 11th) required.
+Types: `src/types/army.ts`. `unit.schema.json` (JSON Schema draft-07, one faction file) is the checkable form: every field, the required ones and allowed values; it rejects unknown fields, including those only a unit in an army has. When the shape changes, update the type, the schema and the field list in `scripts/bsdata/schemaDrift.test.ts` together. The schema describes the 10th-edition faction files only: the drift test omits by name the fields only 11th-edition data has, and keeps `Weapon.type` (optional for 11th) required.
 
 In `factions-v3`, each unit has:
 
-- `modelGroups`: the distinct model types in the unit (e.g. Sergeant and Intercessor), keyed by group id, each with its own stats, `minQuantity` and `maxQuantity`.
+- `modelGroups`: the unit's model groups (e.g. Sergeant and Intercessor), keyed by id, each with its own stats, `minQuantity` and `maxQuantity`.
 - `pointTiers`: priced squad configurations, each a `composition` (group id → count) plus `points`. A unit whose price depends on which models it has, not only how many (Wolf Guard Headtakers, the Outriders' ATV), has one tier for every legal composition (up to 100; past that the parser leaves those prices out). A priced unit has a tier at its smallest legal size, and every tier is within the model limits (`limitModifiers`, below).
+- `pointsByType`, `modelSwap` (21.97, `scripts/bsdata/makeups.ts`): each tier of a `pointsByType` unit means "up to this many of each model type"; `modelSwap` is the step from the standard squad to a smaller make-up.
 - `composition`: only on units inside a saved army, recording the player's current counts.
 - `role`: the army section. `HQ` means the unit or one of its own models is a Character.
 - `wargearPoints`: on the few units with paid items (and [Crucible] characters), the price of one copy by item key (`src/utils/itemPrice.ts`).
@@ -38,7 +39,7 @@ In `factions-v3`, each unit has:
 - `weapons`: ids are unique within the unit. A weapon that both shoots and fights is two entries under one name, the second directly after the first with `-melee` or `-ranged` on its id. `range` accepts a positive integer, `'Melee'`, or `'N/A'` (stays ranged); `strength` accepts a positive integer or upper-case dice expression (`diceValue`); `diceValue` requires upper-case `D`. `stats.movement` also accepts aircraft `N+` strings (`"20+"`).
 - `abilities`: the unit's own, with no detachment chosen: no enhancements, detachment rules or weapon abilities (`scripts/bsdata/README.md`). A name can appear twice, when two models of the unit have different texts under it, so never key on it. In the public prose-free data an ability is a bare name or `{ name, phase? }`, and a detachment bonus has no `description`: both are optional in the schema and types, and shown through `abilityParts` (`src/utils/abilityDisplay.ts`).
 
-`stats` and `basePoints` are what a unit with no `modelGroups` shows and costs. Points follow `.agents/TABLETOP_RULES.md`: tier-based by total model count, never per model. Ability and rules text must be verbatim from the source.
+`stats` and `basePoints` are what a unit with no `modelGroups` shows and costs. Points follow `.agents/TABLETOP_RULES.md`: tier-based, never per model. Ability and rules text must be verbatim from the source.
 
 ### Model types
 
@@ -47,11 +48,11 @@ BSData builds one model entry per *loadout* (`Sternguard Veteran w/ Bolt Rifle`,
 - `typeId`: identical for every group of a type, unique per type within the unit (a slug of `typeName`, suffixed `-2` on a clash).
 - `typeName`: the type's display name, identical for every member (`Sternguard Veteran`, `Battle Sister`).
 
-Groups are one type when they carry the same BSData Unit profile (name and M, T, SV, W, LD, OC) and the same model name once the loadout tail (`w/ ...`, `with ...`, a trailing `(...)`) is removed; the rule, its refinements and the hand-made override table are in `scripts/bsdata/modelTypes.ts` and the reasoning in `designs/8.00-wargear-by-model-type.md` (section 1). A two-type squad is usually leader and main models (`Sister Superior` and `Battle Sister`); when two types would share a name (Terminator Assault Squad's two Assault Terminators) the type is named by its group's full name. A one-group unit's `typeName` is the rule's name for it, so it can drop a tail the group name has (37 units: `Captain with Jump Pack` is the type `Captain`).
+Groups are one type when they carry the same BSData Unit profile (name and M, T, SV, W, LD, OC) and the same model name once the loadout tail (`w/ ...`, `with ...`, a trailing `(...)`) is removed; the rule, its refinements and the hand-made override table are in `scripts/bsdata/modelTypes.ts` and the reasoning in `designs/8.00-wargear-by-model-type.md` (section 1). Two types are usually leader and main models (`Sister Superior` and `Battle Sister`); when two types would share a name (Terminator Assault Squad's two Assault Terminators) the type is named by its group's full name. A one-group unit's `typeName` is the rule's name for it, so it can drop a tail the group name has (37 units: `Captain with Jump Pack` is the type `Captain`).
 
-The fields are additive: group ids, `pointTiers`, limits and `category` are unchanged (`category` is *not* the type's leader/main kind and is not derived from it; `getDisplayStats` reads it). The unit screen reads them through `src/utils/modelTypes.ts`; a group without them (fixtures, old data) is its own type. Saved armies and exported files don't hold them: they come from the datasheet.
+The fields are additive: ids, `pointTiers`, limits and `category` are unchanged (`category` is *not* the type's leader/main kind and is not derived from it; `getDisplayStats` reads it). `src/utils/modelTypes.ts` reads them; a group without them is its own type. Saved and exported armies don't hold them.
 
-Named models that share a statline are split into one type each by `MODEL_TYPE_OVERRIDES` where the printed datasheet gives each its own loadout (the Cadian Command Squad's four veterans); each is named by its group's name, and the four of Hell's Last all by `Lesk's Hero`. Add an entry only after checking print: `apart` when each model has its own loadout, `isolate` when only some groups have their own gear and the rest stay together (Imperial Navy Breachers), one block when any of them may take the option.
+Named models that share a statline are split into one type each by `MODEL_TYPE_OVERRIDES` where the printed datasheet gives each its own loadout (the Cadian Command Squad's four veterans); each is named by its group's name, and the four of Hell's Last all by `Lesk's Hero`. Check print before adding an entry: `apart` when each model has its own loadout, `isolate` when only some groups have their own gear and the rest stay together (Imperial Navy Breachers), one block when any of them may take the option.
 
 ### Wargear on a model group
 

@@ -208,11 +208,20 @@ export const applyTypeCountChange = (
   const before = stateOf(unit);
   if (delta !== -1) {
     const after = changeTypeCount(unit, before, typeId, delta);
+    // A "+" that swapped make-ups (`Unit.modelSwap`) takes models away too: what they held went
+    // with them, as on a "-".
+    const swapped = Object.entries(before.composition).some(
+      ([groupId, n]) => (after.composition[groupId] ?? 0) < n
+    );
     return withState(
       unit,
       before,
       after,
-      { typeId, takenOff: (to) => lostNames(unit, before, to) },
+      {
+        typeId,
+        takenOff: (to) => lostNames(unit, before, to),
+        ...(swapped ? { left: after } : {}),
+      },
       onRemoved
     );
   }

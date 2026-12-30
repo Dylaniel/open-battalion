@@ -1,6 +1,6 @@
 # scripts: the parsers
 
-How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10th edition, from BSData), the 11th-edition parser, and the repo's guard scripts. What the output means is in `src/data/README.md`; this file covers the scripts and how to run them. **Before changing the parser, read `scripts/bsdata/README.md`** (the pipeline, what the parser models and what it leaves out) and `.claude/skills/data-audit/SKILL.md`.
+How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10th edition, from BSData), the 11th-edition parser, and the repo's guard scripts. What the output means is in `src/data/README.md`; this file covers the scripts and how to run them. **Before changing the parser, read `scripts/bsdata/README.md`** (pipeline, what is modelled and left out) and `.claude/skills/data-audit/SKILL.md`.
 
 ## Files
 
@@ -39,11 +39,12 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/weaponModifiers.ts` | Path-carrying modifier pass (`collectWeaponModifiers`); shared helper for `crucibleProfiles.ts`. Pure. |
 | `bsdata/wargear.ts` | `buildWargear`, `buildUnitWargear` and what they need (`wargearGroupsOf`, `classifyContainerEntry`, defaults, per-N limits). Also returns the BSData source nodes of every group and option they emit (`sources`). |
 | `bsdata/startingLoadouts.ts` | What a model starts with where BSData's default is unusable or not print's (16.10, 21.24): `STARTING_LOADOUTS`. Pure. |
+| `bsdata/makeups.ts` | `HAND_MAKEUPS`: hand-listed squad make-ups (21.97). Pure. |
 | `bsdata/gearFixes.ts` | Hand fixes to gear and limits by datasheet id (21.24, 21.14, 21.83): `GEAR_FIXES`, and how it is applied. Pure. |
 | `bsdata/sharedLimits.ts`, `errorCaps.ts` | `Unit.sharedLimits`; `errorCaps.ts` reads tiered and per-N-models `add error` caps for it (21.13). Pure. |
 | `bsdata/limits.ts` | Limit modifiers: `bakeStaticBounds` (as a group is built), `attachLimits` (once every model group exists) and `modelBoundsAt` (by `src/utils/wargearLimits.ts`). Testable. |
 | `bsdata/modelTypes.ts` | Model types: `assignModelTypes` decides which of a unit's loadout ModelGroups are one model type (rule: `src/data/README.md`, "Model types"), and the `MODEL_TYPE_OVERRIDES` table (named models with their own loadouts) forces groups together or apart by datasheet id. Pure. |
-| `bsdata/validate.ts` | `validateUnit`: the per-unit checks behind the run report and `--validate`: the unit schema, then what a schema can't express (ids, min/max, points, tiers within model and shared limits, a tier for every mix where one size has two prices, and what a [Crucible] pick, price, step, shared limit, `startOptionIds` or `equippedCounts` names). Pure. |
+| `bsdata/validate.ts` | `validateUnit`: the per-unit checks behind the run report and `--validate`: the unit schema, then what a schema can't express (ids, min/max, points, tiers within model and shared limits, a tier for every mix where one size has two prices (`pointsByType`: one holding each type's most), swap tiers, and what a [Crucible] pick, price, step, shared limit, `startOptionIds` or `equippedCounts` names). Pure. |
 | `bsdata/publicExport.ts` | Pure deterministic exporter (`toPublicUnit`, `buildPublicExport`, `serializePublic`): strips ability/bonus text and `invulnerableSaveCondition` after computing `phase` tags, then checks schema, `findProse`, and round-trip. |
 | `bsdata/schema.ts` | Compiles `src/data/unit.schema.json` with `ajv` (scripts/tests only) and caps errors at `MAX_SCHEMA_ERRORS`. `schemaFixture.ts` is the small valid unit; `schemaDrift.test.ts` pins the schema to `src/types/army.ts`. |
 | `parse-11e.ts` | Entry point of the 11th-edition parser: a thin CLI over `ed11/run.ts`. |
@@ -116,18 +117,18 @@ To remove only a link, in Git Bash, PowerShell or cmd: `node -e "require('fs').r
 
 ## `npm run verify`
 
-Runs type-check, lint, tests, `doc-check.mjs`, and game-data checks at once without building or rewriting files. Reports skipped tests on the `tests` line and notes when `hasPrivateData` is false. With `--data`: `repro-check.mjs` and `export-public-data.ts --check` need linked private data (`hasPrivateData`); `import-roundtrip.ts` (`--data-dir <dir>`) uses linked private data or `src/data/public/factions-v3`.
+Runs type-check, lint, tests, `doc-check.mjs` and game-data checks without building or rewriting files. Reports skipped tests on the `tests` line and notes when `hasPrivateData` is false. With `--data`: `repro-check.mjs` and `export-public-data.ts --check` need linked private data (`hasPrivateData`); `import-roundtrip.ts` (`--data-dir <dir>`) uses linked private data or `src/data/public/factions-v3`.
 
 ## Checking a run
 
-Use the existing checks rather than writing new ones:
+Use the existing checks:
 - **In this repo** (`.claude/skills/data-audit/`): `repro-check.mjs`, does the parser reproduce the data; `import-roundtrip.ts`, every unit through export and import.
 - **In the private data repo** (`warhammerEditionData/.claude/skills/data-checks/`): the comparison of every faction file with print (the print check, after every parser run), the structure of every file, per-unit changes against a git ref, looking up a BSData entry by id or name, and printing one unit from any source.
 
-A parser change alters files in the data repo, so it is committed there; the parser itself is committed here.
+A parser change's output is committed in the data repo, the parser here.
 
-Validate over all the data, not a sample. Also run `--validate`, `npx tsc --noEmit` and `npm test`.
+Validate all the data, not a sample. Also run `--validate`, `tsc --noEmit`, `npm test`.
 
 ## Tests
 
-Parser changes ship tests (`AGENTS.md` §6) next to the code. `parse-bsdata.ts` can't be imported by a test: it calls `main()` when loaded, which runs a full parse. Logic that needs tests lives in `scripts/bsdata/`, which has no side effects; a task that touches logic still in `parse-bsdata.ts` moves it there first, as its own commit. A move must not change the output, which `repro-check.mjs` proves. Checks over the whole generated data stay in the two skills above, not in `npm test`.
+Parser changes ship tests (`AGENTS.md` §6). `parse-bsdata.ts` can't be imported by a test: it calls `main()` when loaded, which runs a full parse. Logic that needs tests lives in `scripts/bsdata/`, which has no side effects; a task that touches logic still in `parse-bsdata.ts` moves it there first, as its own commit. A move must not change the output (`repro-check.mjs`). Checks over the whole generated data stay in the two skills above, not in `npm test`.

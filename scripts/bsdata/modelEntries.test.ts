@@ -489,9 +489,10 @@ describe.runIf(HAS_REAL_DATA)('model bounds and profiles in src/data/factions-v3
       { points: 100, total: 5 },
       { points: 190, total: 10 },
     ]);
-    expect(tiersOf('astra-militarum.json', 'death-korps-grenadier-squad-legends')).toEqual([
-      { points: 110, total: 10 },
-    ]);
+    // Two make-ups for one price: the smaller one has the Heavy Weapons Team (task 21.97).
+    expect(tiersOf('astra-militarum.json', 'death-korps-grenadier-squad-legends')).toEqual(
+      [9, 10].map((total) => ({ points: 110, total }))
+    );
     expect(tiersOf('chaos-space-marines.json', 'plague-marines')).toEqual([
       { points: 95, total: 5 },
       { points: 130, total: 7 },
@@ -521,6 +522,25 @@ describe.runIf(HAS_REAL_DATA)('model bounds and profiles in src/data/factions-v3
       { points: 80, total: 5 },
       { points: 160, total: 10 },
     ]);
+  });
+
+  it('Crusader Squad [Legends]: one tier per printed line, read by model type (task 21.97)', () => {
+    const u = findUnit('black-templars.json', 'crusader-squad-legends');
+    expect(u.pointsByType).toBe(true);
+    const counts = (composition: Record<string, number>, prefix: string): number =>
+      Object.entries(composition).reduce((sum, [id, n]) => sum + (id.startsWith(prefix) ? n : 0), 0);
+    const tiers = u.pointTiers ?? [];
+    expect(
+      tiers.map((t) => [counts(t.composition, 'initiate'), counts(t.composition, 'neophyte')])
+    ).toEqual([
+      [4, 0],
+      [4, 5],
+      [9, 0],
+      [9, 10],
+    ]);
+    const points = tiers.map((t) => t.points);
+    expect(points).toEqual([...points].sort((a, b) => a - b));
+    expect(new Set(points).size).toBe(4);
   });
 
   it('Crusader Squad: 10m/150pt with 4 Neophytes and 20m/300pt with 8 Neophytes', () => {
@@ -1364,6 +1384,43 @@ describe('point tiers and the limits that change with the unit (task 21.00)', ()
     return buildPointTiers({ groups, boundInputs: inputs, tree, basePoints, costModifiers, groupCosts, extraTotals: [] });
   };
   const size = (composition: Record<string, number>): number => Object.values(composition).reduce((a, b) => a + b, 0);
+
+  describe('a datasheet with hand-listed make-ups (task 21.97)', () => {
+    const groups = [bare('boss', 1, 1), bare('troop', 0, 9), bare('other', 0, 9), bare('recruit', 0, 10)];
+    const { inputs, tree } = shapeOf(groups, []);
+    const build = (makeups: Record<string, number>[]) =>
+      buildPointTiers({
+        groups,
+        boundInputs: inputs,
+        tree,
+        basePoints: 10,
+        costModifiers: [
+          { kind: 'set', value: 30, when: { op: 'atLeast', value: 6, groupIds: ['troop', 'other'] } },
+          { kind: 'set', value: 20, when: { op: 'atLeast', value: 1, groupIds: ['recruit'] } },
+        ],
+        groupCosts: {},
+        extraTotals: [],
+        makeups: { datasheetId: 'sheet', unit: 'Test unit', why: 'test', makeups },
+      });
+
+    it('writes one tier per make-up, every group named, priced by the cost modifiers', () => {
+      const built = build([
+        { boss: 1, troop: 9 },
+        { boss: 1, troop: 4, recruit: 5 },
+        { boss: 1, troop: 4 },
+      ]);
+      expect(built.pointTiers).toEqual([
+        { composition: { boss: 1, troop: 4, other: 0, recruit: 0 }, points: 10 },
+        { composition: { boss: 1, troop: 4, other: 0, recruit: 5 }, points: 20 },
+        { composition: { boss: 1, troop: 9, other: 0, recruit: 0 }, points: 30 },
+      ]);
+      expect(built).toMatchObject({ usePerModelCost: false, unsupported: 0, leftOut: [] });
+    });
+
+    it('refuses a make-up that names a group the datasheet lacks', () => {
+      expect(() => build([{ boss: 1, nobody: 4 }])).toThrow('Test unit: no model group nobody');
+    });
+  });
 
   describe('what a bound on the search leaves out is returned', () => {
     // A leader, three kinds of 0-9 in a wrapper, and an extra model with a price of its own.
