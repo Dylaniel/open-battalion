@@ -10,6 +10,7 @@ import {
   keepWithinArmyLimits,
 } from '../utils/armyLimits';
 import { getEdition } from '../editions/registry';
+import { getForeignUnitWarnings } from '../utils/factionChange';
 import { applyArmyEdit } from '../utils/armyForm';
 import { getUnitsForCategory, isOfferedUnder } from '../utils/armyCategories';
 import { CATEGORIES, getArmyUnits } from '../utils/armyDefinitions';
@@ -74,12 +75,16 @@ export default function ArmyDetailTab({
     setLastRevertToken(revertToken);
     setNotice(null);
   }
-  const { units: allUnits, loading } = useFactionUnits(army.edition, army.faction, army.subFaction);
+  const picker = useFactionUnits(army.edition, army.faction, army.subFaction);
+  const { units: allUnits, loading } = picker;
 
   const allArmyUnits = getArmyUnits(army);
   const currentPoints = getArmyTotalPoints(army);
   const isOverPoints = currentPoints > army.points;
-  const compositionWarnings = getEdition(army.edition).getCompositionWarnings(army);
+  const compositionWarnings = [
+    ...getEdition(army.edition).getCompositionWarnings(army),
+    ...getForeignUnitWarnings(army, picker),
+  ];
   const selectedUnit = selectedUnitId
     ? (allArmyUnits.find((u) => u.id === selectedUnitId) ?? null)
     : null;

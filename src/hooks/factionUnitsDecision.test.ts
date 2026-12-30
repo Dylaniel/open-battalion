@@ -96,6 +96,7 @@ describe('loadUnits', () => {
     expect(await loadUnits({ edition: '11th', roster: 'Orks' }, loadRoster)).toEqual({
       key: rosterKey('11th', 'Orks'),
       units: [FAKE_GENERIC_11TH],
+      failed: true,
     });
   });
 });
@@ -110,6 +111,16 @@ describe('viewPickerUnits', () => {
       units,
       loading: false,
     });
+  });
+
+  it('passes a failed load on, only for the roster it was for', () => {
+    const failed: LoadedUnits = { ...loaded, failed: true };
+    expect(viewPickerUnits({ edition: '10th', roster: 'Orks' }, failed, units, false).failed).toBe(
+      true
+    );
+    expect(viewPickerUnits({ edition: '10th', roster: 'Necrons' }, failed, units, false)).toEqual(
+      waiting
+    );
   });
 
   it('stays loading while a load is running', () => {

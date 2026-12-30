@@ -1,10 +1,11 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Army } from '../types/army';
 import ArmyNoteField from './ArmyNoteField';
 import FactionSelects from './FactionSelects';
 import { getArmyFormError, parsePointsText } from '../utils/armyForm';
+import { createFactionChangeGate } from '../utils/factionChange';
 import { getEdition } from '../editions/registry';
 import ActionButton from './ActionButton';
 import SurfaceCard from './SurfaceCard';
@@ -37,19 +38,34 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
 
   const [error, setError] = useState<string | null>(null);
 
+  // A change of faction or chapter waits for the new roster (`factionChange.ts`). Any further
+  // edit, and closing the pop-up, drops the waiting check.
+  const [checking, setChecking] = useState(false);
+  const [gate] = useState(() => createFactionChangeGate(setChecking));
+  useEffect(() => () => gate.cancel(), [gate]);
+  const armyRef = useRef(army);
+  useLayoutEffect(() => {
+    armyRef.current = army;
+  }, [army]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const points = parsePointsText(pointsText);
     const problem = getArmyFormError({ ...formData, points });
     setError(problem);
-    if (problem === null) {
-      const trimmed = formData.note.trim();
-      onSubmit({ ...formData, points, note: trimmed || undefined });
-    }
+    if (problem !== null) return;
+    const note = formData.note.trim() || undefined;
+    void gate.submit({
+      getArmy: () => armyRef.current,
+      selection: formData,
+      save: () => onSubmit({ ...formData, points, note }),
+      refuse: setError,
+    });
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    gate.cancel();
     setError(null);
 
     if (name === 'points') {
@@ -100,6 +116,7 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
               detachment: formData.detachment,
             }}
             onChange={(next) => {
+              gate.cancel();
               setError(null);
               setFormData((prev) => ({ ...prev, ...next, subFaction: next.subFaction }));
             }}
@@ -129,7 +146,7 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
             <ActionButton type="button" variant="secondary" onClick={onClose}>
               Cancel
             </ActionButton>
-            <ActionButton type="submit" variant="primary">
+            <ActionButton type="submit" variant="primary" disabled={checking}>
               Save Changes
             </ActionButton>
           </div>

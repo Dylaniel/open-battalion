@@ -24,7 +24,9 @@ export type ArmyCompositionWarningKind =
   | 'no-battleline'
   | 'datasheet-limit'
   | 'crucible-limit'
-  | 'army-item-limit';
+  | 'army-item-limit'
+  /** Added by `factionChange.ts`, which needs the loaded roster. */
+  | 'wrong-roster';
 
 export interface ArmyCompositionWarning {
   kind: ArmyCompositionWarningKind;
