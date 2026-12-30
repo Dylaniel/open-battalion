@@ -21,11 +21,11 @@ The pipeline in `scripts/parse-bsdata.ts` and its modules here, what they model,
 
 ## What it models, and what it doesn't
 
-- **Abilities** (`bsdata/abilities.ts`, 19.10): the unit's own, nothing else.
-  - *Read:* `Abilities` and `CHOICE_ABILITY_PROFILES` at any depth; core/faction rules on datasheet, models, groups, and root link.
-  - *Left out:* entries hidden with no detachment (`bsdata/hidden.ts`), enhancements, Crusade, `WEAPON_ABILITY_RULES`, `EXPLAINING_RULE_LINKS`, and rule links beside an `Abilities` profile. Base units keep anything visible to any importing chapter.
-  - *Print over BSData* (`abilities.ts`): `ALSO_JUDGED_IN` and `LISTED_ALTHOUGH_HIDDEN` (missing/unmatched fails run).
-  - Duplicate names only for two model entries with different texts. Unlisted types/conditions reported.
+- **Abilities** (`bsdata/abilities.ts`, `bsdata/addedRules.ts`, 19.10, 21.32): the unit's own, nothing else.
+  - *Read:* `Abilities` and `CHOICE_ABILITY_PROFILES` at any depth; core/faction rules on datasheet, models, groups, and root link. Output names apply `field="name"` rule-link modifiers (`append` with normalised whitespace join, `set`; unknown conditions skipped and reported), `RULE_VALUE_OVERRIDES`, and `normaliseRuleName` (`[Aura]`/`[Psychic]` → `(Aura)`/`(Psychic)`). Base names stay on `Candidate.name` for matching (`WEAPON_ABILITY_RULES`, `EXPLAINING_RULE_LINKS`, Crucible).
+  - *Left out:* entries hidden with no detachment (`bsdata/hidden.ts`), enhancements, Crusade, `WEAPON_ABILITY_RULES`, `EXPLAINING_RULE_LINKS`, `GENERAL_EXCLUDED_RULES` (`Unit Composition`), `REMOVED_RULES`, and rule links beside an `Abilities` profile. Base units keep anything visible to any importing chapter.
+  - *Print over BSData* (`abilities.ts`, `addedRules.ts`): `ALSO_JUDGED_IN`, `LISTED_ALTHOUGH_HIDDEN`, `RULE_VALUE_OVERRIDES`, `ADDED_RULES` (optional `catalogueFile`, `value`, `suffix`), `REMOVED_RULES`. Missing, unmatched, or already-provided rows fail the run.
+  - Dedupe prefers valued over unvalued per base name; distinct values stay, and same base name twice only for two models with different texts. Unlisted types/conditions reported.
 - **Modifiers.** Besides the `hidden` and `category` ones read for abilities, five kinds are read:
   - weapon ones (`weaponModifiers.ts`), only if true with nothing picked; a correction row's `bsdata` is the modified value. Other than `set` or keyword `append`, or two values for one profile, fails;
   - point-cost `set` / `increment` / `decrement` ("Point cost modifiers" below);
@@ -57,12 +57,12 @@ The pipeline in `scripts/parse-bsdata.ts` and its modules here, what they model,
   - Limits over the whole army are not read: a keyword counted over the roster is taken as absent.
 - **`catalogueLink`** is read only for chapter overlays and `DATASHEET_LIBRARIES` checks; allies come from `ALLY_LIBRARIES`, never from links.
 - **Wargear defaults** (`buildWargear`):
-  - the group's `defaultSelectionEntryId`, matched by id. If that id sits outside the group, the one choice of the same name (case ignored) is used (`defaultEntryName`); two such choices give no default;
-  - `defaultAmount` on an entry or `entryLink` also marks a default. Amounts that sum to more than the group's `max` are ignored;
-  - a `defaultSelectionEntryId` that names no entry of the group is dropped;
-  - **default by group name**: a group with `min >= 1` and still no default takes the one choice whose `slug` equals the group name's (the Cadian veteran's "Laspistol"). Two choices with that name, none, or a group default of `"none"` give no default. The choice joins `equippedWargear` and `replaces`, as any default does. The report still lists an unusable BSData id;
-  - `"none"` means no default; `defaultAmount` on a model entry is not wargear: it is the number of that entry a new squad starts with (`modelEntries.ts`);
-  - **starting loadouts** (16.10, 21.24, `startingLoadouts.ts`): where BSData's default is unusable or not print's, the table's option ids (twice = two copies) replace the rules above, one-choice additions included. Options join `equippedWargear` and `replaces`; `fixedIds` are carried, not offered; an empty list clears the default; `startPickIds` become `startOptionIds` (removable picks, no default). `datasheetId`/`modelId` scope shared groups. Bad ids or excess copies fail the run. Check print first.
+  - the group's `defaultSelectionEntryId`, by id; if outside the group, the one choice of the same name (`defaultEntryName`);
+  - `defaultAmount` on an entry/`entryLink` marks a default (ignored if sum exceeds `max`);
+  - an unmatched `defaultSelectionEntryId` is dropped;
+  - **default by group name**: a `min >= 1` group with no other default takes the one choice with matching `slug` (`default` `"none"` gives none). Unusable ids stay reported;
+  - `"none"` means no default; `defaultAmount` on a model entry is its starting count (`modelEntries.ts`);
+  - **starting loadouts** (16.10, 21.24, `startingLoadouts.ts`): replaces defaults (twice = two copies) and one-choice additions. `fixedIds` are carried, not offered; `[]` clears the default; `startPickIds` become removable `startOptionIds`. `datasheetId`/`modelId` scope shared groups. Bad ids/excess fail run. Check print first.
 - **Hand fixes to gear** (`gearFixes.ts`, 21.24, 21.14, 21.83), by datasheet id (one entry each), for what no rule reads: carried items (repeated names set `equippedCounts`), fixed items, node patches (an `append` of something the node already holds fails; a weapon added this way is a link to BSData's own entry, so its numbers stay in the data), renames of options and, by `itemRenames`, of carried items (display only: ids are kept, saved picks use them), `notOffered` (all groups or one `modelGroupId`, kept at `max: 0`, so saved picks survive), `optionMax` (fails if missing, already at or below, or max-modified), and `sharedLimits` (fails on conflicts with parsed limits or missing targets; `replaces: true` swaps by id). An id not found fails the run; `carried` names go unchecked. Check print first.
 - **Listed optional weapons, unit-level additions, and group patches (`modelGroupLinks.ts`):**
   - `DIRECT_OPTION_ENTRIES`: optional `selectionEntry` or `entryLink` entries directly on a model become optional additions; other such entries are dropped. Unconstrained inline weapon `selectionEntry` entries on a model (`hasWeaponProfile`, no limits) join `equippedWargear` (`addUnconstrainedWeaponEntries`).
