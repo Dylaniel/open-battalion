@@ -22,6 +22,8 @@ export interface UseFactionUnitsResult {
    * add, not for looking a unit up by id.
    */
   units: Unit[];
+  /** The roster as loaded, hidden datasheets included: for what belongs to it (`factionChange.ts`). */
+  rosterUnits: Unit[];
   loading: boolean;
   /** The wanted roster couldn't be loaded, so `units` say nothing about what it offers. */
   failed?: true;
@@ -76,6 +78,7 @@ export const viewPickerUnits = (
   const isCurrent: boolean = loaded?.key === rosterKey(edition, roster);
   return {
     units: isCurrent ? pickerUnits : [],
+    rosterUnits: isCurrent && loaded ? loaded.units : [],
     loading: loading || !isCurrent,
     ...(isCurrent && loaded?.failed ? { failed: true as const } : {}),
   };

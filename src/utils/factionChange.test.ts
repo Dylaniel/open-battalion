@@ -26,7 +26,7 @@ import {
   loadRealFactionSync,
 } from './testRealData';
 import { createArmyUnit, getFactionDataSlug } from './unitUtils';
-import { dedupeIdenticalDatasheets, withoutInPlayOnly } from './uniqueDatasheets';
+import { loadUnits, viewPickerUnits } from '../hooks/factionUnitsDecision';
 
 /** A made-up datasheet or army unit: only what the check reads matters. */
 const unit = (name: string, extra: Partial<Unit> = {}): Unit => ({
@@ -66,7 +66,7 @@ afterEach(() => {
 });
 
 describe('findForeignUnits', () => {
-  const offered = [
+  const roster = [
     unit('Shared Squad'),
     unit('Allied Walker', { allyGroup: 'titan' }),
     unit('Test Generic', { faction: 'Space Marines' }),
@@ -82,7 +82,7 @@ describe('findForeignUnits', () => {
       unit('Test Generic'),
       unit('Chapter Hero'),
     ]);
-    expect(names(findForeignUnits(army, offered))).toEqual(['Chapter Hero']);
+    expect(names(findForeignUnits(army, roster))).toEqual(['Chapter Hero']);
   });
 
   it('matches by name under another id, whatever the case or apostrophe', () => {
@@ -90,15 +90,17 @@ describe('findForeignUnits', () => {
       unit('Twin Squad', { id: 'twin-squad-2', datasheetId: 'twin-squad-2' }),
       unit("CAPTAIN'S GUARD"),
     ]);
-    expect(findForeignUnits(army, offered)).toEqual([]);
+    expect(findForeignUnits(army, roster)).toEqual([]);
   });
 
   it('tells a [Legends] datasheet from the other one of its name', () => {
     const army = armyOf('Orks', [unit('Old Walker'), unit('Shared Squad [Legends]')]);
-    expect(names(findForeignUnits(army, offered))).toEqual([
-      'Old Walker',
-      'Shared Squad [Legends]',
-    ]);
+    expect(names(findForeignUnits(army, roster))).toEqual(['Old Walker', 'Shared Squad [Legends]']);
+  });
+
+  it('counts a datasheet the picker hides as the roster’s own', () => {
+    const hidden = unit('Hidden Hero', { inPlayOnly: true });
+    expect(findForeignUnits(armyOf('Orks', [unit('Hidden Hero')]), [hidden])).toEqual([]);
   });
 
   it('never counts a unit whose datasheet is missing', () => {
@@ -215,17 +217,32 @@ describe('createFactionChangeGate', () => {
     expect(t.checking).toEqual([true, false]);
   });
 
-  it('refuses a unit the new roster lacks, or offers only as in play', async () => {
-    for (const offered of [[unit('Else')], [unit('Shared Squad', { inPlayOnly: true })]]) {
-      const t = setUp();
-      const done = t.submit();
-      t.loads[0].resolve(offered);
-      await done;
-      expect(t.save).not.toHaveBeenCalled();
-      expect(t.refuse).toHaveBeenCalledWith(
-        "Orks can't take Shared Squad. Delete it from the army first, or keep the current faction or chapter."
-      );
-    }
+  it('refuses a unit the new roster lacks', async () => {
+    const t = setUp();
+    const done = t.submit();
+    t.loads[0].resolve([unit('Else')]);
+    await done;
+    expect(t.save).not.toHaveBeenCalled();
+    expect(t.refuse).toHaveBeenCalledWith(
+      "Orks can't take Shared Squad. Delete it from the army first, or keep the current faction or chapter."
+    );
+  });
+
+  it('judges a picker-hidden datasheet by the roster it changes to', async () => {
+    const army = armyOf('Necrons', [unit('Hidden Hero', { inPlayOnly: true })]);
+    const has = setUp(army);
+    const allowed = has.submit();
+    has.loads[0].resolve([unit('Hidden Hero', { inPlayOnly: true })]);
+    await allowed;
+    expect(has.save).toHaveBeenCalledTimes(1);
+    expect(has.refuse).not.toHaveBeenCalled();
+
+    const lacks = setUp(army);
+    const refused = lacks.submit();
+    lacks.loads[0].resolve([unit('Else')]);
+    await refused;
+    expect(lacks.save).not.toHaveBeenCalled();
+    expect(lacks.refuse.mock.calls[0][0]).toContain("Orks can't take Hidden Hero.");
   });
 
   it('refuses when the roster can not be loaded, and a later try works', async () => {
@@ -319,7 +336,7 @@ describe('createFactionChangeGate', () => {
 
 describe('getForeignUnitWarnings', () => {
   const army = armyOf('Orks', [unit('A'), unit('B'), unit('C'), unit('D'), unit('D')]);
-  const ready = { units: [unit('A')], loading: false };
+  const ready = { rosterUnits: [unit('A')], loading: false };
 
   it('is one line naming every unit the roster lacks, each datasheet once', () => {
     expect(getForeignUnitWarnings(army, ready)).toEqual([
@@ -331,9 +348,18 @@ describe('getForeignUnitWarnings', () => {
     expect(getForeignUnitWarnings(armyOf('Orks', [unit('A')]), ready)).toEqual([]);
   });
 
+  it('says nothing of a datasheet the picker hides in the army’s own roster', () => {
+    const hidden = unit('Hidden Hero', { inPlayOnly: true });
+    expect(
+      getForeignUnitWarnings(armyOf('Orks', [hidden]), { rosterUnits: [hidden], loading: false })
+    ).toEqual([]);
+  });
+
   it('is absent while loading, after a failed load, and without a faction', () => {
-    expect(getForeignUnitWarnings(army, { units: [], loading: true })).toEqual([]);
-    expect(getForeignUnitWarnings(army, { units: [], loading: false, failed: true })).toEqual([]);
+    expect(getForeignUnitWarnings(army, { rosterUnits: [], loading: true })).toEqual([]);
+    expect(getForeignUnitWarnings(army, { rosterUnits: [], loading: false, failed: true })).toEqual(
+      []
+    );
     expect(getForeignUnitWarnings({ ...army, faction: '' }, ready)).toEqual([]);
   });
 });
@@ -342,9 +368,8 @@ describe.skipIf(!HAS_REAL_DATA)('the real public data', () => {
   const edition = getEdition('10th');
   const chapters = edition.subFactions['Space Marines'];
   const rosters = [...edition.factions, ...chapters];
-  /** Every datasheet of a roster, and those its picker lists. */
+  /** Every datasheet of each roster, as `loadRoster` gives it. */
   const full = new Map<string, Unit[]>();
-  const offered = new Map<string, Unit[]>();
 
   const parentOf = (roster: string): FactionSelection =>
     chapters.includes(roster)
@@ -354,38 +379,61 @@ describe.skipIf(!HAS_REAL_DATA)('the real public data', () => {
   beforeAll(async () => {
     const loader = createRealDataLoader();
     for (const roster of rosters) {
-      const units = await loader.loadRoster(roster, '10th');
-      full.set(roster, units);
-      offered.set(roster, withoutInPlayOnly(dedupeIdenticalDatasheets(units)));
+      full.set(roster, await loader.loadRoster(roster, '10th'));
     }
   }, 120_000);
 
   const unitsOf = (map: Map<string, Unit[]>, roster: string): Unit[] => map.get(roster) ?? [];
 
-  it('takes every datasheet a roster’s picker lists, under any of its ids', () => {
+  it('gives no warning for any datasheet in an army of its roster, hidden ones included', async () => {
+    const loader = createRealDataLoader();
     let compared = 0;
+    let hidden = 0;
     for (const roster of rosters) {
-      const held = withoutInPlayOnly(unitsOf(full, roster));
-      const army = armyOf('Space Marines', held);
-      expect(findForeignUnits(army, unitsOf(offered, roster)), roster).toEqual([]);
+      const held = unitsOf(full, roster);
+      const loaded = await loadUnits({ edition: '10th', roster }, loader.loadRoster);
+      const view = viewPickerUnits({ edition: '10th', roster }, loaded, [], false);
+      const army = armyOf('Space Marines', held, parentOf(roster));
+      expect(getForeignUnitWarnings(army, view), roster).toEqual([]);
+      expect(view.rosterUnits, roster).toHaveLength(held.length);
       compared += held.length;
+      hidden += held.filter((u) => u.inPlayOnly === true).length;
     }
-    if (process.env.SWEEP) console.log({ rosters: rosters.length, ownUnits: compared });
+    if (process.env.SWEEP) console.log({ rosters: rosters.length, ownUnits: compared, hidden });
     expect(rosters).toHaveLength(34);
+    expect(hidden).toBeGreaterThan(0);
+  });
+
+  it('keeps a hidden datasheet in rosters that have it, and only there', () => {
+    const calgar = unitsOf(full, 'Ultramarines').filter((u) => u.name === 'Marneus Calgar');
+    expect(calgar.map((u) => u.inPlayOnly)).toEqual([true]);
+    const army = armyOf('Space Marines', calgar, parentOf('Ultramarines'));
+    expect(findForeignUnits(army, unitsOf(full, 'Ultramarines'))).toEqual([]);
+    expect(names(findForeignUnits(army, unitsOf(full, 'Space Marines')))).toEqual([
+      'Marneus Calgar',
+    ]);
+
+    const rippers = unitsOf(full, 'Tyranids').filter(
+      (u) => u.name === 'Ripper Swarms (Parasite of Mortrex)'
+    );
+    expect(rippers.map((u) => u.inPlayOnly)).toEqual([true]);
+    const swarm = armyOf('Tyranids', rippers);
+    expect(findForeignUnits(swarm, unitsOf(full, 'Genestealer Cults'))).toEqual([]);
+    expect(findForeignUnits(swarm, unitsOf(full, 'Orks'))).toHaveLength(1);
   });
 
   it('refuses every chapter’s own units in another chapter and in Space Marines', () => {
-    const marines = new Set(unitsOf(offered, 'Space Marines').map((u) => u.name));
+    const marines = new Set(unitsOf(full, 'Space Marines').map((u) => u.name));
     let pairs = 0;
     let compared = 0;
     for (const chapter of chapters) {
-      const own = withoutInPlayOnly(loadRealFactionSync(getFactionDataSlug(chapter))).filter(
+      const own = loadRealFactionSync(getFactionDataSlug(chapter)).filter(
         (u) => !marines.has(u.name)
       );
       const army = armyOf('Space Marines', own, { subFaction: chapter });
       for (const other of ['Space Marines', ...chapters]) {
         if (other === chapter) continue;
-        const foreign = findForeignUnits(army, unitsOf(offered, other));
+        const foreign = findForeignUnits(army, unitsOf(full, other));
         expect(names(foreign), `${chapter} in ${other}`).toEqual(names(own));
         pairs += 1;
         compared += own.length;
@@ -399,9 +447,9 @@ describe.skipIf(!HAS_REAL_DATA)('the real public data', () => {
     let compared = 0;
     for (const chapter of chapters) {
       const excluded = new Set(getChapterOverlay(chapter, '10th')?.excludedBaseUnitIds);
-      const shared = unitsOf(offered, 'Space Marines').filter((u) => !excluded.has(u.id));
+      const shared = unitsOf(full, 'Space Marines').filter((u) => !excluded.has(u.id));
       const army = armyOf('Space Marines', shared);
-      expect(findForeignUnits(army, unitsOf(offered, chapter)), chapter).toEqual([]);
+      expect(findForeignUnits(army, unitsOf(full, chapter)), chapter).toEqual([]);
       compared += shared.length;
     }
     if (process.env.SWEEP) console.log({ chapters: chapters.length, sharedComparisons: compared });
@@ -413,11 +461,11 @@ describe.skipIf(!HAS_REAL_DATA)('the real public data', () => {
     let compared = 0;
     let refused = 0;
     for (const from of rosters) {
-      const army = armyOf('Space Marines', unitsOf(offered, from), parentOf(from));
+      const army = armyOf('Space Marines', unitsOf(full, from), parentOf(from));
       for (const to of rosters) {
         if (to === from) continue;
-        refused += findForeignUnits(army, unitsOf(offered, to)).length;
-        compared += unitsOf(offered, from).length;
+        refused += findForeignUnits(army, unitsOf(full, to)).length;
+        compared += unitsOf(full, from).length;
         pairs += 1;
       }
     }

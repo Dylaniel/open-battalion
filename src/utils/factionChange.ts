@@ -1,13 +1,13 @@
 /**
  * Changing an army's faction or chapter (task 21.96): the change is refused while the army holds a
- * datasheet the new roster's unit picker would not offer, and an army that already holds one gets
- * a warning line.
+ * datasheet the new roster doesn't have, and an army that already holds one gets a warning line.
  *
- * A unit belongs when the picker's list has a datasheet of its name. Not by id: a roster can hold
- * one datasheet under a second id that the picker lists once (Space Wolves' Wolf Guard
- * Headtakers). The name is compared without case or apostrophe style, but with its "[Legends]"
+ * A unit belongs when the whole roster (`loadRoster`) has a datasheet of its name, whether or not
+ * the unit picker offers it: the limit is about the wrong faction, so one the picker hides
+ * (`inPlayOnly`) still belongs. Not by id: a roster can hold one datasheet under a second id
+ * (Space Wolves' Wolf Guard Headtakers). The name is compared without case or apostrophe style, but with its "[Legends]"
  * tag, which tells two datasheets of one roster apart. A datasheet of the same name whose content
- * differs between the two rosters counts as offered.
+ * differs between the two rosters counts as the same one.
  */
 import type { Army, Unit } from '../types/army';
 import type { ArmyCompositionWarning } from './armyCompositionWarnings';
@@ -18,7 +18,6 @@ import type { RosterLoader, RosterRef } from './rosterLoader';
 import { getRosterName } from './subFactions';
 import type { FactionSelection } from './subFactions';
 import { joinNames } from './unitCopyLimits';
-import { withoutInPlayOnly } from './uniqueDatasheets';
 
 /** The most datasheets a refusal names before it says how many more. */
 export const MAX_NAMED_IN_REFUSAL = 3;
@@ -27,9 +26,9 @@ export const MAX_NAMED_IN_REFUSAL = 3;
 export const datasheetKey = (name: string): string =>
   name.trim().replace(/[‘’]/g, "'").toLowerCase();
 
-/** The army's units that `offered` (a picker's list) has no datasheet for. Stubs never count. */
-export const findForeignUnits = (army: Army, offered: readonly Unit[]): Unit[] => {
-  const keys = new Set(offered.map((unit) => datasheetKey(unit.name)));
+/** The army's units that `roster` (all its units) has no datasheet for. Stubs never count. */
+export const findForeignUnits = (army: Army, roster: readonly Unit[]): Unit[] => {
+  const keys = new Set(roster.map((unit) => datasheetKey(unit.name)));
   return getArmyUnits(army).filter(
     (unit) => unit.missingDatasheet !== true && !keys.has(datasheetKey(unit.name))
   );
@@ -69,17 +68,17 @@ export const getChangedRoster = (army: Army, selection: FactionSelection): Roste
 };
 
 /**
- * The warning line for an army that already holds units its roster doesn't offer: every one is
+ * The warning line for an army that already holds units its roster doesn't have: every one is
  * named. `picker` is what `useFactionUnits` gives for the army: nothing is said while it is
  * loading, or when the roster couldn't be loaded.
  */
 export const getForeignUnitWarnings = (
   army: Army,
-  picker: { units: readonly Unit[]; loading: boolean; failed?: boolean }
+  picker: { rosterUnits: readonly Unit[]; loading: boolean; failed?: boolean }
 ): ArmyCompositionWarning[] => {
   const roster = getRosterName(army.faction, army.subFaction, army.edition);
   if (picker.loading || picker.failed === true || roster === '') return [];
-  const names = datasheetNames(findForeignUnits(army, picker.units));
+  const names = datasheetNames(findForeignUnits(army, picker.rosterUnits));
   if (names.length === 0) return [];
   const who = formatRosterName({ edition: army.edition, roster });
   return [{ kind: 'wrong-roster', message: `${who} can't take ${joinNames(names)}.` }];
@@ -128,20 +127,20 @@ export const createFactionChangeGate = (
       const request = latest.next();
       setWaiting(true);
       // A failed load is neither an empty roster nor one that takes everything.
-      let offered: Unit[] | null = null;
+      let rosterUnits: Unit[] | null = null;
       try {
-        offered = withoutInPlayOnly(await load(target.roster, target.edition));
+        rosterUnits = await load(target.roster, target.edition);
       } catch (error) {
         console.warn(`Could not load ${formatRosterName(target)} to check the change:`, error);
       }
       if (!latest.isLatest(request)) return;
       setWaiting(false);
-      if (offered === null) return refuse(formatRosterLoadRefusal(target));
+      if (rosterUnits === null) return refuse(formatRosterLoadRefusal(target));
 
       // The army may have changed while the roster loaded.
       const army = getArmy();
       const foreign =
-        getChangedRoster(army, selection) === null ? [] : findForeignUnits(army, offered);
+        getChangedRoster(army, selection) === null ? [] : findForeignUnits(army, rosterUnits);
       if (foreign.length > 0) return refuse(formatFactionChangeRefusal(target, foreign));
       save();
     },
