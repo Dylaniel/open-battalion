@@ -22,6 +22,7 @@ Business logic lives here, not in components. Components render and call these f
 | `chapterRoster.ts` | `composeChapterRoster`: base faction units plus a chapter's overlay; `getChapterOverlay` |
 | `subFactions.ts` | Faction and chapter rules: `getRosterName`, `unitMatchesArmy`, `resolveFactionSelection`, `getDetachmentOptions`. Tables come from `../editions/`, for the edition each call passes |
 | `factionChange.ts` | A change of faction or chapter: refused while the army holds a datasheet the new roster doesn't have (matched by name; one the picker hides still counts), or when that roster can't be loaded; the warning for an army that already holds one |
+| `rosterConversion.ts` | After that change every unit takes the new roster's datasheet, with the same models: picks kept by id or item name, the rest removed and named in a notice; the edit is refused if a unit can't keep its models or weapons or an army limit breaks. An unchanged roster converts nothing |
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
 | `armyCategories.ts` | Category name to unit roles and army arrays, `isOfferedUnder` (allied units by `allyGroup` under Allied Units only), and the inverse: `moveUnitsToRoleSections` moves a saved or imported unit to its datasheet's section, with the message for it |
@@ -118,7 +119,7 @@ The rules files hold the storage, import and points invariants. Also:
 - **Limit helpers** are repeated on purpose in `typeFindings.ts` and `wargearSelection.ts`; `typeFindings.parity.test.ts` checks they agree.
 - **Pricing or minimum size (`unitUtils.ts`), or how items are counted (`typeItems.ts`, `modelTypes.ts`):** load and import reprice every unit, so saved armies change price silently.
 - **Unit ids:** they are unique within an army and mean nothing (`generateArmyUnitId`, `ensureUniqueUnitIds`): never read a datasheet or anything else out of one. `deleteUnit` filters by id, so a duplicate id would delete both units.
-- **Faction or chapter data:** `subFactions.ts` is used by load, import, `useFactionUnits`, the picker and `factionChange.ts`. A datasheet renamed in one roster only is no longer the same one to `factionChange.ts`.
+- **Faction or chapter data:** `subFactions.ts` is used by load, import, `useFactionUnits`, the picker and `factionChange.ts`. A datasheet renamed in one roster only is no longer the same one to `factionChange.ts`. After a data change, `rosterConversion.sweep.test.ts` names units that can no longer be carried between rosters.
 - **Storage key or format:** also the `storage` listener in `OpenForgeApp`, `useArmyViewState` and the backup key prefix.
 - **Export format:** files at every `schemaVersion` up to the current one must keep importing (`army-import.md`). A file with no `format` is refused.
 
