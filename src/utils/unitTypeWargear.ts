@@ -3,7 +3,7 @@ import { itemKeyOf } from './itemPrice';
 import { findModelType } from './modelTypes';
 import { isResolvedUnit } from './resolveUnit';
 import { buildItems, isTradedDefault } from './typeItems';
-import { lostNames, namesGone } from './typeRemoval';
+import { lostNames, namesGone, onceEach, removalNames } from './typeRemoval';
 import type { LostSkip } from './typeRemoval';
 import { getTypeWarnings } from './typeWarnings';
 import {
@@ -93,12 +93,9 @@ interface Lost {
   /** The model type the click was on: what the others lose is named whatever the unit's total. */
   typeId: string;
   takenOff: (after: TypeState) => string[];
-  withModel?: () => string[];
+  /** A header "-": the state with only the leaving model and its gear gone (`removalNames`). */
+  left?: TypeState;
 }
-
-/** The same names once each, whatever their case. */
-const once = (names: string[]): string[] =>
-  Array.from(new Map(names.map((name) => [itemKeyOf(name), name])).values());
 
 /**
  * The unit after the click, or the same object when the click changed nothing. `wargear` and
@@ -134,10 +131,14 @@ const withState = (
   updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
   if (onRemoved !== undefined) {
     const had = { ...unit, composition: before.composition };
-    const final = { ...after, wargear: picks };
-    const elsewhere = lostNames(unit, before, final, { typeId: lost.typeId });
-    const takenOff = namesGone(once(lost.takenOff(after).concat(removed)), had, updated, elsewhere);
-    const withModel = namesGone(lost.withModel?.() ?? [], had, updated);
+    const told = (): { withModel: string[]; takenOff: string[] } => {
+      if (lost.left !== undefined) return removalNames(had, lost.left, updated, lost.typeId);
+      const final = { ...after, wargear: picks };
+      const elsewhere = lostNames(unit, before, final, { typeId: lost.typeId });
+      const names = onceEach(lost.takenOff(after).concat(removed));
+      return { withModel: [], takenOff: namesGone(names, had, updated, elsewhere) };
+    };
+    const { takenOff, withModel } = told();
     if (takenOff.length > 0 || withModel.length > 0) onRemoved(takenOff, withModel);
   }
   return updated;
@@ -217,11 +218,7 @@ export const applyTypeCountChange = (
   }
   const removal = removeTypeModel(unit, before, typeId);
   if (removal === undefined) return unit;
-  const lost: Lost = {
-    typeId,
-    withModel: () => lostNames(unit, before, removal.left, { startGear: true }),
-    takenOff: (to) => lostNames(unit, removal.left, to),
-  };
+  const lost: Lost = { typeId, left: removal.left, takenOff: () => [] };
   return withState(unit, before, removal.state, lost, onRemoved);
 };
 

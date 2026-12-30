@@ -679,3 +679,29 @@ describe('the line naming what went (task 21.93)', () => {
     expect(nextRemovedPicks(fist, bolter, true)).toBe(bolter);
   });
 });
+
+describe('what the header "-" says before the click (task 21.93)', () => {
+  // The squad may hold its flamer only from 6 models.
+  const squad = sheet(
+    [
+      member('leader', 'leader', { category: 'leader', maxQuantity: 2, minQuantity: 1 }),
+      { ...gun(), minQuantity: 2 },
+    ],
+    [3, 4, 5, 6, 7].map((n) => ({ leader: 1, trooper: n - 1 }))
+  );
+  squad.modelGroups!.trooper.availableOptions[1].limitModifiers = [below(6, 0)];
+  squad.modelGroups!.trooper.availableOptions[1].max = 1;
+
+  it('names what it takes from another model type, as the line after it does', () => {
+    const unit = unitOf(squad, { leader: 2, trooper: 4 }, { trooper: { flamer: 1 } });
+    const hint = getUnitTypeView(unit, 'leader')[0].decreaseEffects;
+    const result = minus(unit, 'leader');
+    expect([...result.withModel, ...result.takenOff]).toEqual(['Flamer']);
+    expect(hint).toEqual([{ key: 'flamer', name: 'Flamer', delta: -1 }]);
+  });
+
+  it('says nothing where the click takes nothing', () => {
+    const unit = unitOf(squad, { leader: 2, trooper: 5 }, { trooper: { flamer: 1 } });
+    expect(getUnitTypeView(unit, 'leader')[0].decreaseEffects).toEqual([]);
+  });
+});

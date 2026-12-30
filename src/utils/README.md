@@ -51,7 +51,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `modelTypes.ts` | Which model groups are one model type, its kind and its base member |
 | `typeItems.ts`, `typeFindings.ts` | Internals of the type layer: a type's items and their counts (`countUnitItems`, which pricing reads); what breaks a limit (model, per-group wargear, and unit-level gear), a required model that is missing included |
 | `typeWargear.ts` | The type screen's view and clicks: `getTypeViews`, `changeTypeItem`, `changeTypeCount` ("-": `removeTypeModel`) |
-| `typeRemoval.ts` | What a click takes away: which model leaves on a "-", which picks come off with a lowered limit, and the names to show (sweep: `typeRemoval.sweep.test.ts`) |
+| `typeRemoval.ts` | What a click takes away: which model leaves on a "-", which picks come off with a lowered limit, and the names to show, the "-" hint's included (sweep: `typeRemoval.sweep.test.ts`) |
 | `unitTypeWargear.ts` | The same over an army unit, plus unit-level gear (`getUnitGearView`, `applyUnitGearChange`) and the line for what a click took away (`describeRemovedPicks`, `nextRemovedPicks`). The screen calls this one |
 | `typeWarnings.ts`, `typeLabels.ts`, `typeReasons.ts` | The screen's warnings, type names and disabled-button reasons |
 | `unitWargear.ts`, `unitWarnings.ts` | The older per-group screen modules. No screen calls them; tests check the type layer against them |

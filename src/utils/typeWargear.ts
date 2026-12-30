@@ -26,7 +26,7 @@
  *   does it bundle (a "+" may bring another item along but never takes away one the type can
  *   choose; a "-" may take the model's other equipment with it). The view lists those side effects
  *   (`addEffects`, `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show
- *   them. Two defaults of one group that are traded for each other (`isTradedDefault`) name each
+ *   them; the losses of a header "-" are `removalNames`, from any type. Two defaults of one group that are traded for each other (`isTradedDefault`) name each
  *   other on their own buttons, so a "+" there does take one away. A "-" on another item that
  *   would undo such a trade, which no effect names, is refused (`takesUnlisted`).
  * - **Stale picks are pruned.** Picks stored on a member that has no models are invisible in
@@ -75,7 +75,7 @@ import {
   optionsOfGroup,
 } from './typeFindings';
 import type { Finding } from './typeFindings';
-import { leavingModels, trimExcess } from './typeRemoval';
+import { copiesGone, leavingModels, onceEach, removalNames, trimExcess } from './typeRemoval';
 import { readsModelsOnly } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
 import { applyModelGroupDelta, hasSizeRaisedMin, moveModel } from './unitUtils';
@@ -1062,6 +1062,28 @@ const effectsBetween = (
 };
 
 /**
+ * The hint of a header "-": the items it brings in, and what it takes from any model type or the
+ * unit gear, by the names the screen's line gives after the click (`removalNames`). So a leaving
+ * model's standard gear is said by neither.
+ */
+const removalEffects = (
+  unit: Unit,
+  items: ItemModel[],
+  before: number[],
+  state: TypeState,
+  removal: TypeRemoval,
+  typeId: string
+): ItemEffect[] => {
+  const from = asUnit(unit, state);
+  const to = asUnit(unit, removal.state);
+  const gained = effectsBetween(unit, items, before, removal.state).filter((e) => e.delta > 0);
+  const { withModel, takenOff } = removalNames(from, removal.left, to, typeId);
+  const names = onceEach(withModel.concat(takenOff));
+  const gone = copiesGone(names, from, to);
+  return gained.concat(names.map((name, i) => ({ key: itemKeyOf(name), name, delta: -gone[i] })));
+};
+
+/**
  * Whether a model of the type has no picked item: one of the base or another member no option or
  * label item moves a model into, beyond the picks stored on it.
  */
@@ -1195,7 +1217,8 @@ const typeViewOf = (
   let upBlock: SharedBreach | undefined;
   let downBlock: SharedBreach | undefined;
   const up = applyCount(unit, state, type, 1, items, (b) => (upBlock ??= b));
-  const down = applyCount(unit, state, type, -1, items, (b) => (downBlock ??= b));
+  const removal = countDown(unit, state, type, items, (b) => (downBlock ??= b));
+  const down = removal?.state ?? state;
   const view: TypeView = {
     id: type.id,
     name: type.name,
@@ -1206,7 +1229,8 @@ const typeViewOf = (
     canIncrease: up !== state,
     canDecrease: down !== state,
     increaseEffects: up === state ? [] : effectsBetween(unit, items, before, up),
-    decreaseEffects: down === state ? [] : effectsBetween(unit, items, before, down),
+    decreaseEffects:
+      removal === undefined ? [] : removalEffects(unit, items, before, state, removal, type.id),
     items: itemViews,
     ...(up === state && upBlock !== undefined ? { increaseBlockedBy: blockedReason(upBlock) } : {}),
     ...(down === state && downBlock !== undefined

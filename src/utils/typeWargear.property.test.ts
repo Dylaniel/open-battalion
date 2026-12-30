@@ -21,7 +21,7 @@ import { sanitizeWargear } from './storedArmyShape';
 import { unprintedMinimums } from './testRemovalOracle';
 import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
 import { getUnitGearWarnings } from './unitGear';
-import { buildItems, countItem } from './typeItems';
+import { buildItems, countItem, itemKeyOf } from './typeItems';
 import type { ItemModel } from './typeItems';
 import type { ItemEffect, TypeView } from './typeWargear';
 import {
@@ -715,7 +715,26 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
             unit = after;
             if (click.kind !== 'oneModel') {
               // The clicked item moved by exactly one; every other option and label item moved exactly
-              // as the view said beforehand (the side effects are all listed, and only those).
+              // as the view said beforehand (the side effects are all listed, and only those). A
+              // header "-" says its losses as the line after it does, from any type (task 21.93), so
+              // a leaving model's standard gear is in neither.
+              const down = click.kind === 'header' && click.delta < 0;
+              if (down) {
+                let told: string[] = [];
+                applyTypeCountChange(before, view.id, -1, (a, b) => (told = [...a, ...b]));
+                const names = told.map(itemKeyOf).sort();
+                const hinted = click.effects
+                  .filter((e) => e.delta < 0)
+                  .map((e) => e.key)
+                  .sort();
+                if (JSON.stringify(names) !== JSON.stringify(hinted)) {
+                  fail(
+                    unit,
+                    step,
+                    `${click.what}: the line says ${names}, the view said ${hinted}`
+                  );
+                }
+              }
               const afterItems = itemCountsOf(unit, view.id);
               const said: Record<string, number> = {};
               click.effects.forEach((e) => {
@@ -728,6 +747,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                   if (d !== (click.action === 'add' ? 1 : -1))
                     fail(unit, step, `${click.what} changed it by ${d}`);
                 } else if (itemClass === 'option' || itemClass === 'label') {
+                  if (down && (d < 0 || (said[key] ?? 0) < 0)) return;
                   if (d !== (said[key] ?? 0))
                     fail(
                       unit,

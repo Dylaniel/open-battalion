@@ -18,7 +18,9 @@
  *   variant member is over, one of its models goes back to the base), only what brings down the
  *   excess the click made, last in data order first. An excess the state already had stays.
  * - **What to name** (`lostNames`, then `namesGone`): the chosen weapons and picks that are gone
- *   and that the unit, or a model type the click was not on, has fewer copies of.
+ *   and that the unit, or a model type the click was not on, has fewer copies of. A header "-"
+ *   says them twice from one place (`removalNames`): the button's hint before the click and the
+ *   screen's line after it.
  *
  * Pure, no React.
  */
@@ -685,4 +687,48 @@ export const namesGone = (
     const key = itemKeyOf(name);
     return moved.has(key) || (was.get(key) ?? 0) > (now.get(key) ?? 0);
   });
+};
+
+/** The same names once each, whatever their case. */
+export const onceEach = (names: string[]): string[] =>
+  Array.from(new Map(names.map((name) => [itemKeyOf(name), name])).values());
+
+/**
+ * What a header "-" on `typeId` takes away, by name: with the leaving model, and off by a limit.
+ * `from` is the unit as it stands, `left` has only that model and its gear gone, `to` is the unit
+ * after the click.
+ */
+export const removalNames = (
+  from: Unit,
+  left: TypeState,
+  to: Unit,
+  typeId: string
+): { withModel: string[]; takenOff: string[] } => {
+  // `{}`: an absent record would read as "as before" (`lostNames`).
+  const stateOf = (unit: Unit): TypeState => ({
+    composition: unit.composition ?? {},
+    wargear: unit.wargear,
+    unitWargear: unit.unitWargear ?? {},
+  });
+  const before = stateOf(from);
+  const after = stateOf(to);
+  return {
+    withModel: namesGone(lostNames(from, before, left, { startGear: true }), from, to),
+    takenOff: namesGone(
+      onceEach(lostNames(from, left, after)),
+      from,
+      to,
+      lostNames(from, before, after, { typeId })
+    ),
+  };
+};
+
+/** How many copies of each of `names` the unit has fewer of in `to`, at least 1. */
+export const copiesGone = (names: string[], from: Unit, to: Unit): number[] => {
+  if (names.length === 0) return [];
+  const was = unitCopies(from);
+  const now = unitCopies(to);
+  return names.map((name) =>
+    Math.max(1, (was.get(itemKeyOf(name)) ?? 0) - (now.get(itemKeyOf(name)) ?? 0))
+  );
 };
