@@ -13,7 +13,8 @@
  *   would break a limit, the next model instead, and only where no single model will do, picks
  *   come off too. So it is refused only at the fewest models, or where no smaller legal squad
  *   exists. A base member's size-raised minimum does not count against it
- *   (`isRaisedBaseShortfall`). A dead end under shared limits can give a "+" another pick (`countByAnyModel`).
+ *   (`isRaisedBaseShortfall`). A dead end under shared limits can give a "+" another pick
+ *   (`countByAnyModel`).
  * - **The engine is the judge.** Every click is built as a candidate per-group state and asked
  *   of `changeWargear`, `moveModel` and `applyModelGroupDelta`, which stay the only judges of
  *   limits. On top, a multi-model item or header click is refused when its after-state has any
@@ -26,9 +27,10 @@
  *   does it bundle (a "+" may bring another item along but never takes away one the type can
  *   choose; a "-" may take the model's other equipment with it). The view lists those side effects
  *   (`addEffects`, `removeEffects`, `increaseEffects`, `decreaseEffects`) so the screen can show
- *   them; the losses of a header "-" are `removalNames`, from any type. Two defaults of one group that are traded for each other (`isTradedDefault`) name each
- *   other on their own buttons, so a "+" there does take one away. A "-" on another item that
- *   would undo such a trade, which no effect names, is refused (`takesUnlisted`).
+ *   them; the losses of a header "-" are `removalNames`, from any type. Two defaults of one
+ *   group that are traded for each other (`isTradedDefault`) name each other on their own buttons,
+ *   so a "+" there does take one away. A "-" on another item that would undo such a trade, which
+ *   no effect names, is refused (`takesUnlisted`).
  * - **Stale picks are pruned.** Picks stored on a member that has no models are invisible in
  *   the type view. Before any click on a type, the picks on its 0-model members are dropped
  *   (never on other types), so a model moved into an empty "w/ Special Weapon" group takes the
