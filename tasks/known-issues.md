@@ -18,7 +18,7 @@ The two entries on the rules page wait for someone to look in the physical book 
 
 - **Task 21.96 (hold lifted by the owner, 2026-12-30): changing an army's faction or chapter keeps units the new one can't take** *(found in 20.10's QA, 2026-12-24; there before)*: every faction. Example: an army of Blood Angels changed to Space Wolves keeps its Blood Angels units, without a warning. Reproduced in the app on `main` (2026-12-24): Blood Angels with Commander Dante, an Intercessor Squad and Sanguinary Guard, changed under Edit to Space Wolves and then to Orks, kept all three at the same points, with no message, also after a reload. In the code: `EditArmyModal.tsx` only stores the new faction, each unit keeps its own roster, and `armyCompositionWarnings.ts` doesn't look at factions. Severity: medium. It was briefly in 23.32. The design:
   - The change is refused while the army holds units the new roster doesn't have, and the message names them; the other fields can still be saved.
-  - A unit belongs when the unit picker of the new faction or chapter would offer its datasheet. Stand-ins for a missing datasheet don't block the change.
+  - A unit belongs when the new faction or chapter has its datasheet, also one the picker hides. Stand-ins for a missing datasheet don't block the change.
   - A saved or imported army that already holds such units loads whole, with a warning that names them.
   - If the new roster can't be loaded, the change is refused with a message that says so, and can be tried again.
 
