@@ -3,6 +3,7 @@ import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 
 import type { SharedLimit, Unit } from '@/types/army';
+import { unprintedMinimums } from './testRemovalOracle';
 import { collectFindings } from './typeFindings';
 import type { Finding } from './typeFindings';
 import { getUnitGearWarnings } from './unitGear';
@@ -192,8 +193,10 @@ describe.runIf(HAS_REAL_DATA)(
               const typeLimits = scopedTypeW.filter(
                 (w) => !typeChoose.test(w) && !w.startsWith('Unit: ')
               ).length;
-              if (typeLimits !== old.limits) {
-                failures.push(`${where}: limit sentences ${typeLimits} vs ${old.limits}`);
+              // The type screen leaves out minimums no datasheet prints (task 21.93).
+              const printed = old.limits - unprintedMinimums(unit, normal, findings);
+              if (typeLimits !== printed) {
+                failures.push(`${where}: limit sentences ${typeLimits} vs ${printed}`);
               }
               if (scopedTypeW.some((w) => typeChoose.test(w)) !== old.missing > 0) {
                 failures.push(`${where}: Choose presence differs`);

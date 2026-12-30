@@ -174,9 +174,10 @@ describe('dropImpossiblePicks', () => {
   it('leaves other units alone', () => {
     const start = { ...heroWith('sky', 'drake'), crucible: undefined };
     const { unit, removed } = click(start, 'stone', 'select');
-    // The click itself clears what it closed on any other unit (task 21.24), and reports nothing.
+    // The click itself clears what it closed on any other unit (task 21.24) and names it
+    // (task 21.93); the radio choice it replaced is not named.
     expect(unit.wargear).toEqual({ [HERO]: { stone: 1 } });
-    expect(removed).toEqual([]);
+    expect(removed).toEqual(['Test Drake']);
     const after = { [HERO]: { stone: 1, drake: 1 } };
     expect(dropImpossiblePicks(start, composition, start.wargear, after).picks).toBe(after);
   });

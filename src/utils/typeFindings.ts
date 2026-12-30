@@ -16,10 +16,10 @@
  */
 
 import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
-import { getModelTypes, isRequiredSplitModel } from './modelTypes';
+import { getBaseMember, getModelTypes, isRequiredSplitModel } from './modelTypes';
 import { findSharedBreaches } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
-import { getUnitModelCeiling } from './unitUtils';
+import { getUnitModelCeiling, hasSizeRaisedMin } from './unitUtils';
 import {
   effectiveGroupBounds,
   effectiveModelBounds,
@@ -298,6 +298,25 @@ const anyWorse = (before: Map<string, number>, after: Map<string, number>): bool
 export const introducesViolation = (before: Finding[], after: Finding[]): boolean =>
   anyWorse(excessByKey(before, false), excessByKey(after, false));
 
+/**
+ * How far `after` is past its limits beyond where `before` already was, summed over the findings
+ * `counts` accepts. Something missing and an unpicked choice are not counted: 0 means the click
+ * made no new or larger excess.
+ */
+export const excessAdded = (
+  before: Finding[],
+  after: Finding[],
+  counts: (f: Finding) => boolean = () => true
+): number => {
+  const was = excessByKey(before, false);
+  return after.reduce((sum, f) => {
+    if (isMissing(f) || f.kind === 'choose' || f.kind === 'unitGearChoose' || !counts(f)) {
+      return sum;
+    }
+    return sum + Math.max(0, excessOf(f) - (was.get(keyOf(f)) ?? 0));
+  }, 0);
+};
+
 /** The first shared limit `after` breaks that `before` did not break as far, if any. */
 export const grownSharedBreach = (
   before: Finding[],
@@ -314,6 +333,20 @@ export const grownSharedBreach = (
 /** Whether the finding is something missing: fewer than a minimum. */
 export const isMissing = (f: Finding): boolean =>
   f.kind === 'modelsUnder' || f.kind === 'typeUnder' || f.kind === 'sharedUnder';
+
+/**
+ * Whether `f` is a type's base member short of nothing but a minimum a larger size raised
+ * (`hasSizeRaisedMin`): it still has its `minQuantity`. A "-" is not held back by it (task 21.93):
+ * the data's plain trooper "at least 12 above 10 models" would otherwise take every special weapon
+ * off a squad on the way down.
+ */
+export const isRaisedBaseShortfall = (unit: Unit, f: Finding): boolean => {
+  if (f.kind !== 'modelsUnder') return false;
+  const group = ownEntry(unit.modelGroups, f.groupId);
+  if (group === undefined || !hasSizeRaisedMin(group) || f.count < group.minQuantity) return false;
+  const type = getModelTypes(unit).find((t) => t.members.some((m) => m.id === group.id));
+  return type !== undefined && getBaseMember(unit, type).id === group.id;
+};
 
 /** Whether `after` has a required choice unpicked that is new or larger than in `before`. */
 export const introducesUnpicked = (before: Finding[], after: Finding[]): boolean =>

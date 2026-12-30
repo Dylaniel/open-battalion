@@ -1,7 +1,18 @@
 import type { Unit } from '../types/army';
+import { itemKeyOf } from './itemPrice';
+import { findModelType } from './modelTypes';
 import { isResolvedUnit } from './resolveUnit';
+import { buildItems, isTradedDefault } from './typeItems';
+import { lostNames, namesGone, onceEach, removalNames } from './typeRemoval';
+import type { LostSkip } from './typeRemoval';
 import { getTypeWarnings } from './typeWarnings';
-import { changeTypeCount, changeTypeItem, changeTypeWargear, getTypeViews } from './typeWargear';
+import {
+  changeTypeCount,
+  changeTypeItem,
+  changeTypeWargear,
+  getTypeViews,
+  removeTypeModel,
+} from './typeWargear';
 import type { TypeState, TypeView } from './typeWargear';
 import { buildUnitGearView, changeUnitWargear } from './unitGear';
 import type { UnitGearGroupView } from './unitGear';
@@ -15,9 +26,11 @@ import type { WargearAction } from './wargearSelection';
  * function leaves a `missingDatasheet` stand-in and a unit without `modelGroups` as it is (the
  * same object, empty views). The semantics are in `typeWargear.ts`.
  *
- * On a [Crucible] character a click also takes off the picks it made impossible
- * (`dropImpossiblePicks`); the names go to the click's `onRemoved`. No click function takes a
- * result of `resolveUnit`: it is for drawing only.
+ * Every click says what it took away (task 21.93) through `onRemoved`: the chosen weapons that
+ * left with a removed model, and the picks a limit took off (`lostNames`). Not named: what the
+ * click itself takes or replaces, and a removed model's starting gear. On a [Crucible] character
+ * a click also takes off the picks it made impossible (`dropImpossiblePicks`). No click function
+ * takes a result of `resolveUnit`: it is for drawing only.
  */
 
 const usable = (unit: Unit): boolean =>
@@ -26,12 +39,41 @@ const usable = (unit: Unit): boolean =>
 /** Whether a click may write to the unit. */
 const writable = (unit: Unit): boolean => usable(unit) && !isResolvedUnit(unit);
 
-/** Told the names of the picks a click took off; not called when it took none. */
-export type OnPicksRemoved = (names: string[]) => void;
+/**
+ * Told what a click took away: the picks a limit took off, and the weapons that left with a
+ * removed model. Not called when it took nothing.
+ */
+export type OnPicksRemoved = (takenOff: string[], withModel: string[]) => void;
 
-/** The line the unit screen shows for picks a click took off, or `null` for none. */
-export const describeRemovedPicks = (names: readonly string[]): string | null =>
-  names.length === 0 ? null : `Removed, no longer possible: ${names.join(', ')}.`;
+/** What a click took away, as `OnPicksRemoved` told it. */
+export interface RemovedPicks {
+  takenOff: string[];
+  withModel: string[];
+}
+
+export const NOTHING_REMOVED: RemovedPicks = { takenOff: [], withModel: [] };
+
+/**
+ * What the screen's line tells after a click: the click's own losses when it was accepted and took
+ * something, else the standing ones, which stay until dismissed or the unit is left.
+ */
+export const nextRemovedPicks = (
+  standing: RemovedPicks,
+  said: RemovedPicks,
+  accepted: boolean
+): RemovedPicks =>
+  accepted && (said.takenOff.length > 0 || said.withModel.length > 0) ? said : standing;
+
+/** The line the unit screen shows for what a click took away, or `null` for nothing. */
+export const describeRemovedPicks = (
+  takenOff: readonly string[],
+  withModel: readonly string[] = []
+): string | null => {
+  const lines: string[] = [];
+  if (withModel.length > 0) lines.push(`Removed with the model: ${withModel.join(', ')}.`);
+  if (takenOff.length > 0) lines.push(`Removed, no longer possible: ${takenOff.join(', ')}.`);
+  return lines.length === 0 ? null : lines.join(' ');
+};
 
 const stateOf = (unit: Unit): TypeState => ({
   composition: normalizeModelGroupComposition(unit, unit.composition),
@@ -46,15 +88,26 @@ export const getUnitTypeView = (unit: Unit, typeId?: string): TypeView[] =>
 export const getUnitTypeWarnings = (unit: Unit): string[] =>
   usable(unit) ? getTypeWarnings(unit, stateOf(unit).composition, unit.wargear) : [];
 
+/** What a click took away, by the state it led to. */
+interface Lost {
+  /** The model type the click was on: what the others lose is named whatever the unit's total. */
+  typeId: string;
+  takenOff: (after: TypeState) => string[];
+  /** A header "-": the state with only the leaving model and its gear gone (`removalNames`). */
+  left?: TypeState;
+}
+
 /**
- * The unit after the click, or the same object when the click changed nothing. `wargear` is left
- * off the unit when nothing is stored. Every changed unit is repriced (`calculateUnitPoints`):
- * the tier follows the composition, and paid wargear follows what the unit now carries.
+ * The unit after the click, or the same object when the click changed nothing. `wargear` and
+ * `unitWargear` are left off the unit when nothing is stored. Every changed unit is repriced
+ * (`calculateUnitPoints`): the tier follows the composition, and paid wargear follows what the
+ * unit now carries.
  */
 const withState = (
   unit: Unit,
   before: TypeState,
   after: TypeState,
+  lost: Lost,
   onRemoved?: OnPicksRemoved
 ): Unit => {
   if (after === before) return unit;
@@ -67,15 +120,66 @@ const withState = (
   const updated: Unit = { ...unit, composition: after.composition };
   if (picks === undefined) delete updated.wargear;
   else updated.wargear = picks;
-  if (sameWargear(picks, unit.wargear) && sameComposition(unit, after)) return unit;
+  const gear = after.unitWargear;
+  if (gear !== undefined) {
+    if (Object.keys(gear).length === 0) delete updated.unitWargear;
+    else updated.unitWargear = gear;
+  }
+  if (gear === undefined && sameWargear(picks, unit.wargear) && sameComposition(unit, after)) {
+    return unit;
+  }
   updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
-  if (removed.length > 0) onRemoved?.(removed);
+  if (onRemoved !== undefined) {
+    const had = { ...unit, composition: before.composition };
+    const told = (): { withModel: string[]; takenOff: string[] } => {
+      if (lost.left !== undefined) return removalNames(had, lost.left, updated, lost.typeId);
+      const final = { ...after, wargear: picks };
+      const elsewhere = lostNames(unit, before, final, { typeId: lost.typeId });
+      const names = onceEach(lost.takenOff(after).concat(removed));
+      return { withModel: [], takenOff: namesGone(names, had, updated, elsewhere) };
+    };
+    const { takenOff, withModel } = told();
+    if (takenOff.length > 0 || withModel.length > 0) onRemoved(takenOff, withModel);
+  }
   return updated;
 };
 
 const sameComposition = (unit: Unit, after: TypeState): boolean =>
   JSON.stringify(normalizeModelGroupComposition(unit, unit.composition)) ===
   JSON.stringify(after.composition);
+
+/**
+ * What an item click is for, and so is not named: the item itself and, on a traded default, the
+ * defaults it is traded with.
+ */
+const itemSkip = (unit: Unit, typeId: string, itemKey: string): LostSkip => {
+  const type = findModelType(unit, typeId);
+  const items = type === undefined ? [] : buildItems(unit, type);
+  const clicked = items.find((item) => item.key === itemKey);
+  const traded =
+    clicked !== undefined && isTradedDefault(clicked) ? items.filter(isTradedDefault) : [];
+  return { typeId, keys: new Set([itemKey, ...traded.map((item) => item.key)]) };
+};
+
+/**
+ * What a pick on a one-model type is for, and so is not named: the option clicked and, when a
+ * pick replaces the others (a radio choice, or a full counter group), its whole choice group.
+ */
+const optionSkip = (
+  unit: Unit,
+  typeId: string,
+  optionId: string,
+  action: WargearAction
+): LostSkip => {
+  const member = findModelType(unit, typeId)?.members[0];
+  const clicked = member?.availableOptions.find((o) => o.id === optionId);
+  if (member === undefined || clicked === undefined) return {};
+  const replaced =
+    action === 'remove' || clicked.groupId === undefined
+      ? [clicked]
+      : member.availableOptions.filter((o) => o.groupId === clicked.groupId);
+  return { typeId, keys: new Set(replaced.map((o) => itemKeyOf(o.name ?? o.description))) };
+};
 
 /** One item "+" or "-" on a multi-model type (`changeTypeItem`): moves a model, never changes the model count. */
 export const applyTypeItemChange = (
@@ -88,7 +192,9 @@ export const applyTypeItemChange = (
   if (!writable(unit)) return unit;
   const before = stateOf(unit);
   const after = changeTypeItem(unit, before, typeId, itemKey, action);
-  return withState(unit, before, after, onRemoved);
+  const takenOff = (to: TypeState): string[] =>
+    lostNames(unit, before, to, itemSkip(unit, typeId, itemKey));
+  return withState(unit, before, after, { typeId, takenOff }, onRemoved);
 };
 
 /** The header "+" (1) or "-" (-1) of a type (`changeTypeCount`): the only click that changes the model count. */
@@ -100,7 +206,20 @@ export const applyTypeCountChange = (
 ): Unit => {
   if (!writable(unit)) return unit;
   const before = stateOf(unit);
-  return withState(unit, before, changeTypeCount(unit, before, typeId, delta), onRemoved);
+  if (delta !== -1) {
+    const after = changeTypeCount(unit, before, typeId, delta);
+    return withState(
+      unit,
+      before,
+      after,
+      { typeId, takenOff: (to) => lostNames(unit, before, to) },
+      onRemoved
+    );
+  }
+  const removal = removeTypeModel(unit, before, typeId);
+  if (removal === undefined) return unit;
+  const lost: Lost = { typeId, left: removal.left, takenOff: () => [] };
+  return withState(unit, before, removal.state, lost, onRemoved);
 };
 
 /** A pick on a one-model type (`changeTypeWargear`: `add`, `remove` or `select`). */
@@ -114,7 +233,9 @@ export const applyTypeWargearChange = (
   if (!writable(unit)) return unit;
   const before = stateOf(unit);
   const after = changeTypeWargear(unit, before, typeId, optionId, action);
-  return withState(unit, before, after, onRemoved);
+  const takenOff = (to: TypeState): string[] =>
+    lostNames(unit, before, to, optionSkip(unit, typeId, optionId, action));
+  return withState(unit, before, after, { typeId, takenOff }, onRemoved);
 };
 
 /** Unit-level gear and keyword choice views (`buildUnitGearView`); empty for a stand-in or unit without modelGroups. */

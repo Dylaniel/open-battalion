@@ -6,9 +6,9 @@ interface CrucibleNoticeBannerProps {
 }
 
 /**
- * Persistent `role="status"` / `aria-live="polite"` region for removed-pick notices on [Crucible]
- * characters: stays mounted so screen readers reliably announce updates, and sticks below the unit
- * header so phone users scrolled to lower sections never miss it.
+ * Persistent `role="status"` / `aria-live="polite"` region that names what the last click that
+ * took something away took (`describeRemovedPicks`): stays mounted so screen readers reliably announce updates, and
+ * sticks below the unit header so phone users scrolled to lower sections never miss it.
  */
 export default function CrucibleNoticeBanner({ notice, onDismiss }: CrucibleNoticeBannerProps) {
   if (notice === null) {

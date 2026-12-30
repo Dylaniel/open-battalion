@@ -46,13 +46,13 @@ describe.runIf(HAS_REAL_DATA)('header reasons', { timeout: 30_000 }, () => {
     });
   });
 
-  it('Sternguard with two specials: "-" asks to take a weapon swap off first', () => {
+  it('Sternguard with two specials: "-" is enabled and has no reason', () => {
     let unit = click(start, ['inc', VET], ['inc', VET], ['inc', VET], ['inc', VET], ['inc', VET]);
     unit = click(unit, ['add', 'pyrecannon'], ['add', 'sternguard heavy bolter']);
     const v = view(unit, VET);
-    expect(v.canDecrease).toBe(false);
+    expect(v.canDecrease).toBe(true);
     const reasons = getHeaderReasons(unit, getUnitTypeView(unit))[VET];
-    expect(reasons.decrease).toBe('Take off a weapon swap first');
+    expect(reasons.decrease).toBeUndefined();
     expect(reasons.increase).toBe('At the most models for this unit');
   });
 
