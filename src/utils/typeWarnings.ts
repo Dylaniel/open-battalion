@@ -28,6 +28,8 @@ const chooseLabel = (groupName: string): string => {
 const plural = (name: string, n: number): string =>
   n === 1 || /s$/i.test(name) ? name : `${name}s`;
 
+const modelWord = (n: number): string => (n === 1 ? 'model' : 'models');
+
 /** Plain missing-pick wording for [Crucible] characters (`20.00-crucible-characters.md`). */
 const crucibleChooseWarning = (group: WargearChoiceGroup): string => {
   const vectorMatch = group.name.trim().match(/^(Vector\s+\d+:\s*)(.+)$/i);
@@ -93,19 +95,25 @@ export const getTypeWarnings = (
   collectFindings(unit, composition, picks).forEach((f) => {
     switch (f.kind) {
       case 'totalOver':
-        lines.push(`Unit: ${f.count} models, over its limit of ${f.limit}`);
+        lines.push(`Unit: ${f.count} ${modelWord(f.count)}, over its limit of ${f.limit}`);
         break;
       case 'modelsOver':
-        lines.push(`${where(f.groupId)}: ${f.count} models, over its limit of ${f.limit}`);
+        lines.push(
+          `${where(f.groupId)}: ${f.count} ${modelWord(f.count)}, over its limit of ${f.limit}`
+        );
         break;
       case 'modelsUnder':
         if (isDerivedShortfall(unit, composition, f, typeOf(f.groupId)?.type)) break;
-        lines.push(`${where(f.groupId)}: ${f.count} models, below its minimum of ${f.limit}`);
+        lines.push(
+          `${where(f.groupId)}: ${f.count} ${modelWord(f.count)}, below its minimum of ${f.limit}`
+        );
         break;
       case 'typeUnder': {
         // Said of the unit, as `totalOver` is: no loadout group of the type is short of a model.
         const name = types.find((type) => type.id === f.typeId)?.name ?? f.typeId;
-        lines.push(`Unit: ${f.count} ${name} models, below its minimum of ${f.limit}`);
+        lines.push(
+          `Unit: ${f.count} ${name} ${modelWord(f.count)}, below its minimum of ${f.limit}`
+        );
         break;
       }
       case 'choose': {

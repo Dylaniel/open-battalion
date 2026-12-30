@@ -362,3 +362,47 @@ describe('a minimum only a larger size raised (task 21.93)', () => {
     expect(warned({ trooper: 1, special: 6, leader: 6 })).toEqual(['trooper']);
   });
 });
+
+describe('a count of one model in the warnings (task 21.93)', () => {
+  const stats = {
+    movement: 6,
+    toughness: 4,
+    save: '3+',
+    wounds: 1,
+    leadership: '6+',
+    objectiveControl: 1,
+  };
+  const unit: Unit = {
+    id: 'one',
+    name: 'One',
+    faction: 'Test',
+    role: 'TROOPS',
+    basePoints: 10,
+    stats,
+    options: [],
+    weapons: [],
+    abilities: [],
+    modelGroups: {
+      trooper: {
+        id: 'trooper',
+        name: 'Trooper',
+        category: 'follower',
+        stats,
+        minQuantity: 2,
+        maxQuantity: 0,
+        equippedWargear: [],
+        availableOptions: [],
+      },
+    },
+  };
+
+  it('says "1 model", under a minimum and over a limit', () => {
+    expect(getTypeWarnings(unit, { trooper: 1 }, undefined)).toEqual([
+      'Trooper: 1 model, over its limit of 0',
+    ]);
+    const under = { ...unit.modelGroups!.trooper, maxQuantity: 5 };
+    expect(
+      getTypeWarnings({ ...unit, modelGroups: { trooper: under } }, { trooper: 1 }, undefined)
+    ).toEqual(['Trooper: 1 model, below its minimum of 2']);
+  });
+});

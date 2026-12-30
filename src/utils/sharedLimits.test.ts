@@ -319,7 +319,7 @@ describe('missing is a warning, never a refusal', () => {
     for (let i = 0; i < 6; i += 1) unit = applyTypeCountChange(unit, 'trooper', 1);
     expect(unit.composition).toEqual({ [SARGE]: 1, [TROOPER]: 10, [TUBE]: 0 });
     expect(getUnitTypeWarnings(unit)).toEqual([
-      'Test Sergeant: 1 models, below its minimum of 2',
+      'Test Sergeant: 1 model, below its minimum of 2',
       'Test Trooper w/ Tube: 0 in the unit, below its minimum of 1',
     ]);
     unit = applyTypeCountChange(unit, 'sarge', 1);
