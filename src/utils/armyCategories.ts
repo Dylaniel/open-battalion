@@ -13,10 +13,20 @@ export const getCategoryRoles = (category: string): Unit['role'][] | null => {
     case 'Other Datasheets':
       return ['ELITES', 'FAST_ATTACK', 'HEAVY_SUPPORT', 'FLYER'];
     case 'Allied Units':
-      return []; // We will implement allied unit logic later. For now, it should be empty.
+      return []; // Goes by `allyGroup`, not by role (`isOfferedUnder`).
     default:
       return null;
   }
+};
+
+/**
+ * Whether the picker offers `unit` under `category`: an allied unit (`Unit.allyGroup`) under
+ * Allied Units only, every other by its role.
+ */
+export const isOfferedUnder = (unit: Unit, category: string): boolean => {
+  if (category === 'Allied Units') return unit.allyGroup !== undefined;
+  const roles = getCategoryRoles(category);
+  return unit.allyGroup === undefined && (roles === null || roles.includes(unit.role));
 };
 
 // Get the army's units for a category
@@ -55,7 +65,7 @@ export const appendUnitToCategory = (army: Army, category: string, unit: Unit): 
   }
 };
 
-/** The sections a unit can be moved between. Allied Units is left out: nothing moves in or out. */
+/** The sections a unit can be moved between by its role. Nothing moves out of Allied Units. */
 const ROLE_SECTIONS = [
   ['characters', 'Characters'],
   ['battleline', 'Battleline'],
@@ -64,6 +74,11 @@ const ROLE_SECTIONS = [
 ] as const;
 
 type RoleSection = (typeof ROLE_SECTIONS)[number][0];
+
+/** Where `moveUnitsToRoleSections` can put a unit. */
+const TARGET_SECTIONS = [...ROLE_SECTIONS, ['alliedUnits', 'Allied Units']] as const;
+
+type TargetSection = (typeof TARGET_SECTIONS)[number][0];
 
 /** One unit `moveUnitsToRoleSections` moved. */
 export interface SectionMove {
@@ -83,21 +98,21 @@ export interface SectionMove {
 }
 
 /**
- * The inverse of `getCategoryRoles` (task 21.92): a saved unit whose section is not the one the
+ * The inverse of `isOfferedUnder` (task 21.92): a saved unit whose section is not the one the
  * picker offers its datasheet in moves to that one, appended in the order read. A moved unit is
- * never the Warlord: only leaving Characters counts as losing it. Stubs, Allied Units and unknown roles stay, and only 10th
- * edition armies change. Returns `army` itself when nothing moves. Never call it inside hydration:
+ * never the Warlord: only leaving Characters counts as losing it. Stubs, unknown roles and units
+ * already in Allied Units stay, and only 10th edition armies change. Returns `army` itself when nothing moves. Never call it inside hydration:
  * `compareArmyChoices` matches units by section and position.
  */
 export const moveUnitsToRoleSections = (army: Army): { army: Army; moves: SectionMove[] } => {
   if (army.edition !== '10th') return { army, moves: [] };
   const kept: Partial<Record<RoleSection, Unit[]>> = {};
-  const arrived: Partial<Record<RoleSection, Unit[]>> = {};
+  const arrived: Partial<Record<TargetSection, Unit[]>> = {};
   const moves: SectionMove[] = [];
   for (const [from] of ROLE_SECTIONS) {
     kept[from] = [];
     for (const unit of army[from] || []) {
-      const target = ROLE_SECTIONS.find(([, name]) => getCategoryRoles(name)?.includes(unit.role));
+      const target = TARGET_SECTIONS.find(([, name]) => isOfferedUnder(unit, name));
       if (unit.missingDatasheet === true || target === undefined || target[0] === from) {
         kept[from].push(unit);
         continue;
@@ -124,6 +139,9 @@ export const moveUnitsToRoleSections = (army: Army): { army: Army; moves: Sectio
   const next: Army = { ...army };
   for (const [key] of ROLE_SECTIONS) {
     next[key] = [...(kept[key] ?? []), ...(arrived[key] ?? [])];
+  }
+  if (arrived.alliedUnits) {
+    next.alliedUnits = [...(army.alliedUnits || []), ...arrived.alliedUnits];
   }
   return { army: next, moves };
 };

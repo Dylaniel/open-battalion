@@ -176,6 +176,7 @@ export const TENTH_UNIQUE_DATASHEETS: readonly string[] = [
   'Solitaire',
   'Suboden Khan',
   "Syll'esske",
+  'The Archivist [Legends]',
   'The Blue Scribes',
   'The Changeling',
   'The Masque of Slaanesh',

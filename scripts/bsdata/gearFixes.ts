@@ -1032,6 +1032,60 @@ export const GEAR_FIXES: readonly GearFix[] = [
     why: 'BSData names the Plague Champion bolt pistol as plague bolt pistol',
     renames: [{ modelGroupId: 'plague-champion', optionId: 'boltgun-plague-bolt-pistol', name: 'Bolt pistol' }],
   },
+  {
+    datasheetId: '5134-5fe9-e489-43c4',
+    unit: 'Bastion [Legends]',
+    why: 'BSData makes the heavy bolters optional; print equips the Bastion with them all',
+    patches: [{ id: '5db6-55c1-807b-6be', op: 'bounds', min: 4 }],
+  },
+  {
+    datasheetId: 'f39-fc54-f95a-8395',
+    unit: 'Primaris Redoubt [Legends]',
+    why:
+      "BSData's heavy bolters link sits on the model with only a maximum, which is not offered; " +
+      'a group as on the Fortress of Redemption offers print’s up to four',
+    patches: [
+      { id: 'f39-fc54-f95a-8395', op: 'drop', childIds: ['f271-c70e-dbf1-bb1c'] },
+      {
+        id: 'f39-fc54-f95a-8395',
+        op: 'append',
+        groups: [
+          {
+            '@_id': 'fix-primaris-heavy-bolters',
+            '@_name': 'Heavy Bolters',
+            ...list('constraints', 'constraint', [bound('fix-primaris-heavy-bolters-max', 'max', 4)]),
+            ...list('entryLinks', 'entryLink', [
+              link(
+                'fix-primaris-heavy-bolter',
+                'Heavy bolter',
+                '9772-d936-9e34-8549',
+                list('constraints', 'constraint', [bound('fix-primaris-heavy-bolter-max', 'max', 4)])
+              ),
+            ]),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    datasheetId: '64b7-a2df-416a-9963',
+    unit: 'Wall of Martyrs Defence Line [Legends]',
+    why: 'print sells one or two models; BSData has one, so the second is the same entry linked again',
+    patches: [
+      {
+        id: '64b7-a2df-416a-9963',
+        op: 'append',
+        links: [
+          link(
+            'fix-defence-line-second',
+            'Wall of Martyrs Defence Line [Legends]',
+            '64b7-a2df-416a-9963',
+            list('constraints', 'constraint', [bound('fix-defence-line-second-max', 'max', 1)])
+          ),
+        ],
+      },
+    ],
+  },
 ];
 
 const CHILD_LISTS: readonly (readonly [string, string])[] = [

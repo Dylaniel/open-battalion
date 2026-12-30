@@ -1,6 +1,8 @@
+import { TENTH_ALLY_RULES } from '../editions/tenthAllyRules';
 import { TENTH_COPY_LIMITS } from '../editions/tenthCopyLimits';
 import { TENTH_ARMY_RULES } from '../editions/tenthWarlordRules';
 import { Army, Unit } from '../types/army';
+import { getAllyBreaches } from './allyLimits';
 import { getArmyUnits } from './armyDefinitions';
 import { getExclusionBreaches, getWarlordBreach } from './armyRules';
 import { itemKeyOf } from './itemPrice';
@@ -18,6 +20,7 @@ export type ArmyCompositionWarningKind =
   | 'no-warlord-designated'
   | 'warlord-rule'
   | 'excluded-together'
+  | 'ally-limit'
   | 'no-battleline'
   | 'datasheet-limit'
   | 'crucible-limit'
@@ -93,6 +96,7 @@ export const collectArmyItemLimits = (units: readonly Unit[]): Map<string, ArmyI
  * Pure, non-blocking 10th edition army composition checks:
  * - Warlord designation (delegates to `getWarlordStatus`), who must or can't be Warlord, and
  *   units that can't be together (`armyRules.ts`)
+ * - Allied units over their limits (`allyLimits.ts`)
  * - Battleline presence
  * - Copies of a datasheet: 3, 6 for Battleline / Dedicated Transport, 1 for a unique one
  * Never mutates `army`. These lines never block; adding a copy over a limit is refused by
@@ -138,6 +142,10 @@ export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[]
 
   for (const { message } of getExclusionBreaches(army, TENTH_ARMY_RULES)) {
     warnings.push({ kind: 'excluded-together', message });
+  }
+
+  for (const { message } of getAllyBreaches(army, TENTH_ALLY_RULES)) {
+    warnings.push({ kind: 'ally-limit', message });
   }
 
   if (!Array.isArray(army.battleline) || army.battleline.length === 0) {

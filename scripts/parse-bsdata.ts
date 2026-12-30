@@ -57,6 +57,9 @@ import {
   roleFor,
   unusedUpgradeDatasheets,
   unusedBorrowedDatasheets,
+  unusedAllyRows,
+  markAllyGroup,
+  ALLY_LIBRARIES,
   markInPlayOnly,
   unusedInPlayOnly,
 } from './bsdata/datasheets';
@@ -604,6 +607,7 @@ const buildUnit = (
   }
   applyHandLimits(unit, gearFix, diagnostics.gearFixes);
   markInPlayOnly(unit, datasheetId);
+  markAllyGroup(unit, source, datasheetId);
   return unit;
 };
 
@@ -1138,6 +1142,13 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const unusedAllies = unusedAllyRows(diagnostics.allyRows);
+  if (unusedAllies.length > 0) {
+    console.error('Ally library rows that add or leave out no unit (nothing written):');
+    unusedAllies.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
   const unusedGroupLinks = unusedModelGroupLinks(MODEL_GROUP_LINKS, usedModelGroupLinks);
   if (unusedGroupLinks.length > 0) {
     console.error('Model group link entries that no model entry links (nothing written):');
@@ -1261,7 +1272,10 @@ const run = (): void => {
   fs.writeFileSync(OVERLAY_FILE, JSON.stringify(overlays, null, 2) + '\n', { encoding: 'utf8' });
 
   // A listed library is read through its faction, so it is not reported as skipped.
-  const mapped = FACTION_CATALOGUES.map((m) => m.file).concat(DATASHEET_LIBRARIES.map((l) => l.library));
+  const mapped = FACTION_CATALOGUES.map((m) => m.file).concat(
+    DATASHEET_LIBRARIES.map((l) => l.library),
+    ALLY_LIBRARIES.map((l) => l.library)
+  );
   const unmapped = Array.from(index.catalogues.keys()).filter(
     (f) => mapped.indexOf(f) === -1 && f.endsWith('.cat')
   );

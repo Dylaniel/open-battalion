@@ -200,6 +200,7 @@ const unit: Fields<TenthUnit> = {
   wargearPoints: 'optional',
   crucible: 'optional',
   inPlayOnly: 'optional',
+  allyGroup: 'optional',
   sharedLimits: 'optional',
 };
 const modelGroup: Fields<ModelGroup> = {
@@ -434,6 +435,7 @@ const unitTypes = {
   unitWargearOptions: sArray(sRef('wargearOption')),
   crucible: sBool,
   inPlayOnly: sBool,
+  allyGroup: sEnum(['titan', 'unaligned']),
   sharedLimits: sArray(sRef('sharedLimit')),
 } as const satisfies ValueMap<
   TenthUnit,

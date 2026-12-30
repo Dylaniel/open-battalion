@@ -37,6 +37,14 @@ export interface StartingLoadout {
 }
 
 export const STARTING_LOADOUTS: readonly StartingLoadout[] = [
+  // Reaver Titan: Weapons
+  { groupId: 'c009-c6dd-bfe2-f61f', optionIds: ['2545-b5ae-cee8-9563', '2017-e76f-d8fe-434e'] },
+  // Warbringer Nemesis Titan: Weapons
+  { groupId: 'b8fa-acab-2bbd-df6d', optionIds: ['beb7-2dd8-7fe5-aef4', '4e4a-a537-9256-1fce'] },
+  // Warhound Titan: Weapons
+  { groupId: '67aa-cbe0-95c0-673f', optionIds: ['ad16-60c0-a420-4295', '6b81-c1fe-9fec-803f'] },
+  // Warlord Titan: Main weapons
+  { groupId: 'bebc-1c05-79ee-864', optionIds: ['49e4-a425-ec23-ec3d', 'ab37-e894-cd2c-7c7e'] },
   // Centurion Assault Squad: Weapon Option (assault centurion sergeant)
   { groupId: 'd35f-ba76-b150-9a05', optionIds: ['73bd-8d81-34dc-a8af'] },
   // Centurion Assault Squad: Weapon Option (assault centurion)
