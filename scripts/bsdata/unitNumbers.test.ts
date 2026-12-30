@@ -113,6 +113,54 @@ describe('readTransport', () => {
     expect(read('second', box(holds(9))).problems).toHaveLength(1);
   });
 
+  it('stops on other wordings of a second kind of passenger', () => {
+    for (const rest of [
+      'It takes 6 WIDGET models and one COG model.',
+      'It takes 6 WIDGET models and a COG model.',
+      'It can also carry 1 COG model.',
+      'It can additionally transport 1 COG model.',
+    ]) {
+      expect(read('a', box(holds(9, rest))).problems).toHaveLength(1);
+      expect(read('second', box(holds(9, rest))).problems).toEqual([]);
+    }
+  });
+
+  it('stops on another statement of the capacity unless the datasheet is listed', () => {
+    for (const rest of [
+      'With the big gun its capacity is reduced to 5 models.',
+      'With the big gun its capacity is increased to 12 models.',
+      'With the big gun, halve its Transport Capacity.',
+      'With the big gun it has transport capacity 5.',
+    ]) {
+      expect(read('a', box(holds(9, rest))).problems).toEqual([
+        'the text states the capacity a second time: list the datasheet or read it',
+      ]);
+      expect(read('second', box(holds(9, `It can also transport 1 COG model. ${rest}`)))).toEqual({
+        capacity: 9,
+        withPick: undefined,
+        problems: [],
+      });
+      // A row by pick reads two "capacity of" statements; other wording there is not judged.
+      expect(
+        read('one-text', box(holds(9, `It has a transport capacity of 5 models. ${rest}`))).problems
+      ).toEqual([]);
+    }
+  });
+
+  it('takes room per passenger and keyword lists as no second kind', () => {
+    for (const rest of [
+      'Each COG model takes up the space of 2 models and a SPROCKET model takes up the space of 3 models.',
+      'Each COG model takes the space of 2 models and each SPROCKET model takes the space of 3.',
+      'It cannot transport COG, SPROCKET and a LEVER model.',
+    ]) {
+      expect(read('a', box(holds(9, rest)))).toEqual({
+        capacity: 9,
+        withPick: undefined,
+        problems: [],
+      });
+    }
+  });
+
   it('gives a passenger note no number', () => {
     expect(read('note', box('This unit cannot embark within a WIDGET.'))).toEqual({ problems: [] });
     expect(read('note', box(holds(9))).problems).toHaveLength(1);

@@ -131,8 +131,14 @@ const plain = (text: string): string =>
 const CAPACITY =
   /^This (?:model|fortification) has a transport capacity of (?:all of the following: ?(?:- )?)?(\d+) /i;
 const EACH_CAPACITY = /transport capacity of (\d+)/gi;
+/** "and a X model takes up the space of …" counts a passenger's room and names no second kind. */
 const SECOND_KIND =
-  /\b(?:also|instead) transport\b|\bmodels? and \d|\bmodels? or \d|, or \d|transport capacity of all of the following/i;
+  /\b(?:also|instead|additionally) (?:transport|carry)\b|\bmodels? (?:and|or) \d|, or \d|transport capacity of all of the following|\band (?:one|an?) (?![^.,;]*\btakes? (?:up )?the space\b)/i;
+/** What a passenger can't do lists keywords, which may hold an "and a". */
+const EXCLUSION = /\bcannot\b[^.]*/gi;
+/** Another capacity stated in words that CAPACITY and EACH_CAPACITY don't read. */
+const RESTATED =
+  /\b(?:reduced|increased) to\b|\bhalv(?:e|es|ed|ing)\b|\btransport capacity(?: is| becomes|:)? \d/i;
 const ORDER_COUNT = /\bcan issue (?:up to )?(\d+) Orders?\b/gi;
 
 const distinct = (boxes: BoxText[]): string[] =>
@@ -196,12 +202,16 @@ export const readTransport = (
     return { problems };
   }
   const listedSecond = tables.secondPassenger.includes(datasheetId);
-  if (SECOND_KIND.test(base) !== listedSecond) {
+  if (SECOND_KIND.test(base.replace(EXCLUSION, '')) !== listedSecond) {
     problems.push(
       listedSecond
         ? 'listed for a second kind of passenger, but the text names none'
         : 'the text names a second kind of passenger: list the datasheet or read it'
     );
+  }
+
+  if (row === undefined && !listedSecond && RESTATED.test(base)) {
+    problems.push('the text states the capacity a second time: list the datasheet or read it');
   }
 
   const inOneText = row !== undefined && row.profiles === undefined;
