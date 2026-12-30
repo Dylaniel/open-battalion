@@ -525,6 +525,7 @@
     ],
     "abilities": [
       "Aerial Deployment",
+      "Transport",
       "Chaff Launcher",
       "Command Uplink",
       "Hover",
@@ -602,7 +603,8 @@
         },
         "points": 150
       }
-    ]
+    ],
+    "transportCapacity": 11
   },
   {
     "id": "bastion-legends",
@@ -665,6 +667,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -756,6 +759,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -2573,6 +2577,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -2694,6 +2699,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -2768,6 +2774,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -2830,6 +2837,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -5595,6 +5603,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -5654,6 +5663,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -7228,6 +7238,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -7269,6 +7280,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -11407,6 +11419,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Deadly Demise D3",
       "Doctrina Imperatives",
       "Firing Deck 2"
@@ -11446,7 +11459,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "skyshield-landing-pad-legends",
@@ -13419,6 +13433,7 @@
       "Damaged: 1-5 wounds remaining",
       "Termite Assault",
       "Deadly Demise D3",
+      "Transport",
       "Deep Strike",
       "Doctrina Imperatives"
     ],
@@ -13504,7 +13519,8 @@
         },
         "points": 200
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "the-archivist-legends",
@@ -13971,6 +13987,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -14036,6 +14053,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -14086,6 +14104,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -14168,6 +14187,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

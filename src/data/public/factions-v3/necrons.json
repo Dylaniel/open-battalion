@@ -502,6 +502,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -593,6 +594,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -4679,6 +4681,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -4800,6 +4803,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -4953,6 +4957,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -5015,6 +5020,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -5416,6 +5422,7 @@
     "abilities": [
       "Invulnerable Save",
       "Repair Barge",
+      "Transport",
       "Deadly Demise D3",
       "Reanimation Protocols"
     ],
@@ -5457,7 +5464,8 @@
         },
         "points": 115
       }
-    ]
+    ],
+    "transportCapacity": 10
   },
   {
     "id": "guardian-drone-legends",
@@ -8272,6 +8280,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -8331,6 +8340,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -8863,6 +8873,7 @@
         ]
       },
       "Damaged: 1-4 wounds remaining",
+      "Transport",
       "Quantum Invader",
       "Reanimation Protocols",
       "Deadly Demise D3",
@@ -8903,7 +8914,8 @@
         },
         "points": 145
       }
-    ]
+    ],
+    "transportCapacity": 1
   },
   {
     "id": "night-shroud-legends",
@@ -9920,6 +9932,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -9961,6 +9974,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -14543,6 +14557,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -14608,6 +14623,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -14658,6 +14674,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -14740,6 +14757,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

@@ -433,6 +433,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -524,6 +525,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -1693,6 +1695,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -1814,6 +1817,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -1888,6 +1892,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -1950,6 +1955,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -2417,6 +2423,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Frenzied Metabolism",
+      "Transport",
       "Deadly Demise 2D6",
       "Hover",
       "Synapse"
@@ -2459,7 +2466,8 @@
         },
         "points": 610
       }
-    ]
+    ],
+    "transportCapacity": 20
   },
   {
     "id": "haruspex",
@@ -2638,6 +2646,7 @@
       "Damaged: 1-10 wounds remaining",
       "Apex-beast",
       "Stalking Forward",
+      "Transport",
       "Invulnerable Save (5+)",
       "Deadly Demise 2D6",
       "Synapse"
@@ -2684,7 +2693,8 @@
         },
         "points": 810
       }
-    ]
+    ],
+    "transportCapacity": 20
   },
   {
     "id": "hive-crone",
@@ -5832,6 +5842,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -5891,6 +5902,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -8759,6 +8771,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -8800,6 +8813,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -13882,6 +13896,7 @@
     ],
     "abilities": [
       "Aerial Seeding",
+      "Transport",
       "Deadly Demise D3",
       "Deep Strike",
       "Synapse"
@@ -13921,7 +13936,8 @@
         },
         "points": 105
       }
-    ]
+    ],
+    "transportCapacity": 20
   },
   {
     "id": "tyrannofex",
@@ -14647,6 +14663,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -14712,6 +14729,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -14762,6 +14780,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -14844,6 +14863,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

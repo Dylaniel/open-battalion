@@ -249,7 +249,8 @@
         },
         "points": 180
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "deathwatch-terminator-squad",

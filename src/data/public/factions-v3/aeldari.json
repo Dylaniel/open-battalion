@@ -2513,6 +2513,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -2604,6 +2605,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -12870,6 +12872,7 @@
     "abilities": [
       "Damaged: 1-4 Wounds Remaining",
       "Fire Support",
+      "Transport",
       "Deadly Demise D3",
       "Deep Strike",
       "Battle Focus"
@@ -13018,7 +13021,8 @@
         },
         "points": 130
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "farseer",
@@ -14626,6 +14630,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-4 Wounds Remaining",
       "Skyfire",
       "Battle Focus",
@@ -14701,7 +14706,8 @@
         },
         "points": 115
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "firestorm-redoubt-legends",
@@ -14791,6 +14797,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -14912,6 +14919,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -14986,6 +14994,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -15048,6 +15057,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -19114,6 +19124,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -19173,6 +19184,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -20037,6 +20049,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -20078,6 +20091,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -25772,6 +25786,7 @@
           "Fight"
         ]
       },
+      "Transport",
       "Deadly Demise 1",
       "Firing Deck 6",
       "Battle Focus",
@@ -25815,7 +25830,8 @@
         },
         "points": 80
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "storm-guardians",
@@ -28314,7 +28330,8 @@
         },
         "points": 430
       }
-    ]
+    ],
+    "transportCapacity": 30
   },
   {
     "id": "vengeance-weapon-battery-legends",
@@ -28837,6 +28854,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -28902,6 +28920,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -29184,6 +29203,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -29266,6 +29286,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {
@@ -31312,6 +31333,7 @@
     "abilities": [
       "Invulnerable Save",
       "Wave Serpent Shield",
+      "Transport",
       "Damaged: 1-4 Wounds Remaining",
       "Deadly Demise D3",
       "Battle Focus"
@@ -31458,7 +31480,8 @@
         },
         "points": 125
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "webway-gate-legends",
@@ -34079,6 +34102,7 @@
     "abilities": [
       "Invulnerable Save",
       "Aethersails",
+      "Transport",
       "Deadly Demise D3",
       "Firing Deck 11",
       "Deep Strike",
@@ -34153,7 +34177,8 @@
         },
         "points": 80
       }
-    ]
+    ],
+    "transportCapacity": 11
   },
   {
     "id": "ynnari-reavers",
@@ -35661,6 +35686,7 @@
           "Fight"
         ]
       },
+      "Transport",
       "Deadly Demise 1",
       "Firing Deck 6",
       "Stealth",
@@ -35738,7 +35764,8 @@
         },
         "points": 70
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "ynnari-wyches",

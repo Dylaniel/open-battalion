@@ -346,6 +346,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -437,6 +438,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -3073,6 +3075,7 @@
     ],
     "abilities": [
       "Assault Ramp",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Deadly Demise D6",
       "Blessings of Khorne"
@@ -3159,7 +3162,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 14
   },
   {
     "id": "chaos-predator-annihilator",
@@ -3690,6 +3694,7 @@
           "Movement"
         ]
       },
+      "Transport",
       "Deadly Demise D3",
       "Blessings of Khorne",
       "Firing Deck 2"
@@ -3790,7 +3795,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "chaos-spawn",
@@ -4707,6 +4713,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Aerial Assault",
+      "Transport",
       "Thunderhawk cluster bombs",
       "Deadly Demise D6+2",
       "Hover",
@@ -4820,7 +4827,8 @@
         },
         "points": 840
       }
-    ]
+    ],
+    "transportCapacity": 30
   },
   {
     "id": "daemon-prince-of-khorne",
@@ -8471,6 +8479,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -8592,6 +8601,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -8966,6 +8976,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -9028,6 +9039,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -12500,6 +12512,7 @@
     ],
     "abilities": [
       "Invulnerable Save",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Deadly Demise D6",
@@ -12658,7 +12671,8 @@
         },
         "points": 230
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-proteus-legends",
@@ -12790,6 +12804,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Explorator Augury Web",
@@ -12930,7 +12945,13 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 12,
+    "transportCapacityWith": {
+      "modelGroupId": "land-raider-proteus-legends",
+      "optionId": "explorator-augury-web",
+      "capacity": 6
+    }
   },
   {
     "id": "leviathan-dreadnought-legends",
@@ -13625,6 +13646,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -13684,6 +13706,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -14010,6 +14033,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Inviolable Transport",
+      "Transport",
       "Deadly Demise 2D6",
       "Blessings of Khorne"
     ],
@@ -14169,7 +14193,8 @@
         },
         "points": 540
       }
-    ]
+    ],
+    "transportCapacity": 45
   },
   {
     "id": "maulerfiend",
@@ -14355,6 +14380,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -14396,6 +14422,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -16871,6 +16898,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Aerial Assault",
+      "Transport",
       "Deadly Demise 2D6",
       "Blessings of Khorne",
       "Hover"
@@ -16918,7 +16946,8 @@
         },
         "points": 900
       }
-    ]
+    ],
+    "transportCapacity": 55
   },
   {
     "id": "spartan-legends",
@@ -17062,6 +17091,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-6 wounds remaining",
       "Assault Ramp",
       "Deadly Demise D6",
@@ -17218,7 +17248,8 @@
         },
         "points": 300
       }
-    ]
+    ],
+    "transportCapacity": 28
   },
   {
     "id": "spindle-drones-legends",
@@ -17436,6 +17467,7 @@
     ],
     "abilities": [
       "Armoured Resilience",
+      "Transport",
       "Damaged: 1-6 wounds remaining",
       "Deadly Demise D6",
       "Hover",
@@ -17555,7 +17587,8 @@
         },
         "points": 250
       }
-    ]
+    ],
+    "transportCapacity": 22
   },
   {
     "id": "terrax-pattern-termite-legends",
@@ -17647,6 +17680,7 @@
     ],
     "abilities": [
       "Termite Assault",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Deadly Demise D3",
       "Deep Strike",
@@ -17734,7 +17768,8 @@
         },
         "points": 200
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "the-archivist-legends",
@@ -18312,6 +18347,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -18377,6 +18413,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -18427,6 +18464,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -18509,6 +18547,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

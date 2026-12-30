@@ -8301,6 +8301,7 @@
     ],
     "abilities": [
       "Frozen Prey",
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Hover",
       "Deadly Demise D6",
@@ -8420,7 +8421,8 @@
         },
         "points": 300
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "stormwolf-legends",
@@ -8539,6 +8541,7 @@
     ],
     "abilities": [
       "Into the Foe",
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Deadly Demise D6",
       "Hover",
@@ -8628,7 +8631,8 @@
         },
         "points": 250
       }
-    ]
+    ],
+    "transportCapacity": 16
   },
   {
     "id": "thunderwolf-cavalry",

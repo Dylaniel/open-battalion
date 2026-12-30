@@ -253,6 +253,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -344,6 +345,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -4220,6 +4222,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -4341,6 +4344,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -4415,6 +4419,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -4477,6 +4482,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -5891,6 +5897,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Fire Support",
         "phase": [
@@ -6037,7 +6044,8 @@
         },
         "points": 95
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "grey-knights-thunderhawk-gunship",
@@ -6138,6 +6146,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-10 Wounds Remaining",
       "Aerial Assault",
       "Thunderhawk cluster bombs",
@@ -6252,7 +6261,8 @@
         },
         "points": 805
       }
-    ]
+    ],
+    "transportCapacity": 30
   },
   {
     "id": "guardian-drone-legends",
@@ -6858,6 +6868,7 @@
     ],
     "abilities": [
       "Assault Ramp",
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Deadly Demise D6"
     ],
@@ -6946,7 +6957,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-banisher",
@@ -7246,6 +7258,7 @@
     ],
     "abilities": [
       "Assault Ramp",
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Deadly Demise D6"
     ],
@@ -7334,7 +7347,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 16
   },
   {
     "id": "land-raider-redeemer",
@@ -7437,6 +7451,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Assault Ramp",
       "Damaged: 1-5 Wounds Remaining",
       "Deadly Demise D6"
@@ -7526,7 +7541,8 @@
         },
         "points": 270
       }
-    ]
+    ],
+    "transportCapacity": 14
   },
   {
     "id": "macro-cannon-aquila-strongpoint-legends",
@@ -7578,6 +7594,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -7637,6 +7654,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -8354,6 +8372,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -8395,6 +8414,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -9578,6 +9598,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Fire Focus",
       "Deadly Demise D3"
     ],
@@ -9677,7 +9698,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "reaver-titan",
@@ -9966,6 +9988,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Truesilver Aegis (Psychic)",
       "Deadly Demise D3",
       "Firing Deck 2"
@@ -10041,7 +10064,8 @@
         },
         "points": 80
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "servitors-legends",
@@ -10834,6 +10858,7 @@
     ],
     "abilities": [
       "Armoured Resilience",
+      "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Hover",
       "Deadly Demise D6"
@@ -10981,7 +11006,8 @@
         },
         "points": 280
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "stormtalon-gunship",
@@ -13044,6 +13070,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -13109,6 +13136,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -13159,6 +13187,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -13241,6 +13270,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {

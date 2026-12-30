@@ -9287,6 +9287,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -9378,6 +9379,7 @@
         "points": 275
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -12476,7 +12478,8 @@
         },
         "points": 215
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "captain",
@@ -30959,6 +30962,7 @@
     "weapons": [],
     "abilities": [
       "Drop Pod Assault",
+      "Transport",
       "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
@@ -30992,7 +30996,8 @@
         },
         "points": 75
       }
-    ]
+    ],
+    "transportCapacity": 1
   },
   {
     "id": "drop-pod",
@@ -31048,7 +31053,8 @@
         },
         "points": 70
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "eliminator-squad",
@@ -32627,6 +32633,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Unaligned Forces",
       "Damaged: 1-6 Wounds Remaining",
       "Roof Access",
@@ -32748,6 +32755,7 @@
         "points": 260
       }
     ],
+    "transportCapacity": 15,
     "allyGroup": "unaligned"
   },
   {
@@ -32980,6 +32988,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Vantage Point",
       "Unaligned Forces",
       "Damaged: 1-10 Wounds Remaining",
@@ -33042,6 +33051,7 @@
         "points": 480
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -35655,7 +35665,8 @@
         },
         "points": 80
       }
-    ]
+    ],
+    "transportCapacity": 7
   },
   {
     "id": "inceptor-squad",
@@ -39454,7 +39465,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-achilles-legends",
@@ -39572,6 +39584,7 @@
     ],
     "abilities": [
       "Invulnerable Save",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Deadly Demise D6",
@@ -39731,7 +39744,8 @@
         },
         "points": 230
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-crusader",
@@ -39947,7 +39961,8 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 16
   },
   {
     "id": "land-raider-excelsior-legends",
@@ -40192,7 +40207,8 @@
         },
         "points": 250
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-helios-legends",
@@ -40377,7 +40393,8 @@
         },
         "points": 265
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-prometheus-legends",
@@ -40577,7 +40594,8 @@
         },
         "points": 250
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "land-raider-proteus-legends",
@@ -40709,6 +40727,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Explorator Augury Web",
@@ -40850,7 +40869,13 @@
         },
         "points": 220
       }
-    ]
+    ],
+    "transportCapacity": 12,
+    "transportCapacityWith": {
+      "modelGroupId": "land-raider-proteus-legends",
+      "optionId": "explorator-augury-web",
+      "capacity": 6
+    }
   },
   {
     "id": "land-raider-redeemer",
@@ -41066,7 +41091,8 @@
         },
         "points": 270
       }
-    ]
+    ],
+    "transportCapacity": 14
   },
   {
     "id": "land-speeder-legends",
@@ -41308,7 +41334,8 @@
         },
         "points": 70
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "land-speeder-tempest-legends",
@@ -52197,6 +52224,7 @@
           "Shooting"
         ]
       },
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
@@ -52256,6 +52284,7 @@
         "points": 550
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -52372,6 +52401,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Inviolable Transport",
+      "Transport",
       "Deadly Demise 2D6",
       "Oath of Moment",
       "Templar Vows"
@@ -52532,7 +52562,8 @@
         },
         "points": 540
       }
-    ]
+    ],
+    "transportCapacity": 45
   },
   {
     "id": "mortis-dreadnought-legends",
@@ -53233,6 +53264,7 @@
     ],
     "abilities": [
       "Emergency Plasma Vents",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
@@ -53274,6 +53306,7 @@
         "points": 225
       }
     ],
+    "transportCapacity": 20,
     "allyGroup": "unaligned"
   },
   {
@@ -55492,7 +55525,8 @@
         },
         "points": 95
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "reaver-titan",
@@ -57066,7 +57100,8 @@
         },
         "points": 105
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "relic-terminator-squad-legends",
@@ -57944,7 +57979,8 @@
         },
         "points": 180
       }
-    ]
+    ],
+    "transportCapacity": 14
   },
   {
     "id": "repulsor-executioner",
@@ -58235,7 +58271,8 @@
         },
         "points": 230
       }
-    ]
+    ],
+    "transportCapacity": 7
   },
   {
     "id": "rhino",
@@ -58380,7 +58417,8 @@
         },
         "points": 75
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "rhino-primaris-legends",
@@ -58542,7 +58580,8 @@
         },
         "points": 95
       }
-    ]
+    ],
+    "transportCapacity": 6
   },
   {
     "id": "scout-bike-squad-legends",
@@ -61031,6 +61070,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Aerial Assault",
+      "Transport",
       "Deadly Demise 2D6",
       "Oath of Moment",
       "Templar Vows",
@@ -61079,7 +61119,8 @@
         },
         "points": 900
       }
-    ]
+    ],
+    "transportCapacity": 55
   },
   {
     "id": "spartan-legends",
@@ -61223,6 +61264,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       "Damaged: 1-6 wounds remaining",
       "Assault Ramp",
       "Deadly Demise D6",
@@ -61380,7 +61422,8 @@
         },
         "points": 300
       }
-    ]
+    ],
+    "transportCapacity": 28
   },
   {
     "id": "spindle-drones-legends",
@@ -62180,6 +62223,7 @@
     ],
     "abilities": [
       "Armoured Resilience",
+      "Transport",
       "Damaged: 1-6 wounds remaining",
       "Deadly Demise D6",
       "Hover",
@@ -62300,7 +62344,8 @@
         },
         "points": 250
       }
-    ]
+    ],
+    "transportCapacity": 22
   },
   {
     "id": "storm-speeder-hailstrike",
@@ -63230,7 +63275,8 @@
         },
         "points": 280
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "stormtalon-gunship",
@@ -68006,6 +68052,7 @@
     ],
     "abilities": [
       "Termite Assault",
+      "Transport",
       "Damaged: 1-5 wounds remaining",
       "Deadly Demise D3",
       "Deep Strike",
@@ -68094,7 +68141,8 @@
         },
         "points": 200
       }
-    ]
+    ],
+    "transportCapacity": 12
   },
   {
     "id": "the-archivist-legends",
@@ -68487,6 +68535,7 @@
     "abilities": [
       "Aerial Assault",
       "Damaged: 1-10 wounds remaining",
+      "Transport",
       "Thunderhawk Cluster Bombs",
       "Deadly Demise D6+2",
       "Hover",
@@ -68601,7 +68650,8 @@
         },
         "points": 840
       }
-    ]
+    ],
+    "transportCapacity": 30
   },
   {
     "id": "thunderhawk-transporter-legends",
@@ -68710,7 +68760,8 @@
         },
         "points": 495
       }
-    ]
+    ],
+    "transportCapacity": 15
   },
   {
     "id": "typhon-legends",
@@ -71653,6 +71704,7 @@
       }
     ],
     "abilities": [
+      "Transport",
       {
         "name": "Vortex",
         "phase": [
@@ -71718,6 +71770,7 @@
         "points": 525
       }
     ],
+    "transportCapacity": 30,
     "allyGroup": "unaligned"
   },
   {
@@ -71768,6 +71821,7 @@
     ],
     "abilities": [
       "Inviolable Bastion",
+      "Transport",
       "Unaligned Forces",
       "Reinforced Cover",
       "Roof Access",
@@ -71850,6 +71904,7 @@
         "points": 180
       }
     ],
+    "transportCapacity": 11,
     "allyGroup": "unaligned"
   },
   {
