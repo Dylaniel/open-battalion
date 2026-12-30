@@ -26,6 +26,8 @@ The two entries on the rules page wait for someone to look in the physical book 
 
 - **A unit keeps its old faction's version when the army's faction or chapter changes** *(from 21.31's QA, 2026-12-28, there as a parking-lot note; counted in 21.96, 2026-12-30; there before)*: some datasheets have the same name in two rosters but not the same points, gear or stats: 69 names, for example Chaos Rhino, Helbrute, Rhino (Grey Knights and Space Marines), Impulsor and Terminator Squad (Black Templars and the other chapters). After an allowed change the unit keeps the version, and the points, of the faction it was added under. Checked: a script over the 34 public rosters, which the print check compares with print. Severity: medium where the points differ (38 names), low otherwise. Task 21.43: after an allowed change, load each such unit from the new roster as a saved army is loaded, keep the picks that still exist, and name what was dropped or repriced.
 
+- **A Custodian Guard can't take the vexilla without a shield** *(found in 21.35's design, 2026-12-30; there before)*: Adeptus Custodes, Custodian Guard. Print lets one model swap its guardian spear for the vexilla set with or without the praesidium shield; the app has only the one with the shield. Checked: print's saved options table. Severity: low. Recommended: a hand fix in the parser, with the next 10th edition data task.
+
 The 21 faults of 21.70 went to the tasks of [Batch 18](batch-18-10th-print-faults.md) on 2026-12-24.
 
 A fault the print check lists has its title here as `waiting` in the data repo's `.claude/skills/data-checks/print-differences/`, so **don't change a title here alone**: when an entry gets a task, change its groups there to that task in the same turn.
