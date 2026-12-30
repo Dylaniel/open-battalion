@@ -3,15 +3,17 @@
  *
  * - **Which model leaves** on a header "-" (owner decision 2026-12-29, `leavingModels`): the app
  *   stores counts, not models, so every model that could leave is listed (a member, and the picks
- *   that model holds), best first: the model holding the weapon most models of the type have,
- *   chosen or standard; on a tie a standard weapon before a chosen one, then data order, last
- *   first. A weapon every model carries (`fixed`) tells nothing apart. The caller takes the first
- *   that breaks no limit, so a limited weapon's model leaves only when the others would.
- * - **What else has to come off** (`trimExcess`): one pick at a time (a model picks or a unit-level
- *   one; where a variant member is over, one of its models goes back to the base), only what
- *   brings down the excess the click made, last in data order first. An excess the state already
- *   had stays.
- * - **What to name** (`lostNames`): the chosen weapons and picks that are gone.
+ *   that model holds), best first. Each is ranked by the copies that go in the state it leads to,
+ *   so the rank and the state cannot disagree: the model taking the weapon most models of the
+ *   type have, chosen or standard; on a tie a standard weapon before a chosen one, then data
+ *   order, last first. A weapon every model carries (`fixed`) tells nothing apart. The caller
+ *   takes the first that breaks no limit, so a limited weapon's model leaves only when the
+ *   others would.
+ * - **What else has to come off** (`trimExcess`): picks (a model's or a unit-level one; where a
+ *   variant member is over, one of its models goes back to the base), only what brings down the
+ *   excess the click made, last in data order first. An excess the state already had stays.
+ * - **What to name** (`lostNames`, then `namesGone`): the chosen weapons and picks that are gone
+ *   and that the unit has fewer copies of.
  *
  * Pure, no React.
  */
@@ -22,7 +24,7 @@ import { getBaseMember, getMemberPriority, getModelTypes } from './modelTypes';
 import type { ModelType } from './modelTypes';
 import { collectFindings, excessAdded } from './typeFindings';
 import type { Finding } from './typeFindings';
-import { buildItems, countItem } from './typeItems';
+import { buildItems, countItem, countUnitItems } from './typeItems';
 import type { ItemModel } from './typeItems';
 import type { TypeState } from './typeWargear';
 import { effectiveUnitWargear } from './unitGear';
@@ -36,10 +38,6 @@ import {
   shiftStartPicks,
 } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
-
-/** Most loadouts listed per member, and most copies one model holds of one choice group. */
-const HOLDING_CAP = 60;
-const SLOT_CAP = 3;
 
 const asUnit = (unit: Unit, s: TypeState): Unit => ({
   ...unit,
@@ -107,25 +105,30 @@ const picksOfOne = (stored: [string, number][], slots: number): string[][] => {
   return result.sort((a, b) => a.length - b.length);
 };
 
+/**
+ * Every way one model of `member` can be armed out of its stored picks, all of them: the
+ * datasheet's options and slots bound the list, never a stored count. The last model (`left` 0)
+ * takes every pick with it whatever it holds, so it has one way.
+ */
 const holdingsOf = (
   member: ModelGroup,
   picks: WargearCounts | undefined,
-  defaults: WargearCounts
+  defaults: WargearCounts,
+  left: number
 ): Holding[] => {
   let holdings: Holding[] = [{ taken: [], held: new Set<string>() }];
+  if (left === 0) return holdings;
   const add = (optionIds: string[], slots: number, fallback: string[], parent?: string): void => {
     const stored = optionIds
       .map((id): [string, number] => [id, countAt(picks, member.id, id)])
       .filter(([, count]) => count > 0);
-    holdings = holdings
-      .flatMap((h) => {
-        if (parent !== undefined && !h.held.has(parent)) return [h];
-        return picksOfOne(stored, slots).map((chosen) => ({
-          taken: h.taken.concat(chosen),
-          held: new Set(Array.from(h.held).concat(chosen, chosen.length < slots ? fallback : [])),
-        }));
-      })
-      .slice(0, HOLDING_CAP);
+    holdings = holdings.flatMap((h) => {
+      if (parent !== undefined && !h.held.has(parent)) return [h];
+      return picksOfOne(stored, slots).map((chosen) => ({
+        taken: h.taken.concat(chosen),
+        held: new Set(Array.from(h.held).concat(chosen, chosen.length < slots ? fallback : [])),
+      }));
+    });
   };
   const grouped = new Set<string>();
   orderedGroups(member).forEach((group) => {
@@ -133,7 +136,7 @@ const holdingsOf = (
     options.forEach((o) => grouped.add(o.id));
     add(
       options.map((o) => o.id),
-      group.perModels ? 1 : Math.min(Math.max(group.max ?? 1, 1), SLOT_CAP),
+      group.perModels ? 1 : Math.max(group.max ?? 1, 1),
       group.defaultOptionIds.filter((id) => countAt(defaults, member.id, id) > 0),
       group.parentOptionId
     );
@@ -177,11 +180,15 @@ export const leavingModels = (
   items: ItemModel[],
   start: TypeState
 ): LeavingModel[] => {
-  const effective = effectiveWargear(unit, start.composition, start.wargear);
+  const carried = (s: TypeState): number[] => {
+    const effective = effectiveWargear(unit, s.composition, s.wargear);
+    return items.map((item) => countItem(item, s.composition, effective));
+  };
+  const before = carried(start);
   const defaults = derivedDefaults(unit, start.composition, start.wargear);
   const standard = standardKeys(unit, type, items);
   const weights = items.map((item, index) => ({
-    count: item.itemClass === 'fixed' ? 0 : countItem(item, start.composition, effective),
+    count: item.itemClass === 'fixed' ? 0 : before[index],
     chosen: standard.has(item.key) ? 0 : 1,
     index,
   }));
@@ -194,49 +201,49 @@ export const leavingModels = (
       const left = composition[member.id];
       if (left === start.composition[member.id]) return;
       const stored = Object.values(start.wargear?.[member.id] ?? {}).reduce((sum, n) => sum + n, 0);
-      holdingsOf(member, start.wargear, defaults).forEach(({ taken, held }) => {
+      holdingsOf(member, start.wargear, defaults, left).forEach(({ taken }) => {
         const wargear = withoutModel(start.wargear, member, taken, left);
+        // The same state again ranks the same: the rank is read off the state alone.
         const key = JSON.stringify([member.id, wargear ?? {}]);
         if (seen.has(key)) return;
         seen.add(key);
-        const rank = items
-          .flatMap((item, i) => {
-            const has =
-              item.equippedBy.includes(member) ||
-              item.labelOf === member ||
-              item.options.some((o) => o.member === member && held.has(o.option.id));
-            return has && weights[i].count > 0 ? [weights[i]] : [];
-          })
+        const state = { ...start, composition, wargear };
+        const after = carried(state);
+        const rank = weights
+          .filter((w, i) => w.count > 0 && after[i] < before[i])
           .sort(compareWeights);
         // A model with nothing that tells it apart counts as the models with no pick.
         if (rank.length === 0) {
           const bare = modelsOf(start.composition, member.id) - stored;
           rank.push({ count: Math.max(0, bare), chosen: 0, index: -1 });
         }
-        found.push({ member, state: { ...start, composition, wargear }, rank });
+        found.push({ member, state, rank });
       });
     });
   return found.sort((a, b) => compareModels(a.rank, b.rank));
 };
 
-/** `picks` without the sub-picks of `member` that have no parent pick left to sit on. */
+/**
+ * `picks` without the sub-picks of `member` that taking `from` to `picks` left with no parent pick
+ * to sit on. Sub-picks already past their parents in `from` stay.
+ */
 const dropOrphans = (
   unit: Unit,
   composition: Record<string, number>,
+  from: WargearCounts | undefined,
   picks: WargearCounts | undefined,
   member: ModelGroup
 ): WargearCounts | undefined => {
   let result = picks;
   orderedGroups(member).forEach((group) => {
-    if (group.parentOptionId === undefined || group.max === null) return;
+    const { parentOptionId, max } = group;
+    if (parentOptionId === undefined || max === null) return;
     const options = member.availableOptions.filter((o) => o.groupId === group.id).reverse();
-    const parents = countAt(
-      effectiveWargear(unit, composition, result),
-      member.id,
-      group.parentOptionId
-    );
-    let over =
-      options.reduce((sum, o) => sum + countAt(result, member.id, o.id), 0) - group.max * parents;
+    const past = (w: WargearCounts | undefined): number => {
+      const parents = countAt(effectiveWargear(unit, composition, w), member.id, parentOptionId);
+      return options.reduce((sum, o) => sum + countAt(w, member.id, o.id), 0) - max * parents;
+    };
+    let over = past(result) - Math.max(0, past(from));
     options.forEach((o) => {
       const take = Math.min(Math.max(over, 0), countAt(result, member.id, o.id));
       if (take > 0) result = bumped(result, member.id, o.id, -take);
@@ -267,42 +274,56 @@ const withoutModel = (
   return shiftStartPicks(member, left, result, -1);
 };
 
+/** One thing that can come off a state: up to `copies` of it, at once. */
+interface Step {
+  copies: number;
+  take: (n: number) => TypeState;
+}
+
 /**
  * Every single thing that could come off `s`, in the order they are preferred: a model's pick,
  * then a unit-level one, then a variant model going back to the base (what takes off a weapon no
  * pick names), each last in data order first.
  */
-const takeOffSteps = (unit: Unit, s: TypeState, kept: string | undefined): (() => TypeState)[] => {
-  const picks: (() => TypeState)[] = [];
+const takeOffSteps = (unit: Unit, s: TypeState, kept: string | undefined): Step[] => {
+  const picks: Step[] = [];
   Object.values(unit.modelGroups ?? {})
     .filter((member) => modelsOf(s.composition, member.id) > 0)
     .forEach((member) => {
       member.availableOptions.forEach((option) => {
         if (`${member.id}|${option.id}` === kept) return;
-        if (countAt(s.wargear, member.id, option.id) === 0) return;
-        picks.push(() => ({
-          ...s,
-          wargear: dropOrphans(
-            unit,
-            s.composition,
-            bumped(s.wargear, member.id, option.id, -1),
-            member
-          ),
-        }));
+        const copies = countAt(s.wargear, member.id, option.id);
+        if (copies === 0) return;
+        picks.push({
+          copies,
+          take: (n) => ({
+            ...s,
+            wargear: dropOrphans(
+              unit,
+              s.composition,
+              s.wargear,
+              bumped(s.wargear, member.id, option.id, -n),
+              member
+            ),
+          }),
+        });
       });
     });
-  const gear: (() => TypeState)[] = [];
+  const gear: Step[] = [];
   const unitPicks = s.unitWargear ?? unit.unitWargear ?? {};
   (unit.unitWargearOptions ?? []).forEach((option) => {
-    const count = unitPicks[option.id] ?? 0;
-    if (count <= 0) return;
-    gear.push(() => {
-      const next = { ...unitPicks, [option.id]: count - 1 };
-      if (next[option.id] === 0) delete next[option.id];
-      return { ...s, unitWargear: next };
+    const copies = unitPicks[option.id] ?? 0;
+    if (copies <= 0) return;
+    gear.push({
+      copies,
+      take: (n) => {
+        const next = { ...unitPicks, [option.id]: copies - n };
+        if (next[option.id] <= 0) delete next[option.id];
+        return { ...s, unitWargear: next };
+      },
     });
   });
-  const moves: (() => TypeState)[] = [];
+  const moves: Step[] = [];
   const defaults = derivedDefaults(unit, s.composition, s.wargear);
   getModelTypes(unit).forEach((type) => {
     const base = getBaseMember(unit, type);
@@ -310,15 +331,19 @@ const takeOffSteps = (unit: Unit, s: TypeState, kept: string | undefined): (() =
       if (member === base || modelsOf(s.composition, member.id) === 0) return;
       const composition = moveModel(asUnit(unit, s), s.composition, member.id, base.id);
       if (composition === s.composition) return;
+      const left = composition[member.id];
       // Reversed below: the fewest picks are tried first.
-      holdingsOf(member, s.wargear, defaults)
+      holdingsOf(member, s.wargear, defaults, left)
         .reverse()
         .forEach(({ taken }) =>
-          moves.push(() => ({
-            ...s,
-            composition,
-            wargear: withoutModel(s.wargear, member, taken, composition[member.id]),
-          }))
+          moves.push({
+            copies: 1,
+            take: () => ({
+              ...s,
+              composition,
+              wargear: withoutModel(s.wargear, member, taken, left),
+            }),
+          })
         );
     });
   });
@@ -337,10 +362,33 @@ const pickCount = (unit: Unit, s: TypeState): number =>
     .reduce((sum, n) => sum + n, 0);
 
 /**
- * `state` with things taken off, one at a time, until nothing is further past a limit than
- * `before` was (`counts` says which findings matter), or nothing left would bring it down: the
- * step that brings the excess down most goes first, on a tie the one last in data order. `kept`
- * (`groupId|optionId`) is never taken. `state` itself when there is no such excess.
+ * The most copies of `step` that each bring the excess down as far as the first did (`each`, from
+ * `over`), found by halving: the work grows with the digits of a stored count, not with it.
+ */
+const copiesAtOnce = (
+  step: Step,
+  over: number,
+  each: number,
+  excess: (s: TypeState) => number
+): number => {
+  const holds = (n: number): boolean => excess(step.take(n)) === over - n * each;
+  let low = 1;
+  let high = Math.min(step.copies, Math.floor(over / each));
+  if (high <= low || holds(high)) return Math.max(low, high);
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (holds(middle)) low = middle;
+    else high = middle;
+  }
+  return low;
+};
+
+/**
+ * `state` with things taken off until nothing is further past a limit than `before` was (`counts`
+ * says which findings matter), or nothing left would bring it down: the thing that brings the
+ * excess down most for one copy goes first, on a tie the one last in data order, as many copies
+ * of it at once as go on doing so. `kept` (`groupId|optionId`) is never taken. `state` itself
+ * when there is no such excess.
  */
 export const trimExcess = (
   unit: Unit,
@@ -358,26 +406,27 @@ export const trimExcess = (
   let current = state;
   let over = excess(current);
   let taken = 0;
-  // Every step takes a pick off or a model back to the base, so this ends.
+  // Every round takes a pick off or a model back to the base, so this ends.
   while (over > 0) {
-    let best: TypeState | undefined;
+    let best: Step | undefined;
     let least = over;
     let cost = 0;
     for (const step of takeOffSteps(unit, current, kept)) {
-      const next = step();
+      const next = step.take(1);
       const value = excess(next);
       if (value >= over) continue;
       const price = Math.max(1, pickCount(unit, current) - pickCount(unit, next));
       if (best === undefined || value < least || (value === least && price < cost)) {
         least = value;
         cost = price;
-        best = next;
+        best = step;
       }
     }
     if (best === undefined) break;
-    current = best;
-    over = least;
-    taken += cost;
+    const next = best.take(copiesAtOnce(best, over, over - least, excess));
+    taken += Math.max(1, pickCount(unit, current) - pickCount(unit, next));
+    current = next;
+    over = excess(current);
   }
   return { state: current, taken };
 };
@@ -395,7 +444,8 @@ export interface LostSkip {
  * The names of the chosen weapons and picks that `from` has and `to` no longer does, in data
  * order, each once: a stored pick that is gone and no longer carried, and a weapon that left with
  * a variant model. A standard weapon a model simply takes with it is not named, and a pick that
- * only moved to another model is not gone.
+ * only moved to another model, one with no models before included, is not gone. Whether the unit
+ * has fewer of it at all is for `namesGone` to say.
  */
 export const lostNames = (
   unit: Unit,
@@ -415,7 +465,12 @@ export const lostNames = (
       let carried = 0;
       let own = 0;
       item.options.forEach(({ member, option }) => {
-        if (modelsOf(from.composition, member.id) === 0) return;
+        // A member with no models holds nothing before, whatever is stored for it.
+        if (modelsOf(from.composition, member.id) === 0) {
+          stored -= countAt(to.wargear, member.id, option.id);
+          carried -= countAt(effTo, member.id, option.id);
+          return;
+        }
         const group = member.wargearGroups?.find((g) => g.id === option.groupId);
         // A second copy of a starting weapon was chosen, and is named.
         if (skip.startGear && group?.startOptionIds?.includes(option.id)) own = 1;
@@ -441,4 +496,31 @@ export const lostNames = (
     names.set(itemKeyOf(name), name);
   });
   return Array.from(names.values());
+};
+
+/** Copies of each item the unit carries, unit gear included, by item key. */
+const unitCopies = (unit: Unit): Map<string, number> => {
+  const composition = unit.composition ?? {};
+  const counts = countUnitItems(
+    unit,
+    composition,
+    effectiveWargear(unit, composition, unit.wargear)
+  );
+  const gear = effectiveUnitWargear(unit, unit.unitWargear);
+  (unit.unitWargearOptions ?? []).forEach((option) => {
+    const key = itemKeyOf(option.name ?? option.description);
+    counts.set(key, (counts.get(key) ?? 0) + (gear[option.id] ?? 0));
+  });
+  return counts;
+};
+
+/**
+ * Those of `names` that `to` has fewer copies of than `from`, over every model type and the unit
+ * gear: a weapon that only changed hands, or that another model now has as its own, did not go.
+ */
+export const namesGone = (names: string[], from: Unit, to: Unit): string[] => {
+  if (names.length === 0) return names;
+  const was = unitCopies(from);
+  const now = unitCopies(to);
+  return names.filter((name) => (was.get(itemKeyOf(name)) ?? 0) > (now.get(itemKeyOf(name)) ?? 0));
 };

@@ -3,7 +3,7 @@ import { itemKeyOf } from './itemPrice';
 import { findModelType } from './modelTypes';
 import { isResolvedUnit } from './resolveUnit';
 import { buildItems, isTradedDefault } from './typeItems';
-import { lostNames } from './typeRemoval';
+import { lostNames, namesGone } from './typeRemoval';
 import type { LostSkip } from './typeRemoval';
 import { getTypeWarnings } from './typeWarnings';
 import {
@@ -112,8 +112,9 @@ const withState = (
   }
   updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
   if (onRemoved !== undefined) {
-    const takenOff = once(lost.takenOff(after).concat(removed));
-    const withModel = lost.withModel?.() ?? [];
+    const had = { ...unit, composition: before.composition };
+    const takenOff = namesGone(once(lost.takenOff(after).concat(removed)), had, updated);
+    const withModel = namesGone(lost.withModel?.() ?? [], had, updated);
     if (takenOff.length > 0 || withModel.length > 0) onRemoved(takenOff, withModel);
   }
   return updated;

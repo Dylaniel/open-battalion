@@ -10,7 +10,8 @@ import type {
 } from '@/types/army';
 import { findRealUnit, HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 import { onOptions } from './testSharedUnit';
-import { lostNames } from './typeRemoval';
+import { collectFindings } from './typeFindings';
+import { lostNames, namesGone, trimExcess } from './typeRemoval';
 import {
   applyTypeCountChange,
   applyTypeItemChange,
@@ -207,6 +208,118 @@ describe('which model a header "-" takes', () => {
   });
 });
 
+describe('the rank is what the removal takes', () => {
+  /** A fist on every model that has no claws, and one model that may swap its rifle. */
+  const withHeavy = sheet(
+    [
+      member('trooper', 'trooper', {
+        equippedWargear: ['fist'],
+        availableOptions: [option('rifle', 'Rifle', 'gun')],
+        wargearGroups: [choice('gun', 1, 1, ['rifle'])],
+      }),
+      member('heavy', 'trooper', {
+        maxQuantity: 1,
+        equippedWargear: ['fist'],
+        availableOptions: [
+          option('heavy-rifle', 'Rifle', 'heavy-gun'),
+          option('cannon', 'Cannon', 'heavy-gun'),
+        ],
+        wargearGroups: [choice('heavy-gun', 1, 1, ['heavy-rifle'])],
+      }),
+      member('clawed', 'trooper', { equippedWargear: ['claws'] }),
+    ],
+    [
+      { trooper: 2, heavy: 1 },
+      { trooper: 9, heavy: 1 },
+    ]
+  );
+
+  it('ranks the last model of its kind by the weapon it takes with it', () => {
+    const unit = unitOf(withHeavy, { trooper: 5, heavy: 1, clawed: 0 }, { heavy: { cannon: 1 } });
+    const result = minus(unit, 'trooper');
+    expect(result.next.composition).toEqual({ trooper: 4, heavy: 1, clawed: 0 });
+    expect(result.next.wargear).toEqual({ heavy: { cannon: 1 } });
+    expect([result.takenOff, result.withModel]).toEqual([[], []]);
+  });
+
+  it('keeps a single extra where every model has a starting weapon', () => {
+    const drones = sheet(
+      [
+        member('trooper', 'trooper', {
+          availableOptions: [option('burst', 'Burst', 'gun'), option('drone', 'Drone', 'drone')],
+          wargearGroups: [
+            choice('gun', 1, 1, [], { startOptionIds: ['burst'] }),
+            choice('drone', 0, 1, []),
+          ],
+        }),
+      ],
+      [{ trooper: 2 }, { trooper: 10 }]
+    );
+    const unit = unitOf(drones, { trooper: 5 }, { trooper: { burst: 5, drone: 1 } });
+    const result = minus(unit, 'trooper');
+    expect(result.next.wargear).toEqual({ trooper: { burst: 4, drone: 1 } });
+    expect(result.withModel).toEqual([]);
+  });
+
+  it('looks at every loadout a model could have, however many', () => {
+    const ids = Array.from({ length: 12 }, (_, i) => `w${i + 1}`);
+    const many = sheet(
+      [
+        member('trooper', 'trooper', {
+          availableOptions: ids.map((id) => option(id, id, 'arm')),
+          wargearGroups: [choice('arm', 0, 2, [])],
+        }),
+      ],
+      [{ trooper: 2 }, { trooper: 10 }]
+    );
+    const picks = Object.fromEntries(ids.map((id, i) => [id, i < 2 ? 3 : 1]));
+    const result = minus(unitOf(many, { trooper: 8 }, { trooper: picks }), 'trooper');
+    // Two of the most common weapon, the later one in the data: far down the 91 loadouts.
+    expect(result.next.wargear).toEqual({ trooper: { ...picks, w2: 1 } });
+    expect(result.withModel).toEqual(['w2']);
+  });
+
+  it('takes as many copies at once as an excess needs, whatever the stored count', () => {
+    const huge = 1_000_000_000;
+    const state = {
+      composition: { trooper: 10 },
+      wargear: { trooper: { flamer: huge, melta: huge } },
+    };
+    const trimmed = trimExcess(plainSquad, [], state);
+    expect(trimmed.state.wargear).toEqual({ trooper: { flamer: 10 } });
+    expect(trimmed.taken).toBe(2 * huge - 10);
+  });
+
+  it('takes off only the sub-picks its own step left without a parent', () => {
+    const champion = sheet(
+      [
+        member('champion', 'champion', {
+          maxQuantity: 1,
+          availableOptions: [
+            option('claw', 'Claw', 'main'),
+            option('fist', 'Fist', 'under'),
+            option('sword', 'Sword', 'side'),
+          ],
+          wargearGroups: [
+            choice('main', 0, 1, []),
+            choice('under', 0, 1, [], { parentOptionId: 'claw' }),
+            choice('side', 0, 1, []),
+          ],
+        }),
+      ],
+      [{ champion: 1 }]
+    );
+    const composition = { champion: 1 };
+    const saved = { champion: { claw: 1, fist: 3, sword: 1 } };
+    const unit = unitOf(champion, composition, saved);
+    const before = collectFindings(unit, composition, saved);
+    const clicked = { champion: { claw: 1, fist: 3, sword: 2 } };
+    expect(trimExcess(unit, before, { composition, wargear: clicked }).state.wargear).toEqual(
+      saved
+    );
+  });
+});
+
 describe('what a click names', () => {
   it('says nothing for standard gear or the starting gear a model takes with it', () => {
     const armed = sheet([gun()], [{ trooper: 2 }, { trooper: 10 }]);
@@ -243,6 +356,12 @@ describe('what a click names', () => {
     expect(unit.composition).toEqual({ trooper: 2 });
     // Rapid clicks at the floor change nothing.
     for (let i = 0; i < 5; i += 1) expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
+  });
+
+  it('names only a weapon the unit has fewer of', () => {
+    const before = unitOf(plainSquad, { trooper: 5 }, { trooper: { flamer: 2, melta: 1 } });
+    const after = unitOf(plainSquad, { trooper: 5 }, { trooper: { flamer: 2 } });
+    expect(namesGone(['Flamer', 'Melta'], before, after)).toEqual(['Melta']);
   });
 
   it('names a pick only when it is gone and no longer carried', () => {
@@ -369,6 +488,29 @@ describe.runIf(HAS_REAL_DATA)('the two click-test squads (task 21.93)', () => {
     const second = minus(first.next, type);
     expect(count(second.next, type, 'heavy bolter')).toBe(1);
     expect(second.withModel).toEqual([]);
+  });
+
+  it('Battle Sisters: an item click names no weapon the squad still has', () => {
+    const type = 'battle-sister';
+    let unit = createArmyUnit(
+      findRealUnit(loadRealFactionSync('adepta-sororitas'), 'battle-sisters-squad')
+    );
+    const clicks = [
+      ['meltagun', 'add'],
+      ['artificer crafted storm bolter', 'add'],
+      ['meltagun', 'remove'],
+      ['multi melta', 'add'],
+    ] as const;
+    clicks.forEach(([key, action]) => {
+      const before = unit;
+      let names: string[] = [];
+      unit = applyTypeItemChange(unit, type, key, action, (a) => (names = a));
+      expect(unit).not.toBe(before);
+      names.forEach((name) => {
+        const itemKey = name.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+        expect(count(unit, type, itemKey)).toBeLessThan(count(before, type, itemKey));
+      });
+    });
   });
 
   it('Celestian Sacresants: "-" works with every model on halberds', () => {
