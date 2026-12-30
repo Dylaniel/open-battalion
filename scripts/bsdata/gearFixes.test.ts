@@ -581,9 +581,9 @@ describe("the Command Squad's claws veteran", () => {
 describe("the Death Korps Grenadiers' number (task 21.97)", () => {
   const fix = GEAR_FIXES.find((f) => f.datasheetId === '8a25-2a0c-87d2-3ea6')!;
 
-  it('is nine, or seven beside the Heavy Weapons Team', () => {
+  it('is nine, or seven beside the Heavy Weapons Team, in place of the parsed pool', () => {
     const [shared] = fix.sharedLimits!;
-    expect(shared).toMatchObject({ id: 'grenadiers', min: 9, max: 9 });
+    expect(shared).toMatchObject({ id: 'unit-composition', replaces: true, min: 9, max: 9 });
     expect(shared.count).toEqual([
       { kind: 'models', modelGroupIds: expect.arrayContaining(['grenadier', 'grenadier-w-flamer']) },
     ]);

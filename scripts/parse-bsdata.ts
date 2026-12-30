@@ -467,7 +467,10 @@ const buildUnit = (
   const sizes = pointTiers.map((t) => sizeOf(t.composition));
   const largest = Math.max(0, ...sizes);
   if (crucible === undefined) {
-    const shared = sharedMaxLimits(orderedGroups, boundInputs, squadTree, largest);
+    // Hand-listed make-ups can pass the tree's own size: their wrapper groups' limits stay
+    // shared limits (`sharedLimits.ts`), which hold the minimum too.
+    const reach = makeups === undefined ? largest : 0;
+    const shared = sharedMaxLimits(orderedGroups, boundInputs, squadTree, reach);
     shared.carried.forEach((wrapperId) => skipWrappers.add(wrapperId));
     shared.limits.forEach(({ groupId, modifier }) => {
       modelGroups[groupId].limitModifiers = [...(modelGroups[groupId].limitModifiers ?? []), modifier];

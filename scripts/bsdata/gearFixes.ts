@@ -379,10 +379,11 @@ export const GEAR_FIXES: readonly GearFix[] = [
     unit: 'Death Korps Grenadier Squad [Legends]',
     why:
       'print takes two Grenadiers out for a Heavy Weapons Team, so their number is 9, or 7 beside ' +
-      'the Team; no limit of BSData says so',
+      "the Team; BSData's minimum of 9 counts the Team among them, which would refuse that squad",
     sharedLimits: [
       {
-        id: 'grenadiers',
+        id: 'unit-composition',
+        replaces: true,
         name: 'Grenadiers',
         count: [{ kind: 'models', modelGroupIds: KORPS_GRENADIERS }],
         min: 9,
