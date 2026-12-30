@@ -147,7 +147,7 @@ You set each sub-agent's effort, **never above `high`, whatever the model** (own
 
 ### 3. Caps
 
-At most **5 sub-agents** at once in total, of which at most **4 implementation agents** on Claude models.
+At most **5 sub-agents** at once in total, of which at most **4 implementation agents** on Claude models. The same number caps the worktrees in use: at most **4** of the app repo and 4 of the data repo, never more (owner decision 2026-12-30). Add one only when an agent would otherwise wait for a folder, and remove it when the work ends.
 
 ### 4. Signatures
 

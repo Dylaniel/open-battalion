@@ -35,11 +35,12 @@ The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`2
 | Folder | Static role / link |
 |---|---|
 | `warhammer-army-builder` | App main checkout (on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
-| `openforge-wt` | Paused 11th edition work until `23.40`; relink data after merging `main` |
-| `openforge-wt2`, `openforge-wt3` | Free clean detached worktrees (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
+| `openforge-wt-11th-edition` | *(was `openforge-wt` until 2026-12-30)* On hold until Batch 8: 11th edition work until `23.40`; relink data after merging `main` |
+| `openforge-wt2`, `openforge-wt3` | Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
 | `warhammerEditionData/warhammerEditionData` | Private data repo, on its branch `task-11.56-all-factions` (merge data `main` into it after every data merge). The public export reads this folder unless `--source` says otherwise |
+| `warhammerEditionData-wt2` | Data worktree added 2026-12-30 for the closing tasks of Batch 18; remove it when they are done |
 | `warhammerEditionData-wt10` | Data worktree for 10th parser work — on data `main` or the running task's data branch; agent guard blocks deleting it |
-| `warhammerEditionData-wt` | Paused 11th edition checker until `23.40` |
+| `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 8: 11th edition checker until `23.40` |
 
 **10th edition rules questions already looked up:** data repo `docs/10th-open-questions-lookup.md`, only on branch `task-11.56-all-factions`, so read it in the main data folder above.
 
@@ -60,12 +61,13 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 ## Batch 18, closing tasks
 
-The owner's answers to the closing walkthrough (2026-12-30: "2 - 4 also fix. Do them now in this session."). The faults are described in [`known-issues.md`](known-issues.md). One at a time where they share files: 21.97, then 21.98, then 21.99; 21.96 beside them.
+The owner's answers to the closing walkthrough (2026-12-30: "2 - 4 also fix. Do them now in this session."). The faults are described in [`known-issues.md`](known-issues.md). One at a time where they share files: 21.97, then 21.98 with 21.35, then 21.99; 21.43 beside them. 21.96 is done. The owner added 21.35 and 21.43 the same day.
 
-- [/] **21.96 A change of faction or chapter can't leave units behind** *(persistence, screen)*: Edit Army refuses the change while the army holds units the new roster doesn't offer, and names them; the other fields can still be saved. A saved or imported army that already holds such units loads whole, with a warning that names them. If the new roster can't be loaded, the change is refused with a message that says so.
 - [/] **21.97 Two [Legends] squads** *(parser, engine, data)*: Crusader Squad is priced by its Initiates and Neophytes and reaches print's largest size; Death Korps Grenadier Squad offers its smaller make-up with a Heavy Weapons Team. Print check: `WAITING` 6 to 0, `21.10` 4 to 0. Design: [`21.97-two-legends-squads.md`](taskImplDesign/21.97-two-legends-squads.md).
-- [/] **21.98 Saves that an item gives** *(parser, data, screen)*: the 42 units show the save's number for the models that hold the item, also where only some of the squad do. No rules text in the public data. Design first.
-- [/] **21.99 Remove the old weapon-picking code** *(app and the data repo's checks)*: the first row of "Code this batch makes obsolete" in the [batch file](batch-18-10th-print-faults.md). The app's tests and the data repo's print and [Crucible] checks keep what they catch without it. Design first; built last, since it shares files with 21.97.
+- [/] **21.98 Saves that an item gives** *(parser, data, screen)*: 54 units (the first count, 42, missed some) show the save's number for the models that hold the item, also where only some of the squad do. No rules text in the public data. Design: [`21.98-item-saves.md`](taskImplDesign/21.98-item-saves.md).
+- [/] **21.99 Remove the old weapon-picking code** *(app and the data repo's checks)*: the first row of "Code this batch makes obsolete" in the [batch file](batch-18-10th-print-faults.md). The app's tests and the data repo's print and [Crucible] checks keep what they catch without it. The two copies of the limit arithmetic become one (technical choice, orchestrator). Design: [`21.99-remove-old-wargear-code.md`](taskImplDesign/21.99-remove-old-wargear-code.md). Built after 21.98, since it shares files with 21.97; the data repo's part first, which can run beside anything.
+- [/] **21.35 Items that change another number** *(parser, data, screen)*: wounds, toughness, armour save, Move, OC and Leadership that an item gives show on the statline of the models that hold it, as 21.98 does for saves. 74 units need data. Built together with 21.98: the app half now, the data half after 21.97. Design: [`21.35-items-change-numbers.md`](taskImplDesign/21.35-items-change-numbers.md).
+- [/] **21.43 A unit follows its army to the new faction** *(persistence, points)*: after an allowed change of faction or chapter, a unit whose datasheet differs between the two rosters (69 names) takes the new one's version: points, gear, stats and rules; picks that still exist are kept, and what is dropped or repriced is named. Designed, not started; needs no other task first. Design: [`21.43-unit-follows-faction.md`](taskImplDesign/21.43-unit-follows-faction.md) (its corrections at the top go first).
 
 ---
 
@@ -149,7 +151,7 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 - **This project gives up artifacts, workflows and `/loop` self-pacing** to keep their tools out of context; implementers have no browser. *(2026-12-21)*
 - **Ask the owner only what is theirs to choose:** how the app behaves, scope and risk. They know no 11th edition and little 10th, so look rules questions up first and never ask them to check a card. Don't ask again for work already approved. *(2026-12-22)*
 - **No Opus sub-agents** until the owner decides that a collected set of questions is worth it. High effort is fine for research. *(2026-12-22)*
-- **No more folders on the owner's machine:** no new worktrees or shared temp folder beside the repos. Reuse the free worktrees listed in Start here, and keep scratch files in the session's own scratchpad, without copies of `raw-data`. *(2026-12-23)*
+- **Worktrees: as many in use as implementation agents may run** (owner, 2026-12-30, who replaced "no new worktrees"): at most 4 app worktrees in use at once, the cap in `.agents/ORCHESTRATOR.md` §3, and never more; the same for the data repo. Reuse a free one first, add one only when an agent would otherwise wait for a folder, and remove the added ones when the work ends. A paused worktree isn't in use, but leave it alone. Nothing else beside the repos: scratch files stay in the session's own scratchpad, without copies of `raw-data`.
 - **No autonomous restarts:** no scheduled resumes, cron jobs or wake-ups unless the owner asks. *(2026-12-22)* One exception: after five auto compactions a session hands its own unfinished tasks to a fresh one, never the next batch (24.01). *(owner, 2026-12-25)*
 - **Zero "trivial edit" exemption** (Decision 1): any change to `.ts`, `.tsx`, `.js`, `.mjs` or `.json` (incl. comments, test helpers, `doc-check.mjs`, `known-validate-errors.json`, `print-differences/*.json`) requires a task branch and review gate unless the commit quotes an explicit owner waiver; enforced by `.githooks/pre-commit`. *(2026-12-24)*
 - **Mechanical commit-message enforcement** (Decision 2): `.githooks/commit-msg` rejects commits without `[Model: ...]` as the final non-empty line or non-merge subjects over 72 chars, in both repos. *(2026-12-24)*
