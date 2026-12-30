@@ -76,12 +76,7 @@ Done 2026-12-29 (21.41 and 21.42, in the archive); this section's list at commit
 
 ## 21.90 Limits that hold
 
-- [ ] **21.90 Limits that hold** *(High tier: army screen and wargear engine; review, then QA)*. From the owner's ruling of 2026-12-24 (Decisions in `tasks.md`): what the rules forbid can't be added or chosen. Done when: no click can make a list the rules forbid, except by points. Design, split into 21.91 to 21.94: [`taskImplDesign/21.90-limits-that-hold.md`](taskImplDesign/21.90-limits-that-hold.md).
-
-- **Copies of a unit:** a copy over the limit is refused when added or duplicated, with the reason, where the points ceiling shows its message. Today `armyCompositionWarnings.ts` only warns. Look the limits up first: 3 per datasheet, 6 for Battleline and Dedicated Transports, and whether an Epic Hero may be taken only once, which the app doesn't check at all.
-- **A click that lowers a limit** (a smaller squad, another choice) leaves an ordinary unit's picks over it, with a warning. Take them off and name them, as 20.20 does for [Crucible] characters.
-- **A saved unit stays in the section it was saved in** *(from 21.00 QA, 2026-12-25)*: 21.00 moved six units between Characters and the other sections, for new units only. In a saved army Chaplain Grimaldus still can't be the Warlord, and the Wardens of Ultramar still can, until the unit is taken out and added again. Move such a unit on load, and say so.
-- A saved or imported army that breaks a limit still loads whole, with the warning, and can't be made worse. Reuse what 20.30 builds for its two army limits.
+Done 2026-12-30 (21.91 to 21.94, in the archive); this section's list at commit `cad2099`. How it was built: [`designs/21.90-army-limits.md`](../designs/21.90-army-limits.md).
 
 ## Questions of the audit, answered
 

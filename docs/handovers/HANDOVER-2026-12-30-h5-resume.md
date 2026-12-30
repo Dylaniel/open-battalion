@@ -11,6 +11,12 @@ The owner approved an automatic restart in this session: a one-time message at 0
 2. In the same session, continue a cut-off agent with `SendMessage` to its id and tell it to check its partial edits first. In a new session, start a fresh agent with the same brief.
 3. The dev server may still run on port 3000: stop it before a merge or a build.
 
+## Where it stands at 05:45 (this replaces everything below)
+- **21.93 and 21.90 are merged and archived** (`cad2099`).
+- **21.95:** a fixer (`afbd752ca11114283`, brief `P/h5-2195-fix2-brief.md`, `openforge-wt2`) adds the last small findings. Then: a fresh review of its commits, a short browser re-test (the "Removed" line after a refused save), green CI, and both repos merged together: data `task-21.95-batch-18-leftovers` (`079136b`) into data `main` (`integrity.mjs` all 0), the app branch into `main`, data `main` into `task-11.56-all-factions`. Then archive.
+- **End of batch:** correct `known-issues.md` and the obsolete-code table, relink `src/data/factions-v3`, final report with the four walkthrough questions (`P/scan-b18/walkthrough.md`).
+- **After that:** hand Batch 24 to a fresh session, as its header in the private list says, and stop here (owner, 2026-12-30).
+
 ## Resumed at 03:05: the one-at-a-time rule is over
 Under way since 03:10, in parallel: the speed fix (step 4), 21.95 (agent `adbf1d71d91b06943`, `openforge-wt2`) and the 21.30 doc draft. Next: the speed review, and fix loop 1 with `P/h5-2193-loop1-brief.md`.
 
