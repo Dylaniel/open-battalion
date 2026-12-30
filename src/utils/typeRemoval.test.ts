@@ -460,6 +460,74 @@ describe('a pick on a one-model type', () => {
   });
 });
 
+describe.runIf(HAS_REAL_DATA)('down from 20 to 10 models (task 21.93)', () => {
+  const squads = [
+    {
+      name: 'Cadian Shock Troops',
+      sergeant: 'shock-trooper-sergeant',
+      trooper: 'shock-trooper',
+      weapons: ['vox caster', 'flamer', 'meltagun'],
+      copies: [1, 1, 1],
+    },
+    {
+      name: 'Catachan Jungle Fighters',
+      sergeant: 'jungle-fighter-sergeant',
+      trooper: 'jungle-fighter',
+      weapons: ['vox caster', 'flamer'],
+      copies: [1, 2],
+    },
+    {
+      name: 'Death Korps of Krieg',
+      sergeant: 'death-korps-watchmaster',
+      trooper: 'death-korps-trooper',
+      weapons: ['vox caster', 'death korps of krieg medi pack', 'flamer', 'meltagun'],
+      copies: [1, 1, 1, 1],
+    },
+  ];
+  /** After how many of the nine trooper "-" the Sergeant's one is clicked. */
+  const orders = [0, 4, 9];
+
+  it.each(squads.flatMap((s) => orders.map((after) => ({ ...s, after }))))(
+    '$name keeps every special weapon, the Sergeant leaving after $after troopers',
+    ({ name, sergeant, trooper, weapons, copies, after }) => {
+      const sheetOf = loadRealFactionSync('astra-militarum').find((u) => u.name === name)!;
+      let unit = createArmyUnit(sheetOf);
+      for (let i = 0; i < 20; i += 1) {
+        unit = applyTypeCountChange(applyTypeCountChange(unit, sergeant, 1), trooper, 1);
+      }
+      weapons.forEach((key, w) => {
+        for (let i = 0; i < copies[w]; i += 1) {
+          unit = applyTypeItemChange(unit, trooper, key, 'add');
+        }
+      });
+      const carried = (of: Unit): number[] =>
+        weapons.map(
+          (key) => getUnitTypeView(of, trooper)[0].items.find((i) => i.key === key)!.count
+        );
+      const models = (of: Unit): number =>
+        Object.values(of.composition!).reduce((sum, n) => sum + n, 0);
+      expect(models(unit)).toBe(20);
+      expect(carried(unit)).toEqual(copies);
+
+      const clicks: string[] = Array(9).fill(trooper);
+      clicks.splice(after, 0, sergeant);
+      clicks.forEach((typeId) => {
+        const result = minus(unit, typeId);
+        expect(result.next).not.toBe(unit);
+        expect([...result.withModel, ...result.takenOff]).toEqual([]);
+        unit = result.next;
+        expect(carried(unit)).toEqual(copies);
+        // Between the printed sizes the trooper's derived minimum is not warned about.
+        expect(
+          getUnitTypeWarnings(unit).filter((w) => w.includes('below its minimum of 1'))
+        ).toEqual([]);
+      });
+      expect(models(unit)).toBe(10);
+      expect(getUnitTypeWarnings(unit)).toEqual([]);
+    }
+  );
+});
+
 describe.runIf(HAS_REAL_DATA)('the two click-test squads (task 21.93)', () => {
   const full = (slug: string, id: string, typeId: string): Unit => {
     let unit = createArmyUnit(findRealUnit(loadRealFactionSync(slug), id));

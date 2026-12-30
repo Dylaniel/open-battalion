@@ -4,15 +4,18 @@
  * where the user no longer sees the loadout groups ("Sternguard Veteran w/ Special Weapon").
  * Same rules, same findings (`typeFindings.ts`); only the wording differs. Never blocks. A
  * member of a type with several members is named by its loadout in brackets ("Sternguard
- * Veteran (Special Weapon): 2 models, over its limit of 1").
+ * Veteran (Special Weapon): 2 models, over its limit of 1"). One finding says nothing here
+ * (`isDerivedShortfall`).
  */
 
 import type { ModelGroup, Unit, WargearChoiceGroup } from '@/types/army';
 import { getModelTypes } from './modelTypes';
+import { getUsableTiers } from './pointTiers';
 import type { ModelType } from './modelTypes';
 import { loadoutTail } from './typeItems';
 import { formatSharedBreach } from './sharedLimits';
-import { collectFindings, optionLabel } from './typeFindings';
+import { collectFindings, isRaisedBaseShortfall, optionLabel, totalModelsOf } from './typeFindings';
+import type { Finding } from './typeFindings';
 import { formatUnitGearWarning } from './unitGear';
 import type { WargearCounts } from './wargearSelection';
 
@@ -35,6 +38,31 @@ const crucibleChooseWarning = (group: WargearChoiceGroup): string => {
   if (group.id === 'melee-weapons') return `${prefix}Choose at least one melee weapon.`;
   return `${prefix}Choose: ${bareName}.`;
 };
+
+/** Whether `total` lies between two priced sizes and is none of them. */
+const isBetweenSizes = (unit: Unit, total: number): boolean => {
+  const sizes = getUsableTiers(unit).map((tier) =>
+    Object.values(tier.composition).reduce((sum, n) => sum + n, 0)
+  );
+  return !sizes.includes(total) && sizes.some((n) => n < total) && sizes.some((n) => n > total);
+};
+
+/**
+ * A minimum the datasheet does not print (task 21.93): a base member short only of a size-raised
+ * minimum (`isRaisedBaseShortfall`), in a type where other loadouts share its models, at a size
+ * between two printed ones. At a printed size, and for a member alone in its type, the warning
+ * stands.
+ */
+const isDerivedShortfall = (
+  unit: Unit,
+  composition: Record<string, number>,
+  f: Finding,
+  type: ModelType | undefined
+): boolean =>
+  type !== undefined &&
+  type.members.length > 1 &&
+  isRaisedBaseShortfall(unit, f) &&
+  isBetweenSizes(unit, totalModelsOf(unit, composition));
 
 export const getTypeWarnings = (
   unit: Unit,
@@ -71,6 +99,7 @@ export const getTypeWarnings = (
         lines.push(`${where(f.groupId)}: ${f.count} models, over its limit of ${f.limit}`);
         break;
       case 'modelsUnder':
+        if (isDerivedShortfall(unit, composition, f, typeOf(f.groupId)?.type)) break;
         lines.push(`${where(f.groupId)}: ${f.count} models, below its minimum of ${f.limit}`);
         break;
       case 'typeUnder': {

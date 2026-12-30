@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { LimitCount, LimitModifier, Unit, WargearOption } from '@/types/army';
 import { itemKeyOf } from './itemPrice';
 import { findModelType, getModelTypes, getModelTypeTotals, isSingleModelType } from './modelTypes';
-import { betterRemoval, wrongNames } from './testRemovalOracle';
+import { betterRemoval, isRaisedOnly, wrongNames } from './testRemovalOracle';
 import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
 import { collectFindings, excessAdded } from './typeFindings';
 import type { Finding } from './typeFindings';
@@ -42,7 +42,8 @@ import {
  * app's rules for a "-" (`smallerSquad`). It proves nothing unless it finds the squads that do
  * exist, so it is checked against enabled "-" clicks: a tenth of them, chosen by the squad alone
  * so that new data does not move the choice, or every one with `SWEEP=full`, which also adds
- * the in-between states. A search that runs out of room is "undecided", never "none". Neither may
+ * the in-between states. A squad short only of a base member's size-raised minimum is judged like
+ * a legal one. A search that runs out of room is "undecided", never "none". Neither may
  * the oracle's list of removals be cut short without the sweep failing on it by name.
  */
 
@@ -650,8 +651,8 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
       if (delta !== (click.header ?? 0)) failures.push(`models ${delta}: ${at}`);
       if (click.header === -1) {
         counts.shrinks += 1;
-        if (before.length === 0) {
-          if (searched) control(state, click.typeId!);
+        if (isRaisedOnly(state, before)) {
+          if (searched && before.length === 0) control(state, click.typeId!);
           const wrong = betterRemoval(state, click.typeId!, cut);
           if (wrong !== null) wrongModel.set(state.name, `${wrong} :: ${at}`);
           if (after.length > 0) {

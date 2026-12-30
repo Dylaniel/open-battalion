@@ -18,6 +18,7 @@ import {
 } from './testSharedUnit';
 import { findModelType, getModelTypes, isPlainMember } from './modelTypes';
 import { sanitizeWargear } from './storedArmyShape';
+import { unprintedMinimums } from './testRemovalOracle';
 import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
 import { getUnitGearWarnings } from './unitGear';
 import { buildItems, countItem } from './typeItems';
@@ -887,7 +888,10 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
             );
             const afterNew = getUnitTypeWarnings(unit).filter((w) => !unitGearW.has(w));
             const typeChoose = /^(?:Vector \d+: )?Choose/;
-            const limitsOld = afterWarnings.filter((w) => !w.startsWith('Choose')).length;
+            // The type screen leaves out minimums no datasheet prints (task 21.93).
+            const limitsOld =
+              afterWarnings.filter((w) => !w.startsWith('Choose')).length -
+              unprintedMinimums(unit, normal, collectFindings(unit, normal, unit.wargear));
             const limitsNew = afterNew.filter((w) => !typeChoose.test(w)).length;
             if (limitsOld !== limitsNew) {
               fail(unit, step, 'type warnings differ from unit warnings');

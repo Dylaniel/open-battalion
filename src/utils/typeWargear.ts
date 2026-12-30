@@ -12,7 +12,8 @@
  *   standard or chosen (owner decision, task 21.93; `countDown`, `typeRemoval.ts`): where that
  *   would break a limit, the next model instead, and only where no single model will do, picks
  *   come off too. So it is refused only at the fewest models, or where no smaller legal squad
- *   exists. A dead end under shared limits can give a "+" another pick (`countByAnyModel`).
+ *   exists. A base member's size-raised minimum does not count against it
+ *   (`isRaisedBaseShortfall`). A dead end under shared limits can give a "+" another pick (`countByAnyModel`).
  * - **The engine is the judge.** Every click is built as a candidate per-group state and asked
  *   of `changeWargear`, `moveModel` and `applyModelGroupDelta`, which stay the only judges of
  *   limits. On top, a multi-model item or header click is refused when its after-state has any
@@ -69,6 +70,7 @@ import {
   introducesUnpicked,
   introducesViolation,
   isMissing,
+  isRaisedBaseShortfall,
   modelsOf,
   optionsOfGroup,
 } from './typeFindings';
@@ -800,7 +802,8 @@ const searchRemoval = (
  * missing finding (`modelsUnder`, `typeUnder`, `sharedUnder`); a "-" may ignore ONLY a
  * `modelsUnder` finding on a group whose minimum was raised by a conditional modifier
  * (`hasSizeRaisedMin`), so shrinking across intermediate sizes never deadlocks while
- * `sharedUnder`, `typeUnder`, and all over-limit findings stay strict.
+ * `sharedUnder`, `typeUnder`, and all over-limit findings stay strict. A "-" ignores such a
+ * finding on a base member on both passes (`isRaisedBaseShortfall`), so it never costs a weapon.
  */
 const countFindings = (
   unit: Unit,
@@ -819,10 +822,10 @@ const allowedFindings = (
   allowMissing: boolean,
   delta: 1 | -1
 ): Finding[] => {
-  if (!allowMissing) return found;
-  if (delta > 0) return found.filter((f) => !isMissing(f));
+  if (delta > 0) return allowMissing ? found.filter((f) => !isMissing(f)) : found;
   return found.filter((f) => {
-    if (f.kind !== 'modelsUnder') return true;
+    if (isRaisedBaseShortfall(unit, f)) return false;
+    if (!allowMissing || f.kind !== 'modelsUnder') return true;
     const group = ownEntry(unit.modelGroups, f.groupId);
     return group === undefined || !hasSizeRaisedMin(group);
   });

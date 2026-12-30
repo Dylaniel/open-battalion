@@ -297,3 +297,68 @@ describe('getTypeWarnings for [Crucible] units', () => {
     ]);
   });
 });
+
+describe('a minimum only a larger size raised (task 21.93)', () => {
+  const stats = {
+    movement: 6,
+    toughness: 4,
+    save: '3+',
+    wounds: 1,
+    leadership: '6+',
+    objectiveControl: 1,
+  };
+  /** At least 6 of this member above 10 models. */
+  const raised = (id: string, typeId: string, minQuantity: number): ModelGroup => ({
+    id,
+    name: id,
+    typeId,
+    typeName: typeId,
+    category: 'follower',
+    stats,
+    minQuantity,
+    maxQuantity: 20,
+    equippedWargear: [],
+    availableOptions: [],
+    limitModifiers: [
+      {
+        field: 'min',
+        op: 'set',
+        value: 6,
+        when: { count: { kind: 'models' }, op: 'greaterThan', value: 10 },
+      },
+    ],
+  });
+  const special: ModelGroup = { ...raised('special', 'trooper', 0), limitModifiers: [] };
+  const unit: Unit = {
+    id: 'test-squad',
+    name: 'Test Squad',
+    faction: 'Test',
+    role: 'TROOPS',
+    basePoints: 10,
+    stats,
+    options: [],
+    weapons: [],
+    abilities: [],
+    modelGroups: {
+      trooper: raised('trooper', 'trooper', 2),
+      special,
+      leader: raised('leader', 'leader', 1),
+    },
+    pointTiers: [
+      { composition: { trooper: 10 }, points: 100 },
+      { composition: { trooper: 20 }, points: 200 },
+    ],
+  };
+  const warned = (composition: Record<string, number>): string[] =>
+    getTypeWarnings(unit, composition, undefined).map((w) => w.split(':')[0]);
+
+  it('says nothing of a base member sharing its type between two printed sizes', () => {
+    expect(warned({ trooper: 4, special: 3, leader: 6 })).toEqual([]);
+  });
+
+  it('still warns at a printed size, for a member alone in its type and under the own minimum', () => {
+    expect(warned({ trooper: 4, special: 10, leader: 6 })).toEqual(['trooper']);
+    expect(warned({ trooper: 4, special: 3, leader: 5 })).toEqual(['leader']);
+    expect(warned({ trooper: 1, special: 6, leader: 6 })).toEqual(['trooper']);
+  });
+});

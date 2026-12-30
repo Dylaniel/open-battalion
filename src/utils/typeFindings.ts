@@ -16,10 +16,10 @@
  */
 
 import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
-import { getModelTypes, isRequiredSplitModel } from './modelTypes';
+import { getBaseMember, getModelTypes, isRequiredSplitModel } from './modelTypes';
 import { findSharedBreaches } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
-import { getUnitModelCeiling } from './unitUtils';
+import { getUnitModelCeiling, hasSizeRaisedMin } from './unitUtils';
 import {
   effectiveGroupBounds,
   effectiveModelBounds,
@@ -333,6 +333,20 @@ export const grownSharedBreach = (
 /** Whether the finding is something missing: fewer than a minimum. */
 export const isMissing = (f: Finding): boolean =>
   f.kind === 'modelsUnder' || f.kind === 'typeUnder' || f.kind === 'sharedUnder';
+
+/**
+ * Whether `f` is a type's base member short of nothing but a minimum a larger size raised
+ * (`hasSizeRaisedMin`): it still has its `minQuantity`. A "-" is not held back by it (task 21.93):
+ * the data's plain trooper "at least 12 above 10 models" would otherwise take every special weapon
+ * off a squad on the way down.
+ */
+export const isRaisedBaseShortfall = (unit: Unit, f: Finding): boolean => {
+  if (f.kind !== 'modelsUnder') return false;
+  const group = ownEntry(unit.modelGroups, f.groupId);
+  if (group === undefined || !hasSizeRaisedMin(group) || f.count < group.minQuantity) return false;
+  const type = getModelTypes(unit).find((t) => t.members.some((m) => m.id === group.id));
+  return type !== undefined && getBaseMember(unit, type).id === group.id;
+};
 
 /** Whether `after` has a required choice unpicked that is new or larger than in `before`. */
 export const introducesUnpicked = (before: Finding[], after: Finding[]): boolean =>

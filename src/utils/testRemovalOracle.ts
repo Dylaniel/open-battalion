@@ -6,7 +6,8 @@
  *   and compared by the weapons whose copies actually go: the one most models of the type hold
  *   first, chosen or standard; on a tie a standard weapon before a chosen one, then data order,
  *   last first. A limited weapon's model goes only when the squad crosses its line, so only
- *   removals that break no limit count.
+ *   removals that break no limit count. A base member short only of a minimum a larger size
+ *   raised breaks none.
  * - **What may and must be named** (`wrongNames`): a named weapon has fewer copies in the unit,
  *   and a chosen weapon with fewer copies is named, unless the click asked for it.
  */
@@ -16,6 +17,7 @@ import { itemKeyOf } from './itemPrice';
 import { findModelType, getBaseMember, getModelTypes } from './modelTypes';
 import type { ModelType } from './modelTypes';
 import { collectFindings } from './typeFindings';
+import type { Finding } from './typeFindings';
 import { buildItems, countItem, countUnitItems } from './typeItems';
 import type { ItemModel } from './typeItems';
 import { removeTypeModel } from './typeWargear';
@@ -115,11 +117,50 @@ const without = (
 };
 
 /**
- * After a header "-" on `typeId` of a legal `unit`: what is wrong with the model that left, or
- * `null`. Removals that only leave a size-raised minimum count when none is legal outright.
+ * After a header "-" on `typeId` of a `unit` that breaks no limit (`isRaisedOnly`): what is
+ * wrong with the model that left, or `null`. Removals that only leave some other size-raised
+ * minimum count when none is legal outright.
  * A member whose removals could not all be listed is named in `cut`: a `null` then proves
  * nothing about it.
  */
+export const isRaisedOnly = (unit: Unit, findings: Finding[]): boolean =>
+  findings.every((f) => {
+    if (f.kind !== 'modelsUnder') return false;
+    const group = unit.modelGroups![f.groupId];
+    const type = getModelTypes(unit).find((t) => t.members.some((m) => m.id === group.id))!;
+    return (
+      hasSizeRaisedMin(group) &&
+      f.count >= group.minQuantity &&
+      getBaseMember(unit, type).id === group.id
+    );
+  });
+
+/**
+ * How many of a squad's findings the type screen says nothing of, because no datasheet prints
+ * them: such a shortfall of a base member that shares its type, between two priced sizes.
+ */
+export const unprintedMinimums = (
+  unit: Unit,
+  composition: Record<string, number>,
+  findings: Finding[]
+): number => {
+  const total = Object.values(composition).reduce((sum, n) => sum + n, 0);
+  const sizes = (unit.pointTiers ?? []).map((tier) =>
+    Object.values(tier.composition).reduce((sum, n) => sum + n, 0)
+  );
+  if (sizes.includes(total) || !sizes.some((n) => n < total) || !sizes.some((n) => n > total)) {
+    return 0;
+  }
+  return findings.filter(
+    (f) =>
+      f.kind === 'modelsUnder' &&
+      isRaisedOnly(unit, [f]) &&
+      getModelTypes(unit).some(
+        (t) => t.members.length > 1 && t.members.some((m) => m.id === f.groupId)
+      )
+  ).length;
+};
+
 export const betterRemoval = (unit: Unit, typeId: string, cut: Set<string>): string | null => {
   const type: ModelType = findModelType(unit, typeId)!;
   const composition = unit.composition!;
@@ -165,7 +206,7 @@ export const betterRemoval = (unit: Unit, typeId: string, cut: Set<string>): str
     findings(c, w).every(
       (f) => f.kind === 'modelsUnder' && hasSizeRaisedMin(unit.modelGroups![f.groupId])
     );
-  const strict = !trimmed && findings(left.composition, left.wargear).length === 0;
+  const strict = !trimmed && isRaisedOnly(unit, findings(left.composition, left.wargear));
   const models = type.members.reduce((sum, m) => sum + (composition[m.id] ?? 0), 0);
   const mine = lost(left.composition, left.wargear);
   for (const member of type.members) {
@@ -179,7 +220,8 @@ export const betterRemoval = (unit: Unit, typeId: string, cut: Set<string>): str
       const wargear = without(unit.wargear, member, loadout, held - 1);
       const theirs = lost(next, wargear);
       if (!trimmed && !goesBefore(theirs, mine, models)) continue;
-      if (strict ? findings(next, wargear).length > 0 : !sizeRaisedOnly(next, wargear)) continue;
+      const found = findings(next, wargear);
+      if (strict ? !isRaisedOnly(unit, found) : !sizeRaisedOnly(next, wargear)) continue;
       const names = (list: Lost[]): string => list.map((x) => `${x.name} x${x.count}`).join(', ');
       return trimmed
         ? `more than one model came off, though removing one is legal (${member.id}: ${names(theirs)})`
