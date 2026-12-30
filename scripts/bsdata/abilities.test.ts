@@ -594,7 +594,7 @@ describe('profile types of their own', () => {
     const diagnostics = newDiagnostics();
     const context = abilityContextFor(index, 'a.cat', 'a.cat', ['a.cat']);
     expect(recordAbilities(index, unit, context, diagnostics, 'F / One').abilities).toEqual([]);
-    recordAbilities(index, unit, context, diagnostics, 'F / Two').abilities;
+    recordAbilities(index, unit, context, diagnostics, 'F / Two');
     expect(unreadProfiles(diagnostics.profileTypes)).toEqual(
       [
         ['Linked Box', 2],
