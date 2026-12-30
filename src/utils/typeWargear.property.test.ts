@@ -910,7 +910,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     expect(theynExempted).toBeGreaterThan(0);
     // Likewise the traded weapons: each named unit's walk must take the exemption.
     expect(Array.from(tradeExempted).sort()).toEqual(Object.keys(TRADED_WEAPONS).sort());
-    expect(coverage.units).toBe(1788);
+    expect(coverage.units).toBe(2262);
     expect(coverage.skipped).toEqual([]);
     expect(coverage.accepted).toBeGreaterThan(15000);
     // The walks must reach the deep states, not only the easy ones.
@@ -925,6 +925,6 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     });
     expect(coverage.cleanClicks).toBeGreaterThan(coverage.bundledClicks);
   }, 300_000);
-  // The 5 s default would be far too tight on a loaded machine: 1,788 units x 18 to 40 steps, each with
+  // The 5 s default would be far too tight on a loaded machine: 2,262 units x 18 to 40 steps, each with
   // a type view built before the click, plus the brute-force search on refused item "+".
 });

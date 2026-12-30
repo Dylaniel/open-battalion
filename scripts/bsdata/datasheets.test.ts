@@ -14,20 +14,23 @@ import {
 import { attr, isNode, listOf, newDiagnostics } from './common';
 import type { Catalogue, IndexedNode, SourceIndex, XmlNode } from './common';
 import {
+  ALLY_LIBRARIES,
   BORROWED_DATASHEETS,
   DATASHEET_LIBRARIES,
   datasheetLibraryProblems,
   datasheetPointsOf,
   discoverDatasheets,
+  markAllyGroup,
   markInPlayOnly,
   modelCategoryNamesOf,
   NOT_OFFERED_DATASHEETS,
+  unusedAllyRows,
   unusedBorrowedDatasheets,
   unusedInPlayOnly,
   roleFor,
   unusedUpgradeDatasheets,
 } from './datasheets';
-import type { BorrowedDatasheets, DatasheetLibrary, UpgradeDatasheet } from './datasheets';
+import type { AllyLibrary, BorrowedDatasheets, DatasheetLibrary, UpgradeDatasheet } from './datasheets';
 
 /* Invented catalogues and ids. */
 
@@ -176,6 +179,75 @@ describe('borrowed datasheets', () => {
 
   it('reports a row whose catalogue was not read', () => {
     expect(run([{ catalogue: 'missing.cat', ids: ['lord'] }]).unused).toEqual(['missing.cat: lord']);
+  });
+});
+
+describe('ally libraries', () => {
+  const allyLib = {
+    file: 'allies.cat',
+    id: 'ally-lib',
+    links: [link('titan-a'), link('skip-me')],
+    inline: [entry('titan-b', 'model')],
+    shared: [entry('titan-a', 'model'), entry('skip-me', 'model')],
+  };
+  const owner = { file: 'owner.cat', id: 'own', inline: [entry('own-unit')] };
+  const other = { file: 'other.cat', id: 'oth', inline: [entry('other-unit')] };
+  const LISTED: AllyLibrary[] = [
+    {
+      library: 'allies.cat',
+      allyGroup: 'titan',
+      catalogues: ['owner.cat'],
+      excludedIds: ['skip-me'],
+    },
+  ];
+
+  const run = (listed: AllyLibrary[], file = 'owner.cat') => {
+    const index = indexOf(owner, other, allyLib);
+    const diagnostics = newDiagnostics();
+    const found = discoverDatasheets(index, index.catalogues.get(file) as Catalogue, diagnostics, [], [], [], listed);
+    return {
+      index,
+      ids: found.map((node) => attr(node, 'id')),
+      unused: unusedAllyRows(diagnostics.allyRows, listed),
+    };
+  };
+
+  it('appends non-excluded library roots for listed catalogues only and records exclusions', () => {
+    expect(run(LISTED)).toMatchObject({ ids: ['own-unit', 'titan-a', 'titan-b'], unused: [] });
+    expect(run(LISTED, 'other.cat').ids).toEqual(['other-unit']);
+  });
+
+  it('reports an unused receiver catalogue, missing library, or unknown excluded id', () => {
+    const bad: AllyLibrary[] = [
+      { library: 'allies.cat', allyGroup: 'titan', catalogues: ['owner.cat', 'missing.cat'], excludedIds: ['skip-me', 'ghost'] },
+      { library: 'nope.cat', allyGroup: 'unaligned', catalogues: ['owner.cat'], excludedIds: [] },
+    ];
+    expect(run(bad).unused).toEqual([
+      'allies.cat > missing.cat',
+      'allies.cat - ghost',
+      'nope.cat > owner.cat',
+    ]);
+  });
+
+  it('marks allyGroup from the library that holds the datasheet', () => {
+    const { index } = run(LISTED);
+    const allyUnit = { id: 'a', name: 'A' } as unknown as Unit;
+    const ownUnit = { id: 'o', name: 'O' } as unknown as Unit;
+    markAllyGroup(allyUnit, index, 'titan-a', LISTED);
+    markAllyGroup(ownUnit, index, 'own-unit', LISTED);
+    expect(allyUnit.allyGroup).toBe('titan');
+    expect('allyGroup' in ownUnit).toBe(false);
+  });
+
+  it('excludes the five unprinted or unpriced Unaligned entries by id', () => {
+    const unaligned = ALLY_LIBRARIES.find((entry) => entry.allyGroup === 'unaligned');
+    expect(unaligned?.excludedIds).toEqual([
+      '983d-b163-dc9f-3c54',
+      '61f3-ff33-ec7a-3546',
+      'a5c2-3951-e727-b64a',
+      'f6f8-8759-3282-2ab',
+      '20c8-d2-586d-623',
+    ]);
   });
 });
 
@@ -404,5 +476,55 @@ describe.runIf(HAS_REAL_DATA)('the generated faction files', () => {
       'Ultramarines: lieutenant-titus',
       'Ultramarines: marneus-calgar',
     ]);
+  });
+
+  it('gives the 23 non-chapter files 18 Unaligned units, the 15 Imperium/Chaos files 4 Titans, and chapter files none', () => {
+    const files = fs.readdirSync(REAL_DATA_DIR).sort();
+    expect(files).toHaveLength(34);
+    const chapters = new Set([
+      'black-templars.json',
+      'blood-angels.json',
+      'dark-angels.json',
+      'deathwatch.json',
+      'imperial-fists.json',
+      'iron-hands.json',
+      'raven-guard.json',
+      'salamanders.json',
+      'space-wolves.json',
+      'ultramarines.json',
+      'white-scars.json',
+    ]);
+    const xenos = new Set([
+      'aeldari.json',
+      'drukhari.json',
+      'genestealer-cults.json',
+      'leagues-of-votann.json',
+      'necrons.json',
+      'orks.json',
+      't-au-empire.json',
+      'tyranids.json',
+    ]);
+    let nonChapters = 0;
+    let titanReceivers = 0;
+    for (const file of files) {
+      const units = faction(file.replace('.json', ''));
+      const titans = units.filter((u) => u.allyGroup === 'titan');
+      const unaligned = units.filter((u) => u.allyGroup === 'unaligned');
+      if (chapters.has(file)) {
+        expect(titans, file).toHaveLength(0);
+        expect(unaligned, file).toHaveLength(0);
+      } else {
+        nonChapters += 1;
+        expect(unaligned, file).toHaveLength(18);
+        if (xenos.has(file)) {
+          expect(titans, file).toHaveLength(0);
+        } else {
+          titanReceivers += 1;
+          expect(titans, file).toHaveLength(4);
+        }
+      }
+    }
+    expect(nonChapters).toBe(23);
+    expect(titanReceivers).toBe(15);
   });
 });

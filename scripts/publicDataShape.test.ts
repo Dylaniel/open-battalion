@@ -121,6 +121,13 @@ describe('findProse', () => {
     expect(findProse('faction', [cleanUnit()])).toEqual([]);
   });
 
+  it('includes allyGroup in UNIT_KEYS and accepts titan/unaligned without prose errors', () => {
+    expect(UNIT_KEYS).toContain('allyGroup');
+    for (const allyGroup of ['titan', 'unaligned']) {
+      expect(findProse('faction', [{ ...cleanUnit(), allyGroup }])).toEqual([]);
+    }
+  });
+
   it('rule 1: rejects invulnerableSaveCondition anywhere', () => {
     const u1 = cleanUnit();
     (u1.stats as Record<string, unknown>).invulnerableSaveCondition = 'vs ranged';
