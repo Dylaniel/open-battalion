@@ -4,6 +4,7 @@ import type { Army, Unit } from '../types/army';
 import { getBattleModeRules } from './battleModeRules';
 import { shownAbilities } from './chapterRule';
 import { getStatlines } from './resolveUnit';
+import { hydrateArmies, toStoredArmy } from './storedArmyHydration';
 import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 import { transportCapacityOf, unitNumberLabels, withoutNumberedAbilities } from './unitNumbers';
 import { createArmyUnit } from './unitUtils';
@@ -156,6 +157,27 @@ describe('an extra statline', () => {
     expect(extra.wargear).toEqual(plain.wargear);
     expect(extra.weapons).toEqual([]);
     expect(getStatlines(extra, {})).toEqual(getStatlines(plain, {}));
+  });
+});
+
+describe('an army saved before the numbers', () => {
+  it('loads with them from the datasheet, and stores none of them', async () => {
+    const pilot = { name: 'Test Pilot', stats };
+    const saved = toStoredArmy(army(createArmyUnit(wagon())));
+    const sheet = wagon({
+      transportCapacity: 9,
+      transportCapacityWith: variant,
+      orders: 2,
+      extraProfiles: [pilot],
+    });
+
+    const { armies } = await hydrateArmies([saved], async () => [sheet]);
+    const [unit] = armies[0].otherDatasheets;
+
+    expect(unitNumberLabels(unit)).toEqual(['Transport capacity: 9 spaces', 'Orders: 2']);
+    expect(unit.extraProfiles).toEqual([pilot]);
+    expect(toStoredArmy(armies[0])).toEqual(saved);
+    expect(JSON.stringify(saved)).not.toMatch(/transportCapacity|orders|extraProfiles/);
   });
 });
 
