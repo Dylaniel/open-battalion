@@ -63,6 +63,14 @@ describe('the Unaligned points cap', () => {
     ]);
   });
 
+  it('gives the smallest cap to a limit that is not a finite number', () => {
+    expect([NaN, Infinity, -Infinity].map((p) => getUnalignedPointsCap(p, rules))).toEqual([
+      100, 100, 100,
+    ]);
+    expect(getUnalignedPointsCap(NaN, TENTH_ALLY_RULES)).toBe(SMALL);
+    expect(kinds(army([unaligned('a', 101)], NaN))).toEqual(['unaligned-points']);
+  });
+
   it('allows exactly the cap and breaks at one over, counting every Unaligned unit', () => {
     expect(kinds(army([unaligned('a', 120), unaligned('b', 80)]))).toEqual([]);
     expect(kinds(army([unaligned('a', 120), unaligned('b', 81)]))).toEqual(['unaligned-points']);
