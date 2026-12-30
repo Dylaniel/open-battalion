@@ -153,6 +153,7 @@
 | 21.93 A click that lowers a limit | `cad2099` | Whole change reviewed over several rounds, then one speed fix (REQUEST_CHANGES -> fixed) and fix loop 1 APPROVE (4 low, to 21.95); browser QA Pass 1 FAIL (1 major, 4 minor) -> loop 1 PASS; CI green on `6369df6`. |
 | 21.94 Warlord rules and army restrictions | `29b96f4` | Review `review-2194` REQUEST_CHANGES (revert notice + Wazdakka/ceiling edge, fixed in `642e748`/`6ee85df`) + `review-2194-r2` APPROVE (0 findings); QA live Chrome Pass 1 PASS (6 scenarios, 0 console errors; 2 low UX notes in `parking-lot.md`); CI green on `6ee85df`. |
 | 21.95 Batch 18 review and QA leftovers | `70cc10e`, data `66d5bed` | Review APPROVE (3 low); patch REQUEST_CHANGES (2 low) -> fixed -> APPROVE; last fixes APPROVE; browser QA Pass 1 PASS, re-test PASS; print check NEW 0, GONE 0, accepted 1974 -> 1970; CI green on `144f2a3`. |
+| 21.96 A faction change can't leave units behind | `5eb5f76` | Review REQUEST_CHANGES (1 medium, layout) -> fixed -> APPROVE; dialog fix APPROVE; browser QA Pass 1 FAIL (1 major, 2 minor) -> loop 1 PASS; CI green on `c233e97`. |
 | 22.00 Weapon skill on the 10th edition cards | `a3458a0` | APPROVE, no findings; QA PASS in pass 1; CI green on `4cd1efa`. |
 | 22.10 Weapon keywords on the 10th edition cards | `85c6f58` | APPROVE, two low notes that need no change; QA PASS in pass 1; CI green on `2973161`. |
 | 22.20 Ask before a delete that loses work | `79c54d5` | APPROVE three times (first version, pop-up, final look), low notes only; QA: the first version failed pass 1 and was replaced on the owner's design, whose behaviour passed, and the final look was measured in all four places; CI green on `97cd0e4`. |
@@ -1202,6 +1203,14 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - The end-of-batch scan's unused code is gone, `collectAbilities` and a never-set `error` among it. The old weapon-picking code stays: the owner decides.
   - Not verified: a real phone; Battle Mode never names the cannon, so its new name can't be seen there.
   - After the merge the whole print check ran on both repos' `main`: same counts. Docs: `src/components/README.md`, `src/utils/README.md`, `scripts/README.md`, `21.60-audit-log.md`; a rule on messages in `.claude/rules/army-import.md`. A fresh agent checked 15 docs against the code: none wrong. Caught by: implementers; the reviewer one README clause, twice.
+
+- [x] **21.96 A change of faction or chapter can't leave units behind** *(persistence and screen; owner 2026-12-30, who lifted the hold of 2026-12-24; merged 2026-12-30)*
+  - Edit Army refuses the change while the army holds units the new roster doesn't have, names them (three, then "and N more") and stores nothing; every other edit still saves. When the new roster can't be loaded it says so, and a later try works. A saved or imported army that already holds such units loads whole, with one warning that names them.
+  - `src/utils/factionChange.ts`: the match (by datasheet name; case and apostrophe style ignored, the `[Legends]` tag kept; units the picker hides belong), the words, and the gate that waits for the roster and drops late results. `useFactionUnits` now says when a load failed and hands on the whole roster.
+  - Edit Army is a native `<dialog>` through the new `FormDialog.tsx`: before, the bottom bar covered its buttons on a short, scrolled screen, and a tap there lost what was typed.
+  - Checked: 47,722 name matches over all 34 rosters agree with the ids; 1,122 roster pairs and 2,793 units through change, save, load, export and import. Not verified: a real phone (Android's back gesture, the on-screen keyboard), a screen reader.
+  - Follow-up: 69 datasheets differ between rosters and keep their old version after a change: 21.43.
+  - Docs: `src/components/README.md`, `src/utils/README.md` in the branch; `designs/21.90-army-limits.md` and the parking lot's pop-up line in the sync. Caught by: implementers; sync the last two.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 
