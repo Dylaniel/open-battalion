@@ -9,8 +9,8 @@ For the same session after the 5-hour limit resets (03:00 local time), or for an
 2. In the same session, continue a cut-off agent with `SendMessage` to its id and tell it to check its partial edits first. In a new session, start a fresh agent with the same brief.
 3. The dev server may still run on port 3000: stop it before a merge or a build.
 
-## One sub-agent at a time (owner, 2026-12-30)
-Usage is short, so the parallel work was stopped at 00:18. Only one agent runs at a time, in this order, each continued by its id:
+## One sub-agent at a time, until the reset only (owner, 2026-12-30)
+Usage is short, so the parallel work was stopped at 00:18. **After the reset at 03:00 this rule is gone: work in parallel again, up to the usual caps** (at once then: steps 1 or 2, 3, 4 and the 21.30 doc draft; step 5 after 4). Until then one agent runs at a time, in this order, each continued by its id:
 1. `a03067889dca62490`, the 21.34 fix. Uncommitted in `warhammerEditionData-wt10`: `SKILL.md`, `print-check-stats.mjs`, `print-check.test.mjs` (findings 1 and 3).
 2. The fresh 21.34 re-review, then the merge.
 3. `a1e15a4fd042b3aae`, the size minimums: the sweeps ran, `minimums.md` is not written.
