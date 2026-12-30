@@ -104,7 +104,7 @@ export default function UnitDetailTab({
       </div>
 
       {/* One sticky stack: each sticking alone, the alert would cover the line. */}
-      <div className="sticky top-of-topbar z-30">
+      <div className="pointer-events-none sticky top-of-topbar z-30 [&>*]:pointer-events-auto">
         {refusal}
         <CrucibleNoticeBanner
           notice={describeRemovedPicks(removed.takenOff, removed.withModel)}
