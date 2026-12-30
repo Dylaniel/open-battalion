@@ -1039,16 +1039,26 @@ const heldByOthers = (
     const next = takeOff(state, other);
     if (next !== state && addable(next)) return { takeOff: other.name };
   }
-  // One is not enough: take everything off that comes off, one at a time.
+  // One is not enough: take off what comes off, stopping at a cap so absurd imported counts can't hang.
   let s = state;
+  let steps = 0;
   for (const other of others) {
-    for (let next = takeOff(s, other); next !== s; next = takeOff(s, other)) {
+    for (
+      let next = takeOff(s, other);
+      next !== s && steps < HELD_BY_STEPS;
+      next = takeOff(s, other)
+    ) {
       s = next;
+      steps += 1;
       if (addable(s)) return {};
     }
+    if (steps >= HELD_BY_STEPS) return undefined;
   }
   return undefined;
 };
+
+/** Most removals `heldByOthers` tries when checking whether taking other items off frees a model. */
+const HELD_BY_STEPS = 200;
 
 const typeViewOf = (
   unit: Unit,

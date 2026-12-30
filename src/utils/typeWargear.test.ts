@@ -2453,3 +2453,76 @@ describe('shrinking across a size-raised model-group minimum (task 21.13)', () =
     expect(applyTypeCountChange(unit, 'trooper', -1)).toBe(unit);
   });
 });
+
+describe('heldByOthers on huge imported counts (task 21.93)', () => {
+  it('bounds its removal loop so building the view cannot hang', () => {
+    const unit: Unit = {
+      id: 'huge-held',
+      name: 'Huge Held',
+      faction: 'Test',
+      role: 'TROOPS',
+      basePoints: 10,
+      stats: {
+        movement: 6,
+        toughness: 4,
+        save: '4+',
+        wounds: 1,
+        leadership: '7+',
+        objectiveControl: 1,
+      },
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        a: {
+          id: 'a',
+          name: 'Trooper',
+          typeId: 'trooper',
+          typeName: 'Trooper',
+          category: 'follower',
+          stats: {
+            movement: 6,
+            toughness: 4,
+            save: '4+',
+            wounds: 1,
+            leadership: '7+',
+            objectiveControl: 1,
+          },
+          minQuantity: 0,
+          maxQuantity: 10,
+          equippedWargear: [],
+          wargearGroups: [{ id: 'gear', name: 'Gear', min: 0, max: 1, defaultOptionIds: [] }],
+          availableOptions: [
+            { id: 'x', name: 'X', description: 'X', groupId: 'gear' },
+            { id: 'y', name: 'Y', description: 'Y', groupId: 'gear' },
+          ],
+        },
+        b: {
+          id: 'b',
+          name: 'Heavy',
+          typeId: 'trooper',
+          typeName: 'Trooper',
+          category: 'follower',
+          stats: {
+            movement: 6,
+            toughness: 4,
+            save: '4+',
+            wounds: 1,
+            leadership: '7+',
+            objectiveControl: 1,
+          },
+          minQuantity: 0,
+          maxQuantity: 2,
+          equippedWargear: ['heavy'],
+          wargearNames: { heavy: 'Heavy' },
+          availableOptions: [],
+        },
+      },
+      pointTiers: [{ points: 50, composition: { a: 5 } }],
+      composition: { a: 5, b: 0 },
+      wargear: { a: { x: 1_000_000_000, y: 1_000_000_000 } },
+    };
+    const views = getUnitTypeView(unit, 'trooper');
+    expect(views[0].items.find((i) => i.key === 'heavy')?.canAdd).toBe(false);
+  });
+});

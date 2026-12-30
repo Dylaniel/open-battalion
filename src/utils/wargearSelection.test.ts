@@ -19,6 +19,7 @@ import {
   isFilledByDefaults,
   shiftStartPicks,
   startingWargear,
+  stripRedundantDefaults,
 } from './wargearSelection';
 import type { WargearCounts, WargearSheet } from './wargearSelection';
 import { buildRosterIndex, hydrateUnit, toStoredUnit } from './storedArmyHydration';
@@ -1229,5 +1230,111 @@ describe('copies of fixed gear (task 21.24)', () => {
       '2x Twin thing',
       'Single thing',
     ]);
+  });
+});
+
+describe('huge stored counts from imported files (task 21.93)', () => {
+  it('trimToLoweredCaps batches removals when a cap drops from null to 0', () => {
+    const unit: Unit = {
+      id: 'huge-trim',
+      name: 'Huge Trim',
+      faction: 'Test',
+      role: 'HQ',
+      basePoints: 10,
+      stats: STATS,
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        m: {
+          id: 'm',
+          name: 'Leader',
+          category: 'leader',
+          stats: STATS,
+          minQuantity: 1,
+          maxQuantity: 1,
+          equippedWargear: [],
+          wargearGroups: [
+            { id: 'main', name: 'Main', min: 1, max: 1, defaultOptionIds: ['a'] },
+            { id: 'extra', name: 'Extra', min: 0, max: 1, defaultOptionIds: [] },
+          ],
+          availableOptions: [
+            { id: 'a', name: 'A', description: 'A', groupId: 'main' },
+            { id: 'b', name: 'B', description: 'B', groupId: 'main' },
+            {
+              id: 'x',
+              name: 'X',
+              description: 'X',
+              groupId: 'extra',
+              limitModifiers: [
+                {
+                  field: 'max',
+                  op: 'set',
+                  value: 0,
+                  when: {
+                    count: { kind: 'option', refs: [{ modelGroupId: 'm', optionId: 'a' }] },
+                    op: 'equalTo',
+                    value: 0,
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      },
+    };
+    const huge = 1_000_000_000;
+    const picks = { m: { a: huge, x: huge } };
+    const next = changeWargear(unit, { m: 1 }, picks, 'm', 'b', 'select');
+    expect(next).toEqual({ m: { b: 1 } });
+  });
+
+  it('stripRedundantDefaults finishes quickly on a filled child group with huge parent counts', () => {
+    const unit: Unit = {
+      id: 'huge-lean',
+      name: 'Huge Lean',
+      faction: 'Test',
+      role: 'HQ',
+      basePoints: 10,
+      stats: STATS,
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        m: {
+          id: 'm',
+          name: 'Walker',
+          category: 'leader',
+          stats: STATS,
+          minQuantity: 1,
+          maxQuantity: 1,
+          equippedWargear: [],
+          wargearGroups: [
+            { id: 'outer', name: 'Outer', min: 1, max: 1, defaultOptionIds: ['p1'] },
+            {
+              id: 'inner',
+              name: 'Inner',
+              min: 2,
+              max: 2,
+              defaultOptionIds: ['d1', 'd2'],
+              parentOptionId: 'p2',
+            },
+          ],
+          availableOptions: [
+            { id: 'p1', name: 'P1', description: 'P1', groupId: 'outer' },
+            { id: 'p2', name: 'P2', description: 'P2', groupId: 'outer' },
+            { id: 'd1', name: 'D1', description: 'D1', groupId: 'inner' },
+            { id: 'd2', name: 'D2', description: 'D2', groupId: 'inner' },
+          ],
+        },
+      },
+    };
+    const huge = 1_000_000_000;
+    const next = stripRedundantDefaults(
+      unit,
+      { m: 1 },
+      { m: { p1: huge, p2: huge, d1: huge, d2: huge } }
+    );
+    expect(next).toEqual({ m: { p2: huge } });
   });
 });

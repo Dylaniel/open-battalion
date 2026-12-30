@@ -578,13 +578,28 @@ const leanDefaults = (
     lowered = false;
     defaultsPerModel(group, options).forEach((_, id) => {
       const stored = countAt(result, modelGroupId, id);
-      for (let n = 0; n < stored; n += 1) {
-        const lower = withCount(result, modelGroupId, id, n);
-        if (sameChoice(wanted, choiceCounts(group, options, models, lower, modelGroupId))) {
-          result = lower;
-          lowered = true;
-          break;
+      if (stored <= 0) return;
+      const matches = (n: number): boolean =>
+        sameChoice(
+          wanted,
+          choiceCounts(group, options, models, withCount(result, modelGroupId, id, n), modelGroupId)
+        );
+      let found: number | undefined;
+      if (matches(0)) {
+        found = 0;
+      } else if (matches(stored - 1)) {
+        let low = 0;
+        let high = stored - 1;
+        while (high - low > 1) {
+          const middle = Math.floor((low + high) / 2);
+          if (matches(middle)) high = middle;
+          else low = middle;
         }
+        found = high;
+      }
+      if (found !== undefined) {
+        result = withCount(result, modelGroupId, id, found);
+        lowered = true;
       }
     });
   }
@@ -760,17 +775,44 @@ const trimToLoweredCaps = (
     const was = cap(before);
     const overBefore =
       was === null ? 0 : Math.max(0, groupTotal(before.wargear, modelGroupId, options) - was);
-    // Each turn takes one stored copy off, so this ends.
+    // Each turn takes off as many stored copies at once as keep the cap and total moving together.
     for (;;) {
       const effective = effectiveWargear(unit, composition, result);
       const now = cap(ctxOf(composition, effective));
       if (now === null || (was !== null && now >= was)) return;
-      if (groupTotal(effective, modelGroupId, options) - now <= overBefore) return;
+      const total = groupTotal(effective, modelGroupId, options);
+      const over = total - now - overBefore;
+      if (over <= 0) return;
       const last = [...options]
         .reverse()
         .find((o) => o.id !== kept && countAt(result, modelGroupId, o.id) > 0);
       if (last === undefined) return;
-      result = withCount(result, modelGroupId, last.id, countAt(result, modelGroupId, last.id) - 1);
+      const stored = countAt(result, modelGroupId, last.id);
+      const high = Math.min(stored, over);
+      const holds = (n: number): boolean => {
+        const next = withCount(result, modelGroupId, last.id, stored - n);
+        const nextEff = effectiveWargear(unit, composition, next);
+        return (
+          cap(ctxOf(composition, nextEff)) === now &&
+          groupTotal(nextEff, modelGroupId, options) === total - n
+        );
+      };
+      let take = 1;
+      if (high > 1) {
+        if (holds(high)) {
+          take = high;
+        } else {
+          let low = 1;
+          let upper = high;
+          while (upper - low > 1) {
+            const middle = Math.floor((low + upper) / 2);
+            if (holds(middle)) low = middle;
+            else upper = middle;
+          }
+          take = low;
+        }
+      }
+      result = withCount(result, modelGroupId, last.id, stored - take);
     }
   });
   return result;
