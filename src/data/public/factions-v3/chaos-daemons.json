@@ -41,10 +41,10 @@
       }
     ],
     "abilities": [
-      "Howling Horde",
+      "Accursed Horde",
       "Dark Pacts",
-      "Feel No Pain",
-      "Scouts"
+      "Feel No Pain 6+",
+      "Scouts 6\""
     ],
     "modelGroups": {
       "torment": {
@@ -318,7 +318,7 @@
         ]
       },
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -395,7 +395,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -498,7 +498,7 @@
       "Damaged: 1-8 wounds remaining",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "anggrath-the-unbound-legends": {
@@ -609,8 +609,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -776,11 +776,12 @@
       "Pall of Despair (Aura, Psychic)",
       "Shadow Lord (Aura, Psychic)",
       "Invulnerable Save",
+      "SUPREME COMMANDER",
       "Damaged: 1-6 wounds remaining",
       "Deep Strike",
       "The Shadow of Chaos",
       "Stealth",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "belakor": {
@@ -855,8 +856,8 @@
       "Grotesque Regeneration",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise 1",
+      "Scouts 6\""
     ],
     "modelGroups": {
       "beast-of-nurgle": {
@@ -1613,7 +1614,7 @@
       "Invulnerable Save",
       "Damaged: 1-6 wounds remaining",
       "Greater Daemon of Khorne (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -9707,9 +9708,14 @@
       "Unholy Vigour",
       "Invulnerable Save",
       "Daemonic Lord",
+      "DAEMONIC ALLEGIANCE",
+      "Daemon Prince of Khorne",
+      "Daemon Prince of Nurgle",
+      "Daemon Prince of Slaanesh",
+      "Daemon Prince of Tzeentch",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "daemon-prince-of-chaos": {
@@ -9985,9 +9991,14 @@
       },
       "Harbinger of Death",
       "Invulnerable Save",
+      "DAEMONIC ALLEGIANCE",
+      "Daemon Prince of Khorne",
+      "Daemon Prince of Nurgle",
+      "Daemon Prince of Slaanesh",
+      "Daemon Prince of Tzeentch",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "daemon-prince-of-chaos-with-wings": {
@@ -15881,8 +15892,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -16542,8 +16553,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -16791,7 +16802,7 @@
     "abilities": [
       "Fearsome (Aura)",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "gellerpox-mutant": {
@@ -16917,9 +16928,14 @@
         ]
       },
       "Invulnerable Save",
+      "DAEMONIC ALLEGIANCE",
+      "Creature of Khorne",
+      "Creature of Nurgle",
+      "Creature of Slaanesh",
+      "Creature of Tzeentch",
       "The Shadow of Chaos",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "giant-chaos-spawn-legends": {
@@ -17238,10 +17254,10 @@
       "Nurgle’s Rot (Psychic)",
       "Damaged: 1-7 wounds remaining",
       "Greater Daemon of Nurgle (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "great-unclean-one": {
@@ -17405,7 +17421,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -18319,7 +18335,7 @@
       "Leader",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Scouts"
+      "Scouts 9\""
     ],
     "modelGroups": {
       "herald-of-slaanesh-on-steed-of-slaanesh-legends": {
@@ -20622,7 +20638,7 @@
       "One Head Looks Back (Aura)",
       "Damaged: 1-7 wounds remaining",
       "Greater Daemon of Tzeentch (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -20986,7 +21002,7 @@
       "Damaged: 1-6 wounds remaining",
       "Greater Daemon of Slaanesh (Aura)",
       "Shining aegis",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -21156,7 +21172,7 @@
       "Invulnerable Save",
       "Scuttling Walker",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "The Shadow of Chaos",
       "Deep Strike"
     ],
@@ -22291,7 +22307,7 @@
       },
       "Damaged: 1-7 wounds remaining",
       "Greater Daemon of Tzeentch (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -22415,8 +22431,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -22932,7 +22948,7 @@
     ],
     "abilities": [
       "Mischief Makers (Aura)",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -23006,7 +23022,7 @@
       "Voltagheist Field",
       "Servants of the Abyss",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "negavolt-cultist": {
@@ -23132,7 +23148,7 @@
       "Invulnerable Save",
       "Scuttling Walker",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "The Shadow of Chaos",
       "Deep Strike"
     ],
@@ -23913,8 +23929,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -24345,7 +24361,7 @@
       "Feculent Despair (Aura, Psychic)",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "poxbringer": {
@@ -24592,7 +24608,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -25654,7 +25670,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -27053,7 +27069,7 @@
     "abilities": [
       "Wall of Muscle",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "renegade-plague-ogryn": {
@@ -27592,10 +27608,10 @@
       "Deluge of Nurgle (Aura)",
       "Damaged: 1-7 wounds remaining",
       "Greater Daemon of Nurgle (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "rotigus": {
@@ -27698,10 +27714,10 @@
       "Emissary of the Plague God (Aura)",
       "Nurgle’s Rot (Psychic)",
       "Damaged: 1-7 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "scabeiathrax-the-bloated-legends": {
@@ -27990,7 +28006,7 @@
       "Instrument of Chaos",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Scouts"
+      "Scouts 9\""
     ],
     "modelGroups": {
       "seeker": {
@@ -28193,7 +28209,7 @@
       "Monarch of the Hunt",
       "Damaged: 1-7 wounds remaining",
       "Greater Daemon of Slaanesh (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -28299,7 +28315,7 @@
       "Murderlust",
       "Damaged: 1-7 wounds remaining",
       "Greater Daemon of Khorne (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -28360,7 +28376,8 @@
       "Shadow of Khorne (Aura)",
       "Cover",
       "Fortification",
-      "The Shadow of Chaos"
+      "The Shadow of Chaos",
+      "Infiltrators"
     ],
     "modelGroups": {
       "skull-altar": {
@@ -28812,7 +28829,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -28933,7 +28950,7 @@
       "Invulnerable Save",
       "Scuttling Walker",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "The Shadow of Chaos",
       "Deep Strike"
     ],
@@ -32086,7 +32103,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -32158,6 +32175,12 @@
     "abilities": [
       "Invulnerable Save",
       "Warp Spines",
+      "Damaged: 1-4 Wounds Remaining",
+      "DAEMONIC ALLEGIANCE",
+      "Creature of Khorne",
+      "Creature of Nurgle",
+      "Creature of Slaanesh",
+      "Creature of Tzeentch",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -33165,7 +33188,6 @@
       "Invulnerable Save",
       "Tormentbringer (Aura)",
       "Hysterical Frenzy",
-      "Leader",
       "Deep Strike",
       "The Shadow of Chaos"
     ],
@@ -34406,7 +34428,7 @@
       "Invulnerable Save",
       "Scuttling Walker",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "The Shadow of Chaos",
       "Deep Strike"
     ],
@@ -34547,7 +34569,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -34652,7 +34674,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -34745,8 +34767,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -34859,8 +34881,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -35220,7 +35242,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -35453,7 +35475,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -35743,7 +35765,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -36069,7 +36091,7 @@
       "Damaged: 1-7 wounds remaining",
       "Deep Strike",
       "The Shadow of Chaos",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "zarakynel-legends": {

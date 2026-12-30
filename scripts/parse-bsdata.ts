@@ -65,6 +65,11 @@ import {
 } from './bsdata/datasheets';
 import { unusedExcludedModels, withoutExcludedModels } from './bsdata/excludedModels';
 import {
+  unusedAddedRules,
+  unusedRemovedRules,
+  unusedRuleValueOverrides,
+} from './bsdata/addedRules';
+import {
   LEFT_OUT_CAUSES,
   abilityContextFor,
   collectAbilities,
@@ -1251,6 +1256,34 @@ const run = (): void => {
   if (unusedLinks.length > 0) {
     console.error('Explaining rule links that match nothing (nothing written):');
     unusedLinks.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
+  const badAddedRules = Array.from(diagnostics.addedRuleProblems);
+  if (badAddedRules.length > 0) {
+    console.error('Added rule rows that cannot be applied (nothing written):');
+    badAddedRules.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedAdded = unusedAddedRules(diagnostics.addedRulesMet);
+  if (unusedAdded.length > 0) {
+    console.error('Added rule rows that match nothing (nothing written):');
+    unusedAdded.forEach((row) => console.error('  - ' + row));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedRemoved = unusedRemovedRules(diagnostics.removedRulesMet);
+  if (unusedRemoved.length > 0) {
+    console.error('Removed rule rows that match nothing (nothing written):');
+    unusedRemoved.forEach((row) => console.error('  - ' + row));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedValueOverrides = unusedRuleValueOverrides(diagnostics.ruleValueOverridesMet);
+  if (unusedValueOverrides.length > 0) {
+    console.error('Rule value overrides that match nothing (nothing written):');
+    unusedValueOverrides.forEach((id) => console.error('  - ' + id));
     process.exitCode = 1;
     return;
   }

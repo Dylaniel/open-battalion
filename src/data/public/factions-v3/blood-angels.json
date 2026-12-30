@@ -217,7 +217,7 @@
       "Overcharged Engines",
       "Damaged: 1-4 Wounds Remaining",
       "Oath of Moment",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "baal-predator": {
@@ -3172,12 +3172,12 @@
       }
     ],
     "abilities": [
-      "The Quickening [Psychic]",
-      "Transfixing Gaze [Aura, Psychic]",
+      "The Quickening (Psychic)",
+      "Transfixing Gaze (Aura, Psychic)",
       "Invulnerable Save 5+",
       "Lone Operative",
       "Fights First",
-      "Feel No Pain",
+      "Feel No Pain 4+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -3273,7 +3273,7 @@
           "Fight"
         ]
       },
-      "Lord Regent of the Imperium Nihilus",
+      "Warden of the Imperium Nihilus",
       "Leader",
       "Invulnerable Save",
       "Deep Strike",
@@ -4185,7 +4185,8 @@
       "Death Vision of Sanguinius",
       "Invulnerable Save",
       "Black Rage",
-      "Feel No Pain"
+      "Feel No Pain 6+",
+      "Oath of Moment"
     ],
     "modelGroups": {
       "death-company-captain": {
@@ -5197,8 +5198,9 @@
       "Leader",
       "Invulnerable Save",
       "Black Rage",
-      "Feel No Pain",
-      "Deep Strike"
+      "Feel No Pain 6+",
+      "Deep Strike",
+      "Oath of Moment"
     ],
     "modelGroups": {
       "death-company-captain-with-jump-pack": {
@@ -5447,8 +5449,9 @@
       "Driven by Fury",
       "Damaged: 1-4 Wounds Remaining",
       "Black Rage",
-      "Deadly Demise",
-      "Feel No Pain"
+      "Deadly Demise D3",
+      "Feel No Pain 6+",
+      "Oath of Moment"
     ],
     "modelGroups": {
       "death-company-dreadnought": {
@@ -5642,9 +5645,10 @@
     "abilities": [
       "Frenzied Reprisal",
       "Magna-grapple",
+      "Smoke Launchers",
       "Black Rage",
-      "Feel No Pain",
-      "Deadly Demise",
+      "Feel No Pain 6+",
+      "Deadly Demise 1",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -5988,7 +5992,7 @@
     "abilities": [
       "Black Rage",
       "Visions of Heresy",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -6511,7 +6515,7 @@
       "An Honourable Death in Combat",
       "Attached Unit",
       "Black Rage",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -7074,7 +7078,7 @@
       "Attached Unit",
       "Black Rage",
       "Visions of Heresy",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -7645,9 +7649,9 @@
     ],
     "abilities": [
       "An Honourable Death in Combat",
-      "Attached Leader",
+      "Death Company",
       "Black Rage",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -7995,10 +7999,10 @@
       }
     ],
     "abilities": [
-      "Beserk Fury",
-      "Attached Leader",
+      "Berserk Fury",
+      "Death Company",
       "Black Rage",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Oath of Moment",
       "Deep Strike"
     ],
@@ -8326,7 +8330,7 @@
       "Savage Fury",
       "Attached Unit",
       "Black Rage",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Deep Strike",
       "Oath of Moment"
     ],
@@ -9326,7 +9330,7 @@
     "abilities": [
       "Wrathful Rampage",
       "Magna-grapple",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -9566,7 +9570,7 @@
     ],
     "abilities": [
       "Lord of Slaughter",
-      "Whirlwind of Rage",
+      "Whirlwind of Gore",
       "Leader",
       "Invulnerable Save",
       "Oath of Moment"
@@ -9660,7 +9664,7 @@
       "Invulnerable Save",
       "Oath of Moment",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "lemartes": {
@@ -9824,7 +9828,7 @@
           "Movement"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -14632,7 +14636,8 @@
       "Sanguinary Priest",
       "Blood Chalice",
       "Leader",
-      "Oath of Moment"
+      "Oath of Moment",
+      "Deep Strike"
     ],
     "modelGroups": {
       "sanguinary-priest-with-jump-pack-legends": {
@@ -14705,7 +14710,7 @@
     "abilities": [
       "Aura of Fervour (Aura)",
       {
-        "name": "Miraculous Savior",
+        "name": "Miraculous Saviour",
         "phase": [
           "Charge"
         ]
@@ -14812,12 +14817,13 @@
     ],
     "abilities": [
       "Forlorn Hero",
-      "Death Visions of Sanguinius",
+      "Death Vision of Sanguinius",
       "Tycho",
       "Leader",
       "Invulnerable Save",
       "Black Rage",
-      "Oath of Moment"
+      "Oath of Moment",
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "tycho-the-lost-legends": {
@@ -15185,7 +15191,7 @@
       }
     ],
     "abilities": [
-      "Wisdom of the Ancients [Aura]",
+      "Wisdom of the Ancients (Aura)",
       "Oath of Moment",
       "Deadly Demise D3",
       "Crucible"

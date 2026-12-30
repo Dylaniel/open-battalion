@@ -19,6 +19,17 @@
  * that profile and is not listed; a wargear entry with nothing but a rule link is reported.
  */
 
+import {
+  GENERAL_EXCLUDED_RULES,
+  REMOVED_RULES,
+  RULE_VALUE_OVERRIDES,
+  addedRuleKey,
+  applyRuleNameModifiers,
+  normaliseRuleName,
+  removedRuleKey,
+  resolveAddedRules,
+} from './addedRules';
+import type { RuleValueOverride } from './addedRules';
 import { CTAN_POWERS_PROFILE, META_SUBTREES, MELEE_PROFILE, RANGED_PROFILE, attr, listOf, newDiagnostics, resolve } from './common';
 import type { RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { DATASHEET_LIBRARIES, importsRootEntries } from './datasheets';
@@ -199,6 +210,8 @@ export const LEFT_OUT_CAUSES = [
   'weapon-ability',
   'explains-another',
   'excluded-model',
+  'removed-by-table',
+  'general-excluded',
   'hidden-entry',
   'crusade',
   'enhancement',
@@ -213,6 +226,10 @@ export interface LeftOut {
 
 /** One place an ability was found. */
 export interface Candidate extends NamedAbility {
+  /** Output name when it differs from the base `name` (e.g. "Deadly Demise D3"). */
+  displayName?: string;
+  /** True when a value suffix was applied (dedupe prefers valued over unvalued). */
+  valued?: boolean;
   /** Set when this occurrence does not count. */
   left?: LeftOut;
   /** The profile or rule it was read from, and the link that led to it. */
@@ -254,6 +271,10 @@ export interface AbilityContext {
   explainingLinks: ReadonlySet<string>;
   /** Model entries whose rules are not the unit's (`EXCLUDED_MODEL_ENTRIES`). */
   excludedModels: ReadonlySet<string>;
+  /** The faction catalogue file being parsed (used to scope shared-library `ADDED_RULES` rows). */
+  catalogueFile?: string;
+  /** Rule-link value overrides (`RULE_VALUE_OVERRIDES`). */
+  ruleValueOverrides?: readonly RuleValueOverride[];
 }
 
 /**
@@ -328,6 +349,8 @@ export const abilityContextFor = (
     listedAlthoughHidden: new Set(LISTED_ALTHOUGH_HIDDEN),
     explainingLinks: new Set(EXPLAINING_RULE_LINKS),
     excludedModels: new Set(EXCLUDED_MODEL_ENTRIES),
+    catalogueFile,
+    ruleValueOverrides: RULE_VALUE_OVERRIDES,
   };
 };
 
@@ -446,21 +469,61 @@ export interface AbilitySurvey {
   profileTypes: string[];
 }
 
+const candidateDisplayName = (c: Candidate): string => c.displayName ?? c.name;
+
+/** A rule name without a trailing value such as `D3`, `5+`, `6"` or `1`. */
+const TRAILING_RULE_VALUE = /\s+(?:\d*D\d+(?:\+\d+)?|\d+["+]?)$/i;
+const baseRuleName = (name: string): string => name.replace(TRAILING_RULE_VALUE, '').trim();
+const isValuedCandidate = (c: Candidate): boolean =>
+  c.valued === true || baseRuleName(c.name) !== c.name.trim();
+
 /**
- * The occurrences that make a list: those not left out, a name once. One name twice only where
- * each is a different model's and the texts differ.
+ * The occurrences that make a list: those not left out, one per base name, preferring a valued
+ * entry over an unvalued one (e.g. "Deadly Demise D3" over "Deadly Demise", or an `Abilities`
+ * profile literally named "Feel No Pain 5+" over a bare "Feel No Pain" link). One base name
+ * twice only where each is a different model's and the texts differ.
  */
 export const keptCandidates = <T extends Candidate>(ordered: T[]): T[] => {
   const kept: T[] = [];
   ordered.forEach((candidate) => {
     if (candidate.left !== undefined) return;
-    const same = kept.filter((k) => k.name === candidate.name);
+    const base = baseRuleName(candidate.name);
+    const valued = isValuedCandidate(candidate);
+    const sameIndexes: number[] = [];
+    kept.forEach((k, i) => {
+      if (baseRuleName(k.name) === base) sameIndexes.push(i);
+    });
+    if (sameIndexes.length === 0) {
+      kept.push(candidate);
+      return;
+    }
+    if (valued) {
+      if (sameIndexes.every((i) => !isValuedCandidate(kept[i]))) {
+        kept[sameIndexes[0]] = candidate;
+        return;
+      }
+      if (
+        sameIndexes.some(
+          (i) =>
+            isValuedCandidate(kept[i]) &&
+            candidateDisplayName(kept[i]) === candidateDisplayName(candidate)
+        )
+      ) {
+        return;
+      }
+      // Two distinct values for the same base rule (e.g. "Scouts 9\"" and "Scouts 5\"") are kept.
+      kept.push(candidate);
+      return;
+    } else if (sameIndexes.some((i) => isValuedCandidate(kept[i]))) {
+      return;
+    }
+    const same = sameIndexes.map((i) => kept[i]);
     const otherModel =
       candidate.owner !== undefined &&
       same.every(
         (k) => k.owner !== undefined && k.owner !== candidate.owner && !sameText(k.description, candidate.description)
       );
-    if (same.length === 0 || otherModel) kept.push(candidate);
+    if (otherModel) kept.push(candidate);
   });
   return kept;
 };
@@ -522,7 +585,8 @@ const walkDatasheet = (
     text: string | undefined,
     frame: Frame,
     how: { infoGroup: boolean; inlineRule: boolean; ruleLink: boolean },
-    part?: Candidate['part']
+    part?: Candidate['part'],
+    extra?: { displayName?: string; valued?: boolean }
   ): void => {
     if (name === undefined || text === undefined || text.trim() === '') return;
     const candidate: Candidate = {
@@ -530,6 +594,8 @@ const walkDatasheet = (
       description: text.trim(),
       via: { ...how, rootLink: frame.rootLink, depth: frame.path.length - 1 },
     };
+    if (extra?.displayName !== undefined) candidate.displayName = extra.displayName;
+    if (extra?.valued === true) candidate.valued = true;
     if (part !== undefined) candidate.part = part;
     if (frame.left !== undefined) candidate.left = frame.left;
     if (frame.owner !== undefined) candidate.owner = frame.owner;
@@ -577,6 +643,15 @@ const walkDatasheet = (
     } else if (frame.excludedModel && frame.left === undefined) {
       judged = { ...judged, left: { cause: 'excluded-model', detail: 'a rule of an entry in EXCLUDED_MODEL_ENTRIES' } };
     }
+    const nameMod = applyRuleNameModifiers(
+      name,
+      link,
+      { catalogueId: judged.catalogueIds[0], path: judged.path, forces: context.forces },
+      context.ruleValueOverrides ?? RULE_VALUE_OVERRIDES,
+      judged.left === undefined ? diagnostics.ruleValueOverridesMet : undefined
+    );
+    nameMod.unknownConditions.forEach((c) => unknownConditions.push(describeCondition(index, c)));
+    nameMod.unsupportedTypes.forEach((t) => unknownConditions.push('unsupported name modifier type: ' + t));
     const onSheet = frame.path.length === 1 && !infoGroup && link !== undefined;
     add(
       onSheet ? sheetRules : found,
@@ -584,7 +659,10 @@ const walkDatasheet = (
       rule.description,
       judged,
       { infoGroup, inlineRule: link === undefined, ruleLink: link !== undefined },
-      link === undefined ? { node: rule } : { node: rule, link }
+      link === undefined ? { node: rule } : { node: rule, link },
+      nameMod.displayName !== name || nameMod.valued
+        ? { displayName: nameMod.displayName, valued: nameMod.valued }
+        : undefined
     );
   };
 
@@ -695,6 +773,51 @@ const walkDatasheet = (
     rootLink: false,
   });
 
+  // Apply general exclusions ("Unit Composition") and per-datasheet removals (`REMOVED_RULES`).
+  const datasheetId = attr(datasheet, 'id');
+  const removals = datasheetId === undefined ? [] : REMOVED_RULES.filter((r) => r.datasheetId === datasheetId);
+  const markRemoved = (list: Candidate[]): void => {
+    list.forEach((c) => {
+      if (c.left !== undefined) return;
+      if (GENERAL_EXCLUDED_RULES.has(c.name)) {
+        c.left = { cause: 'general-excluded', detail: 'excluded by GENERAL_EXCLUDED_RULES' };
+        return;
+      }
+      const removal = removals.find((r) => r.name === c.name);
+      if (removal !== undefined) {
+        c.left = { cause: 'removed-by-table', detail: removal.reason };
+        diagnostics.removedRulesMet.add(removedRuleKey(removal));
+      }
+    });
+  };
+  markRemoved(found);
+  markRemoved(sheetRules);
+
+  // Inject `ADDED_RULES` rows for this datasheet; fail if missing target or BSData now provides it.
+  const addedRuleEntries = resolveAddedRules(index, datasheetId, undefined, context.catalogueFile);
+  const existing = found.concat(sheetRules).filter((c) => c.left === undefined);
+  addedRuleEntries.forEach(({ row, name, displayName, valued, description, node }) => {
+    const key = addedRuleKey(row);
+    if (node === undefined || name === '' || description === '') {
+      diagnostics.addedRuleProblems.add(key + ': target rule/profile not found');
+      return;
+    }
+    if (existing.some((c) => c.name === name && (!row.suffix || c.displayName === displayName))) {
+      diagnostics.addedRuleProblems.add(key + ': BSData already provides ' + name);
+      return;
+    }
+    diagnostics.addedRulesMet.add(key);
+    const candidate: Candidate = {
+      name,
+      description,
+      via: { infoGroup: false, inlineRule: false, ruleLink: row.ruleId !== undefined, rootLink: false, depth: 0 },
+      part: { node },
+    };
+    if (displayName !== name) candidate.displayName = displayName;
+    if (valued) candidate.valued = true;
+    sheetRules.push(candidate);
+  });
+
   // A rule the datasheet itself links keeps its place in the list, wherever else it is met.
   const listed = sheetRules.filter((c) => c.left === undefined);
   const ordered = found
@@ -703,7 +826,10 @@ const walkDatasheet = (
 
   return {
     added,
-    abilities: keptCandidates(ordered).map(({ name, description }) => ({ name, description })),
+    abilities: keptCandidates(ordered).map((c) => ({
+      name: normaliseRuleName(candidateDisplayName(c)),
+      description: c.description,
+    })),
     candidates: found.concat(sheetRules),
     ordered,
     unknownConditions: Array.from(new Set(unknownConditions)),
@@ -731,6 +857,10 @@ export const surveyAbilities = (
       counted.listedHiddenProfiles.forEach((id) => diagnostics.listedHiddenProfiles.add(id));
       counted.judgedRulesMet.forEach((id) => diagnostics.judgedRulesMet.add(id));
       counted.explainingLinksMet.forEach((id) => diagnostics.explainingLinksMet.add(id));
+      counted.ruleValueOverridesMet.forEach((id) => diagnostics.ruleValueOverridesMet.add(id));
+      counted.addedRulesMet.forEach((id) => diagnostics.addedRulesMet.add(id));
+      counted.addedRuleProblems.forEach((id) => diagnostics.addedRuleProblems.add(id));
+      counted.removedRulesMet.forEach((id) => diagnostics.removedRulesMet.add(id));
       return survey;
     }
     more.forEach((category) => addable.add(category));
@@ -747,7 +877,8 @@ export const recordAbilities = (
   skip?: ReadonlySet<XmlNode>
 ): AbilitySurvey => {
   const survey = surveyAbilities(index, datasheet, context, diagnostics, skip);
-  const listed = new Set(survey.abilities.map((a) => a.name));
+  // Compare against base names: `survey.abilities` holds valued output names ("Deadly Demise D3").
+  const listed = new Set(keptCandidates(survey.ordered).map((c) => c.name));
   const causes = new Map<string, number>();
   survey.candidates.forEach(({ name, left }) => {
     if (left === undefined || listed.has(name)) return;

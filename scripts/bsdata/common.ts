@@ -245,6 +245,14 @@ export interface RunDiagnostics {
   judgedRulesMet: Set<string>;
   /** Ids of the listed explaining rule links a datasheet held, likewise. */
   explainingLinksMet: Set<string>;
+  /** Rule-value override link ids applied (`addedRules.ts`). */
+  ruleValueOverridesMet: Set<string>;
+  /** Added-rule rows applied (`addedRules.ts`). */
+  addedRulesMet: Set<string>;
+  /** Problems found while applying `ADDED_RULES` (missing target, or BSData now provides it). */
+  addedRuleProblems: Set<string>;
+  /** Removed-rule rows applied (`addedRules.ts`). */
+  removedRulesMet: Set<string>;
   /** Every profile type met on a datasheet, with the units ("faction / unit") that hold it. */
   profileTypes: Map<string, Set<string>>;
   /** Wargear entries whose only ability text would be a rule link, as "entry | rule". */
@@ -285,6 +293,10 @@ export const newDiagnostics = (): RunDiagnostics => ({
   listedHiddenProfiles: new Set<string>(),
   judgedRulesMet: new Set<string>(),
   explainingLinksMet: new Set<string>(),
+  ruleValueOverridesMet: new Set<string>(),
+  addedRulesMet: new Set<string>(),
+  addedRuleProblems: new Set<string>(),
+  removedRulesMet: new Set<string>(),
   profileTypes: new Map<string, Set<string>>(),
   wargearRuleLinks: new Set<string>(),
   perModelsGroups: 0,

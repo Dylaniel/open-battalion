@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -264,8 +264,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -2178,7 +2178,7 @@
     ],
     "abilities": [
       "Champion of the Order of Purifiers (Psychic)",
-      "Foesight (Psychic)",
+      "Foresight (Psychic)",
       "Leader",
       "Invulnerable Save (4+)",
       "Deep Strike",
@@ -4231,8 +4231,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -4421,8 +4421,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -5100,7 +5100,7 @@
       "Invulnerable Save (4+)",
       "Warrior Strategist",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Gate of Infinity"
     ],
     "modelGroups": {
@@ -5583,7 +5583,7 @@
     ],
     "abilities": [
       "Wisdom of the Ancients (Aura)",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Gate of Infinity"
     ],
     "modelGroups": {
@@ -5897,7 +5897,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "grey-knights-relic-razorback-legends": {
@@ -6142,7 +6142,7 @@
       "Aerial Assault",
       "Thunderhawk cluster bombs",
       "Hover",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "grey-knights-thunderhawk-gunship": {
@@ -6314,7 +6314,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -6859,7 +6859,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "land-raider": {
@@ -7053,7 +7053,7 @@
       "Assault Ramp",
       "Land Raider Banisher",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "land-raider-banisher": {
@@ -7247,7 +7247,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "land-raider-crusader": {
@@ -7439,7 +7439,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "land-raider-redeemer": {
@@ -7583,8 +7583,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -7759,7 +7759,7 @@
       "Invulnerable Save (4+)",
       "Damaged: 1-4 Wounds Remaining",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Gate of Infinity"
     ],
     "modelGroups": {
@@ -8358,8 +8358,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -8607,7 +8607,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -9579,7 +9579,7 @@
     ],
     "abilities": [
       "Fire Focus",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "razorback": {
@@ -9810,7 +9810,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -9967,8 +9967,8 @@
     ],
     "abilities": [
       "Truesilver Aegis (Psychic)",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D3",
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "rhino": {
@@ -10295,7 +10295,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -10374,7 +10374,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -10542,7 +10542,7 @@
     "abilities": [
       "Interceptor",
       "Hover",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "stormhawk-interceptor": {
@@ -10836,7 +10836,7 @@
       "Armoured Resilience",
       "Damaged: 1-5 Wounds Remaining",
       "Hover",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "stormraven-gunship": {
@@ -11099,7 +11099,7 @@
     "abilities": [
       "Strafing Run",
       "Hover",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "stormtalon-gunship": {
@@ -11303,7 +11303,7 @@
     "abilities": [
       "Sanctifying Ritual (Psychic)",
       "Deep Strike",
-      "Scouts",
+      "Scouts 6\"",
       "Gate of Infinity"
     ],
     "modelGroups": {
@@ -12678,7 +12678,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Gate of Infinity"
     ],
@@ -12857,7 +12857,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -12962,7 +12962,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -13055,8 +13055,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -13169,8 +13169,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -13530,7 +13530,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -13763,7 +13763,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -14053,7 +14053,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {

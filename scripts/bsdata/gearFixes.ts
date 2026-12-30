@@ -293,6 +293,12 @@ export const GEAR_FIXES: readonly GearFix[] = [
   }),
   fewerDrones('acdd-2901-1a75-99f4', 'Strike Team', ['missile'], true),
   {
+    datasheetId: 'f260-c746-b662-cc6c',
+    unit: 'Heavy Gun Drones [Legends]',
+    why: 'print starts the burst cannon and markerlight drone with a markerlight, which BSData omits from its gear',
+    carried: [{ modelId: 'f9ab-8176-da08-de83', items: ['Markerlight'] }],
+  },
+  {
     datasheetId: '4b94-c22e-84f9-8d32',
     unit: 'Aestred Thurga and Agathae Dolan',
     why: 'BSData gives Agathae Dolan no pistol',

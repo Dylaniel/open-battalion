@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -272,7 +272,7 @@
         ]
       },
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -513,8 +513,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -652,9 +652,9 @@
       "Enslaved Star God",
       "Invulnerable Save (4+)",
       "Reanimation Protocols",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Stealth",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -766,8 +766,8 @@
       "Enslaved Star God",
       "Invulnerable Save (4+)",
       "Reanimation Protocols",
-      "Deadly Demise",
-      "Feel No Pain",
+      "Deadly Demise D6",
+      "Feel No Pain 5+",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -910,8 +910,8 @@
       "Enslaved Star God",
       "Invulnerable Save (4+)",
       "Reanimation Protocols",
-      "Deadly Demise",
-      "Feel No Pain",
+      "Deadly Demise D6",
+      "Feel No Pain 5+",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -1114,7 +1114,7 @@
       "Sentinel Construct",
       "Invulnerable Save",
       "Reanimation Protocols",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "canoptek-doomstalker": {
@@ -1234,7 +1234,7 @@
           "Fight"
         ]
       },
-      "Scouts",
+      "Scouts 8\"",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -1461,7 +1461,7 @@
     "abilities": [
       "Nanoscarab Reanimation Beam (Aura)",
       "Reanimation Protocols",
-      "Feel No Pain"
+      "Feel No Pain 4+"
     ],
     "modelGroups": {
       "canoptek-reanimator": {
@@ -1634,7 +1634,7 @@
       "Fabricator Claw Array (Aura)",
       "Gloom Prism (Aura)",
       "Reanimation Protocols",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "canoptek-spyder": {
@@ -2562,7 +2562,7 @@
       "Advanced Quantum Shielding",
       "Resurrection orb",
       "Reanimation Protocols",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "catacomb-command-barge": {
@@ -3250,7 +3250,7 @@
       "Atavistic Instigation",
       "Damaged: 1-4 wounds remaining",
       "Reanimation Protocols",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "doom-scythe": {
@@ -3354,7 +3354,7 @@
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
       "Overwhelming Obliteration",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -4690,8 +4690,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -4959,8 +4959,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -5069,7 +5069,7 @@
       "Phase-shifted Cover",
       "Damaged: 1-7 wounds remaining",
       "Fortification",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -5416,7 +5416,7 @@
     "abilities": [
       "Invulnerable Save",
       "Repair Barge",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -5519,7 +5519,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -6945,7 +6945,7 @@
       "Mechanical Augmentation (Aura)",
       "Atomic Energy Manipulator",
       "Reanimation Protocols",
-      "Feel No Pain"
+      "Feel No Pain 4+"
     ],
     "modelGroups": {
       "illuminor-szeras": {
@@ -8277,8 +8277,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -8410,7 +8410,7 @@
       "Damaged: 1-7 wounds remaining",
       "Eternity Gate",
       "Reanimation Protocols",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -8857,7 +8857,7 @@
     ],
     "abilities": [
       {
-        "name": "Invasion Beams",
+        "name": "Translocation Beams",
         "phase": [
           "Fight"
         ]
@@ -8865,7 +8865,7 @@
       "Damaged: 1-4 wounds remaining",
       "Quantum Invader",
       "Reanimation Protocols",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -8952,7 +8952,7 @@
     "abilities": [
       "Death Sphere Bombardment",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -9040,7 +9040,7 @@
       "Damaged: 1-8 wounds remaining",
       "Gravitic Pulse",
       "Reanimation Protocols",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -9924,8 +9924,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -10421,7 +10421,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -11248,7 +11248,8 @@
     "abilities": [
       "Teleportation Matrix",
       "Phase-shifted Cover",
-      "Deadly Demise",
+      "FORTIFICATION",
+      "Deadly Demise D3",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -11424,7 +11425,7 @@
       "Invulnerable Save",
       "Titanic Walker",
       "Reanimation Protocols",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "seraptek-heavy-construct": {
@@ -11893,7 +11894,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -11972,7 +11973,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -12363,7 +12364,7 @@
     "abilities": [
       "Invulnerable Save",
       "Gravitational Field",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Reanimation Protocols"
     ],
     "modelGroups": {
@@ -12553,7 +12554,7 @@
       },
       "Invulnerable Save",
       "Reanimation Protocols",
-      "Deadly Demise"
+      "Deadly Demise D6+3"
     ],
     "modelGroups": {
       "tesseract-vault": {
@@ -12779,7 +12780,8 @@
       "Phaeron of the Stars (Aura)",
       "Phaeron of the Blades (Aura)",
       "Relentless March (Aura)",
-      "Deadly Demise",
+      "SUPREME COMMANDER",
+      "Deadly Demise D6+3 (Szarekh model only)",
       "Triarchal Menhirs",
       "Reanimation Protocols"
     ],
@@ -12930,7 +12932,7 @@
       "Shadowloom",
       "Nebuloscope",
       "Reanimation Protocols",
-      "Scouts"
+      "Scouts 9\""
     ],
     "modelGroups": {
       "tomb-blade": {
@@ -13118,9 +13120,9 @@
       "Necrodermis",
       "Enslaved Star God",
       "Reanimation Protocols",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "transcendent-ctan": {
@@ -13496,8 +13498,8 @@
         ]
       },
       "Reanimation Protocols",
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise D3",
+      "Scouts 8\""
     ],
     "modelGroups": {
       "triarch-stalker": {
@@ -14354,7 +14356,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -14459,7 +14461,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -14552,8 +14554,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -14666,8 +14668,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {

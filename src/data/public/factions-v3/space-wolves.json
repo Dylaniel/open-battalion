@@ -198,8 +198,8 @@
         ]
       },
       "Invulnerable Save",
-      "Deadly Demise",
-      "Feel No Pain",
+      "Deadly Demise 1",
+      "Feel No Pain 5+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -2755,7 +2755,7 @@
       "Morkai’s Howl",
       "Invulnerable Save",
       "Attached Unit",
-      "Scouts",
+      "Scouts 6\"",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -6435,7 +6435,7 @@
       "Invulnerable Save",
       "High King of Fenris",
       "The Great Wolf",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -7301,7 +7301,7 @@
       }
     ],
     "abilities": [
-      "Pelt of the Doppelgangrel:",
+      "Pelt of the Doppegangrel",
       "Last Laugh",
       "Leader",
       "Master of Mischief",
@@ -7406,15 +7406,15 @@
     ],
     "abilities": [
       {
-        "name": "Murder-maker [Aura]",
+        "name": "Murder-maker (Aura)",
         "phase": [
           "Fight"
         ]
       },
       "Force of Untamed Destruction",
-      "Beastial Fury",
-      "Deadly Demise",
-      "Feel No Pain",
+      "Bestial Fury",
+      "Deadly Demise 1",
+      "Feel No Pain 6+",
       "Oath of Moment",
       "Curse of the Wulfen"
     ],
@@ -8303,7 +8303,7 @@
       "Frozen Prey",
       "Damaged: 1-5 Wounds Remaining",
       "Hover",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -8540,7 +8540,7 @@
     "abilities": [
       "Into the Foe",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Oath of Moment"
     ],
@@ -8963,7 +8963,7 @@
       "Leader",
       "Oathbound",
       "Invulnerable Save",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -9300,7 +9300,7 @@
       }
     ],
     "abilities": [
-      "Wisdom of the Ancients [Aura]",
+      "Wisdom of the Ancients (Aura)",
       "Oath of Moment",
       "Deadly Demise D3",
       "Crucible"
@@ -10072,7 +10072,7 @@
     "abilities": [
       "Fervour of the Ancients (Aura)",
       "Blizzard shield",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -15409,7 +15409,8 @@
       "Inspiring Leader",
       "Pack Leader",
       "Storm Shield",
-      "Oath of Moment"
+      "Oath of Moment",
+      "Deep Strike"
     ],
     "modelGroups": {
       "wolf-guard-pack-leader-in-terminator-armour-legends": {
@@ -16062,7 +16063,8 @@
       "Inspiring Leader",
       "Pack Leader",
       "Storm Shield",
-      "Oath of Moment"
+      "Oath of Moment",
+      "Deep Strike"
     ],
     "modelGroups": {
       "wolf-guard-pack-leader-with-jump-pack-legends": {
@@ -18990,7 +18992,7 @@
       "Deadly Stalkers",
       "Haywire Mine",
       "Infiltrators",
-      "Scouts",
+      "Scouts 7\"",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -19700,7 +19702,7 @@
     ],
     "abilities": [
       "Guerrilla Tactics",
-      "Scouts",
+      "Scouts 6\"",
       "Infiltrators",
       "Oath of Moment"
     ],
@@ -20463,8 +20465,8 @@
       "Bestial Rage",
       "Violent Fury",
       "Blizzard shield",
-      "Feel No Pain",
-      "Deadly Demise",
+      "Feel No Pain 6+",
+      "Deadly Demise 1",
       "Oath of Moment",
       "Curse of the Wulfen"
     ],
@@ -20701,7 +20703,7 @@
     "abilities": [
       "Hammer Blow",
       "Death Totem",
-      "Storm Shield",
+      "Invulnerable Save (4+)",
       "Oath of Moment",
       "Curse of the Wulfen"
     ],

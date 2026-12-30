@@ -2589,7 +2589,7 @@
       "Temple Relics",
       "Leader",
       "Invulnerable Save",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -8190,7 +8190,7 @@
     "abilities": [
       "Aquilon Optics",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -8426,9 +8426,9 @@
       }
     ],
     "abilities": [
-      "Rotating Death",
+      "Reaping Tally",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -8622,9 +8622,9 @@
       }
     ],
     "abilities": [
-      "Ferocious Assault",
+      "Priority Target Acquisition",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -8980,10 +8980,10 @@
     "abilities": [
       "Transport",
       "Assault Vehicle",
-      "Orbital Comms Array [Aura]",
+      "Orbital Comms Array (Aura)",
       "Shield Dome",
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise D3",
+      "Firing Deck 6",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -9259,7 +9259,7 @@
       "Assault Ramp",
       "Legacy of Jerulas",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -10438,7 +10438,7 @@
         ]
       },
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -10757,7 +10757,7 @@
       "Transport",
       "Interception Strike",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -11021,7 +11021,7 @@
       }
     ],
     "abilities": [
-      "Vitruous Onslaught",
+      "Virtuous Onslaught",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -12443,7 +12443,7 @@
       }
     ],
     "abilities": [
-      "Wisdom of the Ancients [Aura]",
+      "Wisdom of the Ancients (Aura)",
       "Templar Vows",
       "Deadly Demise D3",
       "Crucible"

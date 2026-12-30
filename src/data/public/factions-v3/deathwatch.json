@@ -104,7 +104,7 @@
       "Transport",
       "Auspex Array",
       "Infernum Halo-launcher",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Stealth",
       "Mission Tactics",
@@ -3939,8 +3939,8 @@
       "Psychic Hood",
       "Invulnerable Save",
       "Deep Strike",
-      "Mission Tactics",
-      "Oath of Moment"
+      "Assigned Agents",
+      "Kill Team"
     ],
     "modelGroups": {
       "chaplain-cassius": {
@@ -4436,7 +4436,7 @@
       "Helix Gauntlet",
       "Infiltrator Comms Array",
       "Instigator Bolt Carbine",
-      "Scouts",
+      "Scouts 6\"",
       "Infiltrators",
       "Mission Tactics",
       "Oath of Moment"
@@ -5317,7 +5317,7 @@
       "Tactical Instinct",
       "Unstoppable Champion",
       "Leader",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Mission Tactics",
       "Oath of Moment"
     ],

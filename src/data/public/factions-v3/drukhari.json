@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -1813,8 +1813,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -1993,7 +1993,7 @@
           "Fight"
         ]
       },
-      "Scouts",
+      "Scouts 9\"",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -2624,7 +2624,7 @@
     ],
     "abilities": [
       "Reckless Abandon",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "cloud-dancer-felarch": {
@@ -6716,7 +6716,7 @@
         ]
       },
       "Battle Focus",
-      "Scouts",
+      "Scouts 7\"",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -7540,7 +7540,7 @@
     "abilities": [
       "Reavers of the Void",
       "Mistshield",
-      "Scouts",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -8442,10 +8442,10 @@
     ],
     "abilities": [
       "Piratical Raiders",
-      "Channeler stones",
+      "Channeller Stones",
       "Faolchú",
       "Mistshield",
-      "Scouts",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -9267,8 +9267,8 @@
           "Fight"
         ]
       },
-      "Deadly Demise",
-      "Feel No Pain",
+      "Deadly Demise 1",
+      "Feel No Pain 5+",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -9982,8 +9982,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -10825,8 +10825,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -10950,7 +10950,7 @@
         ]
       },
       "Monstrous Charge",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -11082,7 +11082,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -11549,7 +11549,7 @@
           "Command"
         ]
       },
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -11807,7 +11807,7 @@
       "Kabalite icon",
       "Stimm-needler",
       "Power from Pain",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "kabalite-archsybarite": {
@@ -13501,7 +13501,7 @@
       "Leader",
       "Aethersense (Psychic)",
       "Fury of the Void (Psychic)",
-      "Scouts",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -13597,10 +13597,10 @@
         ]
       },
       "Precognisant",
-      "Mind Like a Steel Trap [Aura]",
+      "Mind Like a Steel Trap (Aura)",
       "Invulnerable Save (4+)",
       "Power from Pain",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "lady-malys": {
@@ -13779,8 +13779,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -14014,8 +14014,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -14263,7 +14263,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -14951,7 +14951,7 @@
       "Piratical Hero",
       "Prince of Corsairs",
       "Battle Focus",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "prince-yriel": {
@@ -15058,8 +15058,8 @@
       "Masters of the Shadowed Sky",
       "Speed of the Kill",
       "Visions of Butchery",
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise D3",
+      "Firing Deck 11",
       "Deep Strike",
       "Power from Pain"
     ],
@@ -15192,7 +15192,7 @@
       "Eradicate the Foe",
       "Agonising Suppression (Pain)",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -15326,7 +15326,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Stealth",
       "Power from Pain"
     ],
@@ -15504,7 +15504,7 @@
       "Invulnerable Save",
       "Ground-attack Craft",
       "Nowhere to Run (Pain)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Stealth",
       "Power from Pain"
     ],
@@ -15693,7 +15693,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Power from Pain"
     ],
@@ -17909,7 +17909,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -18261,7 +18261,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -18727,8 +18727,8 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
-      "Scouts",
+      "Deadly Demise 1",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -18827,8 +18827,8 @@
           "Fight"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise 1",
+      "Firing Deck 6",
       "Battle Focus",
       "Disparate Paths"
     ],
@@ -19460,8 +19460,8 @@
           "Fight"
         ]
       },
-      "Deadly Demise",
-      "Feel No Pain",
+      "Deadly Demise 1",
+      "Feel No Pain 5+",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -19705,9 +19705,9 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
-      "Firing Deck",
+      "Firing Deck 16",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -19955,7 +19955,8 @@
         ]
       },
       "Flip Belt",
-      "Battle Focus"
+      "Battle Focus",
+      "Disparate Paths"
     ],
     "modelGroups": {
       "player-with-harlequins-blade": {
@@ -20992,7 +20993,7 @@
         ]
       },
       "Father of Pain",
-      "Feel No Pain",
+      "Feel No Pain 4+",
       "Power from Pain"
     ],
     "modelGroups": {
@@ -21095,7 +21096,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -21248,8 +21249,8 @@
         ]
       },
       "Rapid Deployment (Pain)",
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise 1",
+      "Firing Deck 6",
       "Stealth",
       "Deep Strike",
       "Power from Pain"
@@ -21348,7 +21349,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -21472,7 +21473,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Stealth",
       "Power from Pain"
     ],
@@ -21646,8 +21647,8 @@
     ],
     "abilities": [
       "Invulnerable Save",
-      "Polychromatic Camoflage",
-      "Deadly Demise",
+      "Polychromatic Camouflage",
+      "Deadly Demise 1",
       "Battle Focus",
       "Disparate Paths",
       "Stealth"
@@ -21787,8 +21788,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -21901,8 +21902,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {

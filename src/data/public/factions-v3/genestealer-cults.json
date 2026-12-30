@@ -32,7 +32,6 @@
       "Feel No Pain 5+",
       "Hulking Bodyguards",
       "Deep Strike",
-      "Feel No Pain",
       "Cult Ambush"
     ],
     "modelGroups": {
@@ -417,8 +416,7 @@
       "The Chosen One",
       "Regenerating Gene-mass",
       "Leader",
-      "Deep Strike",
-      "Feel No Pain"
+      "Deep Strike"
     ],
     "modelGroups": {
       "abominant": {
@@ -545,8 +543,8 @@
       "Flare Launcher",
       "Spotter",
       "Survey Augur",
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise 1",
+      "Scouts 9\""
     ],
     "modelGroups": {
       "achilles-ridgerunner": {
@@ -1591,7 +1589,7 @@
       "Summon the Cult",
       "Leader",
       "Deep Strike",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "acolyte-iconward": {
@@ -1838,7 +1836,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -2212,7 +2210,7 @@
     "abilities": [
       "Rolling Fortress",
       "Damaged: 1-8 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "arkurian-stormhammer-legends": {
@@ -2477,7 +2475,7 @@
         ]
       },
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "armageddon-pattern-medusa-legends": {
@@ -2755,7 +2753,7 @@
     ],
     "abilities": [
       "Mobile Hunter-killers",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "armoured-sentinel": {
@@ -3267,7 +3265,7 @@
         ]
       },
       "Cult Ambush",
-      "Scouts",
+      "Scouts 9\"",
       "Stealth"
     ],
     "modelGroups": {
@@ -3664,7 +3662,7 @@
     ],
     "abilities": [
       "Recovery Vehicle",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "atlas-recovery-vehicle-legends": {
@@ -5182,7 +5180,7 @@
     "abilities": [
       "Rolling Fortress",
       "Damaged: 1-8 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "baneblade": {
@@ -5569,8 +5567,8 @@
       },
       "Transport",
       "Damaged: 1-8 Wounds Remaining",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "banehammer": {
@@ -5946,7 +5944,7 @@
     "abilities": [
       "Armour Obliteration",
       "Damaged: 1-8 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "banesword": {
@@ -6141,7 +6139,7 @@
     "abilities": [
       "Earthshaker Rounds",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "basilisk": {
@@ -6301,8 +6299,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -9221,7 +9219,6 @@
     ],
     "abilities": [
       "Shock Troops",
-      "Unit Composition",
       "Vox-caster"
     ],
     "modelGroups": {
@@ -10958,7 +10955,7 @@
     "abilities": [
       "Ancient Conquest",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "carnodon-legends": {
@@ -11435,7 +11432,7 @@
           "Command"
         ]
       },
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "veteran-guardsman": {
@@ -12000,7 +11997,7 @@
     "abilities": [
       "Bring it Down!",
       "Embarking",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "heavy-weapons-team-w-heavy-bolter": {
@@ -12230,9 +12227,8 @@
     ],
     "abilities": [
       "Jungle Fighters",
-      "Unit Composition",
       "Vox-caster",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "jungle-fighter-sergeant": {
@@ -13150,7 +13146,7 @@
     ],
     "abilities": [
       "Blistering Advance",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "centaur-light-carrier-legends": {
@@ -13254,8 +13250,8 @@
     ],
     "abilities": [
       "Rapid Strike Vehicle",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 12",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "centaur-rsv": {
@@ -13426,8 +13422,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D3",
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "chimera": {
@@ -14045,7 +14041,7 @@
     "abilities": [
       "Tracking Target",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "colossus-legends": {
@@ -14205,7 +14201,7 @@
         ]
       },
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "crassus-legends": {
@@ -16584,7 +16580,7 @@
       "Demolition Charges",
       "Unstable Payload",
       "Compact",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "cyclops-demolition-vehicle": {
@@ -16813,8 +16809,9 @@
       }
     ],
     "abilities": [
-      "Grenadiers",
-      "Grenadier Squad"
+      "Grenadier Squad",
+      "Primed and Ready",
+      "Vox-caster"
     ],
     "modelGroups": {
       "grenadier": {
@@ -17344,9 +17341,8 @@
     ],
     "abilities": [
       "Grim Demeanour",
-      "Unit Composition",
       {
-        "name": "Death Korps of Krieg Medi-pack",
+        "name": "Death Korps Medi-pack",
         "phase": [
           "Command"
         ]
@@ -20085,7 +20081,7 @@
         ]
       },
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "deathstrike": {
@@ -20500,7 +20496,7 @@
         ]
       },
       "Damaged: 1-7 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "dominus-armoured-siege-bombard-legends": {
@@ -20909,8 +20905,8 @@
     "abilities": [
       "Close-range Titan Killer",
       "Damaged: 1-8 Wounds Remaining",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "doomhammer": {
@@ -21149,7 +21145,7 @@
       "Earthshaker Rounds",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "earthshaker-platform-legends": {
@@ -21275,7 +21271,7 @@
     ],
     "abilities": [
       "Meteoric Descent",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -21766,8 +21762,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -21956,8 +21952,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -23000,10 +22996,10 @@
       }
     ],
     "abilities": [
-      "Grinding Line-breaker",
+      "Grinding Clearance",
       "Damaged: 1-3 Wounds Remaining",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D3",
+      "Firing Deck 6"
     ],
     "modelGroups": {
       "goliath-rockgrinder": {
@@ -23171,8 +23167,8 @@
           "Shooting"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "goliath-truck": {
@@ -23520,7 +23516,7 @@
         ]
       },
       "Damaged: 1-7 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "gorgon-heavy-transport-legends": {
@@ -23739,7 +23735,7 @@
     ],
     "abilities": [
       "Suppression Bombardment",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "griffon-mortar-carrier-legends": {
@@ -23898,7 +23894,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -24751,7 +24747,7 @@
     "abilities": [
       "Close-quarters Warfare",
       "Damaged: 1-8 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "hellhammer": {
@@ -24994,7 +24990,7 @@
     "abilities": [
       "Flush Them Out",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "hellhound": {
@@ -25255,7 +25251,7 @@
     ],
     "abilities": [
       "Convoy Escort Vehicle",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "hippogriff-afv": {
@@ -25482,9 +25478,9 @@
         ]
       },
       "Deep Strike",
-      "Scouts",
+      "Scouts 6\"",
       "Cult Ambush",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "hybrid-metamorph-w-autopistol": {
@@ -25735,7 +25731,7 @@
     "abilities": [
       "Flak Battery",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "hydra": {
@@ -25871,7 +25867,7 @@
       "Flak Battery",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "hydra-platform-legends": {
@@ -26259,7 +26255,7 @@
       "Alpha Invader",
       "Hypersensory Array",
       "Leader",
-      "Shadow in the Warp",
+      "Shadow In The Warp (Ravener Prime only)",
       "Deep Strike",
       "Synapse"
     ],
@@ -26698,7 +26694,7 @@
       },
       "Master Outrider",
       "Leader",
-      "Scouts",
+      "Scouts 9\"",
       "Stealth"
     ],
     "modelGroups": {
@@ -26980,7 +26976,7 @@
       "Warrior Elite",
       "Melta mine",
       "Vox-caster",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "kasrkin-trooper": {
@@ -27905,7 +27901,7 @@
           "Shooting"
         ]
       },
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "krieg-combat-engineer": {
@@ -29253,7 +29249,7 @@
     "abilities": [
       "Armoured Spearhead",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-battle-tank": {
@@ -29881,7 +29877,7 @@
       "Death Befitting An Officer",
       "Vox-net",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-commander": {
@@ -30338,7 +30334,7 @@
     "abilities": [
       "Line-breaker",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-demolisher": {
@@ -30686,7 +30682,7 @@
     "abilities": [
       "Urban Warfare",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-eradicator": {
@@ -31048,7 +31044,7 @@
     "abilities": [
       "Gung-ho Executioners",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-executioner": {
@@ -31401,7 +31397,7 @@
         ]
       },
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-exterminator": {
@@ -31746,7 +31742,7 @@
     "abilities": [
       "Damaged: 1-4 Wounds Remaining",
       "Mow Down the Enemy",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-punisher": {
@@ -32093,7 +32089,7 @@
     "abilities": [
       "Tank-killer",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "leman-russ-vanquisher": {
@@ -33010,7 +33006,7 @@
     "abilities": [
       "Battlefield Control",
       "Damaged: 1-7 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "macharius-legends": {
@@ -33461,7 +33457,7 @@
     "abilities": [
       "Overwhelming Short-range Firepower",
       "Damaged: 1-7 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "macharius-omega-legends": {
@@ -33892,7 +33888,7 @@
     "abilities": [
       "Tank Hunter",
       "Damaged: 1-7 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "macharius-vanquisher-legends": {
@@ -34331,7 +34327,7 @@
     "abilities": [
       "Armoured Aggressor",
       "Damaged: 1-7 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "macharius-vulcan-legends": {
@@ -36162,8 +36158,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -36715,7 +36711,7 @@
     "abilities": [
       "Rugged Reliability",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "malcador-legends": {
@@ -37024,7 +37020,7 @@
     "abilities": [
       "Battlefield Dominance",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "malcador-annihilator-legends": {
@@ -37277,7 +37273,7 @@
     "abilities": [
       "Armoured Defender",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "malcador-defender-legends": {
@@ -37547,7 +37543,7 @@
     "abilities": [
       "Explosive Death",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "malcador-infernus-legends": {
@@ -37792,7 +37788,7 @@
     "abilities": [
       "Furious Barrage",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "manticore": {
@@ -37928,7 +37924,7 @@
       "Reinforced Cover",
       "Furious Barrage",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "manticore-platform-legends": {
@@ -38193,7 +38189,7 @@
     "abilities": [
       "Armoured Frontis",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "minotaur-legends": {
@@ -38429,7 +38425,7 @@
     ],
     "abilities": [
       "Desert Riders",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "mukaali-rider-sergeant": {
@@ -41143,8 +41139,7 @@
       "Deep Strike",
       "Lone Operative",
       "Stealth",
-      "Synapse",
-      "Shadow in the Warp"
+      "Synapse"
     ],
     "modelGroups": {
       "parasite-of-mortrex": {
@@ -41603,8 +41598,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -41751,7 +41746,7 @@
     "abilities": [
       "Targeting Coordinates",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "praetor-legends": {
@@ -42341,7 +42336,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -45177,7 +45172,7 @@
     "abilities": [
       "Ablative Plating",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "rogal-dorn-battle-tank": {
@@ -45670,7 +45665,7 @@
       "Called Shots",
       "Vox-net",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "rogal-dorn-commander": {
@@ -46142,7 +46137,7 @@
     ],
     "abilities": [
       "Auspex Surveyor",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "salamander-command-vehicle-legends": {
@@ -46324,8 +46319,8 @@
     ],
     "abilities": [
       "Outflank",
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise D3",
+      "Scouts 9\""
     ],
     "modelGroups": {
       "salamander-scout-vehicle-legends": {
@@ -46997,8 +46992,8 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise 1",
+      "Scouts 9\""
     ],
     "modelGroups": {
       "scout-sentinel": {
@@ -48141,7 +48136,7 @@
     ],
     "abilities": [
       "Powerlifter Charge",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "sentinel-powerlifter-legends": {
@@ -48448,7 +48443,7 @@
     "abilities": [
       "Damaged: 1-8 Wounds Remaining",
       "Titan-killer",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "shadowsword": {
@@ -48582,7 +48577,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -48661,7 +48656,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -48819,8 +48814,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 2",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "storm-chimera-legends": {
@@ -49259,7 +49254,7 @@
     "abilities": [
       "Close-range Devastation",
       "Damaged: 1-8 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "stormblade-legends": {
@@ -49690,8 +49685,8 @@
         ]
       },
       "Damaged: 1-8 Wounds Remaining",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 12",
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "stormlord": {
@@ -50075,7 +50070,7 @@
         ]
       },
       "Damaged: 1-8 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "stormsword": {
@@ -50268,7 +50263,8 @@
     ],
     "abilities": [
       "Tank Hunter",
-      "Damaged: 1-4 Wounds Remaining"
+      "Damaged: 1-4 Wounds Remaining",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "stygies-destroyer-tank-hunter-legends": {
@@ -50409,7 +50405,7 @@
     ],
     "abilities": [
       "Sentry Programming",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "tarantula-w-twin-heavy-bolter": {
@@ -50574,8 +50570,8 @@
     ],
     "abilities": [
       "Turbo-boost",
-      "Scouts",
-      "Deadly Demise"
+      "Scouts 9\"",
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "tauros-assault-vehicle-legends": {
@@ -50734,7 +50730,7 @@
     ],
     "abilities": [
       "Mobile Hunter-killer",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "tauros-venator-legends": {
@@ -50879,7 +50875,7 @@
     ],
     "abilities": [
       "Rapid Deployment",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "taurox": {
@@ -51072,7 +51068,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "taurox-prime": {
@@ -51236,7 +51232,7 @@
       "Underground Egress",
       "Manufactorum Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "tectonic-fragdrill-legends": {
@@ -51533,7 +51529,7 @@
     ],
     "abilities": [
       "Support Vehicle",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "trojan-support-vehicle-legends": {
@@ -52029,7 +52025,7 @@
     ],
     "abilities": [
       "Aerial Seeding",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Synapse"
     ],
@@ -52391,7 +52387,7 @@
     "abilities": [
       "Power Overload",
       "Damaged: 1-7 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6+2"
     ],
     "modelGroups": {
       "valdor-legends": {
@@ -52593,7 +52589,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -53935,7 +53931,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -54106,8 +54102,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -54220,8 +54216,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -54804,7 +54800,7 @@
       },
       "Invulnerable Save (4+)",
       "Will of the Hive Mind",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Shadow in the Warp",
       "Synapse"
@@ -55347,7 +55343,8 @@
     ],
     "abilities": [
       "Suppression Bombardment",
-      "Deadly Demise"
+      "Damaged: 1-4 Wounds Remaining",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wyvern": {

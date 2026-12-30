@@ -30,6 +30,7 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/wrapperNames.ts` | Wrapper group names per datasheet for `validate.ts`. Pure. |
 | `bsdata/modelEntries.ts` | Model entries, bounds & tiers (`collectModelEntries`, `collectSquadLayout`, `bindSquadTree`, `isValidSquadTotal`, `modelGroupBounds`, `computeSquadBounds`, `attachBranchGroupCaps`, `readCostModifiers`, `costAtTotal`, `compositionFor`, `buildPointTiers`). Pure. |
 | `bsdata/abilities.ts` | `collectAbilities`: a unit's own `abilities`. Pure. |
+| `bsdata/addedRules.ts` | Rule-name normalisation, link value overrides, added/removed/excluded rules (21.32). Pure; testable. |
 | `bsdata/hidden.ts` | Three-valued `hidden` visibility with no detachment chosen. Pure. |
 | `bsdata/weapons.ts` | `collectWeapons`: ranged, `C'tan Powers`, melee profiles; checks kept values, normalizes dice/keywords. Pure. |
 | `bsdata/weaponModifiers.ts` | Path-carrying modifier pass (`collectWeaponModifiers`); shared helper for `crucibleProfiles.ts`. Pure. |

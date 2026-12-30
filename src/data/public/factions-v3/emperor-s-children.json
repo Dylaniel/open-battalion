@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -264,8 +264,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -1468,7 +1468,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Thrill Seekers"
     ],
     "modelGroups": {
@@ -1630,9 +1630,9 @@
     ],
     "abilities": [
       "Assault Vehicle",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Thrill Seekers",
-      "Firing Deck"
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "chaos-rhino": {
@@ -1744,7 +1744,7 @@
     ],
     "abilities": [
       "Scuttling Horrors",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Thrill Seekers"
     ],
     "modelGroups": {
@@ -2634,7 +2634,7 @@
       "Lord of Excess",
       "Excessive Vigour (Aura)",
       "Ecstatic Death",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Thrill Seekers"
     ],
     "modelGroups": {
@@ -2872,7 +2872,7 @@
       "Invulnerable Save",
       "Daemonic Destruction",
       "Stimulated by Pain",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Thrill Seekers",
       "Deep Strike"
     ],
@@ -2952,6 +2952,7 @@
         ]
       },
       "Invulnerable Save",
+      "Pact of Excess",
       "Daemonic Icon",
       "Instrument of Chaos",
       "Deep Strike",
@@ -3912,7 +3913,7 @@
       "Revel in Desecration",
       "Damaged: 1-6 wounds remaining",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Thrill Seekers"
     ],
     "modelGroups": {
@@ -5292,6 +5293,7 @@
     "abilities": [
       "Invulnerable Save",
       "Soporific Musk",
+      "Pact of Excess",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -5460,8 +5462,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -6757,8 +6759,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -6891,7 +6893,7 @@
     "abilities": [
       "Invulnerable Save",
       "Daemonic Poisons",
-      "Daemon Prince of Slaanesh",
+      "Daemon Primarch of Slaanesh",
       "Damaged: 1-6 Wounds Remaining",
       "Supreme Commander",
       "Serpentine",
@@ -6900,7 +6902,7 @@
       "Enthralling Hypnosis (Aura)",
       "Thrill Seekers",
       "Deep Strike",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "fulgrim": {
@@ -7001,7 +7003,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -7105,7 +7107,7 @@
       "Airborne Predator",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Hover",
       "Thrill Seekers"
     ],
@@ -7635,7 +7637,7 @@
         ]
       },
       "Thrill Seekers",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "obsessionist": {
@@ -8037,9 +8039,10 @@
       "Invulnerable Save",
       "Daemon Lord of Slaanesh (Aura)",
       "Mesmerising Form",
+      "Pact of Excess",
       "Damaged: 1-6 wounds remaining",
       "Shining aegis",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -8874,7 +8877,7 @@
       "Invulnerable Save",
       "A Challenge Worthy of Skill",
       "Thrill Seekers",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Lone Operative"
     ],
     "modelGroups": {
@@ -8969,8 +8972,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -9086,7 +9089,7 @@
       "Glutton for Punishment",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Thrill Seekers"
     ],
     "modelGroups": {
@@ -9437,8 +9440,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -9686,7 +9689,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -10077,7 +10080,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -10224,10 +10227,11 @@
     "abilities": [
       "Unholy Speed",
       "Invulnerable Save",
+      "Pact of Excess",
       "Daemonic Icon",
       "Instrument of Chaos",
       "Deep Strike",
-      "Scouts"
+      "Scouts 9\""
     ],
     "modelGroups": {
       "seeker": {
@@ -10428,7 +10432,9 @@
       "Invulnerable Save",
       "No Prey Can Evade",
       "Monarch of the Hunt",
-      "Deadly Demise",
+      "Pact of Excess",
+      "Damaged: 1-7 Wounds Remaining",
+      "Deadly Demise D6",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -10500,7 +10506,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -10840,7 +10846,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -11497,7 +11503,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -11602,7 +11608,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -11695,8 +11701,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -11809,8 +11815,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -12170,7 +12176,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -12403,7 +12409,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -12693,7 +12699,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {

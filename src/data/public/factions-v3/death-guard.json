@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -264,8 +264,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -380,9 +380,10 @@
     "abilities": [
       "Invulnerable Save",
       "Grotesque Regeneration",
+      "Pact of Decay",
       "Deep Strike",
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise 1",
+      "Scouts 6\""
     ],
     "modelGroups": {
       "beast-of-nurgle": {
@@ -633,7 +634,7 @@
       "Extraction of Fresh Disease",
       "Foul Infusion",
       "Leader",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -1445,7 +1446,7 @@
         ]
       },
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -1669,7 +1670,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -2461,7 +2462,7 @@
         ]
       },
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -2692,7 +2693,7 @@
         ]
       },
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -2880,9 +2881,9 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)",
-      "Firing Deck"
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "chaos-rhino": {
@@ -3013,10 +3014,10 @@
     ],
     "abilities": [
       "Lethal Ichor",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Nurgle's Gift (Aura)",
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise 1",
+      "Scouts 6\""
     ],
     "modelGroups": {
       "chaos-spawn": {
@@ -3155,7 +3156,7 @@
       "Damaged: 1-10 wounds remaining",
       "Aerial Assault",
       "Thunderhawk cluster bombs",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Hover",
       "Nurgle's Gift (Aura)"
     ],
@@ -3474,7 +3475,7 @@
       "Invulnerable Save",
       "Fevered Strategist",
       "Miasma of Pestilence (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -3718,7 +3719,7 @@
       "Horrifying Visage",
       "Invulnerable Save",
       "Enfeebling Miasma (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)",
       "Deep Strike"
     ],
@@ -4906,7 +4907,7 @@
       "Invulnerable Save",
       "Leader",
       "Chaos Lord",
-      "Dessication Conduit (Aura)",
+      "Desiccation Conduit (Aura)",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -5388,7 +5389,7 @@
       "Invulnerable Save",
       "Leader",
       "Chaos Lord",
-      "Dessication Conduit (Aura)",
+      "Desiccation Conduit (Aura)",
       "Nurgle's Gift (Aura)",
       "Deep Strike"
     ],
@@ -5665,7 +5666,7 @@
     ],
     "abilities": [
       "Nurgle's Gift (Aura)",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "cultist-champion": {
@@ -6871,7 +6872,7 @@
       },
       "Damaged: 1-6 wounds remaining",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -7273,7 +7274,8 @@
       "Deredeo Strike",
       "Invunerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise"
+      "Deadly Demise D3",
+      "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
       "deredeo-dreadnought-legends": {
@@ -7587,7 +7589,7 @@
     "abilities": [
       "Titan-killer",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -7974,7 +7976,7 @@
     "abilities": [
       "Rolling Fortress",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -8280,7 +8282,7 @@
     "abilities": [
       "Strafing Run",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Nurgle's Gift (Aura)"
     ],
@@ -8487,8 +8489,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -8662,7 +8664,7 @@
     "abilities": [
       "Hovering Death",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -8784,7 +8786,7 @@
     "abilities": [
       "Explosive Blight",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -8902,8 +8904,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -9251,7 +9253,7 @@
     "abilities": [
       "Fearsome (Aura)",
       "Nurgle's Gift (Aura)",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "gellerpox-mutant": {
@@ -9587,9 +9589,10 @@
       "Daemon Lord of Nurgle (Aura)",
       "Nurgle’s Rot (Psychic)",
       "Damaged: 1-7 wounds remaining",
-      "Deadly Demise",
+      "Pact of Decay",
+      "Deadly Demise D6",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "great-unclean-one": {
@@ -9756,7 +9759,7 @@
       "Invulnerable Save",
       "Hovering Death",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -9858,7 +9861,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -10100,7 +10103,7 @@
       "Diseased Malice",
       "Froth-spattered Frenzy",
       "Nurgle's Gift (Aura)",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "helbrute": {
@@ -10545,7 +10548,7 @@
       "Invulnerable Save",
       "Bomb Rack",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -10680,7 +10683,7 @@
     "abilities": [
       "Invulnerable Save",
       "Interceptor",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -11662,7 +11665,7 @@
     "abilities": [
       "Line-breaker",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -12080,7 +12083,7 @@
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -12371,7 +12374,7 @@
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Explorator Augury Web",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -12669,7 +12672,7 @@
       "Invulnerable Save",
       "Duty Eternal",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -13573,8 +13576,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -14005,7 +14008,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Inviolable Transport",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -14202,7 +14205,7 @@
       "Diseased Cover",
       "Deployment",
       "Fortification",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -14337,9 +14340,10 @@
           "Shooting"
         ]
       },
+      "SUPREME COMMANDER",
       "Nurgle's Gift (Aura)",
-      "Deadly Demise",
-      "Feel No Pain",
+      "Deadly Demise D6",
+      "Feel No Pain 5+",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -14414,7 +14418,7 @@
     ],
     "abilities": [
       "Mischief Makers (Aura)",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -14546,7 +14550,7 @@
         ]
       },
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -14880,6 +14884,7 @@
     "abilities": [
       "Invulnerable Save",
       "Mischief Makers (Aura)",
+      "Pact of Decay",
       "Deep Strike",
       "Infiltrators"
     ],
@@ -14988,6 +14993,7 @@
     "abilities": [
       "Invulnerable Save",
       "Death’s Heads",
+      "Pact of Decay",
       "Daemonic Icon",
       "Instrument of Chaos",
       "Deep Strike"
@@ -18903,6 +18909,7 @@
     "abilities": [
       "Invulnerable Save",
       "Infected Outbreak",
+      "Pact of Decay",
       "Daemonic Icon",
       "Instrument of Chaos",
       "Deep Strike"
@@ -19111,7 +19118,7 @@
       },
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -19270,8 +19277,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -19342,7 +19349,7 @@
     ],
     "abilities": [
       "Curse of the Walking Pox",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Nurgle's Gift (Aura)",
       "Infiltrators"
     ],
@@ -19597,7 +19604,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -20212,7 +20219,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -20592,7 +20599,7 @@
     "abilities": [
       "Even In Death I Serve",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -20896,9 +20903,10 @@
       },
       "Deluge of Nurgle (Aura)",
       "Damaged: 1-7 wounds remaining",
-      "Deadly Demise",
+      "Pact of Decay",
+      "Deadly Demise D6",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "rotigus": {
@@ -21037,7 +21045,7 @@
     "abilities": [
       "Armoured Spearhead",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -21235,7 +21243,7 @@
     "abilities": [
       "Rotating Death",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -21433,7 +21441,7 @@
     "abilities": [
       "Ferocious Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -21559,7 +21567,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -21668,8 +21676,9 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Aerial Assault",
-      "Deadly Demise",
-      "Nurgle's Gift (Aura)"
+      "Deadly Demise 2D6",
+      "Nurgle's Gift (Aura)",
+      "Hover"
     ],
     "modelGroups": {
       "sokar-pattern-stormbird-legends": {
@@ -22347,7 +22356,7 @@
     "abilities": [
       "Damaged: 1-6 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -22549,7 +22558,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -22720,7 +22729,7 @@
     "abilities": [
       "Armoured Resilience",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Nurgle's Gift (Aura)"
     ],
@@ -23042,7 +23051,7 @@
     "abilities": [
       "Malicious Calculations",
       {
-        "name": "Seven-fold Chant",
+        "name": "Sevenfold Chant",
         "phase": [
           "Command"
         ]
@@ -23178,8 +23187,9 @@
     "abilities": [
       "Termite Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
-      "Deep Strike"
+      "Deadly Demise D3",
+      "Deep Strike",
+      "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
       "terrax-pattern-termite-legends": {
@@ -27141,7 +27151,7 @@
     "abilities": [
       "Sunderer of Fortresses",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -27416,7 +27426,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -27521,7 +27531,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -27614,8 +27624,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -27728,8 +27738,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -28089,7 +28099,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -28322,7 +28332,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -28612,7 +28622,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -28827,7 +28837,7 @@
         ]
       },
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
@@ -28958,7 +28968,7 @@
     "abilities": [
       "Interceptor",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
