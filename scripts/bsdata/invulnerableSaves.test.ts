@@ -259,6 +259,8 @@ describe('what stops the run', () => {
     'This model has a 5+ invulnerable save against big attacks.',
     'This model has a 7+ invulnerable save.',
     'Improves by one.',
+    'While angry this model has a 5+ invulnerable save.',
+    'Once per battle the bearer has a 5+ invulnerable save.',
   ])('a text in no known form: "%s"', (description) => {
     stopped(unitOf(squad(), [save(description)]), /no known form/);
   });

@@ -74,6 +74,8 @@ const ITEM_ROLL = form(`an? [a-z' -]+? has an ${SAVE} of ${ROLL}\\. you cannot r
 
 const THIS_MODEL = /^(this model|the bearer)$/i;
 const THIS_UNIT = /^(this unit|models? in this units?)$/i;
+/** Words no model's name holds: a subject with one says when or to whom, which no form reads. */
+const NOT_A_NAME = /\b(this|that|while|if|when|until|once|each|bearer|models?|units?)\b/i;
 
 /** BSData marks and line breaks don't change what a text says. */
 const clean = (text: string): string =>
@@ -98,9 +100,10 @@ const nameSubject = (name: string): string | undefined => {
 };
 
 /** The entry whose text is about `subject`: the whole unit, this model, or a model it names. */
-const about = (subject: string, saves: Save[]): SaveEntry => {
+const about = (subject: string, saves: Save[]): SaveEntry | undefined => {
   if (THIS_UNIT.test(subject)) return { saves, wholeUnit: true };
   if (THIS_MODEL.test(subject)) return { saves, wholeUnit: false };
+  if (NOT_A_NAME.test(subject)) return undefined;
   return { saves, only: subject.replace(/^(an?|the) /i, ''), wholeUnit: false };
 };
 
