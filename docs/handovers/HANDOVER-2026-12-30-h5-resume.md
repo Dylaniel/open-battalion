@@ -36,7 +36,7 @@ Usage is short, so the parallel work was stopped at 00:18. **After the reset at 
 - Next: fix loop 1 of 2 with one fresh implementer on top of `a4dd84f` (failure list, that result, any review finding), then a fresh review and a fresh browser re-test with the four artifacts, merge, 21.90 doc sync (drafted and checked: `node P/2190-docs/edits.mjs <checkout>`; read it again if D1 changes how the leaving model is chosen), archive 21.93 and 21.90.
 
 ## 21.95 Leftovers
-Can start at once, in `openforge-wt2` and `warhammerEditionData-wt10`: branch `task-21.95-batch-18-leftovers`, `P/h5-2195-impl-brief.md` (the six items, seven small pieces of unused code, and deleting `docs/21.60-scripts/` in the data repo). Review, short browser QA, merge, archive.
+**Built and pushed (app `0fa84ac`, data `079136b`), review APPROVE.** Left, after 21.93 merges: merge `main` in, drop the no-op `.abilities` at `scripts/bsdata/abilities.test.ts:597`, apply `P/2195-impl/after-2193.patch` (`git apply -3`), browser QA (its list is in the author's report: army and unit screen bars at 390 and 320 px, an edit after a refusal, the Dreadnought, an army named "Test."), then merge both repos **together** (a data test follows an app removal). After the merge the print check accepts 1970. In: `openforge-wt2` and `warhammerEditionData-wt10`: branch `task-21.95-batch-18-leftovers`, `P/h5-2195-impl-brief.md` (the six items, seven small pieces of unused code, and deleting `docs/21.60-scripts/` in the data repo). Review, short browser QA, merge, archive.
 
 ## End of the batch
 The unused-code scan and the walkthrough are prepared (`P/scan-b18/`). Four questions are with the owner, not answered yet; my recommendation in brackets:
