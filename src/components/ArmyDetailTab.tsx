@@ -29,6 +29,8 @@ interface ArmyDetailTabProps {
   army: Army;
   /** Changes only when a refused save reverted the stored list, clearing local notices. */
   revertToken: number;
+  /** Changes only when another tab replaced the stored list. */
+  replaceToken: number;
   onBack: () => void;
   // Functional updater rather than a plain Army: the caller (OpenForgeTab)
   // resolves this against the latest committed armies state, not a
@@ -48,6 +50,7 @@ interface ArmyDetailTabProps {
 export default function ArmyDetailTab({
   army,
   revertToken,
+  replaceToken,
   onBack,
   onArmyUpdate,
   isEditing,
@@ -193,6 +196,7 @@ export default function ArmyDetailTab({
         unit={selectedUnit}
         army={army}
         otherArmyItemCounts={otherArmyItemCounts}
+        listVersion={`${revertToken}:${replaceToken}`}
         refusal={<CeilingAlert message={ceilingError} />}
         onBack={() => {
           setCeilingError(null);

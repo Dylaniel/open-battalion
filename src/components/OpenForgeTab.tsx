@@ -107,6 +107,7 @@ export default function OpenForgeTab({
       <ArmyDetailTab
         army={viewingArmy}
         revertToken={revertToken}
+        replaceToken={replaceToken}
         onBack={() => {
           setEditingArmyId(null);
           setViewingArmyId(null);

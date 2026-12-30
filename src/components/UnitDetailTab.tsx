@@ -1,5 +1,6 @@
-import React, { useMemo, useState, type ReactNode } from 'react';
+import React, { useMemo, type ReactNode } from 'react';
 import { Army, Unit } from '../types/army';
+import { useRemovedPicks } from '../hooks/useRemovedPicks';
 import { shownAbilities } from '../utils/chapterRule';
 import { calculateUnitPoints, getSafeUnitPoints } from '../utils/unitUtils';
 import { getTypeLabels } from '../utils/typeLabels';
@@ -16,7 +17,7 @@ import {
   nextRemovedPicks,
   NOTHING_REMOVED,
 } from '../utils/unitTypeWargear';
-import type { OnPicksRemoved, RemovedPicks } from '../utils/unitTypeWargear';
+import type { OnPicksRemoved } from '../utils/unitTypeWargear';
 import { describePickChanges, resolveUnit } from '../utils/resolveUnit';
 import type { WargearAction } from '../utils/wargearSelection';
 import ActionButton from './ActionButton';
@@ -38,6 +39,8 @@ interface UnitDetailTabProps {
   onUpdate: (update: (prevUnit: Unit) => Unit) => boolean;
   /** Item counts carried by all other units in the army (for [Crucible] `armyMax` checks). */
   otherArmyItemCounts?: ReadonlyMap<string, number>;
+  /** Changes when the stored list was put back or replaced (`useRemovedPicks`). */
+  listVersion: string;
   /** A refusal's `CeilingAlert`: drawn after the top bar, so it sticks under it and never covers it. */
   refusal: ReactNode;
 }
@@ -48,6 +51,7 @@ export default function UnitDetailTab({
   onBack,
   onUpdate,
   otherArmyItemCounts,
+  listVersion,
   refusal,
 }: UnitDetailTabProps) {
   const typeViews = useMemo(() => getUnitTypeView(unit), [unit]);
@@ -57,8 +61,7 @@ export default function UnitDetailTab({
   const typeReasons = useMemo(() => getHeaderReasons(unit, typeViews), [unit, typeViews]);
   const pickChanges = useMemo(() => describePickChanges(unit), [unit]);
   const drawn = useMemo(() => resolveUnit(unit), [unit]);
-  // What the last click that took something away took, for the banner.
-  const [removed, setRemoved] = useState<RemovedPicks>(NOTHING_REMOVED);
+  const [removed, setRemoved] = useRemovedPicks(listVersion);
 
   if (unit.missingDatasheet === true) {
     return <MissingDatasheetView name={unit.name} onBack={onBack} />;
