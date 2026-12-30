@@ -17,7 +17,7 @@ export default function ArmyNotice({ message, onDismiss }: ArmyNoticeProps) {
       className={
         message === null
           ? 'sr-only'
-          : 'sticky top-14 z-50 mx-4 mb-3 flex items-start justify-between gap-2 rounded-card border border-of-border-strong bg-of-inset px-3 py-2 text-sm text-of-ink shadow-card dark:border-of-border-strong-dark dark:bg-of-inset-dark dark:text-of-ink-dark dark:shadow-card-dark'
+          : 'sticky top-of-topbar z-50 mx-4 mb-3 flex items-start justify-between gap-2 rounded-card border border-of-border-strong bg-of-inset px-3 py-2 text-sm text-of-ink shadow-card dark:border-of-border-strong-dark dark:bg-of-inset-dark dark:text-of-ink-dark dark:shadow-card-dark'
       }
     >
       {message !== null && (

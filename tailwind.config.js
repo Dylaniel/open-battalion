@@ -1,3 +1,8 @@
+// The height of the sticky bar at the top of the army and unit screens, and where alerts stick under
+// it. In rem like its parts: `py-2.5`, a small ActionButton (`text-xs` line, `py-1.5`, 1px borders)
+// and the bar's 1px bottom border. 51px at the default text size.
+const TOP_BAR_HEIGHT = 'calc(3rem + 3px)';
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // Required for ThemeContext's class-based dark/light toggling on <html>.
@@ -10,6 +15,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      spacing: { 'of-topbar': TOP_BAR_HEIGHT },
+      // What a row or button scrolled or focused into view keeps clear: the bar and a little more.
+      scrollMargin: { 'of-under-topbar': `calc(${TOP_BAR_HEIGHT} + 0.5rem)` },
       colors: {
         of: {
           canvas: '#e4e4e7',
