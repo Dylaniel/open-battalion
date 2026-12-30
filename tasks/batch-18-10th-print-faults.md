@@ -86,13 +86,7 @@ Done 2026-12-29 (21.81 to 21.83, in the archive); this section's list at commit 
 
 ## 21.40 Missing units: Titans and Unaligned Forces
 
-- [ ] **21.40 Missing units: Titans and Unaligned Forces** *(Standard tier: parser; review + data QA)*. Done when: The four Titans and the Legends fortifications and creatures are in the factions that may take them. Design, split into 21.41 and 21.42: [`taskImplDesign/21.40-missing-units.md`](taskImplDesign/21.40-missing-units.md).
-
-- **The audit's list is A-13:** what print has and no file of ours holds.
-- **Titans and Unaligned Forces are in no 10th file** *(2026-12-22)*: four Titan names from `Library - Titans`, and 23 entries of `Unaligned Forces` (mostly Legends fortifications). Many factions import both. 18.00 left them out: it gave Chaos Daemons and both Knights factions their own units only.
-
-**From the print check** *(21.70, 2026-12-23; there before; placed here by the owner 2026-12-24)*. The title in bold is in the note of the check's entries, which hold every unit and value:
-- **Unsettled: a unit offered to a faction print does not give it to**: Sorcerer on Disc of Tzeentch [Legends], in Thousand Sons. Low priority.
+Done 2026-12-29 (21.41 and 21.42, in the archive); this section's list at commit `6aade1b`. Print check `21.40`: 0 left (7 unfixable differences accepted with checked reasons).
 
 ## 21.50 10th edition enhancements
 
