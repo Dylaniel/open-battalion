@@ -11,6 +11,7 @@ import { abilityParts } from './abilityDisplay';
 import { getArmyUnits } from './armyDefinitions';
 import { shownAbilities } from './chapterRule';
 import { invulnerableSaveRuleNames } from './invulnerableSave';
+import { drawItemEffects, itemSaveRuleNames } from './itemEffects';
 import { getReferenceGuide } from './referenceData';
 import { resolveUnit } from './resolveUnit';
 import { isGamePhase, readPhases } from './rulePhases';
@@ -71,9 +72,13 @@ const unitRules = (stored: Unit, keys: readonly string[], army: Army): BattleMod
   if (stored.missingDatasheet) return [];
   // A [Crucible] character's abilities and weapons are the ones its picks give it.
   const unit = resolveUnit(stored);
-  // Battle Mode draws no statline: a 10th unit's save is listed here, in place of its datasheet line.
+  // Battle Mode draws no statline: a 10th unit's save is listed here, in place of its datasheet
+  // line, and so is a save only some of its models' items give.
+  const items = drawItemEffects(unit);
   const saves: BattleModeRule[] = (
-    army.edition === '10th' ? invulnerableSaveRuleNames(unit) : []
+    army.edition === '10th'
+      ? [...invulnerableSaveRuleNames(items.unit), ...itemSaveRuleNames(items)]
+      : []
   ).map((ruleName) => ({ unitName: unit.name, ruleName, source: 'Ability', phases: [] }));
   const abilities: BattleModeRule[] = shownAbilities(unit, army).map((ability) => {
     const { name, description } = abilityParts(ability);

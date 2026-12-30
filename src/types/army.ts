@@ -1,3 +1,5 @@
+import type { ItemEffect } from './itemEffect';
+
 export type GamePhase = 'Command' | 'Movement' | 'Shooting' | 'Charge' | 'Fight';
 
 export interface DetachmentBonus {
@@ -290,6 +292,7 @@ export interface ModelGroup {
   /** Display name of the model type, the same for every member ("Sternguard Veteran"). See `typeId`. */
   typeName?: string;
   weaponStep?: WeaponStep; // [Crucible] only: the price of weapons beyond the free ones
+  itemEffects?: ItemEffect[]; // What items this group can hold change on the statline
 }
 
 /**
@@ -366,6 +369,7 @@ interface Unit {
    */
   unitWargearGroups?: WargearChoiceGroup[];
   unitWargearOptions?: WargearOption[];
+  itemEffects?: ItemEffect[]; // Of unit-level gear: `unitWargearOptions` ids, whole unit
   /**
    * Army units only (task 21.22): unit-level wargear/keyword picks beyond defaults, optionId ->
    * whole count >= 1. Omitted when empty; zero counts are not kept.

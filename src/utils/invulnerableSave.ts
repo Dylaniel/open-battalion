@@ -18,11 +18,19 @@ const SAVE_ABILITY = /^invul?nerable save\b/i;
 
 const NONE = '—';
 
+/** A save limited to one kind of attack, in words. */
+export const againstPhrase = (against: 'ranged' | 'melee'): string =>
+  `against ${against} attacks only`;
+
+/** A rule name for a save, with what is said about it in brackets (Battle Mode). */
+export const saveRuleName = (roll: string, note: string): string =>
+  `Invulnerable Save ${roll}${note.length > 0 ? ` (${note})` : ''}`;
+
 /** When a save holds or is better, one phrase for each thing the fields say. */
 const restrictions = (stats: UnitStats): string[] => {
   const out: string[] = [];
   if (stats.invulnerableSaveAgainst !== undefined) {
-    out.push(`against ${stats.invulnerableSaveAgainst} attacks only`);
+    out.push(againstPhrase(stats.invulnerableSaveAgainst));
   }
   if (stats.invulnerableSaveBetter !== undefined) {
     out.push(
@@ -115,8 +123,7 @@ export const invulnerableSaveRuleNames = (unit: Unit): string[] => {
   const { saves, differ } = bySave([...modelStatlines(unit), ...extraStatlines(unit)]);
   return saves.map(({ stats, labels }) => {
     const notes = [restrictions(stats).join(', '), differ ? labels.join(', ') : ''].filter(Boolean);
-    const note = notes.length > 0 ? ` (${notes.join('; ')})` : '';
-    return `Invulnerable Save ${rollOf(stats)}${note}`;
+    return saveRuleName(rollOf(stats), notes.join('; '));
   });
 };
 

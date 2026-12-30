@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { Army, DetachmentBonus, GamePhase, Unit } from '../types/army';
 import { getBattleModeRules, type BattleModeRule } from './battleModeRules';
 import { HERO, heroWith } from './testCrucibleUnit';
+import { itemGroup, itemUnit } from './testItemUnit';
 
 // Every name and text here is invented.
 const unit = (name: string, extra: Partial<Unit> = {}): Unit => ({
@@ -291,5 +292,34 @@ describe('getBattleModeRules and the chapter rule', () => {
   it('lists one for an allied unit too', () => {
     const allied = army([], { alliedUnits: [marine] });
     expect(names(getBattleModeRules(allied, 'All').forPhase)).toEqual(['Oath of Moment']);
+  });
+});
+
+describe('saves that items give', () => {
+  const guard = (bearers: number): Unit => ({
+    ...itemUnit([
+      itemGroup('troop', [3, 3], [{ id: 'arm', options: ['shield'] }], {
+        itemEffects: [
+          { name: 'Ward', set: { invulnerableSave: '5+' }, optionIds: ['shield'] },
+          { name: 'Plate', set: { wounds: 9 }, optionIds: ['shield'] },
+        ],
+      }),
+    ]),
+    wargear: { troop: { shield: bearers } },
+  });
+  const cards = (unit: Unit, extra: Partial<Army> = {}): string[] =>
+    names(getBattleModeRules(army([unit], extra), 'Fight').noPhase);
+
+  it('lists the save all hold as the statline has it, and nothing for other numbers', () => {
+    expect(cards(guard(3))).toEqual(['Invulnerable Save 5+']);
+  });
+
+  it('names the item and its number where only some hold it', () => {
+    expect(cards(guard(2))).toEqual(['Invulnerable Save 5+ (Ward ×2)']);
+  });
+
+  it('gives no card for an item nobody holds, or for an 11th edition army', () => {
+    expect(cards(guard(0))).toEqual([]);
+    expect(cards(guard(3), { edition: '11th' })).toEqual([]);
   });
 });
