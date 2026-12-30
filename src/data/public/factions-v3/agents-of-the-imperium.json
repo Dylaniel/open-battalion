@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -1028,8 +1028,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -1316,7 +1316,7 @@
       "Transport",
       "Auspex Array",
       "Infernum Halo-launcher",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Stealth",
       "Assigned Agents"
@@ -1616,7 +1616,9 @@
       "Malefic Warding",
       "Invulnerable Save",
       "Bound Daemon",
-      "Inquisitorial Retinue"
+      "Inquisitorial Retinue",
+      "Assigned Agents",
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "daemonhost": {
@@ -4636,7 +4638,8 @@
       "Invulnerable Save",
       "Attached Unit",
       "Storm shield",
-      "Deep Strike"
+      "Deep Strike",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "deathwatch-terminator-sergeant": {
@@ -6628,8 +6631,8 @@
       "Shadow Assignment",
       "Assigned Agents",
       "Lone Operative",
-      "Deadly Demise",
-      "Scouts"
+      "Deadly Demise D3",
+      "Scouts 9\""
     ],
     "modelGroups": {
       "eversor-assassin": {
@@ -7263,8 +7266,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -7580,7 +7583,8 @@
       "Fortis Doctrines",
       "Attached Unit",
       "Transport",
-      "Kill Team"
+      "Kill Team",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "kill-team-intercessor": {
@@ -8079,8 +8083,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -8471,7 +8475,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -8712,7 +8716,8 @@
       "Breaching Team",
       "Gheistskull",
       "CAT Unit",
-      "Endurant shield"
+      "Endurant shield",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "navis-sergeant-at-arms": {
@@ -9063,8 +9068,8 @@
         ]
       },
       "Assigned Agents",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D3",
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "imperial-rhino": {
@@ -9335,7 +9340,9 @@
       "Indomitor Doctrines",
       "Attached Unit",
       "Transport",
-      "Jump pack"
+      "Jump pack",
+      "Assigned Agents",
+      "Kill Team"
     ],
     "modelGroups": {
       "kill-team-heavy-intercessor": {
@@ -10298,7 +10305,7 @@
       },
       "Authority of the Inquisition",
       "Assigned Agents",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "inquisitor-eisenhorn-legends": {
@@ -10910,7 +10917,7 @@
       "Unsubtle Crusader",
       "Throne of Judgement (Aura)",
       "Assigned Agents",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "inquisitor-karamazov-legends": {
@@ -11027,7 +11034,7 @@
       "Tox‑cycler",
       "Invulnerable Save (4+)",
       "Lone Operative",
-      "Scouts",
+      "Scouts 6\"",
       "Assigned Agents"
     ],
     "modelGroups": {
@@ -11135,7 +11142,7 @@
       "Invulnerable Save",
       "Vox-skull",
       "Assigned Agents",
-      "Feel No Pain"
+      "Feel No Pain 4+"
     ],
     "modelGroups": {
       "inquisitor-ostromandeus": {
@@ -11364,7 +11371,8 @@
     "abilities": [
       "Loyal Henchmen",
       "Inquisitorial Henchmen",
-      "Tome-skull"
+      "Tome-skull",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "agent": {
@@ -11877,8 +11885,8 @@
     ],
     "abilities": [
       "Rapid Deployment",
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise D3",
+      "Firing Deck 2",
       "Assigned Agents"
     ],
     "modelGroups": {
@@ -12267,7 +12275,8 @@
       "Leader",
       "Invulnerable Save",
       "Inquisitorial Agent",
-      "A Weaponsmith, Not a Warlord"
+      "A Weaponsmith, Not a Warlord",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "jokaero-weaponsmith-legends": {
@@ -12506,7 +12515,9 @@
       "Jump Pack",
       "Psychic Hood",
       "Invulnerable Save",
-      "Deep Strike"
+      "Deep Strike",
+      "Assigned Agents",
+      "Kill Team"
     ],
     "modelGroups": {
       "chaplain-cassius": {
@@ -12876,8 +12887,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -14703,7 +14714,8 @@
       },
       "Holy Hatred",
       "Leader",
-      "Invulnerable Save"
+      "Invulnerable Save",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "ministorum-priest": {
@@ -15088,8 +15100,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -15337,7 +15349,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -15921,11 +15933,12 @@
     "abilities": [
       "Proteus Doctrines",
       "Attached Unit",
-      "Invulnerable Save",
+      "Invulnerable Save (4+*)",
       "Storm shield",
       "Jump Pack",
       "Astartes shield",
-      "Kill Team"
+      "Kill Team",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "kill-team-biker": {
@@ -16747,7 +16760,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -17051,7 +17064,8 @@
         "phase": [
           "Command"
         ]
-      }
+      },
+      "Assigned Agents"
     ],
     "modelGroups": {
       "rogue-trader": {
@@ -17339,7 +17353,7 @@
         ]
       },
       "Simulacrum Imperialis",
-      "Scouts",
+      "Scouts 6\"",
       "Assigned Agents"
     ],
     "modelGroups": {
@@ -17785,7 +17799,8 @@
       "Transport",
       "Purge and Cleanse",
       "Invulnerable Save",
-      "Deadly Demise"
+      "Deadly Demise D3",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "sisters-of-battle-immolator": {
@@ -18148,7 +18163,8 @@
       "Defenders of the Faith",
       "Incensor Cherub",
       "Invulnerable Save",
-      "Simulacrum Imperialis"
+      "Simulacrum Imperialis",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "sister-superior": {
@@ -18595,7 +18611,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -18807,9 +18823,10 @@
       "Helix Gauntlet",
       "Infiltrator Comms Array",
       "Jump pack",
-      "Scouts",
+      "Scouts 6\"",
       "Infiltrators",
-      "Kill Team"
+      "Kill Team",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "kill-team-infiltrator": {
@@ -19129,7 +19146,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -19583,7 +19600,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -19767,7 +19784,8 @@
     ],
     "abilities": [
       "Turbo-boost",
-      "Astartes Shield"
+      "Astartes Shield",
+      "Assigned Agents"
     ],
     "modelGroups": {
       "veteran-biker-sergeant": {
@@ -20357,7 +20375,7 @@
     "abilities": [
       "Invulnerable Save",
       "Shieldbreaker",
-      "Dead-shot",
+      "Deadshot",
       "Shadow Assignment",
       "Assigned Agents",
       "Lone Operative",
@@ -20425,7 +20443,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -20558,7 +20576,7 @@
     ],
     "abilities": [
       "Masters of Close Confines",
-      "Navy Bodyguards",
+      "Navy Bodyguard",
       "Assigned Agents"
     ],
     "modelGroups": {
@@ -20743,8 +20761,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -20857,8 +20875,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -21218,7 +21236,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -21451,7 +21469,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -21741,7 +21759,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -21926,7 +21944,7 @@
       "Tactical Instinct",
       "Unstoppable Champion",
       "Leader",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Assigned Agents"
     ],
     "modelGroups": {

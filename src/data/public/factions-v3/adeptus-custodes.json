@@ -194,6 +194,7 @@
     "abilities": [
       "Implacable Vanguard",
       "Turbo Boost",
+      "JETBIKE OUTRIDERS",
       "Invulnerable Save",
       "Martial Ka'tah"
     ],
@@ -334,8 +335,8 @@
       "Leader",
       "Daughter of the Abyss",
       "Invulnerable Save",
-      "Scouts",
-      "Feel No Pain"
+      "Scouts 6\"",
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "aleya": {
@@ -624,7 +625,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -726,9 +727,9 @@
           "Command"
         ]
       },
-      "Daughter of the Abyss",
-      "Deadly Demise",
-      "Firing Deck"
+      "Daughters of the Abyss",
+      "Deadly Demise D3",
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "anathema-psykana-rhino": {
@@ -870,6 +871,7 @@
     "abilities": [
       "Heavy Assault Infantry",
       "From Golden Light",
+      "LIONS OF THE EMPEROR",
       "Invulnerable Save",
       "Deep Strike",
       "Martial Ka'tah"
@@ -1111,12 +1113,12 @@
       }
     ],
     "abilities": [
-      "Infernus Firebomb",
+      "Infernus Firebombs",
       "Damaged: 1-7 wounds remaining",
       "Invulnerable Save",
       "Martial Ka'tah",
       "Hover",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "ares-gunship": {
@@ -1232,8 +1234,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -1619,7 +1621,7 @@
       "Damaged: 1-5 wounds remaining",
       "Invulnerable Save",
       "Martial Ka'tah",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "caladius-grav-tank": {
@@ -1903,7 +1905,7 @@
       "Dread Foe",
       "Invulnerable Save",
       "Martial Ka'tah",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "contemptor-achillus-dreadnought": {
@@ -2147,7 +2149,7 @@
       "Galatus Shield",
       "Invulnerable Save",
       "Martial Ka'tah",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "contemptor-galatus-dreadnought": {
@@ -2252,7 +2254,7 @@
       "Damaged: 1-5 wounds remaining",
       "Invulnerable Save",
       "Martial Ka'tah",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "coronus-grav-carrier": {
@@ -2557,6 +2559,7 @@
           "Shooting"
         ]
       },
+      "CUSTODIAN GUARD",
       "Invulnerable Save",
       "Deep Strike",
       "Martial Ka'tah"
@@ -2923,8 +2926,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -3113,8 +3116,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -3231,7 +3234,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -4536,7 +4539,7 @@
       "Corner the Quarry",
       "Daughter of the Abyss",
       "Invulnerable Save",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "knight-centura": {
@@ -4673,8 +4676,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -5072,7 +5075,7 @@
       "Assault Dropship",
       "Invulnerable Save",
       "Martial Ka'tah",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover"
     ],
     "modelGroups": {
@@ -5173,7 +5176,8 @@
         ]
       },
       "Invulnerable Save",
-      "Deadly Demise"
+      "Deadly Demise D3",
+      "Martial Ka'tah"
     ],
     "modelGroups": {
       "pallas-grav-attack": {
@@ -5264,8 +5268,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -5513,7 +5517,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -5818,7 +5822,7 @@
     ],
     "abilities": [
       "Purity of Execution",
-      "Daughter of the Abyss"
+      "Daughters of the Abyss"
     ],
     "modelGroups": {
       "prosecutor-sister-superior": {
@@ -6036,7 +6040,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -6185,6 +6189,7 @@
         ]
       },
       "Saturation Volleys",
+      "CUSTODIAN GUARD",
       "Invulnerable Save",
       "Deep Strike",
       "Martial Ka'tah"
@@ -6794,7 +6799,7 @@
     ],
     "abilities": [
       "Leader",
-      "Auramite and Adamantite",
+      "Auramite and Adamantine",
       "Invulnerable Save",
       "Strategic Mastery",
       "Deep Strike",
@@ -7161,7 +7166,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -7240,7 +7245,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -7502,7 +7507,7 @@
       "Devoted to Destruction",
       "Invulnerable Save",
       "Martial Ka'tah",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "telemon-heavy-dreadnought": {
@@ -7716,7 +7721,7 @@
       }
     ],
     "abilities": [
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Leader",
       "Captain-General",
       {
@@ -7725,6 +7730,7 @@
           "Fight"
         ]
       },
+      "SUPREME COMMANDER",
       "Invulnerable Save",
       "Martial Ka'tah",
       "Deep Strike"
@@ -7814,7 +7820,7 @@
       "Golden Laurels",
       "Hero of Lion's Gate",
       "Invulnerable Save",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Martial Ka'tah",
       "Deep Strike"
     ],
@@ -8198,7 +8204,7 @@
       "Unyielding Ancient",
       "Invulnerable Save",
       "Martial Ka'tah",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "venerable-contemptor-dreadnought": {
@@ -8360,7 +8366,7 @@
       "Assault Ramp",
       "Damaged: 1-5 Wounds remaining",
       "Martial Ka'tah",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "venerable-land-raider": {
@@ -8498,7 +8504,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -8752,7 +8758,7 @@
     ],
     "abilities": [
       "Deft Parry",
-      "Daughter of the Abyss"
+      "Daughters of the Abyss"
     ],
     "modelGroups": {
       "vigilator-sister-superior": {
@@ -8857,7 +8863,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -8950,8 +8956,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -9064,8 +9070,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -9425,7 +9431,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -9658,7 +9664,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -9948,7 +9954,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -10133,8 +10139,8 @@
           "Shooting"
         ]
       },
-      "Daughter of the Abyss",
-      "Scouts"
+      "Daughters of the Abyss",
+      "Scouts 6\""
     ],
     "modelGroups": {
       "witchseeker-sister-superior": {

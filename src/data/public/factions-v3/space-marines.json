@@ -410,7 +410,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -7112,6 +7112,7 @@
     ],
     "abilities": [
       "Chainsword Doctrines",
+      "ATTACHED UNITS",
       "Astartes Shield",
       "Oath of Moment",
       "Templar Vows"
@@ -7896,6 +7897,7 @@
     ],
     "abilities": [
       "Hammer of Wrath",
+      "ATTACHED UNITS",
       "Astartes Shield",
       "Deep Strike",
       "Oath of Moment",
@@ -8514,9 +8516,7 @@
     "abilities": [
       "Mindlock",
       "Invulnerable Save",
-      "Servitor Retinue",
-      "Oath of Moment",
-      "Templar Vows"
+      "Servitor Retinue"
     ],
     "modelGroups": {
       "astartes-servitor": {
@@ -8785,7 +8785,7 @@
       "Suppression Fire",
       "Invulnerable Save",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -9181,7 +9181,7 @@
     "abilities": [
       "Ballistus Strike",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -9298,8 +9298,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -9704,6 +9704,7 @@
     ],
     "abilities": [
       "Turbo Boost",
+      "ATTACHED UNITS",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -12262,7 +12263,7 @@
     "abilities": [
       "Brutalis Charge",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -12433,7 +12434,7 @@
       "Transport",
       "Into the Foe",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Oath of Moment",
       "Templar Vows"
@@ -16343,7 +16344,7 @@
     ],
     "abilities": [
       "Leader",
-      "Unstoppable Valour",
+      "The Imperium's Sword",
       "Rites of Battle",
       "Invulnerable Save",
       "Deep Strike",
@@ -19050,7 +19051,7 @@
       "Death-hold",
       "Rites of Battle",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -19178,7 +19179,7 @@
     ],
     "abilities": [
       "Annihilator Protocols",
-      "Centurion Assault Launchers",
+      "Centurion Assault Launcher",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -19833,7 +19834,7 @@
         ]
       },
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -24005,7 +24006,7 @@
     "abilities": [
       "Invulnerable Save",
       "Spiritual Leader",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -25830,6 +25831,7 @@
       }
     ],
     "abilities": [
+      "ATTACHED UNITS",
       {
         "name": "Narthecium",
         "phase": [
@@ -27838,7 +27840,7 @@
       }
     ],
     "abilities": [
-      "Ancient Banner",
+      "Astartes Banner",
       "Command Squad",
       "Company Heroes",
       "Oath of Moment",
@@ -28222,6 +28224,7 @@
     ],
     "abilities": [
       "Vanguard Assault",
+      "COMMAND SQUAD BODYGUARD",
       "Storm Shield",
       "Oath of Moment",
       "Templar Vows"
@@ -28820,7 +28823,7 @@
     ],
     "abilities": [
       "Deathstorm Assault",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -29086,7 +29089,7 @@
     "abilities": [
       "Armoured Spearhead",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -29408,7 +29411,7 @@
       "Deredeo Strike",
       "Invunerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -30795,8 +30798,8 @@
       }
     ],
     "abilities": [
-      "Wisdom of the Ancients [Aura]",
-      "Deadly Demise",
+      "Wisdom of the Ancients (Aura)",
+      "Deadly Demise 1",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -30956,7 +30959,7 @@
     "weapons": [],
     "abilities": [
       "Drop Pod Assault",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -31012,7 +31015,7 @@
       "Transport",
       "Combat Disembarkation",
       "Deployment Complete",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -31643,7 +31646,7 @@
     "abilities": [
       "Titan-killer",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -32031,7 +32034,7 @@
     "abilities": [
       "Rolling Fortress",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -32427,7 +32430,7 @@
     "abilities": [
       "Strafing Run",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Oath of Moment",
       "Templar Vows"
@@ -32635,8 +32638,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -32983,8 +32986,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -33162,9 +33165,9 @@
       }
     ],
     "abilities": [
-      "Aqullon Optics",
+      "Aquilon Optics",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -33377,7 +33380,7 @@
     "abilities": [
       "Rotating Death",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -33562,7 +33565,7 @@
     "abilities": [
       "Ferocious Assault",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -33698,7 +33701,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -33818,7 +33821,7 @@
       "Ceramite Cover",
       "Damaged: 1-4 Wounds Remaining",
       "Defensive Array",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -34403,7 +34406,7 @@
     "abilities": [
       "Hunter Missile Targeting",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -35513,10 +35516,10 @@
     "abilities": [
       "Transport",
       "Assault Vehicle",
-      "Orbital Comms Array [Aura]",
+      "Orbital Comms Array (Aura)",
       "Shield Dome",
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise D3",
+      "Firing Deck 6",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -35984,7 +35987,7 @@
         ]
       },
       "Haywire Mine",
-      "Scouts",
+      "Scouts 6\"",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -36140,7 +36143,7 @@
     ],
     "abilities": [
       {
-        "name": "Purge the Foe",
+        "name": "Incendiary Terror",
         "phase": [
           "Shooting"
         ]
@@ -37208,8 +37211,8 @@
         ]
       },
       "Damaged: 1-4 Wounds Remaining",
-      "Scouts",
-      "Deadly Demise",
+      "Scouts 8\"",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -37418,7 +37421,7 @@
     "abilities": [
       "Siege-breaker Protocols",
       "Ironclad Assault Launchers",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -37705,7 +37708,7 @@
     ],
     "abilities": [
       "Fire and Redeploy",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -38938,7 +38941,7 @@
     "abilities": [
       "Line-breaker",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -39362,7 +39365,7 @@
       "Assault Ramp",
       "Transport",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -39571,7 +39574,7 @@
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -39856,7 +39859,7 @@
       "Transport",
       "Assault Ramp",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -40086,7 +40089,7 @@
       "Invulnerable Save",
       "Damaged: 1-5 Wounds Remaining",
       "Rites of Battle",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -40299,7 +40302,7 @@
       "Assault Ramp",
       "Transport",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -40487,7 +40490,7 @@
       "Assault Ramp",
       "Transport",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -40709,7 +40712,7 @@
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Explorator Augury Web",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -40974,7 +40977,7 @@
       "Transport",
       "Assault Ramp",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -41129,7 +41132,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -41264,9 +41267,9 @@
     "abilities": [
       "Storm Assault",
       "Transport",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Oath of Moment",
-      "Firing Deck"
+      "Firing Deck 6"
     ],
     "modelGroups": {
       "land-speeder-storm-legends": {
@@ -41378,7 +41381,7 @@
     ],
     "abilities": [
       "Isolate and Destroy",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -41509,7 +41512,7 @@
     ],
     "abilities": [
       "Strafing Enfilade",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -41701,7 +41704,7 @@
     ],
     "abilities": [
       "Fire and Redeploy",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -41937,7 +41940,7 @@
       "Invulnerable Save",
       "Duty Eternal",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -42931,7 +42934,7 @@
       }
     ],
     "abilities": [
-      "Mental Fortress [Psychic]",
+      "Mental Fortress (Psychic)",
       "Leader",
       "Psychic Hood",
       "Oath of Moment"
@@ -43832,7 +43835,7 @@
       }
     ],
     "abilities": [
-      "Shrouding [Psychic]",
+      "Shrouding (Psychic)",
       "Leader",
       "Psychic Hood",
       "Infiltrators",
@@ -44750,7 +44753,7 @@
       }
     ],
     "abilities": [
-      "Veil of Time [Psychic]",
+      "Veil of Time (Psychic)",
       "Leader",
       "Psychic Hood",
       "Invulnerable Save",
@@ -46891,10 +46894,11 @@
       }
     ],
     "abilities": [
-      "Might of Heroes [Pyschic]",
+      "Might of Heroes (Psychic)",
       "Leader",
       "Psychic Hood",
-      "Oath of Moment"
+      "Oath of Moment",
+      "Deep Strike"
     ],
     "modelGroups": {
       "librarian-with-jump-pack-legends": {
@@ -50350,7 +50354,7 @@
       "Leader",
       "Tactical Precision",
       "Infiltrators",
-      "Scouts",
+      "Scouts 6\"",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -51225,7 +51229,7 @@
       "Deadly Terror",
       "Leader",
       "Tactical Precision",
-      "Scouts",
+      "Scouts 6\"",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -52098,8 +52102,8 @@
     "abilities": [
       "Priority Objective Identified",
       "Evade and Survive",
-      "Lone Survivor",
-      "Feel No Pain",
+      "Last Survivor",
+      "Feel No Pain 5+",
       "Infiltrators",
       "Lone Operative",
       "Stealth",
@@ -52198,8 +52202,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -52368,7 +52372,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Inviolable Transport",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -52702,7 +52706,7 @@
     "abilities": [
       "Mortis Strike",
       "Oath of Moment",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Templar Vows"
     ],
     "modelGroups": {
@@ -53233,8 +53237,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -53393,7 +53397,7 @@
     "abilities": [
       "Annihilator",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -53611,7 +53615,7 @@
     "abilities": [
       "Destructor",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -54788,7 +54792,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -55388,7 +55392,7 @@
         ]
       },
       "Transport",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -55621,7 +55625,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -55866,7 +55870,7 @@
     "abilities": [
       "Duty Eternal",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -56098,9 +56102,9 @@
         ]
       },
       "Terror Troops",
-      "Grapnel Launchers",
+      "Grapnel Launcher",
       "Reiver Grav-chute",
-      "Scouts",
+      "Scouts 6\"",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -56559,7 +56563,7 @@
     "abilities": [
       "Even In Death I Serve",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -56936,7 +56940,7 @@
         ]
       },
       "Transport",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -57218,6 +57222,7 @@
     ],
     "abilities": [
       "Fury of the First",
+      "ATTACHED UNITS",
       "Invulnerable Save",
       "Grenade Harness",
       "Deep Strike",
@@ -57832,7 +57837,7 @@
       "Transport",
       "Emergency Combat Embarkation",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -58123,7 +58128,7 @@
       "Transport",
       "Executioner",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -58318,8 +58323,8 @@
         ]
       },
       "Transport",
-      "Firing Deck",
-      "Deadly Demise",
+      "Firing Deck 2",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -58480,8 +58485,8 @@
         ]
       },
       "Transport",
-      "Orbital Comms Array [Aura]",
-      "Deadly Demise",
+      "Orbital Comms Array (Aura)",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -58804,7 +58809,7 @@
     ],
     "abilities": [
       "Outflank",
-      "Scouts",
+      "Scouts 9\"",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -59562,7 +59567,7 @@
     ],
     "abilities": [
       "Guerrilla Tactics",
-      "Scouts",
+      "Scouts 6\"",
       "Infiltrators",
       "Oath of Moment",
       "Templar Vows"
@@ -59982,7 +59987,7 @@
     "abilities": [
       "Specialised Weapon System",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -60181,7 +60186,7 @@
     "abilities": [
       "Armoured Spearhead",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -60392,7 +60397,7 @@
     "abilities": [
       "Overwhelming Short-range Firepower",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -60591,7 +60596,7 @@
     "abilities": [
       "Rotating Death",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -60790,7 +60795,7 @@
     "abilities": [
       "Ferocious Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -60917,7 +60922,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -61026,9 +61031,10 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Aerial Assault",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Oath of Moment",
-      "Templar Vows"
+      "Templar Vows",
+      "Hover"
     ],
     "modelGroups": {
       "sokar-pattern-stormbird-legends": {
@@ -61219,7 +61225,7 @@
     "abilities": [
       "Damaged: 1-6 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -61422,7 +61428,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -61557,7 +61563,7 @@
     "abilities": [
       "Skyfire Protocols",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -62175,7 +62181,7 @@
     "abilities": [
       "Armoured Resilience",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Oath of Moment",
       "Templar Vows"
@@ -62371,7 +62377,7 @@
     "abilities": [
       "Hailstrike",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -62489,7 +62495,7 @@
     "abilities": [
       "Hammerstrike",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -62607,7 +62613,7 @@
     ],
     "abilities": [
       "Thunderstrike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -62780,7 +62786,7 @@
     ],
     "abilities": [
       "Interceptor",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -63077,7 +63083,7 @@
       "Transport",
       "Damaged: 1-5 Wounds Remaining",
       "Hover",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -63342,7 +63348,7 @@
     ],
     "abilities": [
       "Strafing Run",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Hover",
       "Oath of Moment",
       "Templar Vows"
@@ -64782,8 +64788,7 @@
     ],
     "abilities": [
       "Sentry Programming",
-      "Deadly Demise",
-      "Templar Vows"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "tarantula-air-defense-battery-legends": {
@@ -67819,7 +67824,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -68002,7 +68007,7 @@
     "abilities": [
       "Termite Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Oath of Moment",
       "Templar Vows"
@@ -68483,7 +68488,7 @@
       "Aerial Assault",
       "Damaged: 1-10 wounds remaining",
       "Thunderhawk Cluster Bombs",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Hover",
       "Oath of Moment",
       "Templar Vows"
@@ -68661,7 +68666,7 @@
       "Transport",
       "Aerial Deployment",
       "Hover",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -68821,7 +68826,7 @@
     "abilities": [
       "Sunderer of Fortresses",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -69060,7 +69065,8 @@
     ],
     "abilities": [
       "Vanguard Assault",
-      "Scouts",
+      "ATTACHED UNITS",
+      "Scouts 6\"",
       "Storm Shield",
       "Oath of Moment",
       "Templar Vows"
@@ -70000,7 +70006,7 @@
       }
     ],
     "abilities": [
-      "Wisdom of the Ancients [Aura]",
+      "Wisdom of the Ancients (Aura)",
       "Oath of Moment",
       "Deadly Demise D3",
       "Crucible"
@@ -70830,8 +70836,8 @@
       }
     ],
     "abilities": [
-      "Wisdom of the Ancients [Aura]",
-      "Deadly Demise",
+      "Wisdom of the Ancients (Aura)",
+      "Deadly Demise 1",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -71128,7 +71134,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -71306,7 +71312,7 @@
     "abilities": [
       "Siege Shield",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -71464,7 +71470,7 @@
     "abilities": [
       "Annihilator",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -71565,7 +71571,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -71658,8 +71664,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -71772,8 +71778,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -72133,7 +72139,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -72366,7 +72372,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -72656,7 +72662,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -72892,7 +72898,7 @@
         ]
       },
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -73044,7 +73050,7 @@
         ]
       },
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],
@@ -73176,7 +73182,7 @@
     "abilities": [
       "Interceptor",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Oath of Moment",
       "Templar Vows"
     ],

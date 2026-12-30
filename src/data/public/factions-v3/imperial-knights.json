@@ -79,7 +79,7 @@
       "Sunderer of Fortresses",
       "Damaged: 1-10 Wounds Remaining",
       "Invulnerable Save (5+*)",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -231,7 +231,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-10 Wounds Remaining",
       "Bastion of Firepower",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -509,7 +509,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -620,7 +620,7 @@
       "Suppression Protocols",
       "Damaged: 1-5 Wounds Remaining",
       "Invulnerable Save (5+*)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Code Chivalric"
     ],
     "modelGroups": {
@@ -816,7 +816,7 @@
       "Protection Protocols",
       "Invulnerable Save (5+*)",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Code Chivalric"
     ],
     "modelGroups": {
@@ -997,7 +997,7 @@
       "Impetuous Glory",
       "Damaged: 1-5 Wounds Remaining",
       "Invulnerable Save (5+*)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Code Chivalric"
     ],
     "modelGroups": {
@@ -1144,8 +1144,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -1320,7 +1320,7 @@
       "Legendary Freeblade",
       "Invulnerable Save (5+*)",
       "Damaged: 1-9 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric",
       "Using Sir Hekhtur"
@@ -1562,7 +1562,7 @@
           "Shooting"
         ]
       },
-      "Cerastus Knight Acheron",
+      "Invulnerable Save (5+*)",
       "Damaged: 1-10 Wounds Remaining",
       {
         "name": "Acheron’s Duty (Bondsman)",
@@ -1571,7 +1571,7 @@
         ]
       },
       "Code Chivalric",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -1843,7 +1843,7 @@
       "Damaged: 1-10 Wounds Remaining",
       "Atrapos’ Duty (Bondsman)",
       "Code Chivalric",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -2064,7 +2064,7 @@
       "Damaged: 1-10 Wounds Remaining",
       "Invulnerable Save (5+*)",
       "Castigator’s Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Code Chivalric",
       "Super-Heavy Walker"
     ],
@@ -2289,7 +2289,7 @@
       "Damaged: 1-10 Wounds Remaining",
       "Invulnerable Save (4+)",
       "Lancer’s Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Code Chivalric",
       "Super-Heavy Walker"
     ],
@@ -2427,8 +2427,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -2617,8 +2617,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -2735,7 +2735,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -3020,7 +3020,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-10 Wounds Remaining",
       "Ion Aegis (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -3384,7 +3384,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-9 Wounds Remaining",
       "Crusader's Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -3759,8 +3759,8 @@
       "Selfless Protector",
       "Invulnerable Save (4+*)",
       "Damaged: 1-9 Wounds Remaining",
-      "Warden's Duty (Bondsman)",
-      "Deadly Demise",
+      "Defender's Duty (Bondsman)",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -4060,7 +4060,7 @@
       "Ram Jets",
       "Saturation Fire",
       "Invulnerable Save (5+*)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -4510,7 +4510,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-9 Wounds Remaining",
       "Errant's Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -4922,7 +4922,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-9 Wounds Remaining",
       "Gallant's Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -5311,7 +5311,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-9 Wounds Remaining",
       "Paladin’s Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -5757,7 +5757,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-9 Wounds Remaining",
       "Mentor (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -6146,7 +6146,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-10 Wounds Remaining",
       "Ion Aegis (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -6516,7 +6516,7 @@
       "Invulnerable Save (5+*)",
       "Damaged: 1-9 Wounds Remaining",
       "Warden's Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -6716,8 +6716,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -6824,8 +6824,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -7073,7 +7073,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -7573,7 +7573,7 @@
       "Damaged: 1-9 Wounds Remaining",
       "Invulnerable Save (5+)",
       "Magaera’s Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Super-Heavy Walker",
       "Code Chivalric"
     ],
@@ -7885,7 +7885,7 @@
       "Damaged: 1-9 Wounds Remaining",
       "Invulnerable Save (5+)",
       "Styrix’s Duty (Bondsman)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Code Chivalric",
       "Super-Heavy Walker"
     ],
@@ -8092,7 +8092,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -8569,7 +8569,7 @@
       "Invulnerable Save (5+)",
       "Enhanced data-tether",
       "Omnispex",
-      "Scouts",
+      "Scouts 6\"",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -9226,7 +9226,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -9305,7 +9305,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -10167,7 +10167,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -10272,7 +10272,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -10365,8 +10365,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -10479,8 +10479,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -10840,7 +10840,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -11073,7 +11073,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -11363,7 +11363,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {

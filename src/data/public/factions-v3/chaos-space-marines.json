@@ -66,6 +66,7 @@
       "Lord of the Traitor Legions (Aura)",
       "Leader",
       "Invulnerable Save",
+      "SUPREME COMMANDER",
       "Deep Strike",
       "Dark Pacts"
     ],
@@ -148,10 +149,10 @@
       }
     ],
     "abilities": [
-      "Howling Horde",
+      "Accursed Horde",
       "Dark Pacts",
-      "Feel No Pain",
-      "Scouts"
+      "Feel No Pain 6+",
+      "Scouts 6\""
     ],
     "modelGroups": {
       "torment": {
@@ -375,7 +376,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -485,8 +486,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -629,7 +630,7 @@
     "abilities": [
       "Invulnerable Save",
       "Scuttling Gait",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -819,7 +820,7 @@
         ]
       },
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -1134,7 +1135,7 @@
       }
     ],
     "abilities": [
-      "Rapid Assault",
+      "Outmanoeuvre",
       "Chaos icon",
       "Dark Pacts"
     ],
@@ -1785,7 +1786,7 @@
       "Armoured Spearhead",
       "Damaged: 1-4 wounds remaining",
       "Dark Pacts",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "chaos-deimos-predator-legends": {
@@ -2051,7 +2052,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -7557,7 +7558,7 @@
     "abilities": [
       "Annihilator",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -7780,7 +7781,7 @@
     "abilities": [
       "Destructor",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -7967,9 +7968,9 @@
           "Command"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts",
-      "Firing Deck"
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "chaos-rhino": {
@@ -8081,7 +8082,7 @@
     ],
     "abilities": [
       "Mind-breaking Mutations (Aura)",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -8996,7 +8997,7 @@
       "Damaged: 1-10 wounds remaining",
       "Aerial Assault",
       "Thunderhawk cluster bombs",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Hover",
       "Dark Pacts"
     ],
@@ -9200,7 +9201,7 @@
     "abilities": [
       "Siege Shield",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -12272,7 +12273,7 @@
       "Invulnerable Save",
       "Infernal Regeneration",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -12611,7 +12612,7 @@
       "Daemonforge",
       "Damaged: 1-6 wounds remaining",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -13013,7 +13014,7 @@
       "Deredeo Strike",
       "Invunerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -13200,7 +13201,7 @@
     ],
     "abilities": [
       "Dreadclaw Assault",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Deep Strike",
       "Dark Pacts"
     ],
@@ -14750,7 +14751,7 @@
       "Surgeon Acolyte",
       "Chirurgeon",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "fabius-bile": {
@@ -14975,7 +14976,7 @@
     "abilities": [
       "Titan-killer",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -15362,7 +15363,7 @@
     "abilities": [
       "Rolling Fortress",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -15963,7 +15964,7 @@
     "abilities": [
       "Strafing Run",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Dark Pacts"
     ],
@@ -16170,8 +16171,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -16353,7 +16354,7 @@
       "Daemonic Ordnance",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -16534,8 +16535,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -16650,7 +16651,7 @@
     "abilities": [
       "Fearsome (Aura)",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "gellerpox-mutant": {
@@ -16802,7 +16803,7 @@
       "Invulnerable Save",
       "Hovering Death",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -16931,7 +16932,7 @@
       "Runes of the Blood God",
       "Damaged: 1-9 wounds remaining",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker",
       "Dark Pacts"
     ],
@@ -17036,7 +17037,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -17955,7 +17956,7 @@
       "Dark Ascension (Aura)",
       "Devoted to Destruction",
       "Dark Pacts",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "helbrute": {
@@ -18243,7 +18244,7 @@
       "Airborne Predator",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Hover",
       "Dark Pacts"
     ],
@@ -18390,7 +18391,7 @@
       "Invulnerable Save",
       "Bomb Rack",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -18525,7 +18526,7 @@
     "abilities": [
       "Invulnerable Save",
       "Interceptor",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -18957,11 +18958,12 @@
       "Dark Blessing (Aura)",
       "Ascended Daemon",
       "Lord of Chaos",
+      "Daemonic Allegiance",
       "Khorne",
       "Nurgle",
       "Slaanesh",
       "Tzeentch",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -19359,12 +19361,13 @@
       "Invulnerable Save",
       "Flying Horror",
       "Daemonic Destruction",
+      "Daemonic Allegiance",
       "Khorne",
       "Nurgle",
       "Slaanesh",
       "Tzeentch",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -19455,7 +19458,7 @@
       "Hamadrya’s Knowledge (Psychic)",
       "Dark Pacts",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "huron-blackheart": {
@@ -19566,7 +19569,7 @@
     "abilities": [
       "Kharybdis Assault",
       "Damaged: 1-7 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Deep Strike",
       "Dark Pacts"
     ],
@@ -19703,7 +19706,8 @@
           "Shooting"
         ]
       },
-      "Icon of Khorne"
+      "Icon of Khorne",
+      "Blessings of Khorne"
     ],
     "modelGroups": {
       "khorne-berzerker-champion": {
@@ -20126,7 +20130,7 @@
       },
       "Damaged: 1-8 wounds remaining",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -20483,7 +20487,7 @@
     "abilities": [
       "Line-breaker",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -20963,7 +20967,7 @@
       "Damaged: 1-8 wounds remaining",
       "Bloodlust",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker",
       "Dark Pacts"
     ],
@@ -21122,7 +21126,7 @@
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -21413,7 +21417,7 @@
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Explorator Augury Web",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -22548,7 +22552,7 @@
       "Invulnerable Save",
       "Duty Eternal",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -23276,8 +23280,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -24574,7 +24578,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Inviolable Transport",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -24796,7 +24800,7 @@
       "Siege Crawler",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -24996,7 +25000,7 @@
     ],
     "abilities": [
       "Mischief Makers (Aura)",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -25070,7 +25074,7 @@
       "Voltagheist Field",
       "Servants of the Abyss",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "negavolt-cultist": {
@@ -25857,7 +25861,7 @@
       "Malign Cover",
       "Fortification",
       "Dark Pacts",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "noctilith-crown": {
@@ -25993,7 +25997,8 @@
       }
     ],
     "abilities": [
-      "Terrifying Crescendo"
+      "Terrifying Crescendo",
+      "Thrill Seekers"
     ],
     "modelGroups": {
       "disharmonist": {
@@ -26459,7 +26464,8 @@
     ],
     "abilities": [
       "Infused with the Blessings of Nurgle",
-      "Icon of Despair"
+      "Icon of Despair",
+      "Nurgle's Gift (Aura)"
     ],
     "modelGroups": {
       "plague-champion": {
@@ -27011,8 +27017,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -27354,7 +27360,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -28640,7 +28646,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -29914,7 +29920,7 @@
     "abilities": [
       "Even In Death I Serve",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -31234,7 +31240,7 @@
     "abilities": [
       "Wall of Muscle",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "renegade-plague-ogryn": {
@@ -31831,7 +31837,8 @@
     "abilities": [
       "Bringers of Change",
       "Invulnerable Save",
-      "Icon of Flame"
+      "Icon of Flame",
+      "Cabal of Sorcerers (Aspiring Sorcerer only)"
     ],
     "modelGroups": {
       "aspiring-sorcerer": {
@@ -32113,7 +32120,7 @@
     "abilities": [
       "Armoured Spearhead",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -32311,7 +32318,7 @@
     "abilities": [
       "Rotating Death",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -32509,7 +32516,7 @@
     "abilities": [
       "Ferocious Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -32635,7 +32642,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -32744,8 +32751,9 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Aerial Assault",
-      "Deadly Demise",
-      "Dark Pacts"
+      "Deadly Demise 2D6",
+      "Dark Pacts",
+      "Hover"
     ],
     "modelGroups": {
       "sokar-pattern-stormbird-legends": {
@@ -38573,7 +38581,7 @@
     "abilities": [
       "Damaged: 1-6 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -38775,7 +38783,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -38946,7 +38954,7 @@
     "abilities": [
       "Armoured Resilience",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Dark Pacts"
     ],
@@ -39157,7 +39165,7 @@
     "abilities": [
       "Termite Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Dark Pacts"
     ],
@@ -40367,7 +40375,7 @@
     "abilities": [
       "Sunderer of Fortresses",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -40554,7 +40562,7 @@
       "Damaged: 1-4 wounds remaining",
       "Invulnerable Save (4+)",
       "Dark Pacts",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -40657,7 +40665,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -40785,7 +40793,7 @@
       "Invulnerable Save",
       "Soul Eater",
       "Dark Pacts",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "venomcrawler": {
@@ -40849,7 +40857,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -40942,8 +40950,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -41056,8 +41064,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -41417,7 +41425,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -41650,7 +41658,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -41940,7 +41948,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -42708,7 +42716,7 @@
         ]
       },
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -42839,7 +42847,7 @@
     "abilities": [
       "Interceptor",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Dark Pacts"
     ],
     "modelGroups": {

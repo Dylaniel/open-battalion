@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -245,7 +245,8 @@
       "Driven by Ultimate Rage (Aura)",
       "Overwhelming Wrath (Aura)",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "SUPREME COMMANDER",
+      "Deadly Demise D6",
       "Deep Strike",
       "Blessings of Khorne"
     ],
@@ -356,8 +357,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -500,7 +501,7 @@
     "abilities": [
       "Invulnerable Save",
       "Scuttling Gait",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -618,6 +619,7 @@
     "abilities": [
       "Invulnerable Save",
       "Brass Stampede",
+      "Pact of Blood",
       "Instrument of Chaos",
       "Daemonic Icon",
       "Deep Strike"
@@ -1368,6 +1370,7 @@
     "abilities": [
       "Invulnerable Save",
       "Bane of Cowards",
+      "Pact of Blood",
       "Instrument of Chaos",
       "Daemonic Icon",
       "Deep Strike"
@@ -1700,7 +1703,8 @@
       },
       "Invulnerable Save",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Pact of Blood",
+      "Deadly Demise D6",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -2845,7 +2849,7 @@
         ]
       },
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -3070,7 +3074,7 @@
     "abilities": [
       "Assault Ramp",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -3275,7 +3279,7 @@
     "abilities": [
       "Blood-hungry Annihilator",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -3499,7 +3503,7 @@
     "abilities": [
       "Punishing Suppression",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -3686,9 +3690,9 @@
           "Movement"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne",
-      "Firing Deck"
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "chaos-rhino": {
@@ -3819,9 +3823,9 @@
     ],
     "abilities": [
       "To Slake Its Rage",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Blessings of Khorne",
-      "Scouts"
+      "Scouts 8\""
     ],
     "modelGroups": {
       "chaos-spawn": {
@@ -4704,7 +4708,7 @@
       "Damaged: 1-10 wounds remaining",
       "Aerial Assault",
       "Thunderhawk cluster bombs",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Hover",
       "Blessings of Khorne"
     ],
@@ -4999,7 +5003,7 @@
       "Lord of Murder",
       "Devastating Assault",
       "Direct the Slaughter",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -5224,7 +5228,7 @@
         ]
       },
       "Swooping Predator",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Blessings of Khorne"
     ],
@@ -6021,7 +6025,7 @@
       "Unleash Wrath",
       "Damaged: 1-6 wounds remaining",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -6423,7 +6427,7 @@
       "Deredeo Strike",
       "Invunerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -7244,7 +7248,7 @@
     "abilities": [
       "Beacons of Rage (Aura)",
       "Invulnerable Save",
-      "Scouts",
+      "Scouts 6\"",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -7578,7 +7582,7 @@
     "abilities": [
       "Titan-killer",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -7965,7 +7969,7 @@
     "abilities": [
       "Rolling Fortress",
       "Damaged: 1-8 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -8271,7 +8275,7 @@
     "abilities": [
       "Strafing Run",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Blessings of Khorne"
     ],
@@ -8478,8 +8482,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -8636,6 +8640,7 @@
     "abilities": [
       "Invulnerable Save",
       "Hunters from the Warp",
+      "Pact of Blood",
       "Collar of Khorne",
       "Deep Strike"
     ],
@@ -8786,7 +8791,7 @@
       "Furious Onslaught",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -8967,8 +8972,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -9362,7 +9367,7 @@
       "Runes of the Blood God",
       "Damaged: 1-9 wounds remaining",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker",
       "Blessings of Khorne"
     ],
@@ -9467,7 +9472,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -9717,7 +9722,7 @@
         ]
       },
       "Devoted to Destruction",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -10008,7 +10013,7 @@
       "Airborne Predator",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Hover",
       "Blessings of Khorne"
     ],
@@ -10155,7 +10160,7 @@
       "Invulnerable Save",
       "Bomb Rack",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -10291,7 +10296,7 @@
     "abilities": [
       "Invulnerable Save",
       "Interceptor",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -11065,7 +11070,7 @@
           "Charge"
         ]
       },
-      "Berserker Frenzy",
+      "Berzerker Frenzy",
       "Invulnerable Save",
       "Leader",
       "Blessings of Khorne"
@@ -11623,9 +11628,9 @@
       "Idol of Blessed Blood",
       "Damaged: 1-8 wounds remaining",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Blessings of Khorne",
-      "Super-Heavy Walker"
+      "Super-heavy War Engine"
     ],
     "modelGroups": {
       "khorne-lord-of-skulls": {
@@ -11981,7 +11986,7 @@
     "abilities": [
       "Line-breaker",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -12338,7 +12343,7 @@
       "Damaged: 1-8 wounds remaining",
       "Bloodlust",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Super-Heavy Walker",
       "Blessings of Khorne"
     ],
@@ -12497,7 +12502,8 @@
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise"
+      "Deadly Demise D6",
+      "Blessings of Khorne"
     ],
     "modelGroups": {
       "land-raider-achilles-legends": {
@@ -12787,7 +12793,8 @@
       "Damaged: 1-5 wounds remaining",
       "Assault Ramp",
       "Explorator Augury Web",
-      "Deadly Demise"
+      "Deadly Demise D6",
+      "Blessings of Khorne"
     ],
     "modelGroups": {
       "land-raider-proteus-legends": {
@@ -13084,7 +13091,8 @@
       "Invulnerable Save",
       "Duty Eternal",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise"
+      "Deadly Demise D3",
+      "Blessings of Khorne"
     ],
     "modelGroups": {
       "leviathan-dreadnought-legends": {
@@ -13284,7 +13292,7 @@
       "Leader",
       "Fire Riders",
       "Bloody Stampede",
-      "Scouts",
+      "Scouts 6\"",
       "Blessings of Khorne",
       "Deep Strike"
     ],
@@ -13622,8 +13630,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -14002,7 +14010,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Inviolable Transport",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -14226,7 +14234,7 @@
       "Invulnerable Save",
       "Savage Exaltation",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -14351,8 +14359,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -14600,7 +14608,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -15215,7 +15223,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -15595,7 +15603,7 @@
     "abilities": [
       "Even In Death I Serve",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -15927,7 +15935,7 @@
     "abilities": [
       "Armoured Spearhead",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -16125,7 +16133,7 @@
     "abilities": [
       "Rotating Death",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -16323,7 +16331,7 @@
     "abilities": [
       "Ferocious Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -16481,7 +16489,8 @@
       "Rage Embodied (Aura)",
       "Murderlust",
       "Damaged: 1-7 wounds remaining",
-      "Deadly Demise",
+      "Pact of Blood",
+      "Deadly Demise D6",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -16549,7 +16558,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -16748,7 +16757,7 @@
       },
       "Leader",
       "Lord of the Eightbound",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -16862,8 +16871,9 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Aerial Assault",
-      "Deadly Demise",
-      "Blessings of Khorne"
+      "Deadly Demise 2D6",
+      "Blessings of Khorne",
+      "Hover"
     ],
     "modelGroups": {
       "sokar-pattern-stormbird-legends": {
@@ -17054,7 +17064,7 @@
     "abilities": [
       "Damaged: 1-6 wounds remaining",
       "Assault Ramp",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -17256,7 +17266,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -17427,7 +17437,7 @@
     "abilities": [
       "Armoured Resilience",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Hover",
       "Blessings of Khorne"
     ],
@@ -17638,7 +17648,7 @@
     "abilities": [
       "Termite Assault",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Blessings of Khorne"
     ],
@@ -17933,7 +17943,7 @@
     "abilities": [
       "Sunderer of Fortresses",
       "Damaged: 1-6 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -18115,7 +18125,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -18220,7 +18230,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -18313,8 +18323,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -18427,8 +18437,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -18788,7 +18798,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -19021,7 +19031,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -19311,7 +19321,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -19526,7 +19536,7 @@
         ]
       },
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {
@@ -19657,7 +19667,7 @@
     "abilities": [
       "Interceptor",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Blessings of Khorne"
     ],
     "modelGroups": {

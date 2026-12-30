@@ -244,7 +244,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -2323,7 +2323,7 @@
       "The Bloody Handed (Aura)",
       "Damaged: 1-5 Wounds Remaining",
       "Invulnerable Save (Avatar)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -2524,8 +2524,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -3170,7 +3170,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -3803,7 +3803,7 @@
     ],
     "abilities": [
       "Reckless Abandon",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "cloud-dancer-felarch": {
@@ -7895,7 +7895,7 @@
         ]
       },
       "Battle Focus",
-      "Scouts",
+      "Scouts 7\"",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -8719,7 +8719,7 @@
     "abilities": [
       "Reavers of the Void",
       "Mistshield",
-      "Scouts",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -9621,10 +9621,10 @@
     ],
     "abilities": [
       "Piratical Raiders",
-      "Channeler stones",
+      "Channeller Stones",
       "Faolchú",
       "Mistshield",
-      "Scouts",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -12685,7 +12685,7 @@
     "abilities": [
       "Invulnerable Save (Eldrad)",
       {
-        "name": "Diviner of the Futures",
+        "name": "Diviner of Futures",
         "phase": [
           "Command"
         ]
@@ -12870,7 +12870,7 @@
     "abilities": [
       "Damaged: 1-4 Wounds Remaining",
       "Fire Support",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Battle Focus"
     ],
@@ -14478,7 +14478,7 @@
     "abilities": [
       "Damaged: 1-4 Wounds Remaining",
       "Crystal Matrix",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -14629,7 +14629,7 @@
       "Damaged: 1-4 Wounds Remaining",
       "Skyfire",
       "Battle Focus",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "firestorm-legends": {
@@ -14802,8 +14802,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -14992,8 +14992,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -17256,7 +17256,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -17343,8 +17343,7 @@
     ],
     "abilities": [
       "Mindshock Pod (Aura, Psychic)",
-      "Damaged: 1-4 Wounds Remaining",
-      "Battle Focus"
+      "Damaged: 1-4 Wounds Remaining"
     ],
     "modelGroups": {
       "hemlock-wraithfighter": {
@@ -17505,7 +17504,7 @@
     ],
     "abilities": [
       "Lightning Assault",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -18677,7 +18676,7 @@
       "Leader",
       "Aethersense (Psychic)",
       "Fury of the Void (Psychic)",
-      "Scouts",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -18948,7 +18947,7 @@
       "Invulnerable Save",
       "Damaged: 1-5 Wounds Remaining",
       "Speed of Vaul",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -19120,8 +19119,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -19349,7 +19348,7 @@
     "abilities": [
       "Damaged: 1-4 Wounds Remaining",
       "Monofilament Web",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -19485,6 +19484,7 @@
     "abilities": [
       "Damaged: 1-4 Wounds Remaining",
       "Interceptor",
+      "Invulnerable Save (5+)",
       "Battle Focus",
       "Hover"
     ],
@@ -19649,7 +19649,7 @@
       "Towering Wraith Construct",
       "Invulnerable Save",
       "Flawless Poise",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -19945,7 +19945,7 @@
     "abilities": [
       "Strafing Run",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -20041,8 +20041,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -20290,7 +20290,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -20978,7 +20978,7 @@
       "Piratical Hero",
       "Prince of Corsairs",
       "Battle Focus",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "prince-yriel": {
@@ -21296,7 +21296,7 @@
       "Titanic Advance",
       "Towering Wraith Construct",
       "Revenant Jet Pack",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -21526,7 +21526,7 @@
       "Damaged: 1-8 Wounds Remaining",
       "Invulnerable Save",
       "Lanced Obliteration",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -22816,7 +22816,7 @@
           "Shooting"
         ]
       },
-      "Scouts",
+      "Scouts 9\"",
       "Stealth",
       "Battle Focus"
     ],
@@ -22983,7 +22983,7 @@
       "Agile",
       "Webway Shunt Generator",
       "Scattershield",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Deep Strike",
       "Battle Focus"
     ],
@@ -24396,7 +24396,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -24748,7 +24748,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -25672,8 +25672,8 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
-      "Scouts",
+      "Deadly Demise 1",
+      "Scouts 7\"",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -25772,8 +25772,8 @@
           "Fight"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise 1",
+      "Firing Deck 6",
       "Battle Focus",
       "Disparate Paths"
     ],
@@ -26261,7 +26261,7 @@
       "Infiltrators",
       "Battle Focus",
       "Stealth",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "striking-scorpion": {
@@ -26952,7 +26952,7 @@
       "Inevitable Death",
       "Ethereal Form",
       "Avatar of the Whispering God",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Battle Focus",
       "Disparate Paths",
       "Deep Strike"
@@ -27109,7 +27109,8 @@
         ]
       },
       "Flip Belt",
-      "Battle Focus"
+      "Battle Focus",
+      "Disparate Paths"
     ],
     "modelGroups": {
       "player-with-harlequins-blade": {
@@ -28161,7 +28162,7 @@
       "Damaged: 1-10 Wounds Remaining",
       "Titan Hunter",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Battle Focus",
       "Hover"
     ],
@@ -28269,7 +28270,7 @@
       "Into the Foe",
       "Transport",
       "Invulnerable Save",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Battle Focus",
       "Hover"
     ],
@@ -28378,7 +28379,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -28587,7 +28588,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -28706,8 +28707,8 @@
     ],
     "abilities": [
       "Invulnerable Save",
-      "Polychromatic Camoflage",
-      "Deadly Demise",
+      "Polychromatic Camouflage",
+      "Deadly Demise 1",
       "Battle Focus",
       "Disparate Paths",
       "Stealth"
@@ -28847,8 +28848,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -29012,7 +29013,7 @@
     ],
     "abilities": [
       "Harassment Fire",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -29193,8 +29194,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -29518,7 +29519,7 @@
         ]
       },
       "Battle Focus",
-      "Scouts"
+      "Scouts 9\""
     ],
     "modelGroups": {
       "war-walker": {
@@ -30601,7 +30602,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -31312,7 +31313,7 @@
       "Invulnerable Save",
       "Wave Serpent Shield",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -31480,8 +31481,7 @@
       "Webway Strike",
       "Deployment",
       "Fortification",
-      "Battle Focus",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "webway-gate-legends": {
@@ -32033,7 +32033,7 @@
       "Titanic Strides",
       "Point-blank Devastation",
       "Scattershield",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -32265,7 +32265,7 @@
       "Damaged: 1-6 Wounds Remaining",
       "Titanic Agility",
       "Scattershield",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -32529,7 +32529,7 @@
     "abilities": [
       "Fated Hero",
       "Psychic Guidance",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "wraithlord": {
@@ -32813,7 +32813,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Battle Focus"
     ],
     "modelGroups": {
@@ -33367,7 +33367,7 @@
       "Leader",
       "Overlord",
       "Reborn Mastermind",
-      "Invulnerable Save - Shadow Field",
+      "Shadow Field",
       "Battle Focus",
       "Disparate Paths"
     ],
@@ -34079,8 +34079,8 @@
     "abilities": [
       "Invulnerable Save",
       "Aethersails",
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise D3",
+      "Firing Deck 11",
       "Deep Strike",
       "Battle Focus",
       "Disparate Paths"
@@ -35661,8 +35661,8 @@
           "Fight"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck",
+      "Deadly Demise 1",
+      "Firing Deck 6",
       "Stealth",
       "Deep Strike",
       "Battle Focus",

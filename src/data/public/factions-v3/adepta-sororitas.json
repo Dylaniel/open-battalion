@@ -280,7 +280,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -353,7 +353,7 @@
       "Extremis Trigger Word",
       "Invulnerable Save",
       "Acts of Faith",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "arco-flagellant": {
@@ -468,8 +468,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -569,8 +569,9 @@
     "abilities": [
       "Consecrated Ground",
       "Holy Cover",
+      "FORTIFICATION",
       "Acts of Faith",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "battle-sanctum-legends": {
@@ -2169,7 +2170,7 @@
       "Damaged: 1-4 Wounds Remaining",
       "Invulnerable Save",
       "Acts of Faith",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "castigator": {
@@ -2731,7 +2732,7 @@
         ]
       },
       "Daemonbreaker",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Lone Operative",
       "Acts of Faith"
     ],
@@ -4006,7 +4007,7 @@
         ]
       },
       "Acts of Faith",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "dominion-superior": {
@@ -4411,7 +4412,7 @@
       "Devastating Refrain",
       "Invulnerable Save",
       "Acts of Faith",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "exorcist": {
@@ -4598,8 +4599,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -4788,8 +4789,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -4906,7 +4907,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -5456,7 +5457,7 @@
       },
       "Invulnerable Save",
       "Acts of Faith",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "immolator": {
@@ -6547,8 +6548,8 @@
       "Judged for Execution",
       "Invulnerable Save (4+)",
       "Acts of Faith",
-      "Deadly Demise",
-      "Feel No Pain"
+      "Deadly Demise 1",
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "intranzia-fraye": {
@@ -6652,7 +6653,7 @@
       "Invulnerable Save",
       "Leader",
       "Acts of Faith",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "junith-eruita": {
@@ -6746,8 +6747,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -8056,8 +8057,8 @@
       "Invulnerable Save",
       "Anchorite Sarcophagus",
       "Acts of Faith",
-      "Deadly Demise",
-      "Feel No Pain"
+      "Deadly Demise 1",
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "mortifier": {
@@ -8296,7 +8297,7 @@
       "Leader",
       "Supreme Commander",
       "Acts of Faith",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "morvenn-vahl": {
@@ -9095,8 +9096,8 @@
       "Endless Suffering",
       "Invulnerable Save",
       "Acts of Faith",
-      "Deadly Demise",
-      "Feel No Pain"
+      "Deadly Demise 1",
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "penitent-engine": {
@@ -9238,8 +9239,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -9487,7 +9488,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -9878,7 +9879,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -11623,7 +11624,7 @@
       "Overseer of Redemption",
       "Invulnerable Save",
       "Acts of Faith",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "sister-repentia": {
@@ -11789,9 +11790,10 @@
           "Charge"
         ]
       },
+      "Damaged: 1-4 Wounds Remaining",
       "Acts of Faith",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "repressor-legends": {
@@ -12671,8 +12673,7 @@
           "Command"
         ]
       },
-      "Scouts",
-      "Assigned Agents",
+      "Scouts 6\"",
       "Acts of Faith"
     ],
     "modelGroups": {
@@ -13803,7 +13804,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -13903,8 +13904,8 @@
         ]
       },
       "Acts of Faith",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 2",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "sororitas-rhino": {
@@ -14006,7 +14007,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -14185,12 +14186,12 @@
     "abilities": [
       "Damaged: 1-6 Wounds Remaining",
       "Relics of the Matriarchs",
-      "Relic of the Matriarch - The Fiery Heart (Aura)",
-      "Relic of the Matriarch - Censer of the Sacred Rose (Aura)",
-      "Relic of the Matriarch - Simulacrum of the Ebon Chalice (Aura)",
-      "Relic of the Matriarch - Simulacrum of the Argent Shroud (Aura)",
-      "Relic of the Matriarch - Icon of the Valorous Heart (Aura)",
-      "Relic of the Matriarch - Petals of the Bloody Rose (Aura)",
+      "The Fiery Heart (Aura)",
+      "Censer of the Sacred Rose (Aura)",
+      "Simulacrum of the Ebon Chalice (Aura)",
+      "Simulacrum of the Argent Shroud (Aura)",
+      "Icon of the Valorous Heart (Aura)",
+      "Petals of the Bloody Rose (Aura)",
       "Solemn Procession",
       "Invulnerable Save",
       "Leader",
@@ -14296,7 +14297,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -14401,7 +14402,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -14494,8 +14495,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -14608,8 +14609,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -14969,7 +14970,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -15202,7 +15203,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -15492,7 +15493,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {

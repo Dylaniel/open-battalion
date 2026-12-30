@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -242,7 +242,7 @@
       "Chaff Launcher",
       "Command Uplink",
       "Hover",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -395,7 +395,7 @@
       "Chaff Launcher",
       "Command Uplink",
       "Hover",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -529,7 +529,7 @@
       "Command Uplink",
       "Hover",
       "Deep Strike",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -676,8 +676,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -2193,7 +2193,7 @@
     "abilities": [
       "Electro-shock",
       "Invulnerable Save (5+)",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -2584,8 +2584,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -2774,8 +2774,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -2867,7 +2867,7 @@
       "Electro-Infusion",
       "Invulnerable Save (5+)",
       "Doctrina Imperatives",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "fulgurite-electro-priests": {
@@ -2970,7 +2970,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -4784,7 +4784,7 @@
       "Elevated Strider",
       "Broad Spectrum Data-tether",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -4981,7 +4981,7 @@
       "Robotic Bodyguard",
       "Repulsor Grid",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -5406,7 +5406,7 @@
       }
     ],
     "abilities": [
-      "Sentinel Directive",
+      "Sentinel Directives",
       "Invulnerable Save",
       "Doctrina Imperatives"
     ],
@@ -5600,8 +5600,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -7048,12 +7048,12 @@
       }
     ],
     "abilities": [
-      "Emanatus Forcefield (Aura)",
+      "Emanatus Force Field (Aura)",
       "Invulnerable Save",
       "Damaged: 1-4 wounds remaining",
       "Scuttling Walker",
       "Broad spectrum data-tether",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -7232,8 +7232,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -7481,7 +7481,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -7959,7 +7959,7 @@
       }
     ],
     "abilities": [
-      "Searing Conflagaration",
+      "Searing Conflagration",
       "Invulnerable Save (5+)",
       "Deep Strike",
       "Doctrina Imperatives"
@@ -8168,7 +8168,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -8843,7 +8843,7 @@
       "Tactica Obliqua",
       "Invulnerable Save (5+)",
       "Enhanced data-tether",
-      "Scouts",
+      "Scouts 9\"",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -10556,7 +10556,7 @@
       "Invulnerable Save (5+)",
       "Enhanced data-tether",
       "Omnispex",
-      "Scouts",
+      "Scouts 6\"",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -11274,7 +11274,7 @@
       "Broad spectrum data-tether",
       "Blistering Salvoes",
       "Damaged: 1-4 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Doctrina Imperatives"
     ],
     "modelGroups": {
@@ -11407,9 +11407,9 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Doctrina Imperatives",
-      "Firing Deck"
+      "Firing Deck 2"
     ],
     "modelGroups": {
       "skorpius-dunerider": {
@@ -11476,7 +11476,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -11555,7 +11555,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -11659,7 +11659,7 @@
       "Focused Hunters",
       "Broad Spectrum Data-tether",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Stealth",
       "Doctrina Imperatives"
     ],
@@ -11766,7 +11766,7 @@
       "Dynamic Efficiency",
       "Broad Spectrum Data-tether",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Stealth",
       "Doctrina Imperatives"
     ],
@@ -13418,7 +13418,7 @@
     "abilities": [
       "Damaged: 1-5 wounds remaining",
       "Termite Assault",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Doctrina Imperatives"
     ],
@@ -13670,7 +13670,7 @@
       }
     ],
     "abilities": [
-      "Icon of War",
+      "Fanatical Devotion",
       "Mechanicus Bodyguard",
       {
         "name": "Secutor of Olympus",
@@ -13784,7 +13784,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -13889,7 +13889,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -13982,8 +13982,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -14096,8 +14096,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -14457,7 +14457,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -14690,7 +14690,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -14980,7 +14980,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -15161,7 +15161,8 @@
     "abilities": [
       "Mindlock",
       "Bound Creation",
-      "Servitor Bodyguard"
+      "Servitor Bodyguard",
+      "Doctrina Imperatives"
     ],
     "modelGroups": {
       "x-101-legends": {

@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -411,7 +411,7 @@
       "Science Guild Support",
       "Resource Transmutation",
       "Prioritised Efficiency",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "arkanyst-evaluator": {
@@ -522,8 +522,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -668,7 +668,7 @@
       "Relentless Avalanche",
       "Leader",
       "Prioritised Efficiency",
-      "Feel No Pain"
+      "Feel No Pain 4+"
     ],
     "modelGroups": {
       "berehk-stornbr-w": {
@@ -956,10 +956,9 @@
       }
     ],
     "abilities": [
-      "Multi-spectral visor",
+      "Multispectral Visor",
       "Brôkhyr Guild Support",
       "Leader",
-      "Unit Composition",
       {
         "name": "Forgewrought Expertise",
         "phase": [
@@ -1458,7 +1457,7 @@
       "Cyberstimms",
       "Subterranean Explosives",
       "Prioritised Efficiency",
-      "Feel No Pain"
+      "Feel No Pain 4+"
     ],
     "modelGroups": {
       "beserk": {
@@ -2868,8 +2867,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -3058,8 +3057,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -3346,7 +3345,6 @@
       "Invulnerable Save",
       "Fortify (Psychic)",
       "Grimnyr's Regard",
-      "Unit Composition",
       "Prioritised Efficiency"
     ],
     "modelGroups": {
@@ -3473,7 +3471,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -3707,10 +3705,10 @@
     ],
     "abilities": [
       "Luck Has, Need Keeps, Toil Earns",
-      "Pan-spectral Scanning",
+      "Panspectral Scanning",
       "Weavefield crest",
       "Prioritised Efficiency",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "theyn": {
@@ -4255,9 +4253,9 @@
     "abilities": [
       "MultiCOG Targeting",
       "Damaged: 1-5 wounds remaining",
-      "Pan spectral scanner",
+      "Panspectral Scanner",
       "Prioritised Efficiency",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "hekaton-land-fortress": {
@@ -4502,11 +4500,11 @@
     ],
     "abilities": [
       "Outflanking Mag-Riders",
-      "Comms array",
-      "Pan-spectral scanner",
+      "Multiwave Comms Array",
+      "Panspectral Scanner",
       "Rollbar searchlight",
       "Prioritised Efficiency",
-      "Scouts"
+      "Scouts 9\""
     ],
     "modelGroups": {
       "hernkyn-pioneer": {
@@ -5930,9 +5928,9 @@
     "abilities": [
       "Scanner Uplinks",
       "Smoke Launcher",
-      "Deadly Demise",
-      "Firing Deck",
-      "Scouts",
+      "Deadly Demise 1",
+      "Firing Deck 5",
+      "Scouts 9\"",
       "Prioritised Efficiency"
     ],
     "modelGroups": {
@@ -6067,8 +6065,8 @@
       "Opportunistic Manoeuvre",
       "Smoke Launcher",
       "Prioritised Efficiency",
-      "Scouts",
-      "Deadly Demise"
+      "Scouts 9\"",
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "kapricus-defender": {
@@ -8452,8 +8450,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -8792,8 +8790,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -9041,7 +9039,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -9413,7 +9411,7 @@
     "abilities": [
       "Blistering Advance",
       "Prioritised Efficiency",
-      "Deadly Demise"
+      "Deadly Demise 1"
     ],
     "modelGroups": {
       "sagitaur": {
@@ -9527,7 +9525,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -9606,7 +9604,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -10640,7 +10638,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -10745,7 +10743,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -10838,8 +10836,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -10952,8 +10950,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {

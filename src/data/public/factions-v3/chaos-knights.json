@@ -41,10 +41,10 @@
       }
     ],
     "abilities": [
-      "Howling Horde",
+      "Accursed Horde",
       "Dark Pacts",
-      "Feel No Pain",
-      "Scouts"
+      "Feel No Pain 6+",
+      "Scouts 6\""
     ],
     "modelGroups": {
       "torment": {
@@ -268,7 +268,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -378,8 +378,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -540,7 +540,7 @@
       "Invulnerable Save",
       "Sunderer of Fortresses",
       "Damaged: 1-10 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -692,7 +692,7 @@
       "Invulnerable Save",
       "Bastion of Firepower",
       "Damaged: 1-10 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -1010,7 +1010,7 @@
       },
       "Unrestrained Terror (Aura)",
       "Damaged: 1-10 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -1292,7 +1292,7 @@
       "Macro-extinction Protocols",
       "Consumed with Hunger (Aura)",
       "Damaged: 1-10 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -1524,7 +1524,7 @@
       "Storm of Bolts",
       "Offerings for the Dark Gods (Aura)",
       "Damaged: 1-10 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -1759,7 +1759,7 @@
       "Shock Charge",
       "Dark Fervour (Aura)",
       "Damaged: 1-10 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -2048,7 +2048,7 @@
       },
       "Damaged: 1-9 wounds remaining",
       "Huntmaster (Aura)",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -2370,7 +2370,7 @@
       "Grav-pinned",
       "Preysight (Aura)",
       "Damaged: 1-9 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Harbingers of Dread",
       "Super-Heavy Walker"
     ],
@@ -4332,8 +4332,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -4522,8 +4522,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -4638,7 +4638,7 @@
     "abilities": [
       "Fearsome (Aura)",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "gellerpox-mutant": {
@@ -4787,7 +4787,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -5049,7 +5049,7 @@
       },
       "Damaged: 1-9 wounds remaining",
       "Super-Heavy Walker",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -5321,7 +5321,7 @@
       "Obsessive Ruthlessness",
       "Damaged: 1-9 wounds remaining",
       "Super-Heavy Walker",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -5736,7 +5736,7 @@
       "Seething Hatred",
       "Damaged: 1-9 wounds remaining",
       "Super-Heavy Walker",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -6186,7 +6186,7 @@
       "Bloodlust",
       "Damaged: 1-9 wounds remaining",
       "Super-Heavy Walker",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -6437,7 +6437,7 @@
       "Close-range Killers (Aura)",
       "Damaged: 1-9 wounds remaining",
       "Super-Heavy Walker",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -6762,7 +6762,7 @@
       "Invulnerable Save",
       "Damaged: 1-10 wounds remaining",
       "Super-Heavy Walker",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -6927,8 +6927,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -7016,7 +7016,7 @@
     ],
     "abilities": [
       "Mischief Makers (Aura)",
-      "Feel No Pain",
+      "Feel No Pain 6+",
       "Dark Pacts"
     ],
     "modelGroups": {
@@ -7090,7 +7090,7 @@
       "Voltagheist Field",
       "Servants of the Abyss",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "negavolt-cultist": {
@@ -7179,8 +7179,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -7428,7 +7428,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -7819,7 +7819,7 @@
       "Invulnerable Save",
       "God-machine",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -9005,7 +9005,7 @@
     "abilities": [
       "Wall of Muscle",
       "Dark Pacts",
-      "Feel No Pain"
+      "Feel No Pain 6+"
     ],
     "modelGroups": {
       "renegade-plague-ogryn": {
@@ -9499,7 +9499,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -9578,7 +9578,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -10689,7 +10689,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -10794,7 +10794,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -10887,8 +10887,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -11001,8 +11001,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -11429,7 +11429,7 @@
       "Brigand",
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -11710,7 +11710,7 @@
       "Executioner",
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -12006,7 +12006,7 @@
       "Huntsman",
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -12290,7 +12290,7 @@
       "Karnivore",
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -12614,7 +12614,7 @@
       "Invulnerable Save",
       "Protection Protocols",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Harbingers of Dread"
     ],
     "modelGroups": {
@@ -12951,9 +12951,9 @@
       "Stalker",
       "Invulnerable Save",
       "Damaged: 1-5 wounds remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Harbingers of Dread",
-      "Scouts"
+      "Scouts 6\""
     ],
     "modelGroups": {
       "war-dog-stalker": {
@@ -13239,7 +13239,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -13472,7 +13472,7 @@
       "Damaged: 1-13 wounds remaining",
       "Invulnerable Save",
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {
@@ -13762,7 +13762,7 @@
         ]
       },
       "Striding Colossus",
-      "Deadly Demise",
+      "Deadly Demise 2D6+6",
       "Super-Heavy Walker"
     ],
     "modelGroups": {

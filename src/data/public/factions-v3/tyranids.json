@@ -154,7 +154,7 @@
       "Borewyrm Infestation",
       "Unaligned Forces",
       "Deep Strike",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "ambull-legends": {
@@ -238,7 +238,8 @@
     "abilities": [
       "Overgrown Barbs",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6",
+      "Synapse"
     ],
     "modelGroups": {
       "barbed-hierodule-legends": {
@@ -443,8 +444,8 @@
           "Command"
         ]
       },
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "bastion-legends": {
@@ -573,7 +574,7 @@
     ],
     "abilities": [
       "Seed Spore Mines",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Synapse"
     ],
     "modelGroups": {
@@ -948,7 +949,7 @@
       },
       "Leader",
       "Invulnerable Save (4+)",
-      "Scouts",
+      "Scouts 8\"",
       "Synapse",
       "Shadow in the Warp"
     ],
@@ -1137,7 +1138,7 @@
     ],
     "abilities": [
       "Blistering Assault",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Synapse"
     ],
     "modelGroups": {
@@ -1474,7 +1475,8 @@
       "Digestion Spine",
       "Damaged: 1-5 Wounds Remaining",
       "Invulnerable Save (5+)",
-      "Deadly Demise"
+      "Deadly Demise D6",
+      "Synapse"
     ],
     "modelGroups": {
       "dimachaeron-legends": {
@@ -1563,7 +1565,7 @@
         ]
       },
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Synapse"
     ],
     "modelGroups": {
@@ -1702,8 +1704,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 10",
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "firestorm-redoubt-legends": {
@@ -1892,8 +1894,8 @@
       "Fortification",
       "Reinforced Cover",
       "Roof Access",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "fortress-of-redemption-legends": {
@@ -2073,7 +2075,7 @@
     "abilities": [
       "Vanguard Predator",
       "Invulnerable Save (5+)",
-      "Scouts",
+      "Scouts 8\"",
       "Synapse"
     ],
     "modelGroups": {
@@ -2177,7 +2179,7 @@
     "abilities": [
       "Drone Commander (Aura)",
       "Unaligned Forces",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "guardian-drone-legends": {
@@ -2293,7 +2295,7 @@
     "abilities": [
       "Spore Mine Cysts",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Hover",
       "Synapse"
     ],
@@ -2415,7 +2417,7 @@
     "abilities": [
       "Damaged: 1-10 wounds remaining",
       "Frenzied Metabolism",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Hover",
       "Synapse"
     ],
@@ -2519,7 +2521,7 @@
     "abilities": [
       "Grisly Spectacle",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Synapse"
     ],
     "modelGroups": {
@@ -2637,7 +2639,7 @@
       "Apex-beast",
       "Stalking Forward",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise 2D6",
       "Synapse"
     ],
     "modelGroups": {
@@ -2772,7 +2774,7 @@
       "Airborne Predator",
       "Damaged: 1-4 Wounds Remaining",
       "Hover",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Synapse"
     ],
     "modelGroups": {
@@ -3310,7 +3312,7 @@
       "Leader",
       "Invulnerable Save (4+)",
       "Will of the Hive Mind",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Shadow in the Warp",
       "Synapse"
     ],
@@ -3965,7 +3967,7 @@
       "Alpha Invader",
       "Hypersensory Array",
       "Leader",
-      "Shadow in the Warp",
+      "Shadow In The Warp (Ravener Prime only)",
       "Deep Strike",
       "Synapse"
     ],
@@ -5835,8 +5837,8 @@
       "Fortification",
       "Damaged: 1-10 Wounds Remaining",
       "Roof Access",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "macro-cannon-aquila-strongpoint-legends": {
@@ -6205,7 +6207,9 @@
       "Enhanced Toxic Miasma",
       "Prey Adaptation",
       "Leader",
-      "Stealth"
+      "Stealth",
+      "Synapse",
+      "Shadow in the Warp"
     ],
     "modelGroups": {
       "malanthrope-legends": {
@@ -6302,7 +6306,7 @@
       "Encephalic Diffusion (Aura, Psychic)",
       "Damaged: 1-5 Wounds Remaining",
       "Invulnerable Save (4+)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Shadow in the Warp",
       "Synapse"
     ],
@@ -7069,7 +7073,7 @@
     "abilities": [
       "Node Lash (Psychic)",
       "Psychic Terror (Psychic)",
-      "Synaptic Relays",
+      "Neuroloids",
       "Leader",
       "Invulnerable Save (4+)",
       "Shadow in the Warp",
@@ -8067,7 +8071,7 @@
       "Harpoon Barbs",
       "Damaged: 1-5 Wounds Remaining",
       "Singular Purpose",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Shadow in the Warp",
       "Synapse"
     ],
@@ -8200,8 +8204,8 @@
       "Invulnerable Save (4+)",
       "Singular Purpose",
       "Damaged: 1-5 Wounds Remaining",
-      "Unnatural Resistance",
-      "Deadly Demise",
+      "Unnatural Resilience",
+      "Deadly Demise D6",
       "Shadow in the Warp",
       "Synapse"
     ],
@@ -8295,7 +8299,7 @@
       },
       "Leader",
       "Synapse",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "old-one-eye": {
@@ -8668,8 +8672,7 @@
       "Deep Strike",
       "Lone Operative",
       "Stealth",
-      "Synapse",
-      "Shadow in the Warp"
+      "Synapse"
     ],
     "modelGroups": {
       "parasite-of-mortrex": {
@@ -8760,8 +8763,8 @@
       "Reinforced Cover",
       "Damaged: 1-6 Wounds Remaining",
       "Fortification",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D6",
+      "Firing Deck 10"
     ],
     "modelGroups": {
       "plasma-obliterator-legends": {
@@ -9009,7 +9012,7 @@
       "Invulnerable Save (5+)",
       "Fortification",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "primaris-redoubt-legends": {
@@ -10309,9 +10312,9 @@
     "abilities": [
       "Bio-stimulus",
       "Feeding Frenzy",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Synapse",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "psychophage": {
@@ -10401,7 +10404,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Synapse"
     ],
     "modelGroups": {
@@ -10792,7 +10795,7 @@
           "Shooting"
         ]
       },
-      "Deadly Demise",
+      "Deadly Demise 1",
       "Synapse"
     ],
     "modelGroups": {
@@ -10877,7 +10880,8 @@
     "abilities": [
       "Irresistible Force",
       "Damaged: 1-6 Wounds Remaining",
-      "Deadly Demise"
+      "Deadly Demise D6",
+      "Synapse"
     ],
     "modelGroups": {
       "scythed-hierodule-legends": {
@@ -10963,7 +10967,8 @@
     ],
     "abilities": [
       "Chitinous Horrors",
-      "Deep Strike"
+      "Deep Strike",
+      "Synapse"
     ],
     "modelGroups": {
       "sky-slasher-swarm": {
@@ -11055,7 +11060,7 @@
       "Reinforced Cover",
       "Invulnerable Save (5+)",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "skyshield-landing-pad-legends": {
@@ -11134,7 +11139,7 @@
     "abilities": [
       "Unaligned Forces",
       "Threat Level Rising",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "spindle-drone": {
@@ -11334,7 +11339,7 @@
         ]
       },
       "Hive Defences",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Synapse"
     ],
     "modelGroups": {
@@ -12139,7 +12144,7 @@
       },
       "Brood Progenitor (Aura, Psychic)",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Shadow in the Warp",
       "Synapse"
     ],
@@ -12456,7 +12461,7 @@
       "Domination of the Hive Mind (Aura)",
       "Leader",
       "Invulnerable Save (4+)",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Shadow in the Warp",
       "Synapse"
     ],
@@ -12551,7 +12556,7 @@
         ]
       },
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Synapse"
     ],
     "modelGroups": {
@@ -13877,7 +13882,7 @@
     ],
     "abilities": [
       "Aerial Seeding",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Synapse"
     ],
@@ -14005,7 +14010,7 @@
     "abilities": [
       "Resilient Organism",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "Synapse"
     ],
     "modelGroups": {
@@ -14300,7 +14305,7 @@
       "Unaligned Forces",
       "Reinforced Cover",
       "Fortification",
-      "Deadly Demise"
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "vengeance-weapon-battery-legends": {
@@ -14482,7 +14487,7 @@
       "Fortification",
       "Reinforced Cover",
       "Invulnerable Save (4+)",
-      "Deadly Demise"
+      "Deadly Demise D6"
     ],
     "modelGroups": {
       "void-shield-generator-legends": {
@@ -14653,8 +14658,8 @@
       "Roof Access",
       "Reinforced Cover",
       "Fortification",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
     ],
     "modelGroups": {
       "vortex-missile-strongpoint-legends": {
@@ -14767,8 +14772,8 @@
           "Command"
         ]
       },
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 6",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "wall-of-martyrs-bunker-legends": {
@@ -15351,7 +15356,7 @@
       },
       "Invulnerable Save (4+)",
       "Will of the Hive Mind",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Deep Strike",
       "Shadow in the Warp",
       "Synapse"
