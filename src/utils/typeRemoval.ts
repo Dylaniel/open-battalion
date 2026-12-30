@@ -113,13 +113,20 @@ const namedByRules = (unit: Unit): Set<string> => {
 
 /**
  * The options no limit can tell apart, per member: option id to its choice group. Such an option
- * has no limit of its own, no rule or group names it, and its group has no default, so only the
- * group's total of picks is ever read.
+ * has no limit of its own on any ModelGroup (a unit-wide cap counts an id's copies on all of
+ * them), no rule or group names its id, and its group has no default, so its copies are only ever
+ * read in the group's total of picks.
  */
 const alikeOptions = (unit: Unit): Map<string, Map<string, string>> => {
   const named = namedByRules(unit);
+  const groupsOfUnit = Object.values(unit.modelGroups ?? {});
+  groupsOfUnit.forEach((member) =>
+    member.availableOptions.forEach((o) => {
+      if (!Object.keys(o).every((key) => PLAIN_FIELDS.includes(key))) named.add(o.id);
+    })
+  );
   return new Map(
-    Object.values(unit.modelGroups ?? {}).map((member) => {
+    groupsOfUnit.map((member) => {
       const groups = new Set(
         (member.wargearGroups ?? []).filter((g) => g.defaultOptionIds.length === 0).map((g) => g.id)
       );
@@ -130,7 +137,7 @@ const alikeOptions = (unit: Unit): Map<string, Map<string, string>> => {
         if (groupId === undefined || !groups.has(groupId) || named.has(o.id)) return;
         if (ids.indexOf(o.id) !== ids.lastIndexOf(o.id) || (o.exclusiveWith?.length ?? 0) > 0)
           return;
-        if (Object.keys(o).every((key) => PLAIN_FIELDS.includes(key))) alike.set(o.id, groupId);
+        alike.set(o.id, groupId);
       });
       return [member.id, alike];
     })

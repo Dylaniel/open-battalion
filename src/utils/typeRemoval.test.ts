@@ -183,6 +183,37 @@ describe('which model a header "-" takes', () => {
     );
   });
 
+  it('counts copies toward a unit-wide cap that only another group of the id carries', () => {
+    const arms = (extra: Partial<ModelGroup['availableOptions'][number]> = {}) => ({
+      availableOptions: [{ ...option('x', 'X', 'arms'), ...extra }, option('y', 'Y', 'arms')],
+      wargearGroups: [choice('arms', 0, 1, [])],
+    });
+    // The leader caps X over the whole unit: four at nine models, three with fewer.
+    const leader = arms({
+      unitMax: 4,
+      limitModifiers: [{ ...below(9, 3), field: 'unitMax' }],
+    });
+    leader.availableOptions.pop();
+    const capped = sheet(
+      [
+        member('lead', 'trooper', {
+          ...leader,
+          category: 'leader',
+          minQuantity: 1,
+          maxQuantity: 1,
+        }),
+        member('troop', 'trooper', { ...arms(), minQuantity: 2, maxQuantity: 8 }),
+      ],
+      [3, 4, 5, 6, 7, 8, 9].map((n) => ({ lead: 1, troop: n - 1 }))
+    );
+    const unit = unitOf(capped, { lead: 1, troop: 8 }, { lead: { x: 1 }, troop: { x: 3, y: 4 } });
+    const result = minus(unit, 'trooper');
+    expect(result.next.composition).toEqual({ lead: 1, troop: 7 });
+    expect(result.next.wargear).toEqual({ lead: { x: 1 }, troop: { x: 2, y: 4 } });
+    expect(result.withModel).toEqual(['X']);
+    expect(result.takenOff).toEqual([]);
+  });
+
   it('takes a variant model, and names its weapon, when it is the most common', () => {
     const variants = sheet(
       [
