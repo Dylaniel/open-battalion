@@ -65,12 +65,12 @@ describe('an ability named with its value', () => {
   });
   const sheet = sheetOf(swap, wrap('infoLinks', link('l-own', 'Boom', 'D3')));
 
-  it('holds it on a [Crucible] character and not on an ordinary unit', () => {
+  it('holds the valued name on both a [Crucible] character and an ordinary unit', () => {
     const { built, context, names } = finish(sheet);
     expect(names()).toEqual(['Boom D3', 'Crucible']);
     const ordinary = collectAbilities(built.index, built.sheet, context, newDiagnostics(), 'u');
-    expect(ordinary.map((ability) => ability.name)).toContain('Boom');
-    expect(ordinary.map((ability) => ability.name)).not.toContain('Boom D3');
+    expect(ordinary.map((ability) => ability.name)).toContain('Boom D3');
+    expect(ordinary.map((ability) => ability.name)).not.toContain('Boom');
   });
 
   it('names what the sheet holds when a pick takes it away', () => {

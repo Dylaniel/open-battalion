@@ -61,6 +61,18 @@ describe('resolveUnit', () => {
     expect(names(resolveUnit(heroWith('stone')))).toEqual(['Born Here', 'Still']);
   });
 
+  it('removes a valued rule by its exact valued name and replaces it when the pick gives another value', () => {
+    const unit = heroWith('stone');
+    unit.abilities = [{ name: 'Pulse Blast D3', description: 'Generic pulse.' }, 'Born Here'];
+    const opt = unit.modelGroups![HERO].availableOptions.find((o) => o.id === 'stone')!;
+    opt.effect!.removeAbilities = ['Pulse Blast D3'];
+    opt.effect!.abilities = [{ name: 'Pulse Blast D6', description: 'Generic pulse.' }];
+    expect(names(resolveUnit(unit))).toEqual(['Born Here', 'Pulse Blast D6']);
+
+    opt.effect!.abilities = [{ name: 'Still', description: 'Invented.' }];
+    expect(names(resolveUnit(unit))).toEqual(['Born Here', 'Still']);
+  });
+
   it('lists fixed equipment and the weapons the held options name', () => {
     expect(weaponIds(resolveUnit(heroWith()))).toEqual(['old-blade']);
     expect(weaponIds(resolveUnit(heroWith('sky', 'drake', 'spear')))).toEqual([
