@@ -28,6 +28,8 @@
           "additionalProperties": { "$ref": "#/definitions/modelGroup" }
         },
         "pointTiers": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/pointTier" } },
+        "pointsByType": { "const": true },
+        "modelSwap": { "$ref": "#/definitions/modelSwap" },
         "wargearPoints": {
           "type": "object",
           "additionalProperties": { "$ref": "#/definitions/count" }
@@ -65,6 +67,16 @@
         "name": { "$ref": "#/definitions/text" },
         "stats": { "$ref": "#/definitions/stats" },
         "weapons": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/weapon" } }
+      }
+    },
+    "modelSwap": {
+      "description": "The one step from the standard squad to the smaller make-up (model group id to models).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["out", "in"],
+      "properties": {
+        "out": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } },
+        "in": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } }
       }
     },
     "sharedLimit": {

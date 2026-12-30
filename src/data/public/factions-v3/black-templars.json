@@ -5198,14 +5198,41 @@
           "neophyte-w-astartes-shotgun": 0,
           "neophyte-w-boltgun": 5,
           "initiate-w-astartes-chainsword": 0,
+          "initiate-w-boltgun": 4,
+          "initiate-w-heavy": 0,
+          "initiate-w-special": 0,
+          "sword-brother": 1
+        },
+        "points": 135
+      },
+      {
+        "composition": {
+          "neophyte-w-combat-knife": 0,
+          "neophyte-w-astartes-shotgun": 0,
+          "neophyte-w-boltgun": 0,
+          "initiate-w-astartes-chainsword": 0,
           "initiate-w-boltgun": 9,
           "initiate-w-heavy": 0,
           "initiate-w-special": 0,
           "sword-brother": 1
         },
         "points": 150
+      },
+      {
+        "composition": {
+          "neophyte-w-combat-knife": 0,
+          "neophyte-w-astartes-shotgun": 0,
+          "neophyte-w-boltgun": 10,
+          "initiate-w-astartes-chainsword": 0,
+          "initiate-w-boltgun": 9,
+          "initiate-w-heavy": 0,
+          "initiate-w-special": 0,
+          "sword-brother": 1
+        },
+        "points": 290
       }
     ],
+    "pointsByType": true,
     "sharedLimits": [
       {
         "id": "neophyte-w-combat-knife-neophyte-w-astartes-shotgun-neophyte",

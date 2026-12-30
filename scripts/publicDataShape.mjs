@@ -29,6 +29,8 @@ export const UNIT_KEYS = [
   'detachmentBonuses',
   'modelGroups',
   'pointTiers',
+  'pointsByType',
+  'modelSwap',
   'wargearPoints',
   'unitWargearGroups',
   'unitWargearOptions',

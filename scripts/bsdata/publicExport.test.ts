@@ -95,6 +95,8 @@ const fullPrivateUnit = (): Unit => ({
   crucible: true,
   inPlayOnly: true,
   wargearPoints: { 'power fist': 5 },
+  pointsByType: true,
+  modelSwap: { out: { leader: 1 }, in: { troops: 1 } },
   unitWargearGroups: [
     {
       id: 'allegiance',
