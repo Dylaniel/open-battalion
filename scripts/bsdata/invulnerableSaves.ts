@@ -10,6 +10,10 @@
  *
  * The statline takes a roll, what kind of attack it is limited to or better against, and the item
  * that limits it. A text that only says a save can't be re-rolled puts no limit on when it holds.
+ *
+ * A model a text names must be a model group or, in a unit of one, the unit: a condition reads like a
+ * name ("After moving it has ..."), and in a unit of one it would pass as a save that always holds.
+ * A model an entry's name names is taken as it stands there, unless it is plainly a condition.
  */
 
 import type { InvulnerableSaveFields, ModelGroup, Unit, UnitStats } from '../../src/types/army';
@@ -30,6 +34,8 @@ export interface SaveEntry {
   saves: Save[];
   /** The one model that has it. */
   only?: string;
+  /** `only` comes from the entry's name, not from its text. */
+  fromName?: boolean;
   /** The one model that does not. */
   except?: string;
   /** Worded for the whole unit: an extra statline has it too. */
@@ -76,6 +82,9 @@ const THIS_MODEL = /^(this model|the bearer)$/i;
 const THIS_UNIT = /^(this unit|models? in this units?)$/i;
 /** Words no model's name holds: a subject with one says when or to whom, which no form reads. */
 const NOT_A_NAME = /\b(this|that|while|if|when|until|once|each|bearer|models?|units?)\b/i;
+/** An entry's name with one of these says when the save holds, and names no model. */
+const CONDITION =
+  /\b(while|whilst|when|if|unless|until|once|after|before|during|against|only|each|within|wounded|battle-shocked)\b/i;
 
 /** BSData marks and line breaks don't change what a text says. */
 const clean = (text: string): string =>
@@ -184,8 +193,9 @@ export const readSaveAbility = (
   const entry = readText(name, text, itemName);
   if (entry === undefined) return 'unread';
   const named = nameSubject(name);
+  if (named !== undefined && CONDITION.test(named)) return 'unread';
   if (entry.only === undefined && entry.except === undefined && named !== undefined) {
-    return { ...entry, only: named, wholeUnit: false };
+    return { ...entry, only: named, fromName: true, wholeUnit: false };
   }
   return entry;
 };
@@ -240,10 +250,13 @@ export const combineSaves = (entries: readonly SaveEntry[]): InvulnerableSaveFie
   return see === undefined ? fields : { ...fields, invulnerableSaveSee: see };
 };
 
+const sameModel = (own: string | undefined, said: string): boolean => {
+  const bare = (name: string): string => plainName(name).replace(/^(an?|the) /, '');
+  return own !== undefined && bare(own) === bare(said);
+};
+
 const isModel = (group: ModelGroup, name: string): boolean =>
-  [group.typeName, group.name].some(
-    (own) => own !== undefined && plainName(own) === plainName(name)
-  );
+  [group.typeName, group.name].some((own) => sameModel(own, name));
 
 const SIX = ['movement', 'toughness', 'save', 'wounds', 'leadership', 'objectiveControl'] as const;
 
@@ -270,8 +283,10 @@ export const applyInvulnerableSaves = (unit: Unit, problems: Set<string>): void 
   const several = groups.length > 1;
   entries.forEach((entry) => {
     [entry.only, entry.except].forEach((name) => {
-      if (several && name !== undefined && !groups.some((group) => isModel(group, name))) {
-        found.push('a save names "' + name + '", which no model group is');
+      if (name === undefined || groups.some((group) => isModel(group, name))) return;
+      if (several) found.push('a save names "' + name + '", which no model group is');
+      else if (!entry.fromName && !sameModel(unit.name, name)) {
+        found.push('a save names "' + name + '", which is neither the unit nor its model');
       }
     });
   });
@@ -289,7 +304,7 @@ export const applyInvulnerableSaves = (unit: Unit, problems: Set<string>): void 
   const named = entries.filter((entry) => entry.only !== undefined);
   const others = entries.filter((entry) => entry.only === undefined);
   const forGroup = (group: ModelGroup): SaveEntry[] => {
-    // A unit with one model group takes a save whatever model it names.
+    // A unit with one model group takes a save whatever model it names; a text's was checked above.
     const own = named.filter((entry) => !several || isModel(group, entry.only ?? ''));
     return (own.length > 0 ? own : others).filter(
       (entry) => entry.except === undefined || !isModel(group, entry.except)

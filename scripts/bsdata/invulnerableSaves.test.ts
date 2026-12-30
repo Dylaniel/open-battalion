@@ -199,6 +199,57 @@ describe('which models have it', () => {
   });
 });
 
+describe('a condition that reads like a name', () => {
+  const stops = (unit: Unit, said: RegExp): void => {
+    const before = JSON.stringify(unit);
+    expect(run(unit)).toEqual([expect.stringMatching(said)]);
+    expect(JSON.stringify(unit)).toBe(before);
+  };
+  const alone = () => [group('Test Trooper')];
+
+  it.each([
+    'During battle it has a 5+ invulnerable save.',
+    'After moving it has a 5+ invulnerable save.',
+    'It never has a 5+ invulnerable save.',
+    'Friendly walkers nearby have a 5+ invulnerable save.',
+  ])('stops the run on a unit of one model group: "%s"', (description) => {
+    stops(unitOf(alone(), [save(description)]), /neither the unit nor its model/);
+    stops(
+      unitOf([], [save(description)], { modelGroups: undefined }),
+      /neither the unit nor its model/
+    );
+  });
+
+  it('stops it where the text only names the models and the name has the roll', () => {
+    const entry = save('Battle-shocked models only.', 'Invulnerable Save (5+*)');
+    stops(unitOf(alone(), [entry]), /neither the unit nor its model/);
+  });
+
+  it.each([
+    'Invulnerable Save (while wounded)',
+    'Invulnerable Save: against big attacks',
+    'Invulnerable Save [after moving]',
+  ])('stops it for an entry name that is one: "%s"', (name) => {
+    stops(unitOf(alone(), [save('5+', name)]), /no known form/);
+  });
+
+  it.each([
+    'Test Squad has a 5+ invulnerable save.',
+    'A Test Trooper has a 5+ invulnerable save.',
+    'The Test Squad has a 5+ invulnerable save.',
+  ])('reads the unit or its model group: "%s"', (description) => {
+    const unit = unitOf(alone(), [save(description)]);
+    expect(run(unit)).toEqual([]);
+    expect(savesOf(unit)).toEqual([{ invulnerableSave: '5+' }]);
+  });
+
+  it('matches a name that begins with an article', () => {
+    const unit = unitOf([group('The Herald')], [save('The Herald has a 5+ invulnerable save.')]);
+    expect(run(unit)).toEqual([]);
+    expect(savesOf(unit)).toEqual([{ invulnerableSave: '5+' }]);
+  });
+});
+
 describe('statlines', () => {
   const extra = { name: 'Small Ones', stats: { ...line, wounds: 9 } };
 
