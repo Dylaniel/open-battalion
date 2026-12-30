@@ -19131,6 +19131,289 @@
     ]
   },
   {
+    "id": "death-rider-commissar-legends",
+    "name": "Death Rider Commissar [Legends]",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 35,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": "4+",
+      "wounds": 4,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [
+      {
+        "id": "death-mask-of-ollanius",
+        "name": "Death Mask of Ollanius",
+        "points": 10
+      },
+      {
+        "id": "drill-commander",
+        "name": "Drill Commander",
+        "points": 20
+      },
+      {
+        "id": "reactive-command",
+        "name": "Reactive Command",
+        "points": 15
+      },
+      {
+        "id": "grand-strategist",
+        "name": "Grand Strategist",
+        "points": 15
+      },
+      {
+        "id": "bombast-class-vox-array",
+        "name": "Bombast-class Vox-array",
+        "points": 35
+      },
+      {
+        "id": "priority-drop-beacon",
+        "name": "Priority-drop Beacon",
+        "points": 30
+      },
+      {
+        "id": "advance-augury",
+        "name": "Advance Augury",
+        "points": 15
+      },
+      {
+        "id": "shroud-projector",
+        "name": "Shroud Projector",
+        "points": 15
+      },
+      {
+        "id": "eager-advance",
+        "name": "Eager Advance",
+        "points": 20
+      },
+      {
+        "id": "flash-grenades",
+        "name": "Flash Grenades",
+        "points": 20
+      },
+      {
+        "id": "stalwarts-honours",
+        "name": "Stalwart's Honours",
+        "points": 15
+      },
+      {
+        "id": "legacy-sidearm",
+        "name": "Legacy Sidearm",
+        "points": 10
+      },
+      {
+        "id": "bold-leadership",
+        "name": "Bold Leadership",
+        "points": 25
+      },
+      {
+        "id": "sacred-unguents",
+        "name": "Sacred Unguents",
+        "points": 10
+      },
+      {
+        "id": "vanguard-honours",
+        "name": "Vanguard Honours",
+        "points": 15
+      },
+      {
+        "id": "smoke-grenades",
+        "name": "Smoke Grenades",
+        "points": 10
+      },
+      {
+        "id": "indomitable-steed",
+        "name": "Indomitable Steed",
+        "points": 15
+      },
+      {
+        "id": "calm-under-fire",
+        "name": "Calm Under Fire",
+        "points": 15
+      },
+      {
+        "id": "veteran-crew",
+        "name": "Veteran Crew",
+        "points": 20
+      },
+      {
+        "id": "regimental-banner",
+        "name": "Regimental Banner",
+        "points": 20
+      },
+      {
+        "id": "guerrilla-honours",
+        "name": "Guerrilla Honours",
+        "points": 25
+      },
+      {
+        "id": "scare-gas-grenades",
+        "name": "Scare Gas Grenades",
+        "points": 5
+      },
+      {
+        "id": "tripwires",
+        "name": "Tripwires",
+        "points": 20
+      },
+      {
+        "id": "survival-gear",
+        "name": "Survival Gear",
+        "points": 5
+      },
+      {
+        "id": "abhuman-detail",
+        "name": "Abhuman Detail",
+        "points": 20
+      },
+      {
+        "id": "aquilan-eye",
+        "name": "Aquilan Eye",
+        "points": 20
+      },
+      {
+        "id": "laud-hailer",
+        "name": "Laud Hailer",
+        "points": 10
+      },
+      {
+        "id": "spec-ops-veteran",
+        "name": "Spec Ops Veteran",
+        "points": 15
+      },
+      {
+        "id": "battalion-commander",
+        "name": "Battalion Commander",
+        "points": 30
+      },
+      {
+        "id": "titan-killer",
+        "name": "Titan Killer",
+        "points": 20
+      },
+      {
+        "id": "assault-hatches",
+        "name": "Assault Hatches",
+        "points": 25
+      },
+      {
+        "id": "engine-speaker",
+        "name": "Engine Speaker",
+        "points": 15
+      },
+      {
+        "id": "omnissian-unguents-aura",
+        "name": "Omnissian Unguents (Aura)",
+        "points": 30
+      },
+      {
+        "id": "grand-strategist-2",
+        "name": "Grand Strategist",
+        "points": 25
+      },
+      {
+        "id": "exemplary-officer",
+        "name": "Exemplary Officer",
+        "points": 20
+      },
+      {
+        "id": "master-manoeuvrist",
+        "name": "Master Manoeuvrist",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "commisars-pistol",
+        "name": "Commisar's pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "commissars-close-combat-weapon",
+        "name": "Commissar’s close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "savage-claws",
+        "name": "Savage claws",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Summary Execution",
+      "Political Overwatch",
+      "Invulnerable Save (5+)",
+      "Leader"
+    ],
+    "modelGroups": {
+      "death-rider-commissar-legends": {
+        "id": "death-rider-commissar-legends",
+        "name": "Death Rider Commissar [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "4+",
+          "wounds": 4,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "commisars-pistol",
+          "commissars-close-combat-weapon",
+          "savage-claws"
+        ],
+        "wargearNames": {
+          "commisars-pistol": "Commisar's pistol",
+          "commissars-close-combat-weapon": "Commissar’s close combat weapon",
+          "savage-claws": "Savage claws"
+        },
+        "typeId": "death-rider-commissar-legends",
+        "typeName": "Death Rider Commissar [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-rider-commissar-legends": 1
+        },
+        "points": 35
+      }
+    ]
+  },
+  {
     "id": "death-riders",
     "name": "Death Riders",
     "faction": "Genestealer Cults",
@@ -23095,6 +23378,270 @@
           "heavy-quad-launcher-team-legends": 1
         },
         "points": 50
+      }
+    ]
+  },
+  {
+    "id": "hells-last-legends",
+    "name": "Hell's Last [Legends]",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "5+",
+      "wounds": 3,
+      "leadership": "7+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "demolitions",
+        "name": "Demolitions",
+        "type": "Assault",
+        "range": 6,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "One Shot"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "type": "Assault",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "dirk",
+        "name": "Dirk",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "hot-shot-laspistol",
+        "name": "Hot-shot laspistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Lesk’s Heroes",
+      "Heroic Example",
+      "Invulnerable Save 5+",
+      "Leader",
+      "Regimental Banner"
+    ],
+    "modelGroups": {
+      "minka-lesk": {
+        "id": "minka-lesk",
+        "name": "Minka Lesk",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "5+",
+          "wounds": 3,
+          "leadership": "7+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "minka-lesk",
+        "typeName": "Minka Lesk"
+      },
+      "lesks-hero": {
+        "id": "lesks-hero",
+        "name": "Lesk's Hero",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "5+",
+          "wounds": 2,
+          "leadership": "7+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "meltagun",
+          "close-combat-weapon",
+          "demolitions"
+        ],
+        "wargearNames": {
+          "meltagun": "Meltagun",
+          "close-combat-weapon": "Close combat weapon",
+          "demolitions": "Demolitions"
+        },
+        "typeId": "lesks-hero",
+        "typeName": "Lesk's Hero"
+      },
+      "lesks-hero-2": {
+        "id": "lesks-hero-2",
+        "name": "Lesk's Hero",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "5+",
+          "wounds": 2,
+          "leadership": "7+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hot-shot-laspistol",
+          "dirk"
+        ],
+        "wargearNames": {
+          "hot-shot-laspistol": "Hot-shot laspistol",
+          "dirk": "Dirk"
+        },
+        "typeId": "lesks-hero-2",
+        "typeName": "Lesk's Hero"
+      },
+      "lesks-hero-3": {
+        "id": "lesks-hero-3",
+        "name": "Lesk's Hero",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "5+",
+          "wounds": 2,
+          "leadership": "7+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "lesks-hero-3",
+        "typeName": "Lesk's Hero"
+      },
+      "lesks-hero-4": {
+        "id": "lesks-hero-4",
+        "name": "Lesk's Hero",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "5+",
+          "wounds": 2,
+          "leadership": "7+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "power-weapon"
+        ],
+        "wargearNames": {
+          "power-weapon": "Power weapon"
+        },
+        "typeId": "lesks-hero-4",
+        "typeName": "Lesk's Hero"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "minka-lesk": 1,
+          "lesks-hero": 1,
+          "lesks-hero-2": 1,
+          "lesks-hero-3": 1,
+          "lesks-hero-4": 1
+        },
+        "points": 80
       }
     ]
   },
@@ -37192,6 +37739,213 @@
           "mukaali-riders": 2
         },
         "points": 110
+      }
+    ]
+  },
+  {
+    "id": "munitorum-servitors-legends",
+    "name": "Munitorum Servitors [Legends]",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 35,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": "4+",
+      "wounds": 1,
+      "leadership": "8+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "servitors-servo-arm",
+        "name": "Servitor's servo arm",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 5
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "type": "Heavy",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 6
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "type": "Heavy",
+        "range": 18,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Heavy",
+          "Melta 2"
+        ],
+        "ballisticSkill": 6
+      },
+      {
+        "id": "plasma-cannon-standard",
+        "name": "➤ Plasma cannon - standard",
+        "type": "Heavy",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Heavy"
+        ],
+        "ballisticSkill": 6
+      },
+      {
+        "id": "plasma-cannon-supercharge",
+        "name": "➤ Plasma cannon - supercharge",
+        "type": "Heavy",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Hazardous",
+          "Heavy"
+        ],
+        "ballisticSkill": 6
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close Combat Weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 5
+      }
+    ],
+    "abilities": [
+      "Mindlock",
+      "Servitor Retinue",
+      "Invulnerable Save 6+"
+    ],
+    "modelGroups": {
+      "munitorum-servitor-w-servitors-servo-arm": {
+        "id": "munitorum-servitor-w-servitors-servo-arm",
+        "name": "Munitorum Servitor w/ Servitor's Servo Arm",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "4+",
+          "wounds": 1,
+          "leadership": "8+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 0,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "servitors-servo-arm"
+        ],
+        "wargearNames": {
+          "servitors-servo-arm": "Servitor's servo arm"
+        },
+        "typeId": "munitorum-servitor",
+        "typeName": "Munitorum Servitor"
+      },
+      "munitorum-servitor-w-special-weapon": {
+        "id": "munitorum-servitor-w-special-weapon",
+        "name": "Munitorum Servitor w/ Special Weapon",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": "4+",
+          "wounds": 1,
+          "leadership": "8+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 0,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "special-weapon-heavy-bolter",
+            "description": "Special Weapon: Heavy bolter",
+            "exclusiveWith": [
+              "special-weapon-multi-melta",
+              "special-weapon-plasma-cannon"
+            ],
+            "name": "Heavy bolter",
+            "groupId": "special-weapon"
+          },
+          {
+            "id": "special-weapon-multi-melta",
+            "description": "Special Weapon: Multi-melta",
+            "exclusiveWith": [
+              "special-weapon-heavy-bolter",
+              "special-weapon-plasma-cannon"
+            ],
+            "name": "Multi-melta",
+            "groupId": "special-weapon"
+          },
+          {
+            "id": "special-weapon-plasma-cannon",
+            "description": "Special Weapon: Plasma cannon",
+            "exclusiveWith": [
+              "special-weapon-heavy-bolter",
+              "special-weapon-multi-melta"
+            ],
+            "name": "Plasma cannon",
+            "groupId": "special-weapon"
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "special-weapon",
+            "name": "Special Weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "munitorum-servitor",
+        "typeName": "Munitorum Servitor"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "munitorum-servitor-w-servitors-servo-arm": 4,
+          "munitorum-servitor-w-special-weapon": 0
+        },
+        "points": 35
       }
     ]
   },

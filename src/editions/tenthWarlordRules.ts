@@ -75,6 +75,8 @@ export const TENTH_ARMY_RULES: ArmyRules = {
       'Cadian Castellan',
       'Cadian Command Squad',
       'Catachan Command Squad',
+      'Death Rider Commissar [Legends]',
+      "Hell's Last [Legends]",
       'Krieg Command Squad',
       'Leman Russ Commander',
       'Primaris Psyker',

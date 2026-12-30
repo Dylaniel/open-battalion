@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Unit } from '../types/army';
+import type { Army, Unit } from '../types/army';
+import type { StoredArmy, StoredUnit } from '../types/storedArmy';
 import { SUB_FACTIONS } from '../data/subFactions';
+import { loadPickerUnits } from './rosterLoader';
+import { hydrateArmies, toStoredArmy, toStoredUnit } from './storedArmyHydration';
 import { dedupeIdenticalDatasheets, withoutInPlayOnly } from './uniqueDatasheets';
-import { SUPPORTED_FACTIONS } from './unitUtils';
+import { createArmyUnit, SUPPORTED_FACTIONS } from './unitUtils';
 import { createRealDataLoader, HAS_REAL_DATA } from './testRealData';
 
 const real = createRealDataLoader();
@@ -291,4 +294,106 @@ describe('withoutInPlayOnly', () => {
     ];
     expect(ids(withoutInPlayOnly(dedupeIdenticalDatasheets(units)))).toEqual(['a', 'b']);
   });
+});
+
+describe.runIf(HAS_REAL_DATA)('datasheets print does not give', () => {
+  /** Roster, the unit its picker leaves out, a newer one still offered, and a stored pick. */
+  const CASES: {
+    faction: string;
+    subFaction?: string;
+    hidden: string;
+    offered?: string;
+    pick?: string;
+  }[] = [
+    {
+      faction: 'Space Marines',
+      subFaction: 'Ultramarines',
+      hidden: 'captain-sicarius',
+      offered: 'cato-sicarius',
+    },
+    {
+      faction: 'Space Marines',
+      subFaction: 'Ultramarines',
+      hidden: 'marneus-calgar',
+      offered: 'marneus-calgar-in-armour-of-antilochus',
+    },
+    {
+      faction: 'Space Marines',
+      subFaction: 'Ultramarines',
+      hidden: 'lieutenant-titus',
+      offered: 'captain-titus',
+    },
+    {
+      faction: 'Space Marines',
+      subFaction: 'Blood Angels',
+      hidden: 'death-company-intercessors',
+      pick: 'weapon-option-astartes-chainsword-heavy-bolt-pistol',
+    },
+    { faction: 'Grey Knights', hidden: 'land-raider-banisher', pick: 'multi-melta' },
+    {
+      faction: 'Thousand Sons',
+      hidden: 'sorcerer-on-disc-of-tzeentch-legends',
+      offered: 'exalted-sorcerer-on-disc-of-tzeentch',
+      pick: 'bolt-pistol-plasma-pistol',
+    },
+  ];
+  const rosterOf = (c: (typeof CASES)[number]): string => c.subFaction ?? c.faction;
+  const picked = async (roster: string): Promise<string[]> =>
+    withoutInPlayOnly(
+      dedupeIdenticalDatasheets(await loadPickerUnits(roster, '10th', real.loadRoster))
+    ).map((u) => u.id);
+
+  it.each(CASES)('$subFaction $faction: the picker leaves out $hidden', async (c) => {
+    const roster = await real.loadRoster(rosterOf(c), '10th');
+    const ids = await picked(rosterOf(c));
+    expect(roster.map((u) => u.id)).toContain(c.hidden);
+    expect(ids).not.toContain(c.hidden);
+    if (c.offered !== undefined) expect(ids).toContain(c.offered);
+  });
+
+  it('still offers the Sorcerer on Disc where print gives it', async () => {
+    for (const roster of ['Chaos Space Marines', 'Chaos Daemons'])
+      expect(await picked(roster)).toContain('sorcerer-on-disc-of-tzeentch-legends');
+  });
+
+  it.each(CASES)(
+    '$subFaction $faction: a saved army holding $hidden loads with points and picks',
+    async (c) => {
+      const sheet = (await real.loadRoster(rosterOf(c), '10th')).find(
+        (u) => u.id === c.hidden
+      ) as Unit;
+      const added: Unit = createArmyUnit(sheet);
+      const [modelGroupId] =
+        Object.entries(sheet.modelGroups ?? {}).find(([, group]) =>
+          group.availableOptions.some((option) => option.id === c.pick)
+        ) ?? [];
+      if (c.pick !== undefined) {
+        expect(modelGroupId).toBeDefined();
+        added.wargear = { [modelGroupId as string]: { [c.pick]: 1 } };
+      }
+      const record: StoredUnit = toStoredUnit(added);
+      const stored: StoredArmy = {
+        id: 'army',
+        armyName: 'Saved',
+        edition: '10th',
+        faction: c.faction,
+        ...(c.subFaction === undefined ? {} : { subFaction: c.subFaction }),
+        detachment: 'D',
+        points: 2000,
+        characters: [record],
+        battleline: [],
+        dedicatedTransports: [],
+        otherDatasheets: [],
+        alliedUnits: [],
+      };
+      const { armies, missing } = await hydrateArmies([stored], real.loadRoster);
+      const army: Army = armies[0];
+      const loaded: Unit = army.characters[0];
+      expect(missing).toEqual([]);
+      expect(loaded.missingDatasheet).toBeUndefined();
+      expect(loaded.totalPoints).toBe(sheet.pointTiers?.[0].points);
+      expect(loaded.wargear).toEqual(added.wargear);
+      expect(toStoredArmy(army).characters[0]).toEqual(toStoredUnit(added, rosterOf(c)));
+    }
+  );
 });

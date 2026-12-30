@@ -395,6 +395,7 @@ const OVERRIDDEN: [string, string, string][] = [
   ['genestealer-cults.json', 'Krieg Command Squad', 'fbcd-274b-0196-b4f6'],
   ['astra-militarum.json', 'Gaunt’s Ghosts', '653d-80-d715-7d55'],
   ['astra-militarum.json', "Hell's Last [Legends]", '2408-cf76-fe11-c6da'],
+  ['genestealer-cults.json', "Hell's Last [Legends]", '2408-cf76-fe11-c6da'],
   ['space-marines.json', 'Company Heroes', '2f2e-d99b-b235-163a'],
   ['leagues-of-votann.json', 'Brôkhyr Iron-master', '8f33-5601-3707-78f4'],
   ['agents-of-the-imperium.json', 'Imperial Navy Breachers', '24d5-9987-4d2-b42b'],
@@ -436,9 +437,9 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
     return out;
   };
 
-  it('reads all 1,778 units', () => {
+  it('reads all 1,788 units', () => {
     expect(files).toHaveLength(34);
-    expect(units).toHaveLength(1778);
+    expect(units).toHaveLength(1788);
   });
 
   it('gives every ModelGroup a typeId and a typeName', () => {
@@ -470,18 +471,18 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
   // 21.24 split three more units (5 more types); Brôkhyr Iron-master was its unit's only merge. It
   // also added the plain Deathwatch Sergeant group, which joins the Sergeant type, and the Command
   // Squad veterans' claws loadout: one more group, the first merge of its unit.
-  it('counts 2,246 types from 3,032 groups', () => {
+  it('counts 2,260 types from 3,047 groups', () => {
     let groups = 0;
     let types = 0;
     units.forEach(({ unit }) => {
       groups += groupsOf(unit).length;
       types += typesIn(unit).size;
     });
-    expect(groups).toBe(3032);
-    expect(types).toBe(2246);
+    expect(groups).toBe(3047);
+    expect(types).toBe(2260);
   });
 
-  it('splits units into 1,372 one-group, 164 several-group without a merge, and 242 with a merge', () => {
+  it('splits units into 1,380 one-group, 165 several-group without a merge, and 243 with a merge', () => {
     const shape = { one: 0, noMerge: 0, merge: 0 };
     units.forEach(({ unit }) => {
       const groups = groupsOf(unit);
@@ -489,7 +490,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       else if (typesIn(unit).size === groups.length) shape.noMerge += 1;
       else shape.merge += 1;
     });
-    expect(shape).toEqual({ one: 1372, noMerge: 164, merge: 242 });
+    expect(shape).toEqual({ one: 1380, noMerge: 165, merge: 243 });
   });
 
   it('counts units by number of types', () => {
@@ -498,7 +499,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       const n = typesIn(unit).size;
       byCount[n] = (byCount[n] ?? 0) + 1;
     });
-    expect(byCount).toEqual({ 1: 1431, 2: 293, 3: 25, 4: 11, 5: 8, 6: 8, 11: 2 });
+    expect(byCount).toEqual({ 1: 1440, 2: 293, 3: 25, 4: 11, 5: 9, 6: 8, 11: 2 });
   });
 
   it('makes the one-type shapes the design names: a vehicle and a character are one type each', () => {
