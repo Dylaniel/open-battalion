@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import type { Army, Unit, UnitRole } from '../types/army';
 import {
   describeSectionMoves,
-  getCategoryRoles,
+  isOfferedUnder,
   moveArmiesToRoleSections,
   moveUnitsToRoleSections,
 } from './armyCategories';
@@ -69,6 +69,36 @@ describe('moveUnitsToRoleSections', () => {
 
     const eleventh = army({ edition: '11th', otherDatasheets: [unit('priest', 'HQ')] });
     expect(moveUnitsToRoleSections(eleventh).army).toBe(eleventh);
+  });
+
+  it('offers allied units under Allied Units only and moves misplaced saved ones there without Warlord', () => {
+    const ambull = unit('ambull-legends', 'HQ', { allyGroup: 'unaligned', isWarlord: true });
+    const titan = unit('warhound-titan', 'HEAVY_SUPPORT', { allyGroup: 'titan' });
+    const sections = [
+      'Characters',
+      'Battleline',
+      'Dedicated Transports',
+      'Other Datasheets',
+      'Allied Units',
+    ];
+    for (const sheet of [ambull, titan]) {
+      expect(sections.filter((name) => isOfferedUnder(sheet, name))).toEqual(['Allied Units']);
+    }
+
+    const before = army({
+      characters: [ambull],
+      otherDatasheets: [titan],
+      alliedUnits: [unit('existing', 'HEAVY_SUPPORT', { allyGroup: 'unaligned' })],
+    });
+    const { army: after, moves } = moveUnitsToRoleSections(before);
+    expect(ids(after.characters)).toEqual([]);
+    expect(ids(after.otherDatasheets)).toEqual([]);
+    expect(ids(after.alliedUnits)).toEqual(['existing', 'ambull-legends', 'warhound-titan']);
+    expect(after.alliedUnits[1].isWarlord).toBeUndefined();
+    expect(moves.map((move) => [move.unitName, move.section, move.lostWarlord])).toEqual([
+      ['Name of ambull-legends', 'Allied Units', true],
+      ['Name of warhound-titan', 'Allied Units', false],
+    ]);
   });
 
   it('gives each army its own sentence, and tells armies with one name apart', () => {
@@ -154,6 +184,7 @@ describe.runIf(HAS_REAL_DATA)('sections over every public datasheet', () => {
     ['Battleline', 'battleline'],
     ['Dedicated Transports', 'dedicatedTransports'],
     ['Other Datasheets', 'otherDatasheets'],
+    ['Allied Units', 'alliedUnits'],
   ] as const;
 
   it('offers each in exactly one section, never moves it there, and moves it from the others', () => {
@@ -165,13 +196,20 @@ describe.runIf(HAS_REAL_DATA)('sections over every public datasheet', () => {
     expect(units.length).toBeGreaterThan(1700);
     const wrong: string[] = [];
     for (const sheet of units) {
-      const offered = SECTIONS.filter(([name]) => getCategoryRoles(name)?.includes(sheet.role));
+      const offered = SECTIONS.filter(([name]) => isOfferedUnder(sheet, name));
       if (offered.length !== 1) {
         wrong.push(`${sheet.id}: offered in ${offered.length}`);
         continue;
       }
       const home = offered[0][1];
       for (const [, key] of SECTIONS) {
+        if (key === 'alliedUnits' && home !== 'alliedUnits') {
+          const stayed = moveUnitsToRoleSections(army({ [key]: [sheet] }));
+          if (stayed.army.alliedUnits.length !== 1 || stayed.moves.length !== 0) {
+            wrong.push(`${sheet.id}: moved out of alliedUnits`);
+          }
+          continue;
+        }
         const result = moveUnitsToRoleSections(army({ [key]: [sheet] }));
         const landed: boolean = result.army[home].length === 1;
         if (!landed || result.moves.length !== (key === home ? 0 : 1)) {

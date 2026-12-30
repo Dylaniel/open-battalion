@@ -3,7 +3,7 @@
  * itself. No side effects, so tests can import it.
  */
 
-import type { Unit, UnitRole } from '../../src/types/army';
+import type { AllyGroup, Unit, UnitRole } from '../../src/types/army';
 import { attr, listOf, resolve } from './common';
 import type { Catalogue, RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { ptsCostOf } from './modelEntries';
@@ -110,6 +110,104 @@ export const unusedBorrowedDatasheets = (
     ids.map((id) => borrowedKey(catalogue, id)).filter((key) => !used.has(key))
   );
 
+/** A library of datasheets print lets other factions' armies take (`Unit.allyGroup`). */
+export interface AllyLibrary {
+  /** The library's catalogue file. */
+  library: string;
+  allyGroup: AllyGroup;
+  /** The faction catalogue files that offer its datasheets. */
+  catalogues: readonly string[];
+  /** BSData ids of its root entries that are left out. */
+  excludedIds: readonly string[];
+}
+
+/** The Imperium and Chaos catalogues, chapters aside: their armies see the Space Marines copies. */
+const IMPERIUM_AND_CHAOS = [
+  'Imperium - Space Marines.cat',
+  'Imperium - Adepta Sororitas.cat',
+  'Imperium - Adeptus Custodes.cat',
+  'Imperium - Adeptus Mechanicus.cat',
+  'Imperium - Agents of the Imperium.cat',
+  'Imperium - Astra Militarum.cat',
+  'Imperium - Grey Knights.cat',
+  'Imperium - Imperial Knights.cat',
+  'Chaos - Chaos Daemons.cat',
+  'Chaos - Chaos Knights.cat',
+  'Chaos - Chaos Space Marines.cat',
+  'Chaos - Death Guard.cat',
+  "Chaos - Emperor's Children.cat",
+  'Chaos - Thousand Sons.cat',
+  'Chaos - World Eaters.cat',
+];
+
+/**
+ * The allied units, by print and not by BSData's links, which leave factions out. Explicit like
+ * the other lists: a library that is missing, a catalogue that takes nothing from it and an
+ * excluded id it does not hold all fail the run. Chapter catalogues are never listed.
+ */
+export const ALLY_LIBRARIES: readonly AllyLibrary[] = [
+  {
+    library: 'Library - Titans.cat',
+    allyGroup: 'titan',
+    // Print: one Titan in an army that is wholly Imperium or wholly Chaos.
+    catalogues: IMPERIUM_AND_CHAOS,
+    excludedIds: [],
+  },
+  {
+    library: 'Unaligned Forces.cat',
+    allyGroup: 'unaligned',
+    catalogues: IMPERIUM_AND_CHAOS.concat([
+      'Aeldari - Craftworlds.cat',
+      'Aeldari - Drukhari.cat',
+      'Genestealer Cults.cat',
+      'Leagues of Votann.cat',
+      'Necrons.cat',
+      'Orks.cat',
+      "T'au Empire.cat",
+      'Tyranids.cat',
+    ]),
+    excludedIds: [
+      '983d-b163-dc9f-3c54', // Sentry Gun: print has no such datasheet
+      '61f3-ff33-ec7a-3546', // Searchlight: print has no such datasheet
+      'a5c2-3951-e727-b64a', // Breaching Robot: print has no such datasheet
+      'f6f8-8759-3282-2ab', // Imperial Fortress Walls [Legends]: no price
+      '20c8-d2-586d-623', // Castellum Stronghold [Legends]: no price
+    ],
+  },
+];
+
+/** How a run records that a catalogue took a library's units, and that an excluded id was there. */
+const receiverKey = (library: string, catalogue: string): string => library + ' > ' + catalogue;
+const exclusionKey = (library: string, id: string): string => library + ' - ' + id;
+
+/**
+ * The listed catalogues that took no unit of their library, as `library > catalogue` (a catalogue
+ * that was not read, or a library that is missing), and the excluded ids that are no root
+ * entry of it, as `library - id`.
+ */
+export const unusedAllyRows = (
+  used: ReadonlySet<string>,
+  listed: readonly AllyLibrary[] = ALLY_LIBRARIES
+): string[] =>
+  listed.flatMap(({ library, catalogues, excludedIds }) =>
+    catalogues
+      .map((catalogue) => receiverKey(library, catalogue))
+      .concat(excludedIds.map((id) => exclusionKey(library, id)))
+      .filter((key) => !used.has(key))
+  );
+
+/** Sets `allyGroup` on the unit of a datasheet an ally library holds, however it was reached. */
+export const markAllyGroup = (
+  unit: Unit,
+  index: SourceIndex,
+  datasheetId: string,
+  listed: readonly AllyLibrary[] = ALLY_LIBRARIES
+): void => {
+  const file = index.byId.get(datasheetId)?.file;
+  const library = listed.find((entry) => entry.library === file);
+  if (library !== undefined) unit.allyGroup = library.allyGroup;
+};
+
 /** Does `owner` link the catalogue with this id and take its root entries? */
 export const importsRootEntries = (owner: Catalogue, targetId: string): boolean =>
   listOf(owner.root, 'catalogueLinks', 'catalogueLink').some(
@@ -141,8 +239,9 @@ export const datasheetLibraryProblems = (
 
 /**
  * The `unit` and `model` root entries of a catalogue, and the listed `upgrade` ones, then those
- * of its listed library, then those it borrows. The catalogue's own come first, so adding a
- * library or a borrowed datasheet cannot change the ids of the units the catalogue already had;
+ * of its listed library, those it borrows and the allied units it offers. The catalogue's own
+ * come first, so adding a library or a borrowed or allied datasheet cannot change the ids of the
+ * units the catalogue already had;
  * an entry reached twice is taken once. A listed
  * `upgrade` entry is returned as a copy typed by its row, so that everything that reads the
  * type (model groups, gear, `hidden` scopes, costed upgrades) treats it as that.
@@ -153,7 +252,8 @@ export const discoverDatasheets = (
   diagnostics: RunDiagnostics,
   libraries: readonly DatasheetLibrary[] = DATASHEET_LIBRARIES,
   upgrades: readonly UpgradeDatasheet[] = UPGRADE_DATASHEETS,
-  borrowed: readonly BorrowedDatasheets[] = BORROWED_DATASHEETS
+  borrowed: readonly BorrowedDatasheets[] = BORROWED_DATASHEETS,
+  allies: readonly AllyLibrary[] = ALLY_LIBRARIES
 ): XmlNode[] => {
   const out: XmlNode[] = [];
   const seen = new Set<string>();
@@ -173,7 +273,13 @@ export const discoverDatasheets = (
     out.push({ ...node, '@_type': upgrade.readAs });
   };
 
-  const considerRoots = (source: Catalogue): void => {
+  const considerRoots = (source: Catalogue, excluded: readonly string[] = []): string[] => {
+    const skipped: string[] = [];
+    const take = (node: XmlNode): void => {
+      const id = attr(node, 'id');
+      if (id !== undefined && excluded.includes(id)) skipped.push(id);
+      else consider(node);
+    };
     const links = listOf(source.root, 'entryLinks', 'entryLink');
     for (let i = 0; i < links.length; i += 1) {
       const target = resolve(index, attr(links[i], 'targetId'));
@@ -181,10 +287,11 @@ export const discoverDatasheets = (
         diagnostics.unresolvedEntryLinks += 1;
         continue;
       }
-      consider(target);
+      take(target);
     }
     const inline = listOf(source.root, 'selectionEntries', 'selectionEntry');
-    for (let i = 0; i < inline.length; i += 1) consider(inline[i]);
+    for (let i = 0; i < inline.length; i += 1) take(inline[i]);
+    return skipped;
   };
 
   considerRoots(catalogue);
@@ -202,6 +309,13 @@ export const discoverDatasheets = (
       consider(target);
       if (out.length > before) diagnostics.borrowedDatasheets.add(borrowedKey(row.catalogue, id));
     });
+  });
+  allies.forEach(({ library, catalogues, excludedIds }) => {
+    const source = index.catalogues.get(library);
+    if (source === undefined || !catalogues.includes(catalogue.file)) return;
+    const before = out.length;
+    considerRoots(source, excludedIds).forEach((id) => diagnostics.allyRows.add(exclusionKey(library, id)));
+    if (out.length > before) diagnostics.allyRows.add(receiverKey(library, catalogue.file));
   });
 
   return out;

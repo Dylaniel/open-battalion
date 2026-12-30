@@ -1,6 +1,6 @@
 # `src/editions/`
 
-What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition)` gives an `EditionDefinition`: factions, sub-factions, detachments, chapter overlays, the faction file importer, generic units, the army total, the limits on copies of a datasheet (`copyLimits`), the Warlord and exclusion rules (`armyRules`) and the composition warnings. 10th is complete; 11th is empty and not selectable until its data exists. Every army names its edition (`Army.edition`) and everything about it is read from that definition. `selectable` is the one switch: import refuses an edition that is not selectable, and accepts it as soon as it is. A stored army loads as its own edition either way.
+What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition)` gives an `EditionDefinition`: factions, sub-factions, detachments, chapter overlays, the faction file importer, generic units, the army total, the limits on copies of a datasheet (`copyLimits`), the Warlord and exclusion rules (`armyRules`), allied unit limits (`allyRules`) and the composition warnings. 10th is complete; 11th is empty and not selectable until its data exists. Every army names its edition (`Army.edition`) and everything about it is read from that definition. `selectable` is the one switch: import refuses an edition that is not selectable, and accepts it as soon as it is. A stored army loads as its own edition either way.
 
 ## Files
 
@@ -12,7 +12,8 @@ What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition
 | `tenthCopyLimits.ts` | 10th's `copyLimits`: the numbers, the names that count as one datasheet (each a print or same-character pair) and the datasheets a Warlord makes Battleline (`warlordBattleline`). A module of its own so the composition warnings can read it without a cycle |
 | `tenthUniqueDatasheets.ts` | Names of the datasheets an army may hold once. Its test compares them with BSData; after a data update that adds or renames a character, update this list |
 | `tenthWarlordRules.ts` | 10th's `armyRules`: units that must or can't be Warlord (some only in one faction, one lifted by a detachment) and units that exclude others. Made by hand from print (some faction bars and the lift from BSData only); its test checks the names against the data and BSData, and that every Character a faction bar shares with the faction it comes from is barred or excepted with a reason. A module of its own, like `tenthCopyLimits.ts` |
-| `eleventh.ts` | The empty 11th definition (`copyLimits` and `armyRules` null: nothing is refused or marked). It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
+| `tenthAllyRules.ts` | 10th's `allyRules` (`AllyRules`, task 21.42): Unaligned Forces points caps by army points limit and the Titan count (one per Imperium/Chaos army, none beside an Unaligned unit). `tenth.ts` passes it to `getArmyCompositionWarnings` |
+| `eleventh.ts` | The empty 11th definition (`copyLimits`, `armyRules` and `allyRules` null: nothing is refused, warned or marked). It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
 | `chapterOverlays.ts` | `ChapterOverlay` and `parseChapterOverlays`, which narrows an overlay JSON file |
 | `armyPoints.ts` | `sumArmyUnitPoints`, the army total both editions use |
 

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { Unit } from '../types/army';
 import { composeChapterRoster, getChapterOverlay } from './chapterRoster';
 import { SUB_FACTIONS } from '../data/subFactions';
+import { unitMatchesArmy } from './subFactions';
 import { getFactionDataSlug } from './unitUtils';
 import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 
@@ -108,6 +109,38 @@ describe('composeChapterRoster', () => {
       expect(result.length).toBe(spaceMarines.length + ultramarines.length);
     }
   );
+
+  it.runIf(HAS_REAL_DATA)('offers every allied unit exactly once in every chapter roster', () => {
+    const spaceMarines = loadRealFactionSync('space-marines');
+    const expectedAllyIds = spaceMarines
+      .filter((u) => u.allyGroup !== undefined)
+      .map((u) => u.id)
+      .sort();
+    expect(expectedAllyIds).toHaveLength(22);
+
+    const chapters: string[] = Object.values(SUB_FACTIONS).flat();
+    expect(chapters).toHaveLength(11);
+    for (const chapter of chapters) {
+      const chapterUnits = loadRealFactionSync(getFactionDataSlug(chapter));
+      const overlay = getChapterOverlay(chapter, '10th');
+      expect(
+        chapterUnits.filter((u) => u.allyGroup !== undefined),
+        chapter
+      ).toEqual([]);
+      const excluded = overlay?.excludedBaseUnitIds ?? [];
+      expect(
+        excluded.filter((id) => expectedAllyIds.includes(id)),
+        chapter
+      ).toEqual([]);
+
+      const roster = composeChapterRoster(spaceMarines, chapterUnits, excluded, chapter);
+      const offered = roster.filter(
+        (u) =>
+          u.allyGroup !== undefined && unitMatchesArmy(u.faction, 'Space Marines', chapter, '10th')
+      );
+      expect(offered.map((u) => u.id).sort(), chapter).toEqual(expectedAllyIds);
+    }
+  });
 });
 
 describe('chapter data', () => {
