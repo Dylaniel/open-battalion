@@ -712,14 +712,13 @@ export const removalNames = (
   });
   const before = stateOf(from);
   const after = stateOf(to);
+  const takenOff = onceEach(lostNames(from, left, after));
   return {
     withModel: namesGone(lostNames(from, before, left, { startGear: true }), from, to),
-    takenOff: namesGone(
-      onceEach(lostNames(from, left, after)),
-      from,
-      to,
-      lostNames(from, before, after, { typeId })
-    ),
+    takenOff:
+      takenOff.length === 0
+        ? []
+        : namesGone(takenOff, from, to, lostNames(from, before, after, { typeId })),
   };
 };
 

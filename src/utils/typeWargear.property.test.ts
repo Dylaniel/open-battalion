@@ -854,7 +854,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                 sheet.name === 'Hernkyn Yaegirs' &&
                 view.id === 'hernkyn-yaegir' &&
                 click.kind === 'item';
-              // Owner decision 2026-12-24 (tasks/taskImplDesign/21.10-wargear-limits.md §4):
+              // Owner decision 2026-12-24 (.claude/rules/points-and-unit-size.md, "Shared limits"):
               // on a header '+' a new 'below its minimum' warning is allowed, never a refusal.
               // On a header '-' for a unit with a size-raised model-group minimum (task 21.13),
               // shrinking passes through intermediate sizes where the large-branch minimum warns
