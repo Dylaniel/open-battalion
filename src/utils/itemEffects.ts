@@ -23,7 +23,7 @@ import { formatCharacteristic, type CharacteristicKind } from './characteristics
 import { againstPhrase, saveRuleName } from './invulnerableSave';
 import { getModelTypes, type ModelType } from './modelTypes';
 import { effectiveUnitWargear } from './unitGear';
-import { normalizeModelGroupComposition } from './unitUtils';
+import { getStartingComposition, normalizeModelGroupComposition } from './unitUtils';
 import { effectiveGroupBounds, effectiveOptionLimits, type LimitContext } from './wargearLimits';
 import { countAt, effectiveWargear, startingWargear } from './wargearSelection';
 
@@ -94,40 +94,78 @@ const effectKey = (e: ItemEffect): string =>
 const largestCap = (base: number | null | undefined, now: number | null | undefined): number =>
   base === null || now === null ? Infinity : Math.max(base ?? 0, now ?? 0);
 
+/** The most copies of a choice group's options, and of one of them, a model can hold. */
+interface ChoiceCaps {
+  /** `undefined` for an option with no choice group, which has no cap but its own. */
+  group: number | undefined;
+  option: (option: WargearOption) => number;
+}
+
+/**
+ * The caps of one choice group per model. A cap the data no longer offers (0) still counts what is
+ * held: the group's, never below 1. A group nested under an option a model can take twice
+ * (`parentOptionId`) has its caps once per copy of that option.
+ */
+const capsOf = (
+  state: UnitState,
+  groupId: string,
+  group: ModelGroup,
+  choiceId: string | undefined,
+  seen: ReadonlySet<string> = new Set()
+): ChoiceCaps => {
+  const { unit, ctx } = state;
+  const choice = group.wargearGroups?.find((g) => g.id === choiceId);
+  const bounds =
+    choice === undefined ? undefined : effectiveGroupBounds(unit, groupId, choice.id, ctx);
+  const base =
+    choice === undefined
+      ? undefined
+      : Math.max(1, largestCap(choice.max, bounds === undefined ? 0 : bounds.max));
+  const parent = group.availableOptions.find((o) => o.id === choice?.parentOptionId);
+  const carriers =
+    parent === undefined || seen.has(parent.id)
+      ? 1
+      : capsOf(
+          state,
+          groupId,
+          group,
+          parent.groupId,
+          new Set(Array.from(seen).concat(parent.id))
+        ).option(parent);
+  return {
+    group: base === undefined ? undefined : base * carriers,
+    option: (option) => {
+      const own = Math.max(
+        option.max ?? 0,
+        effectiveOptionLimits(unit, groupId, option.id, ctx)?.max ?? 0
+      );
+      return (own > 0 ? own : (base ?? 1)) * carriers;
+    },
+  };
+};
+
 /**
  * The most copies of one choice group's listed options a model can hold, and the models that
- * certainly hold one. A cap the data no longer offers (0) still counts what is held: the group's,
- * never below 1.
+ * certainly hold one.
  */
 const choiceHolding = (
-  { unit, ctx }: UnitState,
+  state: UnitState,
   groupId: string,
   group: ModelGroup,
   options: WargearOption[]
 ): { copies: number; sure: number; cap: number } => {
-  const choiceId = options[0].groupId;
-  const choice = group.wargearGroups?.find((g) => g.id === choiceId);
-  const bounds =
-    choice === undefined ? undefined : effectiveGroupBounds(unit, groupId, choice.id, ctx);
-  const groupMax = Math.max(
-    1,
-    choice === undefined ? 1 : largestCap(choice.max, bounds === undefined ? 0 : bounds.max)
-  );
+  const caps = capsOf(state, groupId, group, options[0].groupId);
   let copies = 0;
   let sure = 0;
   let ownCaps = 0;
   options.forEach((option) => {
-    const own = Math.max(
-      option.max ?? 0,
-      effectiveOptionLimits(unit, groupId, option.id, ctx)?.max ?? 0
-    );
-    const cap = own > 0 ? own : groupMax;
-    const count = countAt(ctx.wargear, groupId, option.id);
+    const cap = caps.option(option);
+    const count = countAt(state.ctx.wargear, groupId, option.id);
     copies += count;
     ownCaps += cap;
     if (count > 0) sure = Math.max(sure, 1, Math.ceil(count / cap));
   });
-  const cap = Math.min(groupMax, ownCaps);
+  const cap = Math.min(caps.group ?? Infinity, ownCaps);
   if (copies > 0) sure = Math.max(sure, 1, Math.ceil(copies / cap));
   return { copies, sure, cap };
 };
@@ -162,6 +200,16 @@ const amountOf = ({ models, copies, sure, cap }: Holding): number | undefined =>
   return cap === 1 && sure === models ? 1 : undefined;
 };
 
+/**
+ * Two entries of one item on one group, told apart only by their options, as one: the options of
+ * both, and every model where either names none.
+ */
+const joined = (one: ItemEffect, other: ItemEffect): ItemEffect => {
+  if (one.optionIds === undefined) return one;
+  if (other.optionIds === undefined) return other;
+  return { ...one, optionIds: Array.from(new Set([...one.optionIds, ...other.optionIds])) };
+};
+
 /** The items of the type's model groups that only their holders get. */
 const bearerItems = (state: UnitState, type: ModelType): Held[] => {
   const found = new Map<string, { effect: ItemEffect; groups: Map<string, ItemEffect> }>();
@@ -171,7 +219,8 @@ const bearerItems = (state: UnitState, type: ModelType): Held[] => {
       .forEach((effect) => {
         const key = effectKey(effect);
         const entry = found.get(key) ?? { effect, groups: new Map<string, ItemEffect>() };
-        entry.groups.set(member.id, effect);
+        const own = entry.groups.get(member.id);
+        entry.groups.set(member.id, own === undefined ? effect : joined(own, effect));
         found.set(key, entry);
       })
   );
@@ -434,7 +483,7 @@ export const drawItemEffects = (unit: Unit): ItemDrawing => {
  */
 export const drawPickerItemEffects = (datasheet: Unit): ItemDrawing => {
   if (!hasItemEffects(datasheet)) return drawItemEffects(datasheet);
-  const composition = normalizeModelGroupComposition(datasheet, undefined);
+  const composition = getStartingComposition(datasheet);
   const wargear = startingWargear(datasheet, composition);
   return drawItemEffects(
     wargear === undefined ? datasheet : { ...datasheet, composition, wargear }

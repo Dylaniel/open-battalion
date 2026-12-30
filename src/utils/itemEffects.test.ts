@@ -166,6 +166,53 @@ describe('who holds an item', () => {
   });
 });
 
+describe('how many copies one model can hold', () => {
+  it('counts a choice under a pick a model can take twice twice over', () => {
+    const slots: TestSlot[] = [
+      { id: 'bay', options: ['pod:2'], max: 2 },
+      { id: 'rack', options: ['shield'] },
+    ];
+    const group = troops([{ name: 'Plate', set: { wounds: 9 }, optionIds: ['shield'] }], slots);
+    const rack = group.wargearGroups?.find((g) => g.id === 'rack');
+    if (rack !== undefined) rack.parentOptionId = 'pod';
+
+    // Three copies may sit on two of the three models.
+    const some = drawItemEffects(held([group], [3], { troop: { pod: 3, shield: 3 } }));
+    expect(statsOf(some)?.wounds).toBe(4);
+    expect(lines(some)).toEqual(['W 9: Plate ×3']);
+
+    // Five can't fit on two.
+    const all = drawItemEffects(held([group], [3], { troop: { pod: 5, shield: 5 } }));
+    expect(statsOf(all)?.wounds).toBe(9);
+  });
+
+  it('takes the own cap of an option that has no choice group', () => {
+    const group = troops([drone], [drones]);
+    delete group.availableOptions[0].groupId;
+    group.availableOptions[0].max = 3;
+    group.wargearGroups = [];
+
+    const drawing = drawItemEffects(held([group], [2], { troop: { drone: 3 } }));
+    expect(statsOf(drawing)?.wounds).toBe(4);
+    expect(lines(drawing)).toEqual(['W +1 each: Drone ×3']);
+  });
+
+  it('adds up two entries of one item that name different options of one group', () => {
+    const slots: TestSlot[] = [arm, { id: 'off', options: ['buckler'] }];
+    const entry = (optionId: string): ItemEffect => ({
+      name: 'Plate',
+      set: { wounds: 9 },
+      optionIds: [optionId],
+    });
+    const group = troops([entry('shield'), entry('buckler')], slots);
+
+    const all = drawItemEffects(held([group], [5], { troop: { shield: 5 } }));
+    expect(statsOf(all)?.wounds).toBe(9);
+    const some = drawItemEffects(held([group], [5], { troop: { shield: 1, buckler: 2 } }));
+    expect(lines(some)).toEqual(['W 9: Plate ×3']);
+  });
+});
+
 describe('whole-unit items', () => {
   const banner: ItemEffect = {
     name: 'Banner',
@@ -440,6 +487,33 @@ describe('what is drawn from', () => {
     expect(statsOf(drawItemEffects(sheet))?.wounds).toBe(4);
     expect(statsOf(drawPickerItemEffects(sheet))?.wounds).toBe(9);
     expect(sheet.wargear).toBeUndefined();
+  });
+
+  it('previews the squad a new unit is, where that is not the fewest models', () => {
+    // The smallest make-up trades two troopers for a team; a new unit is the standard squad.
+    const slots = [{ id: 'arm', options: ['shield'], start: ['shield'] }];
+    const sheet = itemUnit(
+      [
+        itemGroup('boss', [1, 1]),
+        itemGroup('troop', [0, 4], slots, { itemEffects: [plate] }),
+        itemGroup('team', [0, 1], [], {
+          itemEffects: [{ name: 'Flag', add: { objectiveControl: 1 }, wholeUnit: true }],
+        }),
+      ],
+      {
+        pointTiers: [{ composition: { boss: 1, troop: 2, team: 1 }, points: 10 }],
+        pointsByType: true,
+        modelSwap: { out: { troop: 2 }, in: { team: 1 } },
+      }
+    );
+    const added = createArmyUnit(sheet);
+    const preview = drawPickerItemEffects(sheet);
+
+    expect(added.composition).toEqual({ boss: 1, troop: 4, team: 0 });
+    expect(preview.notes).toEqual(drawItemEffects(added).notes);
+    expect(statsOf(preview)).toEqual(statsOf(drawItemEffects(added)));
+    expect(statsOf(preview)?.wounds).toBe(9);
+    expect(statsOf(preview)?.objectiveControl).toBe(2);
   });
 
   it('lists each note line once for the picker', () => {
