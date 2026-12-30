@@ -86,7 +86,8 @@
         },
         "points": 85
       }
-    ]
+    ],
+    "inPlayOnly": true
   },
   {
     "id": "captain-titus",
@@ -610,7 +611,8 @@
         },
         "points": 70
       }
-    ]
+    ],
+    "inPlayOnly": true
   },
   {
     "id": "marneus-calgar",
@@ -741,7 +743,8 @@
         },
         "points": 200
       }
-    ]
+    ],
+    "inPlayOnly": true
   },
   {
     "id": "marneus-calgar-in-armour-of-antilochus",

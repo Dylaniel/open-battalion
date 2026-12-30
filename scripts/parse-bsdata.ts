@@ -56,6 +56,7 @@ import {
   modelCategoryNamesOf,
   roleFor,
   unusedUpgradeDatasheets,
+  unusedBorrowedDatasheets,
   markInPlayOnly,
   unusedInPlayOnly,
 } from './bsdata/datasheets';
@@ -1130,6 +1131,13 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const unusedBorrowed = unusedBorrowedDatasheets(diagnostics.borrowedDatasheets);
+  if (unusedBorrowed.length > 0) {
+    console.error('Borrowed datasheets that add no unit (nothing written):');
+    unusedBorrowed.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
   const unusedGroupLinks = unusedModelGroupLinks(MODEL_GROUP_LINKS, usedModelGroupLinks);
   if (unusedGroupLinks.length > 0) {
     console.error('Model group link entries that no model entry links (nothing written):');
@@ -1181,7 +1189,7 @@ const run = (): void => {
   }
   const unusedHelpers = unusedInPlayOnly(diagnostics.datasheetIds);
   if (unusedHelpers.length > 0) {
-    console.error('In-play-only datasheets that match no datasheet (nothing written):');
+    console.error('In-play-only or not-offered datasheets that match no datasheet (nothing written):');
     unusedHelpers.forEach((id) => console.error('  - ' + id));
     process.exitCode = 1;
     return;

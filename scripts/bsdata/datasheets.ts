@@ -55,6 +55,61 @@ export const unusedUpgradeDatasheets = (
   listed: readonly UpgradeDatasheet[] = UPGRADE_DATASHEETS
 ): string[] => listed.map((entry) => entry.id).filter((id) => !used.has(id));
 
+/** Datasheets of another faction's catalogue that print also gives this one. */
+export interface BorrowedDatasheets {
+  /** The borrowing faction's catalogue file. */
+  catalogue: string;
+  /** BSData ids of the `unit` or `model` entries. */
+  ids: readonly string[];
+}
+
+/**
+ * The datasheets print gives a faction whose catalogue has no root entry or link for them. The
+ * list is explicit, by entry id, because following the faction's link to the home catalogue
+ * would bring in its whole roster. The unit is built as the borrowing faction's, so whatever
+ * names the entry or its profiles (corrections, gear fixes, model types, limits) applies to it
+ * too. Check the printed datasheet before adding one; an id that adds nothing fails the run.
+ */
+export const BORROWED_DATASHEETS: readonly BorrowedDatasheets[] = [
+  {
+    catalogue: 'Chaos - Chaos Daemons.cat',
+    // From Chaos Space Marines.
+    ids: [
+      '7456-b122-14c3-eca9', // Chaos Lord on Disc of Tzeentch [Legends]
+      'dceb-1d2c-40be-e591', // Chaos Lord on Juggernaut [Legends]
+      '2af2-8812-7aa9-3db7', // Chaos Lord on Palanquin of Nurgle [Legends]
+      '349b-6e2d-e554-f2c6', // Chaos Lord on Steed of Slaanesh [Legends]
+      '5205-d436-bedd-e3df', // Sorcerer on Disc of Tzeentch [Legends]
+      'c8b4-e13c-1a3a-7b55', // Sorcerer on Palanquin of Nurgle [Legends]
+      '13b0-de3a-650c-d352', // Sorcerer on Steed of Slaanesh [Legends]
+    ],
+  },
+  {
+    catalogue: 'Genestealer Cults.cat',
+    // From the Astra Militarum library.
+    ids: [
+      'd58c-e97f-5062-d9e1', // Death Rider Commissar [Legends]
+      '2408-cf76-fe11-c6da', // Hell's Last [Legends]
+      '5c5f-8f23-7f13-2af6', // Munitorum Servitors [Legends]
+    ],
+  },
+];
+
+/** How a run records that a borrowed row added its datasheet. */
+const borrowedKey = (catalogue: string, id: string): string => catalogue + ': ' + id;
+
+/**
+ * The listed datasheets that no run added, as `catalogue: id`: an unknown id, one that is no
+ * `unit` or `model` entry, one the faction already has, or a catalogue that was not read.
+ */
+export const unusedBorrowedDatasheets = (
+  used: ReadonlySet<string>,
+  listed: readonly BorrowedDatasheets[] = BORROWED_DATASHEETS
+): string[] =>
+  listed.flatMap(({ catalogue, ids }) =>
+    ids.map((id) => borrowedKey(catalogue, id)).filter((key) => !used.has(key))
+  );
+
 /** Does `owner` link the catalogue with this id and take its root entries? */
 export const importsRootEntries = (owner: Catalogue, targetId: string): boolean =>
   listOf(owner.root, 'catalogueLinks', 'catalogueLink').some(
@@ -86,8 +141,9 @@ export const datasheetLibraryProblems = (
 
 /**
  * The `unit` and `model` root entries of a catalogue, and the listed `upgrade` ones, then those
- * of its listed library. The catalogue's own come first, so adding a library cannot change the
- * ids of the units the catalogue already had; an entry reached twice is taken once. A listed
+ * of its listed library, then those it borrows. The catalogue's own come first, so adding a
+ * library or a borrowed datasheet cannot change the ids of the units the catalogue already had;
+ * an entry reached twice is taken once. A listed
  * `upgrade` entry is returned as a copy typed by its row, so that everything that reads the
  * type (model groups, gear, `hidden` scopes, costed upgrades) treats it as that.
  */
@@ -96,7 +152,8 @@ export const discoverDatasheets = (
   catalogue: Catalogue,
   diagnostics: RunDiagnostics,
   libraries: readonly DatasheetLibrary[] = DATASHEET_LIBRARIES,
-  upgrades: readonly UpgradeDatasheet[] = UPGRADE_DATASHEETS
+  upgrades: readonly UpgradeDatasheet[] = UPGRADE_DATASHEETS,
+  borrowed: readonly BorrowedDatasheets[] = BORROWED_DATASHEETS
 ): XmlNode[] => {
   const out: XmlNode[] = [];
   const seen = new Set<string>();
@@ -136,6 +193,16 @@ export const discoverDatasheets = (
     const library = index.catalogues.get(pair.library);
     if (library !== undefined) considerRoots(library);
   });
+  borrowed.forEach((row) => {
+    if (row.catalogue !== catalogue.file) return;
+    row.ids.forEach((id) => {
+      const target = resolve(index, id);
+      if (target === undefined) return;
+      const before = out.length;
+      consider(target);
+      if (out.length > before) diagnostics.borrowedDatasheets.add(borrowedKey(row.catalogue, id));
+    });
+  });
 
   return out;
 };
@@ -162,11 +229,30 @@ export const IN_PLAY_ONLY_DATASHEETS: readonly string[] = [
   'dd17-8cb8-ed8c-f6c8', // Chaos Spawn (Flesh Change): print has no such datasheet
 ];
 
+/**
+ * Datasheets print does not give, which the unit picker therefore does not offer. They take the
+ * same `Unit.inPlayOnly` flag as the ones above, so armies saved with them keep them in full. An
+ * id that matches no datasheet fails the run.
+ */
+export const NOT_OFFERED_DATASHEETS: readonly string[] = [
+  '2ae8-40ec-ba34-dfe5', // Captain Sicarius (Ultramarines); print has Cato Sicarius
+  '5380-5757-2c46-31cc', // Marneus Calgar (Ultramarines); print has the one in Armour of Antilochus
+  'b07a-c1e9-24e5-09ee', // Lieutenant Titus (Ultramarines); print has Captain Titus
+  'bb83-db85-6ce1-9a61', // Death Company Intercessors (Blood Angels)
+  '69d-a656-fde3-6c3e', // Land Raider Banisher (Grey Knights)
+  // Sorcerer on Disc of Tzeentch [Legends], the Thousand Sons entry only: print gives it to
+  // Chaos Space Marines and Chaos Daemons, which hold another entry.
+  'ef19-b2dd-72ae-4f96',
+];
+
+/** Every datasheet the picker leaves out, for either reason. */
+const HIDDEN_DATASHEETS: readonly string[] = [...IN_PLAY_ONLY_DATASHEETS, ...NOT_OFFERED_DATASHEETS];
+
 /** Sets `inPlayOnly` on the unit of a listed datasheet. */
 export const markInPlayOnly = (
   unit: Unit,
   datasheetId: string,
-  listed: readonly string[] = IN_PLAY_ONLY_DATASHEETS
+  listed: readonly string[] = HIDDEN_DATASHEETS
 ): void => {
   if (listed.includes(datasheetId)) unit.inPlayOnly = true;
 };
@@ -174,7 +260,7 @@ export const markInPlayOnly = (
 /** The listed ids that are no datasheet of any faction. */
 export const unusedInPlayOnly = (
   datasheetIds: ReadonlySet<string>,
-  listed: readonly string[] = IN_PLAY_ONLY_DATASHEETS
+  listed: readonly string[] = HIDDEN_DATASHEETS
 ): string[] => listed.filter((id) => !datasheetIds.has(id));
 
 /** The names of a node's categories. */

@@ -213,6 +213,8 @@ export interface RunDiagnostics {
   excludedModels: Set<string>;
   /** Ids of the listed `upgrade` datasheets a catalogue reached (`datasheets.ts`). */
   upgradeDatasheets: Set<string>;
+  /** The borrowed rows that added their datasheet, as `catalogue: id` (`datasheets.ts`). */
+  borrowedDatasheets: Set<string>;
   /** Ids of the listed direct entries a model offered (`modelGroupLinks.ts`). */
   directOptions: Set<string>;
   /** Ids of the listed unit-level weapon entries offered (`modelGroupLinks.ts`). */
@@ -295,6 +297,7 @@ export const newDiagnostics = (): RunDiagnostics => ({
   gearFixes: new Set<string>(),
   excludedModels: new Set<string>(),
   upgradeDatasheets: new Set<string>(),
+  borrowedDatasheets: new Set<string>(),
   directOptions: new Set<string>(),
   unitWeaponOptions: new Set<string>(),
   addedGroupOptions: new Set<string>(),
