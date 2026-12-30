@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 
-import type { Unit, WargearOption } from '@/types/army';
+import type { LimitCount, LimitModifier, Unit, WargearOption } from '@/types/army';
 import { itemKeyOf } from './itemPrice';
 import { findModelType, getModelTypes, getModelTypeTotals, isSingleModelType } from './modelTypes';
 import { betterRemoval, wrongNames } from './testRemovalOracle';
@@ -359,6 +359,74 @@ const distance = (unit: Unit): number =>
     return sum + Math.abs(f.count - f.limit);
   }, 0);
 
+/**
+ * The highest a limit gets in any state: the largest of its base and every "set", plus every
+ * raising "add", one with a count times the most that count can reach. `null`: no limit.
+ */
+const widest = (
+  base: number | null | undefined,
+  modifiers: LimitModifier[] | undefined,
+  field: LimitModifier['field'],
+  most: (count: LimitCount) => number
+): number | null => {
+  if (typeof base !== 'number') return null;
+  const own = (modifiers ?? []).filter((m) => m.field === field);
+  return (
+    Math.max(base, ...own.filter((m) => m.op === 'set').map((m) => m.value)) +
+    own
+      .filter((m) => m.op === 'add' && m.value > 0)
+      .reduce((sum, m) => sum + m.value * (m.perCount === undefined ? 1 : most(m.perCount)), 0)
+  );
+};
+
+/**
+ * The most copies of `option` the models of one member can count in a squad that breaks no limit:
+ * the tightest of its group's cap, its own cap and its cap across the unit, each at its widest.
+ * A legal squad needs no more stored picks than this (a copy it does not count can stay off), so
+ * a search that adds no further misses none. An option without any cap throws.
+ */
+const mostCopies = (unit: Unit, memberId: string, option: WargearOption, depth = 0): number => {
+  if (depth > 8) throw new Error(`limits that count each other: ${unit.name} ${option.id}`);
+  const member = unit.modelGroups![memberId];
+  const models = unit.composition![memberId] ?? 0;
+  const ofIds = (id: string, options: WargearOption[]): number =>
+    options.reduce((sum, o) => sum + mostCopies(unit, id, o, depth + 1), 0);
+  const most = (count: LimitCount): number => {
+    if (count.kind === 'models') {
+      const ids = count.modelGroupIds ?? Object.keys(unit.composition!);
+      return ids.reduce((sum, id) => sum + (unit.composition![id] ?? 0), 0);
+    }
+    return count.refs.reduce((sum, ref) => {
+      const options = unit.modelGroups![ref.modelGroupId]?.availableOptions ?? [];
+      return (
+        sum +
+        ofIds(
+          ref.modelGroupId,
+          options.filter((o) =>
+            'optionId' in ref ? o.id === ref.optionId : o.groupId === ref.groupId
+          )
+        )
+      );
+    }, 0);
+  };
+  const group = member.wargearGroups?.find((g) => g.id === option.groupId);
+  const parent = member.availableOptions.find((o) => o.id === group?.parentOptionId);
+  const carriers =
+    group?.parentOptionId === undefined ? models : ofIds(memberId, parent ? [parent] : []);
+  const perGroup = group && widest(group.max, group.limitModifiers, 'max', most);
+  const perOption = widest(option.max, option.limitModifiers, 'max', most);
+  const perUnit = widest(option.unitMax, option.limitModifiers, 'unitMax', most);
+  const caps = [
+    typeof perGroup !== 'number'
+      ? null
+      : perGroup * (group!.perModels ? Math.floor(totalOf(unit) / group!.perModels) : carriers),
+    perOption === null ? null : perOption * carriers,
+    perUnit,
+  ].filter((cap): cap is number => cap !== null);
+  if (caps.length === 0) throw new Error(`no cap to search up to: ${unit.name} ${option.id}`);
+  return Math.min(...caps);
+};
+
 /** Every squad one step away: a pick off or on, or a model moved inside its type. */
 const neighbours = (unit: Unit): Unit[] => {
   const found: Unit[] = [];
@@ -374,7 +442,7 @@ const neighbours = (unit: Unit): Unit[] => {
           wargear: { ...unit.wargear, [member.id]: { ...picks, [option.id]: count } },
         });
         if (n > 0) found.push(wargear(n - 1));
-        if (models > 0 && n < models * 4) added.push(wargear(n + 1));
+        if (models > 0 && n < mostCopies(unit, member.id, option)) added.push(wargear(n + 1));
       });
       type.members.forEach((to) => {
         const composition = moveModel(unit, unit.composition!, member.id, to.id);
