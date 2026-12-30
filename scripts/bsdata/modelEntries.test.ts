@@ -489,9 +489,10 @@ describe.runIf(HAS_REAL_DATA)('model bounds and profiles in src/data/factions-v3
       { points: 100, total: 5 },
       { points: 190, total: 10 },
     ]);
-    expect(tiersOf('astra-militarum.json', 'death-korps-grenadier-squad-legends')).toEqual([
-      { points: 110, total: 10 },
-    ]);
+    // Two make-ups for one price: the smaller one has the Heavy Weapons Team (task 21.97).
+    expect(tiersOf('astra-militarum.json', 'death-korps-grenadier-squad-legends')).toEqual(
+      [9, 10].map((total) => ({ points: 110, total }))
+    );
     expect(tiersOf('chaos-space-marines.json', 'plague-marines')).toEqual([
       { points: 95, total: 5 },
       { points: 130, total: 7 },
@@ -521,6 +522,25 @@ describe.runIf(HAS_REAL_DATA)('model bounds and profiles in src/data/factions-v3
       { points: 80, total: 5 },
       { points: 160, total: 10 },
     ]);
+  });
+
+  it('Crusader Squad [Legends]: one tier per printed line, read by model type (task 21.97)', () => {
+    const u = findUnit('black-templars.json', 'crusader-squad-legends');
+    expect(u.pointsByType).toBe(true);
+    const counts = (composition: Record<string, number>, prefix: string): number =>
+      Object.entries(composition).reduce((sum, [id, n]) => sum + (id.startsWith(prefix) ? n : 0), 0);
+    const tiers = u.pointTiers ?? [];
+    expect(
+      tiers.map((t) => [counts(t.composition, 'initiate'), counts(t.composition, 'neophyte')])
+    ).toEqual([
+      [4, 0],
+      [4, 5],
+      [9, 0],
+      [9, 10],
+    ]);
+    const points = tiers.map((t) => t.points);
+    expect(points).toEqual([...points].sort((a, b) => a - b));
+    expect(new Set(points).size).toBe(4);
   });
 
   it('Crusader Squad: 10m/150pt with 4 Neophytes and 20m/300pt with 8 Neophytes', () => {

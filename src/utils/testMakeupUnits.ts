@@ -5,6 +5,8 @@
  *   Chief, 7 Test Troopers and a one-model Test Gun Team (`modelSwap`), for one price.
  * - `byTypeUnit`: a Test Chief, 4 to 9 Test Veterans (two loadouts) and 0 to 10 Test Recruits,
  *   priced by the count of each (`pointsByType`).
+ * - `isSwapClick`: what a header click on a unit with a `modelSwap` has to do, for the sweeps over
+ *   every real unit.
  */
 
 import type { LimitModifier, ModelGroup, SharedLimit, Unit } from '../types/army';
@@ -169,3 +171,21 @@ export const byTypeUnit = (): Unit =>
       ],
     }
   );
+
+/**
+ * Whether a header click of `delta` on `typeId` changed `before` into `after` by exactly the
+ * unit's swap, the way round that the click asks for.
+ */
+export const isSwapClick = (before: Unit, after: Unit, typeId: string, delta: number): boolean => {
+  const swap = before.modelSwap;
+  if (swap === undefined) return false;
+  const groups = Object.values(before.modelGroups ?? {});
+  const isOn = (side: Record<string, number>): boolean =>
+    groups.some((g) => (g.typeId ?? g.id) === typeId && side[g.id] !== undefined);
+  const sign = (delta < 0 ? isOn(swap.out) : isOn(swap.in)) ? 1 : -1;
+  return groups.every(
+    ({ id }) =>
+      (after.composition?.[id] ?? 0) - (before.composition?.[id] ?? 0) ===
+      sign * ((swap.in[id] ?? 0) - (swap.out[id] ?? 0))
+  );
+};

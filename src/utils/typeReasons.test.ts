@@ -276,13 +276,14 @@ describe('a traded default has an item’s reasons', () => {
 });
 
 describe.runIf(HAS_REAL_DATA)('unavailable types', { timeout: 30_000 }, () => {
-  it('Death Korps Grenadier Squad: the Heavy Weapons Team type has no models and cannot get one', () => {
+  it('Death Korps Grenadier Squad: the Heavy Weapons Team has no models at first and can get one', () => {
     const unit = real(
       loadRealFactionSync('astra-militarum'),
       'death-korps-grenadier-squad-legends'
     );
-    const dead = getUnitTypeView(unit).filter(isUnavailableType);
-    expect(dead.map((v) => v.name)).toContain('Heavy Weapons Team');
+    const team = getUnitTypeView(createArmyUnit(unit)).find((v) => v.name === 'Heavy Weapons Team');
+    expect(team).toMatchObject({ models: 0, canIncrease: true });
+    expect(isUnavailableType(team!)).toBe(false);
   });
 
   it('a type with models, or whose "+" works, is not unavailable', () => {
@@ -290,13 +291,15 @@ describe.runIf(HAS_REAL_DATA)('unavailable types', { timeout: 30_000 }, () => {
     expect(getUnitTypeView(unit).filter(isUnavailableType)).toEqual([]);
   });
 
-  it('crusader-squad and jakhals are now reachable; the Death Korps Heavy Weapons Team stays unavailable at default', () => {
+  it('crusader-squad, jakhals and the Death Korps Heavy Weapons Team are reachable at default', () => {
     const all = readdirSync(REAL_DATA_DIR).flatMap(
       (f) => JSON.parse(readFileSync(path.join(REAL_DATA_DIR, f), 'utf8')) as Unit[]
     );
     const fixedNow: Array<[string, string]> = [
       ['crusader-squad', 'Neophyte'],
       ['jakhals', 'Dishonoured'],
+      // Its "+" swaps two Grenadiers for the Team (task 21.97).
+      ['death-korps-grenadier-squad-legends', 'Heavy Weapons Team'],
     ];
     for (const [id, name] of fixedNow) {
       const raw = all.find((u) => u.id === id) as Unit;
@@ -305,18 +308,6 @@ describe.runIf(HAS_REAL_DATA)('unavailable types', { timeout: 30_000 }, () => {
         dead.some((v) => v.name === name),
         `${id}: ${dead.map((v) => v.name).join(', ')}`
       ).toBe(false);
-    }
-
-    const stillUnavailable: Array<[string, string]> = [
-      ['death-korps-grenadier-squad-legends', 'Heavy Weapons Team'],
-    ];
-    for (const [id, name] of stillUnavailable) {
-      const raw = all.find((u) => u.id === id) as Unit;
-      const dead = getUnitTypeView(createArmyUnit(raw)).filter(isUnavailableType);
-      expect(
-        dead.some((v) => v.name === name),
-        `${id}: ${dead.map((v) => v.name).join(', ')}`
-      ).toBe(true);
     }
   });
 });
