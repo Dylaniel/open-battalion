@@ -8915,7 +8915,8 @@
         "points": 145
       }
     ],
-    "transportCapacity": 1
+    "transportCapacity": 1,
+    "transportCountsUnits": true
   },
   {
     "id": "night-shroud-legends",
