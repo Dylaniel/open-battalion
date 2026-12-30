@@ -1,4 +1,27 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { AddedRuleRow, RemovedRuleRow, RuleValueOverride } from './addedRules';
+
+const extraAdded: AddedRuleRow[] = [];
+const extraRemoved: RemovedRuleRow[] = [];
+vi.mock('./addedRules', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./addedRules')>();
+  return {
+    ...actual,
+    get ADDED_RULES(): readonly AddedRuleRow[] {
+      return [...actual.ADDED_RULES, ...extraAdded];
+    },
+    get REMOVED_RULES(): readonly RemovedRuleRow[] {
+      return [...actual.REMOVED_RULES, ...extraRemoved];
+    },
+    resolveAddedRules: (
+      index: Parameters<typeof actual.resolveAddedRules>[0],
+      datasheetId: Parameters<typeof actual.resolveAddedRules>[1],
+      table?: Parameters<typeof actual.resolveAddedRules>[2],
+      catalogueFile?: Parameters<typeof actual.resolveAddedRules>[3]
+    ) => actual.resolveAddedRules(index, datasheetId, table ?? [...actual.ADDED_RULES, ...extraAdded], catalogueFile),
+  };
+});
+
 import {
   addedRuleKey,
   applyRuleNameModifiers,
@@ -9,11 +32,15 @@ import {
   unusedRemovedRules,
   unusedRuleValueOverrides,
 } from './addedRules';
-import type { AddedRuleRow, RemovedRuleRow, RuleValueOverride } from './addedRules';
-import { abilityContextFor, collectAbilities, keptCandidates, recordAbilities } from './abilities';
+import { abilityContextFor, collectAbilities, keptCandidates, recordAbilities, surveyAbilities } from './abilities';
 import type { Candidate } from './abilities';
 import { newDiagnostics } from './common';
 import type { SourceIndex, XmlNode } from './common';
+
+afterEach(() => {
+  extraAdded.length = 0;
+  extraRemoved.length = 0;
+});
 
 const emptyScene = (catalogueId = 'cat-a') => ({
   catalogueId,
@@ -136,6 +163,64 @@ describe('applyRuleNameModifiers', () => {
     expect(f.valued).toBe(false);
 
     expect(unusedRuleValueOverrides(used, overrides)).toEqual(['l-unused']);
+  });
+
+  it('reports unsupported modifier types without applying them', () => {
+    const res = applyRuleNameModifiers(
+      'Signal Beacon',
+      linkWithMods('l-unsup', [
+        modNode({ type: 'increment', field: 'name', value: '1' }),
+        modNode({ type: 'unset', field: 'name', value: '2' }),
+      ]),
+      emptyScene(),
+      []
+    );
+    expect(res.displayName).toBe('Signal Beacon');
+    expect(res.valued).toBe(false);
+    expect(res.unsupportedTypes).toEqual(['increment', 'unset']);
+  });
+
+  it('does not mark ruleValueOverridesMet when the link is hidden or excluded', () => {
+    const coreRule: XmlNode = { '@_id': 'r-ovr', '@_name': 'Burst Pulse', description: 'Synthetic pulse wording.' };
+    const hiddenLink: XmlNode = {
+      '@_id': 'l-hidden',
+      '@_type': 'rule',
+      '@_targetId': 'r-ovr',
+      '@_hidden': 'true',
+    };
+    const explainingLink: XmlNode = {
+      '@_id': 'l-expl',
+      '@_type': 'rule',
+      '@_targetId': 'r-ovr',
+    };
+    const sheet: XmlNode = {
+      '@_id': 'ds-ovr',
+      '@_name': 'Synthetic Squad',
+      '@_type': 'unit',
+      infoLinks: { infoLink: [hiddenLink, explainingLink] },
+    };
+    const idx: SourceIndex = {
+      byId: new Map([
+        ['ds-ovr', { node: sheet, file: 'a.cat' }],
+        ['r-ovr', { node: coreRule, file: 'a.cat' }],
+      ]),
+      catalogues: new Map([['a.cat', { file: 'a.cat', name: 'A', root: { '@_id': 'cat-a' } }]]),
+      ptsTypeId: 'pts',
+    };
+    const overrides: RuleValueOverride[] = [
+      { linkId: 'l-hidden', value: 'D3', reason: 'hidden link test' },
+      { linkId: 'l-expl', value: 'D6', reason: 'explaining link test' },
+    ];
+    const ctx = {
+      ...abilityContextFor(idx, 'a.cat', 'a.cat', ['a.cat'], []),
+      explainingLinks: new Set(['l-expl']),
+      ruleValueOverrides: overrides,
+    };
+    const diagnostics = newDiagnostics();
+    const out = collectAbilities(idx, sheet, ctx, diagnostics, 'A / Synthetic Squad');
+    expect(out).toEqual([]);
+    expect(Array.from(diagnostics.ruleValueOverridesMet)).toEqual([]);
+    expect(unusedRuleValueOverrides(diagnostics.ruleValueOverridesMet, overrides)).toEqual(['l-hidden', 'l-expl']);
   });
 });
 
@@ -261,5 +346,84 @@ describe('added and removed rule helpers', () => {
     expect(diagnostics.abilitiesLeftOut.size).toBe(0);
     // Also ensure collectAbilities returns the valued display name.
     expect(collectAbilities(idx, sheet, ctx, newDiagnostics(), 'A / Test Walker')[0].name).toBe('Explode Pulse D3');
+  });
+
+  it('excludes rules matching a synthetic REMOVED_RULES row and records diagnostics', () => {
+    const removedRow: RemovedRuleRow = {
+      datasheetId: 'ds-rem',
+      name: 'Phantom Aura',
+      reason: 'synthetic removal test',
+    };
+    extraRemoved.push(removedRow);
+    const keepRule: XmlNode = { '@_id': 'r-keep', '@_name': 'Steady Ward', description: 'Synthetic keep wording.' };
+    const dropRule: XmlNode = { '@_id': 'r-drop', '@_name': 'Phantom Aura', description: 'Synthetic drop wording.' };
+    const sheet: XmlNode = {
+      '@_id': 'ds-rem',
+      '@_name': 'Synthetic Cruiser',
+      '@_type': 'unit',
+      infoLinks: {
+        infoLink: [
+          { '@_id': 'l-keep', '@_type': 'rule', '@_targetId': 'r-keep' },
+          { '@_id': 'l-drop', '@_type': 'rule', '@_targetId': 'r-drop' },
+        ],
+      },
+    };
+    const idx: SourceIndex = {
+      byId: new Map([
+        ['ds-rem', { node: sheet, file: 'a.cat' }],
+        ['r-keep', { node: keepRule, file: 'a.cat' }],
+        ['r-drop', { node: dropRule, file: 'a.cat' }],
+      ]),
+      catalogues: new Map([['a.cat', { file: 'a.cat', name: 'A', root: { '@_id': 'cat-a' } }]]),
+      ptsTypeId: 'pts',
+    };
+    const ctx = abilityContextFor(idx, 'a.cat', 'a.cat', ['a.cat'], []);
+    const diagnostics = newDiagnostics();
+    const surveyed = surveyAbilities(idx, sheet, ctx, diagnostics);
+    expect(surveyed.abilities.map((a) => a.name)).toEqual(['Steady Ward']);
+    expect(diagnostics.removedRulesMet.has(removedRuleKey(removedRow))).toBe(true);
+    const recordedDiag = newDiagnostics();
+    const recorded = recordAbilities(idx, sheet, ctx, recordedDiag, 'A / Synthetic Cruiser');
+    expect(recorded.abilities.map((a) => a.name)).toEqual(['Steady Ward']);
+    expect(recordedDiag.abilitiesLeftOut.get('removed-by-table')?.has('A / Synthetic Cruiser | Phantom Aura')).toBe(true);
+  });
+
+  it('records addedRuleProblems when target is missing or BSData already provides the rule', () => {
+    const missingRow: AddedRuleRow = {
+      datasheetId: 'ds-prob',
+      ruleId: 'r-nonexistent',
+      reason: 'synthetic missing target',
+    };
+    const dupRow: AddedRuleRow = {
+      datasheetId: 'ds-prob',
+      ruleId: 'r-present',
+      reason: 'synthetic already provided',
+    };
+    extraAdded.push(missingRow, dupRow);
+    const presentRule: XmlNode = { '@_id': 'r-present', '@_name': 'Echo Shell', description: 'Synthetic shell wording.' };
+    const sheet: XmlNode = {
+      '@_id': 'ds-prob',
+      '@_name': 'Synthetic Tank',
+      '@_type': 'unit',
+      infoLinks: {
+        infoLink: [{ '@_id': 'l-present', '@_type': 'rule', '@_targetId': 'r-present' }],
+      },
+    };
+    const idx: SourceIndex = {
+      byId: new Map([
+        ['ds-prob', { node: sheet, file: 'a.cat' }],
+        ['r-present', { node: presentRule, file: 'a.cat' }],
+      ]),
+      catalogues: new Map([['a.cat', { file: 'a.cat', name: 'A', root: { '@_id': 'cat-a' } }]]),
+      ptsTypeId: 'pts',
+    };
+    const ctx = abilityContextFor(idx, 'a.cat', 'a.cat', ['a.cat'], []);
+    const diagnostics = newDiagnostics();
+    surveyAbilities(idx, sheet, ctx, diagnostics);
+    expect(Array.from(diagnostics.addedRuleProblems)).toEqual([
+      addedRuleKey(missingRow) + ': target rule/profile not found',
+      addedRuleKey(dupRow) + ': BSData already provides Echo Shell',
+    ]);
+    expect(diagnostics.addedRulesMet.size).toBe(0);
   });
 });

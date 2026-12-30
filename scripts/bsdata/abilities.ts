@@ -648,7 +648,7 @@ const walkDatasheet = (
       link,
       { catalogueId: judged.catalogueIds[0], path: judged.path, forces: context.forces },
       context.ruleValueOverrides ?? RULE_VALUE_OVERRIDES,
-      diagnostics.ruleValueOverridesMet
+      judged.left === undefined ? diagnostics.ruleValueOverridesMet : undefined
     );
     nameMod.unknownConditions.forEach((c) => unknownConditions.push(describeCondition(index, c)));
     nameMod.unsupportedTypes.forEach((t) => unknownConditions.push('unsupported name modifier type: ' + t));
