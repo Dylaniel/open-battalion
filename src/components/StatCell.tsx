@@ -21,7 +21,12 @@ export default function StatCell({
       <div className={`text-[10px] font-semibold ${labelColor}`}>
         {changed ? `${label}*` : label}
       </div>
-      <div className={`font-semibold tabular-nums ${valueColor}`}>{value}</div>
+      {/* A value's star never wraps off it. */}
+      <div
+        className={`font-semibold tabular-nums ${valueColor}${value.endsWith('*') ? ' whitespace-nowrap' : ''}`}
+      >
+        {value}
+      </div>
     </div>
   );
 }
