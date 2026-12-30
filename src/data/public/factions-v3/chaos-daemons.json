@@ -2915,6 +2915,2942 @@
     ]
   },
   {
+    "id": "chaos-lord-on-disc-of-tzeentch-legends",
+    "name": "Chaos Lord on Disc of Tzeentch [Legends]",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [
+      {
+        "id": "talisman-of-burning-blood",
+        "name": "Talisman of Burning Blood",
+        "points": 15
+      },
+      {
+        "id": "eye-of-tzeentch",
+        "name": "Eye of Tzeentch",
+        "points": 15
+      },
+      {
+        "id": "orbs-of-unlife",
+        "name": "Orbs of Unlife",
+        "points": 15
+      },
+      {
+        "id": "intoxicating-elixir",
+        "name": "Intoxicating Elixir",
+        "points": 15
+      },
+      {
+        "id": "warmasters-gift",
+        "name": "Warmaster's Gift",
+        "points": 15
+      },
+      {
+        "id": "eager-for-vengeance",
+        "name": "Eager for Vengeance",
+        "points": 20
+      },
+      {
+        "id": "eye-of-abaddon",
+        "name": "Eye of Abaddon",
+        "points": 15
+      },
+      {
+        "id": "mark-of-legend",
+        "name": "Mark of Legend",
+        "points": 10
+      },
+      {
+        "id": "falsehood",
+        "name": "Falsehood",
+        "points": 10
+      },
+      {
+        "id": "cursed-fang",
+        "name": "Cursed Fang",
+        "points": 10
+      },
+      {
+        "id": "shroud-of-obfuscation",
+        "name": "Shroud of Obfuscation",
+        "points": 15
+      },
+      {
+        "id": "soul-link",
+        "name": "Soul Link",
+        "points": 5
+      },
+      {
+        "id": "despots-claim",
+        "name": "Despot's Claim",
+        "points": 15
+      },
+      {
+        "id": "dread-reaver",
+        "name": "Dread Reaver",
+        "points": 15
+      },
+      {
+        "id": "mark-of-the-hound",
+        "name": "Mark of the Hound",
+        "points": 25
+      },
+      {
+        "id": "tyrants-lash",
+        "name": "Tyrant's Lash",
+        "points": 20
+      },
+      {
+        "id": "willbreaker",
+        "name": "Willbreaker",
+        "points": 10
+      },
+      {
+        "id": "nights-shroud",
+        "name": "Night's Shroud",
+        "points": 20
+      },
+      {
+        "id": "forges-blessing",
+        "name": "Forge's Blessing",
+        "points": 20
+      },
+      {
+        "id": "eater-of-dread",
+        "name": "Eater of Dread",
+        "points": 15
+      },
+      {
+        "id": "bastion-plate",
+        "name": "Bastion Plate",
+        "points": 10
+      },
+      {
+        "id": "ironbound-enmity",
+        "name": "Ironbound Enmity",
+        "points": 15
+      },
+      {
+        "id": "warp-tracer",
+        "name": "Warp Tracer",
+        "points": 20
+      },
+      {
+        "id": "iron-artifice",
+        "name": "Iron Artifice",
+        "points": 10
+      },
+      {
+        "id": "amulet-of-tainted-vigour",
+        "name": "Amulet of Tainted Vigour",
+        "points": 20
+      },
+      {
+        "id": "incendiary-goad",
+        "name": "Incendiary Goad",
+        "points": 15
+      },
+      {
+        "id": "cultists-brand",
+        "name": "Cultist's Brand",
+        "points": 20
+      },
+      {
+        "id": "warped-foresight",
+        "name": "Warped Foresight",
+        "points": 10
+      },
+      {
+        "id": "warp-fuelled-thrusters",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "invigorated-mechatendrils",
+        "name": "Invigorated Mechatendrils",
+        "points": 15
+      },
+      {
+        "id": "soul-harvester",
+        "name": "Soul Harvester",
+        "points": 15
+      },
+      {
+        "id": "tempting-addendum",
+        "name": "Tempting Addendum",
+        "points": 25
+      },
+      {
+        "id": "surgical-precision",
+        "name": "Surgical Precision",
+        "points": 10
+      },
+      {
+        "id": "living-carapace",
+        "name": "Living Carapace",
+        "points": 15
+      },
+      {
+        "id": "helm-of-all-seeing",
+        "name": "Helm of All-Seeing",
+        "points": 25
+      },
+      {
+        "id": "prime-test-subject",
+        "name": "Prime Test Subject",
+        "points": 35
+      },
+      {
+        "id": "touched-by-the-warp",
+        "name": "Touched by the Warp",
+        "points": 10
+      },
+      {
+        "id": "eye-of-zdesh",
+        "name": "Eye of Z'Desh",
+        "points": 25
+      },
+      {
+        "id": "mind-blade",
+        "name": "Mind Blade",
+        "points": 25
+      },
+      {
+        "id": "infernal-avatar",
+        "name": "Infernal Avatar",
+        "points": 20
+      },
+      {
+        "id": "greyveil-hex",
+        "name": "Greyveil Hex",
+        "points": 25
+      },
+      {
+        "id": "warp-fuelled-thrusters-2",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "sorrowscent-vulture",
+        "name": "Sorrowscent Vulture",
+        "points": 35
+      },
+      {
+        "id": "terrorglut-parasite",
+        "name": "Terrorglut Parasite",
+        "points": 20
+      },
+      {
+        "id": "voice-of-the-tyrant",
+        "name": "Voice of the Tyrant",
+        "points": 25
+      },
+      {
+        "id": "raid-leader",
+        "name": "Raid Leader",
+        "points": 20
+      },
+      {
+        "id": "dread-reputation",
+        "name": "Dread Reputation",
+        "points": 25
+      },
+      {
+        "id": "eager-for-bloodshed",
+        "name": "Eager for Bloodshed",
+        "points": 30
+      },
+      {
+        "id": "weaponised-hatred",
+        "name": "Weaponised Hatred",
+        "points": 35
+      },
+      {
+        "id": "eyes-of-the-hunter",
+        "name": "Eyes of the Hunter",
+        "points": 15
+      },
+      {
+        "id": "fratricidal-trophies",
+        "name": "Fratricidal Trophies",
+        "points": 5
+      },
+      {
+        "id": "empyric-symbiote",
+        "name": "Empyric Symbiote",
+        "points": 15
+      },
+      {
+        "id": "infernal-fulgurite",
+        "name": "Infernal Fulgurite",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-warp",
+        "name": "Eye of the Warp",
+        "points": 15
+      },
+      {
+        "id": "akshurs-binding-runes",
+        "name": "Akshur's Binding Runes",
+        "points": 20
+      },
+      {
+        "id": "tzagulla",
+        "name": "Tzagulla",
+        "points": 25
+      },
+      {
+        "id": "wyredjinn",
+        "name": "Wyredjinn",
+        "points": 25
+      },
+      {
+        "id": "cybinfernal-font",
+        "name": "Cybinfernal Font",
+        "points": 20
+      },
+      {
+        "id": "mark-of-the-soul-forges",
+        "name": "Mark of the Soul Forges",
+        "points": 20
+      },
+      {
+        "id": "crown-of-worms",
+        "name": "Crown of Worms",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-INFANTRY 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Invulnerable Save",
+      "Leader",
+      "Lord of Fate",
+      "Lord of Chaos",
+      "Dark Pacts"
+    ],
+    "modelGroups": {
+      "chaos-lord-on-disc-of-tzeentch-legends": {
+        "id": "chaos-lord-on-disc-of-tzeentch-legends",
+        "name": "Chaos Lord on Disc of Tzeentch [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "astartes-chainsword-bolt-pistol",
+            "description": "Astartes chainsword: Bolt pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-plasma-pistol",
+            "description": "Astartes chainsword: Plasma pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-astartes-chainsword",
+            "description": "Astartes chainsword: Astartes chainsword",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Astartes chainsword",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-accursed-weapon",
+            "description": "Astartes chainsword: Accursed weapon",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-power-fist",
+            "description": "Astartes chainsword: Power fist",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Power fist",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-paired-accursed-weapons",
+            "description": "Astartes chainsword: Paired accursed weapons",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist"
+            ],
+            "name": "Paired accursed weapons",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "bolt-pistol-combi-weapon",
+            "description": "Bolt pistol: Combi-weapon",
+            "exclusiveWith": [
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Combi-weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-bolt-pistol",
+            "description": "Bolt pistol: Bolt pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-plasma-pistol",
+            "description": "Bolt pistol: Plasma pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-accursed-weapon",
+            "description": "Bolt pistol: Accursed weapon",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-power-fist",
+            "description": "Bolt pistol: Power fist",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Power fist",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-combi-bolter",
+            "description": "Bolt pistol: Combi-bolter",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist"
+            ],
+            "name": "Combi-bolter",
+            "groupId": "bolt-pistol"
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "astartes-chainsword",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "astartes-chainsword",
+            "name": "Astartes chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "astartes-chainsword-astartes-chainsword"
+            ],
+            "replaces": [
+              "astartes-chainsword"
+            ]
+          },
+          {
+            "id": "bolt-pistol",
+            "name": "Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "bolt-pistol-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ],
+            "limitModifiers": [
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-disc-of-tzeentch-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-disc-of-tzeentch-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "astartes-chainsword": "Astartes chainsword",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "typeId": "chaos-lord-on-disc-of-tzeentch-legends",
+        "typeName": "Chaos Lord on Disc of Tzeentch [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-lord-on-disc-of-tzeentch-legends": 1
+        },
+        "points": 100
+      }
+    ]
+  },
+  {
+    "id": "chaos-lord-on-juggernaut-legends",
+    "name": "Chaos Lord on Juggernaut [Legends]",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 115,
+    "stats": {
+      "movement": 10,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 7,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "talisman-of-burning-blood",
+        "name": "Talisman of Burning Blood",
+        "points": 15
+      },
+      {
+        "id": "eye-of-tzeentch",
+        "name": "Eye of Tzeentch",
+        "points": 15
+      },
+      {
+        "id": "orbs-of-unlife",
+        "name": "Orbs of Unlife",
+        "points": 15
+      },
+      {
+        "id": "intoxicating-elixir",
+        "name": "Intoxicating Elixir",
+        "points": 15
+      },
+      {
+        "id": "warmasters-gift",
+        "name": "Warmaster's Gift",
+        "points": 15
+      },
+      {
+        "id": "eager-for-vengeance",
+        "name": "Eager for Vengeance",
+        "points": 20
+      },
+      {
+        "id": "eye-of-abaddon",
+        "name": "Eye of Abaddon",
+        "points": 15
+      },
+      {
+        "id": "mark-of-legend",
+        "name": "Mark of Legend",
+        "points": 10
+      },
+      {
+        "id": "falsehood",
+        "name": "Falsehood",
+        "points": 10
+      },
+      {
+        "id": "cursed-fang",
+        "name": "Cursed Fang",
+        "points": 10
+      },
+      {
+        "id": "shroud-of-obfuscation",
+        "name": "Shroud of Obfuscation",
+        "points": 15
+      },
+      {
+        "id": "soul-link",
+        "name": "Soul Link",
+        "points": 5
+      },
+      {
+        "id": "despots-claim",
+        "name": "Despot's Claim",
+        "points": 15
+      },
+      {
+        "id": "dread-reaver",
+        "name": "Dread Reaver",
+        "points": 15
+      },
+      {
+        "id": "mark-of-the-hound",
+        "name": "Mark of the Hound",
+        "points": 25
+      },
+      {
+        "id": "tyrants-lash",
+        "name": "Tyrant's Lash",
+        "points": 20
+      },
+      {
+        "id": "willbreaker",
+        "name": "Willbreaker",
+        "points": 10
+      },
+      {
+        "id": "nights-shroud",
+        "name": "Night's Shroud",
+        "points": 20
+      },
+      {
+        "id": "forges-blessing",
+        "name": "Forge's Blessing",
+        "points": 20
+      },
+      {
+        "id": "eater-of-dread",
+        "name": "Eater of Dread",
+        "points": 15
+      },
+      {
+        "id": "bastion-plate",
+        "name": "Bastion Plate",
+        "points": 10
+      },
+      {
+        "id": "ironbound-enmity",
+        "name": "Ironbound Enmity",
+        "points": 15
+      },
+      {
+        "id": "warp-tracer",
+        "name": "Warp Tracer",
+        "points": 20
+      },
+      {
+        "id": "iron-artifice",
+        "name": "Iron Artifice",
+        "points": 10
+      },
+      {
+        "id": "amulet-of-tainted-vigour",
+        "name": "Amulet of Tainted Vigour",
+        "points": 20
+      },
+      {
+        "id": "incendiary-goad",
+        "name": "Incendiary Goad",
+        "points": 15
+      },
+      {
+        "id": "cultists-brand",
+        "name": "Cultist's Brand",
+        "points": 20
+      },
+      {
+        "id": "warped-foresight",
+        "name": "Warped Foresight",
+        "points": 10
+      },
+      {
+        "id": "warp-fuelled-thrusters",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "invigorated-mechatendrils",
+        "name": "Invigorated Mechatendrils",
+        "points": 15
+      },
+      {
+        "id": "soul-harvester",
+        "name": "Soul Harvester",
+        "points": 15
+      },
+      {
+        "id": "tempting-addendum",
+        "name": "Tempting Addendum",
+        "points": 25
+      },
+      {
+        "id": "surgical-precision",
+        "name": "Surgical Precision",
+        "points": 10
+      },
+      {
+        "id": "living-carapace",
+        "name": "Living Carapace",
+        "points": 15
+      },
+      {
+        "id": "helm-of-all-seeing",
+        "name": "Helm of All-Seeing",
+        "points": 25
+      },
+      {
+        "id": "prime-test-subject",
+        "name": "Prime Test Subject",
+        "points": 35
+      },
+      {
+        "id": "touched-by-the-warp",
+        "name": "Touched by the Warp",
+        "points": 10
+      },
+      {
+        "id": "eye-of-zdesh",
+        "name": "Eye of Z'Desh",
+        "points": 25
+      },
+      {
+        "id": "mind-blade",
+        "name": "Mind Blade",
+        "points": 25
+      },
+      {
+        "id": "infernal-avatar",
+        "name": "Infernal Avatar",
+        "points": 20
+      },
+      {
+        "id": "greyveil-hex",
+        "name": "Greyveil Hex",
+        "points": 25
+      },
+      {
+        "id": "warp-fuelled-thrusters-2",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "sorrowscent-vulture",
+        "name": "Sorrowscent Vulture",
+        "points": 35
+      },
+      {
+        "id": "terrorglut-parasite",
+        "name": "Terrorglut Parasite",
+        "points": 20
+      },
+      {
+        "id": "voice-of-the-tyrant",
+        "name": "Voice of the Tyrant",
+        "points": 25
+      },
+      {
+        "id": "raid-leader",
+        "name": "Raid Leader",
+        "points": 20
+      },
+      {
+        "id": "dread-reputation",
+        "name": "Dread Reputation",
+        "points": 25
+      },
+      {
+        "id": "eager-for-bloodshed",
+        "name": "Eager for Bloodshed",
+        "points": 30
+      },
+      {
+        "id": "weaponised-hatred",
+        "name": "Weaponised Hatred",
+        "points": 35
+      },
+      {
+        "id": "eyes-of-the-hunter",
+        "name": "Eyes of the Hunter",
+        "points": 15
+      },
+      {
+        "id": "fratricidal-trophies",
+        "name": "Fratricidal Trophies",
+        "points": 5
+      },
+      {
+        "id": "empyric-symbiote",
+        "name": "Empyric Symbiote",
+        "points": 15
+      },
+      {
+        "id": "infernal-fulgurite",
+        "name": "Infernal Fulgurite",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-warp",
+        "name": "Eye of the Warp",
+        "points": 15
+      },
+      {
+        "id": "akshurs-binding-runes",
+        "name": "Akshur's Binding Runes",
+        "points": 20
+      },
+      {
+        "id": "tzagulla",
+        "name": "Tzagulla",
+        "points": 25
+      },
+      {
+        "id": "wyredjinn",
+        "name": "Wyredjinn",
+        "points": 25
+      },
+      {
+        "id": "cybinfernal-font",
+        "name": "Cybinfernal Font",
+        "points": 20
+      },
+      {
+        "id": "mark-of-the-soul-forges",
+        "name": "Mark of the Soul Forges",
+        "points": 20
+      },
+      {
+        "id": "crown-of-worms",
+        "name": "Crown of Worms",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "bladed-horn",
+        "name": "Bladed horn",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lance"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-INFANTRY 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Invulnerable Save",
+      "Leader",
+      "Bloody Stampede",
+      "Lord of Chaos",
+      "Dark Pacts"
+    ],
+    "modelGroups": {
+      "chaos-lord-on-juggernaut-legends": {
+        "id": "chaos-lord-on-juggernaut-legends",
+        "name": "Chaos Lord on Juggernaut [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 7,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "astartes-chainsword-bolt-pistol",
+            "description": "Astartes chainsword: Bolt pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-plasma-pistol",
+            "description": "Astartes chainsword: Plasma pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-astartes-chainsword",
+            "description": "Astartes chainsword: Astartes chainsword",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Astartes chainsword",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-accursed-weapon",
+            "description": "Astartes chainsword: Accursed weapon",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-power-fist",
+            "description": "Astartes chainsword: Power fist",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Power fist",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-paired-accursed-weapons",
+            "description": "Astartes chainsword: Paired accursed weapons",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist"
+            ],
+            "name": "Paired accursed weapons",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "bolt-pistol-combi-weapon",
+            "description": "Bolt pistol: Combi-weapon",
+            "exclusiveWith": [
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Combi-weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-bolt-pistol",
+            "description": "Bolt pistol: Bolt pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-plasma-pistol",
+            "description": "Bolt pistol: Plasma pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-accursed-weapon",
+            "description": "Bolt pistol: Accursed weapon",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-power-fist",
+            "description": "Bolt pistol: Power fist",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Power fist",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-combi-bolter",
+            "description": "Bolt pistol: Combi-bolter",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist"
+            ],
+            "name": "Combi-bolter",
+            "groupId": "bolt-pistol"
+          }
+        ],
+        "equippedWargear": [
+          "bladed-horn",
+          "close-combat-weapon",
+          "astartes-chainsword",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "astartes-chainsword",
+            "name": "Astartes chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "astartes-chainsword-astartes-chainsword"
+            ],
+            "replaces": [
+              "astartes-chainsword"
+            ]
+          },
+          {
+            "id": "bolt-pistol",
+            "name": "Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "bolt-pistol-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ],
+            "limitModifiers": [
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-juggernaut-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-juggernaut-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bladed-horn": "Bladed horn",
+          "close-combat-weapon": "Close combat weapon",
+          "astartes-chainsword": "Astartes chainsword",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "typeId": "chaos-lord-on-juggernaut-legends",
+        "typeName": "Chaos Lord on Juggernaut [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-lord-on-juggernaut-legends": 1
+        },
+        "points": 115
+      }
+    ]
+  },
+  {
+    "id": "chaos-lord-on-palanquin-of-nurgle-legends",
+    "name": "Chaos Lord on Palanquin of Nurgle [Legends]",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": "3+",
+      "wounds": 8,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "talisman-of-burning-blood",
+        "name": "Talisman of Burning Blood",
+        "points": 15
+      },
+      {
+        "id": "eye-of-tzeentch",
+        "name": "Eye of Tzeentch",
+        "points": 15
+      },
+      {
+        "id": "orbs-of-unlife",
+        "name": "Orbs of Unlife",
+        "points": 15
+      },
+      {
+        "id": "intoxicating-elixir",
+        "name": "Intoxicating Elixir",
+        "points": 15
+      },
+      {
+        "id": "warmasters-gift",
+        "name": "Warmaster's Gift",
+        "points": 15
+      },
+      {
+        "id": "eager-for-vengeance",
+        "name": "Eager for Vengeance",
+        "points": 20
+      },
+      {
+        "id": "eye-of-abaddon",
+        "name": "Eye of Abaddon",
+        "points": 15
+      },
+      {
+        "id": "mark-of-legend",
+        "name": "Mark of Legend",
+        "points": 10
+      },
+      {
+        "id": "falsehood",
+        "name": "Falsehood",
+        "points": 10
+      },
+      {
+        "id": "cursed-fang",
+        "name": "Cursed Fang",
+        "points": 10
+      },
+      {
+        "id": "shroud-of-obfuscation",
+        "name": "Shroud of Obfuscation",
+        "points": 15
+      },
+      {
+        "id": "soul-link",
+        "name": "Soul Link",
+        "points": 5
+      },
+      {
+        "id": "despots-claim",
+        "name": "Despot's Claim",
+        "points": 15
+      },
+      {
+        "id": "dread-reaver",
+        "name": "Dread Reaver",
+        "points": 15
+      },
+      {
+        "id": "mark-of-the-hound",
+        "name": "Mark of the Hound",
+        "points": 25
+      },
+      {
+        "id": "tyrants-lash",
+        "name": "Tyrant's Lash",
+        "points": 20
+      },
+      {
+        "id": "willbreaker",
+        "name": "Willbreaker",
+        "points": 10
+      },
+      {
+        "id": "nights-shroud",
+        "name": "Night's Shroud",
+        "points": 20
+      },
+      {
+        "id": "forges-blessing",
+        "name": "Forge's Blessing",
+        "points": 20
+      },
+      {
+        "id": "eater-of-dread",
+        "name": "Eater of Dread",
+        "points": 15
+      },
+      {
+        "id": "bastion-plate",
+        "name": "Bastion Plate",
+        "points": 10
+      },
+      {
+        "id": "ironbound-enmity",
+        "name": "Ironbound Enmity",
+        "points": 15
+      },
+      {
+        "id": "warp-tracer",
+        "name": "Warp Tracer",
+        "points": 20
+      },
+      {
+        "id": "iron-artifice",
+        "name": "Iron Artifice",
+        "points": 10
+      },
+      {
+        "id": "amulet-of-tainted-vigour",
+        "name": "Amulet of Tainted Vigour",
+        "points": 20
+      },
+      {
+        "id": "incendiary-goad",
+        "name": "Incendiary Goad",
+        "points": 15
+      },
+      {
+        "id": "cultists-brand",
+        "name": "Cultist's Brand",
+        "points": 20
+      },
+      {
+        "id": "warped-foresight",
+        "name": "Warped Foresight",
+        "points": 10
+      },
+      {
+        "id": "warp-fuelled-thrusters",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "invigorated-mechatendrils",
+        "name": "Invigorated Mechatendrils",
+        "points": 15
+      },
+      {
+        "id": "soul-harvester",
+        "name": "Soul Harvester",
+        "points": 15
+      },
+      {
+        "id": "tempting-addendum",
+        "name": "Tempting Addendum",
+        "points": 25
+      },
+      {
+        "id": "surgical-precision",
+        "name": "Surgical Precision",
+        "points": 10
+      },
+      {
+        "id": "living-carapace",
+        "name": "Living Carapace",
+        "points": 15
+      },
+      {
+        "id": "helm-of-all-seeing",
+        "name": "Helm of All-Seeing",
+        "points": 25
+      },
+      {
+        "id": "prime-test-subject",
+        "name": "Prime Test Subject",
+        "points": 35
+      },
+      {
+        "id": "touched-by-the-warp",
+        "name": "Touched by the Warp",
+        "points": 10
+      },
+      {
+        "id": "eye-of-zdesh",
+        "name": "Eye of Z'Desh",
+        "points": 25
+      },
+      {
+        "id": "mind-blade",
+        "name": "Mind Blade",
+        "points": 25
+      },
+      {
+        "id": "infernal-avatar",
+        "name": "Infernal Avatar",
+        "points": 20
+      },
+      {
+        "id": "greyveil-hex",
+        "name": "Greyveil Hex",
+        "points": 25
+      },
+      {
+        "id": "warp-fuelled-thrusters-2",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "sorrowscent-vulture",
+        "name": "Sorrowscent Vulture",
+        "points": 35
+      },
+      {
+        "id": "terrorglut-parasite",
+        "name": "Terrorglut Parasite",
+        "points": 20
+      },
+      {
+        "id": "voice-of-the-tyrant",
+        "name": "Voice of the Tyrant",
+        "points": 25
+      },
+      {
+        "id": "raid-leader",
+        "name": "Raid Leader",
+        "points": 20
+      },
+      {
+        "id": "dread-reputation",
+        "name": "Dread Reputation",
+        "points": 25
+      },
+      {
+        "id": "eager-for-bloodshed",
+        "name": "Eager for Bloodshed",
+        "points": 30
+      },
+      {
+        "id": "weaponised-hatred",
+        "name": "Weaponised Hatred",
+        "points": 35
+      },
+      {
+        "id": "eyes-of-the-hunter",
+        "name": "Eyes of the Hunter",
+        "points": 15
+      },
+      {
+        "id": "fratricidal-trophies",
+        "name": "Fratricidal Trophies",
+        "points": 5
+      },
+      {
+        "id": "empyric-symbiote",
+        "name": "Empyric Symbiote",
+        "points": 15
+      },
+      {
+        "id": "infernal-fulgurite",
+        "name": "Infernal Fulgurite",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-warp",
+        "name": "Eye of the Warp",
+        "points": 15
+      },
+      {
+        "id": "akshurs-binding-runes",
+        "name": "Akshur's Binding Runes",
+        "points": 20
+      },
+      {
+        "id": "tzagulla",
+        "name": "Tzagulla",
+        "points": 25
+      },
+      {
+        "id": "wyredjinn",
+        "name": "Wyredjinn",
+        "points": 25
+      },
+      {
+        "id": "cybinfernal-font",
+        "name": "Cybinfernal Font",
+        "points": 20
+      },
+      {
+        "id": "mark-of-the-soul-forges",
+        "name": "Mark of the Soul Forges",
+        "points": 20
+      },
+      {
+        "id": "crown-of-worms",
+        "name": "Crown of Worms",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "nurglings-claws-and-teeth",
+        "name": "Nurgling's claws and teeth",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 5
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-INFANTRY 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Invulnerable Save",
+      "Leader",
+      {
+        "name": "Revolting Regeneration",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Lord of Chaos",
+      "Dark Pacts"
+    ],
+    "modelGroups": {
+      "chaos-lord-on-palanquin-of-nurgle-legends": {
+        "id": "chaos-lord-on-palanquin-of-nurgle-legends",
+        "name": "Chaos Lord on Palanquin of Nurgle [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "3+",
+          "wounds": 8,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "astartes-chainsword-bolt-pistol",
+            "description": "Astartes chainsword: Bolt pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-plasma-pistol",
+            "description": "Astartes chainsword: Plasma pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-astartes-chainsword",
+            "description": "Astartes chainsword: Astartes chainsword",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Astartes chainsword",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-accursed-weapon",
+            "description": "Astartes chainsword: Accursed weapon",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-power-fist",
+            "description": "Astartes chainsword: Power fist",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Power fist",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-paired-accursed-weapons",
+            "description": "Astartes chainsword: Paired accursed weapons",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist"
+            ],
+            "name": "Paired accursed weapons",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "bolt-pistol-combi-weapon",
+            "description": "Bolt pistol: Combi-weapon",
+            "exclusiveWith": [
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Combi-weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-bolt-pistol",
+            "description": "Bolt pistol: Bolt pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-plasma-pistol",
+            "description": "Bolt pistol: Plasma pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-accursed-weapon",
+            "description": "Bolt pistol: Accursed weapon",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-power-fist",
+            "description": "Bolt pistol: Power fist",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Power fist",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-combi-bolter",
+            "description": "Bolt pistol: Combi-bolter",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist"
+            ],
+            "name": "Combi-bolter",
+            "groupId": "bolt-pistol"
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "nurglings-claws-and-teeth",
+          "astartes-chainsword",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "astartes-chainsword",
+            "name": "Astartes chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "astartes-chainsword-astartes-chainsword"
+            ],
+            "replaces": [
+              "astartes-chainsword"
+            ]
+          },
+          {
+            "id": "bolt-pistol",
+            "name": "Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "bolt-pistol-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ],
+            "limitModifiers": [
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-palanquin-of-nurgle-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-palanquin-of-nurgle-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "nurglings-claws-and-teeth": "Nurgling's claws and teeth",
+          "astartes-chainsword": "Astartes chainsword",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "typeId": "chaos-lord-on-palanquin-of-nurgle-legends",
+        "typeName": "Chaos Lord on Palanquin of Nurgle [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-lord-on-palanquin-of-nurgle-legends": 1
+        },
+        "points": 90
+      }
+    ]
+  },
+  {
+    "id": "chaos-lord-on-steed-of-slaanesh-legends",
+    "name": "Chaos Lord on Steed of Slaanesh [Legends]",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 14,
+      "toughness": 5,
+      "save": "3+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "talisman-of-burning-blood",
+        "name": "Talisman of Burning Blood",
+        "points": 15
+      },
+      {
+        "id": "eye-of-tzeentch",
+        "name": "Eye of Tzeentch",
+        "points": 15
+      },
+      {
+        "id": "orbs-of-unlife",
+        "name": "Orbs of Unlife",
+        "points": 15
+      },
+      {
+        "id": "intoxicating-elixir",
+        "name": "Intoxicating Elixir",
+        "points": 15
+      },
+      {
+        "id": "warmasters-gift",
+        "name": "Warmaster's Gift",
+        "points": 15
+      },
+      {
+        "id": "eager-for-vengeance",
+        "name": "Eager for Vengeance",
+        "points": 20
+      },
+      {
+        "id": "eye-of-abaddon",
+        "name": "Eye of Abaddon",
+        "points": 15
+      },
+      {
+        "id": "mark-of-legend",
+        "name": "Mark of Legend",
+        "points": 10
+      },
+      {
+        "id": "falsehood",
+        "name": "Falsehood",
+        "points": 10
+      },
+      {
+        "id": "cursed-fang",
+        "name": "Cursed Fang",
+        "points": 10
+      },
+      {
+        "id": "shroud-of-obfuscation",
+        "name": "Shroud of Obfuscation",
+        "points": 15
+      },
+      {
+        "id": "soul-link",
+        "name": "Soul Link",
+        "points": 5
+      },
+      {
+        "id": "despots-claim",
+        "name": "Despot's Claim",
+        "points": 15
+      },
+      {
+        "id": "dread-reaver",
+        "name": "Dread Reaver",
+        "points": 15
+      },
+      {
+        "id": "mark-of-the-hound",
+        "name": "Mark of the Hound",
+        "points": 25
+      },
+      {
+        "id": "tyrants-lash",
+        "name": "Tyrant's Lash",
+        "points": 20
+      },
+      {
+        "id": "willbreaker",
+        "name": "Willbreaker",
+        "points": 10
+      },
+      {
+        "id": "nights-shroud",
+        "name": "Night's Shroud",
+        "points": 20
+      },
+      {
+        "id": "forges-blessing",
+        "name": "Forge's Blessing",
+        "points": 20
+      },
+      {
+        "id": "eater-of-dread",
+        "name": "Eater of Dread",
+        "points": 15
+      },
+      {
+        "id": "bastion-plate",
+        "name": "Bastion Plate",
+        "points": 10
+      },
+      {
+        "id": "ironbound-enmity",
+        "name": "Ironbound Enmity",
+        "points": 15
+      },
+      {
+        "id": "warp-tracer",
+        "name": "Warp Tracer",
+        "points": 20
+      },
+      {
+        "id": "iron-artifice",
+        "name": "Iron Artifice",
+        "points": 10
+      },
+      {
+        "id": "amulet-of-tainted-vigour",
+        "name": "Amulet of Tainted Vigour",
+        "points": 20
+      },
+      {
+        "id": "incendiary-goad",
+        "name": "Incendiary Goad",
+        "points": 15
+      },
+      {
+        "id": "cultists-brand",
+        "name": "Cultist's Brand",
+        "points": 20
+      },
+      {
+        "id": "warped-foresight",
+        "name": "Warped Foresight",
+        "points": 10
+      },
+      {
+        "id": "warp-fuelled-thrusters",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "invigorated-mechatendrils",
+        "name": "Invigorated Mechatendrils",
+        "points": 15
+      },
+      {
+        "id": "soul-harvester",
+        "name": "Soul Harvester",
+        "points": 15
+      },
+      {
+        "id": "tempting-addendum",
+        "name": "Tempting Addendum",
+        "points": 25
+      },
+      {
+        "id": "surgical-precision",
+        "name": "Surgical Precision",
+        "points": 10
+      },
+      {
+        "id": "living-carapace",
+        "name": "Living Carapace",
+        "points": 15
+      },
+      {
+        "id": "helm-of-all-seeing",
+        "name": "Helm of All-Seeing",
+        "points": 25
+      },
+      {
+        "id": "prime-test-subject",
+        "name": "Prime Test Subject",
+        "points": 35
+      },
+      {
+        "id": "touched-by-the-warp",
+        "name": "Touched by the Warp",
+        "points": 10
+      },
+      {
+        "id": "eye-of-zdesh",
+        "name": "Eye of Z'Desh",
+        "points": 25
+      },
+      {
+        "id": "mind-blade",
+        "name": "Mind Blade",
+        "points": 25
+      },
+      {
+        "id": "infernal-avatar",
+        "name": "Infernal Avatar",
+        "points": 20
+      },
+      {
+        "id": "greyveil-hex",
+        "name": "Greyveil Hex",
+        "points": 25
+      },
+      {
+        "id": "warp-fuelled-thrusters-2",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "sorrowscent-vulture",
+        "name": "Sorrowscent Vulture",
+        "points": 35
+      },
+      {
+        "id": "terrorglut-parasite",
+        "name": "Terrorglut Parasite",
+        "points": 20
+      },
+      {
+        "id": "voice-of-the-tyrant",
+        "name": "Voice of the Tyrant",
+        "points": 25
+      },
+      {
+        "id": "raid-leader",
+        "name": "Raid Leader",
+        "points": 20
+      },
+      {
+        "id": "dread-reputation",
+        "name": "Dread Reputation",
+        "points": 25
+      },
+      {
+        "id": "eager-for-bloodshed",
+        "name": "Eager for Bloodshed",
+        "points": 30
+      },
+      {
+        "id": "weaponised-hatred",
+        "name": "Weaponised Hatred",
+        "points": 35
+      },
+      {
+        "id": "eyes-of-the-hunter",
+        "name": "Eyes of the Hunter",
+        "points": 15
+      },
+      {
+        "id": "fratricidal-trophies",
+        "name": "Fratricidal Trophies",
+        "points": 5
+      },
+      {
+        "id": "empyric-symbiote",
+        "name": "Empyric Symbiote",
+        "points": 15
+      },
+      {
+        "id": "infernal-fulgurite",
+        "name": "Infernal Fulgurite",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-warp",
+        "name": "Eye of the Warp",
+        "points": 15
+      },
+      {
+        "id": "akshurs-binding-runes",
+        "name": "Akshur's Binding Runes",
+        "points": 20
+      },
+      {
+        "id": "tzagulla",
+        "name": "Tzagulla",
+        "points": 25
+      },
+      {
+        "id": "wyredjinn",
+        "name": "Wyredjinn",
+        "points": 25
+      },
+      {
+        "id": "cybinfernal-font",
+        "name": "Cybinfernal Font",
+        "points": 20
+      },
+      {
+        "id": "mark-of-the-soul-forges",
+        "name": "Mark of the Soul Forges",
+        "points": 20
+      },
+      {
+        "id": "crown-of-worms",
+        "name": "Crown of Worms",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "lashing-tongue",
+        "name": "Lashing tongue",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-INFANTRY 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Invulnerable Save",
+      "Leader",
+      "Cut Off Their Escape",
+      "Lord of Chaos",
+      "Dark Pacts"
+    ],
+    "modelGroups": {
+      "chaos-lord-on-steed-of-slaanesh-legends": {
+        "id": "chaos-lord-on-steed-of-slaanesh-legends",
+        "name": "Chaos Lord on Steed of Slaanesh [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 5,
+          "save": "3+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "astartes-chainsword-bolt-pistol",
+            "description": "Astartes chainsword: Bolt pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-plasma-pistol",
+            "description": "Astartes chainsword: Plasma pistol",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-astartes-chainsword",
+            "description": "Astartes chainsword: Astartes chainsword",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Astartes chainsword",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-accursed-weapon",
+            "description": "Astartes chainsword: Accursed weapon",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-power-fist",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-power-fist",
+            "description": "Astartes chainsword: Power fist",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-paired-accursed-weapons"
+            ],
+            "name": "Power fist",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "astartes-chainsword-paired-accursed-weapons",
+            "description": "Astartes chainsword: Paired accursed weapons",
+            "exclusiveWith": [
+              "astartes-chainsword-bolt-pistol",
+              "astartes-chainsword-plasma-pistol",
+              "astartes-chainsword-astartes-chainsword",
+              "astartes-chainsword-accursed-weapon",
+              "astartes-chainsword-power-fist"
+            ],
+            "name": "Paired accursed weapons",
+            "groupId": "astartes-chainsword"
+          },
+          {
+            "id": "bolt-pistol-combi-weapon",
+            "description": "Bolt pistol: Combi-weapon",
+            "exclusiveWith": [
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Combi-weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-bolt-pistol",
+            "description": "Bolt pistol: Bolt pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-plasma-pistol",
+            "description": "Bolt pistol: Plasma pistol",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-accursed-weapon",
+            "description": "Bolt pistol: Accursed weapon",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-power-fist",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-power-fist",
+            "description": "Bolt pistol: Power fist",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-combi-bolter"
+            ],
+            "name": "Power fist",
+            "groupId": "bolt-pistol"
+          },
+          {
+            "id": "bolt-pistol-combi-bolter",
+            "description": "Bolt pistol: Combi-bolter",
+            "exclusiveWith": [
+              "bolt-pistol-combi-weapon",
+              "bolt-pistol-bolt-pistol",
+              "bolt-pistol-plasma-pistol",
+              "bolt-pistol-accursed-weapon",
+              "bolt-pistol-power-fist"
+            ],
+            "name": "Combi-bolter",
+            "groupId": "bolt-pistol"
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "lashing-tongue",
+          "astartes-chainsword",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "astartes-chainsword",
+            "name": "Astartes chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "astartes-chainsword-astartes-chainsword"
+            ],
+            "replaces": [
+              "astartes-chainsword"
+            ]
+          },
+          {
+            "id": "bolt-pistol",
+            "name": "Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "bolt-pistol-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ],
+            "limitModifiers": [
+              {
+                "field": "min",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-steed-of-slaanesh-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              },
+              {
+                "field": "max",
+                "op": "set",
+                "value": 0,
+                "when": {
+                  "count": {
+                    "kind": "option",
+                    "refs": [
+                      {
+                        "modelGroupId": "chaos-lord-on-steed-of-slaanesh-legends",
+                        "optionId": "astartes-chainsword-paired-accursed-weapons"
+                      }
+                    ]
+                  },
+                  "op": "atLeast",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "lashing-tongue": "Lashing tongue",
+          "astartes-chainsword": "Astartes chainsword",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "typeId": "chaos-lord-on-steed-of-slaanesh-legends",
+        "typeName": "Chaos Lord on Steed of Slaanesh [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-lord-on-steed-of-slaanesh-legends": 1
+        },
+        "points": 100
+      }
+    ]
+  },
+  {
     "id": "chaos-lord-with-jump-pack",
     "name": "Chaos Lord with Jump Pack",
     "faction": "Chaos Daemons",
@@ -25422,6 +28358,1927 @@
           "sorcerer-in-terminator-armour": 1
         },
         "points": 80
+      }
+    ]
+  },
+  {
+    "id": "sorcerer-on-disc-of-tzeentch-legends",
+    "name": "Sorcerer on Disc of Tzeentch [Legends]",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [
+      {
+        "id": "talisman-of-burning-blood",
+        "name": "Talisman of Burning Blood",
+        "points": 15
+      },
+      {
+        "id": "eye-of-tzeentch",
+        "name": "Eye of Tzeentch",
+        "points": 15
+      },
+      {
+        "id": "orbs-of-unlife",
+        "name": "Orbs of Unlife",
+        "points": 15
+      },
+      {
+        "id": "intoxicating-elixir",
+        "name": "Intoxicating Elixir",
+        "points": 15
+      },
+      {
+        "id": "warmasters-gift",
+        "name": "Warmaster's Gift",
+        "points": 15
+      },
+      {
+        "id": "eager-for-vengeance",
+        "name": "Eager for Vengeance",
+        "points": 20
+      },
+      {
+        "id": "eye-of-abaddon",
+        "name": "Eye of Abaddon",
+        "points": 15
+      },
+      {
+        "id": "mark-of-legend",
+        "name": "Mark of Legend",
+        "points": 10
+      },
+      {
+        "id": "falsehood",
+        "name": "Falsehood",
+        "points": 10
+      },
+      {
+        "id": "cursed-fang",
+        "name": "Cursed Fang",
+        "points": 10
+      },
+      {
+        "id": "shroud-of-obfuscation",
+        "name": "Shroud of Obfuscation",
+        "points": 15
+      },
+      {
+        "id": "soul-link",
+        "name": "Soul Link",
+        "points": 5
+      },
+      {
+        "id": "despots-claim",
+        "name": "Despot's Claim",
+        "points": 15
+      },
+      {
+        "id": "dread-reaver",
+        "name": "Dread Reaver",
+        "points": 15
+      },
+      {
+        "id": "mark-of-the-hound",
+        "name": "Mark of the Hound",
+        "points": 25
+      },
+      {
+        "id": "tyrants-lash",
+        "name": "Tyrant's Lash",
+        "points": 20
+      },
+      {
+        "id": "willbreaker",
+        "name": "Willbreaker",
+        "points": 10
+      },
+      {
+        "id": "nights-shroud",
+        "name": "Night's Shroud",
+        "points": 20
+      },
+      {
+        "id": "forges-blessing",
+        "name": "Forge's Blessing",
+        "points": 20
+      },
+      {
+        "id": "eater-of-dread",
+        "name": "Eater of Dread",
+        "points": 15
+      },
+      {
+        "id": "bastion-plate",
+        "name": "Bastion Plate",
+        "points": 10
+      },
+      {
+        "id": "ironbound-enmity",
+        "name": "Ironbound Enmity",
+        "points": 15
+      },
+      {
+        "id": "warp-tracer",
+        "name": "Warp Tracer",
+        "points": 20
+      },
+      {
+        "id": "iron-artifice",
+        "name": "Iron Artifice",
+        "points": 10
+      },
+      {
+        "id": "amulet-of-tainted-vigour",
+        "name": "Amulet of Tainted Vigour",
+        "points": 20
+      },
+      {
+        "id": "incendiary-goad",
+        "name": "Incendiary Goad",
+        "points": 15
+      },
+      {
+        "id": "cultists-brand",
+        "name": "Cultist's Brand",
+        "points": 20
+      },
+      {
+        "id": "warped-foresight",
+        "name": "Warped Foresight",
+        "points": 10
+      },
+      {
+        "id": "warp-fuelled-thrusters",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "invigorated-mechatendrils",
+        "name": "Invigorated Mechatendrils",
+        "points": 15
+      },
+      {
+        "id": "soul-harvester",
+        "name": "Soul Harvester",
+        "points": 15
+      },
+      {
+        "id": "tempting-addendum",
+        "name": "Tempting Addendum",
+        "points": 25
+      },
+      {
+        "id": "surgical-precision",
+        "name": "Surgical Precision",
+        "points": 10
+      },
+      {
+        "id": "living-carapace",
+        "name": "Living Carapace",
+        "points": 15
+      },
+      {
+        "id": "helm-of-all-seeing",
+        "name": "Helm of All-Seeing",
+        "points": 25
+      },
+      {
+        "id": "prime-test-subject",
+        "name": "Prime Test Subject",
+        "points": 35
+      },
+      {
+        "id": "touched-by-the-warp",
+        "name": "Touched by the Warp",
+        "points": 10
+      },
+      {
+        "id": "eye-of-zdesh",
+        "name": "Eye of Z'Desh",
+        "points": 25
+      },
+      {
+        "id": "mind-blade",
+        "name": "Mind Blade",
+        "points": 25
+      },
+      {
+        "id": "infernal-avatar",
+        "name": "Infernal Avatar",
+        "points": 20
+      },
+      {
+        "id": "greyveil-hex",
+        "name": "Greyveil Hex",
+        "points": 25
+      },
+      {
+        "id": "warp-fuelled-thrusters-2",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "sorrowscent-vulture",
+        "name": "Sorrowscent Vulture",
+        "points": 35
+      },
+      {
+        "id": "terrorglut-parasite",
+        "name": "Terrorglut Parasite",
+        "points": 20
+      },
+      {
+        "id": "voice-of-the-tyrant",
+        "name": "Voice of the Tyrant",
+        "points": 25
+      },
+      {
+        "id": "raid-leader",
+        "name": "Raid Leader",
+        "points": 20
+      },
+      {
+        "id": "dread-reputation",
+        "name": "Dread Reputation",
+        "points": 25
+      },
+      {
+        "id": "eager-for-bloodshed",
+        "name": "Eager for Bloodshed",
+        "points": 30
+      },
+      {
+        "id": "weaponised-hatred",
+        "name": "Weaponised Hatred",
+        "points": 35
+      },
+      {
+        "id": "eyes-of-the-hunter",
+        "name": "Eyes of the Hunter",
+        "points": 15
+      },
+      {
+        "id": "fratricidal-trophies",
+        "name": "Fratricidal Trophies",
+        "points": 5
+      },
+      {
+        "id": "empyric-symbiote",
+        "name": "Empyric Symbiote",
+        "points": 15
+      },
+      {
+        "id": "infernal-fulgurite",
+        "name": "Infernal Fulgurite",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-warp",
+        "name": "Eye of the Warp",
+        "points": 15
+      },
+      {
+        "id": "akshurs-binding-runes",
+        "name": "Akshur's Binding Runes",
+        "points": 20
+      },
+      {
+        "id": "tzagulla",
+        "name": "Tzagulla",
+        "points": 25
+      },
+      {
+        "id": "wyredjinn",
+        "name": "Wyredjinn",
+        "points": 25
+      },
+      {
+        "id": "cybinfernal-font",
+        "name": "Cybinfernal Font",
+        "points": 20
+      },
+      {
+        "id": "mark-of-the-soul-forges",
+        "name": "Mark of the Soul Forges",
+        "points": 20
+      },
+      {
+        "id": "crown-of-worms",
+        "name": "Crown of Worms",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-INFANTRY 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "infernal-gaze-witchfire",
+        "name": "➤ Infernal Gaze - witchfire",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "infernal-gaze-focused-witchfire",
+        "name": "➤ Infernal Gaze - focused witchfire",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "force-weapon",
+        "name": "Force weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Flames of Change (Psychic)",
+      "Altered Reality (Psychic)",
+      "Dark Pacts"
+    ],
+    "modelGroups": {
+      "sorcerer-on-disc-of-tzeentch-legends": {
+        "id": "sorcerer-on-disc-of-tzeentch-legends",
+        "name": "Sorcerer on Disc of Tzeentch [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "replace-bolt-pistol-bolt-pistol",
+            "description": "Replace bolt pistol: Bolt pistol",
+            "exclusiveWith": [
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-plasma-pistol",
+            "description": "Replace bolt pistol: Plasma pistol",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-accursed-weapon",
+            "description": "Replace bolt pistol: Accursed weapon",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-combi-bolter",
+            "description": "Replace bolt pistol: Combi-bolter",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Combi-bolter",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-power-fist",
+            "description": "Replace bolt pistol: Power fist",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Power fist",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-combi-weapon",
+            "description": "Replace bolt pistol: Combi-weapon",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Combi-weapon",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-astartes-chainsword",
+            "description": "Replace bolt pistol: Astartes chainsword",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon"
+            ],
+            "name": "Astartes chainsword",
+            "groupId": "replace-bolt-pistol"
+          }
+        ],
+        "equippedWargear": [
+          "infernal-gaze",
+          "force-weapon",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "replace-bolt-pistol",
+            "name": "Replace bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "replace-bolt-pistol-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "infernal-gaze": "Infernal Gaze",
+          "force-weapon": "Force weapon",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "typeId": "sorcerer-on-disc-of-tzeentch-legends",
+        "typeName": "Sorcerer on Disc of Tzeentch [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sorcerer-on-disc-of-tzeentch-legends": 1
+        },
+        "points": 80
+      }
+    ]
+  },
+  {
+    "id": "sorcerer-on-palanquin-of-nurgle-legends",
+    "name": "Sorcerer on Palanquin of Nurgle [Legends]",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": "3+",
+      "wounds": 7,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "talisman-of-burning-blood",
+        "name": "Talisman of Burning Blood",
+        "points": 15
+      },
+      {
+        "id": "eye-of-tzeentch",
+        "name": "Eye of Tzeentch",
+        "points": 15
+      },
+      {
+        "id": "orbs-of-unlife",
+        "name": "Orbs of Unlife",
+        "points": 15
+      },
+      {
+        "id": "intoxicating-elixir",
+        "name": "Intoxicating Elixir",
+        "points": 15
+      },
+      {
+        "id": "warmasters-gift",
+        "name": "Warmaster's Gift",
+        "points": 15
+      },
+      {
+        "id": "eager-for-vengeance",
+        "name": "Eager for Vengeance",
+        "points": 20
+      },
+      {
+        "id": "eye-of-abaddon",
+        "name": "Eye of Abaddon",
+        "points": 15
+      },
+      {
+        "id": "mark-of-legend",
+        "name": "Mark of Legend",
+        "points": 10
+      },
+      {
+        "id": "falsehood",
+        "name": "Falsehood",
+        "points": 10
+      },
+      {
+        "id": "cursed-fang",
+        "name": "Cursed Fang",
+        "points": 10
+      },
+      {
+        "id": "shroud-of-obfuscation",
+        "name": "Shroud of Obfuscation",
+        "points": 15
+      },
+      {
+        "id": "soul-link",
+        "name": "Soul Link",
+        "points": 5
+      },
+      {
+        "id": "despots-claim",
+        "name": "Despot's Claim",
+        "points": 15
+      },
+      {
+        "id": "dread-reaver",
+        "name": "Dread Reaver",
+        "points": 15
+      },
+      {
+        "id": "mark-of-the-hound",
+        "name": "Mark of the Hound",
+        "points": 25
+      },
+      {
+        "id": "tyrants-lash",
+        "name": "Tyrant's Lash",
+        "points": 20
+      },
+      {
+        "id": "willbreaker",
+        "name": "Willbreaker",
+        "points": 10
+      },
+      {
+        "id": "nights-shroud",
+        "name": "Night's Shroud",
+        "points": 20
+      },
+      {
+        "id": "forges-blessing",
+        "name": "Forge's Blessing",
+        "points": 20
+      },
+      {
+        "id": "eater-of-dread",
+        "name": "Eater of Dread",
+        "points": 15
+      },
+      {
+        "id": "bastion-plate",
+        "name": "Bastion Plate",
+        "points": 10
+      },
+      {
+        "id": "ironbound-enmity",
+        "name": "Ironbound Enmity",
+        "points": 15
+      },
+      {
+        "id": "warp-tracer",
+        "name": "Warp Tracer",
+        "points": 20
+      },
+      {
+        "id": "iron-artifice",
+        "name": "Iron Artifice",
+        "points": 10
+      },
+      {
+        "id": "amulet-of-tainted-vigour",
+        "name": "Amulet of Tainted Vigour",
+        "points": 20
+      },
+      {
+        "id": "incendiary-goad",
+        "name": "Incendiary Goad",
+        "points": 15
+      },
+      {
+        "id": "cultists-brand",
+        "name": "Cultist's Brand",
+        "points": 20
+      },
+      {
+        "id": "warped-foresight",
+        "name": "Warped Foresight",
+        "points": 10
+      },
+      {
+        "id": "warp-fuelled-thrusters",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "invigorated-mechatendrils",
+        "name": "Invigorated Mechatendrils",
+        "points": 15
+      },
+      {
+        "id": "soul-harvester",
+        "name": "Soul Harvester",
+        "points": 15
+      },
+      {
+        "id": "tempting-addendum",
+        "name": "Tempting Addendum",
+        "points": 25
+      },
+      {
+        "id": "surgical-precision",
+        "name": "Surgical Precision",
+        "points": 10
+      },
+      {
+        "id": "living-carapace",
+        "name": "Living Carapace",
+        "points": 15
+      },
+      {
+        "id": "helm-of-all-seeing",
+        "name": "Helm of All-Seeing",
+        "points": 25
+      },
+      {
+        "id": "prime-test-subject",
+        "name": "Prime Test Subject",
+        "points": 35
+      },
+      {
+        "id": "touched-by-the-warp",
+        "name": "Touched by the Warp",
+        "points": 10
+      },
+      {
+        "id": "eye-of-zdesh",
+        "name": "Eye of Z'Desh",
+        "points": 25
+      },
+      {
+        "id": "mind-blade",
+        "name": "Mind Blade",
+        "points": 25
+      },
+      {
+        "id": "infernal-avatar",
+        "name": "Infernal Avatar",
+        "points": 20
+      },
+      {
+        "id": "greyveil-hex",
+        "name": "Greyveil Hex",
+        "points": 25
+      },
+      {
+        "id": "warp-fuelled-thrusters-2",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "sorrowscent-vulture",
+        "name": "Sorrowscent Vulture",
+        "points": 35
+      },
+      {
+        "id": "terrorglut-parasite",
+        "name": "Terrorglut Parasite",
+        "points": 20
+      },
+      {
+        "id": "voice-of-the-tyrant",
+        "name": "Voice of the Tyrant",
+        "points": 25
+      },
+      {
+        "id": "raid-leader",
+        "name": "Raid Leader",
+        "points": 20
+      },
+      {
+        "id": "dread-reputation",
+        "name": "Dread Reputation",
+        "points": 25
+      },
+      {
+        "id": "eager-for-bloodshed",
+        "name": "Eager for Bloodshed",
+        "points": 30
+      },
+      {
+        "id": "weaponised-hatred",
+        "name": "Weaponised Hatred",
+        "points": 35
+      },
+      {
+        "id": "eyes-of-the-hunter",
+        "name": "Eyes of the Hunter",
+        "points": 15
+      },
+      {
+        "id": "fratricidal-trophies",
+        "name": "Fratricidal Trophies",
+        "points": 5
+      },
+      {
+        "id": "empyric-symbiote",
+        "name": "Empyric Symbiote",
+        "points": 15
+      },
+      {
+        "id": "infernal-fulgurite",
+        "name": "Infernal Fulgurite",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-warp",
+        "name": "Eye of the Warp",
+        "points": 15
+      },
+      {
+        "id": "akshurs-binding-runes",
+        "name": "Akshur's Binding Runes",
+        "points": 20
+      },
+      {
+        "id": "tzagulla",
+        "name": "Tzagulla",
+        "points": 25
+      },
+      {
+        "id": "wyredjinn",
+        "name": "Wyredjinn",
+        "points": 25
+      },
+      {
+        "id": "cybinfernal-font",
+        "name": "Cybinfernal Font",
+        "points": 20
+      },
+      {
+        "id": "mark-of-the-soul-forges",
+        "name": "Mark of the Soul Forges",
+        "points": 20
+      },
+      {
+        "id": "crown-of-worms",
+        "name": "Crown of Worms",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "nurglings-claws-and-teeth",
+        "name": "Nurgling's claws and teeth",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 5
+      },
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-INFANTRY 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "infernal-gaze-witchfire",
+        "name": "➤ Infernal Gaze - witchfire",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "infernal-gaze-focused-witchfire",
+        "name": "➤ Infernal Gaze - focused witchfire",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "force-weapon",
+        "name": "Force weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Gift of Poxes (Psychic)",
+      "Feculent Despair (Aura, Psychic)",
+      "Dark Pacts"
+    ],
+    "modelGroups": {
+      "sorcerer-on-palanquin-of-nurgle-legends": {
+        "id": "sorcerer-on-palanquin-of-nurgle-legends",
+        "name": "Sorcerer on Palanquin of Nurgle [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "3+",
+          "wounds": 7,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "replace-bolt-pistol-combi-weapon",
+            "description": "Replace bolt pistol: Combi-weapon",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Combi-weapon",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-bolt-pistol",
+            "description": "Replace bolt pistol: Bolt pistol",
+            "exclusiveWith": [
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-plasma-pistol",
+            "description": "Replace bolt pistol: Plasma pistol",
+            "exclusiveWith": [
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-accursed-weapon",
+            "description": "Replace bolt pistol: Accursed weapon",
+            "exclusiveWith": [
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-combi-bolter",
+            "description": "Replace bolt pistol: Combi-bolter",
+            "exclusiveWith": [
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Combi-bolter",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-power-fist",
+            "description": "Replace bolt pistol: Power fist",
+            "exclusiveWith": [
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Power fist",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-astartes-chainsword",
+            "description": "Replace bolt pistol: Astartes chainsword",
+            "exclusiveWith": [
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist"
+            ],
+            "name": "Astartes chainsword",
+            "groupId": "replace-bolt-pistol"
+          }
+        ],
+        "equippedWargear": [
+          "infernal-gaze",
+          "force-weapon",
+          "nurglings-claws-and-teeth",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "replace-bolt-pistol",
+            "name": "Replace bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "replace-bolt-pistol-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "infernal-gaze": "Infernal Gaze",
+          "force-weapon": "Force weapon",
+          "nurglings-claws-and-teeth": "Nurgling's claws and teeth",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "typeId": "sorcerer-on-palanquin-of-nurgle-legends",
+        "typeName": "Sorcerer on Palanquin of Nurgle [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sorcerer-on-palanquin-of-nurgle-legends": 1
+        },
+        "points": 80
+      }
+    ]
+  },
+  {
+    "id": "sorcerer-on-steed-of-slaanesh-legends",
+    "name": "Sorcerer on Steed of Slaanesh [Legends]",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 14,
+      "toughness": 5,
+      "save": "3+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [
+      {
+        "id": "talisman-of-burning-blood",
+        "name": "Talisman of Burning Blood",
+        "points": 15
+      },
+      {
+        "id": "eye-of-tzeentch",
+        "name": "Eye of Tzeentch",
+        "points": 15
+      },
+      {
+        "id": "orbs-of-unlife",
+        "name": "Orbs of Unlife",
+        "points": 15
+      },
+      {
+        "id": "intoxicating-elixir",
+        "name": "Intoxicating Elixir",
+        "points": 15
+      },
+      {
+        "id": "warmasters-gift",
+        "name": "Warmaster's Gift",
+        "points": 15
+      },
+      {
+        "id": "eager-for-vengeance",
+        "name": "Eager for Vengeance",
+        "points": 20
+      },
+      {
+        "id": "eye-of-abaddon",
+        "name": "Eye of Abaddon",
+        "points": 15
+      },
+      {
+        "id": "mark-of-legend",
+        "name": "Mark of Legend",
+        "points": 10
+      },
+      {
+        "id": "falsehood",
+        "name": "Falsehood",
+        "points": 10
+      },
+      {
+        "id": "cursed-fang",
+        "name": "Cursed Fang",
+        "points": 10
+      },
+      {
+        "id": "shroud-of-obfuscation",
+        "name": "Shroud of Obfuscation",
+        "points": 15
+      },
+      {
+        "id": "soul-link",
+        "name": "Soul Link",
+        "points": 5
+      },
+      {
+        "id": "despots-claim",
+        "name": "Despot's Claim",
+        "points": 15
+      },
+      {
+        "id": "dread-reaver",
+        "name": "Dread Reaver",
+        "points": 15
+      },
+      {
+        "id": "mark-of-the-hound",
+        "name": "Mark of the Hound",
+        "points": 25
+      },
+      {
+        "id": "tyrants-lash",
+        "name": "Tyrant's Lash",
+        "points": 20
+      },
+      {
+        "id": "willbreaker",
+        "name": "Willbreaker",
+        "points": 10
+      },
+      {
+        "id": "nights-shroud",
+        "name": "Night's Shroud",
+        "points": 20
+      },
+      {
+        "id": "forges-blessing",
+        "name": "Forge's Blessing",
+        "points": 20
+      },
+      {
+        "id": "eater-of-dread",
+        "name": "Eater of Dread",
+        "points": 15
+      },
+      {
+        "id": "bastion-plate",
+        "name": "Bastion Plate",
+        "points": 10
+      },
+      {
+        "id": "ironbound-enmity",
+        "name": "Ironbound Enmity",
+        "points": 15
+      },
+      {
+        "id": "warp-tracer",
+        "name": "Warp Tracer",
+        "points": 20
+      },
+      {
+        "id": "iron-artifice",
+        "name": "Iron Artifice",
+        "points": 10
+      },
+      {
+        "id": "amulet-of-tainted-vigour",
+        "name": "Amulet of Tainted Vigour",
+        "points": 20
+      },
+      {
+        "id": "incendiary-goad",
+        "name": "Incendiary Goad",
+        "points": 15
+      },
+      {
+        "id": "cultists-brand",
+        "name": "Cultist's Brand",
+        "points": 20
+      },
+      {
+        "id": "warped-foresight",
+        "name": "Warped Foresight",
+        "points": 10
+      },
+      {
+        "id": "warp-fuelled-thrusters",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "invigorated-mechatendrils",
+        "name": "Invigorated Mechatendrils",
+        "points": 15
+      },
+      {
+        "id": "soul-harvester",
+        "name": "Soul Harvester",
+        "points": 15
+      },
+      {
+        "id": "tempting-addendum",
+        "name": "Tempting Addendum",
+        "points": 25
+      },
+      {
+        "id": "surgical-precision",
+        "name": "Surgical Precision",
+        "points": 10
+      },
+      {
+        "id": "living-carapace",
+        "name": "Living Carapace",
+        "points": 15
+      },
+      {
+        "id": "helm-of-all-seeing",
+        "name": "Helm of All-Seeing",
+        "points": 25
+      },
+      {
+        "id": "prime-test-subject",
+        "name": "Prime Test Subject",
+        "points": 35
+      },
+      {
+        "id": "touched-by-the-warp",
+        "name": "Touched by the Warp",
+        "points": 10
+      },
+      {
+        "id": "eye-of-zdesh",
+        "name": "Eye of Z'Desh",
+        "points": 25
+      },
+      {
+        "id": "mind-blade",
+        "name": "Mind Blade",
+        "points": 25
+      },
+      {
+        "id": "infernal-avatar",
+        "name": "Infernal Avatar",
+        "points": 20
+      },
+      {
+        "id": "greyveil-hex",
+        "name": "Greyveil Hex",
+        "points": 25
+      },
+      {
+        "id": "warp-fuelled-thrusters-2",
+        "name": "Warp-fuelled Thrusters",
+        "points": 20
+      },
+      {
+        "id": "sorrowscent-vulture",
+        "name": "Sorrowscent Vulture",
+        "points": 35
+      },
+      {
+        "id": "terrorglut-parasite",
+        "name": "Terrorglut Parasite",
+        "points": 20
+      },
+      {
+        "id": "voice-of-the-tyrant",
+        "name": "Voice of the Tyrant",
+        "points": 25
+      },
+      {
+        "id": "raid-leader",
+        "name": "Raid Leader",
+        "points": 20
+      },
+      {
+        "id": "dread-reputation",
+        "name": "Dread Reputation",
+        "points": 25
+      },
+      {
+        "id": "eager-for-bloodshed",
+        "name": "Eager for Bloodshed",
+        "points": 30
+      },
+      {
+        "id": "weaponised-hatred",
+        "name": "Weaponised Hatred",
+        "points": 35
+      },
+      {
+        "id": "eyes-of-the-hunter",
+        "name": "Eyes of the Hunter",
+        "points": 15
+      },
+      {
+        "id": "fratricidal-trophies",
+        "name": "Fratricidal Trophies",
+        "points": 5
+      },
+      {
+        "id": "empyric-symbiote",
+        "name": "Empyric Symbiote",
+        "points": 15
+      },
+      {
+        "id": "infernal-fulgurite",
+        "name": "Infernal Fulgurite",
+        "points": 20
+      },
+      {
+        "id": "eye-of-the-warp",
+        "name": "Eye of the Warp",
+        "points": 15
+      },
+      {
+        "id": "akshurs-binding-runes",
+        "name": "Akshur's Binding Runes",
+        "points": 20
+      },
+      {
+        "id": "tzagulla",
+        "name": "Tzagulla",
+        "points": 25
+      },
+      {
+        "id": "wyredjinn",
+        "name": "Wyredjinn",
+        "points": 25
+      },
+      {
+        "id": "cybinfernal-font",
+        "name": "Cybinfernal Font",
+        "points": 20
+      },
+      {
+        "id": "mark-of-the-soul-forges",
+        "name": "Mark of the Soul Forges",
+        "points": 20
+      },
+      {
+        "id": "crown-of-worms",
+        "name": "Crown of Worms",
+        "points": 15
+      }
+    ],
+    "weapons": [
+      {
+        "id": "lashing-tongue",
+        "name": "Lashing tongue",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-INFANTRY 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "➤ Plasma pistol - standard",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "➤ Plasma pistol - supercharge",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "infernal-gaze-witchfire",
+        "name": "➤ Infernal Gaze - witchfire",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "infernal-gaze-focused-witchfire",
+        "name": "➤ Infernal Gaze - focused witchfire",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "force-weapon",
+        "name": "Force weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Infernal Speed",
+      "Dark Favour (Psychic)",
+      "Dark Pacts"
+    ],
+    "modelGroups": {
+      "sorcerer-on-steed-of-slaanesh-legends": {
+        "id": "sorcerer-on-steed-of-slaanesh-legends",
+        "name": "Sorcerer on Steed of Slaanesh [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 5,
+          "save": "3+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "replace-bolt-pistol-bolt-pistol",
+            "description": "Replace bolt pistol: Bolt pistol",
+            "exclusiveWith": [
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Bolt pistol",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-plasma-pistol",
+            "description": "Replace bolt pistol: Plasma pistol",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Plasma pistol",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-accursed-weapon",
+            "description": "Replace bolt pistol: Accursed weapon",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Accursed weapon",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-combi-bolter",
+            "description": "Replace bolt pistol: Combi-bolter",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Combi-bolter",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-power-fist",
+            "description": "Replace bolt pistol: Power fist",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-combi-weapon",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Power fist",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-combi-weapon",
+            "description": "Replace bolt pistol: Combi-weapon",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-astartes-chainsword"
+            ],
+            "name": "Combi-weapon",
+            "groupId": "replace-bolt-pistol"
+          },
+          {
+            "id": "replace-bolt-pistol-astartes-chainsword",
+            "description": "Replace bolt pistol: Astartes chainsword",
+            "exclusiveWith": [
+              "replace-bolt-pistol-bolt-pistol",
+              "replace-bolt-pistol-plasma-pistol",
+              "replace-bolt-pistol-accursed-weapon",
+              "replace-bolt-pistol-combi-bolter",
+              "replace-bolt-pistol-power-fist",
+              "replace-bolt-pistol-combi-weapon"
+            ],
+            "name": "Astartes chainsword",
+            "groupId": "replace-bolt-pistol"
+          }
+        ],
+        "equippedWargear": [
+          "infernal-gaze",
+          "force-weapon",
+          "lashing-tongue",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "replace-bolt-pistol",
+            "name": "Replace bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "replace-bolt-pistol-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "infernal-gaze": "Infernal Gaze",
+          "force-weapon": "Force weapon",
+          "lashing-tongue": "Lashing tongue",
+          "bolt-pistol": "Bolt pistol"
+        },
+        "typeId": "sorcerer-on-steed-of-slaanesh-legends",
+        "typeName": "Sorcerer on Steed of Slaanesh [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sorcerer-on-steed-of-slaanesh-legends": 1
+        },
+        "points": 85
       }
     ]
   },

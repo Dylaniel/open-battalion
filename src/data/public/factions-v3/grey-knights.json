@@ -6344,7 +6344,8 @@
         },
         "points": 255
       }
-    ]
+    ],
+    "inPlayOnly": true
   },
   {
     "id": "land-raider-crusader",

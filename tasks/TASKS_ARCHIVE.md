@@ -134,6 +134,7 @@
 | 21.23 Choices inside a bundle | `2b94a10` (data `88fc08f`, 11.56 sync `6174d34`) | Review APPROVE (0 findings); Data QA PASS (17/17 adversarial + 9/9 `verify --data`; print-check exit 0, `NEW: 0, GONE: 0, task 21.23: 0`); SSR smoke check 16/16 PASS; live Chrome UI QA NOT RUN (`DevToolsActivePort` unavailable); CI green on `fbef63e`. |
 | 21.24 Buttons and starting gear | `75f1b6f` (engine; data `9cf8a94`), `0728f55` (data branch; data `501ddc0`, `task-11.56` `803d42a`) | Engine: review APPROVE, live browser QA PASS. Data branch: review REQUEST_CHANGES -> APPROVE, then again for the merge of `main` with the export (APPROVE) and for the QA fix (REQUEST_CHANGES on one stale count, then APPROVE); live browser QA FAIL on one major (a pair of claws disarmed both Company Veterans), loop 1 of 2 PASS; print check 21.24 173 -> 0 and 21.20 4 -> 0, `NEW: 0, GONE: 0`; CI green on `2f135b4`. |
 | 21.31 Chapter rule and picker statline | `2c41a77` | Review REQUEST_CHANGES (22 base datasheets kept the wrong rule after a chapter change) -> APPROVE (0 blocking); live browser QA PASS in pass 1; CI green on `5e3cc82`. |
+| 21.41 Right units per faction | `4ae0155`, data `52a7b3f` | Review APPROVE (2 low); browser QA Pass 1 PASS; print check NEW 0, GONE 0, accepted 1709, 21.40 44 -> 29, 21.30 1629 -> 1631; CI green on `1a7cf85`. |
 | 21.60 Full audit of 10th edition against print | `c8adcfc` | Report only; end check of ten findings (nine held, one corrected) and five clean units. |
 | 21.70 A permanent print check | `c16c940` | REQUEST_CHANGES (17 findings; app half 3 low), then BLOCK (1 medium, 2 low); re-scoped, then APPROVE twice (code, then lists); QA failed pass 1 and both loops, each time on less, then PASS in one more round the owner allowed; app half PASS; CI green on `193ac27`. |
 | 21.80 Weapon numbers and keywords | `58d8913`–`d34d857` (closed 2026-12-29 with 21.83) | Three subtasks, each reviewed APPROVE and browser QA PASS. Print check `21.80`: 0 left. |
@@ -1060,6 +1061,13 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Checked over 122,850 combinations of army and unit (0 wrong; 616 before the fix) and in the browser with saved, imported and allied units.
   - Leftovers: the print check still lists the 136 Templar Vows entries until 21.32 teaches it. In private-text builds a replaced rule shows without its text.
   - Docs: `src/utils/README.md`. The full doc sync runs with 21.30. Caught by: implementer and fixer `src/utils/README.md`.
+
+- [x] **21.41 Right units per faction** *(first part of 21.40, app and data; merged 2026-12-29: app `4ae0155`, data `52a7b3f`, `task-11.56-all-factions` `6fd2f02`)*
+  - `scripts/bsdata/datasheets.ts`: `BORROWED_DATASHEETS` gives Chaos Daemons seven Chaos Space Marines Lords and Sorcerers [Legends] and Genestealer Cults three Astra Militarum units [Legends], by entry id, after the faction's own units. `NOT_OFFERED_DATASHEETS` sets `inPlayOnly` on six datasheets print doesn't give (Captain Sicarius, the older Marneus Calgar, Lieutenant Titus, Death Company Intercessors, Land Raider Banisher, Thousand Sons' Sorcerer on Disc of Tzeentch [Legends]); armies saved with them keep them. An unused id in either list fails the parser run.
+  - The design had six units for Chaos Daemons; the seventh (Sorcerer on Disc of Tzeentch) was hidden from the print check by the Thousand Sons copy. The check now lets an `inPlayOnly` unit stand only for its own faction's datasheet.
+  - Warlord: the borrowed Death Rider Commissar and Hell's Last are barred in Genestealer Cults like the other Astra Militarum Characters there (missed at first, found by the orchestrator); a new test covers every faction with such a bar. Chaos Daemons has none in BSData or on print's datasheets; print's detachment rules are not in our export.
+  - 1,778 -> 1,788 units, no id changed. Print check: `21.40: 44 -> 29`, `21.30: 1629 -> 1631` (Orders lines of the two borrowed officers, for 21.33), accepted 1709, NEW 0, GONE 0, WAITING 6.
+  - Review APPROVE (2 low: a borrowed id listed twice isn't reported; no change needed for the other). Browser QA Pass 1 PASS: all ten units against their home copies, the six in no picker, saved armies with each of them, Warlord, copy limits, phone width.
 
 ## Audit of 10th edition against print (completed 2026-12-23)
 

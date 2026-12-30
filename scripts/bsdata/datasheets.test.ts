@@ -4,21 +4,30 @@ import { XMLParser } from 'fast-xml-parser';
 import { describe, expect, it } from 'vitest';
 
 import type { Unit } from '../../src/types/army';
-import { HAS_PRIVATE_DATA, PRIVATE_DATA_DIR } from '../../src/utils/testRealData';
+import {
+  HAS_PRIVATE_DATA,
+  HAS_REAL_DATA,
+  loadRealFactionSync,
+  PRIVATE_DATA_DIR,
+  REAL_DATA_DIR,
+} from '../../src/utils/testRealData';
 import { attr, isNode, listOf, newDiagnostics } from './common';
 import type { Catalogue, IndexedNode, SourceIndex, XmlNode } from './common';
 import {
+  BORROWED_DATASHEETS,
   DATASHEET_LIBRARIES,
   datasheetLibraryProblems,
   datasheetPointsOf,
   discoverDatasheets,
   markInPlayOnly,
   modelCategoryNamesOf,
+  NOT_OFFERED_DATASHEETS,
+  unusedBorrowedDatasheets,
   unusedInPlayOnly,
   roleFor,
   unusedUpgradeDatasheets,
 } from './datasheets';
-import type { DatasheetLibrary, UpgradeDatasheet } from './datasheets';
+import type { BorrowedDatasheets, DatasheetLibrary, UpgradeDatasheet } from './datasheets';
 
 /* Invented catalogues and ids. */
 
@@ -123,6 +132,50 @@ describe('upgrade datasheets', () => {
 
   it('reports the listed ids that no catalogue reached', () => {
     expect(unusedUpgradeDatasheets(diagnostics.upgradeDatasheets, LISTED)).toEqual(['absent']);
+  });
+});
+
+describe('borrowed datasheets', () => {
+  const home = {
+    file: 'home.cat',
+    id: 'home',
+    inline: [entry('lord'), entry('rider', 'model'), entry('banner', 'upgrade')],
+  };
+  const sources = [
+    { file: 'owner.cat', id: 'own', links: [link('own-unit')], shared: [entry('own-unit')], catalogueLinks: [imports('lib')] },
+    { file: 'library.cat', id: 'lib', inline: [entry('lib-unit')] },
+    home,
+  ];
+  const run = (listed: BorrowedDatasheets[], file = 'owner.cat') => {
+    const index = indexOf(...sources);
+    const diagnostics = newDiagnostics();
+    const found = discoverDatasheets(index, index.catalogues.get(file) as Catalogue, diagnostics, PAIRS, [], listed);
+    return {
+      ids: found.map((node) => attr(node, 'id')),
+      unused: unusedBorrowedDatasheets(diagnostics.borrowedDatasheets, listed),
+    };
+  };
+
+  it("appends them after the faction's own and its library's, so those keep their ids", () => {
+    const listed = [{ catalogue: 'owner.cat', ids: ['rider', 'lord'] }];
+    expect(run(listed)).toEqual({ ids: ['own-unit', 'lib-unit', 'rider', 'lord'], unused: [] });
+  });
+
+  it('adds nothing to another catalogue, the home one included', () => {
+    const listed = [{ catalogue: 'owner.cat', ids: ['rider'] }];
+    expect(run(listed, 'home.cat').ids).toEqual(['lord', 'rider']);
+  });
+
+  it('reports an unknown id, one that is no datasheet and one the faction already has', () => {
+    const listed = [{ catalogue: 'owner.cat', ids: ['lord', 'gone', 'banner', 'own-unit', 'lib-unit'] }];
+    expect(run(listed)).toEqual({
+      ids: ['own-unit', 'lib-unit', 'lord'],
+      unused: ['owner.cat: gone', 'owner.cat: banner', 'owner.cat: own-unit', 'owner.cat: lib-unit'],
+    });
+  });
+
+  it('reports a row whose catalogue was not read', () => {
+    expect(run([{ catalogue: 'missing.cat', ids: ['lord'] }]).unused).toEqual(['missing.cat: lord']);
   });
 });
 
@@ -267,5 +320,89 @@ describe('in-play-only datasheets', () => {
 
   it('reports a listed id that is no datasheet', () => {
     expect(unusedInPlayOnly(new Set(['aaa1']), ['aaa1', 'ccc3'])).toEqual(['ccc3']);
+  });
+
+  it('flags a datasheet that is not offered, and reports one that no faction has', () => {
+    NOT_OFFERED_DATASHEETS.forEach((id) => {
+      const unit = sheet();
+      markInPlayOnly(unit, id);
+      expect(unit.inPlayOnly).toBe(true);
+    });
+    expect(unusedInPlayOnly(new Set())).toEqual(expect.arrayContaining([...NOT_OFFERED_DATASHEETS]));
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('the generated faction files', () => {
+  const faction = (slug: string): Unit[] => loadRealFactionSync(slug);
+  const abilityNames = (unit: Unit): string[] =>
+    unit.abilities.map((ability) => (typeof ability === 'string' ? ability : ability.name));
+
+  /** Borrowed unit ids by borrowing file, their home file, and what the borrower's copy lacks. */
+  const BORROWED: { to: string; from: string; ids: string[]; lacks: Record<string, string[]> }[] = [
+    {
+      to: 'chaos-daemons',
+      from: 'chaos-space-marines',
+      ids: [
+        'chaos-lord-on-disc-of-tzeentch-legends',
+        'chaos-lord-on-juggernaut-legends',
+        'chaos-lord-on-palanquin-of-nurgle-legends',
+        'chaos-lord-on-steed-of-slaanesh-legends',
+        'sorcerer-on-disc-of-tzeentch-legends',
+        'sorcerer-on-palanquin-of-nurgle-legends',
+        'sorcerer-on-steed-of-slaanesh-legends',
+      ],
+      lacks: {},
+    },
+    {
+      to: 'genestealer-cults',
+      from: 'astra-militarum',
+      ids: ['death-rider-commissar-legends', 'hells-last-legends', 'munitorum-servitors-legends'],
+      // BSData and print give the Orders rule to Astra Militarum armies only.
+      lacks: {
+        'death-rider-commissar-legends': ['Voice Of Command'],
+        'hells-last-legends': ['Voice Of Command'],
+      },
+    },
+  ];
+
+  it('has a unit for every borrowed row', () => {
+    expect(BORROWED.flatMap((row) => row.ids)).toHaveLength(BORROWED_DATASHEETS.flatMap((row) => row.ids).length);
+  });
+
+  it.each(BORROWED)('gives $to the units of $from as they are there', ({ to, from, ids, lacks }) => {
+    const copies = faction(to);
+    const home = faction(from);
+    ids.forEach((id) => {
+      const copy = copies.find((unit) => unit.id === id) as Unit;
+      const original = home.find((unit) => unit.id === id) as Unit;
+      expect(copy, id).toBeDefined();
+      // Stats, points, wargear and limits: everything but the faction's name and army rules.
+      expect({ ...copy, faction: '', abilities: [] }).toEqual({ ...original, faction: '', abilities: [] });
+      expect(abilityNames(copy)).toEqual(abilityNames(original).filter((name) => !lacks[id]?.includes(name)));
+    });
+  });
+
+  it('marks exactly these units as not offered or only in play', () => {
+    const marked = fs
+      .readdirSync(REAL_DATA_DIR)
+      .flatMap((file) =>
+        faction(file.replace('.json', ''))
+          .filter((unit) => unit.inPlayOnly === true)
+          .map((unit) => unit.faction + ': ' + unit.id)
+      )
+      .sort();
+    expect(marked).toEqual([
+      'Blood Angels: death-company-intercessors',
+      'Genestealer Cults: ripper-swarms-parasite-of-mortrex',
+      'Grey Knights: land-raider-banisher',
+      'Thousand Sons: chaos-spawn-flesh-change',
+      'Thousand Sons: sorcerer-on-disc-of-tzeentch-legends',
+      'Tyranids: mucolid-spores-sporocyst',
+      'Tyranids: ripper-swarms-parasite-of-mortrex',
+      'Tyranids: spore-mines-biovore',
+      'Ultramarines: captain-sicarius',
+      'Ultramarines: lieutenant-titus',
+      'Ultramarines: marneus-calgar',
+    ]);
   });
 });
