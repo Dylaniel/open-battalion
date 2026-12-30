@@ -4,6 +4,7 @@ paths:
   - "src/utils/armyDefinitions.ts"
   - "src/utils/armyCategories.ts"
   - "src/utils/armyImport.ts"
+  - "src/utils/armyImport.messages.test.ts"
   - "src/utils/rosterLoader.ts"
   - "src/utils/armyId.ts"
   - "src/utils/armyFileName.ts"
