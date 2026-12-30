@@ -1201,7 +1201,7 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Data: the second mode of the Heavy Plasma Cannon has its name on four Space Marines Dreadnoughts (checked against print); saved armies keep picks, counts and points. The audit's old scripts are deleted (last at data `961e133`).
   - The end-of-batch scan's unused code is gone, `collectAbilities` and a never-set `error` among it. The old weapon-picking code stays: the owner decides.
   - Not verified: a real phone; Battle Mode never names the cannon, so its new name can't be seen there.
-  - Docs: `src/components/README.md`, `src/utils/README.md`, `scripts/README.md`, `21.60-audit-log.md`. Caught by: implementers; the reviewer one README clause, twice.
+  - After the merge the whole print check ran on both repos' `main`: same counts. Docs: `src/components/README.md`, `src/utils/README.md`, `scripts/README.md`, `21.60-audit-log.md`; a rule on messages in `.claude/rules/army-import.md`. A fresh agent checked 15 docs against the code: none wrong. Caught by: implementers; the reviewer one README clause, twice.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 
