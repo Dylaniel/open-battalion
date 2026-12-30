@@ -26,7 +26,7 @@ Usage is short, so the parallel work was stopped at 00:18. **After the reset at 
 ## 21.34 Invulnerable saves (`task-21.34-invulnerable-saves` in `openforge-wt2` and `warhammerEditionData-wt10`)
 - Built; browser QA Pass 1 **PASS** on `374e133`. First review: REQUEST_CHANGES (values and screens right; the print check could miss a lost save, 3 low).
 - **Merged and archived.** Both worktrees are free: 21.95 can start.
-- Left: the 21.30 doc sync (`P/h5-2130-docs-brief.md`, agent `a13c84924db92c78e`, stopped halfway, draft in `P/2130-docs/`), then archive 21.30.
+- 21.30 is doc-synced, closed and archived.
 
 ## 21.93 A click that lowers a limit (`task-21.93-shrinking-squads` in `openforge-wt3`)
 - The speed fix is committed and pushed (`a4dd84f`; its author, agent `a62f3daf03e7abea7`, has not reported yet).

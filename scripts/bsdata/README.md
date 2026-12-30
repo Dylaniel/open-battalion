@@ -55,7 +55,7 @@ The pipeline in `scripts/parse-bsdata.ts` and its modules here, what they model,
   - *Counted, not read,* by unit in the report. No loss: force/roster tests (Boarding Actions, Warlord).
 - **[Crucible] characters**: `applyCrucible` (`crucible.ts`) builds their picks in place of `buildWargear` and `attachLimits` (limits: `crucibleLimits.ts`) from BSData's `hidden` and keyword conditions and print's rows in `crucibleTable.ts` (also names for misnamed picks and weapons from other entries). Unread forms, unused rows, one-name joints fail the run.
   - BSData's "Chapter" group is no pick: the catalogue's own chapter is held. Before step 5, each chapter file gets its own copy of a Space Marines character whose model groups or abilities differ there, under the base id (`crucibleChapters.ts`).
-  - Effects and prices: `finishCrucible` (`crucibleUnit.ts`) gives each option its `effect` and price, keeps only the weapons something names moves the invulnerable save (with no condition) into the statline and makes abilities follow print's card. Unread statline or cost forms fail the run.
+  - Effects and prices: `finishCrucible` (`crucibleUnit.ts`) gives each option its `effect` and price, keeps only the weapons something names, moves the invulnerable save (with no condition) into the statline and makes abilities follow print's card. Unread statline or cost forms fail the run.
   - Limits over the whole army are not read: a keyword counted over the roster is taken as absent.
 - **`catalogueLink`** is read only for chapter overlays and `DATASHEET_LIBRARIES` checks; allies come from `ALLY_LIBRARIES`, never from links.
 - **Wargear defaults** (`buildWargear`):
