@@ -36,6 +36,10 @@ export const UNIT_KEYS = [
   'inPlayOnly',
   'allyGroup',
   'sharedLimits',
+  'transportCapacity',
+  'transportCapacityWith',
+  'orders',
+  'extraProfiles',
 ];
 
 /** Most violations `findProse` returns. */

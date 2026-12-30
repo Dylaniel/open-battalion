@@ -301,6 +301,23 @@ export interface AttachTarget {
   targetFaction: string | null; // The faction of that datasheet; null with `targetId`
 }
 
+/** The capacity that holds while a model carries one option (`Unit.transportCapacityWith`). */
+export interface LoadoutCapacity {
+  modelGroupId: string;
+  optionId: string;
+  capacity: number;
+}
+
+/**
+ * A statline the datasheet prints for something that is not one of the unit's models (a pilot, a
+ * model added during play). It never counts: no model, points, limits or wargear.
+ */
+export interface ExtraProfile {
+  name: string;
+  stats: UnitStats;
+  weapons?: Weapon[];
+}
+
 interface Unit {
   id: string;
   name: string;
@@ -372,6 +389,14 @@ interface Unit {
   allyGroup?: AllyGroup;
   /** Limits over several model groups or options together (task 21.11). */
   sharedLimits?: SharedLimit[];
+  /** Datasheet only: the number of the datasheet's Transport box, in spaces. */
+  transportCapacity?: number;
+  /** Datasheet only: the capacity in its place while the option is held (`src/utils/unitNumbers.ts`). */
+  transportCapacityWith?: LoadoutCapacity;
+  /** Datasheet only: how many Orders the unit can issue. */
+  orders?: number;
+  /** Datasheet only: further statlines the datasheet prints (task 21.33). */
+  extraProfiles?: ExtraProfile[];
 
   // --- Task 6.4 schema: per-model-group composition ---
   modelGroups?: Record<string, ModelGroup>; // Distinct model types making up this unit, keyed by ModelGroup id

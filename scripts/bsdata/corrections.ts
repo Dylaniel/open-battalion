@@ -15,6 +15,7 @@ import type { Unit } from '../../src/types/army';
 import { ABILITY_PROFILE, CHOICE_ABILITY_PROFILES } from './abilities';
 import { attr, listOf, resolve, slug, textOf, toNumber } from './common';
 import type { SourceIndex, XmlNode } from './common';
+import { BOX_ABILITY_PROFILES } from './unitNumbers';
 
 /** The file's name, in the data repo's `10th/` and linked under `src/data/`. */
 export const CORRECTIONS_FILE_NAME = 'stat-corrections.json';
@@ -333,7 +334,8 @@ export const correctCharacteristics = (
   return { characteristics: result, applied, problems };
 };
 
-const isAbilityType = (type: string): boolean => type === ABILITY_PROFILE || CHOICE_ABILITY_PROFILES.includes(type);
+const isAbilityType = (type: string): boolean =>
+  type === ABILITY_PROFILE || CHOICE_ABILITY_PROFILES.includes(type) || BOX_ABILITY_PROFILES.includes(type);
 
 /** An ability profile's text node: "Description", or the one characteristic of a choice type. */
 const textNodeOf = (profile: XmlNode): XmlNode | undefined => {
@@ -360,8 +362,12 @@ const textModifiers = (profile: XmlNode, text: string): XmlNode[] => {
 const holdsAbility = (index: SourceIndex, holder: XmlNode, name: string, seen: Set<XmlNode> = new Set()): boolean => {
   if (seen.has(holder)) return false;
   seen.add(holder);
-  const named = (profile: XmlNode): boolean =>
-    isAbilityType(attr(profile, 'typeName') ?? '') && slug(attr(profile, 'name') ?? '') === slug(name);
+  // A box's profile (Transport, Orders) holds the ability of its type, whatever it is named.
+  const named = (profile: XmlNode): boolean => {
+    const type = attr(profile, 'typeName') ?? '';
+    const holds = BOX_ABILITY_PROFILES.includes(type) ? type : attr(profile, 'name') ?? '';
+    return isAbilityType(type) && slug(holds) === slug(name);
+  };
   const linked = listOf(holder, 'infoLinks', 'infoLink')
     .map((link) => resolve(index, attr(link, 'targetId')))
     .filter((target): target is XmlNode => target !== undefined);

@@ -64,6 +64,8 @@ import {
   unusedInPlayOnly,
 } from './bsdata/datasheets';
 import { unusedExcludedModels, withoutExcludedModels } from './bsdata/excludedModels';
+import { extraProfilesOf, unusedExtraProfiles } from './bsdata/extraProfiles';
+import { BOX_ABILITY_PROFILES, applyUnitNumbers, unusedNumberRows } from './bsdata/unitNumbers';
 import {
   unusedAddedRules,
   unusedRemovedRules,
@@ -72,7 +74,6 @@ import {
 import {
   LEFT_OUT_CAUSES,
   abilityContextFor,
-  collectAbilities,
   recordAbilities,
   unreadProfiles,
   unusedAbilityProfiles,
@@ -107,6 +108,7 @@ import {
   modelGroupBounds,
   readCostModifiers,
   sharedMaxLimits,
+  statsFromProfile,
 } from './bsdata/modelEntries';
 import {
   applyGearPatches,
@@ -411,10 +413,11 @@ const buildUnit = (
   if (orderedGroups.length === 0) diagnostics.datasheetsWithoutStats.push(faction + ' / ' + name);
 
   // A [Crucible] character's are read once its picks are known.
-  let abilities =
+  let survey =
     crucible === undefined
-      ? collectAbilities(index, datasheet, abilityContext, diagnostics, faction + ' / ' + name)
-      : [];
+      ? recordAbilities(index, datasheet, abilityContext, diagnostics, faction + ' / ' + name)
+      : undefined;
+  let abilities = survey?.abilities ?? [];
 
   // --- points -------------------------------------------------------
   const basePoints = datasheetPointsOf(datasheet, abilityContext.rootLinks.get(attr(datasheet, 'id') ?? '') ?? []);
@@ -524,7 +527,7 @@ const buildUnit = (
     const skip = new Set(character.sheet.picks.flatMap((pick) => partsOf(pick).map((part) => part.node)));
     // Each chapter has its own copy of a character, so none of them lends the base copy a rule.
     const own: AbilityContext = { ...abilityContext, catalogueIds: abilityContext.ownCatalogueIds };
-    const survey = recordAbilities(index, datasheet, own, diagnostics, faction + ' / ' + name, skip);
+    survey = recordAbilities(index, datasheet, own, diagnostics, faction + ' / ' + name, skip);
     finished = finishCrucible({
       index,
       catalogueId,
@@ -611,6 +614,30 @@ const buildUnit = (
     if (shared.length > 0) unit.sharedLimits = shared;
   }
   applyHandLimits(unit, gearFix, diagnostics.gearFixes);
+  const boxes = (survey?.candidates ?? [])
+    .filter((candidate) => candidate.left === undefined)
+    .map((candidate) => {
+      const profile = candidate.part?.node ?? {};
+      return {
+        name: candidate.name,
+        text: candidate.description,
+        profileId: attr(profile, 'id'),
+        typed: BOX_ABILITY_PROFILES.includes(attr(profile, 'typeName') ?? ''),
+      };
+    });
+  applyUnitNumbers(unit, datasheetId, boxes, diagnostics.unitNumbers);
+  // Read from the whole datasheet: a pilot's entry is left out as a model.
+  const extras = extraProfilesOf(
+    datasheet,
+    {
+      stats: statsFromProfile,
+      weapons: (entry) =>
+        collectWeapons(weaponIndex, entry, diagnostics, corrected, [], { datasheetId, modifiers: new Map() }),
+    },
+    diagnostics.extraProfiles,
+    diagnostics.extraProfileProblems
+  );
+  if (extras.length > 0) unit.extraProfiles = extras;
   markInPlayOnly(unit, datasheetId);
   markAllyGroup(unit, source, datasheetId);
   return unit;
@@ -1228,6 +1255,20 @@ const run = (): void => {
   if (unusedModels.length > 0) {
     console.error('Excluded model entries that match nothing (nothing written):');
     unusedModels.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
+  const badNumbers = Array.from(diagnostics.unitNumbers.problems).concat(Array.from(diagnostics.extraProfileProblems));
+  if (badNumbers.length > 0) {
+    console.error('Transport, Orders or extra statlines that cannot be read (nothing written):');
+    badNumbers.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedNumbers = unusedNumberRows(diagnostics.unitNumbers.met).concat(unusedExtraProfiles(diagnostics.extraProfiles));
+  if (unusedNumbers.length > 0) {
+    console.error('Transport or extra statline rows that match nothing (nothing written):');
+    unusedNumbers.forEach((id) => console.error('  - ' + id));
     process.exitCode = 1;
     return;
   }
