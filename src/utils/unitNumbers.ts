@@ -6,7 +6,10 @@
 import type { Unit } from '../types/army';
 import { abilityParts } from './abilityDisplay';
 
-type Carrier = Pick<Unit, 'transportCapacity' | 'transportCapacityWith' | 'wargear'>;
+type Carrier = Pick<
+  Unit,
+  'transportCapacity' | 'transportCapacityWith' | 'transportCountsUnits' | 'wargear'
+>;
 
 /** The capacity with the unit's current picks; undefined for a unit that is no transport. */
 export const transportCapacityOf = (unit: Carrier): number | undefined => {
@@ -17,14 +20,16 @@ export const transportCapacityOf = (unit: Carrier): number | undefined => {
 };
 
 /**
- * The labelled numbers of the line under the statlines, none for a unit with neither. A capacity is
- * counted in spaces, not models: many models take more than one.
+ * The labelled numbers of the line under the statlines, none for a unit with neither. A capacity
+ * counted in models is shown as spaces, since many models take more than one; one that counts whole
+ * units is shown in units.
  */
 export const unitNumberLabels = (unit: Carrier & Pick<Unit, 'orders'>): string[] => {
   const labels: string[] = [];
   const capacity = transportCapacityOf(unit);
   if (capacity !== undefined) {
-    labels.push(`Transport capacity: ${capacity} ${capacity === 1 ? 'space' : 'spaces'}`);
+    const noun = unit.transportCountsUnits ? 'unit' : 'space';
+    labels.push(`Transport capacity: ${capacity} ${noun}${capacity === 1 ? '' : 's'}`);
   }
   if (unit.orders !== undefined) labels.push(`Orders: ${unit.orders}`);
   return labels;

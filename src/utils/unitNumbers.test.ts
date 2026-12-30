@@ -93,6 +93,22 @@ describe('unitNumberLabels', () => {
     ]);
   });
 
+  it('writes a capacity of whole units in units, one or several', () => {
+    const whole = { transportCountsUnits: true };
+    expect(unitNumberLabels(wagon({ transportCapacity: 1, ...whole }))).toEqual([
+      'Transport capacity: 1 unit',
+    ]);
+    expect(unitNumberLabels(wagon({ transportCapacity: 2, ...whole }))).toEqual([
+      'Transport capacity: 2 units',
+    ]);
+    expect(unitNumberLabels(wagon({ transportCapacity: 1 }))).toEqual([
+      'Transport capacity: 1 space',
+    ]);
+    expect(unitNumberLabels(wagon({ transportCapacity: 2 }))).toEqual([
+      'Transport capacity: 2 spaces',
+    ]);
+  });
+
   it('is empty for a unit with neither', () => {
     expect(unitNumberLabels(wagon())).toEqual([]);
   });
@@ -166,6 +182,7 @@ describe('an army saved before the numbers', () => {
     const saved = toStoredArmy(army(createArmyUnit(wagon())));
     const sheet = wagon({
       transportCapacity: 9,
+      transportCountsUnits: true,
       transportCapacityWith: variant,
       orders: 2,
       extraProfiles: [pilot],
@@ -174,10 +191,12 @@ describe('an army saved before the numbers', () => {
     const { armies } = await hydrateArmies([saved], async () => [sheet]);
     const [unit] = armies[0].otherDatasheets;
 
-    expect(unitNumberLabels(unit)).toEqual(['Transport capacity: 9 spaces', 'Orders: 2']);
+    expect(unitNumberLabels(unit)).toEqual(['Transport capacity: 9 units', 'Orders: 2']);
     expect(unit.extraProfiles).toEqual([pilot]);
     expect(toStoredArmy(armies[0])).toEqual(saved);
-    expect(JSON.stringify(saved)).not.toMatch(/transportCapacity|orders|extraProfiles/);
+    expect(JSON.stringify(saved)).not.toMatch(
+      /transportCapacity|transportCountsUnits|orders|extraProfiles/
+    );
   });
 });
 

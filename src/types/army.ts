@@ -389,8 +389,10 @@ interface Unit {
   allyGroup?: AllyGroup;
   /** Limits over several model groups or options together (task 21.11). */
   sharedLimits?: SharedLimit[];
-  /** Datasheet only: the number of the datasheet's Transport box, in spaces. */
+  /** Datasheet only: the number of the datasheet's Transport box. */
   transportCapacity?: number;
+  /** Datasheet only: set where that number counts whole units; every other counts models. */
+  transportCountsUnits?: boolean;
   /** Datasheet only: the capacity in its place while the option is held (`src/utils/unitNumbers.ts`). */
   transportCapacityWith?: LoadoutCapacity;
   /** Datasheet only: how many Orders the unit can issue. */

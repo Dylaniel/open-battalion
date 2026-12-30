@@ -39,6 +39,7 @@
         "allyGroup": { "enum": ["titan", "unaligned"] },
         "sharedLimits": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/sharedLimit" } },
         "transportCapacity": { "type": "integer", "minimum": 1 },
+        "transportCountsUnits": { "type": "boolean" },
         "transportCapacityWith": { "$ref": "#/definitions/loadoutCapacity" },
         "orders": { "type": "integer", "minimum": 1 },
         "extraProfiles": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/extraProfile" } }

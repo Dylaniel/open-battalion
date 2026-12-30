@@ -1,7 +1,7 @@
 /**
  * The number a datasheet prints in its Transport box and in its Orders box (`Unit.transportCapacity`,
- * `transportCapacityWith`, `orders`), read from the text BSData gives. No side effects, so tests can
- * import it.
+ * `transportCapacityWith`, `orders`), read from the text BSData gives, and what the capacity counts
+ * (`transportCountsUnits`: models or whole units). No side effects, so tests can import it.
  *
  * Every number comes from the text. The tables below hold ids only, and only say which datasheets
  * need a judgement the text alone can't give. A text that doesn't hold exactly the numbers its
@@ -56,6 +56,11 @@ export const SECOND_PASSENGER: readonly string[] = [
   '49c0-f84c-18c4-6377', // Orca Dropship [Legends]
 ];
 
+/** Datasheets whose capacity counts whole units; every other counts models. */
+export const COUNTS_UNITS: readonly string[] = [
+  '2a86-2d6-6446-7f1', // Night Scythe
+];
+
 export interface CapacityByPick {
   datasheetId: string;
   /** The model group and option (our ids) under which the other number holds. */
@@ -103,12 +108,14 @@ export interface NumberTables {
   passengerNotes: readonly string[];
   secondPassenger: readonly string[];
   byPick: readonly CapacityByPick[];
+  countsUnits: readonly string[];
 }
 
 export const NUMBER_TABLES: NumberTables = {
   passengerNotes: PASSENGER_NOTES,
   secondPassenger: SECOND_PASSENGER,
   byPick: CAPACITY_BY_PICK,
+  countsUnits: COUNTS_UNITS,
 };
 
 /** One Transport or Orders text the abilities walk kept for a datasheet. */
@@ -131,6 +138,8 @@ const plain = (text: string): string =>
 const CAPACITY =
   /^This (?:model|fortification) has a transport capacity of (?:all of the following: ?(?:- )?)?(\d+) /i;
 const EACH_CAPACITY = /transport capacity of (\d+)/gi;
+/** The first of these after a number is what it counts. */
+const COUNTED_NOUN = /\b(model|unit)s?\b/i;
 /** "and a X model takes up the space of …" counts a passenger's room and names no second kind. */
 const SECOND_KIND =
   /\b(?:also|instead|additionally) (?:transport|carry)\b|\bmodels? (?:and|or) \d|, or \d|transport capacity of all of the following|\band (?:one|an?) (?![^.,;]*\btakes? (?:up )?the space\b)/i;
@@ -144,9 +153,23 @@ const ORDER_COUNT = /\bcan issue (?:up to )?(\d+) Orders?\b/gi;
 const distinct = (boxes: BoxText[]): string[] =>
   Array.from(new Set(boxes.map((box) => plain(box.text))));
 
+export type Counted = 'model' | 'unit';
+
+/**
+ * What the number before `rest` counts: the noun of its phrase, which ends at the sentence. A noun in
+ * brackets (what a passenger can't be) counts only where the phrase has no other.
+ */
+const countedIn = (rest: string): Counted | undefined => {
+  const phrase = rest.split(/[.;:]/)[0];
+  const noun = COUNTED_NOUN.exec(phrase.replace(/\([^)]*\)/g, ' ')) ?? COUNTED_NOUN.exec(phrase);
+  return noun?.[1].toLowerCase() as Counted | undefined;
+};
+
 export interface TransportNumbers {
   capacity?: number;
   withPick?: number;
+  /** The numbers count whole units, not models. */
+  countsUnits?: true;
 }
 
 /**
@@ -195,8 +218,13 @@ export const readTransport = (
     const match = CAPACITY.exec(text);
     return match === null ? undefined : Number(match[1]);
   };
+  const countedBy = (text: string): Counted | undefined => {
+    const match = CAPACITY.exec(text);
+    return match === null ? undefined : countedIn(text.slice(match[0].length));
+  };
   const capacity = read(base);
-  const each = Array.from(base.matchAll(EACH_CAPACITY), (match) => Number(match[1]));
+  const statements = Array.from(base.matchAll(EACH_CAPACITY));
+  const each = statements.map((match) => Number(match[1]));
   if (capacity === undefined || capacity < 1) {
     problems.push('the Transport text states no capacity in a known form');
     return { problems };
@@ -224,12 +252,29 @@ export const readTransport = (
     return { problems };
   }
   let withPick: number | undefined;
-  if (inOneText) withPick = each[1];
-  else if (other !== undefined) withPick = read(other);
+  const nouns = [countedBy(base)];
+  if (inOneText) {
+    withPick = each[1];
+    nouns.push(countedIn(base.slice(statements[1].index + statements[1][0].length)));
+  } else if (other !== undefined) {
+    withPick = read(other);
+    nouns.push(countedBy(other));
+  }
   if (row !== undefined && (withPick === undefined || withPick < 1 || withPick === capacity)) {
     problems.push('listed with a capacity by pick, but there is no other number');
   }
-  return problems.length > 0 ? { problems } : { capacity, withPick, problems };
+  const listedUnits = tables.countsUnits.includes(datasheetId);
+  if (nouns.includes(undefined)) {
+    problems.push('the Transport text does not say whether it counts models or units');
+  } else if (nouns.some((noun) => (noun === 'unit') !== listedUnits)) {
+    problems.push(
+      listedUnits
+        ? 'listed as counting units, but the text counts models'
+        : 'the text counts units: list the datasheet'
+    );
+  }
+  if (problems.length > 0) return { problems };
+  return { capacity, withPick, ...(listedUnits && { countsUnits: true }), problems };
 };
 
 /** How many Orders the datasheet's Orders texts allow. */
@@ -268,6 +313,7 @@ export const applyUnitNumbers = (
   const listed =
     note ||
     tables.secondPassenger.includes(datasheetId) ||
+    tables.countsUnits.includes(datasheetId) ||
     tables.byPick.some((row) => row.datasheetId === datasheetId);
   if (listed && transports.length > 0) run.met.add(datasheetId);
 
@@ -287,6 +333,7 @@ export const applyUnitNumbers = (
     );
   }
   if (transport.capacity !== undefined) unit.transportCapacity = transport.capacity;
+  if (transport.countsUnits) unit.transportCountsUnits = true;
   const row = tables.byPick.find((entry) => entry.datasheetId === datasheetId);
   if (row !== undefined && transport.withPick !== undefined) {
     const option = unit.modelGroups?.[row.modelGroupId]?.availableOptions.some(
@@ -322,5 +369,6 @@ export const unusedNumberRows = (
       ...tables.passengerNotes,
       ...tables.secondPassenger,
       ...tables.byPick.map((row) => row.datasheetId),
+      ...tables.countsUnits,
     ])
   ).filter((id) => !met.has(id));

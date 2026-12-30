@@ -86,6 +86,7 @@ export const fixtureUnit = (): Unit => ({
   },
   pointTiers: [{ composition: { trooper: 5 }, points: 100 }],
   transportCapacity: 7,
+  transportCountsUnits: true,
   transportCapacityWith: { modelGroupId: 'trooper', optionId: 'gun-big-gun', capacity: 3 },
   orders: 2,
   extraProfiles: [

@@ -37,6 +37,7 @@ export const UNIT_KEYS = [
   'allyGroup',
   'sharedLimits',
   'transportCapacity',
+  'transportCountsUnits',
   'transportCapacityWith',
   'orders',
   'extraProfiles',

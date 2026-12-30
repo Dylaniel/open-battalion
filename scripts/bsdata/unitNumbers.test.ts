@@ -14,6 +14,7 @@ import type { BoxText, NumberRun, NumberTables } from './unitNumbers';
 const tables: NumberTables = {
   passengerNotes: ['note'],
   secondPassenger: ['second'],
+  countsUnits: ['whole'],
   byPick: [
     { datasheetId: 'one-text', modelGroupId: 'wagon', optionId: 'big-gun' },
     {
@@ -42,7 +43,7 @@ describe('readTransport', () => {
       read('a', box('This FORTIFICATION has a transport capacity of 7 WIDGET models.')).capacity
     ).toBe(7);
     expect(
-      read('a', box('This Fortification has a transport capacity of 7 widgets.')).capacity
+      read('a', box('This Fortification has a transport capacity of 7 models.')).capacity
     ).toBe(7);
     expect(
       read('a', box('■ This model has a^^ transport**\n capacity of 4 WIDGET models.')).capacity
@@ -50,9 +51,80 @@ describe('readTransport', () => {
     expect(
       read(
         'second',
-        box('This model has a transport capacity of all of the following: \n- 31 widgets\n- 2 cogs')
+        box('This model has a transport capacity of all of the following: \n- 31 models\n- 2 cogs')
       ).capacity
     ).toBe(31);
+  });
+
+  const counting = (phrase: string): BoxText =>
+    box(`This model has a transport capacity of ${phrase}.`);
+  const UNTOLD = ['the Transport text does not say whether it counts models or units'];
+
+  it('reads what the number counts from the noun of its phrase', () => {
+    for (const phrase of [
+      '4 WIDGET models',
+      '4 models from the following units: Cog, Lever',
+      '4 WIDGET (excluding COG and LEVER models)',
+      '4 WIDGET models (excluding COG units)',
+    ]) {
+      expect(read('a', counting(phrase))).toEqual({
+        capacity: Number(phrase[0]),
+        problems: [],
+      });
+    }
+  });
+
+  it('takes the first noun where a second kind follows', () => {
+    expect(read('second', counting('1 WIDGET model or 2 COG units'))).toEqual({
+      capacity: 1,
+      problems: [],
+    });
+  });
+
+  it('marks one unit or several on a listed datasheet', () => {
+    expect(read('whole', counting('1 WIDGET unit'))).toEqual({
+      capacity: 1,
+      countsUnits: true,
+      problems: [],
+    });
+    expect(read('whole', counting('3 WIDGET units'))).toEqual({
+      capacity: 3,
+      countsUnits: true,
+      problems: [],
+    });
+    expect(read('whole', counting('1 WIDGET unit (excluding COG models)')).countsUnits).toBe(true);
+  });
+
+  it('stops on units that are not listed, and on a listed datasheet that counts models', () => {
+    for (const phrase of ['1 WIDGET unit', '3 WIDGET units']) {
+      expect(read('a', counting(phrase))).toEqual({
+        problems: ['the text counts units: list the datasheet'],
+      });
+    }
+    expect(read('whole', counting('3 WIDGET models'))).toEqual({
+      problems: ['listed as counting units, but the text counts models'],
+    });
+  });
+
+  it('stops on a phrase with neither noun', () => {
+    for (const phrase of ['7 widgets', '7 WIDGET. Each COG model takes up the space of 2 models']) {
+      expect(read('a', counting(phrase))).toEqual({ problems: UNTOLD });
+      expect(read('whole', counting(phrase))).toEqual({ problems: UNTOLD });
+    }
+  });
+
+  it('reads what the number with a pick counts as well', () => {
+    const rest = 'With the big gun it has a transport capacity of 2 WIDGET';
+    expect(read('one-text', box(holds(9, `${rest} units.`))).problems).toEqual([
+      'the text counts units: list the datasheet',
+    ]);
+    expect(read('one-text', box(holds(9, `${rest}.`))).problems).toEqual(UNTOLD);
+    const other = (phrase: string): BoxText[] => [
+      box(holds(9), { profileId: 'p1' }),
+      { ...counting(phrase), profileId: 'p2' },
+    ];
+    expect(read('two-texts', ...other('2 WIDGET units')).problems).toHaveLength(1);
+    expect(read('two-texts', ...other('2 widgets')).problems).toEqual(UNTOLD);
   });
 
   it('takes the same text from two profiles as one', () => {
@@ -257,6 +329,25 @@ describe('applyUnitNumbers', () => {
     expect(run.problems.size).toBe(0);
   });
 
+  it('writes that the capacity counts units, and only where it does', () => {
+    const run = newRun();
+    const whole = unit();
+    applyUnitNumbers(
+      whole,
+      'whole',
+      [box('This model has a transport capacity of 1 WIDGET unit.')],
+      run,
+      tables
+    );
+    expect(whole.transportCapacity).toBe(1);
+    expect(whole.transportCountsUnits).toBe(true);
+    expect(Array.from(run.met)).toEqual(['whole']);
+    const models = unit();
+    applyUnitNumbers(models, 'a', [box(holds(9))], run, tables);
+    expect(models).not.toHaveProperty('transportCountsUnits');
+    expect(run.problems.size).toBe(0);
+  });
+
   it('stops when the unit has no option for the listed pick', () => {
     const run = newRun();
     const text = holds(9, 'With the gun it has a transport capacity of 5 WIDGET models.');
@@ -301,6 +392,7 @@ describe('unusedNumberRows', () => {
     expect(unusedNumberRows(new Set(['note', 'one-text']), tables)).toEqual([
       'second',
       'two-texts',
+      'whole',
     ]);
   });
 });
