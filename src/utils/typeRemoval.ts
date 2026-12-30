@@ -539,13 +539,15 @@ export const trimExcess = (
   let current = state;
   let over = excess(current);
   let taken = 0;
-  const alike = alikeOptions(unit);
+  // Read only once something has to come off: most clicks ask and take nothing.
+  let alike: ReturnType<typeof alikeOptions> | undefined;
   // Every round takes a pick off or a model back to the base, so this ends.
   while (over > 0) {
     let best: Step | undefined;
     let least = over;
     let cost = 0;
     const tried = new Set<string>();
+    alike ??= alikeOptions(unit);
     for (const step of takeOffSteps(unit, current, kept, alike)) {
       // One of a kind stands for all: the others bring the same, at the same price, and come later.
       if (step.kind !== undefined) {
