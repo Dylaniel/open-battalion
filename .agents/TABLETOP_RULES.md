@@ -11,7 +11,7 @@ Models move and fight in **Units**. A Unit is a container for one or more Models
 - **In the code, a Profile is a model group:** `Unit.modelGroups` in `src/types/army.ts`, each with its own stats and `minQuantity` / `maxQuantity`.
 
 ### Point Scaling (Tier-Based)
-- **CRITICAL POINT RULE:** In 10th Edition, points are **strictly tier-based by total squad size** (e.g., 5 models cost 90 pts, 10 models cost 180 pts). Points are **NEVER** calculated on a per-model basis (e.g., you cannot buy 6 models for 108 pts).
+- **CRITICAL POINT RULE:** In 10th Edition, points are **strictly tier-based by total squad size** (e.g., 5 models cost 90 pts, 10 models cost 180 pts). Points are **NEVER** calculated on a per-model basis (e.g., you cannot buy 6 models for 108 pts). One [Legends] squad's brackets count each model type instead of the total (Crusader Squad).
 - Wargear options are generally free and included in the tier cost.
 - **Minimum size:** a unit is never fielded below its smallest configuration, and never with 0 models (owner decision, task 6.15). The app enforces this as the smallest tier's model count.
 
@@ -67,5 +67,5 @@ The game is played in Battle Rounds, each consisting of player turns. A turn is 
 ## Summary Mandate for AI Agents
 When defining game logic or schemas:
 1. Always map a Unit as a parent container of Profiles (`modelGroups` in code).
-2. Ensure point calculations strictly follow tier brackets based on the total model count (sum of all profiles).
+2. Ensure point calculations strictly follow tier brackets based on the total model count (sum of all profiles), or on each type's count where the datasheet's brackets say so.
 3. Do not invent rules; rely on verbatim text.

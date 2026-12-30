@@ -121,6 +121,7 @@ import {
   openLockedWhereClosed,
   unusedGearFixes,
 } from './bsdata/gearFixes';
+import { applyMakeupFields, HAND_MAKEUPS, unusedMakeups } from './bsdata/makeups';
 import { assignModelTypes, MODEL_TYPE_OVERRIDES, unusedModelTypeOverrides } from './bsdata/modelTypes';
 import type { ModelProfile } from './bsdata/modelTypes';
 import { loadSchemaCheck } from './bsdata/schema';
@@ -433,6 +434,7 @@ const buildUnit = (
     modelGroups
   );
 
+  const makeups = HAND_MAKEUPS.find((row) => row.datasheetId === attr(datasheet, 'id'));
   const groupCosts: Record<string, number> = {};
   for (let i = 0; i < bareGroups.length; i += 1) groupCosts[bareGroups[i].id] = bareGroups[i].entry.ownCost;
   const boundInputs = bareGroups.map((b) => ({
@@ -452,7 +454,9 @@ const buildUnit = (
     costModifiers,
     groupCosts,
     extraTotals: squadLayout.branchCandidateTotals,
+    makeups,
   });
+  if (makeups !== undefined) diagnostics.makeups.add(makeups.datasheetId);
   if (usePerModelCost) diagnostics.perModelCostedUnits.push(faction + ' / ' + name);
   diagnostics.unsupportedCostModifiers += unsupported;
   leftOut.forEach((what) => diagnostics.leftOutAtSearchBounds.push(faction + ' / ' + name + ': ' + what));
@@ -463,7 +467,10 @@ const buildUnit = (
   const sizes = pointTiers.map((t) => sizeOf(t.composition));
   const largest = Math.max(0, ...sizes);
   if (crucible === undefined) {
-    const shared = sharedMaxLimits(orderedGroups, boundInputs, squadTree, largest);
+    // Hand-listed make-ups can pass the tree's own size: their wrapper groups' limits stay
+    // shared limits (`sharedLimits.ts`), which hold the minimum too.
+    const reach = makeups === undefined ? largest : 0;
+    const shared = sharedMaxLimits(orderedGroups, boundInputs, squadTree, reach);
     shared.carried.forEach((wrapperId) => skipWrappers.add(wrapperId));
     shared.limits.forEach(({ groupId, modifier }) => {
       modelGroups[groupId].limitModifiers = [...(modelGroups[groupId].limitModifiers ?? []), modifier];
@@ -586,6 +593,7 @@ const buildUnit = (
     modelGroups: finished?.modelGroups ?? built.modelGroups,
     pointTiers: built.pointTiers,
   };
+  applyMakeupFields(unit, makeups);
   const wargearPoints = finished?.wargearPoints ?? optionPoints;
   if (wargearPoints !== undefined) unit.wargearPoints = wargearPoints;
   if (unitWargear !== undefined && unitWargear.groups.length > 0) unit.unitWargearGroups = unitWargear.groups;
@@ -1251,6 +1259,13 @@ const run = (): void => {
   if (unusedFixes.length > 0) {
     console.error('Gear fixes that match nothing (nothing written):');
     unusedFixes.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedMakeupRows = unusedMakeups(HAND_MAKEUPS, diagnostics.makeups);
+  if (unusedMakeupRows.length > 0) {
+    console.error('Hand-listed make-ups that match nothing (nothing written):');
+    unusedMakeupRows.forEach((what) => console.error('  - ' + what));
     process.exitCode = 1;
     return;
   }

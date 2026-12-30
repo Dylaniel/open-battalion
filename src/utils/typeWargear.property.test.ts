@@ -16,6 +16,7 @@ import {
   TROOPER,
   TUBE,
 } from './testSharedUnit';
+import { isSwapClick } from './testMakeupUnits';
 import { findModelType, getModelTypes, isPlainMember } from './modelTypes';
 import { sanitizeWargear } from './storedArmyShape';
 import { unprintedMinimums } from './testRemovalOracle';
@@ -724,7 +725,8 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                 applyTypeCountChange(before, view.id, -1, (a, b) => (told = [...a, ...b]));
                 const names = told.map(itemKeyOf).sort();
                 const hinted = click.effects
-                  .filter((e) => e.delta < 0)
+                  // A swap's model lines are no weapons; they are checked below.
+                  .filter((e) => e.delta < 0 && !e.key.startsWith('model:'))
                   .map((e) => e.key)
                   .sort();
                 if (JSON.stringify(names) !== JSON.stringify(hinted)) {
@@ -820,6 +822,29 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                 unit.totalPoints !== before.totalPoints
               )
                 fail(unit, step, 'price changed');
+            } else if (sheet.modelSwap !== undefined) {
+              // A header click on a unit with two make-ups swaps between them (task 21.97), and
+              // the hint names each type's change beyond the click's own step.
+              const delta = click.delta as number;
+              if (!isSwapClick(before, unit, view.id, delta)) {
+                fail(unit, step, `header on ${view.id} is not the swap`);
+              }
+              const moved = Object.keys(beforeTotals)
+                .map((id) => [
+                  `model:${id}`,
+                  afterTotals[id] - beforeTotals[id] - (id === view.id ? delta : 0),
+                ])
+                .filter(([, d]) => d !== 0);
+              const hinted = click.effects
+                .filter((e) => e.key.startsWith('model:'))
+                .map((e) => [e.key, e.delta]);
+              if (JSON.stringify(hinted.sort()) !== JSON.stringify(moved.sort())) {
+                fail(
+                  unit,
+                  step,
+                  `swap hint ${JSON.stringify(hinted)}, moved ${JSON.stringify(moved)}`
+                );
+              }
             } else {
               Object.keys(beforeTotals).forEach((id) => {
                 const d = afterTotals[id] - beforeTotals[id];

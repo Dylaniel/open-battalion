@@ -17,7 +17,7 @@ What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition
 | `chapterOverlays.ts` | `ChapterOverlay` and `parseChapterOverlays`, which narrows an overlay JSON file |
 | `armyPoints.ts` | `sumArmyUnitPoints`, the army total both editions use |
 
-Who reads the definitions: `utils/subFactions.ts`, `utils/chapterRoster.ts` and `utils/rosterLoader.ts` take the edition as a required argument; `utils/armyLimits.ts` (`getArmyTotalPoints`, the copy and exclusion limits), `utils/armyActions.ts` (`armyRules`), `ArmyDetailTab` (warnings), `FactionSelects` (faction list) and `utils/armyIO.ts` (import checks) use the army's or the file's; `utils/editionView.ts` (the Armies tab's toggle) reads the labels and `selectable`; `ArmyCard`, `ArmyHeaderCard` and `EditArmyModal` show a label; `hooks/factionUnitsDecision.ts` takes the generic units.
+Who reads the definitions: `utils/subFactions.ts`, `utils/chapterRoster.ts` and `utils/rosterLoader.ts` take the edition as a required argument; `utils/armyLimits.ts` (`getArmyTotalPoints`, the copy and exclusion limits), `utils/armyActions.ts` and `utils/rosterConversion.ts` (`armyRules`), `ArmyDetailTab` (warnings), `FactionSelects` (faction list) and `utils/armyIO.ts` (import checks) use the army's or the file's; `utils/editionView.ts` (the Armies tab's toggle) reads the labels and `selectable`; `ArmyCard`, `ArmyHeaderCard` and `EditArmyModal` show a label; `hooks/factionUnitsDecision.ts` takes the generic units.
 
 Stored chapters of an edition with no factions yet: see `isStoredChapter` in `.claude/rules/persistence.md`.
 

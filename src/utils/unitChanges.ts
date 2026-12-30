@@ -1,7 +1,11 @@
 import type { Unit } from '../types/army';
 import { isValidQuantity, sanitizeUnitWargear, sanitizeWargear } from './storedArmyShape';
 import { stripRedundantUnitDefaults } from './unitGear';
-import { compositionsMatch, normalizeModelGroupComposition } from './unitUtils';
+import {
+  compositionsMatch,
+  getStartingComposition,
+  normalizeModelGroupComposition,
+} from './unitUtils';
 import { startingWargear, stripRedundantDefaults } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 
@@ -39,7 +43,7 @@ export const isUnitChanged = (unit: Unit): boolean => {
     if (Array.isArray(options) && options.some((id) => typeof id === 'string')) return true;
     const composition = normalizeModelGroupComposition(unit, unit.composition);
     const sanitizedWargear = sanitizeWargear(unit.wargear).wargear;
-    const fresh = normalizeModelGroupComposition(unit, undefined);
+    const fresh = getStartingComposition(unit);
     const picks = stripRedundantDefaults(unit, composition, sanitizedWargear);
     if (!samePicks(picks, startingWargear(unit, fresh))) return true;
     const sanitizedUnitWargear = sanitizeUnitWargear(unit.unitWargear).wargear;

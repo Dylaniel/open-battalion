@@ -1800,3 +1800,74 @@ describe.runIf(HAS_REAL_DATA)('importArmy: over the limit on copies (task 21.91)
     expect(lines).toContain('Ghazghkull Thraka: 2 copies in army (10th ed limit is 1).');
   });
 });
+
+describe.runIf(HAS_REAL_DATA)('importArmy: the two squads saved before task 21.97', () => {
+  /** A saved squad as the file holds it: the player's choices, no price and no datasheet text. */
+  const load1 = async (
+    faction: string,
+    datasheetId: string,
+    composition: Record<string, number>,
+    wargear: Record<string, Record<string, number>>
+  ): Promise<{ unit: Unit; sheet: Unit; warning: string | undefined }> => {
+    const sheet = (await load(faction, '10th')).find((u) => u.id === datasheetId) as Unit;
+    const army = await buildRealArmy(faction, faction);
+    const saved: Unit = { ...createArmyUnit(sheet), composition, wargear };
+    for (const category of CATEGORIES) army[category] = [];
+    army[sheet.role === 'TROOPS' ? 'battleline' : 'otherDatasheets'] = [saved];
+    const result = await importArmy(serializeArmy(army), load);
+    return { unit: unitsOf(expectOk(result))[0], sheet, warning: warningOf(result) };
+  };
+  const zero = (sheet: Unit, counts: Record<string, number>): Record<string, number> => ({
+    ...Object.fromEntries(Object.keys(sheet.modelGroups ?? {}).map((id) => [id, 0])),
+    ...counts,
+  });
+
+  it('keeps every model and weapon of a Crusader Squad and prices it by model type', async () => {
+    const composition = {
+      'sword-brother': 1,
+      'initiate-w-boltgun': 6,
+      'initiate-w-astartes-chainsword': 1,
+      'initiate-w-heavy': 1,
+      'initiate-w-special': 1,
+      'neophyte-w-astartes-shotgun': 3,
+      'neophyte-w-combat-knife': 2,
+    };
+    const wargear = {
+      'sword-brother': { 'weapon-option-1-plasma-pistol': 1 },
+      'initiate-w-heavy': { 'weapon-option-lascannon': 1 },
+      'initiate-w-special': { 'weapon-option-plasma-gun': 1 },
+    };
+    const { unit, sheet, warning } = await load1(
+      'Black Templars',
+      'crusader-squad-legends',
+      composition,
+      wargear
+    );
+    expect(warning).toBeUndefined();
+    expect(unit.composition).toEqual(zero(sheet, composition));
+    expect(unit.wargear).toEqual(wargear);
+    // 9 Initiates and 5 Neophytes: only the line with the most of both holds them.
+    expect(unit.totalPoints).toBe(Math.max(...(sheet.pointTiers ?? []).map((t) => t.points)));
+  });
+
+  it('keeps a Death Korps squad as it was, at the same price', async () => {
+    const composition = {
+      'grenadier-sergeant': 1,
+      grenadier: 7,
+      'grenadier-w-meltagun': 1,
+      'grenadier-w-plasma-gun': 1,
+    };
+    const { unit, sheet, warning } = await load1(
+      'Astra Militarum',
+      'death-korps-grenadier-squad-legends',
+      composition,
+      {}
+    );
+    expect(warning).toBeUndefined();
+    expect(unit.composition).toEqual(zero(sheet, composition));
+    expect(unit.wargear).toBeUndefined();
+    expect(new Set((sheet.pointTiers ?? []).map((t) => t.points))).toEqual(
+      new Set([unit.totalPoints])
+    );
+  });
+});

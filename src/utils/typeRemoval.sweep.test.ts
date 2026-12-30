@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { LimitCount, LimitModifier, Unit, WargearOption } from '@/types/army';
 import { itemKeyOf } from './itemPrice';
+import { isSwapClick } from './testMakeupUnits';
 import { findModelType, getModelTypes, getModelTypeTotals, isSingleModelType } from './modelTypes';
 import { betterRemoval, isRaisedOnly, wrongNames } from './testRemovalOracle';
 import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
@@ -648,10 +649,14 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
         else failures.push(`new over: ${at} -> ${JSON.stringify(after)}`);
       }
       const delta = totalOf(next) - totalOf(state);
-      if (delta !== (click.header ?? 0)) failures.push(`models ${delta}: ${at}`);
+      if (state.modelSwap !== undefined && click.header !== undefined) {
+        // A header click on a unit with two make-ups swaps between them (task 21.97): one model
+        // more or less either way, whichever button, so no single model leaves to judge.
+        if (!isSwapClick(state, next, click.typeId!, click.header)) failures.push(`no swap: ${at}`);
+      } else if (delta !== (click.header ?? 0)) failures.push(`models ${delta}: ${at}`);
       if (click.header === -1) {
         counts.shrinks += 1;
-        if (isRaisedOnly(state, before)) {
+        if (state.modelSwap === undefined && isRaisedOnly(state, before)) {
           if (searched && before.length === 0) control(state, click.typeId!);
           const wrong = betterRemoval(state, click.typeId!, cut);
           if (wrong !== null) wrongModel.set(state.name, `${wrong} :: ${at}`);
@@ -688,7 +693,11 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
         // Down to the fewest models, one "-" at a time, through every size on the way.
         let unit = state;
         for (let i = 0; i < 60; i += 1) {
-          const typeId = types.find((id) => applyTypeCountChange(unit, id, -1) !== unit);
+          // Only a "-" that makes the squad smaller: on a swap unit one of them makes it larger.
+          const typeId = types.find((id) => {
+            const next = applyTypeCountChange(unit, id, -1);
+            return next !== unit && (unit.modelSwap === undefined || totalOf(next) < totalOf(unit));
+          });
           if (typeId === undefined) break;
           unit = check(unit, headerClick(typeId, -1), true);
           if (FULL && findingsOf(unit).length === 0) searchDisabled(unit, getUnitTypeView(unit));
