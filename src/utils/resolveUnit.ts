@@ -156,7 +156,9 @@ export const describePickChanges = (unit: Unit): PickChanges => {
   });
   const changes = (effect: PickEffect): boolean =>
     Array.from(changed).some(
-      (key) => (effect.set as Partial<UnitStats> | undefined)?.[key] !== undefined || RAISED.some((r) => r === key && effect.add?.[r])
+      (key) =>
+        (effect.set as Partial<UnitStats> | undefined)?.[key] !== undefined ||
+        RAISED.some((r) => r === key && effect.add?.[r])
     );
   const gained = unique(effects.flatMap((effect) => effect.keywords?.add ?? []));
   const lost = unique(effects.flatMap((effect) => effect.keywords?.remove ?? []));
