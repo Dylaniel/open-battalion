@@ -60,7 +60,25 @@ interface UnitStats {
   invulnerableSave?: Characteristic;
   /** 11th: when the invulnerable save applies, as printed. Absent when it always does. */
   invulnerableSaveCondition?: string;
+  /** 10th: the save holds only against these attacks. */
+  invulnerableSaveAgainst?: 'ranged' | 'melee';
+  /** 10th: a better roll against one kind of attack; with `invulnerableSaveBetterAgainst`, or neither. */
+  invulnerableSaveBetter?: string;
+  invulnerableSaveBetterAgainst?: 'melee' | 'psychic';
+  /** 10th: the unit's ability (an item) that limits the save. */
+  invulnerableSaveSee?: string;
 }
+
+/** The invulnerable save of one statline as the 10th data holds it. */
+export type InvulnerableSaveFields = {
+  invulnerableSave: string;
+} & Pick<
+  UnitStats,
+  | 'invulnerableSaveAgainst'
+  | 'invulnerableSaveBetter'
+  | 'invulnerableSaveBetterAgainst'
+  | 'invulnerableSaveSee'
+>;
 
 interface UnitOption {
   id: string;
@@ -166,7 +184,7 @@ export interface PickEffect {
   /** Names of the unit's abilities the pick takes away, before `abilities` are added. */
   removeAbilities?: string[];
   /** Characteristics the pick replaces (invulnerable save included), applied first. */
-  set?: Partial<UnitStats>;
+  set?: Partial<Omit<UnitStats, keyof Omit<InvulnerableSaveFields, 'invulnerableSave'>>>;
   /** Characteristics the pick raises, applied after every `set`. */
   add?: Partial<Record<'movement' | 'toughness' | 'wounds', number>>;
   /** Weapon profiles (`Unit.weapons` ids) the pick puts on the sheet. */

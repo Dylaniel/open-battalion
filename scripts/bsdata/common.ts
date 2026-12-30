@@ -211,6 +211,8 @@ export interface RunDiagnostics {
   gearFixes: Set<string>;
   /** Ids of the listed model entries a datasheet held and was built without (`excludedModels.ts`). */
   excludedModels: Set<string>;
+  /** Invulnerable saves that could not be read or placed (`invulnerableSaves.ts`). */
+  invulnerableProblems: Set<string>;
   /** Listed Transport datasheets met and texts that could not be read (`unitNumbers.ts`). */
   unitNumbers: { met: Set<string>; problems: Set<string> };
   /** Extra statline profiles read, and rows a datasheet could not give (`extraProfiles.ts`). */
@@ -315,6 +317,7 @@ export const newDiagnostics = (): RunDiagnostics => ({
   datasheetIds: new Set<string>(),
   gearFixes: new Set<string>(),
   excludedModels: new Set<string>(),
+  invulnerableProblems: new Set<string>(),
   unitNumbers: { met: new Set<string>(), problems: new Set<string>() },
   extraProfiles: new Set<string>(),
   extraProfileProblems: new Set<string>(),

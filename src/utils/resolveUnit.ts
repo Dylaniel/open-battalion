@@ -60,7 +60,14 @@ const RAISED = ['movement', 'toughness', 'wounds'] as const;
 const changedStats = (stats: UnitStats, effects: readonly PickEffect[]): UnitStats => {
   const next: UnitStats = { ...stats };
   effects.forEach((effect) => {
-    if (effect.set?.invulnerableSave !== undefined) delete next.invulnerableSaveCondition;
+    if (effect.set?.invulnerableSave !== undefined) {
+      // The new save brings none of the old one's conditions.
+      delete next.invulnerableSaveCondition;
+      delete next.invulnerableSaveAgainst;
+      delete next.invulnerableSaveBetter;
+      delete next.invulnerableSaveBetterAgainst;
+      delete next.invulnerableSaveSee;
+    }
     Object.assign(next, effect.set);
   });
   effects.forEach((effect) => {
@@ -143,13 +150,13 @@ export const describePickChanges = (unit: Unit): PickChanges => {
     const keys = Object.keys({ ...stats, ...after }) as (keyof UnitStats)[];
     keys.forEach((key) => {
       if (after[key] === stats[key]) return;
-      // The condition is part of the save: the card marks the INV column.
-      changed.add(key === 'invulnerableSaveCondition' ? 'invulnerableSave' : key);
+      // Its conditions are part of the save: the card marks the INV column.
+      changed.add(key.startsWith('invulnerableSave') ? 'invulnerableSave' : key);
     });
   });
   const changes = (effect: PickEffect): boolean =>
     Array.from(changed).some(
-      (key) => effect.set?.[key] !== undefined || RAISED.some((r) => r === key && effect.add?.[r])
+      (key) => (effect.set as Partial<UnitStats> | undefined)?.[key] !== undefined || RAISED.some((r) => r === key && effect.add?.[r])
     );
   const gained = unique(effects.flatMap((effect) => effect.keywords?.add ?? []));
   const lost = unique(effects.flatMap((effect) => effect.keywords?.remove ?? []));
