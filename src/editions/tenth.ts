@@ -49,5 +49,5 @@ export const TENTH_EDITION: EditionDefinition = {
   armyRules: TENTH_ARMY_RULES,
   allyRules: TENTH_ALLY_RULES,
   calculateArmyPoints: sumArmyUnitPoints,
-  getCompositionWarnings: getArmyCompositionWarnings,
+  getCompositionWarnings: (army) => getArmyCompositionWarnings(army, TENTH_ALLY_RULES),
 };

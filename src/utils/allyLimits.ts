@@ -71,7 +71,9 @@ export const getAllyBreaches = (army: Army, rules: AllyRules): AllyBreach[] => {
  * measured at `next`'s points limit, so lowering it is never refused: it only brings the warning.
  */
 export const getAllyGrowthError = (current: Army, next: Army, rules: AllyRules): string | null => {
-  const before = new Map(getAllyBreaches({ ...current, points: next.points }, rules).map((b) => [b.kind, b.size]));
+  const before = new Map(
+    getAllyBreaches({ ...current, points: next.points }, rules).map((b) => [b.kind, b.size])
+  );
   const grown = getAllyBreaches(next, rules).find((b) => b.size > (before.get(b.kind) ?? 0));
   return grown === undefined ? null : grown.message;
 };
