@@ -21,6 +21,7 @@ Business logic lives here, not in components. Components render and call these f
 | `rosterLoader.ts` | `loadRoster(roster, edition)`: a faction's or chapter's units plus the generic ones, cached per edition; `isKnownRoster`; `rosterKey` and `formatRosterName` (a roster name means nothing without its edition); `loadPickerUnits` (generic units when a load fails) |
 | `chapterRoster.ts` | `composeChapterRoster`: base faction units plus a chapter's overlay; `getChapterOverlay` |
 | `subFactions.ts` | Faction and chapter rules: `getRosterName`, `unitMatchesArmy`, `resolveFactionSelection`, `getDetachmentOptions`. Tables come from `../editions/`, for the edition each call passes |
+| `factionChange.ts` | A change of faction or chapter: refused while the army holds a datasheet the new roster doesn't have (matched by name; one the picker hides still counts), or when that roster can't be loaded; the warning for an army that already holds one |
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
 | `armyCategories.ts` | Category name to unit roles and army arrays, `isOfferedUnder` (allied units by `allyGroup` under Allied Units only), and the inverse: `moveUnitsToRoleSections` moves a saved or imported unit to its datasheet's section, with the message for it |
@@ -80,14 +81,14 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `armyIO.ts` | Export, and the sync half of import: untrusted text to stored armies plus warnings |
 | `armyImport.ts` | The async half: hydrate, check the ceiling, collect warnings. Never rejects |
 | `armyFileName.ts` | Safe download file names |
-| `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load, and whether the loaded units are current |
+| `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load (and whether it failed), and whether the loaded units are current. The whole roster comes beside the list (`rosterUnits`) |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
 | `hooks/useRemovedPicks.ts` | The unit screen's "Removed" line: cleared when the stored list is put back or replaced |
 | `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testRemovalOracle.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; made-up units with shared limits; `testCrucibleUnit.ts`: a made-up [Crucible] character; independent model/name oracle for `typeRemoval.sweep.test.ts` |
 
 ## Data flow
 
-- **Catalogue:** `factions-v3/<slug>.json` -> `loadRoster(roster, edition)` -> `useFactionUnits(edition, faction, subFaction)`. The faction file importer and generic units are the edition's own (`../editions/`). `loadRoster` returns a new array each call but shares the unit objects, so never mutate them. It rejects when a faction file fails to load, and a retry then works; the hook turns that into generic units only.
+- **Catalogue:** `factions-v3/<slug>.json` -> `loadRoster(roster, edition)` -> `useFactionUnits(edition, faction, subFaction)`. The faction file importer and generic units are the edition's own (`../editions/`). `loadRoster` returns a new array each call but shares the unit objects, so never mutate them. It rejects when a faction file fails to load, and a retry then works; the hook turns that into generic units only, with `failed`.
 - **Adding a unit:** `createArmyUnit` starts at the minimum size with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
 - **In memory:** `OpenForgeApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
@@ -117,7 +118,7 @@ The rules files hold the storage, import and points invariants. Also:
 - **Limit helpers** are repeated on purpose in `typeFindings.ts` and `wargearSelection.ts`; `typeFindings.parity.test.ts` checks they agree.
 - **Pricing or minimum size (`unitUtils.ts`), or how items are counted (`typeItems.ts`, `modelTypes.ts`):** load and import reprice every unit, so saved armies change price silently.
 - **Unit ids:** they are unique within an army and mean nothing (`generateArmyUnitId`, `ensureUniqueUnitIds`): never read a datasheet or anything else out of one. `deleteUnit` filters by id, so a duplicate id would delete both units.
-- **Faction or chapter data:** `subFactions.ts` is used by load, import, `useFactionUnits` and the picker.
+- **Faction or chapter data:** `subFactions.ts` is used by load, import, `useFactionUnits`, the picker and `factionChange.ts`. A datasheet renamed in one roster only is no longer the same one to `factionChange.ts`.
 - **Storage key or format:** also the `storage` listener in `OpenForgeApp`, `useArmyViewState` and the backup key prefix.
 - **Export format:** files at every `schemaVersion` up to the current one must keep importing (`army-import.md`). A file with no `format` is refused.
 

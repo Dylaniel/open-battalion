@@ -31,6 +31,10 @@ const SIZE_CLASSES: Record<ActionSize, string> = {
 const DISABLED_CLASSES =
   'disabled:cursor-not-allowed disabled:border-of-disabled-border disabled:bg-of-disabled-bg disabled:text-of-disabled-ink dark:disabled:border-of-disabled-border-dark dark:disabled:bg-of-disabled-bg-dark dark:disabled:text-of-disabled-ink-dark';
 
+// The same look for a button that keeps the focus: it is still `:enabled`, so hover is undone too.
+const ARIA_DISABLED_CLASSES =
+  'aria-disabled:cursor-not-allowed aria-disabled:border-of-disabled-border aria-disabled:bg-of-disabled-bg aria-disabled:text-of-disabled-ink dark:aria-disabled:border-of-disabled-border-dark dark:aria-disabled:bg-of-disabled-bg-dark dark:aria-disabled:text-of-disabled-ink-dark aria-disabled:hover:bg-of-disabled-bg aria-disabled:hover:opacity-100 dark:aria-disabled:hover:bg-of-disabled-bg-dark';
+
 /** Shared button primitive using semantic `of.*` action and WCAG AA disabled tokens. */
 export default function ActionButton({
   variant = 'primary',
@@ -44,7 +48,7 @@ export default function ActionButton({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-control border font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-of-primary dark:focus-visible:ring-of-primary-dark ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${DISABLED_CLASSES} ${fullWidth ? 'w-full' : ''} ${className}`.trim()}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-control border font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-of-primary dark:focus-visible:ring-of-primary-dark ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${DISABLED_CLASSES} ${ARIA_DISABLED_CLASSES} ${fullWidth ? 'w-full' : ''} ${className}`.trim()}
       {...rest}
     >
       {children}
