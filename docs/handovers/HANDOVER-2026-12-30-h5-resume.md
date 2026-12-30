@@ -15,7 +15,7 @@ The owner approved an automatic restart in this session: a one-time message at 0
 Usage is short, so the parallel work was stopped at 00:18. **After the reset at 03:00 this rule is gone: work in parallel again, up to the usual caps** (at once then: steps 1 or 2, 3, 4 and the 21.30 doc draft; step 5 after 4). Until then one agent runs at a time, in this order, each continued by its id:
 1. Done: the 21.34 fix (app `f75e863`, data `38f5cab`, pushed; its checks pass, print check as expected).
 2. Done: 21.34 is reviewed, merged (app `09b3bd7`, data `961e133`, 11.56 `ce1e2d7`) and archived.
-3. `a1e15a4fd042b3aae`, the size minimums: the sweeps ran, `minimums.md` is not written.
+3. Done: the size minimums, `P/2193-mins/minimums.md` (result under 21.93).
 4. `a62f3daf03e7abea7`, the 21.93 speed fix. Uncommitted in `openforge-wt3`: `typeWargear.ts` and `typeRemoval.cost.test.ts`, a cache so that the button and its click ask only once. It is not checked: its author finishes and commits it, or takes it out.
 5. `a7903da7e8e191b66`, the review of the speed fix, on the commit that step 4 ends with.
 6. 21.93's fix loop 1, then the doc drafts, then 21.95.
@@ -29,7 +29,7 @@ Usage is short, so the parallel work was stopped at 00:18. **After the reset at 
 - The speed fix is committed and pushed (`a4dd84f`; its author, agent `a62f3daf03e7abea7`, has not reported yet).
 - Started, then stopped: its review against `ae72c48`, `P/h5-2193-review3-brief.md`, agent `a7903da7e8e191b66`. It works on copies, not in the worktree.
 - Browser QA Pass 1 **FAIL** on `ae72c48`: `P/qa-21.93-loop1/1-failure-list.md`. D1 (major): from 20 to 10 Cadian Shock Troops every special weapon goes, because the minimum of plain troopers that the larger size brings is kept at the sizes between. Expected: plain troopers go first, a weapon goes only when it crosses its own limit. D2: a champion's pick that takes a squad's weapon is not named. D3: the next click wipes the "Removed" line; it must stay until dismissed or replaced. D4: the "-" hint leaves out losses in other model types. D5: "1 models".
-- Started, then stopped: which of those minimums are real rules in print, `P/h5-2193-mins-brief.md`, agent `a1e15a4fd042b3aae`; result in `P/2193-mins/minimums.md`.
+- Which of those minimums are real: `P/2193-mins/minimums.md`. None makes a limited weapon leave. Only Cadian Shock Troops, the Catachans and the Death Korps lose weapons; print gives their plain troopers no minimum, the data derives it from the larger size's swaps. Recommended rule: a minimum of the type's base member that the size raised doesn't block "-" while the group keeps its `minQuantity`. Tested on a copy: no weapon lost. The "below its minimum" warning then shows earlier on the way down (at 16 instead of 13 for Cadians with three special weapons): it should not show at a size between two printed ones only because of this derived minimum; the fixer looks at that too. The sweep missed D1: its oracle needs the same rule. Not run: the full tests on the tidied snippet. `P/2193-mins/app/node_modules` is a link into `openforge-wt3`: remove only the link, never the folder's contents.
 - Next: fix loop 1 of 2 with one fresh implementer on top of `a4dd84f` (failure list, that result, any review finding), then a fresh review and a fresh browser re-test with the four artifacts, merge, 21.90 doc sync (drafted and checked: `node P/2190-docs/edits.mjs <checkout>`; read it again if D1 changes how the leaving model is chosen), archive 21.93 and 21.90.
 
 ## 21.95 Leftovers
