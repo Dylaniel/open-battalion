@@ -187,7 +187,16 @@
           "the-sword-of-secrets": "The Sword of Secrets"
         },
         "typeId": "azrael",
-        "typeName": "Azrael"
+        "typeName": "Azrael",
+        "itemEffects": [
+          {
+            "name": "The Lion Helm",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -3912,7 +3921,18 @@
           "master-crafted-power-weapon": "Master-crafted Power Weapon"
         },
         "typeId": "deathwing-strikemaster-legends",
-        "typeName": "Deathwing Strikemaster [Legends]"
+        "typeName": "Deathwing Strikemaster [Legends]",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "wounds": 6
+            },
+            "optionIds": [
+              "wargear-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

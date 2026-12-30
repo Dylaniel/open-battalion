@@ -8069,7 +8069,19 @@
           "regimental-standard-and-lasgun": "Regimental standard and lasgun"
         },
         "typeId": "cadian-veteran-guardsman-w-regimental-standard",
-        "typeName": "Cadian Veteran Guardsman w/ Regimental standard"
+        "typeName": "Cadian Veteran Guardsman w/ Regimental standard",
+        "itemEffects": [
+          {
+            "name": "Regimental Standard",
+            "add": {
+              "objectiveControl": 1
+            },
+            "optionIds": [
+              "wargear-options-regimental-standard-and-lasgun"
+            ],
+            "wholeUnit": true
+          }
+        ]
       },
       "cadian-veteran-guardsman": {
         "id": "cadian-veteran-guardsman",
@@ -11533,7 +11545,16 @@
           "lasgun": "Lasgun"
         },
         "typeId": "veteran-guardsman",
-        "typeName": "Veteran Guardsman"
+        "typeName": "Veteran Guardsman",
+        "itemEffects": [
+          {
+            "name": "Regimental Standard",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "veteran-guardsman-w-medi-pack": {
         "id": "veteran-guardsman-w-medi-pack",
@@ -24547,7 +24568,16 @@
           "power-weapon": "Power weapon"
         },
         "typeId": "lesks-hero-4",
-        "typeName": "Lesk's Hero"
+        "typeName": "Lesk's Hero",
+        "itemEffects": [
+          {
+            "name": "Regimental Banner",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -28976,7 +29006,16 @@
           "regimental-standard": "Regimental standard"
         },
         "typeId": "veteran-guardsman-w-regimental-standard",
-        "typeName": "Veteran Guardsman w/ Regimental standard"
+        "typeName": "Veteran Guardsman w/ Regimental standard",
+        "itemEffects": [
+          {
+            "name": "Regimental Standard",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [

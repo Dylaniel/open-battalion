@@ -11731,6 +11731,18 @@
           }
         ]
       }
+    ],
+    "itemEffects": [
+      {
+        "name": "Sanguinary Banner",
+        "add": {
+          "objectiveControl": 1
+        },
+        "optionIds": [
+          "sanguinary-banner"
+        ],
+        "wholeUnit": true
+      }
     ]
   },
   {

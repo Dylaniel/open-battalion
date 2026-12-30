@@ -13596,6 +13596,18 @@
           "invulnerableSave": "4+"
         }
       }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
+      }
     ]
   },
   {
@@ -19776,6 +19788,19 @@
         "exclusiveWith": [],
         "name": "Herd banner",
         "groupId": "herd-banner"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Herd banner",
+        "add": {
+          "leadership": -1
+        },
+        "optionIds": [
+          "herd-banner"
+        ],
+        "wholeUnit": true,
+        "when": "objective"
       }
     ]
   },

@@ -9158,7 +9158,18 @@
           "2-storm-bolters": "2 Storm Bolters"
         },
         "typeId": "impulsor",
-        "typeName": "Impulsor"
+        "typeName": "Impulsor",
+        "itemEffects": [
+          {
+            "name": "Shield Dome",
+            "set": {
+              "invulnerableSave": "5+"
+            },
+            "optionIds": [
+              "option-shield-dome"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

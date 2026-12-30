@@ -4087,7 +4087,18 @@
           "support-turret": "Support turret"
         },
         "typeId": "breacher-fire-warrior-shasui",
-        "typeName": "Breacher Fire Warrior Shas'ui"
+        "typeName": "Breacher Fire Warrior Shas'ui",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -4376,7 +4387,18 @@
           "heavy-rail-rifle": "Heavy rail rifle"
         },
         "typeId": "broadside-shasui",
-        "typeName": "Broadside Shas’ui"
+        "typeName": "Broadside Shas’ui",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       },
       "broadside-shasvre": {
         "id": "broadside-shasvre",
@@ -4526,7 +4548,18 @@
           "heavy-rail-rifle": "Heavy rail rifle"
         },
         "typeId": "broadside-shasvre",
-        "typeName": "Broadside Shas’vre"
+        "typeName": "Broadside Shas’vre",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -4883,7 +4916,18 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "cadre-fireblade",
-        "typeName": "Cadre Fireblade"
+        "typeName": "Cadre Fireblade",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -5456,7 +5500,27 @@
           "high-output-burst-cannon": "High-output burst cannon"
         },
         "typeId": "commander-in-coldstar-battlesuit",
-        "typeName": "Commander in Coldstar Battlesuit"
+        "typeName": "Commander in Coldstar Battlesuit",
+        "itemEffects": [
+          {
+            "name": "Shield Generator",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "support-systems-1-4-shield-generator"
+            ]
+          },
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -5903,7 +5967,27 @@
           "battlesuit-fists": "Battlesuit fists"
         },
         "typeId": "commander-in-crisis-battlesuit-legends",
-        "typeName": "Commander in Crisis Battlesuit [Legends]"
+        "typeName": "Commander in Crisis Battlesuit [Legends]",
+        "itemEffects": [
+          {
+            "name": "Shield Generator",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "support-systems-1-4-shield-generator"
+            ]
+          },
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -6351,7 +6435,27 @@
           "battlesuit-fists": "Battlesuit fists"
         },
         "typeId": "commander-in-enforcer-battlesuit",
-        "typeName": "Commander in Enforcer Battlesuit"
+        "typeName": "Commander in Enforcer Battlesuit",
+        "itemEffects": [
+          {
+            "name": "Shield Generator",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "support-systems-1-4-shield-generator"
+            ]
+          },
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -6859,7 +6963,27 @@
           "battlesuit-fists": "Battlesuit fists"
         },
         "typeId": "crisis-shasui",
-        "typeName": "Crisis Shas’ui"
+        "typeName": "Crisis Shas’ui",
+        "itemEffects": [
+          {
+            "name": "Shield Generator",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "support-systems-1-4-shield-generator"
+            ]
+          },
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       },
       "crisis-shasvre": {
         "id": "crisis-shasvre",
@@ -7064,7 +7188,27 @@
           "battlesuit-fists": "Battlesuit fists"
         },
         "typeId": "crisis-shasvre",
-        "typeName": "Crisis Shas’vre"
+        "typeName": "Crisis Shas’vre",
+        "itemEffects": [
+          {
+            "name": "Shield Generator",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "support-systems-1-4-shield-generator"
+            ]
+          },
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -7257,7 +7401,18 @@
           "missile-pod": "Missile pod"
         },
         "typeId": "crisis-fireknife-shasui",
-        "typeName": "Crisis Fireknife Shas’ui"
+        "typeName": "Crisis Fireknife Shas’ui",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       },
       "crisis-fireknife-shasvre": {
         "id": "crisis-fireknife-shasvre",
@@ -7363,7 +7518,18 @@
           "plasma-rifle": "Plasma rifle"
         },
         "typeId": "crisis-fireknife-shasvre",
-        "typeName": "Crisis Fireknife Shas’vre"
+        "typeName": "Crisis Fireknife Shas’vre",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -7551,7 +7717,18 @@
           "tau-flamer": "T'au flamer"
         },
         "typeId": "crisis-starscythe-shasui",
-        "typeName": "Crisis Starscythe Shas’ui"
+        "typeName": "Crisis Starscythe Shas’ui",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       },
       "crisis-starscythe-shasvre": {
         "id": "crisis-starscythe-shasvre",
@@ -7657,7 +7834,18 @@
           "tau-flamer": "T'au flamer"
         },
         "typeId": "crisis-starscythe-shasvre",
-        "typeName": "Crisis Starscythe Shas’vre"
+        "typeName": "Crisis Starscythe Shas’vre",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -7808,7 +7996,18 @@
           "fusion-blaster": 2
         },
         "typeId": "crisis-sunforge-shasui",
-        "typeName": "Crisis Sunforge Shas’ui"
+        "typeName": "Crisis Sunforge Shas’ui",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       },
       "crisis-sunforge-shasvre": {
         "id": "crisis-sunforge-shasvre",
@@ -7888,7 +8087,18 @@
           "fusion-blaster": 2
         },
         "typeId": "crisis-sunforge-shasvre",
-        "typeName": "Crisis Sunforge Shas’vre"
+        "typeName": "Crisis Sunforge Shas’vre",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -8605,7 +8815,27 @@
           "honour-stave": "Honour stave"
         },
         "typeId": "ethereal",
-        "typeName": "Ethereal"
+        "typeName": "Ethereal",
+        "itemEffects": [
+          {
+            "name": "Hover Drone",
+            "set": {
+              "movement": 10
+            },
+            "optionIds": [
+              "hover-drone"
+            ]
+          },
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -14656,7 +14886,18 @@
           "pulse-carbine": "Pulse carbine"
         },
         "typeId": "pathfinder-shasui",
-        "typeName": "Pathfinder Shas'ui"
+        "typeName": "Pathfinder Shas'ui",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -18144,7 +18385,18 @@
           "support-turret": "Support turret"
         },
         "typeId": "fire-warrior-shasui",
-        "typeName": "Fire Warrior Shas'ui"
+        "typeName": "Fire Warrior Shas'ui",
+        "itemEffects": [
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -19361,7 +19613,18 @@
           }
         ],
         "typeId": "tidewall-shieldline",
-        "typeName": "Tidewall Shieldline"
+        "typeName": "Tidewall Shieldline",
+        "itemEffects": [
+          {
+            "name": "Tidewall Defence Platform",
+            "set": {
+              "wounds": 15
+            },
+            "optionIds": [
+              "tidewall-defence-platform"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -21055,7 +21318,27 @@
           "twin-hazard-burst-cannon": "Twin hazard burst cannon"
         },
         "typeId": "xv9-hazard-battlesuit",
-        "typeName": "XV9 Hazard Battlesuit"
+        "typeName": "XV9 Hazard Battlesuit",
+        "itemEffects": [
+          {
+            "name": "Shield Generator",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "support-system-shield-generator"
+            ]
+          },
+          {
+            "name": "Shield Drone",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "drones-0-2-shield-drone"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

@@ -2416,7 +2416,18 @@
           "storm-bolter-and-melee-weapon": "Storm Bolter and Melee Weapon"
         },
         "typeId": "ancient-in-terminator-armor",
-        "typeName": "Ancient in Terminator Armor"
+        "typeName": "Ancient in Terminator Armor",
+        "itemEffects": [
+          {
+            "name": "Terminator Storm Shield",
+            "set": {
+              "wounds": 6
+            },
+            "optionIds": [
+              "wargear-thunder-hammer-terminator-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -7410,7 +7421,18 @@
           "astartes-chainsword": "Astartes Chainsword"
         },
         "typeId": "assault-sergeant",
-        "typeName": "Assault Sergeant"
+        "typeName": "Assault Sergeant",
+        "itemEffects": [
+          {
+            "name": "Astartes Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "options-astartes-shield"
+            ]
+          }
+        ]
       },
       "assault-marine-w-eviscerator": {
         "id": "assault-marine-w-eviscerator",
@@ -8178,7 +8200,18 @@
           "astartes-chainsword": "Astartes Chainsword"
         },
         "typeId": "assault-sergeant",
-        "typeName": "Assault Sergeant"
+        "typeName": "Assault Sergeant",
+        "itemEffects": [
+          {
+            "name": "Astartes Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "options-astartes-shield"
+            ]
+          }
+        ]
       },
       "assault-marine-with-jump-pack-w-eviscerator": {
         "id": "assault-marine-with-jump-pack-w-eviscerator",
@@ -13601,7 +13634,18 @@
           "bolt-pistol-master-crafted-bolter-melee-weapon": "Bolt Pistol, Master-crafted Bolter, Melee Weapon"
         },
         "typeId": "captain",
-        "typeName": "Captain"
+        "typeName": "Captain",
+        "itemEffects": [
+          {
+            "name": "Relic Shield",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "wargear-heavy-bolt-pistol-master-crafted-power-weapon-and-1-relic-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -17877,7 +17921,19 @@
           "astartes-chainsword": "Astartes Chainsword"
         },
         "typeId": "captain-on-bike-legends",
-        "typeName": "Captain on Bike [Legends]"
+        "typeName": "Captain on Bike [Legends]",
+        "itemEffects": [
+          {
+            "name": "Relic Shield",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "replace-bolt-pistol-relic-shield",
+              "replace-astartes-chainsword-close-combat-weapon-and-relic-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -18977,7 +19033,19 @@
           "melee-and-pistol": "Melee and Pistol"
         },
         "typeId": "captain",
-        "typeName": "Captain"
+        "typeName": "Captain",
+        "itemEffects": [
+          {
+            "name": "Relic Shield",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "wargear-thunder-hammer-and-relic-shield",
+              "wargear-astartes-chainsword-heavy-bolt-pistol-and-relic-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -22987,7 +23055,18 @@
           "storm-bolter": "Storm bolter"
         },
         "typeId": "chaplain-in-terminator-armour",
-        "typeName": "Chaplain in Terminator Armour"
+        "typeName": "Chaplain in Terminator Armour",
+        "itemEffects": [
+          {
+            "name": "Relic Shield",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "weapon-relic-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -26225,7 +26304,15 @@
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "company-champion",
-        "typeName": "Company Champion"
+        "typeName": "Company Champion",
+        "itemEffects": [
+          {
+            "name": "Astartes Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "company-veterans": {
         "id": "company-veterans",
@@ -26852,7 +26939,19 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "company-veterans",
-        "typeName": "Company Veterans"
+        "typeName": "Company Veterans",
+        "itemEffects": [
+          {
+            "name": "Astartes Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "weapon-option-1-astartes-shield",
+              "weapon-option-2-astartes-shield"
+            ]
+          }
+        ]
       },
       "company-veterans-w-twin-lightning-claws": {
         "id": "company-veterans-w-twin-lightning-claws",
@@ -28799,7 +28898,19 @@
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "veteran-bikers",
-        "typeName": "Veteran Bikers"
+        "typeName": "Veteran Bikers",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "chainsword-options-storm-shield",
+              "pistol-options-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -35699,7 +35810,18 @@
           "2-storm-bolters": "2 Storm Bolters"
         },
         "typeId": "impulsor",
-        "typeName": "Impulsor"
+        "typeName": "Impulsor",
+        "itemEffects": [
+          {
+            "name": "Shield Dome",
+            "set": {
+              "invulnerableSave": "5+"
+            },
+            "optionIds": [
+              "option-shield-dome"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -49582,7 +49704,18 @@
           "pistol-master-crafted-bolter-melee-weapon": "Pistol, Master-crafted Bolter & Melee Weapon"
         },
         "typeId": "lieutenant",
-        "typeName": "Lieutenant"
+        "typeName": "Lieutenant",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "wargear-neo-volkite-pistol-master-crafted-power-weapon-and-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -67409,7 +67542,18 @@
           "thunder-hammer-storm-shield": "Thunder Hammer & Storm Shield"
         },
         "typeId": "assault-terminator-sergeant",
-        "typeName": "Assault Terminator Sergeant"
+        "typeName": "Assault Terminator Sergeant",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "weapon-option-thunder-hammer-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -69326,7 +69470,18 @@
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "vanguard-veterans",
-        "typeName": "Vanguard Veterans"
+        "typeName": "Vanguard Veterans",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "pistol-option-storm-shield"
+            ]
+          }
+        ]
       },
       "vanguard-veteran-sergeant": {
         "id": "vanguard-veteran-sergeant",
@@ -69445,7 +69600,18 @@
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "vanguard-veteran-sergeant",
-        "typeName": "Vanguard Veteran Sergeant"
+        "typeName": "Vanguard Veteran Sergeant",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "pistol-option-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -69707,7 +69873,18 @@
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "vanguard-veterans",
-        "typeName": "Vanguard Veterans"
+        "typeName": "Vanguard Veterans",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "pistol-option-storm-shield"
+            ]
+          }
+        ]
       },
       "vanguard-veteran-sergeant-with-jump-pack": {
         "id": "vanguard-veteran-sergeant-with-jump-pack",
@@ -69826,7 +70003,18 @@
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "vanguard-veteran-sergeant",
-        "typeName": "Vanguard Veteran Sergeant"
+        "typeName": "Vanguard Veteran Sergeant",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "pistol-option-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

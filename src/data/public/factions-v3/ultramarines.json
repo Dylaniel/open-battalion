@@ -1908,7 +1908,15 @@
           "master-crafted-power-weapon": "Master-crafted power weapon"
         },
         "typeId": "veteran-sergeant-metaurus",
-        "typeName": "Veteran Sergeant Metaurus"
+        "typeName": "Veteran Sergeant Metaurus",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "gaius-silva": {
         "id": "gaius-silva",
@@ -1934,7 +1942,15 @@
           "power-weapon": "Power Weapon"
         },
         "typeId": "gaius-silva",
-        "typeName": "Gaius Silva"
+        "typeName": "Gaius Silva",
+        "itemEffects": [
+          {
+            "name": "Refractor Field",
+            "set": {
+              "invulnerableSave": "5+"
+            }
+          }
+        ]
       },
       "aemelia-minervas": {
         "id": "aemelia-minervas",
