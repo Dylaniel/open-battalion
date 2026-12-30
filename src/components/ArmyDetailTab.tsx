@@ -173,6 +173,9 @@ export default function ArmyDetailTab({
 
   const handleEditArmy = (updatedData: Partial<Army>) => {
     onArmyUpdate((prevArmy) => applyArmyEdit(prevArmy, updatedData));
+    // Both speak of the army as it was: the edit may change the points limit or detachment behind them.
+    setCeilingError(null);
+    setNotice(null);
     onEditEnd();
   };
 
