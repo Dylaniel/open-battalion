@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Unit } from '../types/army';
 import { hasInvulnerableSave } from '../utils/characteristics';
 import { pickerSaveLines } from '../utils/invulnerableSave';
+import { drawPickerItemEffects, pickerItemNoteLines } from '../utils/itemEffects';
 import { resolveUnit } from '../utils/resolveUnit';
 import { getDisplayStats, getUnitPickerPrice } from '../utils/unitUtils';
 import ActionButton from './ActionButton';
@@ -20,7 +21,9 @@ export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps)
   // statline; a unit with no model groups shows its flat stats.
   // A [Crucible] character shows no weapon it has to pick first. `onAdd` adds the datasheet itself.
   const drawn = resolveUnit(unit);
-  const displayStats = getDisplayStats(drawn);
+  // The default squad's statline as its items make it.
+  const items = drawPickerItemEffects(drawn);
+  const displayStats = getDisplayStats(items.unit);
   const price = getUnitPickerPrice(unit);
 
   return (
@@ -54,8 +57,8 @@ export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps)
             <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-of-muted dark:text-of-muted-dark">
               Stats
             </h4>
-            <StatGrid stats={displayStats} showInvulnerable={hasInvulnerableSave(drawn)} />
-            {pickerSaveLines(drawn).map((line) => (
+            <StatGrid stats={displayStats} showInvulnerable={hasInvulnerableSave(items.unit)} />
+            {[...pickerSaveLines(items.unit), ...pickerItemNoteLines(items)].map((line) => (
               <p
                 key={line}
                 className="mt-1 break-words text-xs text-of-muted dark:text-of-muted-dark"

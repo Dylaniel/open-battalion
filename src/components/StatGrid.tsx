@@ -9,19 +9,22 @@ interface StatGridProps {
   stats: UnitStats;
   /** Adds the INV column: set for every statline of a unit with an invulnerable save. */
   showInvulnerable?: boolean;
-  /** Characteristics changed by held [Crucible] picks: drawn in primary colour with `*`. */
+  /** Characteristics changed by held picks or items: drawn in primary colour with `*`. */
   changed?: readonly (keyof UnitStats)[];
+  /** Lines for items that don't change the numbers (`itemNoteLine`). */
+  notes?: readonly string[];
 }
 
 /**
  * Statline (M/T/SV/W/LD/OC, with INV after SV when asked), optionally labeled, with the
- * invulnerable save's conditions under it.
+ * invulnerable save's conditions and the item notes under it.
  */
 export default function StatGrid({
   label,
   stats,
   showInvulnerable = false,
   changed,
+  notes = [],
 }: StatGridProps) {
   const changedSet = new Set(changed);
   return (
@@ -72,12 +75,11 @@ export default function StatGrid({
           changed={changedSet.has('objectiveControl')}
         />
       </div>
-      {showInvulnerable &&
-        invulnerableSaveLines(stats).map((line) => (
-          <p key={line} className="mt-1 break-words text-xs text-of-muted dark:text-of-muted-dark">
-            {line}
-          </p>
-        ))}
+      {[...(showInvulnerable ? invulnerableSaveLines(stats) : []), ...notes].map((line) => (
+        <p key={line} className="mt-1 break-words text-xs text-of-muted dark:text-of-muted-dark">
+          {line}
+        </p>
+      ))}
     </div>
   );
 }
