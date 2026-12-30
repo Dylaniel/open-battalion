@@ -50,12 +50,7 @@ type Presence<T, K> = K extends keyof T
   : 'optional' | 'army';
 type Fields<T> = { [K in AllKeys<T>]: Presence<T, K> };
 
-// `Unit.itemEffects` joins the schema with the data that carries it: its key must join `UNIT_KEYS`
-// (`scripts/publicDataShape.mjs`) in the same change.
-type TenthUnit = Omit<
-  Unit,
-  'copyPointTiers' | 'leaderTargets' | 'supportTargets' | 'isLegends' | 'itemEffects'
->;
+type TenthUnit = Omit<Unit, 'copyPointTiers' | 'leaderTargets' | 'supportTargets' | 'isLegends'>;
 type TenthWeapon = Omit<Weapon, 'profileGroup'> & Required<Pick<Weapon, 'type'>>;
 
 type AbilityEntry = Unit['abilities'][number];
@@ -206,6 +201,7 @@ const unit: Fields<TenthUnit> = {
   wargear: 'army',
   unitWargearGroups: 'optional',
   unitWargearOptions: 'optional',
+  itemEffects: 'optional',
   unitWargear: 'army',
   datasheetId: 'army',
   roster: 'army',
@@ -505,6 +501,7 @@ const unitTypes = {
   wargearPoints: sRecord(sInt),
   unitWargearGroups: sArray(sRef('choiceGroup')),
   unitWargearOptions: sArray(sRef('wargearOption')),
+  itemEffects: sArray(sRef('itemEffect')),
   crucible: sBool,
   inPlayOnly: sBool,
   allyGroup: sEnum(['titan', 'unaligned']),
@@ -831,7 +828,14 @@ const _verifyTypes: [
   AllTrue<VerifySpecs<LimitTest, never, typeof limitTestTypes>>,
   AllTrue<VerifySpecs<UnitPointTier, never, typeof pointTierTypes>>,
   AllTrue<VerifySpecs<TenthWeapon, never, typeof weaponTypes, CharacteristicWeaponOverrides>>,
-  AllTrue<VerifySpecs<UnitStats, never, typeof statsTypes, Omit<CharacteristicStatsOverrides, 'movement'> & { movement: number | string }>>,
+  AllTrue<
+    VerifySpecs<
+      UnitStats,
+      never,
+      typeof statsTypes,
+      Omit<CharacteristicStatsOverrides, 'movement'> & { movement: number | string }
+    >
+  >,
   AllTrue<VerifySpecs<UnitOption, never, typeof unitOptionTypes>>,
   AllTrue<VerifySpecs<DetachmentBonus, never, typeof detachmentBonusTypes>>,
   AllTrue<VerifySpecs<Ability, never, typeof abilityObjectTypes>>,

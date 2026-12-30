@@ -82,8 +82,27 @@ export const fixtureUnit = (): Unit => ({
         },
       ],
       weaponStep: { groupIds: ['gun'], free: 2, points: 5 },
+      itemEffects: [
+        {
+          name: 'Test rule',
+          set: {
+            movement: 7,
+            save: '2+',
+            wounds: 3,
+            leadership: '5+',
+            invulnerableSave: '4+',
+          },
+          add: { toughness: 1, wounds: 1, objectiveControl: 1, leadership: -1 },
+          optionIds: ['gun-big-gun'],
+          against: 'ranged',
+          when: 'leading',
+        },
+      ],
     },
   },
+  itemEffects: [
+    { name: 'Test rule', add: { objectiveControl: 1 }, wholeUnit: true, inStatline: true },
+  ],
   pointTiers: [{ composition: { trooper: 5 }, points: 100 }],
   transportCapacity: 7,
   transportCountsUnits: true,
