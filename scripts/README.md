@@ -11,7 +11,7 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `dataDirs.mjs` | Resolves `@openforge-data` unconditionally to `src/data/public` for Next and Vitest. |
 | `publicDataShape.mjs` | Std-lib-only zero-prose validator (`findProse`, `isCanonicalJson`, `UNIT_KEYS`) shared by the public exporter and commit guard. |
 | `bsdata/common.ts` | Side-effect-free parser helpers: XML plumbing (`attr`, `listOf`), `slug`, `uniqueId`, index types and `resolve`, `walkSubtree`, `RunDiagnostics`, `selectionBounds`. |
-| `bsdata/datasheets.ts` | Which entries are datasheets (`discoverDatasheets`), `DATASHEET_LIBRARIES`, `UPGRADE_DATASHEETS`, `IN_PLAY_ONLY_DATASHEETS`, `roleFor`, `datasheetPointsOf`. Pure; testable. |
+| `bsdata/datasheets.ts` | Which entries are datasheets (`discoverDatasheets`), `DATASHEET_LIBRARIES`, `UPGRADE_DATASHEETS`, `BORROWED_DATASHEETS`, `IN_PLAY_ONLY_DATASHEETS`, `NOT_OFFERED_DATASHEETS`, `roleFor`, `datasheetPointsOf`. Pure; testable. |
 | `bsdata/corrections.ts` | Fixes BSData errors in weapons, statlines, ability names/texts, and constraints from `src/data/stat-corrections.json` (private data repo). Testable. |
 | `bsdata/excludedModels.ts` | `EXCLUDED_MODEL_ENTRIES`: model entries BSData puts in a datasheet that are no model of the unit in print. Pure; testable. |
 | `bsdata/modelGroupLinks.ts` | `MODEL_GROUP_LINKS`, `DIRECT_OPTION_ENTRIES`, `UNIT_WEAPON_OPTIONS`, `ADDED_GROUP_OPTIONS`, `OPTION_NAME_OVERRIDES`, and `attachSharedUnitCaps`. Pure; testable. |
