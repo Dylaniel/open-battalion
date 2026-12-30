@@ -20,8 +20,9 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
   OpenForgeTab               the chosen edition's army list, New modal flag
     EditionToggle, ArmyCard  the toggle; one army in the list, with its edition bookmark
     NewArmyModal             create form, inline in the list; contains ImportArmyPanel
-    EditArmyModal            overlay; opened from a list card or from ArmyHeaderCard. A faction or chapter
-                             change waits for the new roster and can be refused (`utils/factionChange.ts`)
+    EditArmyModal            pop-up (FormDialog); opened from a list card or from ArmyHeaderCard. A faction
+                             or chapter change waits for the new roster and can be refused
+                             (`utils/factionChange.ts`)
     ArmyDetailTab            one army; unit add, delete, duplicate, warlord; the 4,000-point ceiling
       ArmyTopBar, ArmyHeaderCard (ExportArmyControl, DownloadArmyButton), WarlordWarningBanner, CeilingAlert, ArmyNotice
       CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
@@ -69,6 +70,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
   - The size and order of the buttons are a choice for each pop-up, not a rule (owner, 2026-12-23).
   - The heading names the thing it is about.
   - A native `<dialog>` (keyboard focus, Escape, nothing behind it can be tapped). It fits a 320 px screen and both themes, and a long name never hides the buttons.
+  - A form pop-up sits in `FormDialog`, which also keeps the first focus off the text fields.
 - **Forms:** form components usable in more than one place (`FactionSelects`, `ArmyNoteField`, modals) must generate input IDs with React's useId hook (never hardcoded global `id="..."`), and opening a modal closes inline creation forms.
 
 ## Patterns to reuse
