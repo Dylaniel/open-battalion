@@ -11,7 +11,8 @@ import {
 } from '../utils/armyLimits';
 import { getEdition } from '../editions/registry';
 import { getForeignUnitWarnings } from '../utils/factionChange';
-import { applyArmyEdit } from '../utils/armyForm';
+import { applyRosterEdit } from '../utils/rosterConversion';
+import type { ArmyEditOutcome } from '../utils/rosterConversion';
 import { getUnitsForCategory, isOfferedUnder } from '../utils/armyCategories';
 import { CATEGORIES, getArmyUnits } from '../utils/armyDefinitions';
 import { useFactionUnits } from '../hooks/useFactionUnits';
@@ -179,11 +180,11 @@ export default function ArmyDetailTab({
     setExpandedCategory(expandedCategory === category ? null : category);
   };
 
-  const handleEditArmy = (updatedData: Partial<Army>) => {
-    onArmyUpdate((prevArmy) => applyArmyEdit(prevArmy, updatedData));
+  const handleEditArmy = (data: Partial<Army>, { rosterUnits, notice }: ArmyEditOutcome) => {
+    onArmyUpdate((prevArmy) => applyRosterEdit(prevArmy, data, rosterUnits).army);
     // Both speak of the army as it was: the edit may change the points limit or detachment behind them.
     setCeilingError(null);
-    setNotice(null);
+    setNotice(notice);
     onEditEnd();
   };
 

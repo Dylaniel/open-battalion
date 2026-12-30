@@ -18,11 +18,13 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
     ExportAllArmiesControl, ImportAllArmiesPanel, BackupsSection
   ArmiesNotices              every notice about saved armies (DismissibleNotice); only above OpenForgeTab
   OpenForgeTab               the chosen edition's army list, New modal flag
+    ArmyNotice               above the list: what an edit from it did to the army's units
     EditionToggle, ArmyCard  the toggle; one army in the list, with its edition bookmark
     NewArmyModal             create form, inline in the list; contains ImportArmyPanel
     EditArmyModal            pop-up (FormDialog); opened from a list card or from ArmyHeaderCard. A faction
                              or chapter change waits for the new roster and can be refused
-                             (`utils/factionChange.ts`)
+                             (`utils/factionChange.ts`), then converts the units to its versions
+                             (`utils/rosterConversion.ts`; the parent runs that again in its updater)
     ArmyDetailTab            one army; unit add, delete, duplicate, warlord; the 4,000-point ceiling
       ArmyTopBar, ArmyHeaderCard (ExportArmyControl, DownloadArmyButton), WarlordWarningBanner, CeilingAlert, ArmyNotice
       CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
@@ -76,7 +78,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 ## Patterns to reuse
 
 - **Inline errors:** `role="alert"` text under the form. A change refused by the points ceiling or the [Crucible], copies-of-a-datasheet, allied-unit (`allyLimits.ts`), `armyMax`, units-kept-apart or Warlord rules uses `CeilingAlert`; add, Duplicate, Make Warlord and delete get the line from `utils/armyActions.ts`, a unit change from `getArmyChangeError` (`armyLimits.ts`). The picker filters sections with `isOfferedUnder` (`armyCategories.ts`), so `allyGroup` units appear under Allied Units only.
-- **What a change did besides what was asked** (the Warlord mark moved): `ArmyNotice`, a `status` region that stays mounted and sticks below the top bar; it clears when a save reverts (`revertToken` from `OpenForgeApp`). A saved army edit clears it and `CeilingAlert`.
+- **What a change did besides what was asked** (the Warlord mark moved, units took their new roster's version): `ArmyNotice`, a `status` region that stays mounted and sticks below the top bar (on the army list, at the top); several lines are joined with a line break and a long message scrolls inside itself. It clears when a save reverts (`revertToken` from `OpenForgeApp`). A saved army edit replaces it with its own, or clears it, and clears `CeilingAlert`. The list's also clears on opening or editing an army and on an edition switch.
 - **Advisories** never block: `WarlordWarningBanner` (`role="status"`; the edition's composition warnings, then `getForeignUnitWarnings`), the unit screen's warnings, and the amber badge on `ArmyUnitRow`, which lists the same `getUnitTypeWarnings`.
 - **⋮ menu** (`ArmyUnitRow`, content in `UnitMenu`): the button, the closing overlay and the menu box all call `e.stopPropagation()`, or the row opens. The open id lives in `ArmyDetailTab`, so only one menu is open. `UnitMenu` is mounted only while open, so its delete question resets on close; the question takes the menu's place, and Cancel closes the menu.
 - **Delete asks first** (owner decision 2026-12-23): an army always (`ArmyCard`), a unit only when `isUnitChanged` (`utils/unitChanges.ts`), Clear All and a backup's Delete always. Every delete question uses `ConfirmDialog`, always in the centre of the screen (heading, line and buttons centred; "DELETE" stacked above a slightly larger "CANCEL"; the owner made "DELETE" smaller and kept it off the bottom on purpose, so it is harder to press by accident); mount it only while asking. It guards against a double tap itself (clicks in its first 500 ms are ignored), so no caller has to.

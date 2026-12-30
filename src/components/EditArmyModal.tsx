@@ -7,6 +7,7 @@ import FactionSelects from './FactionSelects';
 import FormDialog from './FormDialog';
 import { getArmyFormError, parsePointsText } from '../utils/armyForm';
 import { createFactionChangeGate } from '../utils/factionChange';
+import { submitArmyEdit, type ArmyEditOutcome } from '../utils/rosterConversion';
 import { getEdition } from '../editions/registry';
 import ActionButton from './ActionButton';
 import { FORM_FIELD_CLASS, FORM_LABEL_CLASS } from './formStyles';
@@ -20,7 +21,7 @@ const ERROR_CLASS =
 interface EditArmyModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (formData: Partial<Army>) => void;
+  onSubmit: (formData: Partial<Army>, outcome: ArmyEditOutcome) => void;
   army: Army;
 }
 
@@ -59,12 +60,8 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
     setError(problem);
     if (problem !== null) return;
     const note = formData.note.trim() || undefined;
-    void gate.submit({
-      getArmy: () => armyRef.current,
-      selection: formData,
-      save: () => onSubmit({ ...formData, points, note }),
-      refuse: setError,
-    });
+    const data = { ...formData, points, note };
+    void submitArmyEdit(gate, () => armyRef.current, data, onSubmit, setError);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

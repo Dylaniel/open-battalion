@@ -18,9 +18,11 @@ import { applyArmyEdit } from './armyForm';
 import { getArmyChangeError, getArmyTotalPoints, getCeilingGrowthError } from './armyLimits';
 import { isBarredFromWarlord, reassignForcedWarlord } from './armyRules';
 import { datasheetKey, getChangedRoster } from './factionChange';
+import type { FactionChangeGate } from './factionChange';
 import { formatRosterName } from './rosterLoader';
 import type { RosterRef } from './rosterLoader';
 import { buildRosterIndex, hydrateUnit, toStoredUnit } from './storedArmyHydration';
+import type { FactionSelection } from './subFactions';
 import { collectFindings, optionLabel, totalModelsOf } from './typeFindings';
 import { getTypeWarnings } from './typeWarnings';
 import { joinNames } from './unitCopyLimits';
@@ -454,3 +456,29 @@ export interface ArmyEditOutcome {
   rosterUnits: readonly Unit[] | null;
   notice: string | null;
 }
+
+/**
+ * The pop-up's save, through its gate (`factionChange.ts`): the reason a change is refused, else
+ * `data` and what it did to the units. The army is read again when the new roster has loaded.
+ */
+export const submitArmyEdit = (
+  gate: FactionChangeGate,
+  getArmy: () => Army,
+  data: Partial<Army> & FactionSelection,
+  submit: (data: Partial<Army>, outcome: ArmyEditOutcome) => void,
+  refuse: (error: string) => void
+): Promise<void> =>
+  gate.submit({
+    getArmy,
+    selection: data,
+    refuse,
+    save: (rosterUnits) => {
+      const { error, notice } = applyRosterEdit(getArmy(), data, rosterUnits);
+      if (error === null) submit(data, { rosterUnits, notice });
+      else refuse(error);
+    },
+  });
+
+/** The notice as the army list shows it, naming the army it speaks of. */
+export const describeListNotice = (armyName: string, notice: string | null): string | null =>
+  notice === null ? null : `In "${armyName}":\n${notice}`;

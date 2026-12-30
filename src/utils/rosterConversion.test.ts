@@ -1,9 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Army, ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '../types/army';
 import { applyArmyEdit, buildNewArmy } from './armyForm';
 import { getArmyUnits } from './armyDefinitions';
+import { createFactionChangeGate } from './factionChange';
 import { FakeStorage } from './fakeStorage';
-import { applyRosterEdit, carryUnit, changeArmyRoster } from './rosterConversion';
+import {
+  applyRosterEdit,
+  carryUnit,
+  changeArmyRoster,
+  describeListNotice,
+  submitArmyEdit,
+} from './rosterConversion';
 import type { RosterChange } from './rosterConversion';
 import { loadArmiesFromStorage, saveArmiesToStorage } from './storedArmies';
 import { toStoredArmy } from './storedArmyHydration';
@@ -306,6 +313,50 @@ describe('changeArmyRoster', () => {
     const unchanged = applyRosterEdit(prev, { armyName: 'Again' }, null);
     expect(unchanged.army.otherDatasheets).toBe(prev.otherDatasheets);
     expect(unchanged.notice).toBeNull();
+  });
+
+  it('saves through the gate with what changed, or refuses with the reason', async () => {
+    const prev = armyOf({ otherDatasheets: [instance(plain)] });
+    const submit = vi.fn();
+    const refuse = vi.fn();
+    const data = { faction: 'Necrons' };
+    const send = (roster: Unit[]) =>
+      submitArmyEdit(
+        createFactionChangeGate(
+          () => {},
+          async () => roster
+        ),
+        () => prev,
+        data,
+        submit,
+        refuse
+      );
+    const dear = [sheet('Plain Unit', { basePoints: 120 })];
+    await send(dear);
+    expect(refuse).not.toHaveBeenCalled();
+    expect(submit.mock.calls[0]).toEqual([
+      data,
+      { rosterUnits: dear, notice: expect.stringContaining('100 → 120 points') },
+    ]);
+    await send([sheet('Plain Unit', { basePoints: 4001 })]);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(refuse).toHaveBeenCalledWith(expect.stringContaining('With the Necrons versions'));
+    expect(describeListNotice('Test', 'Line.')).toBe('In "Test":\nLine.');
+    expect(describeListNotice('Test', null)).toBeNull();
+  });
+
+  it('runs again on the army as it is now, keeping what changed meanwhile', () => {
+    const before = armyOf({ otherDatasheets: [instance(plain, { id: 'a' })] });
+    const roster = [sheet('Plain Unit', { basePoints: 120 })];
+    const now = {
+      ...before,
+      otherDatasheets: [...before.otherDatasheets, instance(plain, { id: 'b' })],
+    };
+    const { army } = applyRosterEdit(now, { faction: 'Necrons' }, roster);
+    expect(army.otherDatasheets.map((u) => [u.id, u.totalPoints])).toEqual([
+      ['a', 120],
+      ['b', 120],
+    ]);
   });
 
   it('words the notice, counting identical lines once', () => {
