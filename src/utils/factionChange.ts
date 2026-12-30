@@ -4,10 +4,11 @@
  *
  * A unit belongs when the whole roster (`loadRoster`) has a datasheet of its name, whether or not
  * the unit picker offers it: the limit is about the wrong faction, so one the picker hides
- * (`inPlayOnly`) still belongs. Not by id: a roster can hold one datasheet under a second id
- * (Space Wolves' Wolf Guard Headtakers). The name is compared without case or apostrophe style, but with its "[Legends]"
- * tag, which tells two datasheets of one roster apart. A datasheet of the same name whose content
- * differs between the two rosters counts as the same one.
+ * (`inPlayOnly`) still belongs. By name, not id: an id can be renamed or doubled between rosters,
+ * the same reason a saved unit falls back to its name (`storedArmyHydration.ts`). The name is
+ * compared without case or apostrophe style, but with its "[Legends]" tag, which tells two
+ * datasheets of one roster apart. A datasheet of the same name whose content differs between the
+ * two rosters counts as the same one.
  */
 import type { Army, Unit } from '../types/army';
 import type { ArmyCompositionWarning } from './armyCompositionWarnings';

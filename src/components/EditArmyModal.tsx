@@ -12,6 +12,8 @@ import SurfaceCard from './SurfaceCard';
 import { FORM_FIELD_CLASS, FORM_LABEL_CLASS } from './formStyles';
 
 const INPUT_CLASS = `min-w-0 flex-1 text-ellipsis ${FORM_FIELD_CLASS}`;
+const ERROR_CLASS =
+  'mt-4 max-h-[40dvh] shrink-0 overflow-y-auto break-words text-sm text-of-danger-ink dark:text-of-danger-ink-dark';
 
 interface EditArmyModalProps {
   isOpen: boolean;
@@ -71,10 +73,7 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
     if (name === 'points') {
       setPointsText(value);
     } else {
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+      setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
 
@@ -82,67 +81,70 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <SurfaceCard className="w-full max-w-md mx-auto">
-        <h3 className="text-xl font-bold mb-4 text-center text-of-ink dark:text-of-ink-dark">
-          Edit Army
-        </h3>
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div className="flex items-center mb-2">
-            <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-armyName`}>
-              Army Name
-            </label>
-            <input
-              id={`${idPrefix}-armyName`}
-              name="armyName"
-              type="text"
-              value={formData.armyName}
-              onChange={handleInputChange}
-              className={INPUT_CLASS}
-              required
-            />
-          </div>
-          <div className="text-sm text-of-muted dark:text-of-muted-dark">
-            <div className="flex items-center">
-              <span className={FORM_LABEL_CLASS}>Edition</span>
-              <span className="font-semibold">{getEdition(army.edition).pillLabel}</span>
+      <SurfaceCard className="mx-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col">
+        <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-col">
+          {/* Scrolls on a short screen; the error and the buttons stay. -m-1 p-1: focus rings. */}
+          <div className="-m-1 min-h-0 space-y-4 overflow-y-auto p-1">
+            <h3 className="text-xl font-bold mb-4 text-center text-of-ink dark:text-of-ink-dark">
+              Edit Army
+            </h3>
+            <div className="flex items-center mb-2">
+              <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-armyName`}>
+                Army Name
+              </label>
+              <input
+                id={`${idPrefix}-armyName`}
+                name="armyName"
+                type="text"
+                value={formData.armyName}
+                onChange={handleInputChange}
+                className={INPUT_CLASS}
+                required
+              />
             </div>
-            <p className="mt-1 text-xs">The edition can&apos;t be changed after creation.</p>
-          </div>
-          <FactionSelects
-            edition={army.edition}
-            value={{
-              faction: formData.faction,
-              subFaction: formData.subFaction,
-              detachment: formData.detachment,
-            }}
-            onChange={(next) => {
-              gate.cancel();
-              setError(null);
-              setFormData((prev) => ({ ...prev, ...next, subFaction: next.subFaction }));
-            }}
-          />
-          <div className="flex items-center mb-2">
-            <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-points`}>
-              Points Limit
-            </label>
-            <input
-              id={`${idPrefix}-points`}
-              name="points"
-              type="text"
-              inputMode="numeric"
-              value={pointsText}
-              onChange={handleInputChange}
-              className={INPUT_CLASS}
-              required
+            <div className="text-sm text-of-muted dark:text-of-muted-dark">
+              <div className="flex items-center">
+                <span className={FORM_LABEL_CLASS}>Edition</span>
+                <span className="font-semibold">{getEdition(army.edition).pillLabel}</span>
+              </div>
+              <p className="mt-1 text-xs">The edition can&apos;t be changed after creation.</p>
+            </div>
+            <FactionSelects
+              edition={army.edition}
+              value={{
+                faction: formData.faction,
+                subFaction: formData.subFaction,
+                detachment: formData.detachment,
+              }}
+              onChange={(next) => {
+                gate.cancel();
+                setError(null);
+                setFormData((prev) => ({ ...prev, ...next, subFaction: next.subFaction }));
+              }}
             />
+            <div className="flex items-center mb-2">
+              <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-points`}>
+                Points Limit
+              </label>
+              <input
+                id={`${idPrefix}-points`}
+                name="points"
+                type="text"
+                inputMode="numeric"
+                value={pointsText}
+                onChange={handleInputChange}
+                className={INPUT_CLASS}
+                required
+              />
+            </div>
+            <ArmyNoteField value={formData.note} onChange={handleInputChange} />
           </div>
-          <ArmyNoteField value={formData.note} onChange={handleInputChange} />
           {error && (
-            <div role="alert" className="text-sm text-of-danger-ink dark:text-of-danger-ink-dark">
+            <div role="alert" className={ERROR_CLASS}>
               {error}
             </div>
           )}
-          <div className="flex justify-end gap-2 mt-4">
+          <div className="mt-4 flex shrink-0 justify-end gap-2">
             <ActionButton type="button" variant="secondary" onClick={onClose}>
               Cancel
             </ActionButton>
