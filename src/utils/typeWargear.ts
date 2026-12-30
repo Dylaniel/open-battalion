@@ -692,18 +692,55 @@ export interface TypeRemoval {
 /** Leaving models tried with picks coming off too, at most. */
 const TRIM_MODELS = 40;
 
+/** What `countDown` last answered for a type: the question, and the answer, both as text. */
+interface Answer {
+  asked: string;
+  removal: string | undefined;
+  breach: SharedBreach | undefined;
+}
+
 /**
- * The header "-" (owner decision 2026-12-29): the first model of `leavingModels` whose leaving
- * breaks no limit; a squad that needs a smaller size's missing model is let through on a second
- * pass. Where no single model will do, the model that needs the fewest picks taken off as well
- * (`trimExcess`). `undefined` when there is no smaller legal squad.
+ * The last answer of `countDown` per unit object and type. The screen's "-" button and the click
+ * on it ask the same question, and a handler asks it twice. An answer is used only while the whole
+ * unit and the state read the same as when it was found, and it is kept as text, so no caller can
+ * change it.
  */
+const answers = new WeakMap<Unit, Map<string, Answer>>();
+
+/** `searchRemoval`, not repeated while the question stays the same. */
 const countDown = (
   unit: Unit,
   state: TypeState,
   type: ModelType,
   items: ItemModel[],
   onBlocked?: (breach: SharedBreach) => void
+): TypeRemoval | undefined => {
+  let known = answers.get(unit);
+  if (known === undefined) answers.set(unit, (known = new Map()));
+  const asked = JSON.stringify([unit, state]);
+  let answer = known.get(type.id);
+  if (answer?.asked !== asked) {
+    let breach: SharedBreach | undefined;
+    const found = searchRemoval(unit, state, type, items, (b) => (breach = b));
+    answer = { asked, removal: found === undefined ? undefined : JSON.stringify(found), breach };
+    known.set(type.id, answer);
+  }
+  if (answer.breach !== undefined) onBlocked?.({ ...answer.breach });
+  return answer.removal === undefined ? undefined : (JSON.parse(answer.removal) as TypeRemoval);
+};
+
+/**
+ * The header "-" (owner decision 2026-12-29): the first model of `leavingModels` whose leaving
+ * breaks no limit; a squad that needs a smaller size's missing model is let through on a second
+ * pass. Where no single model will do, the model that needs the fewest picks taken off as well
+ * (`trimExcess`). `undefined` when there is no smaller legal squad.
+ */
+const searchRemoval = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  items: ItemModel[],
+  onBlocked: (breach: SharedBreach) => void
 ): TypeRemoval | undefined => {
   const start = pruneStale(state, type);
   const judge = judgeFor(unit, start);
@@ -753,7 +790,7 @@ const countDown = (
       judge.before,
       countFindings(unit, leaving[0].state(), true, -1)
     );
-    if (breach !== undefined) onBlocked?.(breach);
+    if (breach !== undefined) onBlocked(breach);
   }
   return found === undefined ? undefined : { state: found.state, left: found.left };
 };

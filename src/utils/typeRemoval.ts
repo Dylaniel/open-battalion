@@ -117,10 +117,8 @@ const namedByRules = (unit: Unit): Set<string> => {
  * group's total of picks is ever read.
  */
 const alikeOptions = (unit: Unit): Map<string, Map<string, string>> => {
-  const known = alikeByUnit.get(unit);
-  if (known !== undefined) return known;
   const named = namedByRules(unit);
-  const result = new Map(
+  return new Map(
     Object.values(unit.modelGroups ?? {}).map((member) => {
       const groups = new Set(
         (member.wargearGroups ?? []).filter((g) => g.defaultOptionIds.length === 0).map((g) => g.id)
@@ -134,15 +132,10 @@ const alikeOptions = (unit: Unit): Map<string, Map<string, string>> => {
           return;
         if (Object.keys(o).every((key) => PLAIN_FIELDS.includes(key))) alike.set(o.id, groupId);
       });
-      return [member.id, alike] as const;
+      return [member.id, alike];
     })
   );
-  alikeByUnit.set(unit, result);
-  return result;
 };
-
-/** `alikeOptions` per unit object: it reads the datasheet only, and one click asks often. */
-const alikeByUnit = new WeakMap<Unit, Map<string, Map<string, string>>>();
 
 /** One way a model of a member can be armed: the picks that are its own, and every option it holds. */
 interface Holding {
@@ -418,9 +411,13 @@ interface Step {
  * then a unit-level one, then a variant model going back to the base (what takes off a weapon no
  * pick names), each last in data order first.
  */
-const takeOffSteps = (unit: Unit, s: TypeState, kept: string | undefined): Step[] => {
+const takeOffSteps = (
+  unit: Unit,
+  s: TypeState,
+  kept: string | undefined,
+  alike: ReturnType<typeof alikeOptions>
+): Step[] => {
   const picks: Step[] = [];
-  const alike = alikeOptions(unit);
   Object.values(unit.modelGroups ?? {})
     .filter((member) => modelsOf(s.composition, member.id) > 0)
     .forEach((member) => {
@@ -542,13 +539,14 @@ export const trimExcess = (
   let current = state;
   let over = excess(current);
   let taken = 0;
+  const alike = alikeOptions(unit);
   // Every round takes a pick off or a model back to the base, so this ends.
   while (over > 0) {
     let best: Step | undefined;
     let least = over;
     let cost = 0;
     const tried = new Set<string>();
-    for (const step of takeOffSteps(unit, current, kept)) {
+    for (const step of takeOffSteps(unit, current, kept, alike)) {
       // One of a kind stands for all: the others bring the same, at the same price, and come later.
       if (step.kind !== undefined) {
         if (tried.has(step.kind)) continue;
