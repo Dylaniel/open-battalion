@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, type ReactNode } from 'react';
 import { Army, Unit } from '../types/army';
 import { shownAbilities } from '../utils/chapterRule';
 import { calculateUnitPoints, getSafeUnitPoints } from '../utils/unitUtils';
@@ -38,6 +38,8 @@ interface UnitDetailTabProps {
   onUpdate: (update: (prevUnit: Unit) => Unit) => boolean;
   /** Item counts carried by all other units in the army (for [Crucible] `armyMax` checks). */
   otherArmyItemCounts?: ReadonlyMap<string, number>;
+  /** A refusal's `CeilingAlert`: drawn after the top bar, so it sticks under it and never covers it. */
+  refusal: ReactNode;
 }
 
 export default function UnitDetailTab({
@@ -46,6 +48,7 @@ export default function UnitDetailTab({
   onBack,
   onUpdate,
   otherArmyItemCounts,
+  refusal,
 }: UnitDetailTabProps) {
   const typeViews = useMemo(() => getUnitTypeView(unit), [unit]);
   const unitGearViews = useMemo(() => getUnitGearView(unit), [unit]);
@@ -93,17 +96,21 @@ export default function UnitDetailTab({
   const isCrucible = unit.crucible === true;
   return (
     <div className="relative pb-4">
-      <div className="sticky top-0 z-40 bg-of-surface/95 dark:bg-of-surface-dark/95 backdrop-blur-sm border-b border-of-border dark:border-of-border-dark px-4 py-2.5 mb-3 flex justify-between items-center gap-2">
+      <div className="sticky top-0 z-40 h-of-topbar bg-of-surface/95 dark:bg-of-surface-dark/95 backdrop-blur-sm border-b border-of-border dark:border-of-border-dark px-4 py-2.5 mb-3 flex justify-between items-center gap-2">
         <ActionButton variant="secondary" size="sm" onClick={onBack}>
           Back to Roster
         </ActionButton>
         <PointsBadge label={`${unitPoints} pts`} isZero={unitPoints === 0} size="sm" />
       </div>
 
-      <CrucibleNoticeBanner
-        notice={describeRemovedPicks(removed.takenOff, removed.withModel)}
-        onDismiss={() => setRemoved(NOTHING_REMOVED)}
-      />
+      {/* One sticky stack: each sticking alone, the alert would cover the line. */}
+      <div className="sticky top-of-topbar z-30">
+        {refusal}
+        <CrucibleNoticeBanner
+          notice={describeRemovedPicks(removed.takenOff, removed.withModel)}
+          onDismiss={() => setRemoved(NOTHING_REMOVED)}
+        />
+      </div>
 
       <div className="px-4 relative z-10 space-y-4">
         <UnitStatsCard

@@ -189,19 +189,17 @@ export default function ArmyDetailTab({
 
   if (selectedUnit) {
     return (
-      <>
-        <CeilingAlert message={ceilingError} />
-        <UnitDetailTab
-          unit={selectedUnit}
-          army={army}
-          otherArmyItemCounts={otherArmyItemCounts}
-          onBack={() => {
-            setCeilingError(null);
-            setSelectedUnitId(null);
-          }}
-          onUpdate={handleUnitUpdate}
-        />
-      </>
+      <UnitDetailTab
+        unit={selectedUnit}
+        army={army}
+        otherArmyItemCounts={otherArmyItemCounts}
+        refusal={<CeilingAlert message={ceilingError} />}
+        onBack={() => {
+          setCeilingError(null);
+          setSelectedUnitId(null);
+        }}
+        onUpdate={handleUnitUpdate}
+      />
     );
   }
 
