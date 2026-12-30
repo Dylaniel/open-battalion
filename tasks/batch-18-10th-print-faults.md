@@ -1,5 +1,11 @@
 # Batch 18 — where 10th edition differs from print
 
+> **Closed 2026-12-30, except 21.50.** Four questions of the closing walkthrough wait for the owner, each with the orchestrator's recommendation:
+> 1. Changing an army's faction or chapter keeps units the new one can't take, on hold since 2026-12-24: lift the hold and refuse the change, naming the units? *(Recommended: yes.)*
+> 2. One small task for Crusader Squad [Legends] and Death Korps Grenadier Squad [Legends] (both in `known-issues.md`)? *(Recommended: yes.)*
+> 3. A small task for saves that an item gives, 42 units? *(Recommended: yes.)*
+> 4. The old weapon-picking code (table below): keep it until the 10th edition parser goes, after 21.50? *(Recommended: yes.)*
+
 > Faults checked against print, moved here from the parking lot on 2026-12-22 because a verified fault never stays there. 21.70 is done (2026-12-24, in the archive); the rest, except 21.50, runs after Batch 17 and before Batch 8; 21.50 after Batch 8 (owner, 2026-12-22). New ones wait in [`known-issues.md`](known-issues.md) until the end of the batch that found them; the 21 that 21.70 found are in the tasks below since 2026-12-24. "Print" means Wahapedia's 10th edition pages or export, and BSData where an entry says so; no GW document was read.
 > **When a task starts,** move its whole section (the task, its subtasks and the points below them) into `tasks.md`, under a batch header and footer; `of-git.mjs archive` reads tasks from there.
 
@@ -19,7 +25,6 @@ From the dead-code scan of 2026-12-23 and the owner's decisions of that day. "Ob
 |---|---|---|
 | Old weapon-picking code, all in `src/utils/`: `unitWargear.ts`, `unitWarnings.ts`; `getWargearWarnings`, `chooseLabel`, `derivedDefaults` (`wargearSelection.ts`); `getModelGroupCounterState` (`unitUtils.ts`); `getUnitGearWarnings` (`unitGear.ts`) | No screen has called it since 8.04. About a dozen test files compare the current code with it, and so do the data repo's print check and Crucible check (`print-walks.mjs`, `print-options-worker.mjs`, `crucible-worker.mjs`, `crucible-compare.mjs`) | The tasks it waited for are done. Recommended to the owner (2026-12-30): keep it until the 10th parser goes, then remove both; those checks have to be rewritten or go with it |
 | The 10th edition parser: `scripts/parse-bsdata.ts`, `scripts/bsdata/`, `scripts/fetch-data.js`, the `data-audit` skill's `repro-check` and `known-validate-errors.json`, and what `scripts/agent-guard/` and `package.json` say about them | In use: this batch's fixes go through it. The 11th edition parser (`scripts/ed11/`) imports none of it. **Not everything in `scripts/bsdata/` can go:** the public export (`scripts/export-public-data.ts`) uses `schema.ts` and `publicExport.ts`, so move those two first; the data repo's print check loads some of its modules too | When 10th edition is finished: after this batch **and** 21.50, which may still need data from it. The finished files in the data repo stay |
-| `docs/21.60-scripts/` (data repo) | What 21.70 left for tracing the causes of findings; the comparisons moved to the print check | At the end of this batch |
 | `10th/factions/` and `10th/factions-v2/` (data repo) | Old formats, kept as history; the app reads only `factions-v3/` | With the parser |
 
 **If a comparison test fails during 21.10 or 21.20,** find out which side is right first. If the task changed the rule on purpose, change the old code to match, or limit the comparison to what still applies, and say so in the report. Never loosen the test just to make it pass.
