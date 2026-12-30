@@ -21,6 +21,8 @@ import type { Bounds, RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { conditionOf, modelBoundsAt, rawModifiersOf } from './limits';
 import type { CondTree } from './limits';
 import { stemOf } from './modelTypes';
+import { checkMakeups } from './makeups';
+import type { HandMakeups } from './makeups';
 
 export const UNIT_PROFILE = 'Unit';
 
@@ -2244,6 +2246,8 @@ export interface PointTierInput {
   extraTotals: ReadonlyArray<number>;
   /** The most group counts one search tries; `SEARCH_BUDGET` when left out. */
   searchBudget?: number;
+  /** The datasheet's make-ups listed by hand (`makeups.ts`): they are the tiers, as they stand. */
+  makeups?: HandMakeups;
 }
 
 export interface PointTiers {
@@ -2780,9 +2784,20 @@ const pricesBySize = (
  * that depends on which models are in it gets one tier per legal composition (the app matches a
  * composition exactly before it looks at the size). A model with a `pts` of its own beside a
  * datasheet price is added to that price, and the datasheet's steps count the models they name.
+ * A datasheet with hand-listed make-ups gets one tier per make-up instead, every group named.
  */
 export const buildPointTiers = (input: PointTierInput): PointTiers => {
   const { groups, boundInputs, tree, basePoints, groupCosts, extraTotals, searchBudget = SEARCH_BUDGET } = input;
+  if (input.makeups !== undefined) {
+    checkMakeups(input.makeups, groups.map((g) => g.id));
+    const listed = input.makeups.makeups.map((makeup) => {
+      const composition = Object.fromEntries(groups.map((g) => [g.id, makeup[g.id] ?? 0]));
+      const points = costAtTotal(basePoints, input.costModifiers, sizeOf(composition), composition);
+      return { composition, points };
+    });
+    listed.sort((a, b) => a.points - b.points || sizeOf(a.composition) - sizeOf(b.composition));
+    return { pointTiers: listed, usePerModelCost: false, unsupported: 0, leftOut: [] };
+  }
   const squad = computeSquadBounds(boundInputs, tree);
 
   // Some datasheets (mostly 1-3 identical walkers/bikes) price per model in the

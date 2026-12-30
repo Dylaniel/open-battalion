@@ -9,7 +9,16 @@
  * `patches` change the datasheet's own BSData nodes before anything reads them; a shared node is
  * changed for that datasheet only. The other fields are read by `buildWargear` and `buildUnit`.
  */
-import type { LimitCount, LimitModifier, ModelGroup, SharedLimit, Unit, WargearChoiceGroup, WargearOption } from '../../src/types/army';
+import type {
+  LimitCount,
+  LimitModifier,
+  LimitWhen,
+  ModelGroup,
+  SharedLimit,
+  Unit,
+  WargearChoiceGroup,
+  WargearOption,
+} from '../../src/types/army';
 import { attr, isNode, listOf, resolve } from './common';
 import type { IndexedNode, SourceIndex, XmlNode } from './common';
 
@@ -259,6 +268,23 @@ const corsairSpecialLimit = (
   limitModifiers: [addAt(1, 10)],
 });
 
+/** Every group of the Death Korps Grenadiers: the base loadout and one per special weapon. */
+const KORPS_GRENADIERS = [
+  'grenadier',
+  'grenadier-w-grenade-launcher',
+  'grenadier-w-heavy-stubber',
+  'grenadier-w-meltagun',
+  'grenadier-w-plasma-gun',
+  'grenadier-w-sniper-rifle',
+  'grenadier-w-flamer',
+];
+
+const korpsWithTeam: LimitWhen = {
+  count: { kind: 'models', modelGroupIds: ['heavy-weapons-team'] },
+  op: 'atLeast',
+  value: 1,
+};
+
 const berzerkerSteps: LimitModifier[] = [setMaxBelow(3, 20), setMaxBelow(2, 15)];
 
 export const GEAR_FIXES: readonly GearFix[] = [
@@ -345,6 +371,26 @@ export const GEAR_FIXES: readonly GearFix[] = [
         modelGroupId: 'kill-team-terminator',
         optionId: 'terminator-weapons-thunder-hammer-storm-shield',
         name: 'Terminator thunder hammer & storm shield',
+      },
+    ],
+  },
+  {
+    datasheetId: '8a25-2a0c-87d2-3ea6',
+    unit: 'Death Korps Grenadier Squad [Legends]',
+    why:
+      'print takes two Grenadiers out for a Heavy Weapons Team, so their number is 9, or 7 beside ' +
+      'the Team; no limit of BSData says so',
+    sharedLimits: [
+      {
+        id: 'grenadiers',
+        name: 'Grenadiers',
+        count: [{ kind: 'models', modelGroupIds: KORPS_GRENADIERS }],
+        min: 9,
+        max: 9,
+        limitModifiers: [
+          { field: 'min', op: 'set', value: 7, when: korpsWithTeam },
+          { field: 'max', op: 'set', value: 7, when: korpsWithTeam },
+        ],
       },
     ],
   },

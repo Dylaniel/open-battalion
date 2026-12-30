@@ -1365,6 +1365,43 @@ describe('point tiers and the limits that change with the unit (task 21.00)', ()
   };
   const size = (composition: Record<string, number>): number => Object.values(composition).reduce((a, b) => a + b, 0);
 
+  describe('a datasheet with hand-listed make-ups (task 21.97)', () => {
+    const groups = [bare('boss', 1, 1), bare('troop', 0, 9), bare('other', 0, 9), bare('recruit', 0, 10)];
+    const { inputs, tree } = shapeOf(groups, []);
+    const build = (makeups: Record<string, number>[]) =>
+      buildPointTiers({
+        groups,
+        boundInputs: inputs,
+        tree,
+        basePoints: 10,
+        costModifiers: [
+          { kind: 'set', value: 30, when: { op: 'atLeast', value: 6, groupIds: ['troop', 'other'] } },
+          { kind: 'set', value: 20, when: { op: 'atLeast', value: 1, groupIds: ['recruit'] } },
+        ],
+        groupCosts: {},
+        extraTotals: [],
+        makeups: { datasheetId: 'sheet', unit: 'Test unit', why: 'test', makeups },
+      });
+
+    it('writes one tier per make-up, every group named, priced by the cost modifiers', () => {
+      const built = build([
+        { boss: 1, troop: 9 },
+        { boss: 1, troop: 4, recruit: 5 },
+        { boss: 1, troop: 4 },
+      ]);
+      expect(built.pointTiers).toEqual([
+        { composition: { boss: 1, troop: 4, other: 0, recruit: 0 }, points: 10 },
+        { composition: { boss: 1, troop: 4, other: 0, recruit: 5 }, points: 20 },
+        { composition: { boss: 1, troop: 9, other: 0, recruit: 0 }, points: 30 },
+      ]);
+      expect(built).toMatchObject({ usePerModelCost: false, unsupported: 0, leftOut: [] });
+    });
+
+    it('refuses a make-up that names a group the datasheet lacks', () => {
+      expect(() => build([{ boss: 1, nobody: 4 }])).toThrow('Test unit: no model group nobody');
+    });
+  });
+
   describe('what a bound on the search leaves out is returned', () => {
     // A leader, three kinds of 0-9 in a wrapper, and an extra model with a price of its own.
     const groups = [bare('boss', 1, 1), bare('axe', 0, 9), bare('bow', 0, 9), bare('net', 0, 9), bare('hound', 0, 1)];

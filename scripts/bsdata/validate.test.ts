@@ -548,3 +548,87 @@ describe('validateUnit: shared limits and priced mixes (task 21.11)', () => {
     expect(shared(errorsOf(unit))).toEqual([expect.stringContaining('priced mixes not checked')]);
   });
 });
+
+describe('validateUnit: a unit priced by model type and a unit with two make-ups (task 21.97)', () => {
+  const about = (unit: Unit): string[] =>
+    errorsOf(unit).filter((e) => /pointsByType|modelSwap|mixes|sharedLimit/.test(e));
+
+  /** A leader, 0-60 rankers in two loadouts and 0-60 recruits: far too many mixes to list. */
+  const byType = (): Unit => {
+    const unit = fixtureUnit();
+    const trooper = { ...unit.modelGroups!.trooper, minQuantity: 0, maxQuantity: 60 };
+    unit.modelGroups = {
+      trooper: { ...trooper, typeId: 'ranker' },
+      axe: { ...structuredClone(trooper), id: 'axe', typeId: 'ranker' },
+      recruit: { ...structuredClone(trooper), id: 'recruit', typeId: 'recruit' },
+    };
+    unit.pointsByType = true;
+    unit.pointTiers = [
+      { composition: { trooper: 4 }, points: 10 },
+      { composition: { trooper: 4, recruit: 6 }, points: 20 },
+      // A second price at one size, which is what makes a unit's mixes be tried.
+      { composition: { trooper: 9, recruit: 1 }, points: 25 },
+      { composition: { axe: 9, recruit: 10 }, points: 30 },
+    ];
+    return unit;
+  };
+
+  it('does not enumerate the mixes of a unit priced by type', () => {
+    expect(byType().pointTiers).toBeDefined();
+    expect(about(byType())).toEqual([]);
+    const unit = byType();
+    delete unit.pointsByType;
+    expect(about(unit)).toEqual([expect.stringContaining('priced mixes not checked')]);
+  });
+
+  it('asks that one tier of a unit priced by type holds the most of every type', () => {
+    const unit = byType();
+    unit.pointTiers![3].composition = { axe: 9, recruit: 5 };
+    expect(about(unit)).toEqual([
+      expect.stringContaining('pointsByType: no pointTier holds the most of every model type'),
+    ]);
+  });
+
+  /** Nine troopers, or seven beside a gun. */
+  const swap = (): Unit => {
+    const unit = fixtureUnit();
+    const trooper = { ...unit.modelGroups!.trooper, minQuantity: 0, maxQuantity: 9 };
+    unit.modelGroups = { trooper, gun: { ...structuredClone(trooper), id: 'gun', maxQuantity: 1 } };
+    unit.modelSwap = { out: { trooper: 2 }, in: { gun: 1 } };
+    unit.pointTiers = [
+      { composition: { trooper: 9, gun: 0 }, points: 10 },
+      { composition: { trooper: 7, gun: 1 }, points: 10 },
+    ];
+    return unit;
+  };
+
+  it('accepts a swap between its two tiers', () => {
+    expect(about(swap())).toEqual([]);
+  });
+
+  it('refuses a swap whose tiers do not differ by it, or that names an unknown group', () => {
+    const unit = swap();
+    unit.pointTiers![1].composition = { trooper: 8, gun: 1 };
+    expect(about(unit)).toEqual([expect.stringContaining('modelSwap needs two pointTiers')]);
+    const unknown = swap();
+    unknown.modelSwap = { out: { trooper: 2 }, in: { nobody: 1 } };
+    expect(about(unknown)).toContainEqual(expect.stringContaining('unknown model group nobody'));
+    const one = swap();
+    one.pointTiers = [one.pointTiers![0]];
+    expect(about(one)).toContainEqual(expect.stringContaining('modelSwap needs two pointTiers'));
+  });
+
+  it('checks the tiers of a swap unit against shared minimums too', () => {
+    const limit = (min: number): Unit['sharedLimits'] => [
+      { id: 'pool', name: 'Pool', count: [{ kind: 'models', modelGroupIds: ['trooper', 'gun'] }], min },
+    ];
+    const unit = swap();
+    unit.sharedLimits = limit(9);
+    expect(about(unit)).toEqual([
+      expect.stringContaining('pointTier 1 breaks sharedLimit pool: 8 models, at least 9'),
+    ]);
+    // Without a swap, a smaller size may be under a minimum: it warns, and never blocks a tier.
+    delete unit.modelSwap;
+    expect(about(unit)).toEqual([]);
+  });
+});
