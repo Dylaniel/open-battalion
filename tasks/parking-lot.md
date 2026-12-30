@@ -72,6 +72,9 @@ Printed rules for these are in the data repo, `docs/10th-open-questions-lookup.m
 
 - **One small guard never built** *(from the December context audit, 2026-12-21; found again 2026-12-23)*: a `prebuild` step that refuses to build while the dev server runs on port 3000 (building then corrupts `.next`). Today only the written rule covers it. (The `commit-msg` git hook shipped in `23.00`.)
 
+- **Two small display points from 21.34's browser QA** *(2026-12-30, minor)*: a Kill Team without Terminators still says in the picker and Battle Mode which save its Terminators have; and the picker's preview shows the leader's statline without saying whose it is (the Howling Banshees' row shows the Exarch's Wounds).
+- **The parser's guard on names of invulnerable saves is a word list** *(21.34 re-review, 2026-12-30, low)*: an entry name such as "(in melee)" would pass as a model's name on a unit with one model group. No real entry does, and the print check would show it.
+
 ## Ideas that need discussion first
 
 - **Homebrew / Allied category:** give it its own per-category faction filter, for cross-faction detachments. Allied units need prices of their own too *(from 21.00, 2026-12-25)*: print charges more for 15 Agents of the Imperium units when another faction takes them. The app offers no allied units today, so no price shown is wrong.

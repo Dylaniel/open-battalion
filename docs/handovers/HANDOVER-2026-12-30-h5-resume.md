@@ -14,7 +14,7 @@ The owner approved an automatic restart in this session: a one-time message at 0
 ## One sub-agent at a time, until the reset only (owner, 2026-12-30)
 Usage is short, so the parallel work was stopped at 00:18. **After the reset at 03:00 this rule is gone: work in parallel again, up to the usual caps** (at once then: steps 1 or 2, 3, 4 and the 21.30 doc draft; step 5 after 4). Until then one agent runs at a time, in this order, each continued by its id:
 1. Done: the 21.34 fix (app `f75e863`, data `38f5cab`, pushed; its checks pass, print check as expected).
-2. The fresh 21.34 re-review (`P/h5-2134-review2-brief.md`, started 00:30; notes in `P/2134-review2/`), then the merge.
+2. Done: 21.34 is reviewed, merged (app `09b3bd7`, data `961e133`, 11.56 `ce1e2d7`) and archived.
 3. `a1e15a4fd042b3aae`, the size minimums: the sweeps ran, `minimums.md` is not written.
 4. `a62f3daf03e7abea7`, the 21.93 speed fix. Uncommitted in `openforge-wt3`: `typeWargear.ts` and `typeRemoval.cost.test.ts`, a cache so that the button and its click ask only once. It is not checked: its author finishes and commits it, or takes it out.
 5. `a7903da7e8e191b66`, the review of the speed fix, on the commit that step 4 ends with.
@@ -22,10 +22,8 @@ Usage is short, so the parallel work was stopped at 00:18. **After the reset at 
 
 ## 21.34 Invulnerable saves (`task-21.34-invulnerable-saves` in `openforge-wt2` and `warhammerEditionData-wt10`)
 - Built; browser QA Pass 1 **PASS** on `374e133`. First review: REQUEST_CHANGES (values and screens right; the print check could miss a lost save, 3 low).
-- The fix for all four findings is done, checked and pushed.
-- Next: CI on `f75e863`, the **fresh** re-review (last round, under way), a one-minute browser look at one unit, merge `main` in, then merge: data `main`, app `main` (`of-git.mjs merge`), data `main` into `task-11.56-all-factions`. Print check expected: NEW 0, GONE 0, WAITING 6, accepted 1974, 21.10: 4, 21.30: 0.
-- Then the 21.30 doc sync (`P/h5-2130-docs-brief.md`, agent `a13c84924db92c78e`, paused just after its start), remove the "About 660 units" entry from `known-issues.md`, archive 21.34 and 21.30.
-- For `parking-lot.md`, from its QA: a Kill Team without Terminators still says which save its Terminators have; the picker shows the leader's statline without a label (Howling Banshees).
+- **Merged and archived.** Both worktrees are free: 21.95 can start.
+- Left: the 21.30 doc sync (`P/h5-2130-docs-brief.md`, agent `a13c84924db92c78e`, stopped halfway, draft in `P/2130-docs/`), then archive 21.30.
 
 ## 21.93 A click that lowers a limit (`task-21.93-shrinking-squads` in `openforge-wt3`)
 - The speed fix is committed and pushed (`a4dd84f`; its author, agent `a62f3daf03e7abea7`, has not reported yet).
@@ -35,7 +33,7 @@ Usage is short, so the parallel work was stopped at 00:18. **After the reset at 
 - Next: fix loop 1 of 2 with one fresh implementer on top of `a4dd84f` (failure list, that result, any review finding), then a fresh review and a fresh browser re-test with the four artifacts, merge, 21.90 doc sync (drafted and checked: `node P/2190-docs/edits.mjs <checkout>`; read it again if D1 changes how the leaving model is chosen), archive 21.93 and 21.90.
 
 ## 21.95 Leftovers
-After 21.34 is merged (same worktrees): branch `task-21.95-batch-18-leftovers`, `P/h5-2195-impl-brief.md` (the six items, seven small pieces of unused code, and deleting `docs/21.60-scripts/` in the data repo). Review, short browser QA, merge, archive.
+Can start at once, in `openforge-wt2` and `warhammerEditionData-wt10`: branch `task-21.95-batch-18-leftovers`, `P/h5-2195-impl-brief.md` (the six items, seven small pieces of unused code, and deleting `docs/21.60-scripts/` in the data repo). Review, short browser QA, merge, archive.
 
 ## End of the batch
 The unused-code scan and the walkthrough are prepared (`P/scan-b18/`). Four questions are with the owner, not answered yet; my recommendation in brackets:
