@@ -13,8 +13,8 @@ The owner approved an automatic restart in this session: a one-time message at 0
 
 ## One sub-agent at a time, until the reset only (owner, 2026-12-30)
 Usage is short, so the parallel work was stopped at 00:18. **After the reset at 03:00 this rule is gone: work in parallel again, up to the usual caps** (at once then: steps 1 or 2, 3, 4 and the 21.30 doc draft; step 5 after 4). Until then one agent runs at a time, in this order, each continued by its id:
-1. `a03067889dca62490`, the 21.34 fix. Uncommitted in `warhammerEditionData-wt10`: `SKILL.md`, `print-check-stats.mjs`, `print-check.test.mjs` (findings 1 and 3).
-2. The fresh 21.34 re-review, then the merge.
+1. Done: the 21.34 fix (app `f75e863`, data `38f5cab`, pushed; its checks pass, print check as expected).
+2. The fresh 21.34 re-review (`P/h5-2134-review2-brief.md`, started 00:30; notes in `P/2134-review2/`), then the merge.
 3. `a1e15a4fd042b3aae`, the size minimums: the sweeps ran, `minimums.md` is not written.
 4. `a62f3daf03e7abea7`, the 21.93 speed fix. Uncommitted in `openforge-wt3`: `typeWargear.ts` and `typeRemoval.cost.test.ts`, a cache so that the button and its click ask only once. It is not checked: its author finishes and commits it, or takes it out.
 5. `a7903da7e8e191b66`, the review of the speed fix, on the commit that step 4 ends with.
@@ -22,8 +22,8 @@ Usage is short, so the parallel work was stopped at 00:18. **After the reset at 
 
 ## 21.34 Invulnerable saves (`task-21.34-invulnerable-saves` in `openforge-wt2` and `warhammerEditionData-wt10`)
 - Built; browser QA Pass 1 **PASS** on `374e133`. First review: REQUEST_CHANGES (values and screens right; the print check could miss a lost save, 3 low).
-- Under way: the fix, `P/h5-2134-fix-brief.md`, agent `a03067889dca62490`. Findings 2 and 4 are committed (`5f53da7`, `f75e863`), not pushed. Findings 1 and 3 are in the data repo's `print-check-stats.mjs`.
-- Next: check the diff, push both, CI, a **fresh** re-review with `P/h5-2134-review2-brief.md` (last round), a one-minute browser look at one unit, merge `main` in, then merge: data `main`, app `main` (`of-git.mjs merge`), data `main` into `task-11.56-all-factions`. Print check expected: NEW 0, GONE 0, WAITING 6, accepted 1974, 21.10: 4, 21.30: 0.
+- The fix for all four findings is done, checked and pushed.
+- Next: CI on `f75e863`, the **fresh** re-review (last round, under way), a one-minute browser look at one unit, merge `main` in, then merge: data `main`, app `main` (`of-git.mjs merge`), data `main` into `task-11.56-all-factions`. Print check expected: NEW 0, GONE 0, WAITING 6, accepted 1974, 21.10: 4, 21.30: 0.
 - Then the 21.30 doc sync (`P/h5-2130-docs-brief.md`, agent `a13c84924db92c78e`, paused just after its start), remove the "About 660 units" entry from `known-issues.md`, archive 21.34 and 21.30.
 - For `parking-lot.md`, from its QA: a Kill Team without Terminators still says which save its Terminators have; the picker shows the leader's statline without a label (Howling Banshees).
 
