@@ -133,6 +133,13 @@ const describeUnavailable = (stubs: readonly Unit[], edition: ArmyEdition): stri
   return sentences;
 };
 
+/** `text` as the end of a sentence: with one period, though a value from the file ends it with some. */
+const endSentence = (text: string): string => {
+  let end: number = text.length;
+  while (text[end - 1] === '.') end -= 1;
+  return `${text.slice(0, end)}.`;
+};
+
 /** The choices current data changed or dropped, as one sentence. */
 const describeChoiceLosses = (losses: readonly ChoiceLoss[]): string | null => {
   const lost: ChoiceLoss[] = losses.filter(
@@ -141,7 +148,9 @@ const describeChoiceLosses = (losses: readonly ChoiceLoss[]): string | null => {
   if (lost.length === 0) return null;
   const listed: string = lost.slice(0, MAX_LISTED_LOSSES).map(describeLoss).join('; ');
   const more: number = lost.length - MAX_LISTED_LOSSES;
-  return `${lost.length} ${plural(lost.length, 'choice', 'choices')} in the file did not carry over to the current data: ${listed}${more > 0 ? `; and ${more} more` : ''}.`;
+  return endSentence(
+    `${lost.length} ${plural(lost.length, 'choice', 'choices')} in the file did not carry over to the current data: ${listed}${more > 0 ? `; and ${more} more` : ''}`
+  );
 };
 
 /** Wraps `load` so only known roster names reach it (untrusted names become stubs). */

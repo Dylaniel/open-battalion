@@ -148,7 +148,7 @@ const describeUnknownKeys = (keys: readonly string[], known: readonly string[]):
     .map((field) => clip(field, 30))
     .join(
       ', '
-    )}${unknownFields.length > 3 ? ', ...' : ''}) ${unknownFields.length === 1 ? 'was' : 'were'} ignored.`;
+    )}${unknownFields.length > 3 ? ', …' : ''}) ${unknownFields.length === 1 ? 'was' : 'were'} ignored.`;
 };
 
 /**
@@ -181,12 +181,7 @@ const readReferenceArmy = (
   if (army === null) return null;
 
   if (ctx.warnings.length > 0) {
-    warnings.push(
-      `Some of the file was invalid and was dropped. ${joinLimited(
-        ctx.warnings.map((message) => clip(message, 160)),
-        3
-      )}`
-    );
+    warnings.push(`Some of the file was invalid and was dropped. ${joinLimited(ctx.warnings, 3)}`);
   }
   const knownKeys = ignoreEnvelopeKeys
     ? [...KNOWN_ARMY_FIELDS, 'format', 'schemaVersion']

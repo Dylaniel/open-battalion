@@ -27,6 +27,18 @@ export interface ShapeContext {
 
 export const newShapeContext = (): ShapeContext => ({ warnings: [], lossy: 0 });
 
+/** An untrusted value cut short, so a warning that holds it stays short and ends as it was written. */
+const clip = (text: string): string => (text.length > 40 ? `${text.slice(0, 40)}…` : text);
+
+/** Untrusted field names in quotes (one may end in a period): the first three, then how many more. */
+const listFields = (fields: readonly string[]): string => {
+  const listed: string = fields
+    .slice(0, 3)
+    .map((field: string) => `"${clip(field)}"`)
+    .join(', ');
+  return fields.length > 3 ? `${listed} and ${fields.length - 3} more` : listed;
+};
+
 /** Records a lossy change: one warning plus `count` (default 1) to the lossy total. */
 const noteLoss = (ctx: ShapeContext, message: string, count = 1): void => {
   ctx.warnings.push(message);
@@ -175,7 +187,7 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
   ) {
     return null;
   }
-  const label = `Unit "${value.name}"`;
+  const label = `Unit "${clip(value.name)}"`;
   const unit: StoredUnit = {
     instanceId: value.instanceId,
     datasheetId: value.datasheetId,
@@ -265,7 +277,7 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
     (field: string) => !STORED_UNIT_FIELDS.includes(field)
   );
   if (unknown.length > 0)
-    noteLoss(ctx, `${label}: dropped unknown field(s) ${unknown.join(', ')}.`);
+    noteLoss(ctx, `${label}: dropped unknown field(s) ${listFields(unknown)}.`);
   return unit;
 };
 
@@ -315,7 +327,7 @@ export const sanitizeStoredArmy = (
     noteLoss(ctx, `Stored army #${index + 1} is malformed and was dropped.`);
     return null;
   }
-  const label = `Army "${entry.armyName}"`;
+  const label = `Army "${clip(entry.armyName)}"`;
   const extra: Record<string, unknown> = { ...entry };
   KNOWN_ARMY_FIELDS.forEach((field: string) => {
     delete extra[field];
@@ -345,7 +357,7 @@ export const sanitizeStoredArmy = (
     else
       noteLoss(
         ctx,
-        `${label}: "${entry.subFaction}" is not a sub-faction of ${entry.faction}; dropped.`
+        `${label}: "${clip(entry.subFaction)}" is not a sub-faction of ${clip(entry.faction)}; dropped.`
       );
   } else if (entry.subFaction !== undefined) {
     noteLoss(ctx, `${label}: invalid subFaction dropped.`);
