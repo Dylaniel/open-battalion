@@ -18,7 +18,7 @@
  *   variant member is over, one of its models goes back to the base), only what brings down the
  *   excess the click made, last in data order first. An excess the state already had stays.
  * - **What to name** (`lostNames`, then `namesGone`): the chosen weapons and picks that are gone
- *   and that the unit has fewer copies of.
+ *   and that the unit, or a model type the click was not on, has fewer copies of.
  *
  * Pure, no React.
  */
@@ -577,6 +577,7 @@ export const trimExcess = (
 export interface LostSkip {
   /** Item keys of one type that the click itself takes or replaces. */
   typeId?: string;
+  /** Absent with a `typeId`: all of that type, and the unit gear; what other types lost. */
   keys?: ReadonlySet<string>;
   /** One copy of each starting pick: a model that leaves takes its own. */
   startGear?: boolean;
@@ -602,7 +603,7 @@ export const lostNames = (
     const items = buildItems(unit, type);
     const standard = standardKeys(unit, type, items);
     items.forEach((item) => {
-      if (skip.typeId === type.id && skip.keys?.has(item.key)) return;
+      if (skip.typeId === type.id && (skip.keys?.has(item.key) ?? true)) return;
       let stored = 0;
       let carried = 0;
       let own = 0;
@@ -627,6 +628,7 @@ export const lostNames = (
       if ((stored > own && carried > own) || gone) names.set(item.key, item.name);
     });
   });
+  if (skip.typeId !== undefined && skip.keys === undefined) return Array.from(names.values());
   const unitFrom = from.unitWargear ?? unit.unitWargear;
   const unitTo = to.unitWargear ?? unit.unitWargear;
   const gearFrom = effectiveUnitWargear(unit, unitFrom);
@@ -659,10 +661,21 @@ const unitCopies = (unit: Unit): Map<string, number> => {
 /**
  * Those of `names` that `to` has fewer copies of than `from`, over every model type and the unit
  * gear: a weapon that only changed hands, or that another model now has as its own, did not go.
+ * `elsewhere` are the names a model type the click was not on lost: they went from their models,
+ * whatever the unit's total.
  */
-export const namesGone = (names: string[], from: Unit, to: Unit): string[] => {
+export const namesGone = (
+  names: string[],
+  from: Unit,
+  to: Unit,
+  elsewhere: readonly string[] = []
+): string[] => {
   if (names.length === 0) return names;
   const was = unitCopies(from);
   const now = unitCopies(to);
-  return names.filter((name) => (was.get(itemKeyOf(name)) ?? 0) > (now.get(itemKeyOf(name)) ?? 0));
+  const moved = new Set(elsewhere.map(itemKeyOf));
+  return names.filter((name) => {
+    const key = itemKeyOf(name);
+    return moved.has(key) || (was.get(key) ?? 0) > (now.get(key) ?? 0);
+  });
 };

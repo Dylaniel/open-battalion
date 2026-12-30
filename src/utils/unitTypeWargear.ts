@@ -71,6 +71,8 @@ export const getUnitTypeWarnings = (unit: Unit): string[] =>
 
 /** What a click took away, by the state it led to. */
 interface Lost {
+  /** The model type the click was on: what the others lose is named whatever the unit's total. */
+  typeId: string;
   takenOff: (after: TypeState) => string[];
   withModel?: () => string[];
 }
@@ -113,7 +115,9 @@ const withState = (
   updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
   if (onRemoved !== undefined) {
     const had = { ...unit, composition: before.composition };
-    const takenOff = namesGone(once(lost.takenOff(after).concat(removed)), had, updated);
+    const final = { ...after, wargear: picks };
+    const elsewhere = lostNames(unit, before, final, { typeId: lost.typeId });
+    const takenOff = namesGone(once(lost.takenOff(after).concat(removed)), had, updated, elsewhere);
     const withModel = namesGone(lost.withModel?.() ?? [], had, updated);
     if (takenOff.length > 0 || withModel.length > 0) onRemoved(takenOff, withModel);
   }
@@ -170,7 +174,7 @@ export const applyTypeItemChange = (
   const after = changeTypeItem(unit, before, typeId, itemKey, action);
   const takenOff = (to: TypeState): string[] =>
     lostNames(unit, before, to, itemSkip(unit, typeId, itemKey));
-  return withState(unit, before, after, { takenOff }, onRemoved);
+  return withState(unit, before, after, { typeId, takenOff }, onRemoved);
 };
 
 /** The header "+" (1) or "-" (-1) of a type (`changeTypeCount`): the only click that changes the model count. */
@@ -188,13 +192,14 @@ export const applyTypeCountChange = (
       unit,
       before,
       after,
-      { takenOff: (to) => lostNames(unit, before, to) },
+      { typeId, takenOff: (to) => lostNames(unit, before, to) },
       onRemoved
     );
   }
   const removal = removeTypeModel(unit, before, typeId);
   if (removal === undefined) return unit;
   const lost: Lost = {
+    typeId,
     withModel: () => lostNames(unit, before, removal.left, { startGear: true }),
     takenOff: (to) => lostNames(unit, removal.left, to),
   };
@@ -214,7 +219,7 @@ export const applyTypeWargearChange = (
   const after = changeTypeWargear(unit, before, typeId, optionId, action);
   const takenOff = (to: TypeState): string[] =>
     lostNames(unit, before, to, optionSkip(unit, typeId, optionId, action));
-  return withState(unit, before, after, { takenOff }, onRemoved);
+  return withState(unit, before, after, { typeId, takenOff }, onRemoved);
 };
 
 /** Unit-level gear and keyword choice views (`buildUnitGearView`); empty for a stand-in or unit without modelGroups. */

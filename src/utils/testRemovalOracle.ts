@@ -8,8 +8,9 @@
  *   last first. A limited weapon's model goes only when the squad crosses its line, so only
  *   removals that break no limit count. A base member short only of a minimum a larger size
  *   raised breaks none.
- * - **What may and must be named** (`wrongNames`): a named weapon has fewer copies in the unit,
- *   and a chosen weapon with fewer copies is named, unless the click asked for it.
+ * - **What may and must be named** (`wrongNames`): a named weapon has fewer copies in the unit
+ *   or in a model type the click was not on, and a chosen weapon with fewer copies in either is
+ *   named, unless the click asked for it.
  */
 
 import type { ModelGroup, Unit } from '@/types/army';
@@ -278,15 +279,47 @@ const standardAnywhere = (unit: Unit): Set<string> => {
 };
 
 /**
- * What is wrong with the names a click told: a named weapon the unit has no fewer of, or a chosen
- * weapon (a stored pick that went, or a weapon standard in no type) it has fewer of and does not
- * name. `asked` is what the click itself takes; `own` the copies a leaving model's starting gear
- * accounts for.
+ * The item keys each model type but `typeId` has chosen copies fewer of after the click: an
+ * option or label item that is not standard there, or whose stored picks went with the copies.
+ */
+const lostElsewhere = (before: Unit, after: Unit, typeId: string): Set<string> => {
+  const found = new Set<string>();
+  getModelTypes(before).forEach((type) => {
+    if (type.id === typeId) return;
+    const base = getBaseMember(before, type);
+    const carried = (unit: Unit, item: ItemModel): number =>
+      countItem(item, unit.composition!, effectiveWargear(unit, unit.composition!, unit.wargear));
+    const stored = (unit: Unit, item: ItemModel): number =>
+      item.options.reduce(
+        (sum, { member, option }) =>
+          sum +
+          ((unit.composition![member.id] ?? 0) > 0
+            ? (unit.wargear?.[member.id]?.[option.id] ?? 0)
+            : 0),
+        0
+      );
+    buildItems(before, type).forEach((item) => {
+      if (item.itemClass !== 'option' && item.itemClass !== 'label') return;
+      if (carried(after, item) >= carried(before, item)) return;
+      if (!isStandard(item, base) || stored(after, item) < stored(before, item)) {
+        found.add(item.key);
+      }
+    });
+  });
+  return found;
+};
+
+/**
+ * What is wrong with the names a click on type `typeId` told: a named weapon neither the unit nor
+ * another type has fewer of, or a chosen weapon (a stored pick that went, or a weapon standard in
+ * no type) the unit has fewer of, or another type lost, and does not name. `asked` is what the
+ * click itself takes; `own` the copies a leaving model's starting gear accounts for.
  */
 export const wrongNames = (
   before: Unit,
   after: Unit,
   names: string[],
+  typeId: string,
   asked: ReadonlySet<string>,
   own: ReadonlySet<string>
 ): string[] => {
@@ -294,9 +327,13 @@ export const wrongNames = (
   const now = unitCopies(after);
   const fell = (key: string): number => (was.get(key) ?? 0) - (now.get(key) ?? 0);
   const told = new Set(names.map(itemKeyOf));
+  const elsewhere = lostElsewhere(before, after, typeId);
   const wrong = names
-    .filter((name) => fell(itemKeyOf(name)) <= 0)
+    .filter((name) => fell(itemKeyOf(name)) <= 0 && !elsewhere.has(itemKeyOf(name)))
     .map((name) => `"${name}" is named but no copy of it went`);
+  elsewhere.forEach((key) => {
+    if (!told.has(key)) wrong.push(`"${key}" left another type and is not named`);
+  });
   const storedWas = storedCopies(before);
   const storedNow = storedCopies(after);
   const standard = standardAnywhere(before);

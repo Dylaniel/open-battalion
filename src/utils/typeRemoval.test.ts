@@ -594,3 +594,39 @@ describe.runIf(HAS_REAL_DATA)('the two click-test squads (task 21.93)', () => {
     expect(result.withModel).toEqual(['Anointed Halberd']);
   });
 });
+
+describe.runIf(HAS_REAL_DATA)("a pick a click takes from another type's model (task 21.93)", () => {
+  const reavers = (): Unit => {
+    const sheetOf = loadRealFactionSync('drukhari').find((u) => u.name === 'Reavers')!;
+    let unit = createArmyUnit(sheetOf);
+    for (let i = 0; i < 3; i += 1) unit = applyTypeCountChange(unit, 'reaver', 1);
+    for (let i = 0; i < 2; i += 1) unit = applyTypeItemChange(unit, 'reaver', 'blaster', 'add');
+    return unit;
+  };
+  const blasters = (unit: Unit): number =>
+    getUnitTypeView(unit, 'reaver')[0].items.find((i) => i.key === 'blaster')!.count;
+
+  it("names the squad's Blaster the Champion's takes, the unit's total unchanged", () => {
+    const unit = reavers();
+    expect(blasters(unit)).toBe(2);
+    let names: string[] = [];
+    const next = applyTypeWargearChange(
+      unit,
+      'arena-champion',
+      'bike-weapon-blaster',
+      'select',
+      (a, b) => (names = [...a, ...b])
+    );
+    expect(blasters(next)).toBe(1);
+    expect(names).toEqual(['Blaster']);
+  });
+
+  it('names nothing when the click stays inside its own type', () => {
+    let names: string[] = [];
+    const unit = applyTypeItemChange(reavers(), 'reaver', 'blaster', 'remove');
+    const next = applyTypeItemChange(unit, 'reaver', 'heat lance', 'add', (x) => (names = x));
+    expect(next).not.toBe(unit);
+    expect(blasters(next)).toBe(1);
+    expect(names).toEqual([]);
+  });
+});

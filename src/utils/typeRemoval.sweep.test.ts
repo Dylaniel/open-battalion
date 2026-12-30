@@ -663,7 +663,7 @@ describe.runIf(HAS_REAL_DATA)('every click over every real unit (task 21.93)', (
       }
       if (click.gear !== true) {
         const own = click.header === -1 ? startKeys(state, click.typeId!) : new Set<string>();
-        wrongNames(state, next, names, click.asked, own).forEach((wrong) =>
+        wrongNames(state, next, names, click.typeId!, click.asked, own).forEach((wrong) =>
           wrongName.set(`${state.name}: ${wrong}`, at)
         );
       }
