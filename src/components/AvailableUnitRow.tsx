@@ -24,7 +24,7 @@ export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps)
   const price = getUnitPickerPrice(unit);
 
   return (
-    <div className="overflow-hidden rounded-control border border-of-border bg-of-inset dark:border-of-border-dark dark:bg-of-inset-dark">
+    <div className="scroll-mt-of-under-topbar overflow-hidden rounded-control border border-of-border bg-of-inset dark:border-of-border-dark dark:bg-of-inset-dark">
       <div
         className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 transition-colors hover:bg-of-border dark:hover:bg-of-border-strong-dark"
         onClick={() => setExpanded(!expanded)}
@@ -37,6 +37,7 @@ export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps)
           <ActionButton
             variant="create"
             size="sm"
+            className="scroll-mt-of-under-topbar"
             onClick={(e) => {
               e.stopPropagation();
               onAdd();

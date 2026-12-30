@@ -117,13 +117,7 @@ const without = (
   return result;
 };
 
-/**
- * After a header "-" on `typeId` of a `unit` that breaks no limit (`isRaisedOnly`): what is
- * wrong with the model that left, or `null`. Removals that only leave some other size-raised
- * minimum count when none is legal outright.
- * A member whose removals could not all be listed is named in `cut`: a `null` then proves
- * nothing about it.
- */
+/** Whether every finding is a base member short only of a size-raised minimum. */
 export const isRaisedOnly = (unit: Unit, findings: Finding[]): boolean =>
   findings.every((f) => {
     if (f.kind !== 'modelsUnder') return false;
@@ -162,6 +156,13 @@ export const unprintedMinimums = (
   ).length;
 };
 
+/**
+ * After a header "-" on `typeId` of a `unit` that breaks no limit (`isRaisedOnly`): what is
+ * wrong with the model that left, or `null`. Removals that only leave some other size-raised
+ * minimum count when none is legal outright.
+ * A member whose removals could not all be listed is named in `cut`: a `null` then proves
+ * nothing about it.
+ */
 export const betterRemoval = (unit: Unit, typeId: string, cut: Set<string>): string | null => {
   const type: ModelType = findModelType(unit, typeId)!;
   const composition = unit.composition!;

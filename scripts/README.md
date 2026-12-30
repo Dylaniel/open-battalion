@@ -29,7 +29,7 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/crucibleFixture.ts` | Test-only synthetic [Crucible] character fixture. |
 | `bsdata/wrapperNames.ts` | Wrapper group names per datasheet for `validate.ts`. Pure. |
 | `bsdata/modelEntries.ts` | Model entries, bounds & tiers (`collectModelEntries`, `collectSquadLayout`, `bindSquadTree`, `isValidSquadTotal`, `modelGroupBounds`, `computeSquadBounds`, `attachBranchGroupCaps`, `readCostModifiers`, `costAtTotal`, `compositionFor`, `buildPointTiers`). Pure. |
-| `bsdata/abilities.ts` | `collectAbilities`: a unit's own `abilities`. Pure. |
+| `bsdata/abilities.ts` | `recordAbilities`: a unit's own `abilities`. Pure. |
 | `bsdata/addedRules.ts` | Rule-name normalisation, link value overrides, added/removed/excluded rules. Pure. |
 | `bsdata/invulnerableSaves.ts` | Saves outside [Crucible], from ability texts onto statlines. Pure. |
 | `bsdata/unitNumbers.ts` | Transport capacity and Orders read from their texts, with tables by datasheet id. Pure. |

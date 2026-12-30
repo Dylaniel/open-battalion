@@ -6,7 +6,6 @@ interface AccordionCardProps {
   onToggle: () => void;
   title: string;
   subtitle?: string;
-  headerRight?: ReactNode;
   children: ReactNode;
   className?: string;
 }
@@ -17,7 +16,6 @@ export default function AccordionCard({
   onToggle,
   title,
   subtitle,
-  headerRight,
   children,
   className = '',
 }: AccordionCardProps) {
@@ -53,7 +51,6 @@ export default function AccordionCard({
             />
           </svg>
         </button>
-        {headerRight !== undefined && <div className="shrink-0">{headerRight}</div>}
       </div>
       {open && (
         <div className="border-t border-of-border p-4 dark:border-of-border-dark">{children}</div>

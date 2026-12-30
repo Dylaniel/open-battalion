@@ -15,10 +15,16 @@ export interface AllyBreach {
   message: string;
 }
 
-/** The most points of Unaligned Forces an army with this points limit may hold. */
+/**
+ * The most points of Unaligned Forces an army with this points limit may hold. A limit that is not a
+ * finite number gets the first row's cap, the smallest: the strict side. That includes Infinity,
+ * which no army can have; the last row's `Infinity` only says it has no upper bound.
+ */
 export const getUnalignedPointsCap = (armyPoints: number, rules: AllyRules): number => {
   const caps = rules.unalignedPointsCaps;
-  const row = caps.find((cap) => armyPoints <= cap.armyPointsUpTo) ?? caps[caps.length - 1];
+  const row = Number.isFinite(armyPoints)
+    ? (caps.find((cap) => armyPoints <= cap.armyPointsUpTo) ?? caps[caps.length - 1])
+    : caps[0];
   return row.points;
 };
 

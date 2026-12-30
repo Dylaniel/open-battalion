@@ -18,7 +18,7 @@ export default function ArmyTopBar({
   onBattleMode,
 }: ArmyTopBarProps) {
   return (
-    <div className="sticky top-0 z-40 bg-of-surface/95 dark:bg-of-surface-dark/95 backdrop-blur-sm border-b border-of-border dark:border-of-border-dark px-4 py-2.5 mb-3 flex justify-between items-center gap-2">
+    <div className="sticky top-0 z-40 h-of-topbar bg-of-surface/95 dark:bg-of-surface-dark/95 backdrop-blur-sm border-b border-of-border dark:border-of-border-dark px-4 py-2.5 mb-3 flex justify-between items-center gap-2">
       <ActionButton variant="secondary" size="sm" onClick={onBack}>
         Back
       </ActionButton>

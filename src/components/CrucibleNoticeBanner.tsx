@@ -19,7 +19,7 @@ export default function CrucibleNoticeBanner({ notice, onDismiss }: CrucibleNoti
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="sticky top-14 z-30 mx-4 mb-3 flex items-start justify-between gap-2 rounded-card border border-of-warning-border bg-of-warning-bg px-3 py-2 text-xs text-of-warning-ink shadow-card dark:border-of-warning-border-dark dark:bg-of-warning-bg-dark dark:text-of-warning-ink-dark dark:shadow-card-dark"
+      className="sticky top-of-topbar z-30 mx-4 mb-3 flex items-start justify-between gap-2 rounded-card border border-of-warning-border bg-of-warning-bg px-3 py-2 text-xs text-of-warning-ink shadow-card dark:border-of-warning-border-dark dark:bg-of-warning-bg-dark dark:text-of-warning-ink-dark dark:shadow-card-dark"
     >
       <span className="min-w-0 flex-1 break-words">{notice}</span>
       <button

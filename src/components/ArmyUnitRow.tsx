@@ -39,7 +39,7 @@ export default function ArmyUnitRow({
     <div
       key={unit.id}
       onClick={() => onSelect()}
-      className="relative flex cursor-pointer items-center justify-between gap-2 rounded-control border border-of-border bg-of-inset px-3 py-2.5 transition-colors hover:bg-of-border dark:border-of-border-dark dark:bg-of-inset-dark dark:hover:bg-of-border-strong-dark"
+      className="relative flex scroll-mt-of-under-topbar cursor-pointer items-center justify-between gap-2 rounded-control border border-of-border bg-of-inset px-3 py-2.5 transition-colors hover:bg-of-border dark:border-of-border-dark dark:bg-of-inset-dark dark:hover:bg-of-border-strong-dark"
     >
       <div className="min-w-0 flex-1 flex flex-col">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -89,7 +89,7 @@ export default function ArmyUnitRow({
           type="button"
           aria-label={`Actions for ${unit.name}`}
           onClick={stop(onToggleMenu)}
-          className="rounded-control p-1 text-of-muted transition-colors hover:text-of-ink dark:text-of-muted-dark dark:hover:text-of-ink-dark"
+          className="scroll-mt-of-under-topbar rounded-control p-1 text-of-muted transition-colors hover:text-of-ink dark:text-of-muted-dark dark:hover:text-of-ink-dark"
         >
           <svg
             aria-hidden="true"

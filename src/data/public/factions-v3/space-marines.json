@@ -23958,8 +23958,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "heavy-plasma-cannon",
-        "name": "➤ Heavy Plasma Cannon",
+        "id": "heavy-plasma-cannon-supercharge",
+        "name": "➤ Heavy Plasma Cannon - Supercharge",
         "type": "Assault",
         "range": 36,
         "attacks": "D3",
@@ -30827,8 +30827,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "heavy-plasma-cannon",
-        "name": "➤ Heavy Plasma Cannon",
+        "id": "heavy-plasma-cannon-supercharge",
+        "name": "➤ Heavy Plasma Cannon - Supercharge",
         "type": "Assault",
         "range": 36,
         "attacks": "D3",
@@ -52692,8 +52692,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "heavy-plasma-cannon",
-        "name": "➤ Heavy Plasma Cannon",
+        "id": "heavy-plasma-cannon-supercharge",
+        "name": "➤ Heavy Plasma Cannon - Supercharge",
         "type": "Assault",
         "range": 36,
         "attacks": "D3",
@@ -70899,8 +70899,8 @@
         "ballisticSkill": 3
       },
       {
-        "id": "heavy-plasma-cannon",
-        "name": "➤ Heavy Plasma Cannon",
+        "id": "heavy-plasma-cannon-supercharge",
+        "name": "➤ Heavy Plasma Cannon - Supercharge",
         "type": "Assault",
         "range": 36,
         "attacks": "D3",

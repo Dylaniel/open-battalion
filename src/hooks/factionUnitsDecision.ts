@@ -21,7 +21,6 @@ export interface UseFactionUnitsResult {
    */
   units: Unit[];
   loading: boolean;
-  error: Error | null;
 }
 
 /**
@@ -62,5 +61,5 @@ export const viewPickerUnits = (
   loading: boolean
 ): UseFactionUnitsResult => {
   const isCurrent: boolean = loaded?.key === rosterKey(edition, roster);
-  return { units: isCurrent ? pickerUnits : [], loading: loading || !isCurrent, error: null };
+  return { units: isCurrent ? pickerUnits : [], loading: loading || !isCurrent };
 };

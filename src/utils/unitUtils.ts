@@ -142,7 +142,8 @@ const getPotentialBounds = (group: ModelGroup): { min: number; max: number } => 
  * above `group.minQuantity` (e.g. a two-size squad's 2nd Sergeant or Hunting Wolf
  * once total models passes the smaller branch's max). Shrinking back through
  * intermediate sizes may dip below that raised minimum (down to `group.minQuantity`)
- * and warn until the squad returns to the smaller branch.
+ * and warn until the squad returns to the smaller branch, except where a base member
+ * that shares its type is between printed sizes (`isDerivedShortfall`, `typeWarnings.ts`).
  */
 export const hasSizeRaisedMin = (group: ModelGroup): boolean =>
   (group.limitModifiers ?? []).some(

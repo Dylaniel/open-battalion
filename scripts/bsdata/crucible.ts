@@ -185,7 +185,7 @@ const judgeOf = (
   gods: Pick[],
   refsOf: (pick: Pick) => OptionRef[]
 ): Judge => {
-  const { index, row, run, context } = input;
+  const { index, row, context } = input;
   const ownIds = new Set(sheet.nodes.map((node) => attr(node, 'id') ?? ''));
   const stateful = (pick: Pick): boolean => pick.slot === 'god' || pick.slot === 'specialisms';
   const givers = sheet.picks.filter(

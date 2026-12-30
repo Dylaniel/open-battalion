@@ -32,7 +32,7 @@ import {
   unusedRemovedRules,
   unusedRuleValueOverrides,
 } from './addedRules';
-import { abilityContextFor, collectAbilities, keptCandidates, recordAbilities, surveyAbilities } from './abilities';
+import { abilityContextFor, keptCandidates, recordAbilities, surveyAbilities } from './abilities';
 import type { Candidate } from './abilities';
 import { newDiagnostics } from './common';
 import type { SourceIndex, XmlNode } from './common';
@@ -217,7 +217,7 @@ describe('applyRuleNameModifiers', () => {
       ruleValueOverrides: overrides,
     };
     const diagnostics = newDiagnostics();
-    const out = collectAbilities(idx, sheet, ctx, diagnostics, 'A / Synthetic Squad');
+    const out = recordAbilities(idx, sheet, ctx, diagnostics, 'A / Synthetic Squad').abilities;
     expect(out).toEqual([]);
     expect(Array.from(diagnostics.ruleValueOverridesMet)).toEqual([]);
     expect(unusedRuleValueOverrides(diagnostics.ruleValueOverridesMet, overrides)).toEqual(['l-hidden', 'l-expl']);
@@ -344,8 +344,8 @@ describe('added and removed rule helpers', () => {
     const res = recordAbilities(idx, sheet, ctx, diagnostics, 'A / Test Walker');
     expect(res.abilities).toEqual([{ name: 'Explode Pulse D3', description: 'Generic pulse text.' }]);
     expect(diagnostics.abilitiesLeftOut.size).toBe(0);
-    // Also ensure collectAbilities returns the valued display name.
-    expect(collectAbilities(idx, sheet, ctx, newDiagnostics(), 'A / Test Walker')[0].name).toBe('Explode Pulse D3');
+    // Also ensure recordAbilities returns the valued display name.
+    expect(recordAbilities(idx, sheet, ctx, newDiagnostics(), 'A / Test Walker').abilities[0].name).toBe('Explode Pulse D3');
   });
 
   it('excludes rules matching a synthetic REMOVED_RULES row and records diagnostics', () => {

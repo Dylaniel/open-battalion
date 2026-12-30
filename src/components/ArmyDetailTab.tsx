@@ -29,6 +29,8 @@ interface ArmyDetailTabProps {
   army: Army;
   /** Changes only when a refused save reverted the stored list, clearing local notices. */
   revertToken: number;
+  /** Changes only when another tab replaced the stored list. */
+  replaceToken: number;
   onBack: () => void;
   // Functional updater rather than a plain Army: the caller (OpenForgeTab)
   // resolves this against the latest committed armies state, not a
@@ -48,6 +50,7 @@ interface ArmyDetailTabProps {
 export default function ArmyDetailTab({
   army,
   revertToken,
+  replaceToken,
   onBack,
   onArmyUpdate,
   isEditing,
@@ -173,6 +176,9 @@ export default function ArmyDetailTab({
 
   const handleEditArmy = (updatedData: Partial<Army>) => {
     onArmyUpdate((prevArmy) => applyArmyEdit(prevArmy, updatedData));
+    // Both speak of the army as it was: the edit may change the points limit or detachment behind them.
+    setCeilingError(null);
+    setNotice(null);
     onEditEnd();
   };
 
@@ -186,19 +192,18 @@ export default function ArmyDetailTab({
 
   if (selectedUnit) {
     return (
-      <>
-        <CeilingAlert message={ceilingError} />
-        <UnitDetailTab
-          unit={selectedUnit}
-          army={army}
-          otherArmyItemCounts={otherArmyItemCounts}
-          onBack={() => {
-            setCeilingError(null);
-            setSelectedUnitId(null);
-          }}
-          onUpdate={handleUnitUpdate}
-        />
-      </>
+      <UnitDetailTab
+        unit={selectedUnit}
+        army={army}
+        otherArmyItemCounts={otherArmyItemCounts}
+        listVersion={`${revertToken}:${replaceToken}`}
+        refusal={<CeilingAlert message={ceilingError} />}
+        onBack={() => {
+          setCeilingError(null);
+          setSelectedUnitId(null);
+        }}
+        onUpdate={handleUnitUpdate}
+      />
     );
   }
 
