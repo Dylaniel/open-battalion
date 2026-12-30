@@ -1,5 +1,198 @@
 [
   {
+    "id": "aegis-defence-line-with-weapon-emplacement-legends",
+    "name": "Aegis Defence Line with Weapon Emplacement [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 145,
+    "stats": {
+      "movement": 0,
+      "toughness": 12,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "quad-gun",
+        "name": "Quad-gun",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-FLY 3+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "icarus-lascannon",
+        "name": "Icarus Lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Unaligned Forces",
+      "Fortification",
+      "Reinforced Cover",
+      "Defence Line"
+    ],
+    "modelGroups": {
+      "aegis-defence-line-with-weapon-emplacement-legends": {
+        "id": "aegis-defence-line-with-weapon-emplacement-legends",
+        "name": "Aegis Defence Line with Weapon Emplacement [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "quad-gun-quad-gun",
+            "description": "Quad-gun: Quad-gun",
+            "exclusiveWith": [
+              "quad-gun-icarus-lascannon"
+            ],
+            "name": "Quad-gun",
+            "groupId": "quad-gun"
+          },
+          {
+            "id": "quad-gun-icarus-lascannon",
+            "description": "Quad-gun: Icarus lascannon",
+            "exclusiveWith": [
+              "quad-gun-quad-gun"
+            ],
+            "name": "Icarus lascannon",
+            "groupId": "quad-gun"
+          }
+        ],
+        "equippedWargear": [
+          "quad-gun"
+        ],
+        "wargearGroups": [
+          {
+            "id": "quad-gun",
+            "name": "Quad-gun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "quad-gun-quad-gun"
+            ],
+            "replaces": [
+              "quad-gun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "quad-gun": "Quad-gun"
+        },
+        "typeId": "aegis-defence-line",
+        "typeName": "Aegis Defence Line"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aegis-defence-line-with-weapon-emplacement-legends": 1
+        },
+        "points": 145
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "ambull-legends",
+    "name": "Ambull [Legends]",
+    "faction": "T'au Empire",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 6,
+      "toughness": 8,
+      "save": "3+",
+      "wounds": 8,
+      "leadership": "8+",
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "enormous-claws",
+        "name": "Enormous claws",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Frenzy",
+      "Borewyrm Infestation",
+      "Unaligned Forces",
+      "Deep Strike",
+      "Feel No Pain 5+"
+    ],
+    "modelGroups": {
+      "ambull-legends": {
+        "id": "ambull-legends",
+        "name": "Ambull [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 8,
+          "save": "3+",
+          "wounds": 8,
+          "leadership": "8+",
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "enormous-claws"
+        ],
+        "wargearNames": {
+          "enormous-claws": "Enormous claws"
+        },
+        "typeId": "ambull-legends",
+        "typeName": "Ambull [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ambull-legends": 1
+        },
+        "points": 85
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
     "id": "aunshi-legends",
     "name": "Aun'shi [Legends]",
     "faction": "T'au Empire",
@@ -291,7 +484,7 @@
       "Invulnerable Save (5+)",
       "Damaged: 1-6 Wounds Remaining",
       "Titan Hunter",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -537,7 +730,7 @@
       "Agile Dogfighter",
       "Invulnerable Save (5+)",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -672,6 +865,160 @@
         "points": 220
       }
     ]
+  },
+  {
+    "id": "bastion-legends",
+    "name": "Bastion [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 275,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 18,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "icarus-lascannon",
+        "name": "Icarus Lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "quad-gun",
+        "name": "Quad-gun",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-FLY 3+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Roof Access",
+      "Fortification",
+      "Damaged: 1-6 Wounds Remaining",
+      {
+        "name": "Comms Antenna",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Deadly Demise D6",
+      "Firing Deck 10"
+    ],
+    "modelGroups": {
+      "bastion-legends": {
+        "id": "bastion-legends",
+        "name": "Bastion [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 18,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "weapons-array-comms-antenna",
+            "description": "Weapons Array: Comms antenna",
+            "exclusiveWith": [
+              "weapons-array-icarus-lascannon",
+              "weapons-array-quad-gun"
+            ],
+            "name": "Comms antenna",
+            "groupId": "weapons-array"
+          },
+          {
+            "id": "weapons-array-icarus-lascannon",
+            "description": "Weapons Array: Icarus lascannon",
+            "exclusiveWith": [
+              "weapons-array-comms-antenna",
+              "weapons-array-quad-gun"
+            ],
+            "name": "Icarus lascannon",
+            "groupId": "weapons-array"
+          },
+          {
+            "id": "weapons-array-quad-gun",
+            "description": "Weapons Array: Quad-gun",
+            "exclusiveWith": [
+              "weapons-array-comms-antenna",
+              "weapons-array-icarus-lascannon"
+            ],
+            "name": "Quad-gun",
+            "groupId": "weapons-array"
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "weapons-array",
+            "name": "Weapons Array",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolter": "Heavy bolter"
+        },
+        "equippedCounts": {
+          "heavy-bolter": 4
+        },
+        "typeId": "bastion-legends",
+        "typeName": "Bastion [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "bastion-legends": 1
+        },
+        "points": 275
+      }
+    ],
+    "allyGroup": "unaligned"
   },
   {
     "id": "battlesuit-veteran-crucible",
@@ -6293,7 +6640,6 @@
     ],
     "abilities": [
       "Turbo-jets",
-      "Crisis Bodyguard",
       "Battlesuit Support System",
       "Shield Generator",
       "Weapon Support System",
@@ -7585,7 +7931,7 @@
       "Jammer Array",
       "Leader",
       "Infiltrators",
-      "Scouts",
+      "Scouts 7\"",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -7711,7 +8057,7 @@
     ],
     "abilities": [
       "Rapid Deployment",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -8475,6 +8821,353 @@
     ]
   },
   {
+    "id": "firestorm-redoubt-legends",
+    "name": "Firestorm Redoubt [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 260,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 18,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "icarus-lascannon",
+        "name": "Icarus Lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "quad-gun",
+        "name": "Quad-gun",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-FLY 3+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "battle-cannon",
+        "name": "Battle cannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "punisher-gatling-cannon",
+        "name": "Punisher gatling cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 20,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "quad-lascannon",
+        "name": "Quad lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Twin-linked",
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Unaligned Forces",
+      "Damaged: 1-6 Wounds Remaining",
+      "Roof Access",
+      "Reinforced Cover",
+      "Fortification",
+      {
+        "name": "Comms Antenna",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Firing Deck 10",
+      "Deadly Demise D6"
+    ],
+    "modelGroups": {
+      "firestorm-redoubt-legends": {
+        "id": "firestorm-redoubt-legends",
+        "name": "Firestorm Redoubt [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 18,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "weapons-array-comms-antenna",
+            "description": "Weapons Array: Comms antenna",
+            "exclusiveWith": [
+              "weapons-array-icarus-lascannon",
+              "weapons-array-quad-gun"
+            ],
+            "name": "Comms antenna",
+            "groupId": "weapons-array"
+          },
+          {
+            "id": "weapons-array-icarus-lascannon",
+            "description": "Weapons Array: Icarus lascannon",
+            "exclusiveWith": [
+              "weapons-array-comms-antenna",
+              "weapons-array-quad-gun"
+            ],
+            "name": "Icarus lascannon",
+            "groupId": "weapons-array"
+          },
+          {
+            "id": "weapons-array-quad-gun",
+            "description": "Weapons Array: Quad-gun",
+            "exclusiveWith": [
+              "weapons-array-comms-antenna",
+              "weapons-array-icarus-lascannon"
+            ],
+            "name": "Quad-gun",
+            "groupId": "weapons-array"
+          },
+          {
+            "id": "turrets-battle-cannon",
+            "description": "Turrets: Battle cannon",
+            "exclusiveWith": [],
+            "name": "Battle cannon",
+            "groupId": "turrets"
+          },
+          {
+            "id": "turrets-punisher-gatling-cannon",
+            "description": "Turrets: Punisher gatling cannon",
+            "exclusiveWith": [],
+            "name": "Punisher gatling cannon",
+            "groupId": "turrets"
+          },
+          {
+            "id": "turrets-quad-lascannon",
+            "description": "Turrets: Quad lascannon",
+            "exclusiveWith": [],
+            "name": "Quad lascannon",
+            "groupId": "turrets"
+          }
+        ],
+        "equippedWargear": [
+          "quad-lascannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "weapons-array",
+            "name": "Weapons Array",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "turrets",
+            "name": "Turrets",
+            "min": 2,
+            "max": 2,
+            "defaultOptionIds": [
+              "turrets-quad-lascannon"
+            ],
+            "replaces": [
+              "quad-lascannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "quad-lascannon": "Quad lascannon"
+        },
+        "typeId": "firestorm-redoubt-legends",
+        "typeName": "Firestorm Redoubt [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "firestorm-redoubt-legends": 1
+        },
+        "points": 260
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "fortress-of-redemption-legends",
+    "name": "Fortress of Redemption [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 480,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 30,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "redemptor-lascannons",
+        "name": "Redemptor lascannons",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 2,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "redemptor-missile-silo-superfrag",
+        "name": "➤ Redemptor missile silo - superfrag",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "2D6+2",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "redemptor-missile-silo-superkrak",
+        "name": "➤ Redemptor missile silo - superkrak",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Vantage Point",
+      "Unaligned Forces",
+      "Damaged: 1-10 Wounds Remaining",
+      "Fortification",
+      "Reinforced Cover",
+      "Roof Access",
+      "Deadly Demise 2D6",
+      "Firing Deck 20"
+    ],
+    "modelGroups": {
+      "fortress-of-redemption-legends": {
+        "id": "fortress-of-redemption-legends",
+        "name": "Fortress of Redemption [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 30,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "heavy-bolters-heavy-bolter",
+            "description": "Heavy Bolters: Heavy bolter",
+            "exclusiveWith": [],
+            "name": "Heavy bolter",
+            "groupId": "heavy-bolters"
+          }
+        ],
+        "equippedWargear": [
+          "redemptor-lascannons",
+          "redemptor-missile-silo"
+        ],
+        "wargearGroups": [
+          {
+            "id": "heavy-bolters",
+            "name": "Heavy Bolters",
+            "min": 0,
+            "max": 4,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "redemptor-lascannons": "Redemptor lascannons",
+          "redemptor-missile-silo": "Redemptor missile silo"
+        },
+        "typeId": "fortress-of-redemption-legends",
+        "typeName": "Fortress of Redemption [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "fortress-of-redemption-legends": 1
+        },
+        "points": 480
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
     "id": "ghostkeel-battlesuit",
     "name": "Ghostkeel Battlesuit",
     "faction": "T'au Empire",
@@ -8591,7 +9284,7 @@
       "Stealth Drones",
       "Damaged: 1-4 Wounds Remaining",
       "Battlesuit Support System",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "Infiltrators",
       "Lone Operative",
       "Stealth",
@@ -8813,7 +9506,7 @@
     "abilities": [
       "Loping Stride",
       "Baggage Harness (Aura)",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "great-knarloc-legends": {
@@ -8889,6 +9582,108 @@
         "points": 100
       }
     ]
+  },
+  {
+    "id": "guardian-drone-legends",
+    "name": "Guardian Drone [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 45,
+    "stats": {
+      "movement": 5,
+      "toughness": 7,
+      "save": "3+",
+      "wounds": 7,
+      "leadership": "6+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "destroyer-pulse",
+        "name": "Destroyer pulse",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "guardian-salvo-launchers",
+        "name": "Guardian salvo launchers",
+        "type": "Assault",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "manipulator-limbs",
+        "name": "Manipulator limbs",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Drone Commander (Aura)",
+      "Unaligned Forces",
+      "Feel No Pain 5+"
+    ],
+    "modelGroups": {
+      "guardian-drone-legends": {
+        "id": "guardian-drone-legends",
+        "name": "Guardian Drone [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": "3+",
+          "wounds": 7,
+          "leadership": "6+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "destroyer-pulse",
+          "guardian-salvo-launchers",
+          "manipulator-limbs"
+        ],
+        "wargearNames": {
+          "destroyer-pulse": "Destroyer pulse",
+          "guardian-salvo-launchers": "Guardian salvo launchers",
+          "manipulator-limbs": "Manipulator limbs"
+        },
+        "typeId": "guardian-drone-legends",
+        "typeName": "Guardian Drone [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "guardian-drone-legends": 1
+        },
+        "points": 45
+      }
+    ],
+    "allyGroup": "unaligned"
   },
   {
     "id": "hammerhead-gunship",
@@ -9021,7 +9816,7 @@
       "Armour Hunter",
       "Damaged: 1-5 Wounds Remaining",
       "Targeting Array",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -9213,7 +10008,8 @@
         "phase": [
           "Shooting"
         ]
-      }
+      },
+      "Markerlight"
     ],
     "modelGroups": {
       "heavy-gun-drone-w-burst-cannon-and-markerlight": {
@@ -9233,11 +10029,13 @@
         "availableOptions": [],
         "equippedWargear": [
           "burst-cannon",
-          "close-combat-weapon"
+          "close-combat-weapon",
+          "markerlight"
         ],
         "wargearNames": {
           "burst-cannon": "Burst cannon",
-          "close-combat-weapon": "Close combat weapon"
+          "close-combat-weapon": "Close combat weapon",
+          "markerlight": "Markerlight"
         },
         "typeId": "heavy-gun-drone",
         "typeName": "Heavy Gun Drone"
@@ -10737,7 +11535,7 @@
     "abilities": [
       "Thunderous Pounce",
       "Stealth",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "knarloc-rider": {
@@ -10862,7 +11660,7 @@
     "abilities": [
       "Fieldcraft",
       "Bodyguard",
-      "Scouts",
+      "Scouts 7\"",
       "Stealth"
     ],
     "modelGroups": {
@@ -11582,7 +12380,7 @@
       "Rites of Feasting",
       "Ritual Butchery",
       "Infiltrators",
-      "Scouts",
+      "Scouts 7\"",
       "Stealth"
     ],
     "modelGroups": {
@@ -11654,7 +12452,7 @@
     "abilities": [
       "Loping Pounce",
       "Hunting Hounds",
-      "Scouts",
+      "Scouts 7\"",
       "Stealth"
     ],
     "modelGroups": {
@@ -11911,7 +12709,7 @@
       "Advanced Scouting",
       "Stealth",
       "Lone Operative",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "kroot-lone-spear": {
@@ -12154,7 +12952,7 @@
       "Trail Finding",
       "Leader",
       "Infiltrators",
-      "Scouts",
+      "Scouts 7\"",
       "Stealth"
     ],
     "modelGroups": {
@@ -12393,7 +13191,7 @@
       "Leader",
       "War Leader",
       "Infiltrators",
-      "Scouts",
+      "Scouts 7\"",
       "Stealth"
     ],
     "modelGroups": {
@@ -12531,7 +13329,7 @@
     ],
     "abilities": [
       "Kroot Linebreakers",
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "krootox-rampagers": {
@@ -12657,7 +13455,7 @@
           "Shooting"
         ]
       },
-      "Scouts"
+      "Scouts 7\""
     ],
     "modelGroups": {
       "krootox-rider-w-repeater-cannon": {
@@ -12874,7 +13672,7 @@
       "Damaged: 1-5 Wounds Remaining",
       "Targeting Array",
       "XV02 Pilot Battlesuit",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -13006,6 +13804,117 @@
     ]
   },
   {
+    "id": "macro-cannon-aquila-strongpoint-legends",
+    "name": "Macro-cannon Aquila Strongpoint [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 550,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 30,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "aquila-macro-cannon",
+        "name": "Aquila macro-cannon",
+        "type": "Assault",
+        "range": 72,
+        "attacks": "D6+6",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": 4,
+        "abilities": [],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tremor Quake",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Fortification",
+      "Damaged: 1-10 Wounds Remaining",
+      "Roof Access",
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
+    ],
+    "modelGroups": {
+      "macro-cannon-aquila-strongpoint-legends": {
+        "id": "macro-cannon-aquila-strongpoint-legends",
+        "name": "Macro-cannon Aquila Strongpoint [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 30,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "heavy-bolters-heavy-bolter",
+            "description": "Heavy Bolters: Heavy bolter",
+            "exclusiveWith": [],
+            "name": "Heavy bolter",
+            "groupId": "heavy-bolters"
+          }
+        ],
+        "equippedWargear": [
+          "aquila-macro-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "heavy-bolters",
+            "name": "Heavy Bolters",
+            "min": 0,
+            "max": 4,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "aquila-macro-cannon": "Aquila macro-cannon"
+        },
+        "typeId": "macro-cannon-aquila-strongpoint-legends",
+        "typeName": "Macro-cannon Aquila Strongpoint [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "macro-cannon-aquila-strongpoint-legends": 1
+        },
+        "points": 550
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
     "id": "manta",
     "name": "Manta",
     "faction": "T'au Empire",
@@ -13125,7 +14034,7 @@
       "Air Caste Colossus",
       "Damaged: 1-20 Wounds Remaining",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise 3D6",
       "Hover",
       "For The Greater Good"
     ],
@@ -13242,7 +14151,7 @@
         ]
       },
       "Damaged: 1-9 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "Hover",
       "For The Greater Good"
     ],
@@ -13448,9 +14357,8 @@
       "Recon Drone",
       "Marker Drone",
       "Shield Drone",
-      "Scouts",
-      "For The Greater Good",
-      "Infiltrators"
+      "Scouts 7\"",
+      "For The Greater Good"
     ],
     "modelGroups": {
       "pathfinders-w-pulse-carbine": {
@@ -13854,13 +14762,13 @@
     ],
     "abilities": [
       {
-        "name": "Piranha",
+        "name": "Drone Harassment Tactics",
         "phase": [
           "Movement"
         ]
       },
-      "Deadly Demise",
-      "Scouts",
+      "Deadly Demise 1",
+      "Scouts 9\"",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -13965,6 +14873,567 @@
     ]
   },
   {
+    "id": "plasma-obliterator-legends",
+    "name": "Plasma Obliterator [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 225,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 18,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "plasma-obliterator-standard",
+        "name": "➤ Plasma obliterator - standard",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "plasma-obliterator-supercharge",
+        "name": "➤ Plasma obliterator - supercharge",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -4,
+        "damage": 4,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Emergency Plasma Vents",
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Damaged: 1-6 Wounds Remaining",
+      "Fortification",
+      "Deadly Demise D6",
+      "Firing Deck 10"
+    ],
+    "modelGroups": {
+      "plasma-obliterator-legends": {
+        "id": "plasma-obliterator-legends",
+        "name": "Plasma Obliterator [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 18,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "plasma-obliterator"
+        ],
+        "wargearNames": {
+          "plasma-obliterator": "Plasma obliterator"
+        },
+        "typeId": "plasma-obliterator",
+        "typeName": "Plasma Obliterator"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "plasma-obliterator-legends": 1
+        },
+        "points": 225
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "primaris-redoubt-legends",
+    "name": "Primaris Redoubt [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 220,
+    "stats": {
+      "movement": 0,
+      "toughness": 12,
+      "save": "3+",
+      "wounds": 18,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "primaris-redoubt-turbo-laser-destructor",
+        "name": "Primaris Redoubt turbo-laser destructor",
+        "type": "Assault",
+        "range": 96,
+        "attacks": "D3+1",
+        "strength": 16,
+        "armourPenetration": -3,
+        "damage": "D6+3",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "primaris-air-defence-missiles",
+        "name": "Primaris air defence missiles",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "primaris-icarus-lascannon",
+        "name": "Primaris Icarus lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "primaris-icarus-quad-lascannon",
+        "name": "Primaris Icarus quad lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-FLY 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "primaris-quad-gun",
+        "name": "Primaris quad-gun",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "primaris-castellan-launcher",
+        "name": "Primaris castellan launcher",
+        "type": "Assault",
+        "range": 72,
+        "attacks": "D6+1",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "primaris-vengeance-launcher",
+        "name": "Primaris vengeance launcher",
+        "type": "Assault",
+        "range": 72,
+        "attacks": "D3+1",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "battle-cannon",
+        "name": "Battle cannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "type": "Assault",
+        "range": 18,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-lascannon",
+        "name": "Twin lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-heavy-flamer",
+        "name": "Twin heavy flamer",
+        "type": "Assault",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Gates",
+      "Battlements",
+      "Invulnerable Save (5+)",
+      "Fortification",
+      "Damaged: 1-6 Wounds Remaining",
+      "Deadly Demise D6"
+    ],
+    "modelGroups": {
+      "primaris-redoubt-legends": {
+        "id": "primaris-redoubt-legends",
+        "name": "Primaris Redoubt [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 12,
+          "save": "3+",
+          "wounds": 18,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "seconday-weapon-battle-cannon",
+            "description": "Seconday Weapon: Battle cannon",
+            "exclusiveWith": [
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Battle cannon",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-multi-melta",
+            "description": "Seconday Weapon: Multi-melta",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Multi-melta",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-twin-lascannon",
+            "description": "Seconday Weapon: Twin lascannon",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Twin lascannon",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-twin-heavy-bolter",
+            "description": "Seconday Weapon: Twin heavy bolter",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Twin heavy bolter",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-twin-heavy-flamer",
+            "description": "Seconday Weapon: Twin heavy flamer",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Twin heavy flamer",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-primaris-air-defence-missiles",
+            "description": "Seconday Weapon: Primaris air defence missiles",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Primaris air defence missiles",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-primaris-icarus-lascannon",
+            "description": "Seconday Weapon: Primaris Icarus lascannon",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Primaris Icarus lascannon",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-primaris-icarus-quad-lascannon",
+            "description": "Seconday Weapon: Primaris Icarus quad lascannon",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Primaris Icarus quad lascannon",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-primaris-quad-gun",
+            "description": "Seconday Weapon: Primaris quad-gun",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-castellan-launcher",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Primaris quad-gun",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-primaris-castellan-launcher",
+            "description": "Seconday Weapon: Primaris castellan launcher",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-vengeance-launcher"
+            ],
+            "name": "Primaris castellan launcher",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "seconday-weapon-primaris-vengeance-launcher",
+            "description": "Seconday Weapon: Primaris vengeance launcher",
+            "exclusiveWith": [
+              "seconday-weapon-battle-cannon",
+              "seconday-weapon-multi-melta",
+              "seconday-weapon-twin-lascannon",
+              "seconday-weapon-twin-heavy-bolter",
+              "seconday-weapon-twin-heavy-flamer",
+              "seconday-weapon-primaris-air-defence-missiles",
+              "seconday-weapon-primaris-icarus-lascannon",
+              "seconday-weapon-primaris-icarus-quad-lascannon",
+              "seconday-weapon-primaris-quad-gun",
+              "seconday-weapon-primaris-castellan-launcher"
+            ],
+            "name": "Primaris vengeance launcher",
+            "groupId": "seconday-weapon"
+          },
+          {
+            "id": "heavy-bolters-heavy-bolter",
+            "description": "Heavy Bolters: Heavy bolter",
+            "exclusiveWith": [],
+            "name": "Heavy bolter",
+            "groupId": "heavy-bolters"
+          }
+        ],
+        "equippedWargear": [
+          "primaris-redoubt-turbo-laser-destructor"
+        ],
+        "wargearGroups": [
+          {
+            "id": "seconday-weapon",
+            "name": "Seconday Weapon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "heavy-bolters",
+            "name": "Heavy Bolters",
+            "min": 0,
+            "max": 4,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "primaris-redoubt-turbo-laser-destructor": "Primaris Redoubt turbo-laser destructor"
+        },
+        "typeId": "primaris-redoubt-legends",
+        "typeName": "Primaris Redoubt [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "primaris-redoubt-legends": 1
+        },
+        "points": 220
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
     "id": "rvarna-battlesuit-legends",
     "name": "R'varna Battlesuit [Legends]",
     "faction": "T'au Empire",
@@ -14025,7 +15494,7 @@
       "Damaged: 1-5 Wounds Remaining",
       "Weapon Support System",
       "Battlesuit Support System",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -14184,7 +15653,7 @@
     "abilities": [
       "Ground Strike Fighter",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -14554,7 +16023,7 @@
       "Invulnerable Save (4+)",
       "Battlesuit Support System",
       "Weapon Support System",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -15520,7 +16989,7 @@
       "Velocity Tracker",
       "Damaged: 1-5 Wounds Remaining",
       "Targeting Array",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -15606,6 +17075,153 @@
         "points": 150
       }
     ]
+  },
+  {
+    "id": "skyshield-landing-pad-legends",
+    "name": "Skyshield Landing Pad [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 125,
+    "stats": {
+      "movement": 0,
+      "toughness": 12,
+      "save": "3+",
+      "wounds": 16,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [],
+    "abilities": [
+      "Skyshield",
+      {
+        "name": "Repair Aircraft",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Invulnerable Save (5+)",
+      "Fortification",
+      "Deadly Demise D3"
+    ],
+    "modelGroups": {
+      "skyshield-landing-pad-legends": {
+        "id": "skyshield-landing-pad-legends",
+        "name": "Skyshield Landing Pad [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 12,
+          "save": "3+",
+          "wounds": 16,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [],
+        "typeId": "skyshield-landing-pad-legends",
+        "typeName": "Skyshield Landing Pad [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skyshield-landing-pad-legends": 1
+        },
+        "points": 125
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "spindle-drones-legends",
+    "name": "Spindle Drones [Legends]",
+    "faction": "T'au Empire",
+    "role": "ELITES",
+    "basePoints": 35,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "4+",
+      "wounds": 2,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "drone-pulse",
+        "name": "Drone pulse",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Unaligned Forces",
+      "Threat Level Rising",
+      "Feel No Pain 5+"
+    ],
+    "modelGroups": {
+      "spindle-drone": {
+        "id": "spindle-drone",
+        "name": "Spindle Drone",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "4+",
+          "wounds": 2,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "drone-pulse",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "drone-pulse": "Drone pulse",
+          "close-combat-weapon": "Close combat weapon"
+        },
+        "typeId": "spindle-drone",
+        "typeName": "Spindle Drone"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "spindle-drone": 4
+        },
+        "points": 35
+      }
+    ],
+    "allyGroup": "unaligned"
   },
   {
     "id": "stealth-battlesuits",
@@ -16115,7 +17731,7 @@
       "Support System",
       "Titan-killer",
       "Invulnerable Save (4+)",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -16595,7 +18211,7 @@
     "abilities": [
       "Pulse Bombs",
       "Damaged: 1-4 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -16834,7 +18450,7 @@
       "Damaged: 1-10 Wounds Remaining",
       "Super-Heavy Walker",
       "Invulnerable Save (5+)",
-      "Deadly Demise",
+      "Deadly Demise D6+3",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -17100,7 +18716,7 @@
     ],
     "abilities": [
       "High-intensity Markerlights",
-      "Deadly Demise",
+      "Deadly Demise 1",
       "For The Greater Good",
       "Infiltrators"
     ],
@@ -17149,6 +18765,99 @@
         "points": 160
       }
     ]
+  },
+  {
+    "id": "the-archivist-legends",
+    "name": "The Archivist [Legends]",
+    "faction": "T'au Empire",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": "3+",
+      "wounds": 6,
+      "leadership": "7+",
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "atomic-disassembler",
+        "name": "Atomic disassembler",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "eradicator-glove",
+        "name": "Eradicator glove",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fearsome Assault",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Disruptive Influence (Aura)",
+      "Unaligned Forces",
+      "Lone Operative"
+    ],
+    "modelGroups": {
+      "the-archivist-legends": {
+        "id": "the-archivist-legends",
+        "name": "The Archivist [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "3+",
+          "wounds": 6,
+          "leadership": "7+",
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "atomic-disassembler",
+          "eradicator-glove"
+        ],
+        "wargearNames": {
+          "atomic-disassembler": "Atomic disassembler",
+          "eradicator-glove": "Eradicator glove"
+        },
+        "typeId": "the-archivist-legends",
+        "typeName": "The Archivist [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "the-archivist-legends": 1
+        },
+        "points": 70
+      }
+    ],
+    "allyGroup": "unaligned"
   },
   {
     "id": "the-twin-lance",
@@ -17305,7 +19014,7 @@
       "Invulnerable Save (4+)",
       "MV15 Gun Drone",
       "For The Greater Good",
-      "Scouts",
+      "Scouts 8\"",
       "Deep Strike"
     ],
     "modelGroups": {
@@ -17416,8 +19125,8 @@
       "Droneport",
       "Fortification",
       "Tidewall Cover",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D3",
+      "Firing Deck 11"
     ],
     "modelGroups": {
       "tidewall-droneport": {
@@ -17489,8 +19198,8 @@
     "abilities": [
       "Fortification",
       "Tidewall Cover",
-      "Firing Deck",
-      "Deadly Demise"
+      "Firing Deck 11",
+      "Deadly Demise D3"
     ],
     "modelGroups": {
       "tidewall-gunrig": {
@@ -17554,8 +19263,8 @@
       "Invulnerable Save (5+)",
       "Tidewall Cover",
       "Tidewall Defence Platform",
-      "Deadly Demise",
-      "Firing Deck"
+      "Deadly Demise D3",
+      "Firing Deck 20"
     ],
     "modelGroups": {
       "tidewall-shieldline": {
@@ -17780,7 +19489,7 @@
       "Invulnerable Save (5+)",
       "Damaged: 1-6 Wounds Remaining",
       "Transport bay",
-      "Deadly Demise",
+      "Deadly Demise D6+2",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -18031,8 +19740,8 @@
     ],
     "abilities": [
       "Outflank",
-      "Deadly Demise",
-      "Scouts",
+      "Deadly Demise 1",
+      "Scouts 9\"",
       "For The Greater Good"
     ],
     "modelGroups": {
@@ -18130,6 +19839,152 @@
         "points": 60
       }
     ]
+  },
+  {
+    "id": "vengeance-weapon-battery-legends",
+    "name": "Vengeance Weapon Battery [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 140,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "battle-cannon",
+        "name": "Battle cannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "punisher-gatling-cannon",
+        "name": "Punisher gatling cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 20,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "quad-lascannon",
+        "name": "Quad lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Twin-linked",
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Automated Defences",
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Fortification",
+      "Deadly Demise D3"
+    ],
+    "modelGroups": {
+      "vengeance-weapon-battery-legends": {
+        "id": "vengeance-weapon-battery-legends",
+        "name": "Vengeance Weapon Battery [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "turret-battle-cannon",
+            "description": "Turret: Battle cannon",
+            "exclusiveWith": [
+              "turret-punisher-gatling-cannon",
+              "turret-quad-lascannon"
+            ],
+            "name": "Battle cannon",
+            "groupId": "turret"
+          },
+          {
+            "id": "turret-punisher-gatling-cannon",
+            "description": "Turret: Punisher gatling cannon",
+            "exclusiveWith": [
+              "turret-battle-cannon",
+              "turret-quad-lascannon"
+            ],
+            "name": "Punisher gatling cannon",
+            "groupId": "turret"
+          },
+          {
+            "id": "turret-quad-lascannon",
+            "description": "Turret: Quad lascannon",
+            "exclusiveWith": [
+              "turret-battle-cannon",
+              "turret-punisher-gatling-cannon"
+            ],
+            "name": "Quad lascannon",
+            "groupId": "turret"
+          }
+        ],
+        "equippedWargear": [
+          "battle-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "turret",
+            "name": "Turret",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "turret-battle-cannon"
+            ],
+            "replaces": [
+              "battle-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "battle-cannon": "Battle cannon"
+        },
+        "typeId": "vengeance-weapon-battery-legends",
+        "typeName": "Vengeance Weapon Battery [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "vengeance-weapon-battery-legends": 1
+        },
+        "points": 140
+      }
+    ],
+    "allyGroup": "unaligned"
   },
   {
     "id": "vespid-stingwings",
@@ -18463,6 +20318,444 @@
         "points": 130
       }
     ]
+  },
+  {
+    "id": "void-shield-generator-legends",
+    "name": "Void Shield Generator [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 155,
+    "stats": {
+      "movement": 0,
+      "toughness": 12,
+      "save": "3+",
+      "wounds": 16,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [],
+    "abilities": [
+      "Projected Void Shields (Aura)",
+      "Unaligned Forces",
+      "Fortification",
+      "Reinforced Cover",
+      "Invulnerable Save (4+)",
+      "Deadly Demise D6"
+    ],
+    "modelGroups": {
+      "void-shield-generator-legends": {
+        "id": "void-shield-generator-legends",
+        "name": "Void Shield Generator [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 12,
+          "save": "3+",
+          "wounds": 16,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [],
+        "typeId": "void-shield-generator-legends",
+        "typeName": "Void Shield Generator [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "void-shield-generator-legends": 1
+        },
+        "points": 155
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "vortex-missile-strongpoint-legends",
+    "name": "Vortex Missile Strongpoint [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 525,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 30,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "vortex-missile-battery",
+        "name": "Vortex missile battery",
+        "type": "Assault",
+        "range": 72,
+        "attacks": "D6+3",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Blast",
+          "Devastating Wounds",
+          "Hazardous",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Vortex",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Unaligned Forces",
+      "Damaged: 1-10 Wounds Remaining",
+      "Roof Access",
+      "Reinforced Cover",
+      "Fortification",
+      "Firing Deck 15",
+      "Deadly Demise 2D6"
+    ],
+    "modelGroups": {
+      "vortex-missile-strongpoint-legends": {
+        "id": "vortex-missile-strongpoint-legends",
+        "name": "Vortex Missile Strongpoint [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 30,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "heavy-bolters-heavy-bolter",
+            "description": "Heavy Bolters: Heavy bolter",
+            "exclusiveWith": [],
+            "name": "Heavy bolter",
+            "groupId": "heavy-bolters"
+          }
+        ],
+        "equippedWargear": [
+          "vortex-missile-battery"
+        ],
+        "wargearGroups": [
+          {
+            "id": "heavy-bolters",
+            "name": "Heavy Bolters",
+            "min": 0,
+            "max": 4,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "vortex-missile-battery": "Vortex missile battery"
+        },
+        "typeId": "vortex-missile-strongpoint-legends",
+        "typeName": "Vortex Missile Strongpoint [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "vortex-missile-strongpoint-legends": 1
+        },
+        "points": 525
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "wall-of-martyrs-bunker-legends",
+    "name": "Wall of Martyrs Bunker [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 180,
+    "stats": {
+      "movement": 0,
+      "toughness": 13,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "icarus-lascannon",
+        "name": "Icarus Lascannon",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-FLY 2+"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "quad-gun",
+        "name": "Quad-gun",
+        "type": "Assault",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-FLY 3+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Inviolable Bastion",
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Roof Access",
+      "Fortification",
+      {
+        "name": "Comms Antenna",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Firing Deck 6",
+      "Deadly Demise D3"
+    ],
+    "modelGroups": {
+      "wall-of-martyrs-bunker-legends": {
+        "id": "wall-of-martyrs-bunker-legends",
+        "name": "Wall of Martyrs Bunker [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 13,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "weapons-array-comms-antenna",
+            "description": "Weapons Array: Comms antenna",
+            "exclusiveWith": [
+              "weapons-array-icarus-lascannon",
+              "weapons-array-quad-gun"
+            ],
+            "name": "Comms antenna",
+            "groupId": "weapons-array"
+          },
+          {
+            "id": "weapons-array-icarus-lascannon",
+            "description": "Weapons Array: Icarus lascannon",
+            "exclusiveWith": [
+              "weapons-array-comms-antenna",
+              "weapons-array-quad-gun"
+            ],
+            "name": "Icarus lascannon",
+            "groupId": "weapons-array"
+          },
+          {
+            "id": "weapons-array-quad-gun",
+            "description": "Weapons Array: Quad-gun",
+            "exclusiveWith": [
+              "weapons-array-comms-antenna",
+              "weapons-array-icarus-lascannon"
+            ],
+            "name": "Quad-gun",
+            "groupId": "weapons-array"
+          }
+        ],
+        "equippedWargear": [],
+        "wargearGroups": [
+          {
+            "id": "weapons-array",
+            "name": "Weapons Array",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "typeId": "wall-of-martyrs-bunker-legends",
+        "typeName": "Wall of Martyrs Bunker [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wall-of-martyrs-bunker-legends": 1
+        },
+        "points": 180
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "wall-of-martyrs-defence-emplacement-legends",
+    "name": "Wall of Martyrs Defence Emplacement [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 140,
+    "stats": {
+      "movement": 0,
+      "toughness": 12,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [],
+    "abilities": [
+      "Unaligned Forces",
+      "Trench Line",
+      "Fortification",
+      "Defence Line",
+      "Reinforced Cover"
+    ],
+    "modelGroups": {
+      "wall-of-martyrs-defence-emplacement-legends": {
+        "id": "wall-of-martyrs-defence-emplacement-legends",
+        "name": "Wall of Martyrs Defence Emplacement [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [],
+        "typeId": "wall-of-martyrs-defence-emplacement-legends",
+        "typeName": "Wall of Martyrs Defence Emplacement [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wall-of-martyrs-defence-emplacement-legends": 1
+        },
+        "points": 140
+      }
+    ],
+    "allyGroup": "unaligned"
+  },
+  {
+    "id": "wall-of-martyrs-defence-line-legends",
+    "name": "Wall of Martyrs Defence Line [Legends]",
+    "faction": "T'au Empire",
+    "role": "HEAVY_SUPPORT",
+    "basePoints": 140,
+    "stats": {
+      "movement": 0,
+      "toughness": 12,
+      "save": "2+",
+      "wounds": 10,
+      "leadership": "7+",
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [],
+    "abilities": [
+      "Unaligned Forces",
+      "Reinforced Cover",
+      "Fortification",
+      "Defence Line",
+      "Trench Line"
+    ],
+    "modelGroups": {
+      "wall-of-martyrs-defence-line-legends": {
+        "id": "wall-of-martyrs-defence-line-legends",
+        "name": "Wall of Martyrs Defence Line [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [],
+        "typeId": "wall-of-martyrs-defence-line-legends",
+        "typeName": "Wall of Martyrs Defence Line [Legends]"
+      },
+      "wall-of-martyrs-defence-line-legends-2": {
+        "id": "wall-of-martyrs-defence-line-legends-2",
+        "name": "Wall of Martyrs Defence Line [Legends]",
+        "category": "follower",
+        "stats": {
+          "movement": 0,
+          "toughness": 12,
+          "save": "2+",
+          "wounds": 10,
+          "leadership": "7+",
+          "objectiveControl": 0
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [],
+        "typeId": "wall-of-martyrs-defence-line-legends",
+        "typeName": "Wall of Martyrs Defence Line [Legends]"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wall-of-martyrs-defence-line-legends": 1,
+          "wall-of-martyrs-defence-line-legends-2": 0
+        },
+        "points": 140
+      },
+      {
+        "composition": {
+          "wall-of-martyrs-defence-line-legends": 1,
+          "wall-of-martyrs-defence-line-legends-2": 1
+        },
+        "points": 280
+      }
+    ],
+    "allyGroup": "unaligned"
   },
   {
     "id": "xv9-hazard-battlesuits-legends",
@@ -18808,7 +21101,7 @@
       "Weapon Support System",
       "Battlesuit Support System",
       "Damaged: 1-5 Wounds Remaining",
-      "Deadly Demise",
+      "Deadly Demise D6",
       "For The Greater Good"
     ],
     "modelGroups": {

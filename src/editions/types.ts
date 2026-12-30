@@ -39,6 +39,20 @@ export interface ArmyRules {
   }[];
 }
 
+/** What an army may take of other forces (`Unit.allyGroup`), judged by `utils/allyLimits.ts`. */
+export interface AllyRules {
+  /**
+   * The most points of Unaligned Forces by the army's points limit: the first row that holds it,
+   * rows in ascending order.
+   */
+  readonly unalignedPointsCaps: readonly {
+    readonly armyPointsUpTo: number;
+    readonly points: number;
+  }[];
+  /** The most Titans. No Titan may be beside an Unaligned unit either. */
+  readonly titans: number;
+}
+
 /**
  * Everything that differs between Warhammer 40,000 editions. An edition with no data has empty
  * tables; it never borrows another edition's.
@@ -68,6 +82,8 @@ export interface EditionDefinition {
   readonly copyLimits: CopyLimits | null;
   /** Null while the edition's rules aren't in the app: nothing is then refused or marked. */
   readonly armyRules: ArmyRules | null;
+  /** Null while the edition's ally limits aren't in the app: nothing is then refused or warned. */
+  readonly allyRules: AllyRules | null;
   readonly calculateArmyPoints: (army: Army) => number;
   readonly getCompositionWarnings: (army: Army) => ArmyCompositionWarning[];
 }

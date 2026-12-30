@@ -20,6 +20,7 @@ export const ELEVENTH_EDITION: EditionDefinition = {
   genericUnits: [],
   copyLimits: null,
   armyRules: null,
+  allyRules: null,
   calculateArmyPoints: sumArmyUnitPoints,
   getCompositionWarnings: () => [],
 };

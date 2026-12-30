@@ -11,7 +11,7 @@ import {
 } from '../utils/armyLimits';
 import { getEdition } from '../editions/registry';
 import { applyArmyEdit } from '../utils/armyForm';
-import { getCategoryRoles, getUnitsForCategory } from '../utils/armyCategories';
+import { getUnitsForCategory, isOfferedUnder } from '../utils/armyCategories';
 import { CATEGORIES, getArmyUnits } from '../utils/armyDefinitions';
 import { useFactionUnits } from '../hooks/useFactionUnits';
 import { unitMatchesArmy } from '../utils/subFactions';
@@ -96,16 +96,12 @@ export default function ArmyDetailTab({
   };
 
   // Get available units for selection
-  const getAvailableUnits = (category: string): Unit[] => {
-    const categoryRoles = getCategoryRoles(category);
-    let filteredUnits = categoryRoles
-      ? allUnits.filter((unit: Unit) => categoryRoles.includes(unit.role))
-      : allUnits;
-    filteredUnits = filteredUnits.filter((unit: Unit) =>
-      unitMatchesArmy(unit.faction, army.faction, army.subFaction, army.edition)
+  const getAvailableUnits = (category: string): Unit[] =>
+    allUnits.filter(
+      (unit: Unit) =>
+        isOfferedUnder(unit, category) &&
+        unitMatchesArmy(unit.faction, army.faction, army.subFaction, army.edition)
     );
-    return filteredUnits;
-  };
 
   // Feedback (`error`/`notice`) reflects the rendered `army` snapshot, while `onArmyUpdate`
   // always runs `action(prevArmy)` against the latest state (so rapid same-tick double clicks

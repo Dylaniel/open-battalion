@@ -71,7 +71,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 
 ## Patterns to reuse
 
-- **Inline errors:** `role="alert"` text under the form. A change refused by the points ceiling or the [Crucible], the copies-of-a-datasheet or `armyMax` limits, units that can't be together or a Warlord rule uses `CeilingAlert`; add, Duplicate, Make Warlord and delete get the line from `utils/armyActions.ts`, a unit change from `getArmyChangeError` (`armyLimits.ts`).
+- **Inline errors:** `role="alert"` text under the form. A change refused by the points ceiling or the [Crucible], copies-of-a-datasheet, allied-unit (`allyLimits.ts`), `armyMax`, units-kept-apart or Warlord rules uses `CeilingAlert`; add, Duplicate, Make Warlord and delete get the line from `utils/armyActions.ts`, a unit change from `getArmyChangeError` (`armyLimits.ts`). The picker filters sections with `isOfferedUnder` (`armyCategories.ts`), so `allyGroup` units appear under Allied Units only.
 - **What a change did besides what was asked** (the Warlord mark moved): `ArmyNotice`, a `status` region that stays mounted and sticks below the top bar; it clears when a save reverts (`revertToken` from `OpenForgeApp`).
 - **Advisories** never block: `WarlordWarningBanner` (`role="status"`), the unit screen's warnings, and the amber badge on `ArmyUnitRow`, which lists the same `getUnitTypeWarnings`.
 - **⋮ menu** (`ArmyUnitRow`, content in `UnitMenu`): the button, the closing overlay and the menu box all call `e.stopPropagation()`, or the row opens. The open id lives in `ArmyDetailTab`, so only one menu is open. `UnitMenu` is mounted only while open, so its delete question resets on close; the question takes the menu's place, and Cancel closes the menu.

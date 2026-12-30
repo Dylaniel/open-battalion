@@ -437,9 +437,9 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
     return out;
   };
 
-  it('reads all 1,788 units', () => {
+  it('reads all 2,262 units', () => {
     expect(files).toHaveLength(34);
-    expect(units).toHaveLength(1788);
+    expect(units).toHaveLength(2262);
   });
 
   it('gives every ModelGroup a typeId and a typeName', () => {
@@ -471,18 +471,20 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
   // 21.24 split three more units (5 more types); Brôkhyr Iron-master was its unit's only merge. It
   // also added the plain Deathwatch Sergeant group, which joins the Sergeant type, and the Command
   // Squad veterans' claws loadout: one more group, the first merge of its unit.
-  it('counts 2,260 types from 3,047 groups', () => {
+  // 21.42 added 474 allied units (451 single-group, 23 Wall of Martyrs Defence Line with 2 groups
+  // merged into 1 type): +497 groups, +474 types.
+  it('counts 2,734 types from 3,544 groups', () => {
     let groups = 0;
     let types = 0;
     units.forEach(({ unit }) => {
       groups += groupsOf(unit).length;
       types += typesIn(unit).size;
     });
-    expect(groups).toBe(3047);
-    expect(types).toBe(2260);
+    expect(groups).toBe(3544);
+    expect(types).toBe(2734);
   });
 
-  it('splits units into 1,380 one-group, 165 several-group without a merge, and 243 with a merge', () => {
+  it('splits units into 1,831 one-group, 165 several-group without a merge, and 266 with a merge', () => {
     const shape = { one: 0, noMerge: 0, merge: 0 };
     units.forEach(({ unit }) => {
       const groups = groupsOf(unit);
@@ -490,7 +492,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       else if (typesIn(unit).size === groups.length) shape.noMerge += 1;
       else shape.merge += 1;
     });
-    expect(shape).toEqual({ one: 1380, noMerge: 165, merge: 243 });
+    expect(shape).toEqual({ one: 1831, noMerge: 165, merge: 266 });
   });
 
   it('counts units by number of types', () => {
@@ -499,7 +501,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       const n = typesIn(unit).size;
       byCount[n] = (byCount[n] ?? 0) + 1;
     });
-    expect(byCount).toEqual({ 1: 1440, 2: 293, 3: 25, 4: 11, 5: 9, 6: 8, 11: 2 });
+    expect(byCount).toEqual({ 1: 1914, 2: 293, 3: 25, 4: 11, 5: 9, 6: 8, 11: 2 });
   });
 
   it('makes the one-type shapes the design names: a vehicle and a character are one type each', () => {

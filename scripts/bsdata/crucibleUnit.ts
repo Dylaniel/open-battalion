@@ -7,6 +7,7 @@
 
 import type { Ability, ModelGroup, UnitStats, Weapon, WargearOption } from '../../src/types/army';
 import type { AbilitySurvey, Candidate, NamedAbility } from './abilities';
+import { normaliseRuleName } from './addedRules';
 import { attr, resolve, slug } from './common';
 import type { SourceIndex, XmlNode } from './common';
 import { markRow, rowKey } from './crucible';
@@ -301,7 +302,10 @@ export const finishCrucible = (input: FinishInput): FinishedUnit => {
     save = given;
     conditions = [];
   });
-  const abilities = others.map(({ fullName, description }) => ({ name: fullName, description }));
+  const abilities = others.map(({ fullName, description }) => ({
+    name: normaliseRuleName(fullName),
+    description,
+  }));
   const withSave = (stats: UnitStats): UnitStats => {
     if (save === undefined) return stats;
     const out: UnitStats = { ...stats, invulnerableSave: save };

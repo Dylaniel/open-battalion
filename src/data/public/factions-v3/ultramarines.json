@@ -155,7 +155,7 @@
       "Leader",
       "Invulnerable Save",
       "Oath of Moment",
-      "Feel No Pain"
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "captain-titus": {
@@ -363,7 +363,8 @@
       "Inspired Retribution",
       "Leader",
       "Invulnerable Save",
-      "Oath of Moment"
+      "Oath of Moment",
+      "Feel No Pain 5+"
     ],
     "modelGroups": {
       "chaplain-cassius-legends": {
@@ -573,7 +574,7 @@
       "Press the Attack",
       "Honour of the Chapter",
       "Leader",
-      "Feel No Pain",
+      "Feel No Pain 5+",
       "Oath of Moment"
     ],
     "modelGroups": {
@@ -1091,7 +1092,7 @@
       "Guiding Hand",
       "Leader",
       "Stealth",
-      "Scouts",
+      "Scouts 6\"",
       "Infiltrators",
       "Oath of Moment"
     ],
@@ -1483,7 +1484,7 @@
       }
     ],
     "abilities": [
-      "Unorthodox Strategist [Aura]",
+      "Unorthodox Strategist (Aura)",
       "Master of the Fleet",
       "Leader",
       "Invulnerable Save",
@@ -1834,7 +1835,8 @@
       "Strategium Command",
       "Heroes of Ultramar",
       "Storm Shield",
-      "Refractor Field"
+      "Refractor Field",
+      "Oath of Moment"
     ],
     "modelGroups": {
       "ancient-gadriel": {

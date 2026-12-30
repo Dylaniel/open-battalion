@@ -57,10 +57,18 @@ import {
   roleFor,
   unusedUpgradeDatasheets,
   unusedBorrowedDatasheets,
+  unusedAllyRows,
+  markAllyGroup,
+  ALLY_LIBRARIES,
   markInPlayOnly,
   unusedInPlayOnly,
 } from './bsdata/datasheets';
 import { unusedExcludedModels, withoutExcludedModels } from './bsdata/excludedModels';
+import {
+  unusedAddedRules,
+  unusedRemovedRules,
+  unusedRuleValueOverrides,
+} from './bsdata/addedRules';
 import {
   LEFT_OUT_CAUSES,
   abilityContextFor,
@@ -604,6 +612,7 @@ const buildUnit = (
   }
   applyHandLimits(unit, gearFix, diagnostics.gearFixes);
   markInPlayOnly(unit, datasheetId);
+  markAllyGroup(unit, source, datasheetId);
   return unit;
 };
 
@@ -1138,6 +1147,13 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const unusedAllies = unusedAllyRows(diagnostics.allyRows);
+  if (unusedAllies.length > 0) {
+    console.error('Ally library rows that add or leave out no unit (nothing written):');
+    unusedAllies.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
   const unusedGroupLinks = unusedModelGroupLinks(MODEL_GROUP_LINKS, usedModelGroupLinks);
   if (unusedGroupLinks.length > 0) {
     console.error('Model group link entries that no model entry links (nothing written):');
@@ -1243,6 +1259,34 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const badAddedRules = Array.from(diagnostics.addedRuleProblems);
+  if (badAddedRules.length > 0) {
+    console.error('Added rule rows that cannot be applied (nothing written):');
+    badAddedRules.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedAdded = unusedAddedRules(diagnostics.addedRulesMet);
+  if (unusedAdded.length > 0) {
+    console.error('Added rule rows that match nothing (nothing written):');
+    unusedAdded.forEach((row) => console.error('  - ' + row));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedRemoved = unusedRemovedRules(diagnostics.removedRulesMet);
+  if (unusedRemoved.length > 0) {
+    console.error('Removed rule rows that match nothing (nothing written):');
+    unusedRemoved.forEach((row) => console.error('  - ' + row));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedValueOverrides = unusedRuleValueOverrides(diagnostics.ruleValueOverridesMet);
+  if (unusedValueOverrides.length > 0) {
+    console.error('Rule value overrides that match nothing (nothing written):');
+    unusedValueOverrides.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
   const ajvErrors = reports.flatMap((r) => r.ajvSchemaErrors);
   if (ajvErrors.length > 0) {
     console.error('Unit schema errors (nothing written):');
@@ -1261,7 +1305,10 @@ const run = (): void => {
   fs.writeFileSync(OVERLAY_FILE, JSON.stringify(overlays, null, 2) + '\n', { encoding: 'utf8' });
 
   // A listed library is read through its faction, so it is not reported as skipped.
-  const mapped = FACTION_CATALOGUES.map((m) => m.file).concat(DATASHEET_LIBRARIES.map((l) => l.library));
+  const mapped = FACTION_CATALOGUES.map((m) => m.file).concat(
+    DATASHEET_LIBRARIES.map((l) => l.library),
+    ALLY_LIBRARIES.map((l) => l.library)
+  );
   const unmapped = Array.from(index.catalogues.keys()).filter(
     (f) => mapped.indexOf(f) === -1 && f.endsWith('.cat')
   );

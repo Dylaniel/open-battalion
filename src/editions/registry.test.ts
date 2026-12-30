@@ -126,7 +126,7 @@ describe('10th edition', () => {
   it('gives the composition warnings of getArmyCompositionWarnings', () => {
     const warnings = tenth.getCompositionWarnings(army);
     expect(warnings.length).toBeGreaterThan(0);
-    expect(warnings).toEqual(getArmyCompositionWarnings(army));
+    expect(warnings).toEqual(getArmyCompositionWarnings(army, tenth.allyRules));
   });
 });
 

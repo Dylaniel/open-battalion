@@ -63,7 +63,10 @@ const buildRealArmy = async (
   subFaction?: string
 ): Promise<Army> => {
   const sheets: Unit[] = (await load(roster, '10th')).filter(
-    (unit: Unit) => unit.id !== 'max-point-tester' && (unit.pointTiers ?? []).length > 0
+    (unit: Unit) =>
+      unit.id !== 'max-point-tester' &&
+      unit.allyGroup === undefined &&
+      (unit.pointTiers ?? []).length > 0
   );
   const pick = (roles: UnitRole[], count: number): Unit[] =>
     sheets.filter((unit: Unit) => roles.includes(unit.role)).slice(0, count);

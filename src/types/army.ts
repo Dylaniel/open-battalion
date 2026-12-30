@@ -8,6 +8,9 @@ export interface DetachmentBonus {
   phase: GamePhase[];
 }
 
+/** Which allied force a datasheet belongs to (`Unit.allyGroup`). */
+export type AllyGroup = 'titan' | 'unaligned';
+
 /** The Warhammer 40,000 edition an army is built for. */
 export type ArmyEdition = '10th' | '11th';
 
@@ -361,6 +364,12 @@ interface Unit {
    * out; a roster keeps it, so a saved army holding one still loads.
    */
   inPlayOnly?: boolean;
+  /**
+   * Datasheet only, never stored or exported: a unit of another force that this army may take, a
+   * Titan or an Unaligned unit. The picker offers it under Allied Units, it is never the Warlord
+   * and the edition's `allyRules` limit it (`utils/allyLimits.ts`).
+   */
+  allyGroup?: AllyGroup;
   /** Limits over several model groups or options together (task 21.11). */
   sharedLimits?: SharedLimit[];
 

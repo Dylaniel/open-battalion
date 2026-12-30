@@ -2,7 +2,8 @@
  * Which units must be the Warlord, can't be, or can't be in an army together. The refusals, the
  * warnings and the automatic Warlord mark all come from here, so they can't disagree. The names
  * come from the edition (`ArmyRules`), matched as `unitCopyLimits.ts` matches them; a stub counts,
- * because it keeps its name. A unit both barred and bound to be Warlord counts as barred.
+ * because it keeps its name. A unit both barred and bound to be Warlord counts as barred. An allied
+ * unit (`Unit.allyGroup`) is barred without being named.
  */
 import type { ArmyRules } from '../editions/types';
 import type { Army, Unit } from '../types/army';
@@ -38,6 +39,7 @@ const isLifted = (army: Army, unit: Unit, rules: ArmyRules): boolean => {
 };
 
 export const isBarredFromWarlord = (army: Army, unit: Unit, rules: ArmyRules): boolean =>
+  unit.allyGroup !== undefined ||
   (has(rules.neverWarlord, unit) && !isLifted(army, unit, rules)) ||
   has(entryOf(rules.neverWarlordIn, army.faction) ?? [], unit);
 

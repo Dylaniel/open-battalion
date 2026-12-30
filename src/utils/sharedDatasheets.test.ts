@@ -41,17 +41,19 @@ const storedUnitFor = (sheet: Unit, roster: string, n: number): StoredUnit => {
     sheet,
     sheet.options.slice(0, 1).map((o) => o.id)
   );
-  return { ...toStoredUnit(created), instanceId: `${sheet.id}-${n}`, roster };
+  return { ...toStoredUnit(created), instanceId: `${roster}-${sheet.id}-${n}`, roster };
 };
 
 const categoryOf = (unit: Unit): UnitCategory =>
-  unit.role === 'HQ'
-    ? 'characters'
-    : unit.role === 'TROOPS'
-      ? 'battleline'
-      : unit.role === 'DEDICATED_TRANSPORT'
-        ? 'dedicatedTransports'
-        : 'otherDatasheets';
+  unit.allyGroup !== undefined
+    ? 'alliedUnits'
+    : unit.role === 'HQ'
+      ? 'characters'
+      : unit.role === 'TROOPS'
+        ? 'battleline'
+        : unit.role === 'DEDICATED_TRANSPORT'
+          ? 'dedicatedTransports'
+          : 'otherDatasheets';
 
 /** A stored army of up to four real units per category of each roster, two copies of each. */
 const storedArmyOf = async (rosters: string[]): Promise<StoredArmy> => {

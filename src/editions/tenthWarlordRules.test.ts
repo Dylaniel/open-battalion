@@ -78,7 +78,10 @@ describe.runIf(HAS_REAL_DATA)(
   () => {
     const characters = (factions: string[]): string[] =>
       allUnits()
-        .filter((unit) => factions.includes(unit.faction) && unit.role === 'HQ')
+        .filter(
+          (unit) =>
+            factions.includes(unit.faction) && unit.role === 'HQ' && unit.allyGroup === undefined
+        )
         .map((unit) => unit.name);
 
     it('covers every faction that has a bar', () => {
