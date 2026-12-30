@@ -775,7 +775,9 @@ const trimToLoweredCaps = (
     const was = cap(before);
     const overBefore =
       was === null ? 0 : Math.max(0, groupTotal(before.wargear, modelGroupId, options) - was);
-    // Each turn takes off as many stored copies at once as keep the cap and total moving together.
+    // Each turn takes off at once the stored copies that change nothing, or as many as keep the
+    // cap and total moving together. Neither may go one copy at a time: an imported count has no
+    // bound.
     for (;;) {
       const effective = effectiveWargear(unit, composition, result);
       const now = cap(ctxOf(composition, effective));
@@ -788,30 +790,33 @@ const trimToLoweredCaps = (
         .find((o) => o.id !== kept && countAt(result, modelGroupId, o.id) > 0);
       if (last === undefined) return;
       const stored = countAt(result, modelGroupId, last.id);
-      const high = Math.min(stored, over);
-      const holds = (n: number): boolean => {
+      /** Whether taking `n` copies off leaves the cap as it is and lowers the total by `fall`. */
+      const leaves = (n: number, fall: number): boolean => {
         const next = withCount(result, modelGroupId, last.id, stored - n);
         const nextEff = effectiveWargear(unit, composition, next);
         return (
           cap(ctxOf(composition, nextEff)) === now &&
-          groupTotal(nextEff, modelGroupId, options) === total - n
+          groupTotal(nextEff, modelGroupId, options) === total - fall
         );
       };
-      let take = 1;
-      if (high > 1) {
-        if (holds(high)) {
-          take = high;
-        } else {
-          let low = 1;
-          let upper = high;
-          while (upper - low > 1) {
-            const middle = Math.floor((low + upper) / 2);
-            if (holds(middle)) low = middle;
-            else upper = middle;
-          }
-          take = low;
+      /** The most copies up to `high` that `fits` holds for, where it holds for 1. */
+      const most = (high: number, fits: (n: number) => boolean): number => {
+        if (high <= 1 || fits(high)) return high;
+        let low = 1;
+        let upper = high;
+        while (upper - low > 1) {
+          const middle = Math.floor((low + upper) / 2);
+          if (fits(middle)) low = middle;
+          else upper = middle;
         }
-      }
+        return low;
+      };
+      // Copies past what the group counts (a default pick of a group its defaults fill): each
+      // would come off alone in its own turn, the refilled total never falling.
+      const unchanged = (n: number): boolean => leaves(n, 0);
+      const take = unchanged(1)
+        ? most(stored, unchanged)
+        : most(Math.min(stored, over), (n) => leaves(n, n));
       result = withCount(result, modelGroupId, last.id, stored - take);
     }
   });
