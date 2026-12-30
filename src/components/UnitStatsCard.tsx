@@ -3,6 +3,7 @@ import { ModelGroup, PickChanges, Unit } from '../types/army';
 import { hasInvulnerableSave } from '../utils/characteristics';
 import { formatStatsCardKeywords } from '../utils/crucibleView';
 import { getStatlines } from '../utils/resolveUnit';
+import { unitNumberLabels } from '../utils/unitNumbers';
 import StatGrid from './StatGrid';
 import SurfaceCard from './SurfaceCard';
 import WeaponRows from './WeaponRows';
@@ -33,6 +34,7 @@ export default function UnitStatsCard({
     : null;
   const isCrucible = unit.crucible === true && unit.missingDatasheet !== true;
   const hasWeapons = Boolean(unit.weapons && unit.weapons.length > 0);
+  const numbers = unitNumberLabels(unit);
 
   return (
     <SurfaceCard>
@@ -60,6 +62,26 @@ export default function UnitStatsCard({
           </div>
         ) : (
           <StatGrid stats={unit.stats} showInvulnerable={showInvulnerable} changed={changedChars} />
+        )}
+
+        {/* Statlines of no model of the unit (a pilot), each with its own weapons */}
+        {unit.extraProfiles?.map((profile) => (
+          <div key={profile.name} className="mt-2 space-y-1">
+            <StatGrid
+              label={profile.name}
+              stats={profile.stats}
+              showInvulnerable={showInvulnerable}
+            />
+            {profile.weapons && <WeaponRows weapons={profile.weapons} />}
+          </div>
+        ))}
+
+        {numbers.length > 0 && (
+          <p className="mt-2 flex flex-wrap gap-x-3 text-xs font-bold text-of-muted dark:text-of-muted-dark">
+            {numbers.map((number) => (
+              <span key={number}>{number}</span>
+            ))}
+          </p>
         )}
 
         {hasStatChanges && (
