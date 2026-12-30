@@ -98,6 +98,19 @@ describe('the picker', () => {
     ]);
   });
 
+  it('names an extra statline where no other statline has a save', () => {
+    const rider = [{ name: 'Rider', stats: ranged }];
+    const ridden = unitOf([group('Walker', plain)], { extraProfiles: rider });
+    const flat = unitOf([], { modelGroups: undefined, extraProfiles: rider });
+    for (const unit of [ridden, flat]) {
+      expect(pickerSaveLines(unit)).toEqual(['INV 5+*: Rider (against ranged attacks only)']);
+    }
+    const walking = unitOf([group('Walker', saved)], {
+      extraProfiles: [{ name: 'Rider', stats: plain }],
+    });
+    expect(pickerSaveLines(walking)).toEqual([]);
+  });
+
   it('says nothing where every type has the same save, or none', () => {
     expect(pickerSaveLines(unitOf([group('Boss', saved), group('Grunt', { ...saved })]))).toEqual(
       []

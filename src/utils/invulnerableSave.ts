@@ -1,7 +1,7 @@
 /**
  * How the invulnerable save is shown: the value with print's star, the lines that say when it holds,
- * the picker's lines for models that differ, Battle Mode's cards, and the datasheet ability line the
- * number replaces. Pure: no I/O, no React.
+ * the picker's lines for models that differ or have no statline there, Battle Mode's cards, and the
+ * datasheet ability line the number replaces. Pure: no I/O, no React.
  *
  * The data holds the number on each statline and no wording (`UnitStats`), so every line here is
  * built from the fields. 11th data's `invulnerableSaveCondition` is printed as it is, with no star.
@@ -82,18 +82,29 @@ const bySave = (lines: Statline[]): { saves: SharedSave[]; differ: boolean } => 
   return { saves: Array.from(found.values()), differ: all.size > 1 };
 };
 
+/** The model types' statlines; a unit without model groups shows its own. */
+const modelStatlines = (unit: Unit): Statline[] => {
+  const types = typeStatlines(unit);
+  return types.length > 0 ? types : [{ label: unit.name, stats: unit.stats }];
+};
+
+const extraStatlines = (unit: Unit): Statline[] =>
+  (unit.extraProfiles ?? []).map(({ name, stats }) => ({ label: name, stats }));
+
+const pickerLine = ({ stats, labels }: SharedSave): string => {
+  const said = restrictions(stats);
+  const note = said.length > 0 ? ` (${said.join(', ')})` : '';
+  return `INV ${formatInvulnerableSave(stats)}: ${labels.join(', ')}${note}`;
+};
+
 /**
- * The picker draws one statline. Where the model types' saves differ, one line for each save names
- * the types that have it.
+ * The picker draws one statline and no extra one. Where the model types' saves differ, one line for
+ * each save names the types that have it; where only an extra statline has a save, it is named.
  */
 export const pickerSaveLines = (unit: Unit): string[] => {
-  const { saves, differ } = bySave(typeStatlines(unit));
-  if (!differ) return [];
-  return saves.map(({ stats, labels }) => {
-    const said = restrictions(stats);
-    const note = said.length > 0 ? ` (${said.join(', ')})` : '';
-    return `INV ${formatInvulnerableSave(stats)}: ${labels.join(', ')}${note}`;
-  });
+  const { saves, differ } = bySave(modelStatlines(unit));
+  if (saves.length === 0) return bySave(extraStatlines(unit)).saves.map(pickerLine);
+  return differ ? saves.map(pickerLine) : [];
 };
 
 /**
@@ -101,12 +112,7 @@ export const pickerSaveLines = (unit: Unit): string[] => {
  * (Battle Mode). In brackets: when it holds, and whose it is where not every statline has it.
  */
 export const invulnerableSaveRuleNames = (unit: Unit): string[] => {
-  const groups = typeStatlines(unit);
-  const lines = [
-    ...(groups.length > 0 ? groups : [{ label: unit.name, stats: unit.stats }]),
-    ...(unit.extraProfiles ?? []).map(({ name, stats }) => ({ label: name, stats })),
-  ];
-  const { saves, differ } = bySave(lines);
+  const { saves, differ } = bySave([...modelStatlines(unit), ...extraStatlines(unit)]);
   return saves.map(({ stats, labels }) => {
     const notes = [restrictions(stats).join(', '), differ ? labels.join(', ') : ''].filter(Boolean);
     const note = notes.length > 0 ? ` (${notes.join('; ')})` : '';

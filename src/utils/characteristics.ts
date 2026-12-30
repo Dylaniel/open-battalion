@@ -38,11 +38,15 @@ export function formatCharacteristic(
 
 /**
  * Whether a unit's statlines take the invulnerable save column: true when any of them has one,
- * known or unknown. A unit with model groups is judged by their statlines, else by `stats`.
+ * known or unknown. A unit with model groups is judged by their statlines, else by `stats`; an
+ * extra statline counts too.
  */
 export function hasInvulnerableSave(unit: Unit): boolean {
   const groups = Object.values(unit.modelGroups ?? {});
-  const statlines: UnitStats[] = groups.length > 0 ? groups.map((g) => g.stats) : [unit.stats];
+  const statlines: UnitStats[] = [
+    ...(groups.length > 0 ? groups.map((g) => g.stats) : [unit.stats]),
+    ...(unit.extraProfiles ?? []).map((profile) => profile.stats),
+  ];
   return statlines.some((s) => s.invulnerableSave !== undefined && s.invulnerableSave !== '-');
 }
 
