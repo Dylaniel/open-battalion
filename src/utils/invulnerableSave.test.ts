@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Army, ModelGroup, Unit, UnitStats } from '../types/army';
 import { getBattleModeRules } from './battleModeRules';
@@ -11,6 +12,7 @@ import {
 import { describePickChanges, resolveUnit } from './resolveUnit';
 import { hydrateArmies, toStoredArmy } from './storedArmyHydration';
 import { heroWith, HERO } from './testCrucibleUnit';
+import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 import { createArmyUnit } from './unitUtils';
 
 /* Invented units and numbers. */
@@ -213,5 +215,48 @@ describe('an army saved before the numbers', () => {
     ]);
     expect(toStoredArmy(armies[0])).toEqual(stored);
     expect(JSON.stringify(stored)).not.toMatch(/invulnerable/i);
+  });
+});
+
+describe.skipIf(!HAS_REAL_DATA)('the saves of the public data', () => {
+  const units = (): Unit[] =>
+    fs
+      .readdirSync(REAL_DATA_DIR)
+      .flatMap((file) => loadRealFactionSync(file.replace(/\.json$/, '')));
+  const statlines = (unit: Unit): UnitStats[] => [
+    ...Object.values(unit.modelGroups ?? {}).map((g) => g.stats),
+    ...(unit.extraProfiles ?? []).map((profile) => profile.stats),
+  ];
+  const abilityNames = (unit: Unit): string[] =>
+    unit.abilities.map((a) => (typeof a === 'string' ? a : a.name));
+
+  it('has a save on a statline of every unit with a save line', () => {
+    const lost = units().filter(
+      (unit) =>
+        abilityNames(unit).some((name) => /^invul?nerable save\b/i.test(name)) &&
+        statlines(unit).every((stats) => stats.invulnerableSave === undefined)
+    );
+    expect(lost.map((unit) => unit.faction + ' / ' + unit.name)).toEqual([]);
+  });
+
+  it('holds real rolls, whole pairs and items the unit has', () => {
+    const roll = /^[2-6]\+$/;
+    for (const unit of units()) {
+      for (const stats of [unit.stats, ...statlines(unit)]) {
+        const at = unit.faction + ' / ' + unit.name;
+        const fields = Object.keys(stats).filter((key) => key.startsWith('invulnerableSave'));
+        if (fields.length === 0) continue;
+        expect(stats.invulnerableSave, at).toMatch(roll);
+        expect(stats.invulnerableSaveBetter === undefined, at).toBe(
+          stats.invulnerableSaveBetterAgainst === undefined
+        );
+        if (stats.invulnerableSaveBetter !== undefined) {
+          expect(stats.invulnerableSaveBetter, at).toMatch(roll);
+        }
+        if (stats.invulnerableSaveSee !== undefined) {
+          expect(abilityNames(unit), at).toContain(stats.invulnerableSaveSee);
+        }
+      }
+    }
   });
 });
