@@ -302,16 +302,14 @@ export const finishCrucible = (input: FinishInput): FinishedUnit => {
     save = given;
     conditions = [];
   });
+  // The public data carries no condition, so a partial save would look like a permanent one.
+  if (conditions.length > 0) throw new Error(input.context + ': an invulnerable save with a condition');
   const abilities = others.map(({ fullName, description }) => ({
     name: normaliseRuleName(fullName),
     description,
   }));
-  const withSave = (stats: UnitStats): UnitStats => {
-    if (save === undefined) return stats;
-    const out: UnitStats = { ...stats, invulnerableSave: save };
-    if (conditions.length > 0) out.invulnerableSaveCondition = conditions[0];
-    return out;
-  };
+  const withSave = (stats: UnitStats): UnitStats =>
+    save === undefined ? stats : { ...stats, invulnerableSave: save };
 
   // --- weapons ------------------------------------------------------------
   const named = namedWeapons(input, emitted);

@@ -65,6 +65,7 @@ import {
 } from './bsdata/datasheets';
 import { unusedExcludedModels, withoutExcludedModels } from './bsdata/excludedModels';
 import { extraProfilesOf, unusedExtraProfiles } from './bsdata/extraProfiles';
+import { applyInvulnerableSaves } from './bsdata/invulnerableSaves';
 import { BOX_ABILITY_PROFILES, applyUnitNumbers, unusedNumberRows } from './bsdata/unitNumbers';
 import {
   unusedAddedRules,
@@ -638,6 +639,8 @@ const buildUnit = (
     diagnostics.extraProfileProblems
   );
   if (extras.length > 0) unit.extraProfiles = extras;
+  // Once the extra statlines exist. A [Crucible] character has its save from `finishCrucible`.
+  if (crucible === undefined) applyInvulnerableSaves(unit, diagnostics.invulnerableProblems);
   markInPlayOnly(unit, datasheetId);
   markAllyGroup(unit, source, datasheetId);
   return unit;
@@ -1262,6 +1265,13 @@ const run = (): void => {
   if (badNumbers.length > 0) {
     console.error('Transport, Orders or extra statlines that cannot be read (nothing written):');
     badNumbers.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const badSaves = Array.from(diagnostics.invulnerableProblems);
+  if (badSaves.length > 0) {
+    console.error('Invulnerable saves that cannot be read (nothing written):');
+    badSaves.forEach((problem) => console.error('  - ' + problem));
     process.exitCode = 1;
     return;
   }

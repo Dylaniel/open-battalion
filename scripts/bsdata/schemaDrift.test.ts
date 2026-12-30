@@ -335,6 +335,10 @@ const stats: Fields<UnitStats> = {
   objectiveControl: 'required',
   invulnerableSave: 'optional',
   invulnerableSaveCondition: 'optional',
+  invulnerableSaveAgainst: 'optional',
+  invulnerableSaveBetter: 'optional',
+  invulnerableSaveBetterAgainst: 'optional',
+  invulnerableSaveSee: 'optional',
 };
 const unitOption: Fields<UnitOption> = {
   id: 'required',
@@ -623,6 +627,10 @@ const statsTypes = {
   objectiveControl: sInt,
   invulnerableSave: sRef('rollValue'),
   invulnerableSaveCondition: sString,
+  invulnerableSaveAgainst: sEnum(['ranged', 'melee']),
+  invulnerableSaveBetter: sRef('rollValue'),
+  invulnerableSaveBetterAgainst: sEnum(['melee', 'psychic']),
+  invulnerableSaveSee: sString,
 } as const satisfies ValueMap<UnitStats>;
 
 const unitOptionTypes = {

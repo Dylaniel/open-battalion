@@ -126,6 +126,20 @@ describe('a save given to the whole unit', () => {
   });
 });
 
+describe('a save with a condition', () => {
+  const sometimes = text('Invulnerable Save (4+)', 'This model has a 4+ invulnerable save against ranged attacks.');
+
+  it('stops the run where it is the character\'s own', () => {
+    const sheet = sheetOf(entry('s-none', 'Plain'), profiles(sometimes));
+    expect(() => finish(sheet)).toThrow('an invulnerable save with a condition');
+  });
+
+  it('stops the run where a pick gives it', () => {
+    const ward = entry('s-ward', 'Ward', { extra: profiles(sometimes) });
+    expect(() => finish(sheetOf(ward, ''))).toThrow('an invulnerable save with a condition');
+  });
+});
+
 describe('who may be led', () => {
   const when = (id: string): string => `<conditions>${condition('atLeast', id, 'ds')}</conditions>`;
   const leader = text(

@@ -1,6 +1,7 @@
 import React from 'react';
 import { UnitStats } from '../types/army';
 import { formatCharacteristic } from '../utils/characteristics';
+import { formatInvulnerableSave, invulnerableSaveLines } from '../utils/invulnerableSave';
 import StatCell from './StatCell';
 
 interface StatGridProps {
@@ -14,7 +15,7 @@ interface StatGridProps {
 
 /**
  * Statline (M/T/SV/W/LD/OC, with INV after SV when asked), optionally labeled, with the
- * invulnerable save's condition under it.
+ * invulnerable save's conditions under it.
  */
 export default function StatGrid({
   label,
@@ -22,7 +23,6 @@ export default function StatGrid({
   showInvulnerable = false,
   changed,
 }: StatGridProps) {
-  const invulnerable = formatCharacteristic(stats.invulnerableSave, 'roll');
   const changedSet = new Set(changed);
   return (
     <div className="flex flex-col">
@@ -50,7 +50,11 @@ export default function StatGrid({
           changed={changedSet.has('save')}
         />
         {showInvulnerable && (
-          <StatCell label="INV" value={invulnerable} changed={changedSet.has('invulnerableSave')} />
+          <StatCell
+            label="INV"
+            value={formatInvulnerableSave(stats)}
+            changed={changedSet.has('invulnerableSave')}
+          />
         )}
         <StatCell
           label="W"
@@ -68,11 +72,12 @@ export default function StatGrid({
           changed={changedSet.has('objectiveControl')}
         />
       </div>
-      {showInvulnerable && invulnerable !== '—' && stats.invulnerableSaveCondition && (
-        <p className="mt-1 break-words text-xs text-of-muted dark:text-of-muted-dark">
-          INV: {stats.invulnerableSaveCondition}
-        </p>
-      )}
+      {showInvulnerable &&
+        invulnerableSaveLines(stats).map((line) => (
+          <p key={line} className="mt-1 break-words text-xs text-of-muted dark:text-of-muted-dark">
+            {line}
+          </p>
+        ))}
     </div>
   );
 }

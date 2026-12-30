@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Unit } from '../types/army';
 import { hasInvulnerableSave } from '../utils/characteristics';
+import { pickerSaveLines } from '../utils/invulnerableSave';
 import { resolveUnit } from '../utils/resolveUnit';
 import { getDisplayStats, getUnitPickerPrice } from '../utils/unitUtils';
 import ActionButton from './ActionButton';
@@ -53,6 +54,14 @@ export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps)
               Stats
             </h4>
             <StatGrid stats={displayStats} showInvulnerable={hasInvulnerableSave(drawn)} />
+            {pickerSaveLines(drawn).map((line) => (
+              <p
+                key={line}
+                className="mt-1 break-words text-xs text-of-muted dark:text-of-muted-dark"
+              >
+                {line}
+              </p>
+            ))}
           </div>
 
           {drawn.weapons && drawn.weapons.length > 0 && (

@@ -9,6 +9,7 @@
 import type { Army, ArmyEdition, Unit } from '../types/army';
 import { abilityParts } from './abilityDisplay';
 import { getChapterOverlay } from './chapterRoster';
+import { withoutSaveAbilities } from './invulnerableSave';
 import { getStoredRosterName } from './subFactions';
 import { withoutNumberedAbilities } from './unitNumbers';
 
@@ -29,14 +30,17 @@ const isSpaceMarines = (roster: string, edition: ArmyEdition): boolean =>
  * the army after it changed chapter). A datasheet with neither rule gets neither.
  *
  * In every army and edition, a Transport or Orders line whose number is shown is left out
- * (`unitNumbers.ts`).
+ * (`unitNumbers.ts`). In a 10th edition army so is the invulnerable save line, where a statline
+ * shows the number (`invulnerableSave.ts`).
  */
 export const shownAbilities = (
-  unit: Pick<Unit, 'abilities' | 'roster' | 'faction' | 'transportCapacity' | 'orders'>,
+  unit: Pick<Unit, 'abilities' | 'roster' | 'faction' | 'transportCapacity' | 'orders'> &
+    Partial<Pick<Unit, 'stats' | 'modelGroups' | 'extraProfiles'>>,
   army: Pick<Army, 'faction' | 'subFaction' | 'edition'>
 ): Unit['abilities'] => {
-  const abilities: Unit['abilities'] = withoutNumberedAbilities(unit.abilities ?? [], unit);
-  if (army.edition !== '10th') return abilities;
+  const listed: Unit['abilities'] = withoutNumberedAbilities(unit.abilities ?? [], unit);
+  if (army.edition !== '10th') return listed;
+  const abilities = withoutSaveAbilities(listed, unit);
   const unitRoster: string = unit.roster ?? unit.faction;
   if (!isSpaceMarines(unitRoster, army.edition)) return abilities;
   const armyRoster: string = getStoredRosterName(army.faction, army.subFaction, army.edition);

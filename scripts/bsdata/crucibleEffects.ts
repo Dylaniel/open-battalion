@@ -424,8 +424,14 @@ export const abilitiesOf = (context: EffectContext, pick: Pick): PickAbilities =
   let invulnerableSave: string | undefined;
 
   const give = (name: string, description: string): void => {
-    if (isInvulnerableEntry(name)) invulnerableSave = invulnerableRoll(context.context, name, description);
-    else adds.set(name, { name, description });
+    if (!isInvulnerableEntry(name)) {
+      adds.set(name, { name, description });
+      return;
+    }
+    // A pick's save replaces the statline's: one that holds only sometimes has no field here.
+    if (/invulnerable save against/i.test(description))
+      throw new Error(context.context + ': an invulnerable save with a condition');
+    invulnerableSave = invulnerableRoll(context.context, name, description);
   };
 
   // An ability is named with its value ("Deadly Demise D3"), so that is what the sheet holds.
