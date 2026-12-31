@@ -1,7 +1,26 @@
 # Parking lot
 
 > Ideas, choices the owner can change any time, faults in the app or code that no rule decides, and suspicions still to check. **A verified difference from the rules never stays here:** it goes in [`known-issues.md`](known-issues.md) (`.agents/ORCHESTRATOR.md`, "Where a finding goes"). Not loaded at session start; `tasks.md` points here.
-> Most notes were condensed into the tasks of [Batch 26](batch-26-parking-lot.md) on 2026-12-30. Their full text stays below, between the two markers "Condensed into proper tasks". **A new note goes above the first marker.** Task 17.10 checks what is still open there.
+> Most notes are condensed into the tasks below (Batch 1 PL to Batch 8 PL). Their full text stays between the two markers "Condensed into proper tasks". **A new note goes above the first marker.** Task 17.10 checks what is still open there.
+
+## Tasks condensed from the notes
+
+Made on 2026-12-30 at the owner's request from 52 notes. These batches have their own numbers, "Batch 1 PL" to "Batch 8 PL" (PL for parking lot), apart from the batches in [`tasks.md`](tasks.md). **None is started; when they run is the owner's to say.** The notes stay word for word between the two markers below, under their batch.
+
+For every task:
+- **Check each note against the current code first.** Some are weeks old. One that no longer holds is dropped, with a line that says why.
+- A note marked "not checked" or "not verified" is a suspicion: settle it against print first. A confirmed difference from the rules is fixed, never left as a choice.
+- Work on data or the parser follows "Setup for any 10th parser work" below, and ends with the print check at `NEW 0, GONE 0`.
+- When a task is done, delete it here, with its notes between the markers.
+
+- [ ] **Rules and numbers the app may miss (Batch 1 PL)** *(research, then data and army rules; review, QA; 7 notes; do this one first)*. Weapon numbers that Grav Talon, Soul Trap and Spotter change; fixed equipment that stands only among the abilities; units of another army with no limit on their points; the two army rules that aren't enforced (Ynnari Warlord, Agents of the Imperium retinue); "No Battleline units" although a Warlord makes some; Duplicate on a unit that is no longer offered; a special weapon that can't go back on at 11 to 19 models. Done when: each is checked against print, and every real difference is fixed and tested.
+- [ ] **Buttons that say why and what to do (Batch 2 PL)** *(screen and wargear reasons; review, QA; 8 notes)*. A disabled "+" or "-" names what blocks it and what to change first; hints fit the control beside them; the "Removed" line counts; a choice can be cleared again. Reasons must reach touch users too. Done when: every case in the notes shows a reason that, followed, makes the button work.
+- [ ] **Names, headings and ability texts (Batch 3 PL)** *(data export and screen; review, QA; 5 notes)*. "Choose a allegiance"; raw markup in ability texts; keyword capitals; old weapon names in headings; ability names shown twice or ending in a colon; abilities to choose from under a heading of their own. Done when: a script over all units finds none of these.
+- [ ] **Battle Mode, statlines and picker preview (Batch 4 PL)** *(screen; review, QA; 5 notes)*. Long unit names on cards; lasting rules listed under their own phase too; whose statline or save a preview shows; which item changed which number. The phase wordings no data has yet are checked again with the 11th edition data. Done when: each reads right at 320 px.
+- [ ] **Layout, pop-ups and keyboard focus (Batch 5 PL)** *(screen; review, QA; 8 notes)*. The unit menu near the bottom bar; very long names; pop-ups the keyboard can leave; where the focus goes after Cancel; rows under a sticky message; blanks around army names; edge-to-edge bars and the missing icon. The look of the two "copy the text yourself" pop-ups stays (owner). Done when: each is fixed at 320 px, by touch and by keyboard.
+- [ ] **Saved armies in rare states (Batch 6 PL)** *(storage; review, QA; 5 notes)*. A way out when the browser's storage is full; two equal backups from two tabs; a squad that loads smaller without a word; leftovers in stored picks. Done when: no state in the notes changes or blocks an army without telling the player, and no save is lost.
+- [ ] **10th edition parser cleanup (Batch 7 PL)** *(parser; review; 7 notes)*. Guards and search limits no unit reaches today, dead code, and comments and test titles that are no longer true. Done when: the parser gives the same data byte for byte. Best done with the next task that touches the parser.
+- [ ] **Test and check tools (Batch 8 PL)** *(tooling; review; 7 notes)*. Tests that time out with the default number of workers; `verify -- --data` in a linked worktree; gaps in `code-outline`, `doc-check` and `diff-units`; no build while the dev server runs; one lint cap; ally limits that read 10th edition's rules directly. Done when: each has a test that failed before.
 
 ## Choices shipped on a default
 
@@ -32,9 +51,9 @@ Printed rules looked up for 10th edition parser work are in the data repo, `docs
 
 ## CONDENSED INTO PROPER TASKS: START
 
-These 52 notes are planned work: each heading names the task in [Batch 26](batch-26-parking-lot.md) that covers its notes. They stay here word for word as the detail behind the tasks. Don't add new ones here; when a task is done, delete its section.
+These 52 notes are planned work: each heading names the task above that covers its notes. They stay here word for word as the detail behind the tasks. Don't add new ones here; when a task is done, delete its section.
 
-### 27.00 Rules and numbers the app may miss
+### Rules and numbers the app may miss (Batch 1 PL)
 
 - **"No Battleline units" although a Warlord makes some** *(from 21.91, 2026-12-28; there before, low)*: the warning looks only at the Battleline section, so an army whose Battleline is Wazdakka's Warbikers or Belisarius Cawl still gets it.
 - **Items that change their bearer's weapon numbers** *(from 21.35's design, 2026-12-30; not checked against the weapon rows yet)*: Grav Talon, Soul Trap and Spotter, on 4 units. The weapon rows may not count them.
@@ -44,7 +63,7 @@ These 52 notes are planned work: each heading names the task in [Batch 26](batch
 - **Two army rules are not enforced** *(21.94, 2026-12-28)*: the Ynnari detachment, which the app doesn't offer, makes Yvraine or The Yncarne the Warlord; and the caps on an Agents of the Imperium retinue and its characters. Also unconfirmed, for want of the detachment's print: whether the daemon Characters in World Eaters, Death Guard and Thousand Sons may be Warlord.
 - **A special weapon taken off at 11 to 19 models may not go back on** *(21.93, 2026-12-30, low; there before)*: Cadian Shock Troops, Catachan Jungle Fighters and Death Korps of Krieg. "+" is refused by the plain troopers' minimum that the data derives for 20 models; at 10 and 20, the only sizes print has, it works.
 
-### 27.10 Buttons that say why and what to do
+### Buttons that say why and what to do (Batch 2 PL)
 
 - **A saved unit with too many models of one type, two small leftovers** *(from 21.00 QA, 2026-12-25, low; only a hand-edited save can hold such a unit, as far as known)*: while the unit as a whole is not above its largest size, the type's "-" can be off although the type is over its number (Sicarian Infiltrators with two Princeps in a unit of 5; Proteus Kill Team [Legends] with seven veterans). A way out exists (add a model first, or "Remove" a weapon), but the Princeps' reason says only "At the fewest models". And when "-" brings a type with a fixed number back to it, the counter goes and the keyboard focus should fall back to the page (`WargearTypeBlock.tsx`; read in the code, not tried).
 - **A disabled "-" that doesn't say what to do** *(from 21.24 QA, 2026-12-28, minor)*: "Can't remove with the current choices" shows on the Hernkyn Yaegir specialists while the squad has revolvers (press "-" on the revolver first) and on a new Crisis Battlesuits [Legends] Shas'ui's burst cannon (add another weapon first); Crisis Fireknife's Shas'vre gives no reason at all. A "+" that is closed because another model of the squad holds a swapped weapon says only "At its limit" (Command Squad [Legends]: put the plasma pistol back before the second pair of claws). Deathwatch Veterans saved at full size without their Sergeant: his "+" says "Not available with the current choices", not that a Veteran must go first (21.11 QA). `getItemReason` in `typeReasons.ts`.
@@ -55,7 +74,7 @@ These 52 notes are planned work: each heading names the task in [Batch 26](batch
 - **The "Removed" line gives no counts** *(from 21.95's QA, 2026-12-30, cosmetic)*: when one "-" takes two copies of a weapon, one with the model and one off by a limit, the line names it twice; the button's hint says "2".
 - **A "-" that is off without saying what to do first** *(from 21.93, 2026-12-29, low)*: with 8 Atalan Jackals and 2 Wolfquads the Jackals' "-" is rightly off, but the reason ("Can't remove more with the current choices") doesn't say that a Wolfquad has to go first.
 
-### 27.20 Names, headings and ability texts
+### Names, headings and ability texts (Batch 3 PL)
 
 - **Small text faults** *(from 18.00 QA; there before)*: "Choose a allegiance" (`chooseLabel` in `typeWarnings.ts` and `wargearSelection.ts` always writes "a"); raw markup such as `^^**Legiones Daemonica^^**` in ability text, in all 34 files. And the same weapon keyword with different capitals (Anti-*, Sustained Hits, Devastating Wounds, Rapid Fire, Ignores Cover; 21.80 made Twin-linked uniform); the print export mixes capitals too, so no source decides.
 - **Abilities to choose from aren't marked as a choice** *(from 19.10 QA, 2026-12-22)*: Magnus, Angron, Abaddon and six others say "select one of the abilities in the ... section", but the three stand in the list like any other. Needs a group name on the ability in the data, and a heading on the unit page and in Battle Mode.
@@ -63,7 +82,7 @@ These 52 notes are planned work: each heading names the task in [Batch 26](batch
 - **`[Crucible]` ability options show their name twice** *(from the Batch 23 live browser QA, 2026-12-27, minor; new with the prose-free data)*: the option's label is the ability's name, and `OptionDetail` in `CrucibleChoiceSections.tsx` prints the same name under it, now without a text. 490 of the 501 ability options, on all 90 characters; the other 11 repeat it with "(Aura)" added. Leaving out a line that equals the label and has no text would do it.
 - **Three ability names end in a colon** *(from the same QA, 2026-12-27, minor; the source writes them so)*: "Cegorach’s Favour:" (Troupe Master, in Aeldari and Drukhari) and "Pelt of the Doppelgangrel:" (Lukas the Trickster [Legends]). Trim it in the public export (`scripts/bsdata/publicExport.ts`) or in `abilityParts`; the other 1,775 units have none.
 
-### 27.30 Battle Mode, statlines and picker preview
+### Battle Mode, statlines and picker preview (Batch 4 PL)
 
 - **Battle Mode cuts off long unit names** *(from 18.00 QA, 2026-12-22; there before)*: names of about 40 characters run past the card edge and squeeze the rule's title (`shrink-0`, `BattleModeRuleCard.tsx:26`; "Herald of Slaanesh on Steed of Slaanesh [Legends]").
 - **Battle Mode: list a lasting rule under its phase too** *(from 11.12, 2026-12-22)*: a rule used in one phase whose effect lasts longer ("after shooting, move, then no charge") gets no phase, so it isn't listed under Shooting. Showing it under its own phase and still in the no-phase group in the others would help without hiding anything.
@@ -71,7 +90,7 @@ These 52 notes are planned work: each heading names the task in [Batch 26](batch
 - **Two small display points from 21.34's browser QA** *(2026-12-30, minor)*: a Kill Team without Terminators still says in the picker and Battle Mode which save its Terminators have; and the picker's preview shows the leader's statline without saying whose it is (the Howling Banshees' row shows the Exarch's Wounds).
 - **Four small display points on items that change numbers** *(from the browser QA of 21.98 and 21.35, 2026-12-30, minor)*: "* Changed by ..." stands once under all statlines and doesn't say which number each item changed; "each" in "W +1 each: Shield Drone ×2" means each drone but can read as each model; an INV column that comes from an item doesn't name it; the Rampart Crest of Kâhl and Ûthar has no line, because their own save is better, although it helps the unit they lead (the ability is listed).
 
-### 27.40 Layout, pop-ups and keyboard focus
+### Layout, pop-ups and keyboard focus (Batch 5 PL)
 
 - **Army screen, two small layout faults** *(from 22.20 QA, 2026-12-23; there before)*: the ⋮ menu of a unit just above the bottom bar opens partly out of sight, and scrolls only with the pointer on the menu (moving the list by itself when the menu opens is risky: a second tap could land on "Delete"); a unit name that is one very long word makes the screen scroll sideways (`ArmyUnitRow.tsx`; no real unit has one).
 - **Two older pop-ups are not a native `<dialog>`** *(2026-12-23, low)*: the two "copy the text yourself" pop-ups (`ExportArmyControl`, `ExportAllArmiesControl`), so the keyboard can reach what is behind them. The owner looked at them and finds them fine as they look (22.30).
@@ -82,7 +101,7 @@ These 52 notes are planned work: each heading names the task in [Batch 26](batch
 - **Long names in an import message aren't shortened** *(from 21.95's QA, 2026-12-30, low; there before)*: a name or option id of 150 characters or more is printed whole in the lost-choices sentence. Only a hand-edited file has one.
 - **Three minor `[Crucible]` screen polish notes** *(from 20.30 browser QA, 2026-12-24, minor)*: on `Ghost Warrior [Crucible]` with two `Bright Lance` picks, `Starcannon` is hidden at cap 0 per `20.00` design rather than shown disabled as `20.00-crucible-worked-examples.md` worded it; on `Battlesuit Veteran [Crucible]`, picking `Semi-automatic grenade launcher` alone before `Pulse carbine` shows generic `"Choose: Ranged weapons."` at `1 of 2 chosen`; opening a unit from `ArmyDetailTab` retains `<main>.scrollTop` (pre-existing).
 
-### 27.50 Saved armies in rare states
+### Saved armies in rare states (Batch 6 PL)
 
 - **Full browser storage leaves no way out inside the app** *(from 21.92's review and QA, 2026-12-28; low)*: when a load needs a backup and storage is full, the armies are read-only, and then deleting an army or a backup is blocked too, so the player can't free space there. After a plain section move with full storage the message says the change "was undone", although the screen shows it; nothing is lost, and the move repeats until a save works.
 - **Two identical backups with two tabs open** *(from 21.92's QA, 2026-12-28; seen once, low)*: two tabs that load the same text at the same moment can each store a backup of it.
@@ -90,7 +109,7 @@ These 52 notes are planned work: each heading names the task in [Batch 26](batch
 - **"+" then "-" can leave a model on its variant entry** *(from 16.10 QA, 2026-12-22, trivial)*: on six squads (Death Company Marines, Paladins and others) the stored composition keeps one model on "w/ alternate weapons", now that this entry has a starting weapon. Items, price, limits and the roster line are the same; only the stored data differs. `removeClean` in `typeWargear.ts` could prefer the plain member.
 - **Junk stored `wargear` passes through some clicks** *(from 8.03 QA, minor)*: a non-object or malformed `unit.wargear` survives a header or one-model click unchanged, and `null` throws in `ownEntry`, in the old and the new wargear views alike. Not reachable from the app, since load runs `sanitizeWargear`; a guard in the wrappers would close it.
 
-### 27.60 10th edition parser cleanup
+### 10th edition parser cleanup (Batch 7 PL)
 
 - **Point tiers and gaps in legal sizes** *(from 16.00 review, low; no unit has this)*: if the legal sizes had a gap next to a price step, the size before the gap could pay the higher price. Pricing every legal size in `buildPointTiers` closes it, and changed nothing on today's data.
 - **Two search limits of the tier building** *(from 21.00 review, 2026-12-25, low; no unit reaches either)*: a unit priced per model has its sizes looked at up to 60 models only, and unlike the other limits this one has no line in the run report (`Math.min(totalMax, 60)` in `scripts/bsdata/modelEntries.ts`); and the print check's `lackingExtra` (`print-check-points.mjs`, data repo) looks only at mixes made by adding the extra model to a tier that is there.
@@ -100,7 +119,7 @@ These 52 notes are planned work: each heading names the task in [Batch 26](batch
 - **Two low optional `corrections.ts` follow-ups from 21.82 review** *(2026-12-29, low)*: `VALUE_FORMS` still accepts `Melee` for `Range` even though `correctCharacteristics` refuses `Range` on melee and `Melee` on ranged profiles (`scripts/bsdata/corrections.ts:30,323-325`); and `normalizeForCompare` for `Keywords` does not fold `normalizeWeaponKeyword` spelling variants (`:114-120`).
 - **The parser's guard on names of invulnerable saves is a word list** *(21.34 re-review, 2026-12-30, low)*: an entry name such as "(in melee)" would pass as a model's name on a unit with one model group. No real entry does, and the print check would show it.
 
-### 27.70 Test and check tools
+### Test and check tools (Batch 8 PL)
 
 - **`verify -- --data` can't pass in a worktree linked to another data folder** *(2026-12-29, low, tooling)*: without a source it compares the export with the main data folder; with `OPENFORGE_DATA_DIR` set, `link-data.test.ts` fails. Until then: plain `verify` plus the export's `--check --source`.
 - **Ally limits read 10th's rules directly** *(from 21.42's review, 2026-12-29, low)*: `armyCompositionWarnings.ts` still reads `TENTH_COPY_LIMITS` / `TENTH_ARMY_RULES` while taking `allyRules` as a parameter.
