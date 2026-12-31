@@ -76,7 +76,7 @@ export default class AppErrorBoundary extends Component<
     return (
       <main
         role="alert"
-        className="flex min-h-screen items-center justify-center bg-of-bg p-4 text-of-ink dark:bg-of-bg-dark dark:text-of-ink-dark"
+        className="flex min-h-screen items-center justify-center bg-of-canvas p-4 text-of-ink dark:bg-of-canvas-dark dark:text-of-ink-dark"
       >
         <div className="w-full max-w-[390px]">
           <SurfaceCard className="space-y-4 text-center">

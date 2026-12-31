@@ -39,6 +39,7 @@ describe('AppErrorBoundary', () => {
     expect(html).toContain('Reload App');
     expect(html).toContain('Export Saved Armies');
     expect(html).toContain(`href="${ISSUE_REPORT_URL}"`);
+    expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).not.toContain('hidden');
   });
