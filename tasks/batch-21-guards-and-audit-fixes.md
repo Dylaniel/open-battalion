@@ -84,7 +84,7 @@ Split in two, because only the second half needs the browser.
 
 ## 23.40 11th edition parser and checker
 
-On `openforge-wt-11th-edition` and `warhammerEditionData-wt-11th-edition`, before 11.56 merges. First merge `main` into the app branch: it conflicts in `scripts/ed11/run.test.ts` and `scripts/ed11/unit/fromKdc.ts`. The parser and the checker are changed by different agents, each from `11th/FORMAT.md` and never from the other's code: in 11.56 the two once agreed on a wrong rule.
+On `open-battalion-wt-11th-edition` and `warhammerEditionData-wt-11th-edition`, before 11.56 merges. First merge `main` into the app branch: it conflicts in `scripts/ed11/run.test.ts` and `scripts/ed11/unit/fromKdc.ts`. The parser and the checker are changed by different agents, each from `11th/FORMAT.md` and never from the other's code: in 11.56 the two once agreed on a wrong rule.
 
 - **`scripts/ed11/output.ts`:** protect `11th/faction-packs/`.
 - **`scripts/ed11/unit/notation.ts`:** `titleCase` never reaches its `^anti-` part, so all 453 tags read "Anti-infantry"; rebuild them, and stop `check-11e-text.mjs` from lowercasing the fault away. `parseTag` reads `2D3`. Direct tests for `formatTag` and `parseTag`.
