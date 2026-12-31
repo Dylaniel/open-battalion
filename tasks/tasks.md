@@ -17,7 +17,7 @@
 
 ## Start here
 
-State on 2026-12-30: **Batch 24 is done** (its tasks are in the private archive). **Batch 18 is done** (its tasks are in the archive); 21.50 stays for after Batch 8. Its closing tasks (21.96 to 21.99, with 21.35 and 21.43) were done the same day. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1970`, no task's differences. **Batch 23 (`25.00`–`25.50`) is complete, merged, archived, and pushed**, its live browser QA included. A clean `git clone` of `Dylaniel/warhammer-army-builder` now runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. 21.00, 21.20 (with 21.21 to 21.24) and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
+State on 2026-12-30: **Batch 24 is done** (its tasks are in the private archive). **Batch 18 is done** (its tasks are in the archive); 21.50 stays for after Batch 8. Its closing tasks (21.96 to 21.99, with 21.35 and 21.43) were done the same day. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1970`, no task's differences. **Batch 23 (`25.00`–`25.50`) is complete, merged, archived, and pushed**, its live browser QA included. A clean `git clone` of `Dylaniel/open-battalion` now runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. 21.00, 21.20 (with 21.21 to 21.24) and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
 
 **Batch 17 is done** and its walkthrough of [`known-issues.md`](known-issues.md) held (owner, 2026-12-24): the faction change it held back is done (21.96, 21.43); the two notes on the [Crucible] rules page stay until someone can look in the book. **Batch 21 is done and archived** (`23.00`–`23.40`, including `23.30`, `23.31`, and `23.32`; `23.40` stays on `task-11.56-all-factions` until 11.56 finishes): summary in [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md). The 21 faults 21.70 found are in the tasks of Batch 18 (owner, 2026-12-24). That batch comes from the full audit against print (21.60): findings in [`21.60-audit-log.md`](21.60-audit-log.md), values in the data repo, `docs/21.60-print-audit.md`.
 
@@ -36,7 +36,7 @@ The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`2
 
 | Folder | Static role / link |
 |---|---|
-| `warhammer-army-builder` | App main checkout (on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
+| `warhammer-army-builder` | App main checkout of `Dylaniel/open-battalion` (the folder keeps its older name; on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
 | `openforge-wt-11th-edition` | *(was `openforge-wt` until 2026-12-30)* On hold until Batch 8: 11th edition work until `23.40`; relink data after merging `main` |
 | `openforge-wt2`, `openforge-wt3` | Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
 | `warhammerEditionData/warhammerEditionData` | Private data repo, on its branch `task-11.56-all-factions` (merge data `main` into it after every data merge). The public export reads this folder unless `--source` says otherwise |
@@ -44,8 +44,6 @@ The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`2
 | `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 8: 11th edition checker until `23.40` |
 
 **10th edition rules questions already looked up:** data repo `docs/10th-open-questions-lookup.md`, only on branch `task-11.56-all-factions`, so read it in the main data folder above.
-
-**`git stash list` shows two entries** from March 2026. They hold only old `.next` build files; ignore them.
 
 ## Waiting on the owner
 
@@ -118,7 +116,7 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 - **Notices stay until dismissed**, and each shows only on the app tab it concerns. *(2026-12-16)*
 - **Duplicate datasheets stay in the data**, so saved armies with either id still load; the picker lists identical ones once. *(2026-12-16)*
 - **Dark mode is the default**, also in screenshots, and the green create buttons use the darker fill and lighter outline of the points counter and delete buttons. *(2026-12-19)*
-- **Public repo holds prose-free playable data; private repo is the original-data library.** Superseding the 2026-12-21 ruling: a clean `git clone` of `Dylaniel/warhammer-army-builder` must run wholly on its own with unit names, stats, points, full wargear/composition rules, chapter overlays, and full ability name lists — **zero verbatim GW rules prose**. All rules and composition limits stay enforced. `Dylaniel/warhammerEditionData` serves as the private library of original raw/print sources, `stat-corrections.json`, and full verbatim parser output, never a runtime dependency. Batch 23 (`25.00`–`25.50`) implements this. *(2026-12-26; supersedes 2026-12-21)*
+- **Public repo holds prose-free playable data; private repo is the original-data library.** Superseding the 2026-12-21 ruling: a clean `git clone` of `Dylaniel/open-battalion` must run wholly on its own with unit names, stats, points, full wargear/composition rules, chapter overlays, and full ability name lists — **zero verbatim GW rules prose**. All rules and composition limits stay enforced. `Dylaniel/warhammerEditionData` serves as the private library of original raw/print sources, `stat-corrections.json`, and full verbatim parser output, never a runtime dependency. Batch 23 (`25.00`–`25.50`) implements this. *(2026-12-26; supersedes 2026-12-21)*
 - **11th-edition decisions** are with the plan they constrain: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Read them before any 11th-edition work.
 
 ### Process decisions
@@ -159,9 +157,9 @@ The following items appeared in earlier planning but have been **deliberately sc
 
 Context that shapes decisions but isn't a task. Keep it current.
 
-- **The GitHub repository is public** (`Dylaniel/warhammer-army-builder`). Anything committed, including these docs, is world-readable.
+- **The GitHub repository is public** (`Dylaniel/open-battalion`). Anything committed, including these docs, is world-readable.
 - **Licensed under GPLv3 or later** (owner's choice, 2026-12-13; text in `LICENSE`, notice in `README.md`). Anyone may reuse and change the code, but what they distribute from it must be GPL too. It covers only the project's own code, never Games Workshop material or BSData-derived data.
-- **Prose-free playable 10th-edition data committed in `src/data/public/` (Batch 23, 2026-12-26); original sources & verbatim output live in private `Dylaniel/warhammerEditionData`.** A clean `git clone` runs wholly standalone using the 34 canonical prose-free faction JSON files and `chapterOverlays.json` (zero verbatim GW rules prose, enforced by `scripts/check-no-game-data.mjs` and `scripts/publicDataShape.mjs`); `npm run link:data` is optional and used only for `parse:bsdata`, `data-audit` repro, `print-check`, and `HAS_PRIVATE_DATA` tests. Older public git commits still retain historical `factions-v3/` unless history is rewritten with explicit owner approval. The private repo's `10th/raw-data/` may be the only usable BSData copy left (the November 2026 DMCA notice removed the originals), so never run `scripts/fetch-data.js`.
+- **Prose-free playable 10th-edition data committed in `src/data/public/` (Batch 23, 2026-12-26); original sources & verbatim output live in private `Dylaniel/warhammerEditionData`.** A clean `git clone` runs wholly standalone using the 34 canonical prose-free faction JSON files and `chapterOverlays.json` (zero verbatim GW rules prose, enforced by `scripts/check-no-game-data.mjs` and `scripts/publicDataShape.mjs`); `npm run link:data` is optional and used only for `parse:bsdata`, `data-audit` repro, `print-check`, and `HAS_PRIVATE_DATA` tests. The private repo's `10th/raw-data/` may be the only usable BSData copy left (the November 2026 DMCA notice removed the originals), so never run `scripts/fetch-data.js`.
 - **Not yet deployed.** Vercel isn't connected (low priority, owner 2026-12-16). The app is static, with no backend or environment variables, so it needs no special configuration when it is. Vercel's free Hobby plan is for non-commercial use only.
 - **10th edition data is final.** The game has moved to 11th edition, so 10th-edition points and stats no longer change upstream. The 11th-edition plan is `batch-8-11th-edition.md`.
 - **No accounts or server.** Armies live in each user's browser `localStorage`; moving between devices relies on 6.7's import and export.

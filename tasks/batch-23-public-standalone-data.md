@@ -6,7 +6,7 @@
 
 ## Goal & data boundary (owner decision, 2026-12-26)
 
-A clean `git clone` of `Dylaniel/warhammer-army-builder` runs wholly and accurately out of the box (`npm ci && npm run dev` or `npm run build && npm start`) with **zero runtime dependency** on `warhammerEditionData` and **zero verbatim Games Workshop rules prose**.
+A clean `git clone` of `Dylaniel/open-battalion` runs wholly and accurately out of the box (`npm ci && npm run dev` or `npm run build && npm start`) with **zero runtime dependency** on `warhammerEditionData` and **zero verbatim Games Workshop rules prose**.
 
 - **Safe and kept in the public repo (tracked in Git):** all 34 10th-edition faction files (1,778 units today) and `chapterOverlays.json`, including:
   - Unit identities: `id`, `name`, `faction`, `role`, sub-factions, detachments, `inPlayOnly`, `crucible`.

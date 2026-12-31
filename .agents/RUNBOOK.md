@@ -45,7 +45,7 @@ In Claude Code and Antigravity, `scripts/agent-guard/` also checks each command 
 - Any lint warning fails the job, as does any error or failing test.
 - The job log needs a GitHub sign-in, but step results don't: `curl -s ".../actions/runs/<run id>/jobs"` lists each step's `conclusion`, which is enough to see whether `npm ci`, a check or the build failed.
 - The repository is public, so the result of a branch's latest run can be read without signing in:
-  `curl -s "https://api.github.com/repos/Dylaniel/warhammer-army-builder/actions/runs?branch=<branch>&per_page=1"` (look at `head_sha`, `status` and `conclusion`).
+  `curl -s "https://api.github.com/repos/Dylaniel/open-battalion/actions/runs?branch=<branch>&per_page=1"` (look at `head_sha`, `status` and `conclusion`).
 
 ## Shell and platform
 
