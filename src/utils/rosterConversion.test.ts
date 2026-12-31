@@ -373,6 +373,23 @@ describe('keeping standard gear', () => {
     expect(plain.removed).toEqual([]);
   });
 
+  it('names it when every slot that offers it already holds a pick', () => {
+    const sawn = walker('test-gun', [['own-gun', 'Test gun']], {
+      availableOptions: [option('saw', 'Test saw', 'back')],
+      wargearGroups: [slot('back')],
+      wargearNames: { 'test-gun': 'Test gun' },
+    });
+    const sawClaw = walker('test-claw', [
+      ['claw', 'Test claw'],
+      ['gun', 'Test gun'],
+      ['saw', 'Test saw'],
+    ]);
+    const result = carry(instance(sawn, { wargear: { walker: { saw: 1 } } }), sawClaw);
+    expect(result.problem).toBeNull();
+    expect(result.unit.wargear).toEqual({ walker: { saw: 1 } });
+    expect(result.removed).toEqual(['Test gun']);
+  });
+
   it('drops and names it when the new version does not allow it', () => {
     const barred = walker('test-claw', [
       ['claw', 'Test claw'],
