@@ -24,6 +24,11 @@ import { appendImportedArmies } from '../utils/armyLimits';
 import { createLatestRequest, createPendingTracker } from '../utils/latestRequest';
 import { STORAGE_UNAVAILABLE_NOTICE, getBrowserStorage } from '../utils/browserStorage';
 import {
+  getBrowserStorageManager,
+  requestStoragePersistence,
+  type StoragePersistenceStatus,
+} from '../utils/persistentStorage';
+import {
   INITIAL_EDITION_VIEW,
   chooseReferenceEdition,
   dismissImportNotice,
@@ -51,6 +56,7 @@ export default function OpenBattalionApp() {
   // so it is still there after a visit to another tab.
   const [viewNotice, setViewNotice] = useState<string | null>(null);
   const [saveBlocked, setSaveBlocked] = useState(false);
+  const [persistenceStatus, setPersistenceStatus] = useState<StoragePersistenceStatus>('unknown');
   // True while the list is shown but read-only (the backup a lossy load needed could not be
   // made, task 8.31). State for the screens; the ref is what `setArmiesGuarded` reads at call time.
   const [readOnly, setReadOnly] = useState(false);
@@ -102,6 +108,18 @@ export default function OpenBattalionApp() {
     });
     return () => latestLoad.cancel();
   }, [applyLoaded, latestLoad]);
+
+  // Ask the browser for persistent storage once on mount; outcome never blocks or alters saves.
+  useEffect(() => {
+    let active = true;
+    const manager = getBrowserStorageManager(typeof window === 'undefined' ? undefined : window);
+    void requestStoragePersistence(manager).then((status) => {
+      if (active) setPersistenceStatus(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Another tab changed the stored list (`armies-v2`, or storage was cleared). Ignore the event
   // payload and re-read CURRENT storage through the safe-load path, asynchronously; the request
@@ -235,6 +253,7 @@ export default function OpenBattalionApp() {
             saveBlocked={saveBlocked}
             onImportArmies={handleImportArmies}
             saveError={saveError}
+            persistenceStatus={persistenceStatus}
           />
         );
       default:
