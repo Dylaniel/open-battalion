@@ -142,6 +142,7 @@
 | 21.40 Missing units: Titans and Unaligned Forces | `4ae0155`–`6aade1b` (closed 2026-12-29 with 21.42) | Two subtasks, each reviewed APPROVE and browser QA PASS. Print check `21.40`: 0 left. |
 | 21.41 Right units per faction | `4ae0155`, data `52a7b3f` | Review APPROVE (2 low); browser QA Pass 1 PASS; print check NEW 0, GONE 0, accepted 1709, 21.40 44 -> 29, 21.30 1629 -> 1631; CI green on `1a7cf85`. |
 | 21.42 Titans and Unaligned Forces | `6aade1b`, data `8406b5b` | Review APPROVE (5 low); browser QA Pass 1 (1A+1B) PASS; print check NEW 0, GONE 0, accepted 1854, 21.40 29 -> 0; CI green on `941a055`. |
+| 21.43 A unit follows its army to the new faction | `3565461` | Review REQUEST_CHANGES (5, no illegal or mispriced unit) -> fixed -> APPROVE (3 low, done in 21.99); browser QA Pass 1 PASS (2 minor, accepted); CI green on `58b3869`. |
 | 21.60 Full audit of 10th edition against print | `c8adcfc` | Report only; end check of ten findings (nine held, one corrected) and five clean units. |
 | 21.70 A permanent print check | `c16c940` | REQUEST_CHANGES (17 findings; app half 3 low), then BLOCK (1 medium, 2 low); re-scoped, then APPROVE twice (code, then lists); QA failed pass 1 and both loops, each time on less, then PASS in one more round the owner allowed; app half PASS; CI green on `193ac27`. |
 | 21.80 Weapon numbers and keywords | `58d8913`–`d34d857` (closed 2026-12-29 with 21.83) | Three subtasks, each reviewed APPROVE and browser QA PASS. Print check `21.80`: 0 left. |
@@ -1124,6 +1125,14 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Print check: `print-check-units.mjs` handles `UN` (any faction), `TL` (15 Imperium/Chaos codes) and source `000000271`; `print-composition.mjs` handles bracket counts; 7 unfixable differences moved to `accepted` (`21.40: 29 -> 0`). New counts: NEW 0, GONE 0, WAITING 6, accepted 1854 (+145), `21.10: 4`, `21.30: 2335` (+704: 543 Core rule values + 161 fortification transport boxes).
   - Review APPROVE (5 low, CI green on `941a055`): fuzzed 10,000 armies (10,000/10,000 warning/refusal agreement, 41 exact boundaries), verified all 34 files & 11 chapters once per unit, 18/18 planted print-check wrong-placement tests, `repro-check` 35/35 identical, `import-roundtrip` 2,262/0 failures, `crucible-check` 0 new/gone, `integrity.mjs` all 0.
   - Browser QA Pass 1 (1A+1B) PASS (0 critical/major, 0 JS/React errors): 4 factions' counts/dedup, Incursion/Strike Force caps, Titan/Unaligned exclusion, 4,000 ceiling, Warlord refusal, 390 px dark/light, 3 imported over-limit/v6 fixtures, reload, export/re-import, Battle Mode, chapter edit, cleanup. Minor/low notes routed to `parking-lot.md`.
+
+- [x] **21.43 A unit follows its army to the new faction** *(persistence, points; added by the owner 2026-12-30; merged 2026-12-30: `3565461`)*
+  - After an allowed change of faction or chapter every unit takes the new roster's datasheet: points, gear, stats and rules (`src/utils/rosterConversion.ts`). Picks are kept by id, or by item name where there is room; the rest are removed and named in a notice with each price change. Standard gear the new version only offers becomes a pick. The edit is refused, with the unit and the reason, if a unit can't keep its models or its weapons or an army limit breaks. Both ways to the edit form work the same.
+  - Armies already saved with mixed versions stay as they are until their next change of faction.
+  - Checked: 906 pairs of differing datasheets in the sweep, and 98,615 conversions by the reviewer's own scripts: no wrong price, no broken unit, no lost pick that isn't named.
+  - Accepted: a Chaos Space Marines Helbrute with its default launcher comes back from Death Guard with the launcher as asked for by the new default; a standard weapon the new version doesn't offer at all is swapped for its default without a line in the notice (parking lot); a corrupted save with a pick far over its limit can read "removed" though one copy stays.
+  - Not driven in a browser: the notice about a Warlord mark that moves, a roster that fails to load, edits from another tab, keyboard only.
+  - Docs: `src/utils/README.md`, `src/components/README.md`, `src/editions/README.md`, `.claude/rules/persistence.md`, `.claude/rules/points-and-unit-size.md`, `designs/21.90-army-limits.md` in the branch. The task design `21.43-unit-follows-faction.md` (last at `58b3869`) is deleted: what lasts is in those. Caught by: implementers.
 
 ## Audit of 10th edition against print (completed 2026-12-23)
 
