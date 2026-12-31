@@ -5,7 +5,7 @@
 
 ## Tasks condensed from the notes
 
-Made on 2026-12-30 at the owner's request from 52 notes. These batches have their own numbers, "Batch 1 PL" to "Batch 8 PL" (PL for parking lot), apart from the batches in [`tasks.md`](tasks.md). **None is started; when they run is the owner's to say.** The notes stay word for word between the two markers below, under their batch.
+Made on 2026-12-30 at the owner's request from 50 notes; two more went to 11th edition's tasks 11.42 and 11.60 in [Batch 8](batch-8-11th-edition.md). These batches have their own numbers, "Batch 1 PL" to "Batch 8 PL" (PL for parking lot), apart from the batches in [`tasks.md`](tasks.md). **None is started; when they run is the owner's to say.** The notes stay word for word between the two markers below, under their batch.
 
 For every task:
 - **Check each note against the current code first.** Some are weeks old. One that no longer holds is dropped, with a line that says why.
@@ -16,11 +16,11 @@ For every task:
 - [ ] **Rules and numbers the app may miss (Batch 1 PL)** *(research, then data and army rules; review, QA; 7 notes; do this one first)*. Weapon numbers that Grav Talon, Soul Trap and Spotter change; fixed equipment that stands only among the abilities; units of another army with no limit on their points; the two army rules that aren't enforced (Ynnari Warlord, Agents of the Imperium retinue); "No Battleline units" although a Warlord makes some; Duplicate on a unit that is no longer offered; a special weapon that can't go back on at 11 to 19 models. Done when: each is checked against print, and every real difference is fixed and tested.
 - [ ] **Buttons that say why and what to do (Batch 2 PL)** *(screen and wargear reasons; review, QA; 8 notes)*. A disabled "+" or "-" names what blocks it and what to change first; hints fit the control beside them; the "Removed" line counts; a choice can be cleared again. Reasons must reach touch users too. Done when: every case in the notes shows a reason that, followed, makes the button work.
 - [ ] **Names, headings and ability texts (Batch 3 PL)** *(data export and screen; review, QA; 5 notes)*. "Choose a allegiance"; raw markup in ability texts; keyword capitals; old weapon names in headings; ability names shown twice or ending in a colon; abilities to choose from under a heading of their own. Done when: a script over all units finds none of these.
-- [ ] **Battle Mode, statlines and picker preview (Batch 4 PL)** *(screen; review, QA; 5 notes)*. Long unit names on cards; lasting rules listed under their own phase too; whose statline or save a preview shows; which item changed which number. The phase wordings no data has yet are checked again with the 11th edition data. Done when: each reads right at 320 px.
+- [ ] **Battle Mode, statlines and picker preview (Batch 4 PL)** *(screen; review, QA; 4 notes)*. Long unit names on cards; lasting rules listed under their own phase too; whose statline or save a preview shows; which item changed which number. Done when: each reads right at 320 px.
 - [ ] **Layout, pop-ups and keyboard focus (Batch 5 PL)** *(screen; review, QA; 8 notes)*. The unit menu near the bottom bar; very long names; pop-ups the keyboard can leave; where the focus goes after Cancel; rows under a sticky message; blanks around army names; edge-to-edge bars and the missing icon. The look of the two "copy the text yourself" pop-ups stays (owner). Done when: each is fixed at 320 px, by touch and by keyboard.
 - [ ] **Saved armies in rare states (Batch 6 PL)** *(storage; review, QA; 5 notes)*. A way out when the browser's storage is full; two equal backups from two tabs; a squad that loads smaller without a word; leftovers in stored picks. Done when: no state in the notes changes or blocks an army without telling the player, and no save is lost.
 - [ ] **10th edition parser cleanup (Batch 7 PL)** *(parser; review; 7 notes)*. Guards and search limits no unit reaches today, dead code, and comments and test titles that are no longer true. Done when: the parser gives the same data byte for byte. Best done with the next task that touches the parser.
-- [ ] **Test and check tools (Batch 8 PL)** *(tooling; review; 7 notes)*. Tests that time out with the default number of workers; `verify -- --data` in a linked worktree; gaps in `code-outline`, `doc-check` and `diff-units`; no build while the dev server runs; one lint cap; ally limits that read 10th edition's rules directly. Done when: each has a test that failed before.
+- [ ] **Test and check tools (Batch 8 PL)** *(tooling; review; 6 notes)*. Tests that time out with the default number of workers; `verify -- --data` in a linked worktree; gaps in `code-outline`, `doc-check` and `diff-units`; no build while the dev server runs; one lint cap. Done when: each has a test that failed before.
 
 ## Choices shipped on a default
 
@@ -51,7 +51,7 @@ Printed rules looked up for 10th edition parser work are in the data repo, `docs
 
 ## CONDENSED INTO PROPER TASKS: START
 
-These 52 notes are planned work: each heading names the task above that covers its notes. They stay here word for word as the detail behind the tasks. Don't add new ones here; when a task is done, delete its section.
+These 50 notes are planned work: each heading names the task above that covers its notes. They stay here word for word as the detail behind the tasks. Don't add new ones here; when a task is done, delete its section.
 
 ### Rules and numbers the app may miss (Batch 1 PL)
 
@@ -86,7 +86,6 @@ These 52 notes are planned work: each heading names the task above that covers i
 
 - **Battle Mode cuts off long unit names** *(from 18.00 QA, 2026-12-22; there before)*: names of about 40 characters run past the card edge and squeeze the rule's title (`shrink-0`, `BattleModeRuleCard.tsx:26`; "Herald of Slaanesh on Steed of Slaanesh [Legends]").
 - **Battle Mode: list a lasting rule under its phase too** *(from 11.12, 2026-12-22)*: a rule used in one phase whose effect lasts longer ("after shooting, move, then no charge") gets no phase, so it isn't listed under Shooting. Showing it under its own phase and still in the no-phase group in the others would help without hiding anything.
-- **Phase wordings Battle Mode could misread** *(from 11.12 review, 2026-12-22, low; none is in the data)*: "is considered to have advanced this turn", "even though it advanced" and "for this battle round" aren't seen as lasting (`GRANTED` and `TURN` in `src/utils/rulePhases.ts`). Check again with the 11th data.
 - **Two small display points from 21.34's browser QA** *(2026-12-30, minor)*: a Kill Team without Terminators still says in the picker and Battle Mode which save its Terminators have; and the picker's preview shows the leader's statline without saying whose it is (the Howling Banshees' row shows the Exarch's Wounds).
 - **Four small display points on items that change numbers** *(from the browser QA of 21.98 and 21.35, 2026-12-30, minor)*: "* Changed by ..." stands once under all statlines and doesn't say which number each item changed; "each" in "W +1 each: Shield Drone ×2" means each drone but can read as each model; an INV column that comes from an item doesn't name it; the Rampart Crest of Kâhl and Ûthar has no line, because their own save is better, although it helps the unit they lead (the ability is listed).
 
@@ -122,7 +121,6 @@ These 52 notes are planned work: each heading names the task above that covers i
 ### Test and check tools (Batch 8 PL)
 
 - **`verify -- --data` can't pass in a worktree linked to another data folder** *(2026-12-29, low, tooling)*: without a source it compares the export with the main data folder; with `OPENFORGE_DATA_DIR` set, `link-data.test.ts` fails. Until then: plain `verify` plus the export's `--check --source`.
-- **Ally limits read 10th's rules directly** *(from 21.42's review, 2026-12-29, low)*: `armyCompositionWarnings.ts` still reads `TENTH_COPY_LIMITS` / `TENTH_ARMY_RULES` while taking `allyRules` as a parameter.
 - **The full test run times out on the owner's machine** *(from 21.00's merge, 2026-12-25)*: with Vitest's default number of workers, three of five full runs that day failed, by 2, 3 and 5 tests. The five, in a run with nothing else on the machine, were all time limits (`githooks`, `install-hooks`, `link-data`, `doc-check`, `crucibleView`); of the others only an `of-git` test is known by name. With `--maxWorkers=4` all pass, as they do in CI. `npm run verify` and `of-git.mjs merge` stop on it, so 21.00 was merged by hand after a clean run with four workers. Cheapest fix: a worker cap in the Vitest config; the longest tests are `typeWargear.property.test.ts` and `typeWargear.overSize.test.ts`.
 - **Lower the lint line cap for `OpenForgeTab.tsx`** *(from 11.03, 2026-12-21)*: `ArmyCard` moved out, so the file is 204 lines against a cap of 263 in `.eslintrc.json`. Lower the cap with the next code change there, so it can't grow back unnoticed.
 - **Small gaps in `scripts/code-outline.mjs`** *(from 14.10 review, 2026-12-21, minor)*: a test file that declares its own runner (`const it = base.extend({})`) has the tests inside its `describe` blocks left out with no notice; names in the "Close names" and "Available names" lists are cut at 60 characters and can't be pasted back; `Named.run` doesn't resolve for a class expression (`C.run` does); a function in a `for (...)` initializer isn't found. No tracked file is affected. Its exported name `run` also makes `doc-check.mjs map` list nearly every doc under "Other mentions" for this one file.
