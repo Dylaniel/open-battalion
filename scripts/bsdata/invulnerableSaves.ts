@@ -5,8 +5,8 @@
  *
  * The texts are read by a closed list of forms: a text in no form, a model that can't be found, two
  * saves that don't combine or a save that reaches no statline is a problem, and the run writes
- * nothing. A new form is then looked at, not guessed. Saves an item gives are not read, but for the
- * Shadow Field, whose text states the roll (owner, 2026-12-29).
+ * nothing. A new form is then looked at, not guessed. Saves an item gives are `itemEffects.ts`'s,
+ * but for the Shadow Field, whose text states the roll (owner, 2026-12-29).
  *
  * The statline takes a roll, what kind of attack it is limited to or better against, and the item
  * that limits it. A text that only says a save can't be re-rolled puts no limit on when it holds.

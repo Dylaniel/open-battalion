@@ -8,7 +8,8 @@
  * the same reason a saved unit falls back to its name (`storedArmyHydration.ts`). The name is
  * compared without case or apostrophe style, but with its "[Legends]" tag, which tells two
  * datasheets of one roster apart. A datasheet of the same name whose content differs between the
- * two rosters counts as the same one.
+ * two rosters counts as the same one; after the change the unit takes the new roster's version
+ * (`rosterConversion.ts`).
  */
 import type { Army, Unit } from '../types/army';
 import type { ArmyCompositionWarning } from './armyCompositionWarnings';
@@ -89,7 +90,8 @@ export interface FactionChangeRequest {
   /** The army as it is now: read again once the new roster has loaded. */
   getArmy: () => Army;
   selection: FactionSelection;
-  save: () => void;
+  /** `rosterUnits` is the new roster, all of it, or null when the roster stays the same. */
+  save: (rosterUnits: readonly Unit[] | null) => void;
   refuse: (message: string) => void;
 }
 
@@ -123,7 +125,7 @@ export const createFactionChangeGate = (
     submit: async ({ getArmy, selection, save, refuse }): Promise<void> => {
       if (waiting) return;
       const target = getChangedRoster(getArmy(), selection);
-      if (target === null) return save();
+      if (target === null) return save(null);
 
       const request = latest.next();
       setWaiting(true);
@@ -140,10 +142,10 @@ export const createFactionChangeGate = (
 
       // The army may have changed while the roster loaded.
       const army = getArmy();
-      const foreign =
-        getChangedRoster(army, selection) === null ? [] : findForeignUnits(army, rosterUnits);
+      if (getChangedRoster(army, selection) === null) return save(null);
+      const foreign = findForeignUnits(army, rosterUnits);
       if (foreign.length > 0) return refuse(formatFactionChangeRefusal(target, foreign));
-      save();
+      save(rosterUnits);
     },
   };
 };

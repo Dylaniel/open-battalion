@@ -36,6 +36,7 @@
         },
         "unitWargearGroups": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/choiceGroup" } },
         "unitWargearOptions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/wargearOption" } },
+        "itemEffects": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/itemEffect" } },
         "crucible": { "type": "boolean" },
         "inPlayOnly": { "type": "boolean" },
         "allyGroup": { "enum": ["titan", "unaligned"] },
@@ -128,7 +129,47 @@
         "limitModifiers": { "$ref": "#/definitions/limitModifierList" },
         "typeId": { "$ref": "#/definitions/text" },
         "typeName": { "$ref": "#/definitions/text" },
-        "weaponStep": { "$ref": "#/definitions/weaponStep" }
+        "weaponStep": { "$ref": "#/definitions/weaponStep" },
+        "itemEffects": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/itemEffect" } }
+      }
+    },
+    "itemEffect": {
+      "description": "What an item changes on the model that holds it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "set": { "$ref": "#/definitions/itemSet" },
+        "add": { "$ref": "#/definitions/itemAdd" },
+        "optionIds": { "$ref": "#/definitions/idList" },
+        "wholeUnit": { "const": true },
+        "against": { "enum": ["ranged"] },
+        "when": { "enum": ["leading", "objective"] },
+        "inStatline": { "const": true }
+      }
+    },
+    "itemSet": {
+      "description": "Characteristics an item replaces.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "movement": { "$ref": "#/definitions/count" },
+        "save": { "$ref": "#/definitions/rollValue" },
+        "wounds": { "type": "integer", "minimum": 1 },
+        "leadership": { "$ref": "#/definitions/rollValue" },
+        "invulnerableSave": { "$ref": "#/definitions/rollValue" }
+      }
+    },
+    "itemAdd": {
+      "description": "Characteristics an item raises; a better Leadership is negative.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "toughness": { "type": "integer" },
+        "wounds": { "type": "integer" },
+        "objectiveControl": { "type": "integer" },
+        "leadership": { "type": "integer" }
       }
     },
     "wargearOption": {

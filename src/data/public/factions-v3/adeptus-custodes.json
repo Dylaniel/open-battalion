@@ -563,7 +563,16 @@
           "misericordia": "Misericordia"
         },
         "typeId": "allarus-custodian",
-        "typeName": "Allarus Custodian"
+        "typeName": "Allarus Custodian",
+        "itemEffects": [
+          {
+            "name": "Vexilla",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -2476,7 +2485,15 @@
           "sentinel-blade": "Sentinel blade"
         },
         "typeId": "custodian-guard-sentinel-blade-praesidium-shield",
-        "typeName": "Custodian Guard (Sentinel Blade & Praesidium Shield)"
+        "typeName": "Custodian Guard (Sentinel Blade & Praesidium Shield)",
+        "itemEffects": [
+          {
+            "name": "Praesidium Shield",
+            "add": {
+              "wounds": 1
+            }
+          }
+        ]
       },
       "custodian-guard-vexilla-praesidium-shield-misericordia": {
         "id": "custodian-guard-vexilla-praesidium-shield-misericordia",
@@ -2501,7 +2518,17 @@
           "misericordia": "Misericordia"
         },
         "typeId": "custodian-guard-vexilla-praesidium-shield-misericordia",
-        "typeName": "Custodian Guard (Vexilla, Praesidium Shield & Misericordia)"
+        "typeName": "Custodian Guard (Vexilla, Praesidium Shield & Misericordia)",
+        "itemEffects": [
+          {
+            "name": "Vexilla",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true,
+            "inStatline": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -2851,7 +2878,16 @@
           "guardian-spear": "Guardian Spear"
         },
         "typeId": "custodian-warden",
-        "typeName": "Custodian Warden"
+        "typeName": "Custodian Warden",
+        "itemEffects": [
+          {
+            "name": "Vexilla",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -6653,7 +6689,19 @@
           "guardian-spear": "Guardian Spear"
         },
         "typeId": "shield-captain",
-        "typeName": "Shield-Captain"
+        "typeName": "Shield-Captain",
+        "itemEffects": [
+          {
+            "name": "Praesidium Shield",
+            "add": {
+              "wounds": 1
+            },
+            "optionIds": [
+              "wargear-sentinel-blade-praesidium-shield",
+              "wargear-pyrithite-spear-praesidium-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

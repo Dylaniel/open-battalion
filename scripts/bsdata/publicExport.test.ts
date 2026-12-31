@@ -194,6 +194,7 @@ const fullPrivateUnit = (): Unit => ({
         },
       ],
       weaponStep: { groupIds: ['melee'], free: 1, points: 5 },
+      itemEffects: [{ name: 'Test Item', set: { wounds: 7 }, optionIds: ['opt-fist'] }],
       limitModifiers: [{ field: 'max', op: 'set', value: 1 }],
     },
   },
@@ -299,7 +300,29 @@ describe('toPublicUnit & buildPublicExport', () => {
   it('preserves every non-prose mechanical field losslessly', () => {
     const original = fullPrivateUnit();
     const exported = toPublicUnit(original, newReport());
-    expect(maskProseAndCollapseAbilities(exported)).toEqual(maskProseAndCollapseAbilities(original));
+    expect(maskProseAndCollapseAbilities(exported)).toEqual(
+      maskProseAndCollapseAbilities(original)
+    );
+  });
+
+  it('keeps what items change, on a model group and on the unit, with no text', () => {
+    const original = fullPrivateUnit();
+    original.itemEffects = [
+      {
+        name: 'Test Banner',
+        add: { leadership: -1 },
+        optionIds: ['allegiance-alpha'],
+        wholeUnit: true,
+        when: 'objective',
+      },
+    ];
+    const exported = toPublicUnit(original, newReport());
+
+    expect(exported.itemEffects).toEqual(original.itemEffects);
+    expect(exported.modelGroups?.leader.itemEffects).toEqual(
+      original.modelGroups?.leader.itemEffects
+    );
+    expect(JSON.stringify(exported)).not.toContain('SECRET');
   });
 
   it('is byte-deterministic and sorts output files by slug regardless of input order', () => {
@@ -382,7 +405,9 @@ describe('toPublicUnit & buildPublicExport', () => {
       buildPublicExport(
         {
           factions: [{ slug: 'orks', units: [fullPrivateUnit()] }],
-          overlays: { 'Blood Angels': { baseFaction: 'Space Marines', excludedBaseUnitIds: [], extra: 1 } },
+          overlays: {
+            'Blood Angels': { baseFaction: 'Space Marines', excludedBaseUnitIds: [], extra: 1 },
+          },
         },
         passSchema
       )
@@ -400,12 +425,17 @@ describe('toPublicUnit & buildPublicExport', () => {
 
     let caught: PublicExportError | undefined;
     try {
-      buildPublicExport({ factions: [{ slug: 'orks', units: [polluted] }], overlays: {} }, passSchema);
+      buildPublicExport(
+        { factions: [{ slug: 'orks', units: [polluted] }], overlays: {} },
+        passSchema
+      );
     } catch (err) {
       caught = err as PublicExportError;
     }
     expect(caught).toBeInstanceOf(PublicExportError);
-    expect(caught?.problems).toContain('orks | captain-test: prose: [0].__proto__: not a unit field');
+    expect(caught?.problems).toContain(
+      'orks | captain-test: prose: [0].__proto__: not a unit field'
+    );
   });
 
   it('reports the real unit id on nested findProse messages prefixed with $[i]', () => {
@@ -414,7 +444,10 @@ describe('toPublicUnit & buildPublicExport', () => {
 
     let caught: PublicExportError | undefined;
     try {
-      buildPublicExport({ factions: [{ slug: 'orks', units: [badUnit] }], overlays: {} }, passSchema);
+      buildPublicExport(
+        { factions: [{ slug: 'orks', units: [badUnit] }], overlays: {} },
+        passSchema
+      );
     } catch (err) {
       caught = err as PublicExportError;
     }
@@ -429,10 +462,7 @@ describe('toPublicUnit & buildPublicExport', () => {
     }));
     let caught: PublicExportError | undefined;
     try {
-      buildPublicExport(
-        { factions: [{ slug: 'orks', units }], overlays: {} },
-        () => ['/err']
-      );
+      buildPublicExport({ factions: [{ slug: 'orks', units }], overlays: {} }, () => ['/err']);
     } catch (err) {
       caught = err as PublicExportError;
     }

@@ -2189,7 +2189,18 @@
           "mass-hammer": "Mass hammer"
         },
         "typeId": "einhyr-champion",
-        "typeName": "Einhyr Champion"
+        "typeName": "Einhyr Champion",
+        "itemEffects": [
+          {
+            "name": "Weavefield crest",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "crest-weavefield-crest"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -2663,7 +2674,19 @@
           "weavefield-crest": "Weavefield crest"
         },
         "typeId": "hesyr",
-        "typeName": "Hesyr"
+        "typeName": "Hesyr",
+        "itemEffects": [
+          {
+            "name": "Weavefield crest",
+            "set": {
+              "invulnerableSave": "5+"
+            },
+            "optionIds": [
+              "crest-weavefield-crest"
+            ],
+            "wholeUnit": true
+          }
+        ]
       },
       "einhyr-hearthguard": {
         "id": "einhyr-hearthguard",
@@ -3811,7 +3834,16 @@
           "autoch-pattern-bolter": "Autoch-pattern bolter"
         },
         "typeId": "theyn",
-        "typeName": "Theyn"
+        "typeName": "Theyn",
+        "itemEffects": [
+          {
+            "name": "Weavefield crest",
+            "set": {
+              "invulnerableSave": "5+"
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "hearthkyn-warrior-w-bolter": {
         "id": "hearthkyn-warrior-w-bolter",
@@ -5875,7 +5907,19 @@
           "autoch-pattern-combi-bolter": "Autoch-pattern combi-bolter"
         },
         "typeId": "k-hl",
-        "typeName": "Kâhl"
+        "typeName": "Kâhl",
+        "itemEffects": [
+          {
+            "name": "Rampart crest",
+            "set": {
+              "invulnerableSave": "5+"
+            },
+            "optionIds": [
+              "crest-rampart-crest"
+            ],
+            "when": "leading"
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -10594,7 +10638,16 @@
           "blade-of-the-ancestors": "Blade of the Ancestors"
         },
         "typeId": "thar-the-destined",
-        "typeName": "Ûthar the Destined"
+        "typeName": "Ûthar the Destined",
+        "itemEffects": [
+          {
+            "name": "Rampart crest",
+            "set": {
+              "invulnerableSave": "5+"
+            },
+            "when": "leading"
+          }
+        ]
       }
     },
     "pointTiers": [

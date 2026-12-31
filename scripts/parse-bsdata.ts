@@ -66,6 +66,7 @@ import {
 import { unusedExcludedModels, withoutExcludedModels } from './bsdata/excludedModels';
 import { extraProfilesOf, unusedExtraProfiles } from './bsdata/extraProfiles';
 import { applyInvulnerableSaves } from './bsdata/invulnerableSaves';
+import { applyItemEffects, unusedItemRows } from './bsdata/itemEffects';
 import { BOX_ABILITY_PROFILES, applyUnitNumbers, unusedNumberRows } from './bsdata/unitNumbers';
 import {
   unusedAddedRules,
@@ -648,7 +649,11 @@ const buildUnit = (
   );
   if (extras.length > 0) unit.extraProfiles = extras;
   // Once the extra statlines exist. A [Crucible] character has its save from `finishCrucible`.
-  if (crucible === undefined) applyInvulnerableSaves(unit, diagnostics.invulnerableProblems);
+  if (crucible === undefined) {
+    applyInvulnerableSaves(unit, diagnostics.invulnerableProblems);
+    // After the saves: an item's save is compared with the statline's by the app.
+    applyItemEffects(unit, datasheetId, diagnostics.itemEffects);
+  }
   markInPlayOnly(unit, datasheetId);
   markAllyGroup(unit, source, datasheetId);
   return unit;
@@ -1287,6 +1292,20 @@ const run = (): void => {
   if (badSaves.length > 0) {
     console.error('Invulnerable saves that cannot be read (nothing written):');
     badSaves.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const badItems = Array.from(diagnostics.itemEffects.problems);
+  if (badItems.length > 0) {
+    console.error('Item effects that cannot be read (nothing written):');
+    badItems.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedItems = unusedItemRows(diagnostics.itemEffects.met);
+  if (unusedItems.length > 0) {
+    console.error('Item holder rows that match nothing (nothing written):');
+    unusedItems.forEach((row) => console.error('  - ' + row));
     process.exitCode = 1;
     return;
   }

@@ -36,6 +36,7 @@ import type {
   WargearOption,
   WeaponStep,
 } from '../../src/types/army';
+import type { ItemEffect } from '../../src/types/itemEffect';
 import { loadSchemaCheck, SCHEMA_FILE } from './schema';
 import { fixturePublicUnit, fixtureUnit } from './schemaFixture';
 
@@ -101,6 +102,9 @@ interface RefTypeMap {
   pickEffect: PickEffect;
   statChange: NonNullable<PickEffect['set']>;
   statRaise: NonNullable<PickEffect['add']>;
+  itemEffect: ItemEffect;
+  itemSet: NonNullable<ItemEffect['set']>;
+  itemAdd: NonNullable<ItemEffect['add']>;
   keywordChange: NonNullable<PickEffect['keywords']>;
   weaponStep: WeaponStep;
   choiceGroup: WargearChoiceGroup;
@@ -197,6 +201,7 @@ const unit: Fields<TenthUnit> = {
   wargear: 'army',
   unitWargearGroups: 'optional',
   unitWargearOptions: 'optional',
+  itemEffects: 'optional',
   unitWargear: 'army',
   datasheetId: 'army',
   roster: 'army',
@@ -242,6 +247,7 @@ const modelGroup: Fields<ModelGroup> = {
   typeId: 'optional',
   typeName: 'optional',
   weaponStep: 'optional',
+  itemEffects: 'optional',
 };
 const wargearOption: Fields<WargearOption> = {
   id: 'required',
@@ -277,6 +283,29 @@ const statRaise: Fields<NonNullable<PickEffect['add']>> = {
   movement: 'optional',
   toughness: 'optional',
   wounds: 'optional',
+};
+const itemEffect: Fields<ItemEffect> = {
+  name: 'required',
+  set: 'optional',
+  add: 'optional',
+  optionIds: 'optional',
+  wholeUnit: 'optional',
+  against: 'optional',
+  when: 'optional',
+  inStatline: 'optional',
+};
+const itemSet: Fields<NonNullable<ItemEffect['set']>> = {
+  movement: 'optional',
+  save: 'optional',
+  wounds: 'optional',
+  leadership: 'optional',
+  invulnerableSave: 'optional',
+};
+const itemAdd: Fields<NonNullable<ItemEffect['add']>> = {
+  toughness: 'optional',
+  wounds: 'optional',
+  objectiveControl: 'optional',
+  leadership: 'optional',
 };
 const keywordChange: Fields<NonNullable<PickEffect['keywords']>> = {
   add: 'optional',
@@ -412,6 +441,9 @@ const shapes: Record<string, Record<string, 'required' | 'optional' | 'army'>> =
   pickEffect,
   statChange,
   statRaise,
+  itemEffect,
+  itemSet,
+  itemAdd,
   keywordChange,
   weaponStep,
   choiceGroup,
@@ -469,6 +501,7 @@ const unitTypes = {
   wargearPoints: sRecord(sInt),
   unitWargearGroups: sArray(sRef('choiceGroup')),
   unitWargearOptions: sArray(sRef('wargearOption')),
+  itemEffects: sArray(sRef('itemEffect')),
   crucible: sBool,
   inPlayOnly: sBool,
   allyGroup: sEnum(['titan', 'unaligned']),
@@ -534,6 +567,7 @@ const modelGroupTypes = {
   typeId: sString,
   typeName: sString,
   weaponStep: sRef('weaponStep'),
+  itemEffects: sArray(sRef('itemEffect')),
 } as const satisfies ValueMap<ModelGroup>;
 
 const wargearOptionTypes = {
@@ -574,6 +608,32 @@ const statRaiseTypes = {
   toughness: sInt,
   wounds: sInt,
 } as const satisfies ValueMap<NonNullable<PickEffect['add']>>;
+
+const itemEffectTypes = {
+  name: sString,
+  set: sRef('itemSet'),
+  add: sRef('itemAdd'),
+  optionIds: sArray(sString),
+  wholeUnit: sConst(true),
+  against: sEnum(['ranged']),
+  when: sEnum(['leading', 'objective']),
+  inStatline: sConst(true),
+} as const satisfies ValueMap<ItemEffect>;
+
+const itemSetTypes = {
+  movement: sInt,
+  save: sRef('rollValue'),
+  wounds: sInt,
+  leadership: sRef('rollValue'),
+  invulnerableSave: sRef('rollValue'),
+} as const satisfies ValueMap<NonNullable<ItemEffect['set']>>;
+
+const itemAddTypes = {
+  toughness: sInt,
+  wounds: sInt,
+  objectiveControl: sInt,
+  leadership: sInt,
+} as const satisfies ValueMap<NonNullable<ItemEffect['add']>>;
 
 const keywordChangeTypes = {
   add: sArray(sString),
@@ -752,13 +812,30 @@ const _verifyTypes: [
   >,
   AllTrue<VerifySpecs<NonNullable<PickEffect['add']>, never, typeof statRaiseTypes>>,
   AllTrue<VerifySpecs<NonNullable<PickEffect['keywords']>, never, typeof keywordChangeTypes>>,
+  AllTrue<VerifySpecs<ItemEffect, never, typeof itemEffectTypes>>,
+  AllTrue<
+    VerifySpecs<
+      NonNullable<ItemEffect['set']>,
+      never,
+      typeof itemSetTypes,
+      Omit<CharacteristicStatsOverrides, 'toughness' | 'objectiveControl'>
+    >
+  >,
+  AllTrue<VerifySpecs<NonNullable<ItemEffect['add']>, never, typeof itemAddTypes>>,
   AllTrue<VerifySpecs<WeaponStep, never, typeof weaponStepTypes>>,
   AllTrue<VerifySpecs<WargearChoiceGroup, never, typeof choiceGroupTypes>>,
   AllTrue<VerifySpecs<LimitModifier, never, typeof limitModifierTypes>>,
   AllTrue<VerifySpecs<LimitTest, never, typeof limitTestTypes>>,
   AllTrue<VerifySpecs<UnitPointTier, never, typeof pointTierTypes>>,
   AllTrue<VerifySpecs<TenthWeapon, never, typeof weaponTypes, CharacteristicWeaponOverrides>>,
-  AllTrue<VerifySpecs<UnitStats, never, typeof statsTypes, Omit<CharacteristicStatsOverrides, 'movement'> & { movement: number | string }>>,
+  AllTrue<
+    VerifySpecs<
+      UnitStats,
+      never,
+      typeof statsTypes,
+      Omit<CharacteristicStatsOverrides, 'movement'> & { movement: number | string }
+    >
+  >,
   AllTrue<VerifySpecs<UnitOption, never, typeof unitOptionTypes>>,
   AllTrue<VerifySpecs<DetachmentBonus, never, typeof detachmentBonusTypes>>,
   AllTrue<VerifySpecs<Ability, never, typeof abilityObjectTypes>>,
@@ -771,6 +848,9 @@ const _verifyTypes: [
   Equal<UnitRole, TsOf<typeof unitTypes.role>>,
   Equal<Characteristic, number | string | null>,
 ] = [
+  true,
+  true,
+  true,
   true,
   true,
   true,
@@ -813,6 +893,9 @@ const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
   pickEffect: pickEffectTypes,
   statChange: statChangeTypes,
   statRaise: statRaiseTypes,
+  itemEffect: itemEffectTypes,
+  itemSet: itemSetTypes,
+  itemAdd: itemAddTypes,
   keywordChange: keywordChangeTypes,
   weaponStep: weaponStepTypes,
   choiceGroup: choiceGroupTypes,
@@ -852,6 +935,9 @@ const NAMED_REFS = new Set<string>([
   'pickEffect',
   'statChange',
   'statRaise',
+  'itemEffect',
+  'itemSet',
+  'itemAdd',
   'keywordChange',
   'condition',
   'limitCount',

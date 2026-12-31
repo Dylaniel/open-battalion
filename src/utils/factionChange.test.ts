@@ -200,6 +200,7 @@ describe('createFactionChangeGate', () => {
     const t = setUp(armyOf('Orks', [unit('Some Other Faction’s Hero')]));
     void t.submit();
     expect(t.save).toHaveBeenCalledTimes(1);
+    expect(t.save).toHaveBeenCalledWith(null);
     expect(t.load).not.toHaveBeenCalled();
     expect(t.checking).toEqual([]);
   });
@@ -209,10 +210,12 @@ describe('createFactionChangeGate', () => {
     const done = t.submit();
     expect(t.save).not.toHaveBeenCalled();
     expect(t.checking).toEqual([true]);
-    t.loads[0].resolve([unit('Shared Squad')]);
+    const loaded = [unit('Shared Squad')];
+    t.loads[0].resolve(loaded);
     await done;
     expect(t.load).toHaveBeenCalledWith('Orks', '10th');
     expect(t.save).toHaveBeenCalledTimes(1);
+    expect(t.save.mock.calls[0][0]).toBe(loaded);
     expect(t.refuse).not.toHaveBeenCalled();
     expect(t.checking).toEqual([true, false]);
   });
@@ -331,6 +334,7 @@ describe('createFactionChangeGate', () => {
     t.loads[0].resolve([]);
     await done;
     expect(t.save).toHaveBeenCalledTimes(1);
+    expect(t.save).toHaveBeenCalledWith(null);
   });
 });
 

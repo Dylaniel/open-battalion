@@ -8,7 +8,8 @@ import NewArmyModal from './NewArmyModal';
 import { Army, ArmyEdition } from '../types/army';
 import ArmyDetailTab from './ArmyDetailTab';
 import EditArmyModal from './EditArmyModal';
-import { applyArmyEdit } from '../utils/armyForm';
+import { applyRosterEdit, describeListNotice, shownListNotice } from '../utils/rosterConversion';
+import type { ListNotice } from '../utils/rosterConversion';
 import { inListOrder } from '../utils/armyDefinitions';
 import { withNewArmyId } from '../utils/armyId';
 import { describeFullList, MAX_ARMIES } from '../utils/armyLimits';
@@ -22,6 +23,7 @@ import {
 import type { EditionViewState } from '../utils/editionView';
 import { READ_ONLY_REASON, listPermissions, shouldCloseScreens } from '../utils/readOnlyList';
 import ActionButton from './ActionButton';
+import ArmyNotice from './ArmyNotice';
 
 interface OpenForgeTabProps {
   armies: Army[];
@@ -57,6 +59,14 @@ export default function OpenForgeTab({
     onNotice
   );
 
+  // What an edit from the list did to its army's units, until something else is done there.
+  const [notice, setNotice] = useState<ListNotice | null>(null);
+  const [lastRevertToken, setLastRevertToken] = useState(revertToken);
+  if (lastRevertToken !== revertToken) {
+    setLastRevertToken(revertToken);
+    setNotice(null);
+  }
+
   // When a reload turns read-only on, close whatever was open. Their ids and flag are kept state,
   // so without this they would reappear if a later reload turned read-only off (task 8.32). Set
   // during render (React's way to adjust state when a prop changes), so there is no effect to loop.
@@ -76,6 +86,7 @@ export default function OpenForgeTab({
     setLastEdition(edition);
     setIsModalOpen(false);
     setEditingArmyId(null);
+    setNotice(null);
   }
 
   const handleCreateArmy = (formData: Omit<Army, 'id'>) => {
@@ -134,82 +145,95 @@ export default function OpenForgeTab({
   }
 
   return (
-    <section className="mx-4 mt-4">
-      <EditionToggle
-        edition={edition}
-        onChoose={(next) => onEditionViewChange((view) => chooseEdition(view, next))}
+    <>
+      <ArmyNotice
+        message={shownListNotice(notice, armies)}
+        onDismiss={() => setNotice(null)}
+        noTopBar
       />
-      <ActionButton
-        variant="create"
-        fullWidth
-        onClick={() => {
-          setEditingArmyId(null);
-          setIsModalOpen(true);
-        }}
-        disabled={!canCreate || armies.length >= MAX_ARMIES}
-        title={canCreate ? undefined : READ_ONLY_REASON}
-        className="mb-4 py-3 text-base font-bold shadow-card dark:shadow-card-dark"
-      >
-        {canCreate && armies.length >= MAX_ARMIES
-          ? `Army Limit Reached (${MAX_ARMIES})`
-          : 'Create Army'}
-      </ActionButton>
-      {[...(fullList === null ? [] : [fullList]), ...hiddenArmiesMessages(armies)].map((line) => (
-        <p key={line} className="mb-3 text-sm text-of-muted dark:text-of-muted-dark">
-          {line}
-        </p>
-      ))}
-
-      {isModalOpen && canCreate && (
-        <NewArmyModal
-          isOpen={true}
-          onClose={() => setIsModalOpen(false)}
-          armyCount={armies.length}
+      <section className="mx-4 mt-4">
+        <EditionToggle
           edition={edition}
-          onSubmit={handleCreateArmy}
+          onChoose={(next) => onEditionViewChange((view) => chooseEdition(view, next))}
         />
-      )}
-
-      <div>
-        {inListOrder(armiesOfEdition(armies, edition)).map((army) => (
-          <ArmyCard
-            key={army.id}
-            army={army}
-            // Resolve against the army this card renders by its id, not a render-time
-            // index, so several updates queued in one tick each hit their own army.
-            onDelete={() => setArmies((prevArmies) => prevArmies.filter((a) => a.id !== army.id))}
-            onView={() => {
-              setIsModalOpen(false);
-              setEditingArmyId(null);
-              setViewingArmyId(army.id);
-            }}
-            onEdit={() => {
-              setIsModalOpen(false);
-              setEditingArmyId(army.id);
-            }}
-            readOnly={readOnly}
-          />
-        ))}
-      </div>
-
-      {editingArmyId !== null && editingArmy !== undefined && (
-        <EditArmyModal
-          key={editingArmy.id}
-          isOpen={true}
-          onClose={() => setEditingArmyId(null)}
-          onSubmit={(updatedData) => {
-            // Functional updater, same reasoning as handleCreateArmy/onDelete
-            // above. Replace only the entry with the id this modal was opened for
-            // (the id is kept: the form data has none); if it is gone, change nothing.
-            const editedId = editingArmyId;
-            setArmies((prevArmies) =>
-              prevArmies.map((a) => (a.id === editedId ? applyArmyEdit(a, updatedData) : a))
-            );
+        <ActionButton
+          variant="create"
+          fullWidth
+          onClick={() => {
             setEditingArmyId(null);
+            setIsModalOpen(true);
           }}
-          army={editingArmy}
-        />
-      )}
-    </section>
+          disabled={!canCreate || armies.length >= MAX_ARMIES}
+          title={canCreate ? undefined : READ_ONLY_REASON}
+          className="mb-4 py-3 text-base font-bold shadow-card dark:shadow-card-dark"
+        >
+          {canCreate && armies.length >= MAX_ARMIES
+            ? `Army Limit Reached (${MAX_ARMIES})`
+            : 'Create Army'}
+        </ActionButton>
+        {[...(fullList === null ? [] : [fullList]), ...hiddenArmiesMessages(armies)].map((line) => (
+          <p key={line} className="mb-3 text-sm text-of-muted dark:text-of-muted-dark">
+            {line}
+          </p>
+        ))}
+
+        {isModalOpen && canCreate && (
+          <NewArmyModal
+            isOpen={true}
+            onClose={() => setIsModalOpen(false)}
+            armyCount={armies.length}
+            edition={edition}
+            onSubmit={handleCreateArmy}
+          />
+        )}
+
+        <div>
+          {inListOrder(armiesOfEdition(armies, edition)).map((army) => (
+            <ArmyCard
+              key={army.id}
+              army={army}
+              // Resolve against the army this card renders by its id, not a render-time
+              // index, so several updates queued in one tick each hit their own army.
+              onDelete={() => setArmies((prevArmies) => prevArmies.filter((a) => a.id !== army.id))}
+              onView={() => {
+                setIsModalOpen(false);
+                setEditingArmyId(null);
+                setNotice(null);
+                setViewingArmyId(army.id);
+              }}
+              onEdit={() => {
+                setIsModalOpen(false);
+                setNotice(null);
+                setEditingArmyId(army.id);
+              }}
+              readOnly={readOnly}
+            />
+          ))}
+        </div>
+
+        {editingArmyId !== null && editingArmy !== undefined && (
+          <EditArmyModal
+            key={editingArmy.id}
+            isOpen={true}
+            onClose={() => setEditingArmyId(null)}
+            onSubmit={(data, { rosterUnits, notice: changes }) => {
+              // Functional updater, same reasoning as handleCreateArmy/onDelete
+              // above. Replace only the entry with the id this modal was opened for
+              // (the id is kept: the form data has none); if it is gone, change nothing.
+              const editedId = editingArmyId;
+              setArmies((prevArmies) =>
+                prevArmies.map((a) =>
+                  a.id === editedId ? applyRosterEdit(a, data, rosterUnits).army : a
+                )
+              );
+              const editedName = data.armyName ?? editingArmy.armyName;
+              setNotice(describeListNotice(editingArmy.id, editedName, changes));
+              setEditingArmyId(null);
+            }}
+            army={editingArmy}
+          />
+        )}
+      </section>
+    </>
   );
 }

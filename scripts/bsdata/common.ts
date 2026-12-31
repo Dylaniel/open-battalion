@@ -215,6 +215,8 @@ export interface RunDiagnostics {
   excludedModels: Set<string>;
   /** Invulnerable saves that could not be read or placed (`invulnerableSaves.ts`). */
   invulnerableProblems: Set<string>;
+  /** What items change (`itemEffects.ts`): what can't be read, and the table rows met. */
+  itemEffects: { problems: Set<string>; met: Set<string> };
   /** Listed Transport datasheets met and texts that could not be read (`unitNumbers.ts`). */
   unitNumbers: { met: Set<string>; problems: Set<string> };
   /** Extra statline profiles read, and rows a datasheet could not give (`extraProfiles.ts`). */
@@ -321,6 +323,7 @@ export const newDiagnostics = (): RunDiagnostics => ({
   makeups: new Set<string>(),
   excludedModels: new Set<string>(),
   invulnerableProblems: new Set<string>(),
+  itemEffects: { problems: new Set<string>(), met: new Set<string>() },
   unitNumbers: { met: new Set<string>(), problems: new Set<string>() },
   extraProfiles: new Set<string>(),
   extraProfileProblems: new Set<string>(),

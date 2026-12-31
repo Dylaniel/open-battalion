@@ -18,17 +18,19 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
     ExportAllArmiesControl, ImportAllArmiesPanel, BackupsSection
   ArmiesNotices              every notice about saved armies (DismissibleNotice); only above OpenForgeTab
   OpenForgeTab               the chosen edition's army list, New modal flag
+    ArmyNotice               above the list: what an edit from it did to the army's units; gone with that army
     EditionToggle, ArmyCard  the toggle; one army in the list, with its edition bookmark
     NewArmyModal             create form, inline in the list; contains ImportArmyPanel
     EditArmyModal            pop-up (FormDialog); opened from a list card or from ArmyHeaderCard. A faction
                              or chapter change waits for the new roster and can be refused
-                             (`utils/factionChange.ts`)
+                             (`utils/factionChange.ts`), then converts the units to its versions
+                             (`utils/rosterConversion.ts`; the parent runs that again in its updater)
     ArmyDetailTab            one army; unit add, delete, duplicate, warlord; the 4,000-point ceiling
       ArmyTopBar, ArmyHeaderCard (ExportArmyControl, DownloadArmyButton), WarlordWarningBanner, CeilingAlert, ArmyNotice
       CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
       UnitDetailTab          one unit; draws `resolveUnit(unit)`, its clicks change the stored unit
         MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
-        UnitStatsCard        StatGrid per model type (`changed` highlights [Crucible] changes), WeaponRows (both also used by AvailableUnitRow), then each extra statline with its weapons and the transport and Orders line (`utils/unitNumbers.ts`); StatCell is one labelled value of a statline or a weapon
+        UnitStatsCard        StatGrid per model type, as `drawItemEffects` draws it (`changed` marks [Crucible] and item changes, `notes` the items that change no number), WeaponRows (both also used by AvailableUnitRow), then each extra statline with its weapons and the transport and Orders line (`utils/unitNumbers.ts`); StatCell is one labelled value of a statline or a weapon
         UnitModelsSection    "Models and Wargear": a WargearTypeBlock per model type, then UnitWargearBlock
           WargearTypeBlock   WargearItemRow per item; a one-model type adds a WargearGroupBlock per top-level choice group; WargearEffectNote
             WargearGroupBlock  WargearGroupOptionRow per option; WargearChildGroups renders nested bundle choice groups (`parentOptionId`) indented below the option row
@@ -76,7 +78,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 ## Patterns to reuse
 
 - **Inline errors:** `role="alert"` text under the form. A change refused by the points ceiling or the [Crucible], copies-of-a-datasheet, allied-unit (`allyLimits.ts`), `armyMax`, units-kept-apart or Warlord rules uses `CeilingAlert`; add, Duplicate, Make Warlord and delete get the line from `utils/armyActions.ts`, a unit change from `getArmyChangeError` (`armyLimits.ts`). The picker filters sections with `isOfferedUnder` (`armyCategories.ts`), so `allyGroup` units appear under Allied Units only.
-- **What a change did besides what was asked** (the Warlord mark moved): `ArmyNotice`, a `status` region that stays mounted and sticks below the top bar; it clears when a save reverts (`revertToken` from `OpenForgeApp`). A saved army edit clears it and `CeilingAlert`.
+- **What a change did besides what was asked** (the Warlord mark moved, units took their new roster's version): `ArmyNotice`, a `status` region that stays mounted and sticks below the top bar (on the army list, at the top); several lines are joined with a line break and a long message scrolls inside itself. It clears when a save reverts (`revertToken` from `OpenForgeApp`). A saved army edit replaces it with its own, or clears it, and clears `CeilingAlert`. The list's also clears on opening or editing an army and on an edition switch.
 - **Advisories** never block: `WarlordWarningBanner` (`role="status"`; the edition's composition warnings, then `getForeignUnitWarnings`), the unit screen's warnings, and the amber badge on `ArmyUnitRow`, which lists the same `getUnitTypeWarnings`.
 - **⋮ menu** (`ArmyUnitRow`, content in `UnitMenu`): the button, the closing overlay and the menu box all call `e.stopPropagation()`, or the row opens. The open id lives in `ArmyDetailTab`, so only one menu is open. `UnitMenu` is mounted only while open, so its delete question resets on close; the question takes the menu's place, and Cancel closes the menu.
 - **Delete asks first** (owner decision 2026-12-23): an army always (`ArmyCard`), a unit only when `isUnitChanged` (`utils/unitChanges.ts`), Clear All and a backup's Delete always. Every delete question uses `ConfirmDialog`, always in the centre of the screen (heading, line and buttons centred; "DELETE" stacked above a slightly larger "CANCEL"; the owner made "DELETE" smaller and kept it off the bottom on purpose, so it is harder to press by accident); mount it only while asking. It guards against a double tap itself (clicks in its first 500 ms are ignored), so no caller has to.
@@ -84,7 +86,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 
 ## Before you change the unit screen (task 8.04)
 
-- **Drawn and stored unit.** Stats, weapons and abilities are drawn from `resolveUnit` (`utils/resolveUnit.ts`: a [Crucible] character's follow its picks), here, in the picker row and in Battle Mode. Never hand its result to a handler.
+- **Drawn and stored unit.** Stats, weapons and abilities are drawn from `resolveUnit` (`utils/resolveUnit.ts`: a [Crucible] character's follow its picks), here, in the picker row and in Battle Mode. Over it, `drawItemEffects` (`utils/itemEffects.ts`) adds what held items change: in `UnitStatsCard`, the picker row and Battle Mode. Never hand either result to a handler.
 - **One view per render.** `UnitDetailTab` builds `getUnitTypeView`, `getUnitGearView`, `getTypeLabels`, `getHeaderReasons` and `getUnitTypeWarnings` once (`useMemo` on the unit) and passes slices down. A view can take about 11 ms, so a block or row must never build its own.
 - **Clicks derive from `prevUnit`** inside `onUpdate((prevUnit) => ...)`, through `applyTypeCountChange`, `applyTypeItemChange`, `applyTypeWargearChange` or `applyUnitGearChange`. They set `totalPoints` themselves: a header click changes the tier, and any click can add or take a paid item.
 - **What a click took away:** the `apply...` functions report it through `onRemoved`; `CrucibleNoticeBanner` is the one place it shows (the name is from 20.20, when only [Crucible] characters had it). The line stays until it is dismissed, a newer loss replaces it or the unit is left, however the unit changes meanwhile (`nextRemovedPicks`). It also clears when the stored list is put back or replaced (`revertToken`, `replaceToken`), which may bring back what it names.

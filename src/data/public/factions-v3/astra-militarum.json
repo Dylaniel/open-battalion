@@ -4942,7 +4942,27 @@
           "grenadier-gauntlet": "Grenadier gauntlet"
         },
         "typeId": "bullgryn",
-        "typeName": "Bullgryn"
+        "typeName": "Bullgryn",
+        "itemEffects": [
+          {
+            "name": "Slabshield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "slabshield-slabshield"
+            ]
+          },
+          {
+            "name": "Brute Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "slabshield-brute-shield"
+            ]
+          }
+        ]
       },
       "bullgryn-bone-ead": {
         "id": "bullgryn-bone-ead",
@@ -5033,7 +5053,27 @@
           "slabshield": "Slabshield"
         },
         "typeId": "bullgryn-bone-ead",
-        "typeName": "Bullgryn Bone 'ead"
+        "typeName": "Bullgryn Bone 'ead",
+        "itemEffects": [
+          {
+            "name": "Slabshield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "slabshield-slabshield"
+            ]
+          },
+          {
+            "name": "Brute Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "slabshield-brute-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -5965,7 +6005,19 @@
           "regimental-standard-and-lasgun": "Regimental standard and lasgun"
         },
         "typeId": "cadian-veteran-guardsman-w-regimental-standard",
-        "typeName": "Cadian Veteran Guardsman w/ Regimental standard"
+        "typeName": "Cadian Veteran Guardsman w/ Regimental standard",
+        "itemEffects": [
+          {
+            "name": "Regimental Standard",
+            "add": {
+              "objectiveControl": 1
+            },
+            "optionIds": [
+              "wargear-options-regimental-standard-and-lasgun"
+            ],
+            "wholeUnit": true
+          }
+        ]
       },
       "cadian-veteran-guardsman": {
         "id": "cadian-veteran-guardsman",
@@ -9430,7 +9482,16 @@
           "lasgun": "Lasgun"
         },
         "typeId": "veteran-guardsman",
-        "typeName": "Veteran Guardsman"
+        "typeName": "Veteran Guardsman",
+        "itemEffects": [
+          {
+            "name": "Regimental Standard",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "veteran-guardsman-w-medi-pack": {
         "id": "veteran-guardsman-w-medi-pack",
@@ -20379,7 +20440,16 @@
           "power-weapon": "Power weapon"
         },
         "typeId": "lesks-hero-4",
-        "typeName": "Lesk's Hero"
+        "typeName": "Lesk's Hero",
+        "itemEffects": [
+          {
+            "name": "Regimental Banner",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -23348,7 +23418,16 @@
           "regimental-standard": "Regimental standard"
         },
         "typeId": "veteran-guardsman-w-regimental-standard",
-        "typeName": "Veteran Guardsman w/ Regimental standard"
+        "typeName": "Veteran Guardsman w/ Regimental standard",
+        "itemEffects": [
+          {
+            "name": "Regimental Standard",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -31365,7 +31444,16 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "tempestus-scion",
-        "typeName": "Tempestus Scion"
+        "typeName": "Tempestus Scion",
+        "itemEffects": [
+          {
+            "name": "Regimental Standard",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "tempestus-scion-w-master-vox": {
         "id": "tempestus-scion-w-master-vox",
@@ -32849,7 +32937,27 @@
           "ripper-gun": "Ripper gun"
         },
         "typeId": "ogryn-bodyguard",
-        "typeName": "Ogryn Bodyguard"
+        "typeName": "Ogryn Bodyguard",
+        "itemEffects": [
+          {
+            "name": "Slabshield",
+            "set": {
+              "wounds": 7
+            },
+            "optionIds": [
+              "huge-knife-slabshield"
+            ]
+          },
+          {
+            "name": "Brute Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "huge-knife-brute-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

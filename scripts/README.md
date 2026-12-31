@@ -6,8 +6,8 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 
 | File | What it does |
 |---|---|
-| `parse-bsdata.ts` | The 10th-edition parser and entry point (`main()` on load, not test-importable). Reads `raw-data/` and `src/data/stat-corrections.json`, writes private data to `src/data/factions-v3/` and `src/data/chapterOverlays.json`. |
-| `export-public-data.ts` | Thin CLI (`npm run export:public-data`) writing the prose-free public data from the private library (`--source`, `--out`, `--check`). Pure work is `bsdata/publicExport.ts`. |
+| `parse-bsdata.ts` | The 10th-edition parser and entry point. Reads `raw-data/` and `src/data/stat-corrections.json`, writes private data to `src/data/factions-v3/` and `src/data/chapterOverlays.json`. |
+| `export-public-data.ts` | Thin CLI (`npm run export:public-data`) writing the prose-free public data from the private library. Pure work is `bsdata/publicExport.ts`. |
 | `dataDirs.mjs` | Resolves `@openforge-data` unconditionally to `src/data/public` for Next and Vitest. |
 | `publicDataShape.mjs` | Std-lib-only zero-prose validator (`findProse`, `isCanonicalJson`, `UNIT_KEYS`) shared by the public exporter and commit guard. |
 | `bsdata/common.ts` | Side-effect-free parser helpers: XML plumbing, `slug`, `uniqueId`, index types and `resolve`, `walkSubtree`, `RunDiagnostics`, `selectionBounds`. |
@@ -32,6 +32,7 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `bsdata/abilities.ts` | `recordAbilities`: a unit's own `abilities`. Pure. |
 | `bsdata/addedRules.ts` | Rule-name normalisation, link value overrides, added/removed/excluded rules. Pure. |
 | `bsdata/invulnerableSaves.ts` | Saves outside [Crucible], from ability texts onto statlines. Pure. |
+| `bsdata/itemEffects.ts` | What items change, read from their texts, on their holders. Pure. |
 | `bsdata/unitNumbers.ts` | Transport capacity and Orders read from their texts, with tables by datasheet id. Pure. |
 | `bsdata/extraProfiles.ts` | Listed statlines that are no model of the unit: a pilot, an added model. Pure. |
 | `bsdata/hidden.ts` | Three-valued `hidden` visibility with no detachment chosen. Pure. |
@@ -106,7 +107,7 @@ To remove only a link, in Git Bash, PowerShell or cmd: `node -e "require('fs').r
 
 ## Running it
 
-- `npm run parse:bsdata` parses every mapped catalogue, writes private data (`src/data/factions-v3/`, `src/data/chapterOverlays.json`) and prints a report. Needs `raw-data/` and `src/data/stat-corrections.json` (8 GB heap).
+- `npm run parse:bsdata` parses every mapped catalogue, writes the private data and prints a report. Needs `raw-data/` and `src/data/stat-corrections.json` (8 GB heap).
 - `npm run export:public-data` writes the prose-free public dataset (`--source` for the private 10th library, `--out` to override the public output dir, `--check` to verify bytes without writing). Never reads the local `src/data/factions-v3` link.
 - `npm run parse:11e` reads `warhammerEditionData/11th/sources/` in the private data repo and writes `warhammerEditionData/11th/reports/` and `warhammerEditionData/11th/factions/` there; `-- --data <data repo>` points at another copy. It needs no link (`scripts/ed11/README.md`).
 - `npm run parse:bsdata -- --validate` validates existing `factions-v3/` files (`runValidateOnly`).
