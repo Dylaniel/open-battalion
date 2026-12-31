@@ -18,7 +18,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
     ExportAllArmiesControl, ImportAllArmiesPanel, BackupsSection
   ArmiesNotices              every notice about saved armies (DismissibleNotice); only above OpenForgeTab
   OpenForgeTab               the chosen edition's army list, New modal flag
-    ArmyNotice               above the list: what an edit from it did to the army's units
+    ArmyNotice               above the list: what an edit from it did to the army's units; gone with that army
     EditionToggle, ArmyCard  the toggle; one army in the list, with its edition bookmark
     NewArmyModal             create form, inline in the list; contains ImportArmyPanel
     EditArmyModal            pop-up (FormDialog); opened from a list card or from ArmyHeaderCard. A faction
