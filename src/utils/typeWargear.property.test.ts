@@ -21,7 +21,8 @@ import { findModelType, getModelTypes, isPlainMember } from './modelTypes';
 import { sanitizeWargear } from './storedArmyShape';
 import { unprintedMinimums } from './testRemovalOracle';
 import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
-import { getUnitGearWarnings } from './unitGear';
+import type { Finding } from './typeFindings';
+import { collectUnitGearFindings, formatUnitGearWarning } from './unitGear';
 import { buildItems, countItem, itemKeyOf } from './typeItems';
 import type { ItemModel } from './typeItems';
 import type { ItemEffect, TypeView } from './typeWargear';
@@ -42,16 +43,20 @@ import {
   moveModel,
   normalizeModelGroupComposition,
 } from './unitUtils';
-import { applyWargearChange, getUnitWargearView } from './unitWargear';
-import { getUnitWarnings } from './unitWarnings';
-import { dropImpossiblePicks, effectiveWargear } from './wargearSelection';
-import type { WargearCounts } from './wargearSelection';
+import {
+  changeWargear,
+  dropImpossiblePicks,
+  effectiveWargear,
+  getWargearView,
+  sameWargear,
+} from './wargearSelection';
+import type { WargearAction, WargearCounts } from './wargearSelection';
 import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
 
 /**
  * The property test of design 8.00 section 3.5: over every real unit (all of `factions-v3`), a
  * seeded random walk of type actions with the invariants checked after every step. About half
- * the units start from a state reached by a few of today's per-group actions (an "old save",
+ * the units start from a state reached by a few per-group clicks (an "old save",
  * which may already carry warnings); the others from the default state. Three in four steps
  * pick among the clicks the view says are enabled, the rest among all clicks, so refusals stay
  * tested. Every refused or bundled item click in a type of up to four members is also searched by brute
@@ -92,37 +97,51 @@ const hash = (text: string): number => {
   return h >>> 0;
 };
 
-const OVER = /(\d+)(?: models| in the unit| chosen)?,? over its limit of (\d+)/;
-const UNDER = /(\d+) models, below its minimum of (\d+)/;
-const MISSING = / \((\d+) more\)/;
+/** Every finding in the unit's state. */
+const findingsOf = (unit: Unit): Finding[] =>
+  collectFindings(unit, normalizeModelGroupComposition(unit, unit.composition), unit.wargear);
 
 /**
- * How far each limit warning is past its limit (or below its minimum), per warning text with its
- * numbers cut out: a list per text, largest first, so two groups with the same name are two
- * entries and never net out.
+ * How far each limit finding is past its limit (or below its minimum), by its kind and ids. A
+ * model group's counts, a choice group's, an option's, a unit-wide cap's and a shared limit's:
+ * not the whole unit's size, a missing required model or unit-level gear. This is the walk's own
+ * judge, apart from the click's (`introducesViolation`).
  */
-const excessOf = (warnings: string[]): Record<string, number[]> => {
-  const excess: Record<string, number[]> = {};
-  const push = (key: string, value: number): void => {
-    (excess[key] = excess[key] ?? []).push(value);
-  };
-  warnings.forEach((w) => {
-    const over = OVER.exec(w);
-    const under = UNDER.exec(w);
-    if (over !== null) push(w.replace(OVER, '#over'), Number(over[1]) - Number(over[2]));
-    else if (under !== null) push(w.replace(UNDER, '#under'), Number(under[2]) - Number(under[1]));
+const excessOf = (findings: Finding[]): Record<string, number> => {
+  const excess: Record<string, number> = {};
+  findings.forEach((f) => {
+    switch (f.kind) {
+      case 'modelsOver':
+        excess[`${f.kind}|${f.groupId}`] = f.count - f.limit;
+        break;
+      case 'modelsUnder':
+        excess[`${f.kind}|${f.groupId}`] = f.limit - f.count;
+        break;
+      case 'groupOver':
+        excess[`${f.kind}|${f.groupId}|${f.choiceGroupId}`] = f.total - f.limit;
+        break;
+      case 'optionOver':
+        excess[`${f.kind}|${f.groupId}|${f.optionId}`] = f.count - f.limit;
+        break;
+      case 'unitOptionOver':
+        excess[`${f.kind}|${f.optionId}`] = f.count - f.limit;
+        break;
+      case 'sharedOver':
+        excess[`${f.kind}|${f.limitId}`] = f.count - f.limit;
+        break;
+      case 'sharedUnder':
+        excess[`${f.kind}|${f.limitId}`] = f.limit - f.count;
+        break;
+    }
   });
-  Object.keys(excess).forEach((key) => excess[key].sort((x, y) => y - x));
   return excess;
 };
 
 /** The first limit that is newly violated or further violated than before, or undefined. */
-const worsened = (before: string[], after: string[]): string | undefined => {
+const worsened = (before: Finding[], after: Finding[]): string | undefined => {
   const was = excessOf(before);
   const now = excessOf(after);
-  return Object.keys(now).find((key) =>
-    now[key].some((value, i) => value > 0 && value > ((was[key] ?? [])[i] ?? 0))
-  );
+  return Object.keys(now).find((key) => now[key] > 0 && now[key] > (was[key] ?? 0));
 };
 
 /**
@@ -131,8 +150,10 @@ const worsened = (before: string[], after: string[]): string | undefined => {
  * changes weapons puts the Theyn's weapon over its limit until then. Named here, not asked of the
  * engine: any other unit, group or click that makes a limit worse still fails.
  */
-const THEYN_WEAPON =
-  /^Yaegir Theyn: (?:Bolt shotgun|Bolt revolver and plasma knife) \d+, over its limit of \d+$/;
+const isTheynWeapon = (f: Finding): boolean =>
+  f.kind === 'optionOver' &&
+  f.groupId === 'yaegir-theyn' &&
+  (f.optionId === 'weapon-bolt-shotgun' || f.optionId === 'weapon-bolt-revolver-and-plasma-knife');
 
 /**
  * The other click that may take an item away on a "+" (task 21.24, design 4.3): a default that is
@@ -145,21 +166,17 @@ const TRADED_WEAPONS: Record<string, readonly string[]> = {
   'XV9 Hazard Battlesuits [Legends]': ['fusion cascade', 'twin hazard burst cannon'],
 };
 
-/** Unpicked choices per "Choose ..." warning (its "(N more)" counted), keyed by the text without it. */
-const missingOf = (warnings: string[]): Record<string, number> => {
+/** Unpicked required choices, by model group and choice group. */
+const missingOf = (findings: Finding[]): Record<string, number> => {
   const missing: Record<string, number> = {};
-  warnings
-    .filter((w) => w.startsWith('Choose'))
-    .forEach((w) => {
-      const n = MISSING.exec(w);
-      const key = w.replace(MISSING, '');
-      missing[key] = (missing[key] ?? 0) + (n === null ? 1 : Number(n[1]));
-    });
+  findings.forEach((f) => {
+    if (f.kind === 'choose') missing[`${f.groupId}|${f.choiceGroupId}`] = f.missing;
+  });
   return missing;
 };
 
 /** The first choice that is newly unpicked or more unpicked than before, or undefined. */
-const moreMissing = (before: string[], after: string[]): string | undefined => {
+const moreMissing = (before: Finding[], after: Finding[]): string | undefined => {
   const was = missingOf(before);
   const now = missingOf(after);
   return Object.keys(now).find((key) => now[key] > (was[key] ?? 0));
@@ -472,7 +489,28 @@ const clicksOf = (unit: Unit, view: TypeView): Click[] => {
   return clicks;
 };
 
-/** A state reached by a few of today's per-group actions, as the screen made them. */
+/** The per-group view of the unit's own (normalised) composition and picks. */
+const groupViews = (unit: Unit) =>
+  getWargearView(unit, normalizeModelGroupComposition(unit, unit.composition), unit.wargear);
+
+/** The unit after one click on a model group's choice (`changeWargear`), repriced. */
+const changeGroup = (
+  unit: Unit,
+  modelGroupId: string,
+  optionId: string,
+  action: WargearAction
+): Unit => {
+  const composition = normalizeModelGroupComposition(unit, unit.composition);
+  const next = changeWargear(unit, composition, unit.wargear, modelGroupId, optionId, action);
+  if (sameWargear(next, unit.wargear)) return unit;
+  const updated: Unit = { ...unit };
+  if (next === undefined) delete updated.wargear;
+  else updated.wargear = next;
+  updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
+  return updated;
+};
+
+/** A state reached by a few per-group clicks, as a saved army may hold it. */
 const oldSaveState = (sheet: Unit, random: () => number): Unit => {
   let unit = createArmyUnit(sheet);
   const groups = Object.values(sheet.modelGroups ?? {});
@@ -485,7 +523,7 @@ const oldSaveState = (sheet: Unit, random: () => number): Unit => {
       updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
       unit = updated;
     } else {
-      const views = getUnitWargearView(unit).filter((v) => v.models > 0 && v.groups.length > 0);
+      const views = groupViews(unit).filter((v) => v.models > 0 && v.groups.length > 0);
       if (views.length === 0) continue;
       const view = views[Math.floor(random() * views.length)];
       const group = view.groups[Math.floor(random() * view.groups.length)];
@@ -499,7 +537,7 @@ const oldSaveState = (sheet: Unit, random: () => number): Unit => {
           : random() < 0.7
             ? 'add'
             : 'remove';
-      unit = applyWargearChange(unit, view.id, option.id, action);
+      unit = changeGroup(unit, view.id, option.id, action);
     }
   }
   return unit;
@@ -666,7 +704,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
             const click = pick(live ? enabled : clicks);
             const before = unit;
             const beforeTotals = typeTotals(unit);
-            const beforeWarnings = getUnitWarnings(before);
+            const beforeFindings = findingsOf(before);
             const beforeItems = click.kind === 'oneModel' ? {} : itemCountsOf(before, view.id);
             const clickedItem = view.items.find((i) => i.key === click.itemKey);
             if (
@@ -854,10 +892,10 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               });
             }
 
-            const afterWarnings = getUnitWarnings(unit);
+            const afterFindings = findingsOf(unit);
             if (click.kind === 'oneModel') {
-              // A one-model click is exactly today's checkbox on that group; cascades are warned.
-              const old = applyWargearChange(
+              // A one-model click is exactly the per-group click on that group; cascades are warned.
+              const old = changeGroup(
                 before,
                 view.memberIds[0],
                 click.optionId as string,
@@ -874,7 +912,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                 fail(unit, step, `one-model ${click.what} differs from changeWargear`);
               }
             } else {
-              // No limit newly violated or further violated, by the per-group engine's own warnings.
+              // No limit newly violated or further violated, by the walk's own judge of the findings.
               const squad =
                 sheet.name === 'Hernkyn Yaegirs' &&
                 view.id === 'hernkyn-yaegir' &&
@@ -889,15 +927,15 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               );
               const allowUnder =
                 click.kind === 'header' && (click.delta > 0 || unitHasSizeRaisedMin);
-              const judged = (warnings: string[]): string[] =>
-                warnings.filter(
-                  (w) => (!squad || !THEYN_WEAPON.test(w)) && (!allowUnder || !UNDER.test(w))
+              const judged = (findings: Finding[]): Finding[] =>
+                findings.filter(
+                  (f) => (!squad || !isTheynWeapon(f)) && (!allowUnder || f.kind !== 'modelsUnder')
                 );
-              const worse = worsened(judged(beforeWarnings), judged(afterWarnings));
+              const worse = worsened(judged(beforeFindings), judged(afterFindings));
               if (
                 worse === undefined &&
                 squad &&
-                worsened(beforeWarnings, afterWarnings) !== undefined
+                worsened(beforeFindings, afterFindings) !== undefined
               ) {
                 theynExempted += 1;
               }
@@ -908,7 +946,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                   `limit worse: ${worse} [${click.what} on ${view.id}] BEFORE ${JSON.stringify(before.composition)} ${JSON.stringify(before.wargear)} AFTER ${JSON.stringify(unit.composition)} ${JSON.stringify(unit.wargear)}`
                 );
               }
-              const addedChoose = moreMissing(beforeWarnings, afterWarnings);
+              const addedChoose = moreMissing(beforeFindings, afterFindings);
               if (addedChoose !== undefined) {
                 const grew = Object.keys(unit.composition ?? {}).filter(
                   (id) => (unit.composition?.[id] ?? 0) > (before.composition?.[id] ?? 0)
@@ -927,22 +965,27 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               }
             }
 
-            // The type warnings are the same rules in other words.
+            // The type warnings say every finding, one sentence per limit.
             const unitGearW = new Set(
-              getUnitGearWarnings(unit, normal, effectiveWargear(unit, normal, unit.wargear))
+              collectUnitGearFindings(
+                unit,
+                normal,
+                effectiveWargear(unit, normal, unit.wargear),
+                unit.unitWargear
+              ).map((f) => formatUnitGearWarning(unit, f))
             );
             const afterNew = getUnitTypeWarnings(unit).filter((w) => !unitGearW.has(w));
             const typeChoose = /^(?:Vector \d+: )?Choose/;
             // The type screen leaves out minimums no datasheet prints (task 21.93).
-            const limitsOld =
-              afterWarnings.filter((w) => !w.startsWith('Choose')).length -
-              unprintedMinimums(unit, normal, collectFindings(unit, normal, unit.wargear));
-            const limitsNew = afterNew.filter((w) => !typeChoose.test(w)).length;
-            if (limitsOld !== limitsNew) {
-              fail(unit, step, 'type warnings differ from unit warnings');
+            const limitsFound =
+              Object.keys(excessOf(afterFindings)).length -
+              unprintedMinimums(unit, normal, afterFindings);
+            const limitsSaid = afterNew.filter((w) => !typeChoose.test(w)).length;
+            if (limitsFound !== limitsSaid) {
+              fail(unit, step, 'type warnings differ from findings');
             }
             if (
-              afterWarnings.some((w) => w.startsWith('Choose')) !==
+              afterFindings.some((f) => f.kind === 'choose') !==
               afterNew.some((w) => typeChoose.test(w))
             ) {
               fail(unit, step, 'choose warnings differ');

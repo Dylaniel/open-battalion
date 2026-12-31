@@ -1,10 +1,9 @@
 /**
  * What is over a limit or still to choose, as short sentences that name the model type (task
- * 8.03): the counterpart of `getUnitWarnings` / `getWargearWarnings` for the screen by type,
- * where the user no longer sees the loadout groups ("Sternguard Veteran w/ Special Weapon").
- * Same rules, same findings (`typeFindings.ts`); only the wording differs. Never blocks. A
- * member of a type with several members is named by its loadout in brackets ("Sternguard
- * Veteran (Special Weapon): 2 models, over its limit of 1"). One finding says nothing here
+ * 8.03): the findings of `typeFindings.ts` in words, for the screen by type, where the user does
+ * not see the loadout groups ("Sternguard Veteran w/ Special Weapon"). Never blocks. A member
+ * of a type with several members is named by its loadout in brackets ("Sternguard Veteran
+ * (Special Weapon): 2 models, over its limit of 1"). One finding says nothing here
  * (`isDerivedShortfall`).
  */
 

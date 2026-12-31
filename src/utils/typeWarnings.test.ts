@@ -4,7 +4,6 @@ import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/type
 import { getTypeWarnings } from './typeWarnings';
 import { getUnitTypeWarnings } from './unitTypeWargear';
 import { createArmyUnit } from './unitUtils';
-import { getUnitWarnings } from './unitWarnings';
 import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 
 // Real units from factions-v3: fast, but with an explicit timeout so a loaded suite cannot trip the default.
@@ -45,9 +44,6 @@ describe.runIf(HAS_REAL_DATA)(
           'battle-sister-w-special-weapon': 1,
         },
       };
-      expect(getUnitWarnings(unit)).toEqual([
-        'Choose special weapons for Battle Sister w/ Special Weapon',
-      ]);
       expect(getUnitTypeWarnings(unit)).toEqual(['Choose special weapons for 1 Battle Sister']);
     });
 
@@ -85,9 +81,6 @@ describe.runIf(HAS_REAL_DATA)(
           },
         },
       };
-      expect(getUnitWarnings(unit)).toEqual([
-        'Sternguard Veteran w/ Special Weapon: 2 models, over its limit of 1',
-      ]);
       expect(getUnitTypeWarnings(unit)).toEqual([
         'Sternguard Veteran (Special Weapon): 2 models, over its limit of 1',
       ]);
@@ -124,7 +117,62 @@ describe.runIf(HAS_REAL_DATA)(
       expect(getUnitTypeWarnings(unit)).toEqual([
         'Venom cannon: 2 in the unit, over its limit of 1 per unit',
       ]);
-      expect(getUnitWarnings(unit)).toEqual(getUnitTypeWarnings(unit));
+    });
+
+    const specials = {
+      'sternguard-veteran-w-special-weapon': {
+        'weapon-option-pyrecannon': 1,
+        'weapon-option-sternguard-heavy-bolter': 1,
+      },
+    };
+    const sternguardOf = (models: number, veterans: number, wargear?: Unit['wargear']): Unit => ({
+      ...sternguard,
+      composition: {
+        'sternguard-veteran-sergeant': 1,
+        'sternguard-veteran-w-bolt-rifle': models - 1 - veterans,
+        'sternguard-veteran-w-special-weapon': veterans,
+      },
+      wargear,
+    });
+
+    it('is empty for two special weapon veterans at exactly 10 models, once they have weapons', () => {
+      expect(getUnitTypeWarnings(sternguardOf(10, 2, specials))).toEqual([]);
+    });
+
+    it('names the over-limit loadout at 9 models with two, and keeps the wargear quiet', () => {
+      expect(getUnitTypeWarnings(sternguardOf(9, 2, specials))).toEqual([
+        'Sternguard Veteran (Special Weapon): 2 models, over its limit of 1',
+      ]);
+    });
+
+    it('adds the unpicked required choice', () => {
+      expect(getUnitTypeWarnings(sternguardOf(10, 2))).toEqual([
+        'Choose a weapon option for 2 Sternguard Veterans',
+      ]);
+    });
+
+    it('warns for a fresh Battle Sisters Squad only once a special or heavy weapon sister is in', () => {
+      const composition = (heavy: number): Record<string, number> => ({
+        'sister-superior': 1,
+        'battle-sister': 9 - heavy,
+        'battle-sister-w-special-or-heavy-weapon': heavy,
+      });
+      expect(getUnitTypeWarnings({ ...sisters, composition: composition(0) })).toEqual([]);
+      expect(getUnitTypeWarnings({ ...sisters, composition: composition(1) })).toEqual([
+        'Choose a weapon for 1 Battle Sister',
+      ]);
+      expect(
+        getUnitTypeWarnings({
+          ...sisters,
+          composition: composition(1),
+          wargear: { 'battle-sister-w-special-or-heavy-weapon': { 'weapon-meltagun': 1 } },
+        })
+      ).toEqual([]);
+    });
+
+    it('does not warn for a count a priced tier has itself (Sanctifiers hand flamers)', () => {
+      const sanctifiers = realUnit(loadRealFactionSync('adepta-sororitas'), 'sanctifiers');
+      expect(getUnitTypeWarnings(sanctifiers)).toEqual([]);
     });
 
     it('is empty for a stand-in and for a unit without model groups', () => {

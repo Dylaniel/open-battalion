@@ -426,24 +426,6 @@ export const moveModel = (
 };
 
 /**
- * What a ModelGroup's counter shows and allows (task 6.9b): its effective `min` / `max` in the
- * unit's composition, and whether a "-" or "+" click would change anything (the click itself is
- * `applyModelGroupDelta`, so the buttons and the click can never disagree).
- */
-export const getModelGroupCounterState = (
-  unit: Unit,
-  group: ModelGroup
-): { min: number; max: number; canDecrease: boolean; canIncrease: boolean } => {
-  const composition = normalizeModelGroupComposition(unit, unit.composition);
-  const current = composition[group.id] ?? group.minQuantity;
-  return {
-    ...getModelGroupBounds(unit, group, composition),
-    canDecrease: applyModelGroupDelta(unit, group, -1)[group.id] < current,
-    canIncrease: applyModelGroupDelta(unit, group, 1)[group.id] > current,
-  };
-};
-
-/**
  * Resolve a representative statline for display purposes (e.g. the
  * unit-picker preview stat block), taken from a model a new squad has
  * (`getStartingComposition`): the first such `leader` group, else the

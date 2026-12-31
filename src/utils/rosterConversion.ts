@@ -59,11 +59,9 @@ type Counts = Record<string, number>;
 // Matching the old datasheet's model groups and items to the new one's
 // ---------------------------------------------------------------------------
 
-const plain = (text: string): string => text.replace(/[‘’]/g, "'").trim().toLowerCase();
-
 /** What two names of the same item have in common, however each roster words the list. */
 const itemKey = (name: string): string =>
-  plain(name)
+  datasheetKey(name)
     .replace(/\btwo\b/g, '2')
     .replace(/-/g, ' ')
     .split(/\s*(?:,|\+|\band\b)\s*/)
@@ -77,7 +75,7 @@ const equipmentKey = (group: ModelGroup): string =>
 
 const GROUP_TESTS: ReadonlyArray<(a: ModelGroup, b: ModelGroup) => boolean> = [
   (a, b) => a.id === b.id,
-  (a, b) => plain(a.name) === plain(b.name),
+  (a, b) => datasheetKey(a.name) === datasheetKey(b.name),
   (a, b) => equipmentKey(a) === equipmentKey(b),
 ];
 
@@ -326,8 +324,8 @@ const gearOf = (
 /**
  * `carried` with each standard item of the old models that the new version only offers as a
  * choice: stored in a slot that holds no pick, preferably one whose default the old models didn't
- * carry. What `allows` refuses is added to `removed`. An item the new version doesn't offer
- * follows the new datasheet.
+ * carry. What `allows` refuses, or what every such slot already holds a pick against, is added to
+ * `removed`. An item the new version doesn't offer follows the new datasheet.
  */
 const keepStandardGear = (
   unit: Unit,
@@ -355,15 +353,18 @@ const keepStandardGear = (
         (old.total[key] ?? 0) - (now.total[key] ?? 0)
       );
       if (lost <= 0) continue;
-      const open = choices.options.filter(
+      const offered = choices.options.filter(
         (option) =>
           itemKey(optionLabel(option)) === key &&
           slotOf(choices, option) !== undefined &&
-          !isDefault(choices, option) &&
-          !isFilled(picks, toId, choices, option.groupId)
+          !isDefault(choices, option)
       );
+      const open = offered.filter((option) => !isFilled(picks, toId, choices, option.groupId));
       const option = open.find((o) => !displaces(o)) ?? open[0];
-      if (option === undefined) continue;
+      if (option === undefined) {
+        if (offered.length > 0) removed.add(item.name);
+        continue;
+      }
       const next = withPick(picks, toId, option.id, lost);
       if (allows(picks, next)) picks = next;
       else removed.add(item.name);
@@ -396,8 +397,7 @@ const carryComposition = (unit: Unit, sheet: Unit, map: Map<string, string>): Co
     counts[group.id] =
       count >= group.minQuantity || count < old.minQuantity ? count : group.minQuantity;
   }
-  let missing =
-    totalModelsOf(unit, before) - groups.reduce((sum, group) => sum + counts[group.id], 0);
+  let missing = totalModelsOf(unit, before) - totalModelsOf(sheet, counts);
   for (const group of groups) {
     if (missing === 0) break;
     const bounds = getModelGroupBounds(sheet, group, counts);
@@ -662,7 +662,7 @@ const describeChange = (
   for (const unit of unmarked) {
     lines.push({ unit: unit.name, text: "can't be your Warlord here, so the mark is off" });
   }
-  const all = [...countLines([...lines, ...choices])];
+  const all = countLines([...lines, ...choices]);
   if (warlordNotice !== null) all.push(warlordNotice);
   if (all.length === 0) return null;
   return [

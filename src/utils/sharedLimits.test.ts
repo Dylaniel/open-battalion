@@ -13,7 +13,6 @@ import {
   getUnitTypeWarnings,
 } from './unitTypeWargear';
 import { createArmyUnit } from './unitUtils';
-import { getUnitWarnings } from './unitWarnings';
 import { changeWargear, effectiveWargear } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 import {
@@ -437,7 +436,6 @@ describe('a saved unit outside a shared limit', () => {
     expect(unit.wargear).toEqual(saved.wargear);
     const line = 'Flamer / Melta: 4 in the unit, over its limit of 2 per unit';
     expect(getUnitTypeWarnings(unit)).toEqual([line]);
-    expect(getUnitWarnings(unit)).toEqual([line]);
     expect(applyTypeItemChange(unit, 'trooper', 'flamer', 'add')).toBe(unit);
     unit = applyTypeItemChange(unit, 'trooper', 'flamer', 'remove');
     unit = applyTypeItemChange(unit, 'trooper', 'melta', 'remove');

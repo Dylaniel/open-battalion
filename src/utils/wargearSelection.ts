@@ -42,7 +42,7 @@
  *   state the click starts from, after the clearing above. A default cannot be removed, only
  *   swapped for another option.
  * - **Never block, warn**: counts that another change pushed over a limit are kept, and
- *   `getWargearWarnings` names them, with every required choice still unpicked.
+ *   `collectFindings` (`typeFindings.ts`) finds them, with every required choice still unpicked.
  *
  * An option's own effective `min` is not enforced (the data has it only on Cthonian Beserks'
  * squad weapons, which their group's default and minimum already cover).
@@ -56,7 +56,7 @@ import type {
   WargearOption,
 } from '@/types/army';
 import { getItemPrice, itemKeyOf } from './itemPrice';
-import { findSharedBreaches, formatSharedBreach, growsSharedOver } from './sharedLimits';
+import { growsSharedOver } from './sharedLimits';
 import { countValue, effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 
@@ -66,17 +66,19 @@ export type WargearCounts = Record<string, Record<string, number>>;
 /** What the functions need of a unit: its datasheet's model groups and item prices. */
 export type WargearSheet = Pick<Unit, 'modelGroups' | 'wargearPoints' | 'sharedLimits'>;
 
-const groupEntries = (unit: WargearSheet): [string, ModelGroup][] =>
+const groupEntries = (unit: Pick<Unit, 'modelGroups'>): [string, ModelGroup][] =>
   unit.modelGroups === undefined ? [] : Object.entries(unit.modelGroups);
 
 /** Whole models in a ModelGroup (anything not a finite number at or above 0 counts as 0). */
 export const modelsOf = (composition: Record<string, number>, modelGroupId: string): number =>
   Math.floor(countValue(ownEntry(composition, modelGroupId)));
 
-const totalModels = (unit: WargearSheet, composition: Record<string, number>): number =>
-  groupEntries(unit).reduce((sum, [id]) => sum + modelsOf(composition, id), 0);
+export const totalModels = (
+  unit: Pick<Unit, 'modelGroups'>,
+  composition: Record<string, number>
+): number => groupEntries(unit).reduce((sum, [id]) => sum + modelsOf(composition, id), 0);
 
-const optionsOf = (modelGroup: ModelGroup, group: WargearChoiceGroup): WargearOption[] =>
+export const optionsOf = (modelGroup: ModelGroup, group: WargearChoiceGroup): WargearOption[] =>
   modelGroup.availableOptions.filter((option) => option.groupId === group.id);
 
 /** Choice groups ordered topologically: top-level (`parentOptionId === undefined`) first, then children by depth. */
@@ -118,7 +120,7 @@ export const orderedGroups = (modelGroup: ModelGroup): WargearChoiceGroup[] => {
  * How many models carry `group`: the model group's count for top-level groups, or the effective
  * count of its `parentOptionId` for child groups inside a bundle.
  */
-export const carrierCount = (
+const carrierCount = (
   group: WargearChoiceGroup,
   models: number,
   effective: WargearCounts,
@@ -420,7 +422,8 @@ export const effectiveWargear = (
 };
 
 // ---------------------------------------------------------------------------
-// Limits, in model counts
+// Limits, in model counts. The one copy of this arithmetic: clicks here and the findings the
+// screen shows (`typeFindings.ts`) read the same helpers.
 // ---------------------------------------------------------------------------
 
 const ctxOf = (composition: Record<string, number>, effective: WargearCounts): LimitContext => ({
@@ -428,15 +431,15 @@ const ctxOf = (composition: Record<string, number>, effective: WargearCounts): L
   wargear: effective,
 });
 
-const groupTotal = (
+export const groupTotal = (
   effective: WargearCounts,
   modelGroupId: string,
   options: WargearOption[]
 ): number => options.reduce((sum, option) => sum + countAt(effective, modelGroupId, option.id), 0);
 
 /** The most picks the group allows now (`null`: no cap): `max` per carrier, or per block with `perModels`. */
-const groupCap = (
-  unit: WargearSheet,
+export const groupCap = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   group: WargearChoiceGroup,
   ctx: LimitContext
@@ -453,8 +456,8 @@ const groupCap = (
 };
 
 /** The picks the group requires now: its effective `min` per carrier. */
-const groupRequired = (
-  unit: WargearSheet,
+export const groupRequired = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   group: WargearChoiceGroup,
   ctx: LimitContext
@@ -467,8 +470,8 @@ const groupRequired = (
 };
 
 /** The option's own cap now (`null`: none beyond its group's): its effective `max` per carrier. */
-const optionCap = (
-  unit: WargearSheet,
+export const optionCap = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   option: WargearOption,
   ctx: LimitContext
@@ -483,16 +486,19 @@ const optionCap = (
   return limits.max * carriers;
 };
 
-const optionUnitMax = (
-  unit: WargearSheet,
+export const optionUnitMax = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   option: WargearOption,
   ctx: LimitContext
 ): number | null => effectiveOptionLimits(unit, modelGroupId, option.id, ctx)?.unitMax ?? null;
 
 /** Copies of an option id over every ModelGroup (the scope of `unitMax`). */
-const unitTotal = (unit: WargearSheet, effective: WargearCounts, optionId: string): number =>
-  groupEntries(unit).reduce((sum, [id]) => sum + countAt(effective, id, optionId), 0);
+export const unitTotal = (
+  unit: Pick<Unit, 'modelGroups'>,
+  effective: WargearCounts,
+  optionId: string
+): number => groupEntries(unit).reduce((sum, [id]) => sum + countAt(effective, id, optionId), 0);
 
 // ---------------------------------------------------------------------------
 // Changes
@@ -1061,7 +1067,7 @@ export interface WargearGroupView {
   parentOptionId?: string;
 }
 
-export interface ModelGroupWargearView {
+interface ModelGroupWargearView {
   id: string;
   name: string;
   models: number;
@@ -1169,73 +1175,4 @@ export const getWargearView = (
     });
   });
   return views;
-};
-
-// ---------------------------------------------------------------------------
-// Warnings
-// ---------------------------------------------------------------------------
-
-/** "Weapon" -> "a weapon"; a plural name ("Arm Weapons") -> "arm weapons". */
-const chooseLabel = (groupName: string): string => {
-  const lower = groupName.trim().toLowerCase();
-  return lower.endsWith('s') ? lower : `a ${lower}`;
-};
-
-/**
- * What is wrong with the wargear now, as short sentences (empty when nothing): a required
- * choice still unpicked ("Choose a weapon for Battle Sister w/ Special or Heavy Weapon"), and a
- * group, an option or a unit-wide option cap that holds more than its effective limit. Only
- * ModelGroups with models are read. Warnings never block anything.
- */
-export const getWargearWarnings = (
-  unit: WargearSheet,
-  composition: Record<string, number>,
-  picks: WargearCounts | undefined
-): string[] => {
-  const effective = effectiveWargear(unit, composition, picks);
-  const ctx = ctxOf(composition, effective);
-  const warnings: string[] = [];
-  const unitWide = new Set<string>();
-  groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
-    if (modelsOf(composition, modelGroupId) <= 0) return;
-    (modelGroup.wargearGroups ?? []).forEach((group) => {
-      const total = groupTotal(effective, modelGroupId, optionsOf(modelGroup, group));
-      const required = groupRequired(unit, modelGroupId, group, ctx);
-      const limit = groupCap(unit, modelGroupId, group, ctx);
-      if (total < required) {
-        const missing = required - total;
-        const what = chooseLabel(group.name);
-        warnings.push(
-          `Choose ${missing > 1 ? `${what} (${missing} more)` : what} for ${modelGroup.name}`
-        );
-      }
-      if (limit !== null && total > limit) {
-        warnings.push(
-          `${modelGroup.name}: ${group.name} has ${total} chosen, over its limit of ${limit}`
-        );
-      }
-    });
-    modelGroup.availableOptions.forEach((option) => {
-      const count = countAt(effective, modelGroupId, option.id);
-      if (count === 0) return;
-      const cap = optionCap(unit, modelGroupId, option, ctx);
-      if (cap !== null && count > cap) {
-        warnings.push(
-          `${modelGroup.name}: ${optionName(option)} ${count}, over its limit of ${cap}`
-        );
-      }
-      const unitCap = optionUnitMax(unit, modelGroupId, option, ctx);
-      if (unitCap !== null && !unitWide.has(option.id)) {
-        const all = unitTotal(unit, effective, option.id);
-        if (all > unitCap) {
-          warnings.push(
-            `${optionName(option)}: ${all} in the unit, over its limit of ${unitCap} per unit`
-          );
-          unitWide.add(option.id);
-        }
-      }
-    });
-  });
-  warnings.push(...findSharedBreaches(unit, ctx).map(formatSharedBreach));
-  return warnings;
 };

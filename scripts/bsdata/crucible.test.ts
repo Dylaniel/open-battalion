@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { effectiveGroupBounds, effectiveOptionLimits } from '../../src/utils/wargearLimits';
-import { effectiveWargear, getWargearWarnings } from '../../src/utils/wargearSelection';
+import { wargearFindings } from '../../src/utils/testWargearFindings';
+import type { Finding } from '../../src/utils/typeFindings';
+import { effectiveWargear } from '../../src/utils/wargearSelection';
 import type { WargearCounts } from '../../src/utils/wargearSelection';
 import { newDiagnostics } from './common';
 import { crucibleRowOf, newCrucibleRun, unusedCrucibleRows } from './crucible';
@@ -449,8 +451,10 @@ describe('weapon limits', () => {
 
   it('takes the companion pair in either order, and warns only for the weapon left alone', () => {
     const built = build(armory(), { section: { companions: [{ weapon: 'Alpha', with: 'Beta' }] } });
-    const warnings = (picks: WargearCounts | undefined): string[] =>
-      getWargearWarnings(built.unit, built.composition, picks).filter((w) => /ranged/i.test(w));
+    const warnings = (picks: WargearCounts | undefined): Finding[] =>
+      wargearFindings(built.unit, built.composition, picks).filter((f) =>
+        /ranged/i.test(JSON.stringify(f))
+      );
     const pair = { 'ranged-weapons-alpha': 1, 'ranged-weapons-beta': 1 };
     const carbine = pick(built, ['ranged-weapons-beta']);
     expect(warnings(carbine)).toEqual([]);
@@ -471,8 +475,10 @@ describe('weapon limits', () => {
       section: { companions: [{ weapon: 'Alpha', with: 'Beta' }] },
     });
     const frame = 'specialisms-frame';
-    const warnings = (picks: WargearCounts | undefined): string[] =>
-      getWargearWarnings(built.unit, built.composition, picks).filter((w) => /ranged/i.test(w));
+    const warnings = (picks: WargearCounts | undefined): Finding[] =>
+      wargearFindings(built.unit, built.composition, picks).filter((f) =>
+        /ranged/i.test(JSON.stringify(f))
+      );
     const twice = pick(built, [frame, 'ranged-weapons-alpha', 'ranged-weapons-alpha', 'ranged-weapons-gamma']);
     expect(count(twice, 'ranged-weapons-alpha')).toBe(2);
     expect(count(twice, 'ranged-weapons-gamma')).toBe(0);
@@ -488,8 +494,8 @@ describe('weapon limits', () => {
     const built = build(armory(), {
       datasheet: { only: ['Fist', 'Knife'], required: ['Fist'], once: ['Knife'] },
     });
-    const warnings = (picks: WargearCounts | undefined): string[] =>
-      getWargearWarnings(built.unit, built.composition, picks);
+    const warnings = (picks: WargearCounts | undefined): Finding[] =>
+      wargearFindings(built.unit, built.composition, picks);
     expect(warnings(undefined)).toHaveLength(1);
     const knife = pick(built, ['melee-weapons-knife']);
     expect(warnings(knife)).toHaveLength(1);

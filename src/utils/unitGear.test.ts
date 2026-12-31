@@ -5,12 +5,22 @@ import { changeTypeCount } from './typeWargear';
 import {
   buildUnitGearView,
   changeUnitWargear,
+  collectUnitGearFindings,
   effectiveUnitWargear,
-  getUnitGearWarnings,
+  formatUnitGearWarning,
   stripRedundantUnitDefaults,
 } from './unitGear';
 import { applyUnitGearChange, getUnitGearView, getUnitTypeWarnings } from './unitTypeWargear';
 import { createArmyUnit } from './unitUtils';
+
+/** The unit-level gear findings of a unit in `composition`, in the screen's words. */
+const gearWarnings = (
+  unit: Parameters<typeof formatUnitGearWarning>[0] & Pick<Unit, 'unitWargear'>,
+  composition: Record<string, number>
+): string[] =>
+  collectUnitGearFindings(unit, composition, {}, unit.unitWargear).map((f) =>
+    formatUnitGearWarning(unit, f)
+  );
 
 const STATS = {
   movement: 6,
@@ -168,7 +178,7 @@ describe('unitGear engine (task 21.22)', () => {
       ],
     });
     const unit = createArmyUnit(sheet);
-    expect(getUnitGearWarnings(unit, unit.composition!)).toEqual(['Choose an allegiance']);
+    expect(gearWarnings(unit, unit.composition!)).toEqual(['Choose an allegiance']);
     expect(getUnitTypeWarnings(unit)).toEqual(['Choose an allegiance']);
 
     const alpha = applyUnitGearChange(unit, 'allegiance-alpha', 'select');
@@ -291,8 +301,8 @@ describe('unitGear engine (task 21.22)', () => {
     expect(
       buildUnitGearView({ ...sheet, unitWargear: { 'extra-1': 2 } }, { trooper: 5 })[1].total
     ).toBe(2);
-    expect(
-      getUnitGearWarnings({ ...sheet, unitWargear: { 'extra-1': 2 } }, { trooper: 5 })
-    ).toEqual(['Unit: One 2, over its limit of 1']);
+    expect(gearWarnings({ ...sheet, unitWargear: { 'extra-1': 2 } }, { trooper: 5 })).toEqual([
+      'Unit: One 2, over its limit of 1',
+    ]);
   });
 });

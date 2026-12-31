@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import type { Unit } from '../../src/types/army';
 import { composeChapterRoster } from '../../src/utils/chapterRoster';
 import { effectiveGroupBounds } from '../../src/utils/wargearLimits';
-import { effectiveWargear, getWargearWarnings } from '../../src/utils/wargearSelection';
+import { wargearFindings } from '../../src/utils/testWargearFindings';
+import type { Finding } from '../../src/utils/typeFindings';
+import { effectiveWargear } from '../../src/utils/wargearSelection';
 import type { WargearCounts } from '../../src/utils/wargearSelection';
 import type { XmlNode } from './common';
 import { unusedCrucibleRows } from './crucible';
@@ -44,10 +46,10 @@ const bounds = (built: Built, picks: WargearCounts | undefined, groupId: string)
     wargear: effectiveWargear(built.unit, built.composition, picks),
   });
 
-/** The app's warnings that name the group. */
-const warnings = (built: Built, picks: WargearCounts | undefined, groupName: string): string[] =>
-  getWargearWarnings(built.unit, built.composition, picks).filter((w) =>
-    w.toLowerCase().includes(groupName.toLowerCase())
+/** The app's findings on the choice group. */
+const warnings = (built: Built, picks: WargearCounts | undefined, groupId: string): Finding[] =>
+  wargearFindings(built.unit, built.composition, picks).filter(
+    (f) => 'choiceGroupId' in f && f.choiceGroupId === groupId
   );
 
 const groupIds = (built: Built): string[] => built.unit.modelGroups?.[HERO].wargearGroups?.map((g) => g.id) ?? [];
@@ -166,17 +168,17 @@ describe('the weapon a bike brings', () => {
 
   it('is shut without the bike and asks for nothing', () => {
     expect(bounds(built, undefined, 'ravenwing-weapons')).toEqual({ min: 0, max: 0 });
-    expect(warnings(built, undefined, 'ravenwing')).toEqual([]);
+    expect(warnings(built, undefined, 'ravenwing-weapons')).toEqual([]);
     expect(pick(built, [talon])).toBeUndefined();
   });
 
   it('is exactly one of the two with the bike, beside the usual ranged weapon', () => {
     const riding = pick(built, [bike]);
     expect(bounds(built, riding, 'ravenwing-weapons')).toEqual({ min: 1, max: 1 });
-    expect(warnings(built, riding, 'ravenwing')).toHaveLength(1);
+    expect(warnings(built, riding, 'ravenwing-weapons')).toHaveLength(1);
     const both = pick(built, [bike, talon, lobber, 'ranged-weapons-alpha']);
     expect(both?.[HERO]).toEqual({ [bike]: 1, [lobber]: 1, 'ranged-weapons-alpha': 1 });
-    expect(warnings(built, both, 'ravenwing')).toEqual([]);
+    expect(warnings(built, both, 'ravenwing-weapons')).toEqual([]);
   });
 
   it('stays in the list it comes from, one of a marked weapon in all', () => {
@@ -252,11 +254,11 @@ describe('the arms of a Dreadnought', () => {
   it('shuts the second arm while the first pick takes both, and frees it again', () => {
     const open = pick(built, [claw]);
     expect(bounds(built, open, 'weapon-arm-2')).toEqual({ min: 1, max: 1 });
-    expect(warnings(built, open, 'weapon arm 2')).toHaveLength(1);
+    expect(warnings(built, open, 'weapon-arm-2')).toHaveLength(1);
     for (const both of [talons, 'weapon-arm-1-rifles']) {
       const shut = pick(built, [both]);
       expect(bounds(built, shut, 'weapon-arm-2')).toEqual({ min: 0, max: 0 });
-      expect(warnings(built, shut, 'weapon arm 2')).toEqual([]);
+      expect(warnings(built, shut, 'weapon-arm-2')).toEqual([]);
       expect(pick(built, [both, cannon])).toEqual(shut);
     }
     expect(pick(built, [talons, claw, cannon])?.[HERO]).toEqual({ [claw]: 1, [cannon]: 1 });
