@@ -15191,6 +15191,18 @@
         "name": "Instrument of Chaos",
         "groupId": "instrument-of-chaos"
       }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
+      }
     ]
   },
   {
@@ -19094,6 +19106,18 @@
         "exclusiveWith": [],
         "name": "Instrument of Chaos",
         "groupId": "instrument-of-chaos"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
       }
     ]
   },

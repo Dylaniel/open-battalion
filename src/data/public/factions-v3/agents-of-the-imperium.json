@@ -690,7 +690,18 @@
           }
         ],
         "typeId": "deathwatch-veteran-w-heavy-thunder-hammer",
-        "typeName": "Deathwatch Veteran w/ heavy thunder hammer"
+        "typeName": "Deathwatch Veteran w/ heavy thunder hammer",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "exchange-hammer-power-weapon-and-astartes-shield"
+            ]
+          }
+        ]
       },
       "deathwatch-veteran-w-carbine": {
         "id": "deathwatch-veteran-w-carbine",
@@ -3778,7 +3789,15 @@
           }
         ],
         "typeId": "veteran",
-        "typeName": "Veteran"
+        "typeName": "Veteran",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "veteran-w-astartes-shield-and-power-weapon": {
         "id": "veteran-w-astartes-shield-and-power-weapon",
@@ -3818,7 +3837,15 @@
           }
         ],
         "typeId": "veteran",
-        "typeName": "Veteran"
+        "typeName": "Veteran",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "veteran-w-stalker-pattern-boltgun-and-ccw": {
         "id": "veteran-w-stalker-pattern-boltgun-and-ccw",
@@ -4185,7 +4212,19 @@
           "boltgun-and-power-weapon": "Boltgun and power weapon"
         },
         "typeId": "watch-sergeant",
-        "typeName": "Watch Sergeant"
+        "typeName": "Watch Sergeant",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "boltgun-astartes-shield",
+              "power-weapon-astartes-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -4755,7 +4794,18 @@
           "power-fist-storm-bolter": "Power Fist & Storm Bolter"
         },
         "typeId": "deathwatch-terminator-sergeant",
-        "typeName": "Deathwatch Terminator Sergeant"
+        "typeName": "Deathwatch Terminator Sergeant",
+        "itemEffects": [
+          {
+            "name": "Storm shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "terminator-weapons-thunder-hammer-storm-shield"
+            ]
+          }
+        ]
       },
       "deathwatch-terminator": {
         "id": "deathwatch-terminator",
@@ -4855,7 +4905,18 @@
           "power-fist-storm-bolter": "Power Fist & Storm Bolter"
         },
         "typeId": "deathwatch-terminator",
-        "typeName": "Deathwatch Terminator"
+        "typeName": "Deathwatch Terminator",
+        "itemEffects": [
+          {
+            "name": "Storm shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "terminator-weapons-thunder-hammer-storm-shield"
+            ]
+          }
+        ]
       },
       "deathwatch-terminator-w-heavy-weapon": {
         "id": "deathwatch-terminator-w-heavy-weapon",
@@ -8339,7 +8400,19 @@
           "nemesis-force-weapon": "Nemesis force weapon"
         },
         "typeId": "terminator",
-        "typeName": "Terminator"
+        "typeName": "Terminator",
+        "itemEffects": [
+          {
+            "name": "Ancient's Banner",
+            "add": {
+              "objectiveControl": 1
+            },
+            "optionIds": [
+              "ancients-banner"
+            ],
+            "wholeUnit": true
+          }
+        ]
       },
       "terminator-w-heavy-weapon": {
         "id": "terminator-w-heavy-weapon",
@@ -8844,7 +8917,15 @@
           "navis-heavy-shotgun": "Navis heavy shotgun"
         },
         "typeId": "navis-armsman-w-heavy-shotgun",
-        "typeName": "Navis Armsman w/ heavy shotgun"
+        "typeName": "Navis Armsman w/ heavy shotgun",
+        "itemEffects": [
+          {
+            "name": "Endurant shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "navis-armsman-w-special-weapon": {
         "id": "navis-armsman-w-special-weapon",
@@ -16176,7 +16257,18 @@
           }
         ],
         "typeId": "kill-team-terminator",
-        "typeName": "Kill Team Terminator"
+        "typeName": "Kill Team Terminator",
+        "itemEffects": [
+          {
+            "name": "Storm shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "terminator-weapons-thunder-hammer-storm-shield"
+            ]
+          }
+        ]
       },
       "kill-team-terminator-w-heavy-weapon": {
         "id": "kill-team-terminator-w-heavy-weapon",
@@ -16553,7 +16645,19 @@
           "boltgun-long-vigil-melee-weapon": "Boltgun, Long Vigil melee weapon & close combat weapon"
         },
         "typeId": "kill-team-veteran",
-        "typeName": "Kill Team Veteran"
+        "typeName": "Kill Team Veteran",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "veteran-weapons-astartes-shield-boltgun-close-combat-weapon",
+              "veteran-weapons-astartes-shield-long-vigil-melee-weapon"
+            ]
+          }
+        ]
       },
       "kill-team-veteran-w-deathwatch-thunder-hammer": {
         "id": "kill-team-veteran-w-deathwatch-thunder-hammer",
@@ -17765,7 +17869,16 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "sanctifier",
-        "typeName": "Sanctifier"
+        "typeName": "Sanctifier",
+        "itemEffects": [
+          {
+            "name": "Simulacrum Imperialis",
+            "add": {
+              "leadership": -1
+            },
+            "wholeUnit": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -18484,7 +18597,16 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "battle-sister",
-        "typeName": "Battle Sister"
+        "typeName": "Battle Sister",
+        "itemEffects": [
+          {
+            "name": "Simulacrum Imperialis",
+            "add": {
+              "leadership": -1
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "battle-sister-w-special-or-heavy-weapon": {
         "id": "battle-sister-w-special-or-heavy-weapon",
@@ -19972,7 +20094,18 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "veteran-biker-sergeant",
-        "typeName": "Veteran Biker Sergeant"
+        "typeName": "Veteran Biker Sergeant",
+        "itemEffects": [
+          {
+            "name": "Astartes Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "additional-equipment-astartes-shield"
+            ]
+          }
+        ]
       },
       "veteran-biker": {
         "id": "veteran-biker",

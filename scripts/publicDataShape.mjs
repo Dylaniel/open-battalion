@@ -34,6 +34,7 @@ export const UNIT_KEYS = [
   'wargearPoints',
   'unitWargearGroups',
   'unitWargearOptions',
+  'itemEffects',
   'crucible',
   'inPlayOnly',
   'allyGroup',

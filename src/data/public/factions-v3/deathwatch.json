@@ -542,7 +542,18 @@
           "power-fist-storm-bolter": "Power Fist & Storm Bolter"
         },
         "typeId": "deathwatch-terminator",
-        "typeName": "Deathwatch Terminator"
+        "typeName": "Deathwatch Terminator",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "terminator-weapons-thunder-hammer-storm-shield"
+            ]
+          }
+        ]
       },
       "deathwatch-terminator-w-heavy-weapon": {
         "id": "deathwatch-terminator-w-heavy-weapon",
@@ -910,7 +921,18 @@
           "power-fist-storm-bolter": "Power Fist & Storm Bolter"
         },
         "typeId": "deathwatch-terminator-sergeant",
-        "typeName": "Deathwatch Terminator Sergeant"
+        "typeName": "Deathwatch Terminator Sergeant",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "terminator-weapons-thunder-hammer-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -1309,7 +1331,15 @@
           }
         ],
         "typeId": "veteran",
-        "typeName": "Veteran"
+        "typeName": "Veteran",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "veteran-w-astartes-shield-and-power-weapon": {
         "id": "veteran-w-astartes-shield-and-power-weapon",
@@ -1349,7 +1379,15 @@
           }
         ],
         "typeId": "veteran",
-        "typeName": "Veteran"
+        "typeName": "Veteran",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "veteran-w-stalker-pattern-boltgun-and-ccw": {
         "id": "veteran-w-stalker-pattern-boltgun-and-ccw",
@@ -1479,7 +1517,15 @@
           "astartes-shield": "Astartes shield"
         },
         "typeId": "sgt",
-        "typeName": "Sgt"
+        "typeName": "Sgt",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "sgt-w-boltgun-and-xenophase-blade": {
         "id": "sgt-w-boltgun-and-xenophase-blade",
@@ -1583,7 +1629,15 @@
           "astartes-shield": "Astartes shield"
         },
         "typeId": "sgt",
-        "typeName": "Sgt"
+        "typeName": "Sgt",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "sgt-w-boltgun-and-power-weapon": {
         "id": "sgt-w-boltgun-and-power-weapon",
@@ -2203,7 +2257,18 @@
           }
         ],
         "typeId": "deathwatch-veteran-w-heavy-thunder-hammer",
-        "typeName": "Deathwatch Veteran w/ heavy thunder hammer"
+        "typeName": "Deathwatch Veteran w/ heavy thunder hammer",
+        "itemEffects": [
+          {
+            "name": "Astartes shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "exchange-hammer-power-weapon-and-astartes-shield"
+            ]
+          }
+        ]
       },
       "deathwatch-veteran-w-carbine": {
         "id": "deathwatch-veteran-w-carbine",

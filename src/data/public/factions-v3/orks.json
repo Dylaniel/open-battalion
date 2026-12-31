@@ -795,7 +795,18 @@
           "tracks-and-wheels": "Tracks and wheels"
         },
         "typeId": "battlewagon",
-        "typeName": "Battlewagon"
+        "typeName": "Battlewagon",
+        "itemEffects": [
+          {
+            "name": "’Ard Case",
+            "add": {
+              "toughness": 2
+            },
+            "optionIds": [
+              "ard-case"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -2761,7 +2772,20 @@
           "kustom-mega-blasta": "Kustom mega-blasta"
         },
         "typeId": "big-mek-in-mega-armour",
-        "typeName": "Big Mek in Mega Armour"
+        "typeName": "Big Mek in Mega Armour",
+        "itemEffects": [
+          {
+            "name": "Kustom Force Field",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "additional-options-kustom-force-field"
+            ],
+            "against": "ranged",
+            "when": "leading"
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -3505,7 +3529,20 @@
           "choppa": "Choppa"
         },
         "typeId": "big-mek-on-warbike-legends",
-        "typeName": "Big Mek on Warbike [Legends]"
+        "typeName": "Big Mek on Warbike [Legends]",
+        "itemEffects": [
+          {
+            "name": "Kustom Force Field",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "slugga-kustom-force-field"
+            ],
+            "against": "ranged",
+            "when": "leading"
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -23772,7 +23809,18 @@
           "twin-wazbom-mega-kannon": "Twin wazbom mega-kannon"
         },
         "typeId": "wazbom-blastajet",
-        "typeName": "Wazbom Blastajet"
+        "typeName": "Wazbom Blastajet",
+        "itemEffects": [
+          {
+            "name": "Blastajet Force Field",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "blastajet-force-field"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
