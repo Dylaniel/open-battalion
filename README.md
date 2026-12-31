@@ -18,7 +18,7 @@ A clean clone runs wholly standalone using the committed prose-free 10th-edition
 | Script | Does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build and server (binds `0.0.0.0`, honors `$PORT`) |
+| `npm run build` | Static production export to `out/` (`output: 'export'`; `npm start` is not used) |
 | `npm run lint` | ESLint with Prettier (auto-fix) |
 | `npm run export:public-data` | Export canonical prose-free JSON from the private `warhammerEditionData` library into `src/data/public/` |
 | `npm run link:data` | Optional: link local `warhammerEditionData/10th/` into gitignored `src/data/` and `raw-data/` (parser, `data-audit`, private-only tests) |

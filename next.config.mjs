@@ -7,6 +7,7 @@ const { dir: dataDir } = resolveDataDirs(root);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   webpack(config) {
     config.resolve.alias['@openbattalion-data'] = dataDir;
     return config;
