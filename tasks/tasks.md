@@ -28,6 +28,8 @@ State on 2026-12-30: **Batch 18 is done** (its tasks are in the archive); 21.50 
 3. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
 4. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
 
+The parking lot's own batches (Batch 1 PL to Batch 8 PL, in [`parking-lot.md`](parking-lot.md)) have no place yet; the owner decides. Recommended: Batch 1 PL before Batch 8, because it may find rules the app misses; the rest just before Batch 14.
+
 The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`25.00`–`25.50`) is done and archived: [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md). **Batch 21** is done and archived: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
 
 **Where things are** (live branches and free/dirty state: run `node .claude/skills/orchestrator-merge/scripts/of-git.mjs status` and, in the data repo, `git worktree list`; static link notes below, folders in `C:/Users/xboxl/projects/warhammerProject/`):
@@ -85,7 +87,7 @@ The owner's answers to the closing walkthrough (2026-12-30: "2 - 4 also fix. Do 
 Asked for by the owner on 2026-12-22, in this order, after Batch 8 and 21.50. Reports recommend only: they change no code, agent rules, skills or settings.
 
 - [ ] **17.00 Report: gaps** *(report only)*: what is missing or weak in the app, the data for both editions, the tests and the plan, ranked by effect on users.
-- [ ] **17.10 Parking-lot check and fix-pass task**: a fresh sub-agent (sonnet, high) that has seen none of the earlier work checks every item in `parking-lot.md` against the current code. Real issues become one fix-pass task here (verified differences from the rules are already tasks, in Batch 18); finished or irrelevant ones go; the owner's questions and ideas stay, each with a recommendation. **Show the owner the fix-pass task before starting it.**
+- [ ] **17.10 Parking-lot check and fix-pass task**: a fresh sub-agent (sonnet, high) that has seen none of the earlier work checks every item in `parking-lot.md` that isn't yet condensed into a task there (Batch 1 PL to Batch 8 PL) against the current code. Real issues become one fix-pass task here (verified differences from the rules are already tasks, in Batch 18); finished or irrelevant ones go; the owner's questions and ideas stay, each with a recommendation. **Show the owner the fix-pass task before starting it.**
 - [ ] **17.20 Report: how the agents work** *(report only)*: where the process wastes effort, with 11.55 as the case study: which agent runs found real problems, and what could have been caught earlier or cheaper. Don't recommend dropping independent review or QA just to save usage. Later evidence: 11.11 (three reviews of wording until the criterion asked for correct entries, not just present ones) and 11.56 (parser and checker agreed on a wrong rule). Saved evidence: data repo `docs/17.20-evidence/` (context audit, usage audit, Antigravity trial, 11.55 QA notes), on branch `task-11.56-all-factions`; and who caught outdated docs, in the archive's `Docs:` lines from 22.00 on.
 - [ ] **17.30 Report: other languages** *(report only)*: the app will have to run on hardware not yet named. State assumptions, show how the answer changes with the target, and ask. Compare TypeScript in a native shell, a shared core in another language, and a full rewrite, from current sources.
 
@@ -105,7 +107,7 @@ Asked for by the owner on 2026-12-22, in this order, after Batch 8 and 21.50. Re
 
 ## Parking Lot
 
-Unscheduled findings, ideas and open questions are in [`parking-lot.md`](parking-lot.md). Read it when planning a batch, or when a change touches wargear limits, the parser or the modals.
+Unscheduled findings, ideas and open questions are in [`parking-lot.md`](parking-lot.md), with the tasks condensed from them (Batch 1 PL to Batch 8 PL). Read it when planning a batch, or when a change touches wargear limits, the parser or the modals.
 
 ---
 
