@@ -120,7 +120,7 @@ export const orderedGroups = (modelGroup: ModelGroup): WargearChoiceGroup[] => {
  * How many models carry `group`: the model group's count for top-level groups, or the effective
  * count of its `parentOptionId` for child groups inside a bundle.
  */
-export const carrierCount = (
+const carrierCount = (
   group: WargearChoiceGroup,
   models: number,
   effective: WargearCounts,
@@ -1067,7 +1067,7 @@ export interface WargearGroupView {
   parentOptionId?: string;
 }
 
-export interface ModelGroupWargearView {
+interface ModelGroupWargearView {
   id: string;
   name: string;
   models: number;

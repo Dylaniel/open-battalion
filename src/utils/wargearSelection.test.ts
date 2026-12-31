@@ -502,6 +502,73 @@ describe('counters and limits', () => {
     ]);
   });
 
+  it('adds up unitMax over every model group, not only the first two', () => {
+    const base = fixtureUnit({ min: 0, max: 1 }, [opt('a', { unitMax: 1 })]);
+    const first = (base.modelGroups as Record<string, ModelGroup>).m;
+    const unit: Unit = {
+      ...base,
+      modelGroups: {
+        m: first,
+        n: { ...first, id: 'n', name: 'Second' },
+        o: { ...first, id: 'o', name: 'Third' },
+      },
+    };
+    const composition = { m: 1, n: 1, o: 1 };
+    const one: WargearCounts = { m: { a: 1 } };
+    expect(changeWargear(unit, composition, one, 'o', 'a', 'add')).toBe(one);
+    expect(wargearFindings(unit, composition, { m: { a: 1 }, o: { a: 1 } })).toEqual([
+      { kind: 'unitOptionOver', optionId: 'a', count: 2, limit: 1 },
+    ]);
+  });
+
+  it('counts the models of the whole unit for perModels, not those of the model group', () => {
+    const base = fixtureUnit({ min: 0, max: 1, perModels: 5 }, [opt('a')]);
+    const first = (base.modelGroups as Record<string, ModelGroup>).m;
+    const bare: ModelGroup = {
+      ...first,
+      id: 'n',
+      name: 'Other',
+      availableOptions: [],
+      wargearGroups: [],
+    };
+    const unit: Unit = { ...base, modelGroups: { m: first, n: bare } };
+    // Ten models in the unit make two blocks of 5, though only 3 of them are in this group.
+    const composition = { m: 3, n: 7 };
+    const one = changeWargear(unit, composition, undefined, 'm', 'a', 'add');
+    const two = changeWargear(unit, composition, one, 'm', 'a', 'add');
+    expect(two).toEqual({ m: { a: 2 } });
+    expect(changeWargear(unit, composition, two, 'm', 'a', 'add')).toBe(two);
+    expect(wargearFindings(unit, composition, two)).toEqual([]);
+  });
+
+  it('allows nothing of a bundle child whose parent option is not picked', () => {
+    const unit = fixtureUnit({}, [], {
+      wargearGroups: [
+        { id: 'outer', name: 'Loadout', min: 0, max: 1, defaultOptionIds: [] },
+        {
+          id: 'inner',
+          name: 'Inner',
+          min: 0,
+          max: 1,
+          defaultOptionIds: [],
+          parentOptionId: 'p',
+        },
+      ],
+      availableOptions: [
+        { id: 'p', description: 'p', name: 'p', groupId: 'outer' },
+        { id: 'c', description: 'c', name: 'c', groupId: 'inner', max: 1 },
+      ],
+    });
+    const findings = wargearFindings(unit, { m: 1 }, { m: { c: 1 } });
+    expect(findings).toHaveLength(2);
+    expect(findings).toEqual(
+      expect.arrayContaining([
+        { kind: 'groupOver', groupId: 'm', choiceGroupId: 'inner', total: 1, limit: 0 },
+        { kind: 'optionOver', groupId: 'm', optionId: 'c', count: 1, limit: 0 },
+      ])
+    );
+  });
+
   it('reads perModels as max per block of that many models in the unit', () => {
     const unit = fixtureUnit({ min: 0, max: 1, perModels: 5 }, [opt('a')]);
     expect(changeWargear(unit, { m: 4 }, undefined, 'm', 'a', 'add')).toBeUndefined();

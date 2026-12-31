@@ -44,9 +44,7 @@ export {
   modelsOf,
   optionCap,
   optionsOfGroup,
-  optionUnitCap,
   totalModelsOf,
-  unitCopies,
 };
 
 export type Finding =
