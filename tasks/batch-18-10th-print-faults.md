@@ -74,6 +74,7 @@ Done 2026-12-29 (21.41 and 21.42, in the archive); this section's list at commit
 - [ ] **21.50 10th edition enhancements** *(High tier: storage, points maths and screens; review, then QA)*. Done when: A character can take an enhancement of the army's detachment, with its price and text, within the printed limits.
 
 - **10th edition enhancements can't be picked or read** *(from 19.10, 2026-12-22)*: units carry each enhancement's name and price in `options`, but no screen offers them. Their text was only in the overlong ability lists 19.10 cleaned up, so whatever offers them (11.42 adds a picker for 11th) must have the parser read it again.
+- **Settle before it starts:** "with its price and text" above is older than Batch 23, which took rules text out of the public data. Decide what the picker shows instead. The owner confirmed on 2026-12-30 that the task waits for Batch 8's picker.
 
 ## 21.90 Limits that hold
 
