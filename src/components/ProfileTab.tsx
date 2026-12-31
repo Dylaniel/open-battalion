@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useTheme } from './ThemeContext';
 import BackupsSection from './BackupsSection';
+import StoragePersistenceSection from './StoragePersistenceSection';
 import { Army } from '../types/army';
+import type { StoragePersistenceStatus } from '../utils/persistentStorage';
 import ExportAllArmiesControl from './ExportAllArmiesControl';
 import ImportAllArmiesPanel from './ImportAllArmiesPanel';
 import { clearAllDisabledReason, listPermissions, profileLockNotice } from '../utils/readOnlyList';
@@ -22,6 +24,8 @@ interface ProfileTabProps {
   onImportArmies: (imported: Army[]) => void;
   /** Save failure from `OpenBattalionApp`, shown when an import is reverted. */
   saveError: string | null;
+  /** Whether the browser granted persistent storage protection. */
+  persistenceStatus: StoragePersistenceStatus;
 }
 
 export default function ProfileTab(props: ProfileTabProps) {
@@ -111,6 +115,8 @@ export default function ProfileTab(props: ProfileTabProps) {
           />
         )}
       </SurfaceCard>
+
+      <StoragePersistenceSection status={props.persistenceStatus} />
 
       <BackupsSection refreshOn={armies} readOnly={readOnly} />
 
