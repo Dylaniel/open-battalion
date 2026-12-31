@@ -1,8 +1,10 @@
 import fs from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import type { ModelGroup, Unit, UnitStats, WargearOption } from '../types/army';
-import type { ItemEffect } from '../types/itemEffect';
+import type { ItemEffect, ItemNote, ItemNoteValue } from '../types/itemEffect';
 import { abilityParts } from './abilityDisplay';
+import { formatCharacteristic, type CharacteristicKind } from './characteristics';
 import { drawItemEffects, hasItemEffects } from './itemEffects';
 import { itemKeyOf } from './itemPrice';
 import { getModelTypes, type ModelType } from './modelTypes';
@@ -20,8 +22,9 @@ import { countAt, effectiveWargear } from './wargearSelection';
 /**
  * Every unit with `itemEffects` (tasks 21.98 and 21.35): as added, and with each option that gives
  * an item clicked to none, one and the most allowed, as the unit screen clicks it. Each drawing is
- * compared with statlines worked out here, on their own: who certainly holds an item is counted
- * by pigeonhole, so a number that changes when it may not, or by more than its items allow, fails.
+ * compared with statlines, notes and marks worked out here, on their own: who certainly holds an
+ * item is counted by pigeonhole, so a number that changes when it may not, or by more than its
+ * items allow, fails, and so does a note or a mark that is wrong, missing or extra.
  * The made-up units run the same sweep, so it is checked whether or not the data has any.
  *
  * The units and items the data has are pinned (`PINNED`), so that a lost holder or unit fails.
@@ -98,15 +101,24 @@ const optionCap = (group: ModelGroup, option: WargearOption): number => {
   return Math.max(1, own > 0 ? own : shared) * carriersOf(group, option.groupId);
 };
 
-/** The fewest and the most copies of an item any one model of the group can be holding. */
+interface PerModel {
+  /** The fewest and the most copies of the item any one model of the group can be holding. */
+  least: number;
+  most: number;
+  /** Copies held by the group. */
+  copies: number;
+  /** Copies one model may hold at all. */
+  cap: number;
+}
+
 const perModel = (
   state: State,
   groupId: string,
   group: ModelGroup,
   optionIds: string[] | undefined
-): { least: number; most: number; copies: number } => {
+): PerModel => {
   const models = state.composition[groupId] ?? 0;
-  if (optionIds === undefined) return { least: 1, most: 1, copies: models };
+  if (optionIds === undefined) return { least: 1, most: 1, copies: models, cap: 1 };
   const byChoice = new Map<string, WargearOption[]>();
   group.availableOptions
     .filter((option) => optionIds.includes(option.id))
@@ -114,7 +126,7 @@ const perModel = (
       const key = option.groupId ?? option.id;
       byChoice.set(key, (byChoice.get(key) ?? []).concat(option));
     });
-  const total = { least: 0, most: 0, copies: 0 };
+  const total = { least: 0, most: 0, copies: 0, cap: 0 };
   Array.from(byChoice).forEach(([key, options]) => {
     const choice = choiceOf(group, key);
     const counts = options.map((o) => countAt(state.wargear, groupId, o.id));
@@ -136,17 +148,26 @@ const perModel = (
     );
     total.most += Math.min(shared, sum(counts.map((count, i) => Math.min(count, caps[i]))));
     total.copies += held;
+    total.cap += shared;
   });
   return total;
 };
 
+/** One item on one statline, as counted here. */
 interface Applied {
   effect: ItemEffect;
+  /** Copies held. */
+  held: number;
+  /** Every model certainly holds it (with `add`: the same number of copies). */
+  all: boolean;
+  /** Copies each model holds; 1 where that isn't known. */
   times: number;
+  /** Not all hold it, and a model may hold more than one. */
+  each: boolean;
 }
 
-/** The items every model of the type certainly holds, with how many each holds. */
-const certainItems = (unit: Unit, state: State, type: ModelType): Applied[] => {
+/** The items someone of the type holds that only their holders get. */
+const bearerItems = (unit: Unit, state: State, type: ModelType): Applied[] => {
   const members = type.members.filter((member) => state.composition[member.id] > 0);
   const own = members.flatMap((member) =>
     (member.itemEffects ?? []).filter((e) => e.wholeUnit !== true)
@@ -154,45 +175,74 @@ const certainItems = (unit: Unit, state: State, type: ModelType): Applied[] => {
   const names = Array.from(new Set(own.map((e) => e.name)));
   return names.flatMap((name) => {
     const effect = own.find((e) => e.name === name) as ItemEffect;
-    const amounts = members.map((member) => {
+    const amounts = members.map((member): PerModel => {
       const entry = member.itemEffects?.find((e) => e.name === name && e.wholeUnit !== true);
       return entry === undefined
-        ? { least: 0, most: 0, copies: 0 }
+        ? { least: 0, most: 0, copies: 0, cap: 0 }
         : perModel(state, member.id, member, entry.optionIds);
     });
-    if (effect.add === undefined) {
-      return amounts.every((a) => a.least >= 1) ? [{ effect, times: 1 }] : [];
-    }
+    const held = amounts.reduce((sum, a) => sum + a.copies, 0);
+    if (held === 0) return [];
     const times = amounts[0].least;
-    const same = amounts.every((a) => a.least === times && a.most === times);
-    return times >= 1 && same ? [{ effect, times }] : [];
+    const all =
+      effect.add === undefined
+        ? amounts.every((a) => a.least >= 1)
+        : times >= 1 && amounts.every((a) => a.least === times && a.most === times);
+    const each = !all && amounts.some((a) => a.cap > 1);
+    return [{ effect, held, all, times: all && effect.add !== undefined ? times : 1, each }];
   });
 };
 
 /** The whole-unit items someone holds, each name once. */
 const wholeItems = (unit: Unit, state: State): Applied[] => {
-  const held = new Map<string, ItemEffect>();
+  const found = new Map<string, Applied>();
+  const count = (effect: ItemEffect, held: number): void => {
+    if (held <= 0) return;
+    const before = found.get(effect.name)?.held ?? 0;
+    found.set(effect.name, { effect, held: before + held, all: true, times: 1, each: false });
+  };
   Object.entries(unit.modelGroups ?? {}).forEach(([groupId, group]) =>
     (group.itemEffects ?? [])
       .filter((e) => e.wholeUnit === true)
-      .forEach((e) => {
-        if (perModel(state, groupId, group, e.optionIds).copies > 0) held.set(e.name, e);
-      })
+      .forEach((e) => count(e, perModel(state, groupId, group, e.optionIds).copies))
   );
-  (unit.itemEffects ?? []).forEach((e) => {
-    const worn = e.optionIds === undefined || e.optionIds.some((id) => (state.gear[id] ?? 0) > 0);
-    if (worn) held.set(e.name, e);
-  });
-  return Array.from(held.values()).map((effect) => ({ effect, times: 1 }));
+  (unit.itemEffects ?? []).forEach((e) =>
+    count(
+      e,
+      e.optionIds === undefined
+        ? 1
+        : e.optionIds.reduce((sum, id) => sum + (state.gear[id] ?? 0), 0)
+    )
+  );
+  return Array.from(found.values());
 };
 
 const rollOf = (value: unknown): number =>
   typeof value === 'string' ? parseInt(value, 10) : Number(value);
 
+/** The items that change a number: every model holds them, with no condition. */
+const applying = (items: Applied[]): Applied[] =>
+  items.filter((item) => item.all && item.effect.when === undefined);
+
+/** The item whose save replaces the statline's: the best one, if it beats every printed roll. */
+const newSave = (stats: UnitStats, items: Applied[]): Applied | undefined => {
+  const [best] = applying(items)
+    .filter(({ effect }) => effect.against === undefined && effect.set?.invulnerableSave)
+    .sort(
+      (a, b) => rollOf(a.effect.set?.invulnerableSave) - rollOf(b.effect.set?.invulnerableSave)
+    );
+  const printed = [stats.invulnerableSave, stats.invulnerableSaveBetter].filter(Boolean);
+  const roll = rollOf(best?.effect.set?.invulnerableSave);
+  return best !== undefined && printed.every((own) => roll < rollOf(own)) ? best : undefined;
+};
+
+const raisedBy = (value: unknown, by: number): number | string =>
+  typeof value === 'string' ? `${rollOf(value) + by}+` : rollOf(value) + by;
+
 /** The statline with the items that always apply written into it. */
 const expected = (stats: UnitStats, items: Applied[]): Record<string, unknown> => {
   const next: Record<string, unknown> = { ...stats };
-  const applied = items.filter((item) => item.effect.when === undefined);
+  const applied = applying(items);
   applied.forEach(({ effect }) =>
     Object.entries(effect.set ?? {})
       .filter(([stat]) => stat !== 'invulnerableSave')
@@ -200,22 +250,98 @@ const expected = (stats: UnitStats, items: Applied[]): Record<string, unknown> =
   );
   applied.forEach(({ effect, times }) =>
     Object.entries(effect.add ?? {}).forEach(([stat, by]) => {
-      const raised = rollOf(next[stat]) + (by as number) * times;
-      next[stat] = typeof next[stat] === 'string' ? `${raised}+` : raised;
+      next[stat] = raisedBy(next[stat], (by as number) * times);
     })
   );
-  const saves = applied
-    .filter(({ effect }) => effect.against === undefined && effect.set?.invulnerableSave)
-    .map(({ effect }) => effect.set?.invulnerableSave as string)
-    .sort((a, b) => rollOf(a) - rollOf(b));
-  const printed = [stats.invulnerableSave, stats.invulnerableSaveBetter].filter(Boolean);
-  if (saves.length > 0 && printed.every((own) => rollOf(saves[0]) < rollOf(own))) {
+  const save = newSave(stats, items);
+  if (save !== undefined) {
     Object.keys(next)
       .filter((key) => key.startsWith('invulnerableSave'))
       .forEach((key) => delete next[key]);
-    next.invulnerableSave = saves[0];
+    next.invulnerableSave = save.effect.set?.invulnerableSave;
   }
   return next;
+};
+
+/** The characteristics in statline order, with how a note writes each. */
+const NOTED: [keyof UnitStats, CharacteristicKind][] = [
+  ['movement', 'distance'],
+  ['toughness', 'plain'],
+  ['save', 'roll'],
+  ['invulnerableSave', 'roll'],
+  ['wounds', 'plain'],
+  ['leadership', 'roll'],
+  ['objectiveControl', 'plain'],
+];
+
+/** What a note says of one characteristic of an item, on the statline as expected. */
+const noteValue = (
+  want: Record<string, unknown>,
+  item: Applied,
+  isNewSave: boolean,
+  [stat, kind]: [keyof UnitStats, CharacteristicKind]
+): ItemNoteValue[] => {
+  const { set, add } = item.effect;
+  const replaced = (set as Record<string, number | string> | undefined)?.[stat];
+  const by = (add as Record<string, number> | undefined)?.[stat];
+  const written = (value: number | string): string => formatCharacteristic(value, kind);
+  if (stat === 'invulnerableSave') {
+    const covered =
+      want.invulnerableSaveAgainst === undefined &&
+      want.invulnerableSaveCondition === undefined &&
+      rollOf(want.invulnerableSave) <= rollOf(replaced);
+    return replaced === undefined || isNewSave || covered
+      ? []
+      : [{ stat, value: written(replaced) }];
+  }
+  if (applying([item]).length > 0 || (replaced === undefined && by === undefined)) return [];
+  if (item.each && replaced === undefined) {
+    return [{ stat, value: `${(by as number) > 0 ? '+' : ''}${by}`, each: true }];
+  }
+  const from = replaced ?? (want[stat] as number | string);
+  const value = written(by === undefined ? from : raisedBy(from, by * item.times));
+  return value === written(want[stat] as number | string) ? [] : [{ stat, value }];
+};
+
+interface Marks {
+  notes: ItemNote[];
+  changed: string[];
+  changedBy: string[];
+}
+
+const byName = (notes: ItemNote[]): ItemNote[] =>
+  [...notes].sort((a, b) => a.name.localeCompare(b.name));
+
+/** The notes and marks the statline should have. */
+const expectedMarks = (stats: UnitStats, items: Applied[]): Marks => {
+  const want = expected(stats, items);
+  const save = newSave(stats, items);
+  const notes = items.flatMap((item): ItemNote[] => {
+    const values = NOTED.flatMap((stat) => noteValue(want, item, item === save, stat));
+    if (values.length === 0) return [];
+    const { name, wholeUnit, against, when } = item.effect;
+    const limited = values.some((v) => v.stat === 'invulnerableSave');
+    return [
+      {
+        name,
+        values,
+        held: item.held,
+        ...(item.all ? { all: true as const } : {}),
+        ...(wholeUnit === true ? { wholeUnit } : {}),
+        ...(limited && against !== undefined ? { against } : {}),
+        ...(when === undefined ? {} : { when }),
+      },
+    ];
+  });
+  // The invulnerable save is never marked.
+  const changed = NOTED.map(([stat]) => stat).filter(
+    (stat) => stat !== 'invulnerableSave' && want[stat] !== (stats as unknown as typeof want)[stat]
+  );
+  const marking = applying(items).filter(({ effect }) =>
+    changed.some((stat) => stat in (effect.set ?? {}) || stat in (effect.add ?? {}))
+  );
+  const changedBy = Array.from(new Set(marking.map((item) => item.effect.name))).sort();
+  return { notes: byName(notes), changed, changedBy };
 };
 
 /** Whether two statlines differ in any characteristic, listed one by one. */
@@ -235,6 +361,7 @@ const faults = (unit: Unit): string[] => {
   const state = stateOf(unit);
   const whole = wholeItems(unit, state);
   const anyWhole = anyWholeHolder(unit, state);
+  const judged = new Set<string>();
   const judge = (
     key: string,
     stats: UnitStats,
@@ -249,6 +376,20 @@ const faults = (unit: Unit): string[] => {
       }
     }
     differences(expected(stats, items), now).forEach((what) => found.push(`${key}: ${what}`));
+    judged.add(key);
+    const want = expectedMarks(stats, items);
+    const got: Marks = {
+      notes: byName(drawing.notes[key] ?? []),
+      changed: drawing.changed[key] ?? [],
+      changedBy: [...(drawing.changedBy[key] ?? [])].sort(),
+    };
+    (['notes', 'changed', 'changedBy'] as const)
+      .filter((part) => !isDeepStrictEqual(got[part], want[part]))
+      .forEach((part) =>
+        found.push(
+          `${key}: ${part} ${JSON.stringify(got[part])}, not ${JSON.stringify(want[part])}`
+        )
+      );
   };
   getModelTypes(unit).forEach((type) => {
     const counted = new Set(
@@ -256,7 +397,7 @@ const faults = (unit: Unit): string[] => {
         .flatMap((m) => (m.itemEffects ?? []).filter((e) => e.inStatline))
         .map((e) => e.name)
     );
-    const items = certainItems(unit, state, type).concat(
+    const items = bearerItems(unit, state, type).concat(
       whole.filter((item) => !counted.has(item.effect.name))
     );
     type.members.forEach((member) =>
@@ -278,6 +419,10 @@ const faults = (unit: Unit): string[] => {
       anyWhole
     )
   );
+  [drawing.notes, drawing.changed, drawing.changedBy]
+    .flatMap((record) => Object.keys(record))
+    .filter((key) => !judged.has(key))
+    .forEach((key) => found.push(`${key}: notes or marks for no statline`));
   return found;
 };
 
