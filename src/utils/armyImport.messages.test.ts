@@ -92,7 +92,7 @@ describe('the messages of an import', () => {
     expect(warning).toContain('Some of the file was invalid and was dropped.');
     expect(warning).toContain('(and ');
     expect(warning).toContain('4 unknown fields in the file');
-    expect(warning).toContain('a faction OpenForge doesn');
+    expect(warning).toContain('a faction OpenBattalion doesn');
     expect(warning).toContain('no datasheet in the current data');
     expect(warning).toContain('choices in the file did not carry over');
     expect(warning).toContain('moved to a different section');

@@ -4,6 +4,8 @@ import { importAllArmies, importArmy } from './armyImport';
 import type { ArmiesImportResult, ArmyImportResult } from './armyImport';
 import {
   ARMIES_FILE_FORMAT,
+  LEGACY_ARMIES_FILE_FORMAT,
+  LEGACY_ARMY_FILE_FORMAT,
   MAX_IMPORT_JSON_LENGTH,
   serializeAllArmies,
   serializeArmy,
@@ -337,7 +339,7 @@ const referenceFile = (
   extra: Record<string, unknown> = {}
 ): string =>
   JSON.stringify({
-    format: 'openforge-army',
+    format: 'openbattalion-army',
     schemaVersion: 2,
     id: 'id-in-the-file',
     armyName: 'Test Army',
@@ -438,17 +440,17 @@ describe('importArmy: refusals never reach the loader', () => {
     ['empty text', '   ', 'Paste an exported army JSON string'],
     [
       'a newer version',
-      JSON.stringify({ format: 'openforge-army', schemaVersion: 8, armyName: 'x' }),
-      'made by a newer version of OpenForge',
+      JSON.stringify({ format: 'openbattalion-army', schemaVersion: 8, armyName: 'x' }),
+      'made by a newer version of OpenBattalion',
     ],
     [
       'no schemaVersion',
-      JSON.stringify({ format: 'openforge-army', armyName: 'x' }),
+      JSON.stringify({ format: 'openbattalion-army', armyName: 'x' }),
       '"schemaVersion" must be',
     ],
     [
       'a string schemaVersion',
-      JSON.stringify({ format: 'openforge-army', schemaVersion: '2', armyName: 'x' }),
+      JSON.stringify({ format: 'openbattalion-army', schemaVersion: '2', armyName: 'x' }),
       '"schemaVersion" must be',
     ],
     [
@@ -459,7 +461,7 @@ describe('importArmy: refusals never reach the loader', () => {
     [
       'another format',
       JSON.stringify({ format: 'something', armyName: 'x' }),
-      `isn't "openforge-army"`,
+      `isn't "openbattalion-army"`,
     ],
   ];
   for (const [name, text, expected] of refusals) {
@@ -509,7 +511,7 @@ describe('importArmy: untrusted roster names (task 6.19e)', () => {
       expect(army.battleline[0].missingDatasheet).toBe(true);
       expect(army.battleline[0].totalPoints).toBe(0);
       expect(army.battleline[1].missingDatasheet).toBeUndefined();
-      expect(warningOf(result)).toContain("a faction OpenForge doesn't know");
+      expect(warningOf(result)).toContain("a faction OpenBattalion doesn't know");
       expect(warningOf(result)).toContain('an unavailable placeholder that counts 0 points');
       // A hostile name is shown clipped, never in full.
       expect((warningOf(result) ?? '').length).toBeLessThan(1500);
@@ -537,7 +539,7 @@ describe('importArmy: untrusted roster names (task 6.19e)', () => {
       expect(asked).toEqual([]);
       expect(expectOk(result).battleline[0].missingDatasheet).toBe(true);
       expect(warningOf(result)).toContain('recognized faction');
-      expect(warningOf(result)).toContain("a faction OpenForge doesn't know");
+      expect(warningOf(result)).toContain("a faction OpenBattalion doesn't know");
     }
   });
 
@@ -564,7 +566,7 @@ describe('importArmy: untrusted roster names (task 6.19e)', () => {
     expect(imported.battleline).toHaveLength(1);
     expect(imported.battleline[0].missingDatasheet).toBe(true);
     expect(imported.battleline[0].totalPoints).toBe(0);
-    expect(warningOf(result)).toContain("a faction OpenForge doesn't know");
+    expect(warningOf(result)).toContain("a faction OpenBattalion doesn't know");
 
     const storage = new FakeStorage();
     expect(saveArmiesToStorage(storage, [imported])).toBeNull();
@@ -637,7 +639,7 @@ describe('importArmy: losses are warnings, not errors', () => {
     const unknownOne = warningOf(
       await importArmy(referenceFile([refUnit(0, { roster: 'Made Up Faction' })]), fake)
     );
-    expect(unknownOne).toContain("1 unit names a faction OpenForge doesn't know");
+    expect(unknownOne).toContain("1 unit names a faction OpenBattalion doesn't know");
     expect(unknownOne).toContain(
       'so it was kept as an unavailable placeholder that counts 0 points'
     );
@@ -651,7 +653,7 @@ describe('importArmy: losses are warnings, not errors', () => {
         fake
       )
     );
-    expect(unknownMany).toContain("2 units name a faction OpenForge doesn't know");
+    expect(unknownMany).toContain("2 units name a faction OpenBattalion doesn't know");
     expect(unknownMany).toContain(
       'so they were kept as unavailable placeholders that count 0 points'
     );
@@ -738,7 +740,7 @@ describe('importArmy: losses are warnings, not errors', () => {
     const army = expectOk(result);
     expect(army.battleline[0].missingDatasheet).toBe(true);
     expect(army.battleline[0].totalPoints).toBe(0);
-    expect(warningOf(result)).toContain("a faction OpenForge doesn't know");
+    expect(warningOf(result)).toContain("a faction OpenBattalion doesn't know");
   });
 
   it('still imports a known roster that loads, with a stub only for a missing datasheet', async () => {
@@ -838,7 +840,7 @@ describe('importArmy: hostile input', () => {
       '{',
       '[]',
       'null',
-      '{"format":"openforge-army"}',
+      '{"format":"openbattalion-army"}',
       '\u0000',
       'x'.repeat(3_000_000),
     ];
@@ -850,7 +852,7 @@ describe('importArmy: hostile input', () => {
 
   it('does not pollute Object.prototype through a hostile reference file', async () => {
     const text =
-      '{"format":"openforge-army","schemaVersion":2,"armyName":"A","faction":"Orks",' +
+      '{"format":"openbattalion-army","schemaVersion":2,"armyName":"A","faction":"Orks",' +
       '"detachment":"","points":1000,"__proto__":{"polluted":true},"constructor":{"x":1},' +
       '"battleline":[{"instanceId":"u","datasheetId":"squad-0","roster":"Orks","name":"U",' +
       '"__proto__":{"polluted":true},"composition":{"__proto__":3,"constructor":2,"boss":1,"grunt":4},' +
@@ -865,7 +867,7 @@ describe('importArmy: hostile input', () => {
 
   it('drops NaN, negative and non-numeric counts and quantity, and hydrates what is left', async () => {
     const text = JSON.stringify({
-      format: 'openforge-army',
+      format: 'openbattalion-army',
       schemaVersion: 2,
       armyName: 'A',
       faction: 'Orks',
@@ -1027,7 +1029,7 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     });
     const result = await importArmy(text, load);
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error).toContain('newer version of OpenForge');
+    if (!result.ok) expect(result.error).toContain('newer version of OpenBattalion');
   });
 
   it('warns about a pick the data lacks, drops it, and keeps the others', async () => {
@@ -1599,7 +1601,7 @@ describe('importArmy: a unit with no roster is from the army’s own (task 15.10
     const { asked, army, warning } = await rostersOf({ faction: '__proto__' });
     expect(asked).toEqual([]);
     expect(army.battleline[0]).toMatchObject({ missingDatasheet: true, roster: '__proto__' });
-    expect(warning).toContain('a faction OpenForge doesn\'t know ("__proto__")');
+    expect(warning).toContain('a faction OpenBattalion doesn\'t know ("__proto__")');
   });
 });
 
@@ -1647,7 +1649,7 @@ describe('importing by edition (task 11.02)', () => {
     alliedUnits: [],
   });
 
-  const UNAVAILABLE = "This army is for 11th Edition, which OpenForge doesn't support yet.";
+  const UNAVAILABLE = "This army is for 11th Edition, which OpenBattalion doesn't support yet.";
 
   it('refuses an unavailable edition before any roster is loaded', async () => {
     const asked: string[] = [];
@@ -1721,7 +1723,7 @@ describe.runIf(HAS_REAL_DATA)('importArmy: a unit moves to its section (task 21.
   };
   const calgar = { instanceId: 'c', datasheetId: 'marneus-calgar', name: 'Marneus Calgar' };
   const moving = stored('One', { characters: [wardens], otherDatasheets: [calgar] });
-  const file = (body: Record<string, unknown>, format = 'openforge-army'): string =>
+  const file = (body: Record<string, unknown>, format = 'openbattalion-army'): string =>
     JSON.stringify({ format, schemaVersion: 7, ...body });
 
   it('moves both, drops the Warlord and says so, then exports the new sections silently', async () => {
@@ -1869,5 +1871,46 @@ describe.runIf(HAS_REAL_DATA)('importArmy: the two squads saved before task 21.9
     expect(new Set((sheet.pointTiers ?? []).map((t) => t.points))).toEqual(
       new Set([unit.totalPoints])
     );
+  });
+});
+
+describe('legacy openforge-* format import compatibility', () => {
+  const legacyArmyBody = {
+    armyName: 'Legacy Single',
+    faction: 'Orks',
+    detachment: '',
+    points: 2000,
+    characters: [],
+    battleline: [],
+    dedicatedTransports: [],
+    otherDatasheets: [],
+    alliedUnits: [],
+  };
+  const legacySingle = JSON.stringify({
+    format: LEGACY_ARMY_FILE_FORMAT,
+    schemaVersion: 7,
+    ...legacyArmyBody,
+  });
+
+  it('imports a legacy openforge-army file cleanly through importArmy', async () => {
+    const result = await importArmy(legacySingle, load);
+    const army = expectOk(result);
+    expect(army.armyName).toBe('Legacy Single');
+    if (result.ok) expect(result.warning).toBeUndefined();
+  });
+
+  it('imports a legacy openforge-armies envelope cleanly through importAllArmies', async () => {
+    const envelope = JSON.stringify({
+      format: LEGACY_ARMIES_FILE_FORMAT,
+      schemaVersion: 7,
+      armies: [legacyArmyBody],
+    });
+    const result: ArmiesImportResult = await importAllArmies(envelope, load);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.armies).toHaveLength(1);
+      expect(result.armies[0].armyName).toBe('Legacy Single');
+      expect(result.warning).toBeUndefined();
+    }
   });
 });

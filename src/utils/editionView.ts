@@ -1,12 +1,12 @@
 /**
  * Which edition the screens show (task 11.03). The Armies tab has a `10th Ed` / `11th Ed`
- * toggle and the Reference tab has its own (11.11); both choices live in `OpenForgeApp` and are
+ * toggle and the Reference tab has its own (11.11); both choices live in `OpenBattalionApp` and are
  * never stored. Pure: no I/O, no React.
  */
 import type { Army, ArmyEdition } from '../types/army';
 import { DEFAULT_NEW_ARMY_EDITION, EDITIONS, getEdition } from '../editions/registry';
 
-export type AppTab = 'reference' | 'openForge' | 'profile';
+export type AppTab = 'reference' | 'openBattalion' | 'profile';
 
 export interface EditionViewState {
   /** The toggle's choice: the armies listed, and the edition a new army gets. */

@@ -31,7 +31,7 @@ const row = (extra: Partial<Correction> = {}): Correction => ({
 
 const tempDirs: string[] = [];
 const makeTempDir = (): string => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-corrections-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-corrections-'));
   tempDirs.push(dir);
   return dir;
 };

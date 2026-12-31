@@ -1,6 +1,6 @@
 ---
 name: orchestrator-doc-sync
-description: Orchestrator only. Use after every full OpenForge task merges (a primary task such as 8.20, or the last subtask of one such as 8.04), before archiving it - checking the docs that cover the changed files against the code, recording new rules where they belong, and committing the fixes. Also the full doc audit at the end of each phase or when the owner asks.
+description: Orchestrator only. Use after every full OpenBattalion task merges (a primary task such as 8.20, or the last subtask of one such as 8.04), before archiving it - checking the docs that cover the changed files against the code, recording new rules where they belong, and committing the fixes. Also the full doc audit at the end of each phase or when the owner asks.
 user-invocable: false
 ---
 
@@ -93,7 +93,7 @@ Run this when the harness or the layout changes. Folder `CLAUDE.md` files and pa
 
 To test:
 1. Put a unique marker string in a temporary rule file (with `paths:` naming one file) and in a temporary folder `CLAUDE.md`.
-2. Start a Haiku `openforge-reviewer` that reports, before and after reading one file from each, whether the markers reached it.
+2. Start a Haiku `openbattalion-reviewer` that reports, before and after reading one file from each, whether the markers reached it.
 3. Delete the markers.
 
 Verified on 2026-12-14 with a Haiku reviewer:

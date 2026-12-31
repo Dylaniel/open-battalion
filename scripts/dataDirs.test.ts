@@ -8,7 +8,7 @@ import { resolveDataDirs } from './dataDirs.mjs';
 const tempDirs: string[] = [];
 
 const makeRepo = (): string => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-datadirs-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-datadirs-'));
   tempDirs.push(dir);
   return dir;
 };

@@ -8,7 +8,7 @@ const { dir: dataDir } = resolveDataDirs(root);
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   webpack(config) {
-    config.resolve.alias['@openforge-data'] = dataDir;
+    config.resolve.alias['@openbattalion-data'] = dataDir;
     return config;
   },
 };

@@ -26,7 +26,7 @@ import {
 const tempDirs = [];
 
 function makeTempRepo(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-doc-check-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-doc-check-'));
   tempDirs.push(dir);
   for (const [rel, content] of Object.entries(files)) {
     const abs = path.join(dir, rel);

@@ -27,7 +27,7 @@ let stateDir = '';
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'handoff-test-'));
-  stateDir = path.join(root, 'openforge-handoff');
+  stateDir = path.join(root, 'openbattalion-handoff');
 });
 afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 
@@ -202,7 +202,7 @@ describe('respond', () => {
       const file = transcript(autos(4));
       await respond(before(file, { session_id: sessionId }), stateDir);
       expect(fs.readdirSync(stateDir)).toEqual([stateFileName(sessionId)]);
-      expect(fs.readdirSync(root).sort()).toEqual(['openforge-handoff', 'transcript.jsonl']);
+      expect(fs.readdirSync(root).sort()).toEqual(['openbattalion-handoff', 'transcript.jsonl']);
     }
   );
 

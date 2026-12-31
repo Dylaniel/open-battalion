@@ -30,7 +30,7 @@ const note = (role: 'status' | 'alert', text: string | null, cls: string) =>
     </p>
   ) : null;
 
-/** Collapsible Profile panel that validates, hydrates, and appends an `openforge-armies` JSON export. */
+/** Collapsible Profile panel that validates, hydrates, and appends an `openbattalion-armies` (or legacy `openforge-armies`) JSON export. */
 export default function ImportAllArmiesPanel(props: Props) {
   const { armyCount, onImported, readOnly, saveBlocked, saveError } = props;
   const { canCreate } = listPermissions(readOnly, saveBlocked);

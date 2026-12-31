@@ -1,10 +1,10 @@
-# OpenForge — Runbook
+# OpenBattalion — Runbook
 
 How to run, check and test the app in this environment. Read it before running the dev server, building, or driving the browser. These are hard-won quirks; following them avoids false failures.
 
 ## Running the app
 
-- `.claude/launch.json` defines **`openforge-dev`** (`npm run dev`, port 3000). Start it with `mcp__Claude_Browser__preview_start` using `name: "openforge-dev"`, then `navigate` to http://localhost:3000.
+- `.claude/launch.json` defines **`openbattalion-dev`** (`npm run dev`, port 3000). Start it with `mcp__Claude_Browser__preview_start` using `name: "openbattalion-dev"`, then `navigate` to http://localhost:3000.
 - **Leave the dev server running when you finish.** Other agents may be using it; don't call `preview_stop` unless your brief says to.
 
 ## Reading and driving the page
@@ -34,7 +34,7 @@ The dev server, the browser profile and `localStorage` are shared. Two agents dr
 
 ## Git hooks
 
-`npm install` (or `npm run prepare`) points git at `.githooks/`, for the main checkout and every worktree. `.githooks/pre-commit` blocks direct non-`.md` commits and renames on `main` (allowing real merge commits with MERGE_HEAD and explicit `OPENFORGE_OWNER_WAIVER=1` with a notice) and runs `scripts/check-no-game-data.mjs --staged`; `.githooks/commit-msg` requires a non-empty `[Model: ...]` final line and a non-merge subject of at most 72 characters; `pre-push` runs `scripts/check-no-game-data.mjs`. If one blocks you, fix the issue or take the file out; if it blocks something legitimate, stop and report. Never pass `--no-verify`.
+`npm install` (or `npm run prepare`) points git at `.githooks/`, for the main checkout and every worktree. `.githooks/pre-commit` blocks direct non-`.md` commits and renames on `main` (allowing real merge commits with MERGE_HEAD and explicit `OPENBATTALION_OWNER_WAIVER=1` with a notice) and runs `scripts/check-no-game-data.mjs --staged`; `.githooks/commit-msg` requires a non-empty `[Model: ...]` final line and a non-merge subject of at most 72 characters; `pre-push` runs `scripts/check-no-game-data.mjs`. If one blocks you, fix the issue or take the file out; if it blocks something legitimate, stop and report. Never pass `--no-verify`.
 
 In Claude Code and Antigravity, `scripts/agent-guard/` also checks each command and file write before it runs, and blocks deletes that could reach the linked data, edits to that data, and skipping the git hooks. If it blocks you, do what its message says or report it; don't reach the same end another way. Its known gaps are in `scripts/README.md`.
 

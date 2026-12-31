@@ -24,8 +24,9 @@ import type { EditionViewState } from '../utils/editionView';
 import { READ_ONLY_REASON, listPermissions, shouldCloseScreens } from '../utils/readOnlyList';
 import ActionButton from './ActionButton';
 import ArmyNotice from './ArmyNotice';
+import UnofficialNotice from './UnofficialNotice';
 
-interface OpenForgeTabProps {
+interface OpenBattalionTabProps {
   armies: Army[];
   setArmies: Dispatch<SetStateAction<Army[]>>;
   /** Changes only when another tab replaced the stored list. */
@@ -41,7 +42,7 @@ interface OpenForgeTabProps {
   onEditionViewChange: Dispatch<SetStateAction<EditionViewState>>;
 }
 
-export default function OpenForgeTab({
+export default function OpenBattalionTab({
   armies,
   setArmies,
   replaceToken,
@@ -50,7 +51,7 @@ export default function OpenForgeTab({
   readOnly,
   edition,
   onEditionViewChange,
-}: OpenForgeTabProps) {
+}: OpenBattalionTabProps) {
   const { canCreate, canChange, canView } = listPermissions(readOnly);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { viewingArmyId, setViewingArmyId, editingArmyId, setEditingArmyId } = useArmyViewState(
@@ -233,6 +234,8 @@ export default function OpenForgeTab({
             army={editingArmy}
           />
         )}
+
+        <UnofficialNotice compact className="mt-6 mb-4 px-2" />
       </section>
     </>
   );

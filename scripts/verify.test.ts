@@ -133,7 +133,7 @@ describe('helpers', () => {
   });
 
   it('separates public data (hasRealData) from linked private data (hasPrivateData)', () => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-verify-'));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-verify-'));
     const data = path.join(dir, 'src', 'data');
     fs.mkdirSync(path.join(data, 'factions-v3'), { recursive: true });
     fs.writeFileSync(path.join(data, 'factions-v3', 'space-marines.json'), '[]');

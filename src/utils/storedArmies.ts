@@ -140,7 +140,7 @@ export const blockedOutcome = (notice: string): LoadOutcome => ({
 });
 
 export const NEWER_VERSION_NOTICE =
-  'Your saved armies were saved by a newer version of OpenForge, so this version did not open them. Nothing will be saved here, so they are not overwritten. Open the newer version to use them.';
+  'Your saved armies were saved by a newer version of OpenBattalion, so this version did not open them. Nothing will be saved here, so they are not overwritten. Open the newer version to use them.';
 
 const SAVE_FAILED_MESSAGE =
   'Your armies could not be saved to this browser (storage may be full or blocked).';

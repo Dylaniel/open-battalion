@@ -33,7 +33,7 @@ export const getArmyUnits = (army: Army): Unit[] =>
   CATEGORIES.reduce<Unit[]>((units, category) => [...units, ...(army[category] || [])], []);
 
 /**
- * The Armies tab's card order, from the top: newest first. `OpenForgeTab` lists the cards with it
+ * The Armies tab's card order, from the top: newest first. `OpenBattalionTab` lists the cards with it
  * and `moveArmiesToRoleSections` counts same-named armies with it.
  */
 export const inListOrder = <T>(stored: readonly T[]): T[] => [...stored].reverse();

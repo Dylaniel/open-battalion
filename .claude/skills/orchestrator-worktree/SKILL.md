@@ -1,6 +1,6 @@
 ---
 name: orchestrator-worktree
-description: Orchestrator only. Use when starting an OpenForge task branch or running agents in parallel - creating, reusing, detaching and removing git worktrees, linking node_modules and raw-data, and moving a branch into the main checkout for browser QA.
+description: Orchestrator only. Use when starting an OpenBattalion task branch or running agents in parallel - creating, reusing, detaching and removing git worktrees, linking node_modules and raw-data, and moving a branch into the main checkout for browser QA.
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ The rules are in `.agents/ORCHESTRATOR.md` §2 and §5: one branch per task, the
 
 ## Layout
 
-- **Main checkout.** `C:/Users/xboxl/projects/warhammerProject/warhammer-army-builder` normally stays on `main`. It is the only checkout the dev server (`openforge-dev`, port 3000) serves.
+- **Main checkout.** `C:/Users/xboxl/projects/warhammerProject/warhammer-army-builder` normally stays on `main`. It is the only checkout the dev server (`openbattalion-dev`, port 3000) serves.
 - **Worktrees.** They sit beside it as `../openforge-wt<N>`; one on hold has the reason at the end of its name (`git worktree move`; check first that no link points into it). Reuse a detached one before adding a new one; at most 4 in use at once (ORCHESTRATOR.md §3).
 - **Branch names.** `task-<id>-<slug>`, e.g. `task-8.02-model-type-wargear` (ids: `tasks/tasks.md` Process decisions).
 

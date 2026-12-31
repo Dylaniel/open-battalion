@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "OpenForge unit data",
+  "title": "OpenBattalion unit data",
   "description": "One faction file: the units of a catalogue as stored, without the fields the app adds to a unit in an army. Meanings are in src/types/army.ts and src/data/README.md.",
   "type": "array",
   "items": { "$ref": "#/definitions/unit" },

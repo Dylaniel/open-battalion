@@ -24,7 +24,7 @@ interface TempRepo {
 }
 
 function makeTempRepo(): TempRepo {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-githooks-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-githooks-'));
   fs.mkdirSync(path.join(dir, '.githooks'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'scripts'), { recursive: true });
   // Ensure LF line endings so /bin/sh never trips on CRLF even if autocrlf altered anything.
@@ -185,7 +185,7 @@ describe('git hooks (.githooks/commit-msg and .githooks/pre-commit)', { timeout:
     fs.writeFileSync(path.join(r.dir, 'other.ts'), 'export const other = 2;\n');
     r.git(['add', 'seed.ts', 'other.ts']);
     expect(
-      r.commit('Seed ts files\n\n[Model: Gemini Flash]', [], { OPENFORGE_OWNER_WAIVER: '1' }).status
+      r.commit('Seed ts files\n\n[Model: Gemini Flash]', [], { OPENBATTALION_OWNER_WAIVER: '1' }).status
     ).toBe(0);
 
     // Renaming seed.ts -> seed.md directly on main must be blocked.
@@ -195,12 +195,12 @@ describe('git hooks (.githooks/commit-msg and .githooks/pre-commit)', { timeout:
     expect(blocked.stderr).toContain("Direct commits on 'main' may only touch *.md files");
     expect(blocked.stderr).toContain('seed.ts');
 
-    // With OPENFORGE_OWNER_WAIVER=1 on main, the rename succeeds.
+    // With OPENBATTALION_OWNER_WAIVER=1 on main, the rename succeeds.
     const waived = r.commit('Waived rename to md\n\n[Model: Gemini Flash]', [], {
-      OPENFORGE_OWNER_WAIVER: '1',
+      OPENBATTALION_OWNER_WAIVER: '1',
     });
     expect(waived.status).toBe(0);
-    expect(waived.stderr).toContain('OPENFORGE_OWNER_WAIVER=1');
+    expect(waived.stderr).toContain('OPENBATTALION_OWNER_WAIVER=1');
 
     // On a task branch, renaming a non-.md file to .md succeeds without waiver.
     expect(r.git(['checkout', '-b', 'task-23.00-rename-md']).status).toBe(0);
@@ -217,15 +217,15 @@ describe('git hooks (.githooks/commit-msg and .githooks/pre-commit)', { timeout:
     expect(res.status).toBe(0);
   });
 
-  it('allows non-.md commits on main when OPENFORGE_OWNER_WAIVER=1 and prints a notice', () => {
+  it('allows non-.md commits on main when OPENBATTALION_OWNER_WAIVER=1 and prints a notice', () => {
     const r = setup();
     fs.writeFileSync(path.join(r.dir, 'waived.ts'), 'export const w = 1;\n');
     r.git(['add', 'waived.ts']);
     const res = r.commit('Owner waived commit\n\n[Model: Gemini Flash]', [], {
-      OPENFORGE_OWNER_WAIVER: '1',
+      OPENBATTALION_OWNER_WAIVER: '1',
     });
     expect(res.status).toBe(0);
-    expect(res.stderr).toContain('OPENFORGE_OWNER_WAIVER=1');
+    expect(res.stderr).toContain('OPENBATTALION_OWNER_WAIVER=1');
   });
 
   it('allows non-.md commits on a task branch', () => {

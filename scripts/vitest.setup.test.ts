@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // Set on the child run below, so it only looks at its environment. Not GIT_*, or it'd be removed.
-const CHILD = 'OPENFORGE_SETUP_CHILD';
+const CHILD = 'OPENBATTALION_SETUP_CHILD';
 
 describe('vitest setup', () => {
   it('removes inherited GIT_* variables before tests run', () => {
@@ -14,7 +14,7 @@ describe('vitest setup', () => {
     }
     // A real run with the variables a hook would have, so this fails if the config stops
     // loading the setup file. The paths don't exist: nothing could be changed through them.
-    const nowhere = path.join(os.tmpdir(), 'openforge-no-such-repo');
+    const nowhere = path.join(os.tmpdir(), 'openbattalion-no-such-repo');
     const child = spawnSync(
       process.execPath,
       ['node_modules/vitest/vitest.mjs', 'run', 'scripts/vitest.setup.test.ts'],

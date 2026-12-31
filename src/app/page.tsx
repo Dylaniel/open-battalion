@@ -1,6 +1,6 @@
 'use client';
-import OpenForgeApp from '../components/OpenForgeApp';
+import OpenBattalionApp from '../components/OpenBattalionApp';
 
 export default function Home() {
-  return <OpenForgeApp />;
+  return <OpenBattalionApp />;
 }

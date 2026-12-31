@@ -1,6 +1,8 @@
-# OpenForge — Warhammer 40,000 Army Builder
+# OpenBattalion — Tabletop Wargaming Army Builder
 
-A mobile-first army builder for Warhammer 40,000 10th edition. Build lists by faction and detachment, scale squads model group by model group with tier-based points, designate a Warlord, and run a phase-by-phase Battle Mode at the table.
+A mobile-first tabletop wargaming army builder, compatible with 10th-edition squad-based tabletop army lists. Build lists by faction and detachment, scale squads model group by model group with tier-based points, designate a Warlord, and run a phase-by-phase Battle Mode at the table.
+
+> **Unofficial fan-made project:** OpenBattalion is an unofficial, fan-made tabletop wargaming army builder. It is not affiliated with, endorsed by, or sponsored by Games Workshop.
 
 Everything runs in the browser: armies are saved to `localStorage`, and there is no backend or account system.
 
@@ -33,7 +35,7 @@ Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3.
 | Path | Contents |
 |---|---|
 | `src/app/` | Next.js entry (`layout.tsx`, `page.tsx`) |
-| `src/components/` | UI: `OpenForgeApp` (shell and tabs), `OpenForgeTab` (army list), `ArmyDetailTab`, `UnitDetailTab`, `BattleModeTab`, modals, reference and profile tabs. See its README |
+| `src/components/` | UI: `OpenBattalionApp` (shell and tabs), `OpenBattalionTab` (army list), `ArmyDetailTab`, `UnitDetailTab`, `BattleModeTab`, modals, reference and profile tabs. See its README |
 | `src/hooks/`, `src/utils/`, `src/types/` | Data loading, business logic (points, composition, storage, import and export), and the shared types in `army.ts`. See `src/utils/README.md` |
 | `src/editions/` | What differs between 10th and 11th edition: factions, faction files, totals, warnings. See its README |
 | `src/data/` | Faction unit data and detachments; read its README first |
@@ -52,6 +54,6 @@ AI agents start with `AGENTS.md` (Claude Code reaches it through `CLAUDE.md`), w
 
 Copyright (C) 2025–2026 Dylaniel.
 
-OpenForge's source code is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [`LICENSE`](LICENSE) for the full text.
+OpenBattalion's source code is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [`LICENSE`](LICENSE) for the full text.
 
-The licence covers this project's own code only. Warhammer 40,000 names, rules text and datasheet content are the property of Games Workshop, and the unit data derived from the BSData community catalogues is subject to that project's own terms; neither is licensed here.
+The licence covers this project's own code only. All third-party game names, trademarks, rules text, and datasheet content remain the property of their respective owners (including Games Workshop), and the unit data derived from the BSData community catalogues is subject to that project's own terms; neither is licensed here.

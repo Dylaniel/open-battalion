@@ -1,4 +1,4 @@
-# OpenForge — Task List
+# OpenBattalion — Task List
 
 > **For AI agents and human contributors alike.** This is the canonical list of **open** work.
 > Completed, verified tasks live in [`TASKS_ARCHIVE.md`](TASKS_ARCHIVE.md). Read it only when an open task points you there.
@@ -146,7 +146,7 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 - **No fabricated producer shapes in checker tests** (Decision 4): tests for checkers consuming repo parser/builder output must invoke the real producer on minimal synthetic raw input. *(2026-12-24)*
 - **Import/reload predicate symmetry & prototype-safe JSON** (Decision 5): import guards (`isKnownRoster`, `sanitizeStoredUnit`) match storage reload (`loadRoster`, `toStoredUnit`); every JSON/Record parser in `src/` (incl. `src/editions/`) rejects arrays and `__proto__`/`constructor`/`prototype` keys. *(2026-12-24)*
 - **Public CI runs all synthetic persistence/import tests** (Decision 6): only real-data-only tests stay behind `HAS_REAL_DATA`; synthetic unit tests never skip on public CI. *(2026-12-24)*
-- **Handed-off orchestrator sessions count as the orchestrator.** A session started by a hand-off under the 24.01 rule counts as the orchestrator and may merge and push, recorded as an exception in root `AGENTS.md`; it never covers sub-agents started in an OpenForge role or given a task brief. *(2026-12-26)*
+- **Handed-off orchestrator sessions count as the orchestrator.** A session started by a hand-off under the 24.01 rule counts as the orchestrator and may merge and push, recorded as an exception in root `AGENTS.md`; it never covers sub-agents started in an OpenBattalion role or given a task brief. *(2026-12-26)*
 - **24.01 works natively in Antigravity and uses `/goal`.** 24.01 must be proven live in Antigravity and use Antigravity's built-in `ConversationService/CreateConversation` API (with the same scope/hop limits and paste-prompt fallback where unavailable) as well as Claude Code; hand-off prompts open with `/goal ` for both tools. *(2026-12-26)*
 
 

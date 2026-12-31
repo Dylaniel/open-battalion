@@ -14,7 +14,7 @@ function listLeftovers(parentDir: string): string[] {
 }
 
 function makeTempSandbox(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-fetch-data-test-'));
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-fetch-data-test-'));
 }
 
 describe('hasBsdataFiles', () => {
@@ -139,7 +139,7 @@ describe('fetchData', () => {
       cwd: sourceRepoDir,
       stdio: 'pipe',
     });
-    execFileSync('git', ['config', 'user.name', 'OpenForge Test'], {
+    execFileSync('git', ['config', 'user.name', 'OpenBattalion Test'], {
       cwd: sourceRepoDir,
       stdio: 'pipe',
     });

@@ -1,6 +1,6 @@
 ---
 name: orchestrator-qa-loop
-description: Orchestrator only. Use to run OpenForge QA (ORCHESTRATOR.md §6) - the Pass 1 changelog and tester brief, and on failure the fix-and-reverify loop with its four-artifact hand-off, scope-note template, two-loop ceiling and hard-halt report.
+description: Orchestrator only. Use to run OpenBattalion QA (ORCHESTRATOR.md §6) - the Pass 1 changelog and tester brief, and on failure the fix-and-reverify loop with its four-artifact hand-off, scope-note template, two-loop ceiling and hard-halt report.
 ---
 
 # orchestrator-qa-loop (stub)

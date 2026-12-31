@@ -56,14 +56,26 @@ const isFiniteNumber = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
 /** The `format` value of a single-army reference export (task 6.19e). */
-export const ARMY_FILE_FORMAT = 'openforge-army';
+export const ARMY_FILE_FORMAT = 'openbattalion-army';
 
 /** The `format` value of an all-armies reference export (task 9.02). */
-export const ARMIES_FILE_FORMAT = 'openforge-armies';
+export const ARMIES_FILE_FORMAT = 'openbattalion-armies';
+
+/** Legacy single-army format value accepted on import for backward compatibility. */
+export const LEGACY_ARMY_FILE_FORMAT = 'openforge-army';
+
+/** Legacy all-armies format value accepted on import for backward compatibility. */
+export const LEGACY_ARMIES_FILE_FORMAT = 'openforge-armies';
+
+const isAcceptedArmyFormat = (format: unknown): boolean =>
+  format === ARMY_FILE_FORMAT || format === LEGACY_ARMY_FILE_FORMAT;
+
+const isAcceptedArmiesFormat = (format: unknown): boolean =>
+  format === ARMIES_FILE_FORMAT || format === LEGACY_ARMIES_FILE_FORMAT;
 
 /** Why a file with no `format` is refused. */
 const NO_FORMAT_ERROR =
-  "This isn't an OpenForge army file, or it was exported by an older version of the app. Export the army again and import that file.";
+  "This isn't an OpenBattalion army file, or it was exported by an older version of the app. Export the army again and import that file.";
 
 export interface ParsedArmySuccess {
   ok: true;
@@ -117,7 +129,7 @@ export const serializeArmy = (army: Army): string =>
     2
   );
 
-/** Serialize all saved armies into a single pretty-printed `openforge-armies` JSON envelope (task 9.02). */
+/** Serialize all saved armies into a single pretty-printed `openbattalion-armies` JSON envelope (task 9.02). */
 export const serializeAllArmies = (armies: Army[]): string =>
   JSON.stringify(
     {
@@ -232,7 +244,7 @@ const validateSchemaVersion = (
     const fileNoun = noun === 'army' ? 'army file' : 'armies file';
     return {
       ok: false,
-      error: `This ${fileNoun} was made by a newer version of OpenForge (file version ${version}; this version reads up to ${ARMIES_SCHEMA_VERSION}). Update OpenForge, or export the ${noun} again from the version that made it.`,
+      error: `This ${fileNoun} was made by a newer version of OpenBattalion (file version ${version}; this version reads up to ${ARMIES_SCHEMA_VERSION}). Update OpenBattalion, or export the ${noun} again from the version that made it.`,
     };
   }
   return null;
@@ -258,14 +270,14 @@ const validateEdition = (
     const known: string = EDITIONS.map(({ id }) => `"${id}"`).join(' and ');
     return {
       ok: false,
-      error: `"edition" is ${describeEditionValue(value)}, which isn't an edition OpenForge knows. The editions it knows are ${known}.`,
+      error: `"edition" is ${describeEditionValue(value)}, which isn't an edition OpenBattalion knows. The editions it knows are ${known}.`,
     };
   }
   const { selectable, shortLabel } = getEdition(edition);
   if (!selectable) {
     return {
       ok: false,
-      error: `This army is for ${shortLabel} Edition, which OpenForge doesn't support yet.`,
+      error: `This army is for ${shortLabel} Edition, which OpenBattalion doesn't support yet.`,
     };
   }
   return { ok: true, edition };
@@ -404,7 +416,8 @@ const formatArmyPrefix = (index: number, raw: unknown): string =>
  * `importArmy` (`armyImport.ts`) hydrates the result and applies the 4,000-point check on the
  * real prices.
  *
- * Only `format: 'openforge-army'` is read. Its `schemaVersion` must be a positive whole number;
+ * `format: 'openbattalion-army'` (or legacy `'openforge-army'`) is read. Its `schemaVersion` must
+ * be a positive whole number;
  * above `ARMIES_SCHEMA_VERSION` it is refused as made by a newer version. The army is read by
  * `sanitizeStoredArmy`, the sanitizer storage uses. A file with no `format`, or any other one, is
  * refused rather than guessed at.
@@ -424,23 +437,23 @@ export const parseAndValidateArmyJson = (input: string): ParsedArmyResult => {
   const envelope = parseEnvelopeObject(
     input,
     'Paste an exported army JSON string before importing.',
-    'That text is not valid JSON. Paste or choose an army file exported from OpenForge.',
+    'That text is not valid JSON. Paste or choose an army file exported from OpenBattalion.',
     'Expected a JSON object describing an army, not an array or a primitive value.'
   );
   if (!envelope.ok) return envelope;
   const parsed = envelope.parsed;
 
   if (parsed.format === undefined) return { ok: false, error: NO_FORMAT_ERROR };
-  if (parsed.format === ARMIES_FILE_FORMAT) {
+  if (isAcceptedArmiesFormat(parsed.format)) {
     return {
       ok: false,
-      error: `This file's "format" is "${ARMIES_FILE_FORMAT}", so it isn't "${ARMY_FILE_FORMAT}" — it is an all-armies export. Use Profile -> Import All Armies instead.`,
+      error: `This file's "format" is "${String(parsed.format)}", so it isn't "${ARMY_FILE_FORMAT}" — it is an all-armies export. Use Profile -> Import All Armies instead.`,
     };
   }
-  if (parsed.format !== ARMY_FILE_FORMAT) {
+  if (!isAcceptedArmyFormat(parsed.format)) {
     return {
       ok: false,
-      error: `This file's "format" isn't "${ARMY_FILE_FORMAT}", so it isn't an army exported from OpenForge.`,
+      error: `This file's "format" isn't "${ARMY_FILE_FORMAT}", so it isn't an army exported from OpenBattalion.`,
     };
   }
   const versionError = validateSchemaVersion(parsed.schemaVersion, 'army');
@@ -456,7 +469,8 @@ export const parseAndValidateArmyJson = (input: string): ParsedArmyResult => {
 };
 
 /**
- * Parse and validate an all-armies JSON string (`format: 'openforge-armies'`). Sync, pure and
+ * Parse and validate an all-armies JSON string (`format: 'openbattalion-armies'`, or legacy
+ * `'openforge-armies'`). Sync, pure and
  * never throws. Validates the outer envelope, schema version, army count (`1..MAX_ARMIES`), and
  * each entry through the shared reference-army validation. Any army-level failure refuses the
  * whole import with an error prefixed by `Army #N ("<clipped name>")`.
@@ -465,22 +479,22 @@ export const parseAndValidateArmiesJson = (input: string): ParsedArmiesResult =>
   const envelope = parseEnvelopeObject(
     input,
     'Paste an exported all-armies JSON string before importing.',
-    'That text is not valid JSON. Paste or choose an all-armies file exported from OpenForge.',
+    'That text is not valid JSON. Paste or choose an all-armies file exported from OpenBattalion.',
     'Expected a JSON object describing an all-armies export, not an array or a primitive value.'
   );
   if (!envelope.ok) return envelope;
   const parsed = envelope.parsed;
 
-  if (parsed.format === ARMY_FILE_FORMAT) {
+  if (isAcceptedArmyFormat(parsed.format)) {
     return {
       ok: false,
-      error: `This is a single-army export ("${ARMY_FILE_FORMAT}"), not an all-armies export ("${ARMIES_FILE_FORMAT}"). Use Import Army from JSON under Create Army instead.`,
+      error: `This is a single-army export ("${String(parsed.format)}"), not an all-armies export ("${ARMIES_FILE_FORMAT}"). Use Import Army from JSON under Create Army instead.`,
     };
   }
-  if (parsed.format !== ARMIES_FILE_FORMAT) {
+  if (!isAcceptedArmiesFormat(parsed.format)) {
     return {
       ok: false,
-      error: `This file's "format" isn't "${ARMIES_FILE_FORMAT}", so it isn't an all-armies file exported from OpenForge.`,
+      error: `This file's "format" isn't "${ARMIES_FILE_FORMAT}", so it isn't an all-armies file exported from OpenBattalion.`,
     };
   }
 

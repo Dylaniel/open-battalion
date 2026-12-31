@@ -34,7 +34,7 @@ interface ArmyDetailTabProps {
   /** Changes only when another tab replaced the stored list. */
   replaceToken: number;
   onBack: () => void;
-  // Functional updater rather than a plain Army: the caller (OpenForgeTab)
+  // Functional updater rather than a plain Army: the caller (OpenBattalionTab)
   // resolves this against the latest committed armies state, not a
   // snapshot captured at render time. This lets N rapid interactions
   // (duplicate/add/delete/etc.) all apply instead of racing against a

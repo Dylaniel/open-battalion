@@ -1,5 +1,6 @@
 {
-  "name": "openforge",
+  "name": "openbattalion",
+  "description": "Mobile-first tabletop wargaming army builder",
   "version": "0.1.0",
   "private": true,
   "scripts": {

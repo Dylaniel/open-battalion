@@ -1,6 +1,6 @@
 ---
 name: orchestrator-review-gate
-description: Orchestrator only. Use when an OpenForge implementer finishes a change - deciding which gate applies (CI only, review, review then QA), briefing a fresh reviewer, and acting on APPROVE, REQUEST_CHANGES or BLOCK.
+description: Orchestrator only. Use when an OpenBattalion implementer finishes a change - deciding which gate applies (CI only, review, review then QA), briefing a fresh reviewer, and acting on APPROVE, REQUEST_CHANGES or BLOCK.
 ---
 
 # orchestrator-review-gate (stub)

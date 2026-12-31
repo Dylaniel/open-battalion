@@ -1,6 +1,6 @@
 ---
 name: orchestrator-merge
-description: Orchestrator only. Use to merge a verified OpenForge task branch into main - preconditions, the merge commit message, checks, push and branch deletion, archiving the task in tasks/TASKS_ARCHIVE.md, syncing other open branches, and ending clean.
+description: Orchestrator only. Use to merge a verified OpenBattalion task branch into main - preconditions, the merge commit message, checks, push and branch deletion, archiving the task in tasks/TASKS_ARCHIVE.md, syncing other open branches, and ending clean.
 ---
 
 # orchestrator-merge (stub)

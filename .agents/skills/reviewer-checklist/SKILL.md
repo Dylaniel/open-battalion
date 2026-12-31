@@ -1,6 +1,6 @@
 ---
 name: reviewer-checklist
-description: For OpenForge code reviewers (openforge-reviewer). What to check in a change, how to check it exhaustively with read-only scripts, how to grade findings and choose APPROVE, REQUEST_CHANGES or BLOCK, and the exact review artifact to return.
+description: For OpenBattalion code reviewers (openbattalion-reviewer). What to check in a change, how to check it exhaustively with read-only scripts, how to grade findings and choose APPROVE, REQUEST_CHANGES or BLOCK, and the exact review artifact to return.
 ---
 
 # reviewer-checklist (stub)

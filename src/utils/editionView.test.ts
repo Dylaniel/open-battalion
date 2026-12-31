@@ -120,8 +120,8 @@ describe('headerPillLabel', () => {
   });
 
   it('follows the toggle on Armies', () => {
-    expect(headerPillLabel('openForge', view('10th', '11th'))).toBe('10th Ed');
-    expect(headerPillLabel('openForge', view('11th', '10th'))).toBe('11th Ed');
+    expect(headerPillLabel('openBattalion', view('10th', '11th'))).toBe('10th Ed');
+    expect(headerPillLabel('openBattalion', view('11th', '10th'))).toBe('11th Ed');
   });
 
   it('follows the Reference tab’s own choice there, and is absent on Profile', () => {
