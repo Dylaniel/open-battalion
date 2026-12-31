@@ -40,6 +40,8 @@ describe('static export configuration', () => {
     expect(getCacheControl(parsed, '/_next/static/**')).toBe('public, max-age=31536000, immutable');
     expect(getCacheControl(parsed, '/')).toBe('no-cache');
     expect(getCacheControl(parsed, '**/*.html')).toBe('no-cache');
+    expect(getCacheControl(parsed, '/sw.js')).toBe('no-cache');
+    expect(getCacheControl(parsed, '/manifest.webmanifest')).toBe('no-cache');
   });
 
   it('configures next.config.mjs with output: export', async () => {
