@@ -14,10 +14,10 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
   ReferenceTab               the chosen edition's guide (`src/data/editions/`), under its own EditionToggle
     ReferenceSectionCard     one card: ReferenceEntries, or ReferenceSearchList (search box) with
                              ReferenceStratagems / ReferenceAbilities
-  ProfileTab                 theme, Clear All
+  ProfileTab                 theme, Clear All, About (UnofficialNotice)
     ExportAllArmiesControl, ImportAllArmiesPanel, BackupsSection
   ArmiesNotices              every notice about saved armies (DismissibleNotice); only above OpenBattalionTab
-  OpenBattalionTab               the chosen edition's army list, New modal flag
+  OpenBattalionTab           the chosen edition's army list, New modal flag, UnofficialNotice footer
     ArmyNotice               above the list: what an edit from it did to the army's units; gone with that army
     EditionToggle, ArmyCard  the toggle; one army in the list, with its edition bookmark
     NewArmyModal             create form, inline in the list; contains ImportArmyPanel
