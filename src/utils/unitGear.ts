@@ -444,15 +444,3 @@ export const formatUnitGearWarning = (unit: UnitGearSheet, finding: UnitGearFind
     }
   }
 };
-
-/** Returns unit-level gear warnings for `unit` given an optional normalised `composition`. */
-export const getUnitGearWarnings = (
-  unit: UnitGearSheet & Pick<Unit, 'composition' | 'unitWargear' | 'missingDatasheet'>,
-  composition: Record<string, number> = unit.composition ?? {},
-  modelWargear: WargearCounts = {}
-): string[] => {
-  if (unit.missingDatasheet === true) return [];
-  return collectUnitGearFindings(unit, composition, modelWargear, unit.unitWargear).map((f) =>
-    formatUnitGearWarning(unit, f)
-  );
-};

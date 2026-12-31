@@ -42,7 +42,7 @@
  *   state the click starts from, after the clearing above. A default cannot be removed, only
  *   swapped for another option.
  * - **Never block, warn**: counts that another change pushed over a limit are kept, and
- *   `getWargearWarnings` names them, with every required choice still unpicked.
+ *   `collectFindings` (`typeFindings.ts`) finds them, with every required choice still unpicked.
  *
  * An option's own effective `min` is not enforced (the data has it only on Cthonian Beserks'
  * squad weapons, which their group's default and minimum already cover).
@@ -56,7 +56,7 @@ import type {
   WargearOption,
 } from '@/types/army';
 import { getItemPrice, itemKeyOf } from './itemPrice';
-import { findSharedBreaches, formatSharedBreach, growsSharedOver } from './sharedLimits';
+import { growsSharedOver } from './sharedLimits';
 import { countValue, effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 
@@ -1175,73 +1175,4 @@ export const getWargearView = (
     });
   });
   return views;
-};
-
-// ---------------------------------------------------------------------------
-// Warnings
-// ---------------------------------------------------------------------------
-
-/** "Weapon" -> "a weapon"; a plural name ("Arm Weapons") -> "arm weapons". */
-const chooseLabel = (groupName: string): string => {
-  const lower = groupName.trim().toLowerCase();
-  return lower.endsWith('s') ? lower : `a ${lower}`;
-};
-
-/**
- * What is wrong with the wargear now, as short sentences (empty when nothing): a required
- * choice still unpicked ("Choose a weapon for Battle Sister w/ Special or Heavy Weapon"), and a
- * group, an option or a unit-wide option cap that holds more than its effective limit. Only
- * ModelGroups with models are read. Warnings never block anything.
- */
-export const getWargearWarnings = (
-  unit: WargearSheet,
-  composition: Record<string, number>,
-  picks: WargearCounts | undefined
-): string[] => {
-  const effective = effectiveWargear(unit, composition, picks);
-  const ctx = ctxOf(composition, effective);
-  const warnings: string[] = [];
-  const unitWide = new Set<string>();
-  groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
-    if (modelsOf(composition, modelGroupId) <= 0) return;
-    (modelGroup.wargearGroups ?? []).forEach((group) => {
-      const total = groupTotal(effective, modelGroupId, optionsOf(modelGroup, group));
-      const required = groupRequired(unit, modelGroupId, group, ctx);
-      const limit = groupCap(unit, modelGroupId, group, ctx);
-      if (total < required) {
-        const missing = required - total;
-        const what = chooseLabel(group.name);
-        warnings.push(
-          `Choose ${missing > 1 ? `${what} (${missing} more)` : what} for ${modelGroup.name}`
-        );
-      }
-      if (limit !== null && total > limit) {
-        warnings.push(
-          `${modelGroup.name}: ${group.name} has ${total} chosen, over its limit of ${limit}`
-        );
-      }
-    });
-    modelGroup.availableOptions.forEach((option) => {
-      const count = countAt(effective, modelGroupId, option.id);
-      if (count === 0) return;
-      const cap = optionCap(unit, modelGroupId, option, ctx);
-      if (cap !== null && count > cap) {
-        warnings.push(
-          `${modelGroup.name}: ${optionName(option)} ${count}, over its limit of ${cap}`
-        );
-      }
-      const unitCap = optionUnitMax(unit, modelGroupId, option, ctx);
-      if (unitCap !== null && !unitWide.has(option.id)) {
-        const all = unitTotal(unit, effective, option.id);
-        if (all > unitCap) {
-          warnings.push(
-            `${optionName(option)}: ${all} in the unit, over its limit of ${unitCap} per unit`
-          );
-          unitWide.add(option.id);
-        }
-      }
-    });
-  });
-  warnings.push(...findSharedBreaches(unit, ctx).map(formatSharedBreach));
-  return warnings;
 };

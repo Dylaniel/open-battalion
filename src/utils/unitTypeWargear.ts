@@ -21,9 +21,8 @@ import { dropImpossiblePicks, effectiveWargear, sameWargear } from './wargearSel
 import type { WargearAction } from './wargearSelection';
 
 /**
- * The type screen over an army unit (task 8.03), like `unitWargear.ts` for the per-group screen:
- * the unit's own (normalised) composition and stored picks go in, a new unit comes out. Every
- * function leaves a `missingDatasheet` stand-in and a unit without `modelGroups` as it is (the
+ * The type screen over an army unit (task 8.03): the unit's own (normalised) composition and
+ * stored picks go in, a new unit comes out. Every function leaves a `missingDatasheet` stand-in and a unit without `modelGroups` as it is (the
  * same object, empty views). The semantics are in `typeWargear.ts`.
  *
  * Every click says what it took away (task 21.93) through `onRemoved`: the chosen weapons that
