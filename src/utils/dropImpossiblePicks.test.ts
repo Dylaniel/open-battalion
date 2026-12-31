@@ -11,7 +11,8 @@ import {
 import { resolveUnit } from './resolveUnit';
 import { crucibleUnit, HERO, heroWith, onlyWith } from './testCrucibleUnit';
 import { effectiveGroupBounds } from './wargearLimits';
-import { dropImpossiblePicks, getWargearWarnings } from './wargearSelection';
+import { wargearFindings } from './testWargearFindings';
+import { dropImpossiblePicks } from './wargearSelection';
 
 const composition = { [HERO]: 1 };
 
@@ -162,7 +163,7 @@ describe('dropImpossiblePicks', () => {
         wargear: next.wargear ?? {},
       })
     ).toEqual({ min: 0, max: 0 });
-    expect(getWargearWarnings(next, composition, next.wargear)).toEqual([]);
+    expect(wargearFindings(next, composition, next.wargear)).toEqual([]);
   });
 
   it('does not refill a required pick', () => {

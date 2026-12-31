@@ -28,9 +28,7 @@ import {
   getUnitTypeView,
   getUnitTypeWarnings,
 } from './unitTypeWargear';
-import { applyWargearChange } from './unitWargear';
 import { calculateUnitPoints, createArmyUnit, normalizeModelGroupComposition } from './unitUtils';
-import { getUnitWarnings } from './unitWarnings';
 import { isUnitChanged } from './unitChanges';
 import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 
@@ -272,11 +270,7 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad by type', { timeout: 30_
     const taken = applyTypeWargearChange(unit, SGT, 'weapon-option-combi-weapon', 'select');
     // Exactly what today's checkbox does on that group.
     expect(taken).not.toBe(unit);
-    expect(taken.wargear).toEqual(
-      applyWargearChange(unit, SGT, 'weapon-option-combi-weapon', 'select').wargear
-    );
     expect(taken.wargear).toEqual({ [SGT]: { 'weapon-option-combi-weapon': 1 } });
-    expect(getUnitWarnings(taken)).toEqual([]);
     expect(getUnitTypeWarnings(taken)).toEqual([]);
     // Back to the bolt rifle: the melee slot is open again, on its default.
     const back = applyTypeWargearChange(
@@ -841,13 +835,10 @@ describe.runIf(HAS_REAL_DATA)(
       const unit = createArmyUnit(realUnit(spaceMarines, id));
       const taken = applyTypeWargearChange(unit, id, 'arm-weapons-dreadnought-chainfist', 'select');
       expect(taken).not.toBe(unit);
-      expect(taken.wargear).toEqual(
-        applyWargearChange(unit, id, 'arm-weapons-dreadnought-chainfist', 'select').wargear
-      );
-      expect(getUnitWarnings(taken)).toEqual([
-        'Choose fist weapons for Relic Contemptor Dreadnought [Legends]',
+      expect(taken.wargear).toEqual({ [id]: { 'arm-weapons-dreadnought-chainfist': 1 } });
+      expect(getUnitTypeWarnings(taken)).toEqual([
+        'Choose fist weapons for 1 Relic Contemptor Dreadnought [Legends]',
       ]);
-      expect(getUnitTypeWarnings(taken).join('|')).toContain('Choose fist weapons');
       const option = typeOf(unit, id)
         .groups?.flatMap((g) => g.options)
         .find((o) => o.id.endsWith('chainfist'));

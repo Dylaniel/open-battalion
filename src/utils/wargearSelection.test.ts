@@ -16,7 +16,6 @@ import {
   derivedDefaults,
   effectiveWargear,
   getWargearView,
-  getWargearWarnings,
   isFilledByDefaults,
   shiftStartPicks,
   startingWargear,
@@ -26,6 +25,7 @@ import type { WargearCounts, WargearSheet } from './wargearSelection';
 import { buildRosterIndex, hydrateUnit, toStoredUnit } from './storedArmyHydration';
 import { newShapeContext, sanitizeStoredUnit } from './storedArmyShape';
 import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
+import { wargearFindings } from './testWargearFindings';
 
 const STATS = {
   movement: 6,
@@ -169,7 +169,9 @@ describe('derived defaults', () => {
     ).toBe(1);
     expect(derivedDefaults(unit, { m: 1 }, undefined)).toEqual({ m: { a: 1 } });
     // The rest of the minimum is a choice the data does not name: it stays unpicked.
-    expect(getWargearWarnings(unit, { m: 1 }, undefined)).toEqual(['Choose a weapon for Model']);
+    expect(wargearFindings(unit, { m: 1 }, undefined)).toEqual([
+      { kind: 'choose', groupId: 'm', choiceGroupId: 'g', missing: 1 },
+    ]);
   });
 
   it.runIf(HAS_REAL_DATA)('has no default for a group without one', () => {
@@ -274,11 +276,11 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad', () => {
     const melee: WargearCounts = { [SERGEANT]: { [POWER_FIST]: 1 } };
     const taken = changeWargear(sternguard, sternguardAt(5), melee, SERGEANT, COMBI, 'select');
     expect(taken).toEqual({ [SERGEANT]: { [COMBI]: 1 } });
-    expect(getWargearWarnings(sternguard, sternguardAt(5), taken)).toEqual([]);
+    expect(wargearFindings(sternguard, sternguardAt(5), taken)).toEqual([]);
     // A saved army that holds both loads as it is, and is warned about.
     const both: WargearCounts = { [SERGEANT]: { [POWER_FIST]: 1, [COMBI]: 1 } };
-    expect(getWargearWarnings(sternguard, sternguardAt(5), both)).toEqual([
-      'Sternguard Veteran Sergeant: Melee Option has 1 chosen, over its limit of 0',
+    expect(wargearFindings(sternguard, sternguardAt(5), both)).toEqual([
+      { kind: 'groupOver', groupId: SERGEANT, choiceGroupId: 'melee-option', total: 1, limit: 0 },
     ]);
     // The user can still take it back.
     const removed = changeWargear(
@@ -289,7 +291,7 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad', () => {
       POWER_FIST,
       'remove'
     );
-    expect(getWargearWarnings(sternguard, sternguardAt(5), removed)).toEqual([]);
+    expect(wargearFindings(sternguard, sternguardAt(5), removed)).toEqual([]);
   });
 
   it('lets a melee option be chosen and swapped, one at a time', () => {
@@ -331,8 +333,8 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad', () => {
     expect(special?.models).toBe(2);
     expect(special?.groups[0].kind).toBe('counter');
     expect(special?.groups[0].limit).toBe(2);
-    expect(getWargearWarnings(sternguard, at10, undefined)).toEqual([
-      'Choose a weapon option (2 more) for Sternguard Veteran w/ Special Weapon',
+    expect(wargearFindings(sternguard, at10, undefined)).toEqual([
+      { kind: 'choose', groupId: SPECIAL, choiceGroupId: 'weapon-option', missing: 2 },
     ]);
     let picks: WargearCounts | undefined;
     picks = changeWargear(sternguard, at10, picks, SPECIAL, 'weapon-option-pyrecannon', 'add');
@@ -347,7 +349,7 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad', () => {
     expect(picks).toEqual({
       [SPECIAL]: { 'weapon-option-pyrecannon': 1, 'weapon-option-sternguard-heavy-bolter': 1 },
     });
-    expect(getWargearWarnings(sternguard, at10, picks)).toEqual([]);
+    expect(wargearFindings(sternguard, at10, picks)).toEqual([]);
     // Both slots are taken: a third pick is refused.
     expect(changeWargear(sternguard, at10, picks, SPECIAL, 'weapon-option-pyrecannon', 'add')).toBe(
       picks
@@ -358,8 +360,8 @@ describe.runIf(HAS_REAL_DATA)('Sternguard Veteran Squad', () => {
     const picks: WargearCounts = {
       [SPECIAL]: { 'weapon-option-pyrecannon': 1, 'weapon-option-sternguard-heavy-bolter': 1 },
     };
-    expect(getWargearWarnings(sternguard, sternguardAt(10, 2), picks)).toEqual([]);
-    // Nine models: the model group's maximum is back to 1 (`getUnitWarnings` says so), the picks stay.
+    expect(wargearFindings(sternguard, sternguardAt(10, 2), picks)).toEqual([]);
+    // Nine models: the model group's maximum is back to 1 (a `modelsOver` finding), the picks stay.
     expect(effectiveWargear(sternguard, sternguardAt(9, 2), picks)[SPECIAL]).toEqual(
       picks[SPECIAL]
     );
@@ -377,8 +379,8 @@ describe.runIf(HAS_REAL_DATA)('Battle Sisters Squad', () => {
     expect(weapon?.kind).toBe('select');
     expect(weapon?.options).toHaveLength(6);
     expect(weapon?.options.every((o) => o.count === 0 && o.canAdd)).toBe(true);
-    expect(getWargearWarnings(battleSisters, sistersWith(1), undefined)).toEqual([
-      'Choose a weapon for Battle Sister w/ Special or Heavy Weapon',
+    expect(wargearFindings(battleSisters, sistersWith(1), undefined)).toEqual([
+      { kind: 'choose', groupId: HEAVY_SISTER, choiceGroupId: 'weapon', missing: 1 },
     ]);
   });
 
@@ -392,7 +394,7 @@ describe.runIf(HAS_REAL_DATA)('Battle Sisters Squad', () => {
       'select'
     );
     expect(melta).toEqual({ [HEAVY_SISTER]: { [chosen('meltagun')]: 1 } });
-    expect(getWargearWarnings(battleSisters, sistersWith(1), melta)).toEqual([]);
+    expect(wargearFindings(battleSisters, sistersWith(1), melta)).toEqual([]);
     const heavy = changeWargear(
       battleSisters,
       sistersWith(1),
@@ -411,19 +413,19 @@ describe.runIf(HAS_REAL_DATA)('Battle Sisters Squad', () => {
       'remove'
     );
     expect(none).toBeUndefined();
-    expect(getWargearWarnings(battleSisters, sistersWith(1), none)).toHaveLength(1);
+    expect(wargearFindings(battleSisters, sistersWith(1), none)).toHaveLength(1);
   });
 
   it('warns for nothing when no such sister is in the unit', () => {
-    expect(getWargearWarnings(battleSisters, sistersWith(0), undefined)).toEqual([]);
+    expect(wargearFindings(battleSisters, sistersWith(0), undefined)).toEqual([]);
   });
 
   it('shows counters when there are two, and refuses a third pick', () => {
     const two = sections(2).find((s) => s.id === HEAVY_SISTER)?.groups[0];
     expect(two?.kind).toBe('counter');
     expect(two?.limit).toBe(2);
-    expect(getWargearWarnings(battleSisters, sistersWith(2), undefined)).toEqual([
-      'Choose a weapon (2 more) for Battle Sister w/ Special or Heavy Weapon',
+    expect(wargearFindings(battleSisters, sistersWith(2), undefined)).toEqual([
+      { kind: 'choose', groupId: HEAVY_SISTER, choiceGroupId: 'weapon', missing: 2 },
     ]);
     let picks: WargearCounts | undefined;
     picks = changeWargear(
@@ -457,8 +459,8 @@ describe.runIf(HAS_REAL_DATA)('Battle Sisters Squad', () => {
 
   it('keeps a pick that no longer fits when the count drops, and warns', () => {
     const picks: WargearCounts = { [HEAVY_SISTER]: { [chosen('meltagun')]: 2 } };
-    expect(getWargearWarnings(battleSisters, sistersWith(1), picks)).toEqual([
-      'Battle Sister w/ Special or Heavy Weapon: Weapon has 2 chosen, over its limit of 1',
+    expect(wargearFindings(battleSisters, sistersWith(1), picks)).toEqual([
+      { kind: 'groupOver', groupId: HEAVY_SISTER, choiceGroupId: 'weapon', total: 2, limit: 1 },
     ]);
   });
 });
@@ -495,8 +497,8 @@ describe('counters and limits', () => {
     expect(first).toEqual({ m: { a: 1 } });
     expect(changeWargear(unit, composition, first, 'n', 'a', 'add')).toBe(first);
     const over: WargearCounts = { m: { a: 1 }, n: { a: 1 } };
-    expect(getWargearWarnings(unit, composition, over)).toEqual([
-      'a: 2 in the unit, over its limit of 1 per unit',
+    expect(wargearFindings(unit, composition, over)).toEqual([
+      { kind: 'unitOptionOver', optionId: 'a', count: 2, limit: 1 },
     ]);
   });
 
@@ -507,8 +509,8 @@ describe('counters and limits', () => {
     expect(picks).toEqual({ m: { a: 1 } });
     expect(changeWargear(unit, { m: 9 }, picks, 'm', 'a', 'add')).toBe(picks);
     expect(changeWargear(unit, { m: 10 }, picks, 'm', 'a', 'add')).toEqual({ m: { a: 2 } });
-    expect(getWargearWarnings(unit, { m: 4 }, picks)).toEqual([
-      'Model: Weapon has 1 chosen, over its limit of 0',
+    expect(wargearFindings(unit, { m: 4 }, picks)).toEqual([
+      { kind: 'groupOver', groupId: 'm', choiceGroupId: 'g', total: 1, limit: 0 },
     ]);
   });
 
@@ -634,7 +636,7 @@ describe('a group its defaults fill', () => {
     const unit = arms({ defaultOptionIds: ['a', 'a'] });
     expect(effectiveWargear(unit, one, undefined)).toEqual({ m: { a: 2 } });
     expect(effectiveWargear(unit, { m: 2 }, undefined)).toEqual({ m: { a: 4 } });
-    expect(getWargearWarnings(unit, one, undefined)).toEqual([]);
+    expect(wargearFindings(unit, one, undefined)).toEqual([]);
   });
 
   it('swaps a default for another option, first default first', () => {
@@ -757,7 +759,7 @@ describe('bundle choices (parentOptionId, task 21.23)', () => {
   it('derives defaults only when the parent option is active and hides inactive child groups in getWargearView', () => {
     const unit = bundleUnit();
     expect(derivedDefaults(unit, { m: 1 }, undefined)).toEqual({ m: { b1: 1, m1: 1 } });
-    expect(getWargearWarnings(unit, { m: 1 }, undefined)).toEqual([]);
+    expect(wargearFindings(unit, { m: 1 }, undefined)).toEqual([]);
 
     const view0 = getWargearView(unit, { m: 1 }, undefined);
     expect(view0[0].groups.map((g) => g.id)).toEqual(['outer', 'inner-def']);
@@ -767,7 +769,9 @@ describe('bundle choices (parentOptionId, task 21.23)', () => {
     const picks = changeWargear(unit, { m: 1 }, undefined, 'm', 'b2', 'select');
     expect(derivedDefaults(unit, { m: 1 }, picks)).toEqual({});
     expect(effectiveWargear(unit, { m: 1 }, picks)).toEqual({ m: { b2: 1 } });
-    expect(getWargearWarnings(unit, { m: 1 }, picks)).toEqual(['Choose a sidearm for Trooper']);
+    expect(wargearFindings(unit, { m: 1 }, picks)).toEqual([
+      { kind: 'choose', groupId: 'm', choiceGroupId: 'inner-alt', missing: 1 },
+    ]);
     const view1 = getWargearView(unit, { m: 1 }, picks);
     expect(view1[0].groups.map((g) => g.id)).toEqual(['outer', 'inner-alt']);
     expect(view1[0].groups[1].parentOptionId).toBe('b2');
@@ -790,10 +794,10 @@ describe('bundle choices (parentOptionId, task 21.23)', () => {
     // Unrelated over-limit loaded pick in inactive child group warns, stays visible, and can be removed;
     // clicking something else that doesn't lower that child's cap preserves it.
     const broken = { m: { m2: 2, s1: 1 } }; // b1 is active (cap 1, m2=2 over limit), b2 is inactive (cap 0, s1=1 over limit)
-    expect(getWargearWarnings(unit, { m: 1 }, broken)).toEqual(
+    expect(wargearFindings(unit, { m: 1 }, broken)).toEqual(
       expect.arrayContaining([
-        'Trooper: Melee has 2 chosen, over its limit of 1',
-        'Trooper: Sidearm has 1 chosen, over its limit of 0',
+        { kind: 'groupOver', groupId: 'm', choiceGroupId: 'inner-def', total: 2, limit: 1 },
+        { kind: 'groupOver', groupId: 'm', choiceGroupId: 'inner-alt', total: 1, limit: 0 },
       ])
     );
     const viewBroken = getWargearView(unit, { m: 1 }, broken);
@@ -843,7 +847,9 @@ describe('bundle choices (parentOptionId, task 21.23)', () => {
     expect(view1[0].groups.find((g) => g.id === 'gun')?.kind).toBe('select');
     picks = changeWargear(walker, { w: 1 }, picks, 'w', 'flamer', 'select');
     expect(picks).toEqual({ w: { shield: 1, flamer: 1 } });
-    expect(getWargearWarnings(walker, { w: 1 }, picks)).toEqual(['Choose arms for Brawler']);
+    expect(wargearFindings(walker, { w: 1 }, picks)).toEqual([
+      { kind: 'choose', groupId: 'w', choiceGroupId: 'arms', missing: 1 },
+    ]);
     // Removing shield trims flamer to 0 via action === 'remove' cascade trim.
     const removed = changeWargear(walker, { w: 1 }, picks, 'w', 'shield', 'remove');
     expect(removed).toBeUndefined();
@@ -920,7 +926,7 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
     expect(claws).toEqual({ m: { claws: 1 } });
     expect(effectiveWargear(unit, ONE, claws)).toEqual({ m: { claws: 1 } });
     expect(derivedDefaults(unit, ONE, claws)).toEqual({});
-    expect(getWargearWarnings(unit, ONE, claws)).toEqual([]);
+    expect(wargearFindings(unit, ONE, claws)).toEqual([]);
     expect(click(unit, claws, 'claws', 'remove')).toBeUndefined();
     expect(effectiveWargear(unit, ONE, undefined)).toEqual({ m: { sword: 1, pistol: 1 } });
   });
@@ -972,7 +978,7 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
   it('counts a saved default pick once where a rule can only lower the cap', () => {
     const unit = clawsLord();
     expect(effectiveWargear(unit, ONE, { m: { pistol: 1 } }).m).toEqual({ sword: 1, pistol: 1 });
-    expect(getWargearWarnings(unit, ONE, { m: { pistol: 1 } })).toEqual([]);
+    expect(wargearFindings(unit, ONE, { m: { pistol: 1 } })).toEqual([]);
     expect(click(unit, { m: { pistol: 1 } }, 'claws', 'select')).toEqual({ m: { claws: 1 } });
   });
 
@@ -980,8 +986,8 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
     const unit = clawsLord();
     const saved = { m: { claws: 1, pistol: 1 } };
     expect(effectiveWargear(unit, ONE, saved).m).toEqual({ claws: 1, pistol: 1 });
-    expect(getWargearWarnings(unit, ONE, saved)).toEqual([
-      'Model: pistol has 1 chosen, over its limit of 0',
+    expect(wargearFindings(unit, ONE, saved)).toEqual([
+      { kind: 'groupOver', groupId: 'm', choiceGroupId: 'pistol', total: 1, limit: 0 },
     ]);
     expect(click(unit, saved, 'pistol', 'remove')).toEqual({ m: { claws: 1 } });
     expect(click(unit, saved, 'pistol', 'add')).toBe(saved);
@@ -1002,11 +1008,11 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
     );
     const whole = { m: { c: 1, b: 1 } };
     expect(effectiveWargear(unit, ONE, whole).m).toEqual({ b: 1, c: 1, none: 1 });
-    expect(getWargearWarnings(unit, ONE, whole)).toEqual([]);
+    expect(wargearFindings(unit, ONE, whole)).toEqual([]);
     const lowered = { m: { c: 1, b: 1, x: 1 } };
     expect(effectiveWargear(unit, ONE, lowered).m).toEqual({ b: 1, c: 1, x: 1 });
-    expect(getWargearWarnings(unit, ONE, lowered)).toEqual([
-      'Model: arms has 2 chosen, over its limit of 1',
+    expect(wargearFindings(unit, ONE, lowered)).toEqual([
+      { kind: 'groupOver', groupId: 'm', choiceGroupId: 'arms', total: 2, limit: 1 },
     ]);
     expect(click(unit, lowered, 'b', 'remove')).toEqual({ m: { c: 1, x: 1 } });
   });
@@ -1041,7 +1047,7 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
     const claws = click(unit, both, 'claws', 'add');
     expect(claws).toEqual({ m: { claws: 1 } });
     expect(effectiveWargear(unit, ONE, claws)).toEqual({ m: { claws: 1 } });
-    expect(getWargearWarnings(unit, ONE, claws)).toEqual([]);
+    expect(wargearFindings(unit, ONE, claws)).toEqual([]);
     // From the start, the two default guns go too.
     expect(effectiveWargear(unit, ONE, click(unit, undefined, 'claws', 'add'))).toEqual({
       m: { claws: 1 },
@@ -1071,7 +1077,7 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
     // Unticking the gifts is a remove, and clears the same way.
     const unticked = click(unit, force, 'gifts', 'remove');
     expect(unticked).toBeUndefined();
-    expect(getWargearWarnings(unit, ONE, unticked)).toEqual([]);
+    expect(wargearFindings(unit, ONE, unticked)).toEqual([]);
   });
 
   it('takes on a remove only the excess it made, and leaves the one that was there', () => {
@@ -1092,8 +1098,8 @@ describe('derived defaults yield to a lowered cap (task 21.24)', () => {
     // A saved unit one over its raised limit of 3; unticking x lowers the limit to 2.
     const after = click(unit, { m: { x: 1, a: 3, b: 1 } }, 'x', 'remove');
     expect(after).toEqual({ m: { a: 3 } });
-    expect(getWargearWarnings(unit, ONE, after)).toEqual([
-      'Model: arms has 3 chosen, over its limit of 2',
+    expect(wargearFindings(unit, ONE, after)).toEqual([
+      { kind: 'groupOver', groupId: 'm', choiceGroupId: 'arms', total: 3, limit: 2 },
     ]);
   });
 

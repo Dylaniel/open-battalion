@@ -528,6 +528,22 @@ describe.runIf(HAS_REAL_DATA)('composition bounds with limit modifiers (task 6.9
     expect(boundsAt(10).min).toBe(0);
   });
 
+  it('allows the second special weapon veteran from 9 models (the click reaches 10) and shows max 1', () => {
+    const nine = squadOf(9, 1);
+    expect(getModelGroupBounds(nine, special(nine), nine.composition!)).toEqual({ min: 0, max: 1 });
+    expect(applyModelGroupDelta(nine, special(nine), -1)[SPECIAL]).toBe(0);
+    expect(applyModelGroupDelta(nine, special(nine), 1)[SPECIAL]).toBe(2);
+  });
+
+  it('stops at the unit ceiling and minimum', () => {
+    const ten = squadOf(10, 1);
+    expect(applyModelGroupDelta(ten, special(ten), 1)[SPECIAL]).toBe(1);
+    const five = squadOf(5, 0);
+    const bolt = five.modelGroups![BOLT];
+    expect(applyModelGroupDelta(five, bolt, -1)[BOLT]).toBe(4);
+    expect(applyModelGroupDelta(five, bolt, 1)[BOLT]).toBe(5);
+  });
+
   it('reads the raw bounds for a group without modifiers', () => {
     const unit = squadOf(10, 1);
     expect(getModelGroupBounds(unit, unit.modelGroups![BOLT], unit.composition!)).toEqual({

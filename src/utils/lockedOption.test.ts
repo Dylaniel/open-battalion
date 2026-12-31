@@ -10,8 +10,8 @@ import {
   getUnitTypeView,
   getUnitTypeWarnings,
 } from './unitTypeWargear';
-import { createArmyUnit } from './unitUtils';
-import { getUnitWargearView } from './unitWargear';
+import { createArmyUnit, normalizeModelGroupComposition } from './unitUtils';
+import { getWargearView } from './wargearSelection';
 
 /* Task 21.24: an option capped at 0 is kept for saved armies and offered to nobody else. */
 
@@ -84,7 +84,8 @@ describe('an option capped at 0 (task 21.24)', () => {
       expect(row(unit, typeId, 'Locked helper')).toBeUndefined();
       expect(row(unit, typeId, 'Kept helper')?.canAdd).toBe(true);
     });
-    const offered = getUnitWargearView(unit).flatMap((m) =>
+    const composition = normalizeModelGroupComposition(unit, unit.composition);
+    const offered = getWargearView(unit, composition, unit.wargear).flatMap((m) =>
       m.groups.flatMap((g) => g.options.map((o) => o.id))
     );
     expect(offered).toEqual(['kept', 'kept']);

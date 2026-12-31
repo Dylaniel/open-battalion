@@ -8,7 +8,9 @@ import {
   getUnitTypeView,
   getUnitTypeWarnings,
 } from './unitTypeWargear';
-import { calculateUnitPoints, createArmyUnit } from './unitUtils';
+import { calculateUnitPoints, createArmyUnit, normalizeModelGroupComposition } from './unitUtils';
+import { changeWargear, getWargearView } from './wargearSelection';
+import { CHIEF, paidUnit, WALKER } from './testPaidUnit';
 import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 
 const find = (id: string): Unit =>
@@ -95,5 +97,127 @@ describe.runIf(HAS_REAL_DATA)('the type wrappers over an army unit', { timeout: 
       getUnitTypeView(current);
       getUnitTypeWarnings(current);
     }).not.toThrow();
+  });
+});
+
+/** One click on one model group's choice (`applyTypeWargearChange`). */
+describe.runIf(HAS_REAL_DATA)('applyTypeWargearChange', { timeout: 30_000 }, () => {
+  const SERGEANT = 'sternguard-veteran-sergeant';
+  const HEAVY = 'battle-sister-w-special-or-heavy-weapon';
+  let sternguard: Unit;
+  let sisters: Unit;
+  beforeAll(() => {
+    sternguard = find('sternguard-veteran-squad');
+    sisters = loadRealFactionSync('adepta-sororitas').find(
+      (u) => u.id === 'battle-sisters-squad'
+    ) as Unit;
+  });
+
+  it('stores a pick on a new unit object and leaves the original alone', () => {
+    const unit = createArmyUnit(sternguard);
+    const picked = applyTypeWargearChange(unit, SERGEANT, 'weapon-option-combi-weapon', 'select');
+    expect(picked).not.toBe(unit);
+    expect(picked.wargear).toEqual({ [SERGEANT]: { 'weapon-option-combi-weapon': 1 } });
+    expect(unit.wargear).toBeUndefined();
+    expect(picked.totalPoints).toBe(unit.totalPoints);
+  });
+
+  it('leaves `wargear` off the unit when the last pick is removed', () => {
+    const unit = createArmyUnit(sternguard);
+    const picked = applyTypeWargearChange(unit, SERGEANT, 'weapon-option-combi-weapon', 'select');
+    const back = applyTypeWargearChange(picked, SERGEANT, 'weapon-option-combi-weapon', 'remove');
+    expect('wargear' in back).toBe(false);
+  });
+
+  it('returns the same unit when the change is not possible', () => {
+    const unit = createArmyUnit(sternguard);
+    expect(applyTypeWargearChange(unit, SERGEANT, 'nope', 'add')).toBe(unit);
+    expect(applyTypeWargearChange(unit, 'no-group', 'x', 'add')).toBe(unit);
+    expect(applyTypeWargearChange(unit, SERGEANT, 'weapon-option-combi-weapon', 'remove')).toBe(
+      unit
+    );
+    const stub: Unit = { ...unit, missingDatasheet: true };
+    expect(applyTypeWargearChange(stub, SERGEANT, 'weapon-option-combi-weapon', 'select')).toBe(
+      stub
+    );
+  });
+
+  // The sisters' heavy weapon is on a loadout of a type with several, where the screen clicks by
+  // item: this is the engine's click on the group (`changeWargear`).
+  it('works from the unit’s own composition: a Battle Sisters unit seeded at its minimum has no heavy sister', () => {
+    const select = (of: Unit) =>
+      changeWargear(
+        of,
+        normalizeModelGroupComposition(of, of.composition),
+        of.wargear,
+        HEAVY,
+        'weapon-meltagun',
+        'select'
+      );
+    const unit = createArmyUnit(sisters);
+    expect(select(unit)).toBe(unit.wargear);
+    const withOne: Unit = {
+      ...unit,
+      composition: { ...unit.composition, 'battle-sister': 8, [HEAVY]: 1 },
+    };
+    expect(select(withOne)).toEqual({ [HEAVY]: { 'weapon-meltagun': 1 } });
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('the per-group view of an army unit', { timeout: 30_000 }, () => {
+  const viewOf = (unit: Unit) =>
+    getWargearView(unit, normalizeModelGroupComposition(unit, unit.composition), unit.wargear);
+
+  it('is empty for a stand-in, a unit without model groups, and a unit with nothing to choose', () => {
+    const sternguard = find('sternguard-veteran-squad');
+    expect(getUnitTypeView({ ...createArmyUnit(sternguard), missingDatasheet: true })).toEqual([]);
+    expect(viewOf({ ...sternguard, modelGroups: undefined })).toEqual([]);
+    const plain = loadRealFactionSync('space-marines').find(
+      (u) =>
+        u.modelGroups !== undefined &&
+        Object.values(u.modelGroups).every(
+          (g) => (g.wargearGroups ?? []).length === 0 && g.availableOptions.length === 0
+        )
+    ) as Unit;
+    expect(viewOf(createArmyUnit(plain))).toEqual([]);
+  });
+
+  it('shows the Sternguard sergeant first, from the unit’s own composition', () => {
+    const view = viewOf(createArmyUnit(find('sternguard-veteran-squad')));
+    expect(view.map((v) => v.id)).toEqual(['sternguard-veteran-sergeant']);
+  });
+});
+
+describe('applyTypeWargearChange with paid items (made-up unit)', () => {
+  it('reprices when a paid option is taken and dropped', () => {
+    const unit = createArmyUnit(paidUnit());
+    const taken = applyTypeWargearChange(unit, CHIEF, 'star-blade', 'select');
+    expect(taken.totalPoints).toBe((unit.totalPoints as number) + 15);
+    const dropped = applyTypeWargearChange(taken, CHIEF, 'star-blade', 'remove');
+    expect(dropped.totalPoints).toBe(unit.totalPoints);
+  });
+
+  it('reprices a paid default swapped away and back', () => {
+    // The walkers are a type of several loadouts: the engine's click on the group, then the price.
+    const click = (of: Unit, action: 'add' | 'remove'): Unit => {
+      const composition = normalizeModelGroupComposition(of, of.composition);
+      const wargear = changeWargear(of, composition, of.wargear, WALKER, 'flat-gun', action);
+      const next: Unit = { ...of, wargear };
+      next.totalPoints = calculateUnitPoints(next, next.selectedOptions);
+      return next;
+    };
+    const unit = createArmyUnit(paidUnit());
+    const swapped = click(unit, 'add');
+    expect(swapped.totalPoints).toBe((unit.totalPoints as number) - 5);
+    const back = click(swapped, 'remove');
+    expect(back.totalPoints).toBe(unit.totalPoints);
+  });
+
+  it('charges each of several picks in one choice group', () => {
+    let unit = createArmyUnit(paidUnit());
+    ['bone-charm', 'bone-charm', 'salt-charm'].forEach((id) => {
+      unit = applyTypeWargearChange(unit, CHIEF, id, 'add');
+    });
+    expect(unit.totalPoints).toBe(123 + 2 * 1 + 3);
   });
 });

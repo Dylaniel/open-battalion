@@ -9,9 +9,9 @@ import {
   getUnitTypeWarnings,
 } from './unitTypeWargear';
 import { normalizeStoredUnit } from './unitNormalize';
-import { createArmyUnit } from './unitUtils';
-import { getUnitWarnings } from './unitWarnings';
-import { effectiveWargear, getWargearWarnings } from './wargearSelection';
+import { collectFindings } from './typeFindings';
+import { createArmyUnit, normalizeModelGroupComposition } from './unitUtils';
+import { effectiveWargear } from './wargearSelection';
 import { findRealUnit, HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 
 /* Task 21.24: units whose gear the data now gets right. */
@@ -19,10 +19,14 @@ import { findRealUnit, HAS_REAL_DATA, loadRealFactionSync } from './testRealData
 const real = (faction: string, id: string): Unit => findRealUnit(loadRealFactionSync(faction), id);
 const added = (faction: string, id: string): Unit => createArmyUnit(real(faction, id));
 
+/** The screen's warnings and every finding, those the screen leaves out included. */
 const warningsOf = (unit: Unit): string[] => [
   ...getUnitTypeWarnings(unit),
-  ...getUnitWarnings(unit),
-  ...getWargearWarnings(unit, unit.composition ?? {}, unit.wargear),
+  ...collectFindings(
+    unit,
+    normalizeModelGroupComposition(unit, unit.composition),
+    unit.wargear
+  ).map((f) => JSON.stringify(f)),
 ];
 
 const typeOf = (unit: Unit, typeId: string) => {

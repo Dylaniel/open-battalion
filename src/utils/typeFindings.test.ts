@@ -6,7 +6,6 @@ import type { Finding } from './typeFindings';
 import { normalizeStoredUnit } from './unitNormalize';
 import { applyTypeCountChange, getUnitTypeWarnings } from './unitTypeWargear';
 import { createArmyUnit } from './unitUtils';
-import { getUnitWarnings } from './unitWarnings';
 
 const over = (groupId: string, count: number, limit: number): Finding => ({
   kind: 'modelsOver',
@@ -252,7 +251,6 @@ describe('tiers and the size ceiling (task 21.00)', () => {
   it('finds a count over its limit although a tier holds that many', () => {
     const unit = at({ plain: 4, heavy: 1, other: 0 });
     expect(collectFindings(unit, unit.composition!, undefined)).toEqual([over('plain', 4, 3)]);
-    expect(getUnitWarnings(unit)).toEqual(['plain: 4 models, over its limit of 3']);
   });
 
   it('refuses a header click past a limit two loadouts share', () => {
