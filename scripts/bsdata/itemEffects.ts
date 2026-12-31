@@ -235,8 +235,9 @@ const improveOf = (word: string, by: number): ItemEffect['add'] | undefined =>
 
 const readForms = (text: string): ItemReading | 'none' | undefined => {
   let found: RegExpExecArray | null;
+  /** A further clause that speaks of a number read here would be lost. */
   const extra = (clause: string | undefined): boolean =>
-    clause !== undefined && /invulnerable|feel no pain.*feel no pain/.test(clause);
+    clause !== undefined && CHANGES.test(clause);
   if ((found = BEARER_SAVE.exec(text)) !== null) {
     return extra(found[2]) ? undefined : { set: { invulnerableSave: found[1] } };
   }

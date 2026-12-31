@@ -97,6 +97,8 @@ describe('readItemAbility', () => {
     'The bearer has a 3+ invulnerable save until it is hit.',
     'The bearer has a 3+ invulnerable save and each time an attack is made, it has another ' +
       'invulnerable save, subtract 1 from the Damage characteristic of that attack.',
+    'Models in the bearer’s unit have a 3+ invulnerable save. In addition, once per battle, ' +
+      'add 1 to the Wounds characteristic. When it does, they have the Feel No Pain 6+ ability.',
     'The bearer has a Toughness characteristic of 9.',
     'The bearer has a Move characteristic of 9+.',
     'The bearer has a Wounds characteristic of 9 and a Wounds characteristic of 8.',
