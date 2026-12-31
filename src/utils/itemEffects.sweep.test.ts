@@ -21,11 +21,12 @@ import { countAt, effectiveWargear } from './wargearSelection';
 
 /**
  * Every unit with `itemEffects` (tasks 21.98 and 21.35): as added, and with each option that gives
- * an item clicked to none, one and the most allowed, as the unit screen clicks it. Each drawing is
- * compared with statlines, notes and marks worked out here, on their own: who certainly holds an
- * item is counted by pigeonhole, so a number that changes when it may not, or by more than its
- * items allow, fails, and so does a note or a mark that is wrong, missing or extra. A type with no
- * models is judged by the defaults and starting picks of the member a first model would be.
+ * an item clicked to none and to each count from one to the most allowed, as the unit screen clicks
+ * it. Each drawing is compared with statlines, notes and marks worked out here, on their own: who
+ * certainly holds an item is counted by pigeonhole, so a number that changes when it may not, or by
+ * more than its items allow, fails, and so does a note or a mark that is wrong, missing or extra. A
+ * type with no models is judged by the defaults and starting picks of the member a first model
+ * would be.
  * The made-up units run the same sweep, so it is checked whether or not the data has any.
  *
  * The units and items the data has are pinned (`PINNED`), so that a lost holder or unit fails.
@@ -669,8 +670,14 @@ const sweep = (datasheet: Unit): SweepResult => {
         one = clickTo(freed(none, target.groupId, target), target, 'add', 1);
       }
       if (target.count(one) === 0) one = target.fill?.(none) ?? one;
-      const most = clickTo(one, target, 'add');
-      [none, one, most].forEach(judge);
+      // Every count from one to the most: a number can be wrong only in between.
+      let most = one;
+      [none, one].forEach(judge);
+      for (let next = clickTo(most, target, 'add', 1); next !== most; ) {
+        judge(next);
+        most = next;
+        next = clickTo(most, target, 'add', 1);
+      }
       if (target.count(most) > 0) held.add(target.key);
       const back = restored(most, start);
       judge(back);
@@ -720,11 +727,12 @@ describe('the sweep over made-up units', () => {
     }
   );
 
-  it('clicks every option to none, one and most, and finds nothing wrong', () => {
+  it('clicks every option to none and each count up to the most, and finds nothing wrong', () => {
     const result = sweep(sheet);
 
     expect(result.faults).toEqual([]);
-    expect(result.states).toBe(1 + 4 * 4);
+    // The start; per option none and restored; 1 to 6 drones, and the one copy of the other three.
+    expect(result.states).toBe(1 + 4 * 2 + 6 + 3);
     expect(result).toMatchObject({ options: 4, neverHeld: [], notRestored: [] });
   });
 

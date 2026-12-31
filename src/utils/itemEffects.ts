@@ -1,6 +1,6 @@
 /**
- * What the items a unit holds change on its statlines (tasks 21.98 and 21.35; designs
- * `tasks/taskImplDesign/21.35-items-change-numbers.md` and `21.98-item-saves.md`). The data says
+ * What the items a unit holds change on its statlines (tasks 21.98 and 21.35; design
+ * `designs/21.30-names-and-numbers-shown.md`). The data says
  * what each item does (`ModelGroup.itemEffects`, `Unit.itemEffects`); the statline `stats` do not
  * count it. Pure, no React; nothing here mutates its input.
  *

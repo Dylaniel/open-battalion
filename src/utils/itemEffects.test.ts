@@ -401,6 +401,14 @@ describe('invulnerable saves', () => {
     expect(lines(drawing)).toEqual(['INV 5+: Ward']);
   });
 
+  it('notes an item’s full save beside a better one that counts only against some attacks', () => {
+    const own = itemStats({ invulnerableSave: '4+', invulnerableSaveAgainst: 'ranged' });
+    const drawing = save(own, [ward]);
+
+    expect(statsOf(drawing)).toEqual(own);
+    expect(lines(drawing)).toEqual(['INV 5+: Ward']);
+  });
+
   it('never lets a limited save replace an unlimited one', () => {
     const shot: ItemEffect = {
       ...ward,
@@ -542,9 +550,10 @@ describe('a model type with no models', () => {
       against: 'ranged',
     };
 
-    expect(lines(drawn(guard([cloak])), 'guard')).toEqual([
-      'INV 4+: Cloak (against ranged attacks only)',
-    ]);
+    const drawing = drawn(guard([cloak]));
+
+    expect(lines(drawing, 'guard')).toEqual(['INV 4+: Cloak (against ranged attacks only)']);
+    expect(drawing.notes.guard?.map((note) => note.held)).toEqual([0]);
   });
 
   it('reads the same in the picker row of a new unit', () => {
