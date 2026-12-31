@@ -71,6 +71,7 @@ export const ALLOW_REFS = new Set([
   'raw-data/',
   'node_modules/',
   '.next/',
+  'out/',
   'army.json',
   'old.md',
   'new.md',
