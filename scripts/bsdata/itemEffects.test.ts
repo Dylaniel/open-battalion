@@ -111,6 +111,33 @@ describe('readItemAbility', () => {
     expect(read(text)).toBe('unread');
   });
 
+  it.each([
+    'The bearer has +1 Wounds.',
+    'Add 1 to the Wounds of the bearer.',
+    "The bearer's Objective Control is 9.",
+    'The bearer has Toughness 9.',
+    'If equipped with a Widget, this model has a Save of 2+.',
+    'Increase the bearer\'s Move by 2".',
+    'The Leadership of the bearer is 5+.',
+  ])('stops on a rewording it has no form for: %s', (text) => {
+    expect(read(text)).toBe('unread');
+  });
+
+  it.each([
+    'Each time the bearer is destroyed, on a 4+ the attacker suffers 3 mortal wounds.',
+    'Once per battle, the bearer regains up to 3 lost wounds.',
+    "The bearer's unit suffers D3 wounds.",
+    'The bearer scores Critical Wounds on a 5+.',
+    "The bearer's unit must take a Leadership test, subtracting 1 from the result.",
+    'Each time the bearer makes a Normal move, it can move up to 6".',
+    'The bearer can make a move of up to 6".',
+    'After the bearer moves, pick a unit it passed during that move and roll six D6: on 5+, 1 hit.',
+    "Add 1 to the Attacks characteristic of the bearer's weapons.",
+    'The bearer has the Feel No Pain 5+ ability. It cannot save this model.',
+  ])('takes no item from %s', (text) => {
+    expect(read(text)).toBe('none');
+  });
+
   it('takes no item from a save entry, the Shadow Field or a text with no bearer', () => {
     const text = 'The bearer has a 3+ invulnerable save.';
 
@@ -292,6 +319,32 @@ describe('applyItemEffects: numbers a statline already counts', () => {
     expect(problems(made)).toEqual([]);
     expect(effects(made)['Guard with Slab']).toBeUndefined();
     expect(effects(made).boss).toEqual([{ name: 'Slab', set: { wounds: 5 }, optionIds: ['a'] }]);
+  });
+
+  const LEADS = "Models in the bearer's unit have a Leadership characteristic of 5+.";
+  const shows = stats({ leadership: '5+' });
+
+  it('stops where a fixed holder shows what it sets for the unit and others do not', () => {
+    const made = unit(
+      [['Flag', LEADS]],
+      [group('Boss with Flag', [], { stats: shows }), group('troop')]
+    );
+
+    expect(problems(made)).toEqual([
+      'Test Guild / Test Guard: "Flag": Boss with Flag already shows what it sets for the unit, ' +
+        'so the other models would never get it',
+    ]);
+    expect(effects(made).troop).toBeUndefined();
+  });
+
+  it('writes nothing where every group shows what a fixed holder sets for the unit', () => {
+    const made = unit(
+      [['Flag', LEADS]],
+      [group('Boss with Flag', [], { stats: shows }), group('troop', [], { stats: shows })]
+    );
+
+    expect(problems(made)).toEqual([]);
+    expect(effects(made)).toEqual({ 'Boss with Flag': undefined, troop: undefined });
   });
 
   it('keeps an invulnerable save the statline already has', () => {

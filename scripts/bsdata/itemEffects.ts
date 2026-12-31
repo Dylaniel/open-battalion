@@ -4,7 +4,8 @@
  * gear as `Unit.itemEffects`. The statlines don't change. No side effects, so tests can import it.
  *
  * An item is an ability that speaks of its bearer (or says "if equipped with") and of an
- * invulnerable save or one of six characteristics. Its text is read by a closed list of forms, so a
+ * invulnerable save or one of six characteristics, with a number (`changesNumbers`, wider than the
+ * forms, so that a new wording stops the run). Its text is read by a closed list of forms, so a
  * number always comes from the data's own text. A text in no form, an item no model can be found
  * to hold, or a table row that no longer fits is a problem, and the run writes nothing: a new case
  * is looked at, never guessed or skipped.
@@ -132,6 +133,28 @@ const CHARACTERISTIC = '(move|toughness|save|wounds|leadership|objective control
 const CHANGES = new RegExp(
   'invulnerable|' + CHARACTERISTIC + " characteristic|bearer's (wounds|toughness)"
 );
+const NAMED = new RegExp('\\b' + CHARACTERISTIC + '\\b');
+/** What only sounds like a characteristic or its number: dice, wounds dealt or healed, tests, moves made. */
+const NO_CHARACTERISTIC = [
+  /\bd[36]\b/g,
+  /\b(mortal|lost|critical) wounds\b/g,
+  /\bwounds\b(?= (suffered|inflicted))/g,
+  /\bleadership tests?\b/g,
+  /\b(normal|advance|fall back|charge|pile-in|consolidation|surge) moves?\b/g,
+  /\bmake (a|that) move\b/g,
+  /\b(during|after|before) (that|the|this) move\b/g,
+  /\b(can|cannot|may|must) move\b/g,
+];
+
+/**
+ * Whether a text may change a number: it names an invulnerable save or a characteristic as such, or
+ * any other way in a sentence with a number ("+1 Wounds").
+ */
+const changesNumbers = (text: string): boolean =>
+  CHANGES.test(text) ||
+  NO_CHARACTERISTIC.reduce((rest, only) => rest.replace(only, ' '), text)
+    .split('.')
+    .some((sentence) => NAMED.test(sentence) && /\d/.test(sentence));
 
 type Stat = 'movement' | 'toughness' | 'save' | 'wounds' | 'leadership' | 'objectiveControl';
 const STATS: Record<string, Stat> = {
@@ -237,7 +260,7 @@ const readForms = (text: string): ItemReading | 'none' | undefined => {
   let found: RegExpExecArray | null;
   /** A further clause that speaks of a number read here would be lost. */
   const extra = (clause: string | undefined): boolean =>
-    clause !== undefined && CHANGES.test(clause);
+    clause !== undefined && changesNumbers(clause);
   if ((found = BEARER_SAVE.exec(text)) !== null) {
     return extra(found[2]) ? undefined : { set: { invulnerableSave: found[1] } };
   }
@@ -290,7 +313,7 @@ export const readItemAbility = (
   const own = clean(name);
   if (SAVE_ENTRY.test(own) || SHADOW_FIELD.test(own)) return 'none';
   const text = clean(description);
-  if (!BEARER.test(text) || !CHANGES.test(text)) return 'none';
+  if (!BEARER.test(text) || !changesNumbers(text)) return 'none';
   return readForms(text) ?? 'unread';
 };
 
@@ -495,6 +518,14 @@ export const applyItemEffects = (
       } else if (showsSet(group.stats, reading)) {
         if (optionIds.length > 0) {
           found.push(`"${item}": ${groupId} already shows it, but can put it back`);
+        } else if (
+          reading.wholeUnit === true &&
+          !groups.every(([, other]) => showsSet(other.stats, reading))
+        ) {
+          found.push(
+            `"${item}": ${groupId} already shows what it sets for the unit, ` +
+              'so the other models would never get it'
+          );
         }
         return;
       } else if (
