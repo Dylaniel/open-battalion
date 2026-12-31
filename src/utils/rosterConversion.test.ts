@@ -9,6 +9,7 @@ import {
   carryUnit,
   changeArmyRoster,
   describeListNotice,
+  shownListNotice,
   submitArmyEdit,
 } from './rosterConversion';
 import type { RosterChange } from './rosterConversion';
@@ -424,6 +425,16 @@ describe('refusing by what is broken, not by its wording', () => {
   });
 });
 
+it('shows the list’s notice until the army it names is deleted', () => {
+  const notice = describeListNotice('named', 'Test', 'Line.');
+  const named = armyOf({ id: 'named' });
+  const other = armyOf({ id: 'other' });
+  expect(shownListNotice(notice, [named, other])).toBe('In "Test":\nLine.');
+  expect(shownListNotice(notice, [named])).toBe('In "Test":\nLine.');
+  expect(shownListNotice(notice, [other])).toBeNull();
+  expect(shownListNotice(null, [named])).toBeNull();
+});
+
 describe('changeArmyRoster', () => {
   const plain = sheet('Plain Unit');
 
@@ -484,8 +495,8 @@ describe('changeArmyRoster', () => {
     await send([sheet('Plain Unit', { basePoints: 4001 })]);
     expect(submit).toHaveBeenCalledTimes(1);
     expect(refuse).toHaveBeenCalledWith(expect.stringContaining('With the Necrons versions'));
-    expect(describeListNotice('Test', 'Line.')).toBe('In "Test":\nLine.');
-    expect(describeListNotice('Test', null)).toBeNull();
+    expect(describeListNotice('army', 'Test', 'Line.')?.text).toBe('In "Test":\nLine.');
+    expect(describeListNotice('army', 'Test', null)).toBeNull();
   });
 
   it('runs again on the army as it is now, keeping what changed meanwhile', () => {

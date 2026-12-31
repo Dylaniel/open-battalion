@@ -796,6 +796,21 @@ export const submitArmyEdit = (
     },
   });
 
-/** The notice as the army list shows it, naming the army it speaks of. */
-export const describeListNotice = (armyName: string, notice: string | null): string | null =>
-  notice === null ? null : `In "${armyName}":\n${notice}`;
+/** The army list's notice: what it says, and the army it speaks of. */
+export interface ListNotice {
+  armyId: string;
+  text: string;
+}
+
+export const describeListNotice = (
+  armyId: string,
+  armyName: string,
+  notice: string | null
+): ListNotice | null => (notice === null ? null : { armyId, text: `In "${armyName}":\n${notice}` });
+
+/** What the list shows of `notice`: nothing once the army it names is gone. */
+export const shownListNotice = (
+  notice: ListNotice | null,
+  armies: readonly Army[]
+): string | null =>
+  notice !== null && armies.some((army) => army.id === notice.armyId) ? notice.text : null;

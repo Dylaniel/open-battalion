@@ -8,7 +8,8 @@ import NewArmyModal from './NewArmyModal';
 import { Army, ArmyEdition } from '../types/army';
 import ArmyDetailTab from './ArmyDetailTab';
 import EditArmyModal from './EditArmyModal';
-import { applyRosterEdit, describeListNotice } from '../utils/rosterConversion';
+import { applyRosterEdit, describeListNotice, shownListNotice } from '../utils/rosterConversion';
+import type { ListNotice } from '../utils/rosterConversion';
 import { inListOrder } from '../utils/armyDefinitions';
 import { withNewArmyId } from '../utils/armyId';
 import { describeFullList, MAX_ARMIES } from '../utils/armyLimits';
@@ -59,7 +60,7 @@ export default function OpenForgeTab({
   );
 
   // What an edit from the list did to its army's units, until something else is done there.
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<ListNotice | null>(null);
   const [lastRevertToken, setLastRevertToken] = useState(revertToken);
   if (lastRevertToken !== revertToken) {
     setLastRevertToken(revertToken);
@@ -145,7 +146,11 @@ export default function OpenForgeTab({
 
   return (
     <>
-      <ArmyNotice message={notice} onDismiss={() => setNotice(null)} noTopBar />
+      <ArmyNotice
+        message={shownListNotice(notice, armies)}
+        onDismiss={() => setNotice(null)}
+        noTopBar
+      />
       <section className="mx-4 mt-4">
         <EditionToggle
           edition={edition}
@@ -221,7 +226,8 @@ export default function OpenForgeTab({
                   a.id === editedId ? applyRosterEdit(a, data, rosterUnits).army : a
                 )
               );
-              setNotice(describeListNotice(data.armyName ?? editingArmy.armyName, changes));
+              const editedName = data.armyName ?? editingArmy.armyName;
+              setNotice(describeListNotice(editingArmy.id, editedName, changes));
               setEditingArmyId(null);
             }}
             army={editingArmy}
