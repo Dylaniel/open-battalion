@@ -23,12 +23,16 @@ function seedExportDir(
   options: {
     indexHtml?: string;
     chunkContent?: string;
+    cssContent?: string;
     swContent?: string;
   } = {}
 ): void {
   const chunkDir = path.join(outDir, '_next', 'static', 'chunks');
+  const cssDir = path.join(outDir, '_next', 'static', 'css');
   fs.mkdirSync(chunkDir, { recursive: true });
-  fs.writeFileSync(path.join(chunkDir, 'app.js'), options.chunkContent ?? 'console.log("v1");');
+  fs.mkdirSync(cssDir, { recursive: true });
+  fs.writeFileSync(path.join(chunkDir, 'b.js'), options.chunkContent ?? 'console.log("v1");');
+  fs.writeFileSync(path.join(cssDir, 'a.css'), options.cssContent ?? 'body{margin:0;}');
   fs.writeFileSync(path.join(outDir, 'index.html'), options.indexHtml ?? '<html>v1</html>');
   if (options.swContent !== undefined) {
     fs.writeFileSync(path.join(outDir, 'sw.js'), options.swContent);
@@ -64,13 +68,16 @@ describe('stamp-sw', () => {
   it('produces a different hash when index.html or static assets change', () => {
     const base = makeTempDir();
     const changedChunk = makeTempDir();
+    const changedCss = makeTempDir();
     const changedIndex = makeTempDir();
     seedExportDir(base);
     seedExportDir(changedChunk, { chunkContent: 'console.log("v2");' });
+    seedExportDir(changedCss, { cssContent: 'body{margin:1px;}' });
     seedExportDir(changedIndex, { indexHtml: '<html>v2</html>' });
 
     const baseVersion = computeSwVersion(base);
     expect(computeSwVersion(changedChunk)).not.toBe(baseVersion);
+    expect(computeSwVersion(changedCss)).not.toBe(baseVersion);
     expect(computeSwVersion(changedIndex)).not.toBe(baseVersion);
   });
 

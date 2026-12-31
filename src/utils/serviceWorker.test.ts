@@ -188,6 +188,28 @@ describe('serviceWorker registration helper', () => {
     ).toBe(false);
   });
 
+  it('ignores initial controllerchange when controller starts null and reloads once on upgrade', async () => {
+    const registration = new FakeRegistration(null);
+    const container = new FakeContainer(null, async () => registration);
+    const onControllerChange = vi.fn<() => void>();
+
+    const cleanup = await registerOpenBattalionSW({
+      container,
+      isProduction: true,
+      onControllerChange,
+    });
+
+    container.emitControllerChange();
+    expect(onControllerChange).not.toHaveBeenCalled();
+
+    container.emitControllerChange();
+    expect(onControllerChange).toHaveBeenCalledTimes(1);
+
+    container.emitControllerChange();
+    expect(onControllerChange).toHaveBeenCalledTimes(1);
+    cleanup?.();
+  });
+
   it('guards controllerchange reloads so they fire at most once', async () => {
     const registration = new FakeRegistration(null);
     const container = new FakeContainer({ id: 'active' }, async () => registration);

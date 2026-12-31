@@ -62,7 +62,8 @@ export function createSingleReloadHandler(reload: () => void): () => void {
 /**
  * Registers the OpenBattalion service worker in production when supported, watches for waiting
  * updates (only when an active controller already exists), and guards `controllerchange` reloads
- * so they fire at most once. Never throws. Returns a cleanup function or `null`.
+ * so initial controller claiming is ignored and subsequent upgrades fire at most once. Never
+ * throws. Returns a cleanup function or `null`.
  */
 export async function registerOpenBattalionSW(
   options: RegisterOpenBattalionSWOptions = {}
@@ -74,9 +75,17 @@ export async function registerOpenBattalionSW(
   if (!container) return null;
 
   const scriptUrl = options.scriptUrl ?? DEFAULT_SW_URL;
-  const controllerHandler = createSingleReloadHandler(() => {
+  const reloadOnce = createSingleReloadHandler(() => {
     options.onControllerChange?.();
   });
+  let hadController = Boolean(container.controller);
+  const controllerHandler = (): void => {
+    if (!hadController) {
+      hadController = true;
+      return;
+    }
+    reloadOnce();
+  };
 
   let disposed = false;
   let registration: ServiceWorkerRegistrationLike | null = null;
