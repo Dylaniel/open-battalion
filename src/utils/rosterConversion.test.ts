@@ -281,6 +281,149 @@ describe('carryUnit', () => {
   });
 });
 
+describe('carrying picks into fewer slots', () => {
+  /** One model offering `ids` (a gun, a claw) in the first and last of `slots`. */
+  const armed = (ids: [string, string], slots: WargearChoiceGroup[]): Unit =>
+    sheet('Test Walker', {
+      modelGroups: {
+        walker: group('walker', 1, 1, {
+          availableOptions: [
+            option(ids[0], 'Test gun', slots[0].id),
+            option(ids[1], 'Test claw', slots[slots.length - 1].id),
+          ],
+          wargearGroups: slots,
+        }),
+      },
+      pointTiers: [{ composition: { walker: 1 }, points: 90 }],
+    });
+  const twoArms = (): Unit =>
+    instance(armed(['a', 'b'], [slot('left'), slot('right')]), {
+      wargear: { walker: { a: 1, b: 1 } },
+    });
+
+  it('keeps one of two picks that map to one slot and names the other', () => {
+    const result = carry(twoArms(), armed(['g', 'c'], [slot('arm')]));
+    expect(result.problem).toBeNull();
+    expect(result.unit.wargear).toEqual({ walker: { g: 1 } });
+    expect(result.removed).toEqual(['Test claw']);
+  });
+
+  it('lets a pick that only repeats a default give way, and names it', () => {
+    const result = carry(twoArms(), armed(['g', 'c'], [slot('arm', { defaultOptionIds: ['g'] })]));
+    expect(result.unit.wargear).toEqual({ walker: { c: 1 } });
+    expect(result.removed).toEqual(['Test gun']);
+  });
+
+  it('keeps the copies there is room for', () => {
+    const before = squad([option('a', 'Test gun')], [slot('a')]);
+    const after = squad([{ ...option('g', 'Test gun'), unitMax: 2 }], [slot('g')]);
+    const result = carry(instance(before, { wargear: { troopers: { a: 4 } } }), after);
+    expect(result.unit.wargear).toEqual({ troopers: { g: 2 } });
+    expect(result.removed).toEqual(['Test gun']);
+  });
+});
+
+describe('keeping standard gear', () => {
+  /** One model whose arm holds `standard` unless something else is picked. */
+  const walker = (standard: string, offered: [string, string][], extra = {}): Unit =>
+    sheet('Test Walker', {
+      modelGroups: {
+        walker: group('walker', 1, 1, {
+          equippedWargear: [standard],
+          availableOptions: offered.map(([id, name]) => option(id, name, 'arm')),
+          wargearGroups: [
+            slot('arm', { min: 1, replaces: [standard], defaultOptionIds: [offered[0][0]] }),
+          ],
+          ...extra,
+        }),
+      },
+      pointTiers: [{ composition: { walker: 1 }, points: 90 }],
+    });
+  const gunner = walker('test-gun', [['own-gun', 'Test gun']]);
+  const clawed = walker('test-claw', [
+    ['claw', 'Test claw'],
+    ['gun', 'Test gun'],
+  ]);
+
+  it('stores it as a pick where the new version offers it, and drops it on the way back', () => {
+    const unit = instance(gunner);
+    const there = carry(unit, clawed);
+    expect(there.unit.wargear).toEqual({ walker: { gun: 1 } });
+    expect(there.removed).toEqual([]);
+    const back = carry(there.unit, gunner);
+    expect(back.unit.wargear).toBeUndefined();
+    expect(back.removed).toEqual([]);
+  });
+
+  it('never displaces a pick, and follows the new datasheet for an item it lacks', () => {
+    const picker = walker('test-gun', [
+      ['own-gun', 'Test gun'],
+      ['own-saw', 'Test saw'],
+    ]);
+    const sawn = instance(picker, { wargear: { walker: { 'own-saw': 1 } } });
+    const sawClaw = walker('test-claw', [
+      ['claw', 'Test claw'],
+      ['gun', 'Test gun'],
+      ['saw', 'Test saw'],
+    ]);
+    expect(carry(sawn, sawClaw).unit.wargear).toEqual({ walker: { saw: 1 } });
+    const plain = carry(instance(gunner), walker('test-claw', [['claw', 'Test claw']]));
+    expect(plain.unit.wargear).toBeUndefined();
+    expect(plain.removed).toEqual([]);
+  });
+
+  it('drops and names it when the new version does not allow it', () => {
+    const barred = walker('test-claw', [
+      ['claw', 'Test claw'],
+      ['gun', 'Test gun'],
+    ]);
+    const group = barred.modelGroups?.walker;
+    if (group !== undefined) group.availableOptions[1] = { ...group.availableOptions[1], max: 0 };
+    const result = carry(instance(gunner), barred);
+    expect(result.problem).toBeNull();
+    expect(result.unit.wargear).toBeUndefined();
+    expect(result.removed).toEqual(['Test gun']);
+  });
+});
+
+describe('refusing by what is broken, not by its wording', () => {
+  const capped = (unitMax: number, groupName = 'gun'): Unit =>
+    squad(
+      [{ ...option('gun', 'Test gun'), unitMax: 9 }],
+      [slot('gun', { name: groupName, max: null })],
+      { sharedLimits: undefined },
+      [100, 200],
+      { wargearGroups: [slot('gun', { name: groupName, max: unitMax, perModels: 5 })] }
+    );
+  const over = (): Unit => instance(capped(1), { wargear: { troopers: { gun: 3 } } });
+
+  it('does not refuse a breach the unit had because its group is renamed', () => {
+    expect(carry(over(), capped(1, 'Renamed mount')).problem).toBeNull();
+  });
+
+  it('refuses a breach that grows', () => {
+    expect(carry(over(), capped(0, 'Renamed mount')).problem).toMatch(
+      /^The Necrons version of Test Squad doesn't allow this: .+3.+\. Change the unit/
+    );
+  });
+
+  it('refuses a model type cut down to the new version’s size', () => {
+    const typed = (specialMax: number): Unit =>
+      sheet('Test Squad', {
+        modelGroups: {
+          troopers: group('troopers', 3, 5),
+          specials: group('specials', 0, specialMax),
+        },
+        pointTiers: [{ composition: { troopers: 5 }, points: 100 }],
+      });
+    const unit = instance(typed(2), { composition: { troopers: 3, specials: 2 } });
+    expect(carry(unit, typed(2)).problem).toBeNull();
+    expect(carry(unit, typed(1)).problem).toMatch(
+      /^The Necrons version of Test Squad doesn't allow this: .+over its limit of 1\. /
+    );
+  });
+});
+
 describe('changeArmyRoster', () => {
   const plain = sheet('Plain Unit');
 

@@ -2,11 +2,13 @@
  * A unit follows its army to the new faction or chapter (task 21.43). Datasheets of one name can
  * differ between rosters, so after an allowed change (`factionChange.ts`) every unit is rebuilt
  * from the new roster's datasheet. Model counts never change. A pick is kept by id, else by the
- * same item name in the same model group (many ids are renamed between rosters); one the new
- * version lacks, or a [Crucible] one it forbids, is removed and named in the notice. A unit that
- * can't keep its models or weapons, or a converted army that breaks an army limit, refuses the
- * whole edit. Nothing here is stored: the unit just takes the new roster, so it is saved without
- * one. An army whose roster stays the same is left as it is, mixed saves included.
+ * same item name in the same model group (many ids are renamed between rosters), as far as the
+ * new version's limits have room for a renamed one; what it lacks, has no room for, or forbids a
+ * [Crucible] character is removed and named in the notice. A standard item the new version only
+ * offers as a choice is stored as a pick, and a pick that is the new default is dropped. A unit
+ * that can't keep its models or weapons, or a converted army that breaks an army limit, refuses
+ * the whole edit. Nothing here is stored: the unit just takes the new roster, so it is saved
+ * without one. An army whose roster stays the same is left as it is, mixed saves included.
  */
 import type { Army, ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '../types/army';
 import { getEdition } from '../editions/registry';
@@ -23,9 +25,18 @@ import { formatRosterName } from './rosterLoader';
 import type { RosterRef } from './rosterLoader';
 import { buildRosterIndex, hydrateUnit, toStoredUnit } from './storedArmyHydration';
 import type { FactionSelection } from './subFactions';
-import { collectFindings, optionLabel, totalModelsOf } from './typeFindings';
+import {
+  collectFindings,
+  excessAdded,
+  modelsOf,
+  optionLabel,
+  optionsOfGroup,
+  totalModelsOf,
+} from './typeFindings';
+import type { Finding } from './typeFindings';
 import { getTypeWarnings } from './typeWarnings';
 import { joinNames } from './unitCopyLimits';
+import { effectiveUnitWargear } from './unitGear';
 import {
   calculateUnitPoints,
   getModelGroupBounds,
@@ -33,7 +44,13 @@ import {
   getUnitModelCeiling,
   normalizeModelGroupComposition,
 } from './unitUtils';
-import { dropImpossiblePicks } from './wargearSelection';
+import {
+  derivedDefaults,
+  dropImpossiblePicks,
+  effectiveWargear,
+  equippedCopies,
+  stripRedundantDefaults,
+} from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 
 type Counts = Record<string, number>;
@@ -44,9 +61,9 @@ type Counts = Record<string, number>;
 
 const plain = (text: string): string => text.replace(/[‘’]/g, "'").trim().toLowerCase();
 
-/** What two options for the same item have in common, however each roster words the list. */
-const itemKey = (option: WargearOption): string =>
-  plain(optionLabel(option))
+/** What two names of the same item have in common, however each roster words the list. */
+const itemKey = (name: string): string =>
+  plain(name)
     .replace(/\btwo\b/g, '2')
     .replace(/-/g, ' ')
     .split(/\s*(?:,|\+|\band\b)\s*/)
@@ -98,41 +115,261 @@ const unitChoices = (unit: Unit): Choices => ({
   groups: unit.unitWargearGroups ?? [],
 });
 
-const replacedBy = (choices: Choices, option: WargearOption): string =>
-  (choices.groups.find((group) => group.id === option.groupId)?.replaces ?? []).join('|');
+// ---------------------------------------------------------------------------
+// Carrying the picks
+// ---------------------------------------------------------------------------
+
+/** The stored picks as they are being built on the new datasheet. */
+interface Picks {
+  wargear: WargearCounts;
+  unitWargear: Counts;
+}
+
+/** The picks of one model group (or of the unit, `toId` null) and the choices on both sides. */
+interface Scope {
+  picks: Counts;
+  from: Choices;
+  to: Choices;
+  /** The new model group's id; undefined when the old one has no counterpart. */
+  toId: string | null | undefined;
+}
+
+/** A pick whose id the new version doesn't have. */
+interface Renamed {
+  scope: Scope;
+  old: WargearOption;
+  count: number;
+  /** The new options for the same item. */
+  found: WargearOption[];
+}
+
+const pickedCount = (picks: Picks, groupId: string | null, optionId: string): number =>
+  (groupId === null ? picks.unitWargear[optionId] : picks.wargear[groupId]?.[optionId]) ?? 0;
+
+const withPick = (picks: Picks, groupId: string | null, optionId: string, count: number): Picks => {
+  const total = pickedCount(picks, groupId, optionId) + count;
+  return groupId === null
+    ? { ...picks, unitWargear: { ...picks.unitWargear, [optionId]: total } }
+    : {
+        ...picks,
+        wargear: { ...picks.wargear, [groupId]: { ...picks.wargear[groupId], [optionId]: total } },
+      };
+};
+
+/** Whether the choice group already holds a stored pick. */
+const isFilled = (
+  picks: Picks,
+  groupId: string | null,
+  choices: Choices,
+  choiceGroupId: string | undefined
+): boolean =>
+  choices.options.some(
+    (option) => option.groupId === choiceGroupId && pickedCount(picks, groupId, option.id) > 0
+  );
+
+/** Whether going from `before` to `after` breaks no limit further and leaves no pick unheld. */
+type Allows = (before: Picks, after: Picks) => boolean;
+
+interface Unheld {
+  groupId: string | null;
+  optionId: string;
+  count: number;
+}
 
 /**
- * `picks` of the old choices as picks of the new ones. An option keeps its id when the new
- * version has it; else the one for the same item, preferring the slot that replaces the same
- * weapon, then an empty slot, then data order. What has no counterpart is added to `removed`.
+ * The stored copies the models don't end up carrying: the app's rules hold a pick of a default
+ * only as far as the other picks of its slot leave room.
  */
-const carryPicks = (picks: Counts, from: Choices, to: Choices, removed: Set<string>): Counts => {
-  const carried: Counts = {};
-  const place = (id: string, count: number): void => {
-    carried[id] = (carried[id] ?? 0) + count;
-  };
-  const renamed: [string, number][] = [];
-  for (const [id, count] of Object.entries(picks)) {
-    if (to.options.some((option) => option.id === id)) place(id, count);
-    else renamed.push([id, count]);
-  }
-  for (const [id, count] of renamed) {
-    const old = from.options.find((option) => option.id === id);
-    let found =
-      old === undefined ? [] : to.options.filter((option) => itemKey(option) === itemKey(old));
-    if (old !== undefined && found.length > 1) {
-      const same = found.filter((option) => replacedBy(to, option) === replacedBy(from, old));
-      if (same.length > 0) found = same;
-      const filled = new Set(
-        to.options.filter((option) => (carried[option.id] ?? 0) > 0).map((option) => option.groupId)
-      );
-      const empty = found.filter((option) => !filled.has(option.groupId));
-      if (empty.length > 0) found = empty;
+const unheldPicks = (sheet: Unit, composition: Counts, picks: Picks): Unheld[] => {
+  const models = effectiveWargear(sheet, composition, picks.wargear);
+  const unitHeld = effectiveUnitWargear(sheet, picks.unitWargear);
+  const stored: Unheld[] = [
+    ...Object.entries(picks.wargear)
+      .filter(([groupId]) => modelsOf(composition, groupId) > 0)
+      .flatMap(([groupId, counts]) =>
+        Object.entries(counts).map(([optionId, count]) => ({
+          groupId,
+          optionId,
+          count: count - (models[groupId]?.[optionId] ?? 0),
+        }))
+      ),
+    ...Object.entries(picks.unitWargear).map(([optionId, count]) => ({
+      groupId: null,
+      optionId,
+      count: count - (unitHeld[optionId] ?? 0),
+    })),
+  ];
+  return stored.filter((pick) => pick.count > 0);
+};
+
+const slotOf = (choices: Choices, option: WargearOption): WargearChoiceGroup | undefined =>
+  choices.groups.find((group) => group.id === option.groupId);
+
+const replacedBy = (choices: Choices, option: WargearOption): string =>
+  (slotOf(choices, option)?.replaces ?? []).join('|');
+
+const isDefault = (choices: Choices, option: WargearOption): boolean =>
+  slotOf(choices, option)?.defaultOptionIds.includes(option.id) === true;
+
+/**
+ * Parents before the picks inside them, then picks that only repeat a default last (they are
+ * standard gear), then the ones with the fewest places to go first.
+ */
+const renamedOrder = (a: Renamed, b: Renamed): number => {
+  const rank = ({ scope, old, found }: Renamed): number[] => [
+    slotOf(scope.from, old)?.parentOptionId === undefined ? 0 : 1,
+    found.every((option) => isDefault(scope.to, option)) ? 1 : 0,
+    found.length,
+  ];
+  const [x, y] = [rank(a), rank(b)];
+  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+};
+
+/**
+ * The old picks as picks of the new choices. An option keeps its id when the new version has it;
+ * else it goes to one for the same item with room for it, preferring the slot that replaces the
+ * same weapon, then an empty slot, then data order. What has no counterpart, or no room, is added
+ * to `removed`.
+ */
+const carryPicks = (scopes: readonly Scope[], fits: Allows, removed: Set<string>): Picks => {
+  let picks: Picks = { wargear: {}, unitWargear: {} };
+  const renamed: Renamed[] = [];
+  for (const scope of scopes) {
+    for (const [id, count] of Object.entries(scope.picks)) {
+      if (scope.toId !== undefined && scope.to.options.some((option) => option.id === id)) {
+        picks = withPick(picks, scope.toId, id, count);
+        continue;
+      }
+      const old = scope.from.options.find((option) => option.id === id);
+      if (old === undefined) {
+        if (count > 0) removed.add(id);
+        continue;
+      }
+      const key = itemKey(optionLabel(old));
+      const found = scope.to.options.filter((option) => itemKey(optionLabel(option)) === key);
+      renamed.push({ scope, old, count, found });
     }
-    if (found.length > 0) place(found[0].id, count);
-    else if (count > 0) removed.add(old === undefined ? id : optionLabel(old));
   }
-  return carried;
+  for (const { scope, old, count, found } of renamed.sort(renamedOrder)) {
+    const { toId, from, to } = scope;
+    let left = count;
+    if (toId !== undefined) {
+      const rank = (option: WargearOption): number =>
+        (replacedBy(to, option) === replacedBy(from, old) ? 0 : 2) +
+        (isFilled(picks, toId, to, option.groupId) ? 1 : 0);
+      for (const option of [...found].sort((a, b) => rank(a) - rank(b))) {
+        // As many copies as have room here; the rest try the next place.
+        for (let n = left; n > 0; n -= 1) {
+          const next = withPick(picks, toId, option.id, n);
+          if (!fits(picks, next)) continue;
+          picks = next;
+          left -= n;
+          break;
+        }
+      }
+    }
+    if (left > 0) removed.add(optionLabel(old));
+  }
+  return picks;
+};
+
+// ---------------------------------------------------------------------------
+// Standard gear
+// ---------------------------------------------------------------------------
+
+interface Gear {
+  /** What the models carry without a pick, by item. */
+  standard: Map<string, { name: string; count: number }>;
+  /** Everything they carry, by item. */
+  total: Counts;
+}
+
+/** What the models of one model group carry: fixed gear, derived defaults and picks. */
+const gearOf = (
+  unit: Unit,
+  composition: Counts,
+  wargear: WargearCounts | undefined,
+  groupId: string
+): Gear => {
+  const gear: Gear = { standard: new Map(), total: {} };
+  const group = unit.modelGroups?.[groupId];
+  const models = modelsOf(composition, groupId);
+  if (group === undefined || models <= 0) return gear;
+  const derived = derivedDefaults(unit, composition, wargear)[groupId] ?? {};
+  const effective = effectiveWargear(unit, composition, wargear)[groupId] ?? {};
+  const add = (name: string, standard: number, all: number): void => {
+    const key = itemKey(name);
+    if (all > 0) gear.total[key] = (gear.total[key] ?? 0) + all;
+    if (standard <= 0) return;
+    const count = (gear.standard.get(key)?.count ?? 0) + standard;
+    gear.standard.set(key, { name, count });
+  };
+  for (const id of group.equippedWargear ?? []) {
+    // A replaceable item is its slot's default; with no default it stays until something is picked.
+    const fixed = (group.wargearGroups ?? [])
+      .filter((slot) => slot.replaces?.includes(id))
+      .every(
+        (slot) =>
+          slot.defaultOptionIds.length === 0 &&
+          optionsOfGroup(group, slot).every((option) => !effective[option.id])
+      );
+    if (!fixed) continue;
+    const count = models * equippedCopies(group, id);
+    add(group.wargearNames?.[id] ?? id.replace(/-/g, ' '), count, count);
+  }
+  for (const option of group.availableOptions ?? []) {
+    add(optionLabel(option), derived[option.id] ?? 0, effective[option.id] ?? 0);
+  }
+  return gear;
+};
+
+/**
+ * `carried` with each standard item of the old models that the new version only offers as a
+ * choice: stored in a slot that holds no pick, preferably one whose default the old models didn't
+ * carry. What `allows` refuses is added to `removed`. An item the new version doesn't offer
+ * follows the new datasheet.
+ */
+const keepStandardGear = (
+  unit: Unit,
+  sheet: Unit,
+  composition: Counts,
+  map: ReadonlyMap<string, string>,
+  carried: Picks,
+  allows: Allows,
+  removed: Set<string>
+): Picks => {
+  let picks = carried;
+  for (const [fromId, toId] of Array.from(map)) {
+    const old = gearOf(unit, compositionOf(unit), unit.wargear, fromId);
+    const choices = modelChoices(sheet.modelGroups?.[toId]);
+    const displaces = (option: WargearOption): boolean =>
+      (slotOf(choices, option)?.defaultOptionIds ?? []).some((id) => {
+        const held = choices.options.find((o) => o.id === id);
+        return held !== undefined && old.standard.has(itemKey(optionLabel(held)));
+      });
+    for (const [key, item] of Array.from(old.standard)) {
+      const now = gearOf(sheet, composition, picks.wargear, toId);
+      // Lost only if both fewer of them are standard and fewer are carried.
+      const lost = Math.min(
+        item.count - (now.standard.get(key)?.count ?? 0),
+        (old.total[key] ?? 0) - (now.total[key] ?? 0)
+      );
+      if (lost <= 0) continue;
+      const open = choices.options.filter(
+        (option) =>
+          itemKey(optionLabel(option)) === key &&
+          slotOf(choices, option) !== undefined &&
+          !isDefault(choices, option) &&
+          !isFilled(picks, toId, choices, option.groupId)
+      );
+      const option = open.find((o) => !displaces(o)) ?? open[0];
+      if (option === undefined) continue;
+      const next = withPick(picks, toId, option.id, lost);
+      if (allows(picks, next)) picks = next;
+      else removed.add(item.name);
+    }
+  }
+  return picks;
 };
 
 // ---------------------------------------------------------------------------
@@ -180,10 +417,73 @@ const modelsOver = (unit: Unit, total: number): number => {
 };
 
 /** The warnings about something over or under a limit: every finding but a missing choice. */
-const breachLines = (unit: Unit): string[] =>
-  getTypeWarnings(unit, compositionOf(unit), unit.wargear).filter(
+const breachLines = (unit: Unit, composition: Counts = compositionOf(unit)): string[] =>
+  getTypeWarnings(unit, composition, unit.wargear).filter(
     (line) => !/^(Vector\s+\d+:\s*)?Choose\b/i.test(line)
   );
+
+/** How far past, or short of, its limit a breach is. */
+const amountOf = (finding: Finding): number =>
+  finding.kind === 'modelsUnder' || finding.kind === 'typeUnder' || finding.kind === 'sharedUnder'
+    ? finding.limit - finding.count
+    : excessAdded([], [finding]);
+
+/** The amounts of each kind of breach, largest first: ids and names differ between rosters. */
+const breachAmounts = (unit: Unit): Map<Finding['kind'], number[]> => {
+  const amounts = new Map<Finding['kind'], number[]>();
+  for (const finding of collectFindings(unit, compositionOf(unit), unit.wargear)) {
+    if (finding.kind === 'choose' || finding.kind === 'unitGearChoose') continue;
+    const list = [...(amounts.get(finding.kind) ?? []), amountOf(finding)];
+    amounts.set(
+      finding.kind,
+      list.sort((a, b) => b - a)
+    );
+  }
+  return amounts;
+};
+
+/** Whether `next` has a breach `unit` didn't have, or one further past its limit. */
+const isWorse = (unit: Unit, next: Unit): boolean => {
+  const had = breachAmounts(unit);
+  return Array.from(breachAmounts(next)).some(([kind, amounts]) =>
+    amounts.some((amount, i) => amount > (had.get(kind)?.[i] ?? 0))
+  );
+};
+
+/** The warning to show: one whose numbers no old warning had, so not an old one reworded. */
+const worseLine = (unit: Unit, next: Unit): string | undefined => {
+  const numbers = (line: string): string => (line.match(/\d+/g) ?? []).join();
+  const had = breachLines(unit).map(numbers);
+  const lines = breachLines(next);
+  const fresh = lines.find((line) => {
+    const at = had.indexOf(numbers(line));
+    if (at >= 0) had.splice(at, 1);
+    return at < 0;
+  });
+  return fresh ?? lines[0];
+};
+
+const notAllowed = (next: Unit, target: RosterRef, line: string | undefined): string =>
+  `The ${formatRosterName(target)} version of ${next.name} doesn't allow this: ${
+    line?.replace(/\.$/, '') ?? 'its weapons break a limit'
+  }. Change the unit or delete it first.`;
+
+/**
+ * Why `next` doesn't keep the weapon mix, or null: loading it cut a model group that `carried`,
+ * the old counts on the new groups, fills past what the new version allows.
+ */
+const findCut = (
+  unit: Unit,
+  next: Unit,
+  carried: Counts | undefined,
+  target: RosterRef
+): string | null => {
+  const kept = compositionOf(next);
+  if (!Object.entries(carried ?? {}).some(([id, count]) => count > (kept[id] ?? 0))) return null;
+  const had = breachLines(unit);
+  const line = breachLines(next, carried).find((found) => !had.includes(found));
+  return notAllowed(next, target, line);
+};
 
 /** Why `next` can't stand in for `unit`, or null. A breach the old unit had is not a reason. */
 const findProblem = (unit: Unit, next: Unit, target: RosterRef): string | null => {
@@ -196,16 +496,12 @@ const findProblem = (unit: Unit, next: Unit, target: RosterRef): string | null =
   if (after < before || modelsOver(next, after) > modelsOver(unit, before)) {
     return `${version} can't take as many models. Make the unit smaller or delete it first.`;
   }
-  const had = breachLines(unit);
-  const added = breachLines(next).find((line) => !had.includes(line));
-  return added === undefined
-    ? null
-    : `${version} doesn't allow this: ${added.replace(/\.$/, '')}. Change the unit or delete it first.`;
+  return isWorse(unit, next) ? notAllowed(next, target, worseLine(unit, next)) : null;
 };
 
 export interface CarriedUnit {
   unit: Unit;
-  /** The names of the picks and unit options the new version doesn't have or allow. */
+  /** The names of the gear and unit options the new version doesn't have, hold or allow. */
   removed: string[];
   /** Why the whole edit must be refused, or null. */
   problem: string | null;
@@ -227,49 +523,70 @@ export const carryUnit = (
     stored.composition = carryComposition(unit, sheet, map);
   }
 
-  const wargear: WargearCounts = {};
-  for (const [groupId, picks] of Object.entries(stored.wargear ?? {})) {
-    const to = map.get(groupId);
-    const carried = carryPicks(
-      picks,
-      modelChoices(oldGroups.find((group) => group.id === groupId)),
-      modelChoices(newGroups.find((group) => group.id === to)),
-      removed
-    );
-    if (to !== undefined && Object.keys(carried).length > 0) wargear[to] = carried;
-  }
-  const unitWargear = carryPicks(
-    stored.unitWargear ?? {},
-    unitChoices(unit),
-    unitChoices(sheet),
-    removed
-  );
-  delete stored.wargear;
-  delete stored.unitWargear;
-  if (Object.keys(wargear).length > 0) stored.wargear = wargear;
-  if (Object.keys(unitWargear).length > 0) stored.unitWargear = unitWargear;
+  const composition = normalizeModelGroupComposition(sheet, stored.composition);
+  const findingsOf = ({ wargear, unitWargear }: Picks): Finding[] =>
+    collectFindings(sheet, composition, wargear, undefined, unitWargear);
+  const unheldCount = (picks: Picks): number =>
+    unheldPicks(sheet, composition, picks).reduce((sum, pick) => sum + pick.count, 0);
+  const fits: Allows = (before, after) =>
+    excessAdded(findingsOf(before), findingsOf(after)) === 0 &&
+    unheldCount(after) <= unheldCount(before);
 
-  let next = hydrateUnit(
-    { ...stored, datasheetId: sheet.id, roster: target.roster },
-    buildRosterIndex([sheet]),
-    category
-  ).unit;
+  const scopes: Scope[] = Object.entries(stored.wargear ?? {}).map(([groupId, picks]) => {
+    const toId = map.get(groupId);
+    return {
+      picks,
+      from: modelChoices(oldGroups.find((group) => group.id === groupId)),
+      to: modelChoices(newGroups.find((group) => group.id === toId)),
+      toId,
+    };
+  });
+  scopes.push({
+    picks: stored.unitWargear ?? {},
+    from: unitChoices(unit),
+    to: unitChoices(sheet),
+    toId: null,
+  });
+
+  /** The unit on the new datasheet with `picks`, and the [Crucible] picks that forbids. */
+  const build = (picks: Picks): { unit: Unit; dropped: string[] } => {
+    const state = { ...stored, datasheetId: sheet.id, roster: target.roster };
+    const wargear = stripRedundantDefaults(sheet, composition, picks.wargear) ?? {};
+    delete state.wargear;
+    delete state.unitWargear;
+    if (Object.keys(wargear).length > 0) state.wargear = wargear;
+    if (Object.keys(picks.unitWargear).length > 0) state.unitWargear = picks.unitWargear;
+    const built = hydrateUnit(state, buildRosterIndex([sheet]), category).unit;
+    if (built.crucible !== true) return { unit: built, dropped: [] };
+    const result = dropImpossiblePicks(built, compositionOf(built), built.wargear, built.wargear);
+    if (result.removed.length === 0) return { unit: built, dropped: [] };
+    const lean: Unit = { ...built, wargear: result.picks };
+    lean.totalPoints = calculateUnitPoints(lean, lean.selectedOptions);
+    return { unit: lean, dropped: result.removed };
+  };
+
+  const problemWith = (picks: Picks): string | null => findProblem(unit, build(picks).unit, target);
+  const allows: Allows = (before, after) =>
+    fits(before, after) && (problemWith(after) === null || problemWith(before) !== null);
+  const carried = carryPicks(scopes, fits, removed);
+  const picks = keepStandardGear(unit, sheet, composition, map, carried, allows, removed);
+  const { unit: next, dropped } = build(picks);
 
   for (const id of stored.selectedOptions ?? []) {
     if (next.selectedOptions?.includes(id)) continue;
     removed.add(unit.options?.find((option) => option.id === id)?.name ?? id);
   }
-
-  if (next.crucible === true) {
-    const result = dropImpossiblePicks(next, compositionOf(next), next.wargear, next.wargear);
-    if (result.removed.length > 0) {
-      next = { ...next, wargear: result.picks };
-      next.totalPoints = calculateUnitPoints(next, next.selectedOptions);
-      result.removed.forEach((name) => removed.add(name));
-    }
+  dropped.forEach((name) => removed.add(name));
+  for (const { groupId, optionId } of unheldPicks(sheet, composition, picks)) {
+    const choices =
+      groupId === null ? unitChoices(sheet) : modelChoices(sheet.modelGroups?.[groupId]);
+    const option = choices.options.find((o) => o.id === optionId);
+    if (option !== undefined) removed.add(optionLabel(option));
   }
 
-  return { unit: next, removed: Array.from(removed), problem: findProblem(unit, next, target) };
+  const problem =
+    findProblem(unit, next, target) ?? findCut(unit, next, stored.composition, target);
+  return { unit: next, removed: Array.from(removed), problem };
 };
 
 // ---------------------------------------------------------------------------
