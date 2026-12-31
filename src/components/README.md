@@ -4,9 +4,10 @@ Components render only. Business logic (points, validation, unit lookups, import
 
 ## Map
 
-`src/app/layout.tsx` wraps the page in `ThemeProvider` (`ThemeContext.tsx`); `src/app/page.tsx` renders `OpenBattalionApp`.
+`src/app/layout.tsx` wraps the page in `ThemeProvider` (`ThemeContext.tsx`) and mounts `ServiceWorkerRegistrar`; `src/app/page.tsx` renders `OpenBattalionApp` inside `AppErrorBoundary`.
 
 ```
+AppErrorBoundary              top-level crash fallback with reload, emergency export, and report link
 OpenBattalionApp              armies state, async load/save effects, active tab, both edition choices, all notice state
   Header, BottomNavigation   tabs: reference | openBattalion | profile
   PhoneShell                 the 390x844 frame around the three parts
@@ -14,8 +15,8 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
   ReferenceTab               the chosen edition's guide (`src/data/editions/`), under its own EditionToggle
     ReferenceSectionCard     one card: ReferenceEntries, or ReferenceSearchList (search box) with
                              ReferenceStratagems / ReferenceAbilities
-  ProfileTab                 theme, Clear All, About (UnofficialNotice)
-    ExportAllArmiesControl, ImportAllArmiesPanel, BackupsSection
+  ProfileTab                 theme, Clear All, About (UnofficialNotice, report link)
+    ExportAllArmiesControl, ImportAllArmiesPanel, StoragePersistenceSection, BackupsSection
   ArmiesNotices              every notice about saved armies (DismissibleNotice); only above OpenBattalionTab
   OpenBattalionTab           the chosen edition's army list, New modal flag, UnofficialNotice footer
     ArmyNotice               above the list: what an edit from it did to the army's units; gone with that army

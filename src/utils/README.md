@@ -72,8 +72,9 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `saveOutcome.ts` | Decides one run of the save effect: saved, skipped, or refused and undone |
 | `readOnlyList.ts` | What is allowed while the list is read-only or saving is blocked |
 | `latestRequest.ts` | Keeps an older, slower load from replacing a newer one |
-| `browserStorage.ts`, `storageUsage.ts` | Safe access to `localStorage`; the estimate of space used |
-| `backupDisplay.ts` | Wording for backups |
+| `browserStorage.ts`, `storageUsage.ts`, `persistentStorage.ts` | Safe `localStorage`, space estimate, `navigator.storage.persist()` check/request |
+| `backupDisplay.ts`, `emergencyBackup.ts` | Backup labels; crash-safe raw or v2 army export (`ARMIES_V2_KEY`) |
+| `serviceWorker.ts`, `appLinks.ts` | Production SW registration/single-reload guard; `ISSUE_REPORT_URL` |
 
 ### Import, export, hooks and test helpers
 
@@ -85,7 +86,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load (and whether it failed), and whether the loaded units are current. The whole roster comes beside the list (`rosterUnits`) |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
 | `hooks/useRemovedPicks.ts` | The unit screen's "Removed" line: cleared when the stored list is put back or replaced |
-| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testWargearFindings.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link, for `raw-data/` or prose tests); 11th edition data put into the registry for one test; a state's wargear findings; made-up units with paid items, with shared limits, with `pointsByType` and `modelSwap`; `testCrucibleUnit.ts`: a [Crucible] character; `testItemUnit.ts`: items that change a statline; independent model/name oracle for `typeRemoval.sweep.test.ts` |
+| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testWargearFindings.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts` | Tests only: fake `Storage`; `HAS_REAL_DATA` (`src/data/public/`) and `HAS_PRIVATE_DATA` (optional private link); 11th registry helper; findings helper; synthetic unit builders (`testCrucibleUnit.ts`, `testItemUnit.ts`); oracle for `typeRemoval.sweep.test.ts` |
 
 ## Data flow
 
@@ -140,4 +141,4 @@ The rules files hold the storage, import and points invariants. Also:
 - Test at the boundaries: minimum size, tier round-up, non-finite and negative points, unreadable stored text, oversize or hostile import.
 - Use `FakeStorage` (set `quota` or `failSet` to refuse writes), never the real `localStorage`.
 - For real units use `testRealData.ts`: `HAS_REAL_DATA` reads the tracked `src/data/public/` dataset (always present on a public clone); gate only tests that need `raw-data/` or verbatim prose on `HAS_PRIVATE_DATA`. Give a test over every unit its own timeout: 5 seconds is too short on a loaded machine.
-- `typeWargear.property.test.ts` and `typeRemoval.sweep.test.ts` walk every real unit and take about 30 seconds each. `SWEEP=full` adds states and checks every "-" (about 2 minutes); any `SWEEP` value prints the sweep's numbers.
+- `typeWargear.property.test.ts` and `typeRemoval.sweep.test.ts` walk every real unit (~30 s each; `SWEEP=full` ~2 min).

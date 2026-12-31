@@ -30,7 +30,7 @@ The dev server, the browser profile and `localStorage` are shared. Two agents dr
 - **After changing dependencies,** prove the lockfile installs the way CI does: copy only `package.json` and `package-lock.json` into an empty scratch folder and run `npm ci --ignore-scripts --no-audit --no-fund` there. `npm install` can pass where CI's `npm ci` fails: with a lockfile already present, npm 10 only warns about a peer conflict (`npm warn ERESOLVE overriding peer dependency`) and installs anyway, while `npm ci` on the same lockfile stops with ERESOLVE. That happened in 7.11 (Vitest 5 wants `@types/node` >= 22; the project had `^20`; reproduced with npm 10.9.2). Treat that warning as an error.
 - **After pulling or merging a dependency change,** run `npm ci` in that checkout before the checks, or `npm test` and `tsc` run against stale `node_modules`.
 - **Don't run `npm run build` while the dev server is running.** They share `.next`, and building corrupts it, giving spurious 500 errors and `ENOENT routes-manifest.json`. If that happens: stop the preview, delete `.next`, and restart the preview.
-- **Static export:** `npm run build` uses `output: 'export'` and writes static files to `out/` (gitignored). Serve `out/` with a static host or Firebase Hosting (`firebase.json`); `npm start` is not used.
+- **Static export:** `npm run build` uses `output: 'export'`, writes static files to `out/` (gitignored), and runs `scripts/stamp-sw.mjs` to stamp the generated service worker inside `out/` with a build hash. Serve `out/` with a static host or Firebase Hosting (`firebase.json`); `npm start` is not used.
 - **Lint must be clean:** zero warnings and zero errors. CI fails on any warning (task 7.6).
 
 ## Git hooks
