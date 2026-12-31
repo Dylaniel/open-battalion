@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { Unit, UnitStats, WargearOption } from '../types/army';
+import type { ModelGroup, Unit, UnitStats, WargearOption } from '../types/army';
 import type { ItemEffect } from '../types/itemEffect';
 import { abilityParts } from './abilityDisplay';
 import { drawItemEffects, hasItemEffects } from './itemEffects';
 import { itemKeyOf } from './itemPrice';
 import { getModelTypes, type ModelType } from './modelTypes';
-import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
+import { findRealUnit, HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 import { itemGroup, itemStats, itemUnit } from './testItemUnit';
 import { effectiveUnitWargear } from './unitGear';
 import {
@@ -19,9 +19,12 @@ import { countAt, effectiveWargear } from './wargearSelection';
 
 /**
  * Every unit with `itemEffects` (tasks 21.98 and 21.35): as added, and with each option that gives
- * an item clicked to none, one and the most allowed, as the unit screen clicks it. Which holders
- * the data should have is not pinned here. The made-up units run the same sweep, so it is checked
- * whether or not the data has any.
+ * an item clicked to none, one and the most allowed, as the unit screen clicks it. Each drawing is
+ * compared with statlines worked out here, on their own: who certainly holds an item is counted
+ * by pigeonhole, so a number that changes when it may not, or by more than its items allow, fails.
+ * The made-up units run the same sweep, so it is checked whether or not the data has any.
+ *
+ * The units and items the data has are pinned (`PINNED`), so that a lost holder or unit fails.
  */
 
 interface State {
@@ -62,6 +65,167 @@ const typeHasHolder = (unit: Unit, state: State, type: ModelType): boolean =>
     (member.itemEffects ?? []).some((e) => !e.wholeUnit && groupHolds(state, member.id, e))
   );
 
+/* ------------------------------------------------------------------ */
+/* The statlines worked out independently of `itemEffects.ts`          */
+/* ------------------------------------------------------------------ */
+
+/** The most a cap can be in any state: its own value and everything that raises it. */
+const largest = (
+  base: number | null | undefined,
+  modifiers: ModelGroup['limitModifiers'] = []
+): number => {
+  if (base === null) return Infinity;
+  const changes = modifiers.filter((m) => m.field === 'max');
+  const sets = changes.flatMap((m) => (m.op === 'set' ? [m.value] : []));
+  const adds = changes.flatMap((m) => (m.op !== 'set' && m.value > 0 ? [m.value] : []));
+  return Math.max(base ?? 0, ...sets) + adds.reduce((sum, value) => sum + value, 0);
+};
+
+const choiceOf = (group: ModelGroup, id: string | undefined) =>
+  group.wargearGroups?.find((choice) => choice.id === id);
+
+/** How many copies of the option a choice hangs under one model can have. */
+const carriersOf = (group: ModelGroup, choiceId: string | undefined): number => {
+  const parentId = choiceOf(group, choiceId)?.parentOptionId;
+  const parent = group.availableOptions.find((o) => o.id === parentId);
+  return parent === undefined ? 1 : optionCap(group, parent);
+};
+
+const optionCap = (group: ModelGroup, option: WargearOption): number => {
+  const own = largest(option.max, option.limitModifiers);
+  const choice = choiceOf(group, option.groupId);
+  const shared = choice === undefined ? 1 : largest(choice.max, choice.limitModifiers);
+  return Math.max(1, own > 0 ? own : shared) * carriersOf(group, option.groupId);
+};
+
+/** The fewest and the most copies of an item any one model of the group can be holding. */
+const perModel = (
+  state: State,
+  groupId: string,
+  group: ModelGroup,
+  optionIds: string[] | undefined
+): { least: number; most: number; copies: number } => {
+  const models = state.composition[groupId] ?? 0;
+  if (optionIds === undefined) return { least: 1, most: 1, copies: models };
+  const byChoice = new Map<string, WargearOption[]>();
+  group.availableOptions
+    .filter((option) => optionIds.includes(option.id))
+    .forEach((option) => {
+      const key = option.groupId ?? option.id;
+      byChoice.set(key, (byChoice.get(key) ?? []).concat(option));
+    });
+  const total = { least: 0, most: 0, copies: 0 };
+  Array.from(byChoice).forEach(([key, options]) => {
+    const choice = choiceOf(group, key);
+    const counts = options.map((o) => countAt(state.wargear, groupId, o.id));
+    const caps = options.map((o) => optionCap(group, o));
+    const sum = (list: number[]): number => list.reduce((a, b) => a + b, 0);
+    const shared =
+      choice === undefined
+        ? sum(caps)
+        : Math.min(
+            sum(caps),
+            Math.max(1, largest(choice.max, choice.limitModifiers)) * carriersOf(group, key)
+          );
+    const held = sum(counts);
+    // Everyone else filled to the cap leaves this much for one model.
+    total.least += Math.max(
+      0,
+      held - (models - 1) * shared,
+      ...counts.map((count, i) => count - (models - 1) * caps[i])
+    );
+    total.most += Math.min(shared, sum(counts.map((count, i) => Math.min(count, caps[i]))));
+    total.copies += held;
+  });
+  return total;
+};
+
+interface Applied {
+  effect: ItemEffect;
+  times: number;
+}
+
+/** The items every model of the type certainly holds, with how many each holds. */
+const certainItems = (unit: Unit, state: State, type: ModelType): Applied[] => {
+  const members = type.members.filter((member) => state.composition[member.id] > 0);
+  const own = members.flatMap((member) =>
+    (member.itemEffects ?? []).filter((e) => e.wholeUnit !== true)
+  );
+  const names = Array.from(new Set(own.map((e) => e.name)));
+  return names.flatMap((name) => {
+    const effect = own.find((e) => e.name === name) as ItemEffect;
+    const amounts = members.map((member) => {
+      const entry = member.itemEffects?.find((e) => e.name === name && e.wholeUnit !== true);
+      return entry === undefined
+        ? { least: 0, most: 0, copies: 0 }
+        : perModel(state, member.id, member, entry.optionIds);
+    });
+    if (effect.add === undefined) {
+      return amounts.every((a) => a.least >= 1) ? [{ effect, times: 1 }] : [];
+    }
+    const times = amounts[0].least;
+    const same = amounts.every((a) => a.least === times && a.most === times);
+    return times >= 1 && same ? [{ effect, times }] : [];
+  });
+};
+
+/** The whole-unit items someone holds, each name once. */
+const wholeItems = (unit: Unit, state: State): Applied[] => {
+  const held = new Map<string, ItemEffect>();
+  Object.entries(unit.modelGroups ?? {}).forEach(([groupId, group]) =>
+    (group.itemEffects ?? [])
+      .filter((e) => e.wholeUnit === true)
+      .forEach((e) => {
+        if (perModel(state, groupId, group, e.optionIds).copies > 0) held.set(e.name, e);
+      })
+  );
+  (unit.itemEffects ?? []).forEach((e) => {
+    const worn = e.optionIds === undefined || e.optionIds.some((id) => (state.gear[id] ?? 0) > 0);
+    if (worn) held.set(e.name, e);
+  });
+  return Array.from(held.values()).map((effect) => ({ effect, times: 1 }));
+};
+
+const rollOf = (value: unknown): number =>
+  typeof value === 'string' ? parseInt(value, 10) : Number(value);
+
+/** The statline with the items that always apply written into it. */
+const expected = (stats: UnitStats, items: Applied[]): Record<string, unknown> => {
+  const next: Record<string, unknown> = { ...stats };
+  const applied = items.filter((item) => item.effect.when === undefined);
+  applied.forEach(({ effect }) =>
+    Object.entries(effect.set ?? {})
+      .filter(([stat]) => stat !== 'invulnerableSave')
+      .forEach(([stat, value]) => (next[stat] = value))
+  );
+  applied.forEach(({ effect, times }) =>
+    Object.entries(effect.add ?? {}).forEach(([stat, by]) => {
+      const raised = rollOf(next[stat]) + (by as number) * times;
+      next[stat] = typeof next[stat] === 'string' ? `${raised}+` : raised;
+    })
+  );
+  const saves = applied
+    .filter(({ effect }) => effect.against === undefined && effect.set?.invulnerableSave)
+    .map(({ effect }) => effect.set?.invulnerableSave as string)
+    .sort((a, b) => rollOf(a) - rollOf(b));
+  const printed = [stats.invulnerableSave, stats.invulnerableSaveBetter].filter(Boolean);
+  if (saves.length > 0 && printed.every((own) => rollOf(saves[0]) < rollOf(own))) {
+    Object.keys(next)
+      .filter((key) => key.startsWith('invulnerableSave'))
+      .forEach((key) => delete next[key]);
+    next.invulnerableSave = saves[0];
+  }
+  return next;
+};
+
+/** Whether two statlines differ in any characteristic, listed one by one. */
+const differences = (want: Record<string, unknown>, got: UnitStats): string[] => {
+  const read = got as unknown as Record<string, unknown>;
+  return Object.keys({ ...want, ...read })
+    .filter((key) => want[key] !== read[key])
+    .map((key) => `${key} is ${String(read[key])}, not ${String(want[key])}`);
+};
+
 /** What is wrong with the drawing of the unit as it stands. */
 const faults = (unit: Unit): string[] => {
   const found: string[] = [];
@@ -69,91 +233,122 @@ const faults = (unit: Unit): string[] => {
   const drawing = drawItemEffects(unit);
   if (JSON.stringify(unit) !== before) found.push('the unit was changed');
   const state = stateOf(unit);
-  const named = new Set(
-    effectsOf(unit).flatMap((e) => Object.keys({ ...e.set, ...e.add }) as (keyof UnitStats)[])
-  );
-  const whole = anyWholeHolder(unit, state);
-  const judge = (key: string, was: UnitStats, now: UnitStats, held: boolean): void => {
-    const differ = (Object.keys({ ...was, ...now }) as (keyof UnitStats)[]).filter(
-      (stat) => was[stat] !== now[stat]
-    );
-    if (!held && (differ.length > 0 || drawing.notes[key] !== undefined)) {
-      found.push(`${key}: changed or noted with no holder`);
+  const whole = wholeItems(unit, state);
+  const anyWhole = anyWholeHolder(unit, state);
+  const judge = (
+    key: string,
+    stats: UnitStats,
+    now: UnitStats,
+    items: Applied[],
+    held: boolean
+  ): void => {
+    if (!held && (now !== stats || drawing.notes[key] !== undefined)) {
+      const changed = differences({ ...stats }, now);
+      if (changed.length > 0 || drawing.notes[key] !== undefined) {
+        found.push(`${key}: changed or noted with no holder`);
+      }
     }
-    differ
-      .filter((stat) => !stat.startsWith('invulnerableSave') && !named.has(stat))
-      .forEach((stat) => found.push(`${key}: ${stat} changed, which no item names`));
+    differences(expected(stats, items), now).forEach((what) => found.push(`${key}: ${what}`));
   };
-  getModelTypes(unit).forEach((type) =>
+  getModelTypes(unit).forEach((type) => {
+    const counted = new Set(
+      type.members
+        .flatMap((m) => (m.itemEffects ?? []).filter((e) => e.inStatline))
+        .map((e) => e.name)
+    );
+    const items = certainItems(unit, state, type).concat(
+      whole.filter((item) => !counted.has(item.effect.name))
+    );
     type.members.forEach((member) =>
       judge(
         type.id,
         member.stats,
         drawing.unit.modelGroups?.[member.id].stats as UnitStats,
-        whole || typeHasHolder(unit, state, type)
+        items,
+        anyWhole || typeHasHolder(unit, state, type)
       )
-    )
-  );
+    );
+  });
   unit.extraProfiles?.forEach((profile, i) =>
-    judge(profile.name, profile.stats, drawing.unit.extraProfiles?.[i].stats as UnitStats, whole)
+    judge(
+      profile.name,
+      profile.stats,
+      drawing.unit.extraProfiles?.[i].stats as UnitStats,
+      whole,
+      anyWhole
+    )
   );
   return found;
 };
 
-type Click = (unit: Unit, action: 'add' | 'remove') => Unit;
-
-/** A click on one option of a model group, by whichever control the unit screen gives it. */
-const modelClick =
-  (groupId: string, option: WargearOption): Click =>
-  (unit, action) => {
-    const type = getModelTypes(unit).find((t) => t.members.some((m) => m.id === groupId));
-    if (type === undefined) return unit;
-    const key = itemKeyOf(option.name ?? option.description);
-    const byItem = applyTypeItemChange(unit, type.id, key, action);
-    if (byItem !== unit) return byItem;
-    const byOption = applyTypeWargearChange(unit, type.id, option.id, action);
-    if (byOption !== unit) return byOption;
-    if (action === 'add') return applyTypeWargearChange(unit, type.id, option.id, 'select');
-    // A pick of one is taken off by picking another of its group.
-    const others = unit.modelGroups?.[groupId].availableOptions.filter(
-      (o) => o.groupId === option.groupId && o.id !== option.id
-    );
-    for (const other of others ?? []) {
-      const next = applyTypeWargearChange(unit, type.id, other.id, 'select');
-      if (next !== unit) return next;
-    }
-    return unit;
-  };
+type Action = 'add' | 'remove';
+type Click = (unit: Unit, action: Action) => Unit;
 
 interface Target {
   click: Click;
   count: (unit: Unit) => number;
+  /**
+   * Presses the item's "+" until this option holds a copy: where two options give one item, a row
+   * fills the first before the second.
+   */
+  fill?: (unit: Unit) => Unit;
 }
 
-/** Every option that gives an item. */
-const targets = (unit: Unit): Target[] => [
-  ...Object.entries(unit.modelGroups ?? {}).flatMap(([groupId, group]) => {
-    const ids = new Set((group.itemEffects ?? []).flatMap((e) => e.optionIds ?? []));
-    return group.availableOptions
-      .filter((option) => ids.has(option.id))
-      .map((option) => ({
-        click: modelClick(groupId, option),
-        count: (u: Unit) => countAt(stateOf(u).wargear, groupId, option.id),
-      }));
-  }),
-  ...Array.from(new Set((unit.itemEffects ?? []).flatMap((e) => e.optionIds ?? []))).map(
-    (id): Target => ({
-      click: (u, action) => {
-        const next = applyUnitGearChange(u, id, action);
-        return next !== u || action === 'remove' ? next : applyUnitGearChange(u, id, 'select');
-      },
-      count: (u) => stateOf(u).gear[id] ?? 0,
-    })
-  ),
-];
+/**
+ * A click on one option of a model group, by whichever control of the unit screen moves it: the
+ * item's row, the option's, or for a pick of one the pick of another of its group.
+ */
+const modelTarget = (groupId: string, option: WargearOption): Target => {
+  const count = (unit: Unit): number => countAt(stateOf(unit).wargear, groupId, option.id);
+  const click: Click = (unit, action) => {
+    const type = getModelTypes(unit).find((t) => t.members.some((m) => m.id === groupId));
+    if (type === undefined) return unit;
+    const others = (unit.modelGroups?.[groupId].availableOptions ?? []).filter(
+      (o) => o.groupId === option.groupId && o.id !== option.id
+    );
+    const ways: (() => Unit)[] = [
+      () =>
+        applyTypeItemChange(unit, type.id, itemKeyOf(option.name ?? option.description), action),
+      () => applyTypeWargearChange(unit, type.id, option.id, action),
+      ...(action === 'add'
+        ? [() => applyTypeWargearChange(unit, type.id, option.id, 'select')]
+        : others.flatMap((o) => [
+            // A default is taken off by the "+" of what replaces it.
+            () => applyTypeItemChange(unit, type.id, itemKeyOf(o.name ?? o.description), 'add'),
+            () => applyTypeWargearChange(unit, type.id, o.id, 'add'),
+            () => applyTypeWargearChange(unit, type.id, o.id, 'select'),
+          ])),
+    ];
+    for (const way of ways) {
+      const next = way();
+      if (action === 'add' ? count(next) > count(unit) : count(next) < count(unit)) return next;
+    }
+    return unit;
+  };
+  const fill = (unit: Unit): Unit => {
+    const type = getModelTypes(unit).find((t) => t.members.some((m) => m.id === groupId));
+    let now = unit;
+    for (let i = 0; i < 40 && type !== undefined && count(now) === 0; i += 1) {
+      const key = itemKeyOf(option.name ?? option.description);
+      const next = applyTypeItemChange(now, type.id, key, 'add');
+      if (next === now) break;
+      now = next;
+    }
+    return now;
+  };
+  return { click, count, fill };
+};
+
+const gearTarget = (id: string): Target => ({
+  click: (unit, action) => {
+    const next = applyUnitGearChange(unit, id, action);
+    return next !== unit || action === 'remove' ? next : applyUnitGearChange(unit, id, 'select');
+  },
+  count: (unit) => stateOf(unit).gear[id] ?? 0,
+});
 
 /** Clicks while each click moves the option's count the way asked. */
-const clickTo = (unit: Unit, target: Target, action: 'add' | 'remove', steps = 40): Unit => {
+const clickTo = (unit: Unit, target: Target, action: Action, steps = 40): Unit => {
   let now = unit;
   for (let i = 0; i < steps; i += 1) {
     const next = target.click(now, action);
@@ -164,7 +359,66 @@ const clickTo = (unit: Unit, target: Target, action: 'add' | 'remove', steps = 4
   return now;
 };
 
-const drawn = (unit: Unit): string => JSON.stringify(drawItemEffects(unit));
+/** Every option that gives an item, with a key to count it by. */
+const targets = (unit: Unit): (Target & { key: string; groupId: string })[] => [
+  ...Object.entries(unit.modelGroups ?? {}).flatMap(([groupId, group]) => {
+    const ids = new Set((group.itemEffects ?? []).flatMap((e) => e.optionIds ?? []));
+    return group.availableOptions
+      .filter((option) => ids.has(option.id))
+      .map((option) => ({
+        ...modelTarget(groupId, option),
+        key: `${groupId}/${option.id}`,
+        groupId,
+      }));
+  }),
+  ...Array.from(new Set((unit.itemEffects ?? []).flatMap((e) => e.optionIds ?? []))).map((id) => ({
+    ...gearTarget(id),
+    key: id,
+    groupId: '',
+  })),
+];
+
+/** The group's other picks taken off, to make room where a limit is shared. */
+const freed = (unit: Unit, groupId: string, keep: Target): Unit =>
+  (unit.modelGroups?.[groupId]?.availableOptions ?? []).reduce((now, option) => {
+    const other = modelTarget(groupId, option);
+    const next = clickTo(now, other, 'remove');
+    return keep.count(next) < keep.count(now) ? now : next;
+  }, unit);
+
+/** The unit clicked back to the start's counts, as far as the buttons go. */
+const restored = (unit: Unit, start: Unit): Unit => {
+  const all = [
+    ...Object.entries(start.modelGroups ?? {}).flatMap(([groupId, group]) =>
+      group.availableOptions.map((option) => modelTarget(groupId, option))
+    ),
+    ...(start.unitWargearOptions ?? []).map((option) => gearTarget(option.id)),
+  ];
+  let now = unit;
+  for (let round = 0; round < 3; round += 1) {
+    for (const action of ['remove', 'add'] as const) {
+      for (const target of all) {
+        const want = target.count(start);
+        const have = target.count(now);
+        if (action === 'remove' ? have > want : have < want) {
+          now = clickTo(now, target, action, Math.abs(have - want));
+        }
+      }
+    }
+    if (JSON.stringify(stateOf(now)) === JSON.stringify(stateOf(start))) return now;
+  }
+  return now;
+};
+
+/** What the drawing shows: the statlines, notes and marks, not how the picks are stored. */
+const drawn = (unit: Unit): string => {
+  const { unit: made, notes, changed, changedBy } = drawItemEffects(unit);
+  const stats = [
+    ...Object.values(made.modelGroups ?? {}).map((group) => group.stats),
+    ...(made.extraProfiles ?? []).map((profile) => profile.stats),
+  ];
+  return JSON.stringify([stats, notes, changed, changedBy]);
+};
 
 /** Options and ability names the data's entries point at but the unit doesn't have. */
 const danglingEntries = (unit: Unit): string[] => {
@@ -191,38 +445,67 @@ interface SweepResult {
   faults: string[];
   /** States judged. */
   states: number;
-  /** Options brought back to their starting count with the same picks. */
-  restored: number;
+  /** Options that give an item, and those no click gets a copy of. */
+  options: number;
+  neverHeld: string[];
+  /** Options after whose clicks the start could not be clicked back. */
+  notRestored: string[];
 }
 
+/** As a new unit is, and with models in every group that can be given an item. */
+const starts = (datasheet: Unit): Unit[] => {
+  const added = createArmyUnit(datasheet);
+  const composition = { ...normalizeModelGroupComposition(added, added.composition) };
+  Object.entries(datasheet.modelGroups ?? {}).forEach(([groupId, group]) => {
+    if (!group.itemEffects?.some((e) => e.optionIds !== undefined)) return;
+    composition[groupId] = Math.max(composition[groupId], Math.min(2, group.maxQuantity));
+  });
+  const manned = { ...added, composition };
+  return JSON.stringify(stateOf(manned)) === JSON.stringify(stateOf(added))
+    ? [added]
+    : [added, manned];
+};
+
 const sweep = (datasheet: Unit): SweepResult => {
-  const start = createArmyUnit(datasheet);
-  const startDrawing = drawn(start);
-  const startState = JSON.stringify(stateOf(start));
-  const result: SweepResult = { faults: danglingEntries(datasheet), states: 0, restored: 0 };
+  const result: SweepResult = {
+    faults: danglingEntries(datasheet),
+    states: 0,
+    options: 0,
+    neverHeld: [],
+    notRestored: [],
+  };
   const judge = (unit: Unit): void => {
     result.states += 1;
     result.faults.push(...faults(unit));
   };
-  judge(start);
-  targets(start).forEach((target) => {
-    const none = clickTo(start, target, 'remove');
-    const one = clickTo(none, target, 'add', 1);
-    const most = clickTo(one, target, 'add');
-    [none, one, most].forEach(judge);
-    const want = target.count(start);
-    let back = most;
-    for (let i = 0; i < 40 && target.count(back) !== want; i += 1) {
-      const next = target.click(back, target.count(back) > want ? 'remove' : 'add');
-      if (next === back) break;
-      back = next;
-    }
-    judge(back);
-    if (JSON.stringify(stateOf(back)) !== startState) return;
-    result.restored += 1;
-    if (drawn(back) !== startDrawing) result.faults.push('undoing did not restore the drawing');
+  const held = new Set<string>();
+  const seen = new Set<string>();
+  starts(datasheet).forEach((start) => {
+    const startDrawing = drawn(start);
+    judge(start);
+    targets(start).forEach((target) => {
+      seen.add(target.key);
+      const none = clickTo(start, target, 'remove');
+      let one = clickTo(none, target, 'add', 1);
+      if (target.count(one) === 0) {
+        one = clickTo(freed(none, target.groupId, target), target, 'add', 1);
+      }
+      if (target.count(one) === 0) one = target.fill?.(none) ?? one;
+      const most = clickTo(one, target, 'add');
+      [none, one, most].forEach(judge);
+      if (target.count(most) > 0) held.add(target.key);
+      const back = restored(most, start);
+      judge(back);
+      if (JSON.stringify(stateOf(back)) !== JSON.stringify(stateOf(start))) {
+        result.notRestored.push(target.key);
+      } else if (drawn(back) !== startDrawing) {
+        result.faults.push('undoing did not restore the drawing');
+      }
+    });
+    if (drawn(start) !== startDrawing) result.faults.push('the start changed');
   });
-  if (drawn(start) !== startDrawing) result.faults.push('the start changed');
+  result.options = seen.size;
+  result.neverHeld = Array.from(seen).filter((key) => !held.has(key));
   return result;
 };
 
@@ -260,7 +543,7 @@ describe('the sweep over made-up units', () => {
 
     expect(result.faults).toEqual([]);
     expect(result.states).toBe(1 + 4 * 4);
-    expect(result.restored).toBe(4);
+    expect(result).toMatchObject({ options: 4, neverHeld: [], notRestored: [] });
   });
 
   it('reaches no copies, one and the most', () => {
@@ -290,6 +573,222 @@ describe('the sweep over made-up units', () => {
   });
 });
 
+/** Every unit with item effects, by faction file, with the items (public names). */
+const PINNED: Record<string, string[]> = {
+  'adepta-sororitas': ['mortifiers: Anchorite Sarcophagus'],
+  'adeptus-custodes': [
+    'allarus-custodians: Vexilla',
+    'custodian-guard: Praesidium Shield + Vexilla',
+    'custodian-wardens: Vexilla',
+    'shield-captain: Praesidium Shield',
+  ],
+  aeldari: [
+    'corsair-voidreavers: Mistshield',
+    'corsair-voidscarred: Mistshield',
+    'dire-avengers: Shimmershield',
+    'shining-spears: Shimmershield',
+    'skathach-wraithknight-legends: Scattershield',
+    'storm-guardians: Serpent Shield',
+    'wraithblades: Forceshield',
+    'wraithknight-with-ghostglaive: Scattershield',
+    'wraithknight: Scattershield',
+  ],
+  'agents-of-the-imperium': [
+    'aquila-kill-team: Astartes shield',
+    'deathwatch-kill-team: Astartes shield',
+    'deathwatch-terminator-squad-legends: Storm shield',
+    "grey-knights-terminator-squad: Ancient's Banner",
+    'imperial-navy-breachers: Endurant shield',
+    'proteus-kill-team-legends: Astartes shield + Storm shield',
+    'sanctifiers: Simulacrum Imperialis',
+    'sisters-of-battle-squad: Simulacrum Imperialis',
+    'veteran-bike-squad-legends: Astartes Shield',
+  ],
+  'astra-militarum': [
+    'bullgryn-squad: Brute Shield + Slabshield',
+    'cadian-command-squad: Regimental Standard',
+    'catachan-command-squad: Regimental Standard',
+    'hells-last-legends: Regimental Banner',
+    'krieg-command-squad: Regimental Standard',
+    'militarum-tempestus-command-squad: Regimental Standard',
+    'ogryn-bodyguard: Brute Shield + Slabshield',
+  ],
+  'black-templars': ['impulsor: Shield Dome'],
+  'blood-angels': ['sanguinary-guard: Sanguinary Banner'],
+  'chaos-daemons': [
+    'bloodcrushers: Daemonic Icon',
+    'bloodletters: Daemonic Icon',
+    'daemonettes: Daemonic Icon',
+    'keeper-of-secrets: Shining aegis',
+    'pink-horrors: Daemonic Icon',
+    'plague-drones: Daemonic Icon',
+    'plaguebearers: Daemonic Icon',
+    'pox-riders-legends: Daemonic Icon',
+    'seekers: Daemonic Icon',
+  ],
+  'dark-angels': ['azrael: The Lion Helm', 'deathwing-strikemaster-legends: Storm Shield'],
+  'death-guard': ['plague-drones: Daemonic Icon', 'plaguebearers: Daemonic Icon'],
+  deathwatch: [
+    'deathwatch-terminator-squad: Storm Shield',
+    'deathwatch-veterans: Astartes shield',
+    'decimus-kill-team: Astartes shield',
+  ],
+  drukhari: [
+    'corsair-voidreavers: Mistshield',
+    'corsair-voidscarred: Mistshield',
+    'hand-of-the-archon: Kabalite icon',
+    'kabalite-warriors: Kabalite Icon',
+  ],
+  'emperor-s-children': [
+    'daemonettes: Daemonic Icon',
+    'keeper-of-secrets: Shining aegis',
+    'seekers: Daemonic Icon',
+  ],
+  'genestealer-cults': [
+    'cadian-command-squad: Regimental Standard',
+    'catachan-command-squad: Regimental Standard',
+    'hells-last-legends: Regimental Banner',
+    'krieg-command-squad: Regimental Standard',
+  ],
+  'grey-knights': [
+    "brotherhood-terminator-squad: Ancient's Banner",
+    "paladin-squad: Ancient's Banner",
+  ],
+  'leagues-of-votann': [
+    'einhyr-champion: Weavefield crest',
+    'einhyr-hearthguard: Weavefield crest',
+    'hearthkyn-warriors: Weavefield crest',
+    'k-hl: Rampart crest',
+    'thar-the-destined: Rampart crest',
+  ],
+  necrons: ['lychguard: Dispersion Shield', 'tomb-blades: Shieldvanes'],
+  orks: [
+    'battlewagon: ’Ard Case',
+    'big-mek-in-mega-armour: Kustom Force Field',
+    'big-mek-on-warbike-legends: Kustom Force Field',
+    'wazbom-blastajet: Blastajet Force Field',
+  ],
+  'space-marines': [
+    'ancient-in-terminator-armor: Terminator Storm Shield',
+    'assault-squad-legends: Astartes Shield',
+    'assault-squad-with-jump-packs-legends: Astartes Shield',
+    'captain-on-bike-legends: Relic Shield',
+    'captain-with-jump-pack: Relic Shield',
+    'captain: Relic Shield',
+    'chaplain-in-terminator-armour: Relic Shield',
+    'command-squad-legends: Astartes Shield',
+    'company-veterans-on-bikes-legends: Storm Shield',
+    'impulsor: Shield Dome',
+    'lieutenant: Storm Shield',
+    'terminator-assault-squad: Storm Shield',
+    'vanguard-veteran-squad-legends: Storm Shield',
+    'vanguard-veteran-squad-with-jump-packs: Storm Shield',
+  ],
+  'space-wolves': [
+    'thunderwolf-cavalry: Storm Shield',
+    'venerable-dreadnought: Blizzard shield',
+    'wolf-guard-battle-leader-in-terminator-armour-legends: Relic shield',
+    'wolf-guard-battle-leader-on-thunderwolf-legends: Storm Shield',
+    'wolf-guard-battle-leader: Storm Shield',
+    'wolf-guard-headtakers-2: Storm Shield',
+    'wolf-guard-headtakers: Storm Shield',
+    'wolf-guard-legends: Storm Shield',
+    'wolf-guard-pack-leader-in-terminator-armour-legends: Storm Shield',
+    'wolf-guard-pack-leader-legends: Storm Shield',
+    'wolf-guard-pack-leader-with-jump-pack-legends: Storm Shield',
+    'wolf-guard-terminators: Storm Shield',
+    'wolf-lord-on-thunderwolf-legends: Relic shield',
+    'wulfen-dreadnought: Blizzard shield',
+  ],
+  't-au-empire': [
+    'breacher-team: Shield Drone',
+    'broadside-battlesuits: Shield Drone',
+    'cadre-fireblade: Shield Drone',
+    'commander-in-coldstar-battlesuit: Shield Drone + Shield Generator',
+    'commander-in-crisis-battlesuit-legends: Shield Drone + Shield Generator',
+    'commander-in-enforcer-battlesuit: Shield Drone + Shield Generator',
+    'crisis-battlesuits-legends: Shield Drone + Shield Generator',
+    'crisis-fireknife-battlesuits: Shield Drone',
+    'crisis-starscythe-battlesuits: Shield Drone',
+    'crisis-sunforge-battlesuits: Shield Drone',
+    'ethereal: Hover Drone + Shield Drone',
+    'pathfinder-team: Shield Drone',
+    'strike-team: Shield Drone',
+    'tidewall-shieldline: Tidewall Defence Platform',
+    'xv9-hazard-battlesuits-legends: Shield Drone + Shield Generator',
+  ],
+  'thousand-sons': ['pink-horrors: Daemonic Icon', 'tzaangors: Herd banner'],
+  ultramarines: ['wardens-of-ultramar: Refractor Field + Storm Shield'],
+  'world-eaters': ['bloodcrushers: Daemonic Icon', 'bloodletters: Daemonic Icon'],
+};
+
+/** The groups that hold an item no option or name alone would show, or that a statline counts. */
+const PINNED_HOLDERS: [string, string, string, string[]][] = [
+  [
+    'agents-of-the-imperium',
+    'imperial-navy-breachers',
+    'Endurant shield',
+    ['navis-armsman-w-heavy-shotgun'],
+  ],
+  ['ultramarines', 'wardens-of-ultramar', 'Storm Shield', ['veteran-sergeant-metaurus']],
+  ['ultramarines', 'wardens-of-ultramar', 'Refractor Field', ['gaius-silva']],
+  ['aeldari', 'storm-guardians', 'Serpent Shield', ['serpents-scale-platform']],
+  ['dark-angels', 'azrael', 'The Lion Helm', ['azrael']],
+  [
+    'space-marines',
+    'command-squad-legends',
+    'Astartes Shield',
+    ['company-champion', 'company-veterans'],
+  ],
+  ['astra-militarum', 'hells-last-legends', 'Regimental Banner', ['lesks-hero-4']],
+  ['genestealer-cults', 'hells-last-legends', 'Regimental Banner', ['lesks-hero-4']],
+  ['space-marines', 'terminator-assault-squad', 'Storm Shield', ['assault-terminator-sergeant']],
+  ['space-wolves', 'wolf-guard-terminators', 'Storm Shield', ['wolf-guard-terminator-pack-leader']],
+  [
+    'adeptus-custodes',
+    'custodian-guard',
+    'Praesidium Shield',
+    ['custodian-guard-sentinel-blade-praesidium-shield'],
+  ],
+];
+
+const realUnit = (file: string, id: string): Unit => findRealUnit(loadRealFactionSync(file), id);
+
+const entryOf = (unit: Unit, groupId: string, name: string): ItemEffect => {
+  const list = groupId === '' ? unit.itemEffects : unit.modelGroups?.[groupId].itemEffects;
+  const found = list?.find((e) => e.name === name);
+  if (found === undefined) throw new Error(`no ${name} on ${groupId}`);
+  return found;
+};
+
+/** One click per step on an option of a model group, as the screen does it. */
+const click = (
+  unit: Unit,
+  groupId: string,
+  optionId: string,
+  action: 'add' | 'remove',
+  steps = 1
+): Unit => {
+  const option = unit.modelGroups?.[groupId].availableOptions.find((o) => o.id === optionId);
+  if (option === undefined) throw new Error(`no option ${optionId}`);
+  const next = clickTo(unit, modelTarget(groupId, option), action, steps);
+  if (next === unit) throw new Error(`${optionId} did not move`);
+  return next;
+};
+
+/** The first option the entry names, on the group that has it. */
+const firstOption = (unit: Unit, groupId: string, name: string): string =>
+  entryOf(unit, groupId, name).optionIds?.[0] as string;
+
+const drawnStats = (unit: Unit, groupId: string): UnitStats =>
+  drawItemEffects(unit).unit.modelGroups?.[groupId].stats as UnitStats;
+const printed = (unit: Unit, groupId: string): UnitStats =>
+  unit.modelGroups?.[groupId].stats as UnitStats;
+const noteCount = (unit: Unit, groupId: string): number[] =>
+  (drawItemEffects(unit).notes[unit.modelGroups?.[groupId].typeId ?? groupId] ?? []).map(
+    (note) => note.held
+  );
+
 describe.skipIf(!HAS_REAL_DATA)('item effects over the public data', () => {
   const units = (): Unit[] =>
     fs
@@ -308,11 +807,231 @@ describe.skipIf(!HAS_REAL_DATA)('item effects over the public data', () => {
     expect(wrong).toEqual([]);
   }, 120_000);
 
+  it('has exactly the pinned units and items', () => {
+    const found: Record<string, string[]> = {};
+    fs.readdirSync(REAL_DATA_DIR).forEach((file) => {
+      const slug = file.replace(/\.json$/, '');
+      loadRealFactionSync(slug)
+        .filter(hasItemEffects)
+        .forEach((unit) => {
+          const names = Array.from(new Set(effectsOf(unit).map((e) => e.name))).sort();
+          (found[slug] ??= []).push(`${unit.id}: ${names.join(' + ')}`);
+        });
+    });
+    Object.values(found).forEach((list) => list.sort());
+
+    expect(found).toEqual(PINNED);
+  });
+
+  it('has the pinned holder groups', () => {
+    PINNED_HOLDERS.forEach(([file, id, name, groups]) => {
+      const holders = Object.entries(realUnit(file, id).modelGroups ?? {})
+        .filter(([, group]) => group.itemEffects?.some((e) => e.name === name))
+        .map(([groupId]) => groupId);
+
+      expect([id, name, holders]).toEqual([id, name, groups]);
+    });
+  });
+
   it('holds for every unit with them, through its clicks', () => {
+    let options = 0;
+    const neverHeld: string[] = [];
+    const notRestored: string[] = [];
     const wrong = units()
       .filter(hasItemEffects)
-      .flatMap((unit) => sweep(unit).faults.map((f) => `${unit.faction}: ${unit.id}: ${f}`));
+      .flatMap((unit) => {
+        const result = sweep(unit);
+        options += result.options;
+        neverHeld.push(...result.neverHeld.map((key) => `${unit.id}: ${key}`));
+        notRestored.push(...result.notRestored.map((key) => `${unit.id}: ${key}`));
+        return result.faults.map((f) => `${unit.faction}: ${unit.id}: ${f}`);
+      });
 
     expect(wrong).toEqual([]);
+    expect(options).toBeGreaterThan(0);
+    expect({ neverHeld, notRestored }).toEqual({ neverHeld: [], notRestored: [] });
   }, 120_000);
+});
+
+/** Squads named by the two designs: numbers are compared with the datasheet's and the entry's. */
+describe.skipIf(!HAS_REAL_DATA)('the pinned squads', () => {
+  it("Bullgryns have the shield's Wounds by default, until one gives it up", () => {
+    const squad = createArmyUnit(realUnit('astra-militarum', 'bullgryn-squad'));
+    const shield = entryOf(squad, 'bullgryn', 'Slabshield');
+
+    for (const id of ['bullgryn', 'bullgryn-bone-ead']) {
+      expect(drawnStats(squad, id).wounds).toBe(shield.set?.wounds);
+      expect(drawnStats(squad, id).wounds).toBeGreaterThan(printed(squad, id).wounds as number);
+    }
+    const fewer = click(squad, 'bullgryn', shield.optionIds?.[0] as string, 'remove');
+    expect(drawnStats(fewer, 'bullgryn').wounds).toBe(printed(fewer, 'bullgryn').wounds);
+    expect(noteCount(fewer, 'bullgryn')).toContain((fewer.composition?.bullgryn as number) - 1);
+  });
+
+  it("a Wolf Guard Battle Leader starts with the shield's Wounds, marked", () => {
+    const leader = createArmyUnit(realUnit('space-wolves', 'wolf-guard-battle-leader'));
+    const id = 'wolf-guard-battle-leader';
+    const drawing = drawItemEffects(leader);
+
+    expect(drawnStats(leader, id).wounds).toBe(entryOf(leader, id, 'Storm Shield').set?.wounds);
+    expect(Object.values(drawing.changed)).toEqual([['wounds']]);
+    expect(Object.values(drawing.changedBy)).toEqual([['Storm Shield']]);
+  });
+
+  it('Assault Terminators: the fixed shield type stays, the sergeant is raised', () => {
+    const datasheet = realUnit('space-marines', 'terminator-assault-squad');
+    const fixed = 'assault-terminator-w-thunder-hammer-storm-shield';
+    const made = createArmyUnit(datasheet);
+    const squad = { ...made, composition: { ...made.composition, [fixed]: 2 } };
+    const sergeant = 'assault-terminator-sergeant';
+    const wounds = entryOf(squad, sergeant, 'Storm Shield').set?.wounds;
+
+    expect(drawnStats(squad, fixed)).toEqual(printed(squad, fixed));
+    expect(printed(squad, fixed).wounds).toBe(wounds);
+    expect(drawnStats(squad, sergeant).wounds).toBe(wounds);
+    expect(printed(squad, sergeant).wounds).toBeLessThan(wounds as number);
+  });
+
+  it('Custodian Guard with and without a vexilla', () => {
+    const spear = 'custodian-guard-guardian-spear';
+    const shield = 'custodian-guard-sentinel-blade-praesidium-shield';
+    const vexilla = 'custodian-guard-vexilla-praesidium-shield-misericordia';
+    const made = createArmyUnit(realUnit('adeptus-custodes', 'custodian-guard'));
+    const squad = (flags: number): Unit => ({
+      ...made,
+      composition: { [spear]: 2, [shield]: 2, [vexilla]: flags },
+    });
+    const banner = entryOf(made, vexilla, 'Vexilla').add?.objectiveControl as number;
+    const plate = entryOf(made, shield, 'Praesidium Shield').add?.wounds as number;
+
+    for (const flags of [0, 1]) {
+      const unit = squad(flags);
+      for (const id of [spear, shield]) {
+        expect(drawnStats(unit, id).objectiveControl).toBe(
+          (printed(unit, id).objectiveControl as number) + flags * banner
+        );
+      }
+      expect(drawnStats(unit, shield).wounds).toBe(
+        (printed(unit, shield).wounds as number) + plate
+      );
+      expect(drawnStats(unit, spear).wounds).toBe(printed(unit, spear).wounds);
+      expect(drawnStats(unit, vexilla)).toEqual(printed(unit, vexilla));
+    }
+  });
+
+  it('a command squad with its standard, and after giving it up', () => {
+    const squad = createArmyUnit(realUnit('astra-militarum', 'cadian-command-squad'));
+    const bearer = 'cadian-veteran-guardsman-w-regimental-standard';
+    const banner = entryOf(squad, bearer, 'Regimental Standard');
+    const groups = Object.keys(squad.modelGroups ?? {});
+    const without = click(squad, bearer, banner.optionIds?.[0] as string, 'remove');
+
+    for (const id of groups) {
+      expect(drawnStats(squad, id).objectiveControl).toBe(
+        (printed(squad, id).objectiveControl as number) + (banner.add?.objectiveControl as number)
+      );
+      expect(drawnStats(without, id).objectiveControl).toBe(printed(without, id).objectiveControl);
+    }
+  });
+
+  it('Daemonettes with and without the icon', () => {
+    const squad = createArmyUnit(realUnit('chaos-daemons', 'daemonettes'));
+    const icon = entryOf(squad, '', 'Daemonic Icon');
+    const carried = applyUnitGearChange(squad, icon.optionIds?.[0] as string, 'add');
+    const groups = Object.keys(squad.modelGroups ?? {});
+
+    expect(carried).not.toBe(squad);
+    for (const id of groups) {
+      expect(drawnStats(squad, id).leadership).toBe(printed(squad, id).leadership);
+      expect(drawnStats(carried, id).leadership).toBe(icon.set?.leadership);
+      expect(drawnStats(carried, id).leadership).not.toBe(printed(carried, id).leadership);
+    }
+  });
+
+  it('Lychguard: no shields, some, all', () => {
+    const datasheet = createArmyUnit(realUnit('necrons', 'lychguard'));
+    const shield = firstOption(datasheet, 'lychguard', 'Dispersion Shield');
+    const roll = entryOf(datasheet, 'lychguard', 'Dispersion Shield').set?.invulnerableSave;
+    const some = click(datasheet, 'lychguard', shield, 'add');
+    const all = click(some, 'lychguard', shield, 'add', 40);
+
+    expect(drawItemEffects(datasheet).unit).toBe(datasheet);
+    expect(noteCount(datasheet, 'lychguard')).toEqual([]);
+    expect(drawnStats(some, 'lychguard').invulnerableSave).toBeUndefined();
+    expect(noteCount(some, 'lychguard')).toHaveLength(1);
+    expect(drawnStats(all, 'lychguard').invulnerableSave).toBe(roll);
+    expect(noteCount(all, 'lychguard')).toEqual([]);
+  });
+
+  it.each<[string, string, string, string]>([
+    ['aeldari', 'dire-avengers', 'dire-avenger-exarch', 'Shimmershield'],
+    ['space-marines', 'lieutenant', 'lieutenant', 'Storm Shield'],
+    ['agents-of-the-imperium', 'proteus-kill-team-legends', 'kill-team-veteran', 'Astartes shield'],
+  ])('%s %s: the save shows once every %s takes %s', (file, id, groupId, name) => {
+    const squad = createArmyUnit(realUnit(file, id));
+    const roll = entryOf(squad, groupId, name).set?.invulnerableSave as string;
+    const taken = click(squad, groupId, firstOption(squad, groupId, name), 'add', 40);
+
+    expect(drawnStats(squad, groupId)).toEqual(printed(squad, groupId));
+    expect(drawnStats(taken, groupId).invulnerableSave).toBe(roll);
+    expect(noteCount(taken, groupId)).toEqual([]);
+    const own = printed(taken, groupId).invulnerableSave;
+    if (own !== undefined) expect(parseInt(roll, 10)).toBeLessThan(parseInt(String(own), 10));
+  });
+
+  it('a Command Squad [Legends] champion has the save from the start, veterans once taken', () => {
+    const made = createArmyUnit(realUnit('space-marines', 'command-squad-legends'));
+    const squad = { ...made, composition: { ...made.composition, 'company-veterans': 2 } };
+    const roll = entryOf(squad, 'company-champion', 'Astartes Shield').set?.invulnerableSave;
+    const option = firstOption(squad, 'company-veterans', 'Astartes Shield');
+    const one = click(squad, 'company-veterans', option, 'add');
+
+    expect(drawnStats(squad, 'company-champion').invulnerableSave).toBe(roll);
+    expect(noteCount(squad, 'company-veterans')).toEqual([]);
+    expect(drawnStats(one, 'company-veterans').invulnerableSave).toBeUndefined();
+    expect(noteCount(one, 'company-veterans')).toEqual([1]);
+  });
+
+  it('a Big Mek on Warbike keeps the statline, with a note while leading', () => {
+    const id = 'big-mek-on-warbike-legends';
+    const mek = createArmyUnit(realUnit('orks', id));
+    const taken = click(mek, id, firstOption(mek, id, 'Kustom Force Field'), 'add');
+
+    expect(noteCount(mek, id)).toEqual([]);
+    expect(drawnStats(taken, id)).toEqual(printed(taken, id));
+    expect(Object.values(drawItemEffects(taken).notes).flat()).toMatchObject([
+      { name: 'Kustom Force Field', against: 'ranged', when: 'leading' },
+    ]);
+  });
+
+  it('Einhyr Hearthguard: the crest gives the whole unit its save', () => {
+    const squad = createArmyUnit(realUnit('leagues-of-votann', 'einhyr-hearthguard'));
+    const crest = entryOf(squad, 'hesyr', 'Weavefield crest');
+    const groups = Object.keys(squad.modelGroups ?? {});
+
+    expect(crest.wholeUnit).toBe(true);
+    for (const id of groups) {
+      expect(drawnStats(squad, id).invulnerableSave).toBe(crest.set?.invulnerableSave);
+    }
+  });
+
+  it("a Wraithknight has the shield's save until it gives the shield up", () => {
+    const knight = createArmyUnit(realUnit('aeldari', 'wraithknight'));
+    const shield = firstOption(knight, 'wraithknight', 'Scattershield');
+    const others = knight.modelGroups?.wraithknight.availableOptions.filter(
+      (o) => o.id !== shield && o.groupId === 'left-arm'
+    );
+    const without = applyTypeWargearChange(
+      knight,
+      knight.modelGroups?.wraithknight.typeId as string,
+      others?.[0].id as string,
+      'select'
+    );
+
+    expect(drawnStats(knight, 'wraithknight').invulnerableSave).toBe(
+      entryOf(knight, 'wraithknight', 'Scattershield').set?.invulnerableSave
+    );
+    expect(without).not.toBe(knight);
+    expect(drawItemEffects(without).unit).toBe(without);
+  });
 });
