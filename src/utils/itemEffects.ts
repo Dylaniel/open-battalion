@@ -14,6 +14,9 @@
  *   note under the statline and the number stays. A condition (`when`, `against`) never changes a
  *   number.
  * - A whole-unit item changes every statline, extra ones included, while any holder is there.
+ * - A type with no models shows what its first model would have: the bearer items it always
+ *   carries or starts with. It gives nothing to another statline, and a view with no statline
+ *   leaves it out (`heldOnly`).
  * - `set` comes before `add`. Of invulnerable saves the best counts, and it replaces the
  *   statline's only when it is better than every roll there.
  */
@@ -21,11 +24,11 @@ import type { ModelGroup, Unit, UnitStats, WargearOption } from '../types/army';
 import type { ItemDrawing, ItemEffect, ItemNote, ItemNoteValue } from '../types/itemEffect';
 import { formatCharacteristic, type CharacteristicKind } from './characteristics';
 import { againstPhrase, saveRuleName } from './invulnerableSave';
-import { getModelTypes, type ModelType } from './modelTypes';
+import { getBaseMember, getModelTypes, type ModelType } from './modelTypes';
 import { effectiveUnitWargear } from './unitGear';
 import { getStartingComposition, normalizeModelGroupComposition } from './unitUtils';
 import { effectiveGroupBounds, effectiveOptionLimits, type LimitContext } from './wargearLimits';
-import { countAt, effectiveWargear, startingWargear } from './wargearSelection';
+import { countAt, effectiveWargear, shiftStartPicks, startingWargear } from './wargearSelection';
 
 type Stat = keyof UnitStats;
 
@@ -249,6 +252,25 @@ const bearerItems = (state: UnitState, type: ModelType): Held[] => {
   });
 };
 
+/**
+ * The state with the first model of an empty type added: the base member, with its defaults and
+ * starting picks, whatever picks are still stored for it.
+ */
+const withFirstModel = (state: UnitState, type: ModelType): UnitState => {
+  const member = getBaseMember(state.unit, type);
+  const composition = { ...state.composition, [member.id]: 1 };
+  const start = shiftStartPicks(member, 1, undefined, 1)?.[member.id] ?? {};
+  const picks = { ...state.unit.wargear, [member.id]: start };
+  const wargear = effectiveWargear(state.unit, composition, picks);
+  return { ...state, composition, ctx: { composition, wargear } };
+};
+
+/** `bearerItems` of a type; of an empty one, those of its first model, which nobody holds yet. */
+const statlineItems = (state: UnitState, type: ModelType, heldOnly: boolean): Held[] =>
+  heldOnly || type.members.some((member) => (state.composition[member.id] ?? 0) > 0)
+    ? bearerItems(state, type)
+    : bearerItems(withFirstModel(state, type), type).map((h) => ({ ...h, held: 0 }));
+
 /** The whole-unit items someone holds, each once, with the copies held. */
 const wholeUnitItems = (state: UnitState): Held[] => {
   const found = new Map<string, Held>();
@@ -421,9 +443,13 @@ export const hasItemEffects = (unit: Pick<Unit, 'modelGroups' | 'itemEffects'>):
 
 /**
  * The unit's statlines as its held items make them, with the notes and marks to show. A unit with
- * no item effects, a stand-in and one without model groups come back as they are.
+ * no item effects, a stand-in and one without model groups come back as they are. `heldOnly`
+ * leaves a type with no models as its datasheet has it.
  */
-export const drawItemEffects = (unit: Unit): ItemDrawing => {
+export const drawItemEffects = (
+  unit: Unit,
+  { heldOnly = false }: { heldOnly?: boolean } = {}
+): ItemDrawing => {
   const drawing: ItemDrawing = { unit, notes: {}, changed: {}, changedBy: {} };
   const { modelGroups } = unit;
   if (modelGroups === undefined || unit.missingDatasheet === true || !hasItemEffects(unit)) {
@@ -453,7 +479,7 @@ export const drawItemEffects = (unit: Unit): ItemDrawing => {
       )
     );
     const drawn = drawStatline(type.members[0].stats, [
-      ...bearerItems(state, type),
+      ...statlineItems(state, type, heldOnly),
       ...whole.filter((h) => !counted.has(h.effect.name)),
     ]);
     keep(type.id, drawn);

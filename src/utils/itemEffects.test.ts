@@ -462,6 +462,106 @@ describe('invulnerable saves', () => {
   });
 });
 
+describe('a model type with no models', () => {
+  const boss = itemGroup('boss', [1, 1]);
+  const guard = (
+    effects: ItemEffect[],
+    slots: TestSlot[] = [],
+    extra: Partial<ModelGroup> = {}
+  ): ModelGroup => itemGroup('guard', [0, 5], slots, { itemEffects: effects, ...extra });
+  const fixedPlate: ItemEffect = { name: 'Plate', set: { wounds: 9 } };
+  const drawn = (group: ModelGroup, wargear: Unit['wargear'] = {}): ItemDrawing =>
+    drawItemEffects(held([boss, group], [1, 0], wargear));
+
+  it('shows the item its models always carry, and leaves the other types alone', () => {
+    const drawing = drawn(guard([fixedPlate]));
+
+    expect(statsOf(drawing, 'guard')?.wounds).toBe(9);
+    expect(statsOf(drawing, 'boss')?.wounds).toBe(4);
+    expect(drawing.changed).toEqual({ guard: ['wounds'] });
+    expect(drawing.changedBy).toEqual({ guard: ['Plate'] });
+    expect(drawing.notes).toEqual({});
+  });
+
+  it('adds an amount once, as the first model would have it', () => {
+    const drawing = drawn(guard([{ name: 'Drone', add: { wounds: 1 } }]));
+
+    expect(statsOf(drawing, 'guard')?.wounds).toBe(5);
+  });
+
+  it('shows the item a new model has by default or is given at the start', () => {
+    const options = ['shield', 'axe'];
+    const byDefault = guard([plate], [{ id: 'arm', options, fallback: 'shield' }]);
+    const atStart = guard([plate], [{ id: 'arm', options, start: ['shield'] }]);
+    const onlyChosen = guard([plate], [{ id: 'arm', options, fallback: 'axe' }]);
+
+    expect(statsOf(drawn(byDefault), 'guard')?.wounds).toBe(9);
+    expect(statsOf(drawn(atStart), 'guard')?.wounds).toBe(9);
+    // A pick left stored for a group with no models is nobody's.
+    expect(statsOf(drawn(onlyChosen, { guard: { shield: 1 } }), 'guard')?.wounds).toBe(4);
+  });
+
+  it('is judged by the member a first model would be', () => {
+    const bare = itemGroup('bare', [0, 5], [], { typeId: 'guard' });
+    const carrier = itemGroup('carrier', [0, 1], [], {
+      typeId: 'guard',
+      itemEffects: [fixedPlate],
+    });
+    const none = drawItemEffects(held([boss, bare, carrier], [1, 0, 0]));
+    expect(statsOf(none, 'carrier')?.wounds).toBe(4);
+    expect(none.notes).toEqual({});
+
+    const plain = { ...bare, maxQuantity: 1, itemEffects: [fixedPlate] };
+    const most = { ...carrier, maxQuantity: 5, itemEffects: undefined };
+    const first = drawItemEffects(held([boss, most, plain], [1, 0, 0]));
+    expect(statsOf(first, 'carrier')?.wounds).toBe(4);
+  });
+
+  it('gives no whole-unit item to anyone when its only bearers are in that type', () => {
+    const banner: ItemEffect = { name: 'Banner', add: { objectiveControl: 1 }, wholeUnit: true };
+    const unit = held([boss, guard([banner])], [1, 0]);
+
+    expect(drawItemEffects(unit)).toEqual({ unit, notes: {}, changed: {}, changedBy: {} });
+  });
+
+  it('shows nothing of its own where only what models hold is asked for', () => {
+    const unit = held([boss, guard([fixedPlate])], [1, 0]);
+
+    expect(drawItemEffects(unit, { heldOnly: true })).toEqual({
+      unit,
+      notes: {},
+      changed: {},
+      changedBy: {},
+    });
+  });
+
+  it('tells a conditional save with no count', () => {
+    const cloak: ItemEffect = {
+      name: 'Cloak',
+      set: { invulnerableSave: '4+' },
+      against: 'ranged',
+    };
+
+    expect(lines(drawn(guard([cloak])), 'guard')).toEqual([
+      'INV 4+: Cloak (against ranged attacks only)',
+    ]);
+  });
+
+  it('reads the same in the picker row of a new unit', () => {
+    const slots = [{ id: 'arm', options: ['shield'], fallback: 'shield' }];
+    const sheet = itemUnit([boss, guard([plate], slots)], {
+      pointTiers: [{ composition: { boss: 1, guard: 0 }, points: 10 }],
+    });
+    const added = createArmyUnit(sheet);
+    const preview = drawPickerItemEffects(sheet);
+
+    expect(added.composition?.guard).toBe(0);
+    expect(statsOf(preview, 'guard')?.wounds).toBe(9);
+    expect(statsOf(preview, 'guard')).toEqual(statsOf(drawItemEffects(added), 'guard'));
+    expect(preview.changed).toEqual(drawItemEffects(added).changed);
+  });
+});
+
 describe('what is drawn from', () => {
   const unit = held(
     [troops([plate, ward])],

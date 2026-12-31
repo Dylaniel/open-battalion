@@ -74,7 +74,7 @@ const unitRules = (stored: Unit, keys: readonly string[], army: Army): BattleMod
   const unit = resolveUnit(stored);
   // Battle Mode draws no statline: a 10th unit's save is listed here, in place of its datasheet
   // line, and so is a save only some of its models' items give.
-  const items = drawItemEffects(unit);
+  const items = drawItemEffects(unit, { heldOnly: true });
   const saves: BattleModeRule[] = (
     army.edition === '10th'
       ? [...invulnerableSaveRuleNames(items.unit), ...itemSaveRuleNames(items)]

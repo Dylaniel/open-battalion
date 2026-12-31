@@ -36,7 +36,7 @@ export interface ItemNote {
   name: string;
   /** In statline order. */
   values: ItemNoteValue[];
-  /** Copies of the item held. */
+  /** Copies of the item held; 0 on a statline with no models. */
   held: number;
   /** Every model of the statline holds it, so no count is shown. */
   all?: true;

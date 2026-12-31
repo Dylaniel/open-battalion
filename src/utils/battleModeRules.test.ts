@@ -318,6 +318,23 @@ describe('saves that items give', () => {
     expect(cards(guard(2))).toEqual(['Invulnerable Save 5+ (Ward ×2)']);
   });
 
+  it('gives no card for a save only a type with no models would have', () => {
+    const squad = itemUnit([
+      itemGroup('troop', [3, 3]),
+      itemGroup('guard', [0, 2], [], {
+        itemEffects: [{ name: 'Ward', set: { invulnerableSave: '5+' } }],
+      }),
+      itemGroup('spare', [0, 2], [], {
+        itemEffects: [{ name: 'Cloak', set: { invulnerableSave: '4+' }, against: 'ranged' }],
+      }),
+    ]);
+
+    expect(cards({ ...squad, composition: { troop: 3, guard: 0, spare: 0 } })).toEqual([]);
+    expect(cards({ ...squad, composition: { troop: 3, guard: 1, spare: 0 } })).toEqual([
+      'Invulnerable Save 5+ (Guard)',
+    ]);
+  });
+
   it('gives no card for an item nobody holds, or for an 11th edition army', () => {
     expect(cards(guard(0))).toEqual([]);
     expect(cards(guard(3), { edition: '11th' })).toEqual([]);

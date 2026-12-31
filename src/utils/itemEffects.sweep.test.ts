@@ -7,7 +7,7 @@ import { abilityParts } from './abilityDisplay';
 import { formatCharacteristic, type CharacteristicKind } from './characteristics';
 import { drawItemEffects, hasItemEffects } from './itemEffects';
 import { itemKeyOf } from './itemPrice';
-import { getModelTypes, type ModelType } from './modelTypes';
+import { getBaseMember, getModelTypes, type ModelType } from './modelTypes';
 import { findRealUnit, HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 import { itemGroup, itemStats, itemUnit } from './testItemUnit';
 import { effectiveUnitWargear } from './unitGear';
@@ -24,7 +24,8 @@ import { countAt, effectiveWargear } from './wargearSelection';
  * an item clicked to none, one and the most allowed, as the unit screen clicks it. Each drawing is
  * compared with statlines, notes and marks worked out here, on their own: who certainly holds an
  * item is counted by pigeonhole, so a number that changes when it may not, or by more than its
- * items allow, fails, and so does a note or a mark that is wrong, missing or extra.
+ * items allow, fails, and so does a note or a mark that is wrong, missing or extra. A type with no
+ * models is judged by the defaults and starting picks of the member a first model would be.
  * The made-up units run the same sweep, so it is checked whether or not the data has any.
  *
  * The units and items the data has are pinned (`PINNED`), so that a lost holder or unit fails.
@@ -166,9 +167,41 @@ interface Applied {
   each: boolean;
 }
 
+/** Copies of an option a new model has: defaults not swapped out, and starting picks. */
+const newCopies = (group: ModelGroup, option: WargearOption): number => {
+  const choice = choiceOf(group, option.groupId);
+  if (choice === undefined) return 0;
+  const parent = group.availableOptions.find((o) => o.id === choice.parentOptionId);
+  const carriers =
+    choice.parentOptionId === undefined ? 1 : parent === undefined ? 0 : newCopies(group, parent);
+  const starts = choice.startOptionIds ?? [];
+  const swapped = starts.filter((id) => !choice.defaultOptionIds.includes(id)).length;
+  const defaults = choice.defaultOptionIds.filter((id) => id === option.id).length;
+  return (
+    (Math.max(0, defaults - swapped) + starts.filter((id) => id === option.id).length) * carriers
+  );
+};
+
+/** The bearer items an empty type shows: those of the model "+" would add, held by nobody. */
+const firstModelItems = (unit: Unit, type: ModelType): Applied[] => {
+  const member = getBaseMember(unit, type);
+  return (member.itemEffects ?? []).flatMap((effect) => {
+    if (effect.wholeUnit === true) return [];
+    const copies =
+      effect.optionIds === undefined
+        ? 1
+        : member.availableOptions
+            .filter((option) => effect.optionIds?.includes(option.id))
+            .reduce((sum, option) => sum + newCopies(member, option), 0);
+    const times = effect.add === undefined ? 1 : copies;
+    return copies > 0 ? [{ effect, held: 0, all: true, times, each: false }] : [];
+  });
+};
+
 /** The items someone of the type holds that only their holders get. */
 const bearerItems = (unit: Unit, state: State, type: ModelType): Applied[] => {
   const members = type.members.filter((member) => state.composition[member.id] > 0);
+  if (members.length === 0) return firstModelItems(unit, type);
   const own = members.flatMap((member) =>
     (member.itemEffects ?? []).filter((e) => e.wholeUnit !== true)
   );
@@ -397,16 +430,16 @@ const faults = (unit: Unit): string[] => {
         .flatMap((m) => (m.itemEffects ?? []).filter((e) => e.inStatline))
         .map((e) => e.name)
     );
-    const items = bearerItems(unit, state, type).concat(
-      whole.filter((item) => !counted.has(item.effect.name))
-    );
+    const bearer = bearerItems(unit, state, type);
+    const items = bearer.concat(whole.filter((item) => !counted.has(item.effect.name)));
+    const empty = type.members.every((member) => state.composition[member.id] === 0);
     type.members.forEach((member) =>
       judge(
         type.id,
         member.stats,
         drawing.unit.modelGroups?.[member.id].stats as UnitStats,
         items,
-        anyWhole || typeHasHolder(unit, state, type)
+        anyWhole || (empty ? bearer.length > 0 : typeHasHolder(unit, state, type))
       )
     );
   });
@@ -668,6 +701,10 @@ describe('the sweep over made-up units', () => {
       }),
       itemGroup('troop', [3, 3], [bay], {
         itemEffects: [{ name: 'Drone', add: { wounds: 1 }, optionIds: ['drone'] }],
+      }),
+      // A type with no models, whose item its first model would carry.
+      itemGroup('spare', [0, 1], [], {
+        itemEffects: [{ name: 'Drone', add: { wounds: 1 } }],
       }),
     ],
     {
