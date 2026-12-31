@@ -2,37 +2,52 @@
  * What is wrong with a unit's models and wargear, as structured findings (task 8.03). This is
  * the data behind two things: the type-level warnings (`typeWarnings.ts`) and the judge that
  * refuses a type click which would make things worse (`introducesViolation`; design 8.00
- * section 3.5, "no new violation"). The rules are those of `getUnitWarnings` and
- * `getWargearWarnings` (a model count over its effective maximum or below its minimum; a required
- * choice unpicked; a group, option or unit-wide option cap over its effective limit; only
- * ModelGroups with models read for wargear), plus two of its own, which only a stored army can
- * hold: more models in the unit than its largest priced size (`getUnitModelCeiling`), and a
- * required model missing from a type of several loadouts (`isRequiredSplitModel`).
- * `typeFindings.parity.test.ts` checks the findings and the type warnings against
- * the per-group engine's numbers over 50,000 random over-limit states of every real unit. The limit
- * helpers repeat the private ones of `wargearSelection.ts` on purpose: that file is the
- * per-group engine and stays untouched until the screen moves to types (8.04). Shared limits
- * (`sharedOver` / `sharedUnder`, task 21.11) come from `sharedLimits.ts`, which both use.
+ * section 3.5, "no new violation"). A finding is a model count over its effective maximum or
+ * below its minimum; a required choice unpicked; a group, option or unit-wide option cap over
+ * its effective limit (only ModelGroups with models are read for wargear); a shared limit
+ * (`sharedOver` / `sharedUnder`, `sharedLimits.ts`); unit-level gear (`unitGear.ts`); and two
+ * that only a stored army can hold: more models in the unit than its largest priced size
+ * (`getUnitModelCeiling`), and a required model missing from a type of several loadouts
+ * (`isRequiredSplitModel`). The limit arithmetic is `wargearSelection.ts`'s, so what a click
+ * allows and what is found cannot differ.
  */
 
-import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
+import type { ModelGroup, Unit, WargearOption } from '@/types/army';
 import { getBaseMember, getModelTypes, isRequiredSplitModel } from './modelTypes';
 import { findSharedBreaches } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
 import { getUnitModelCeiling, hasSizeRaisedMin } from './unitUtils';
-import {
-  effectiveGroupBounds,
-  effectiveModelBounds,
-  effectiveOptionLimits,
-  ownEntry,
-} from './wargearLimits';
+import { effectiveModelBounds, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 import { collectUnitGearFindings } from './unitGear';
 import type { UnitGearFinding } from './unitGear';
-import { carrierCount, countAt, effectiveWargear, modelsOf } from './wargearSelection';
+import {
+  countAt,
+  effectiveWargear,
+  groupCap,
+  groupRequired,
+  groupTotal as groupPicks,
+  modelsOf,
+  optionCap,
+  optionsOf as optionsOfGroup,
+  optionUnitMax as optionUnitCap,
+  totalModels as totalModelsOf,
+  unitTotal as unitCopies,
+} from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 
-export { countAt, modelsOf };
+export {
+  countAt,
+  groupCap,
+  groupPicks,
+  groupRequired,
+  modelsOf,
+  optionCap,
+  optionsOfGroup,
+  optionUnitCap,
+  totalModelsOf,
+  unitCopies,
+};
 
 export type Finding =
   | { kind: 'totalOver'; count: number; limit: number }
@@ -49,84 +64,7 @@ export type Finding =
 const groupList = (unit: Pick<Unit, 'modelGroups'>): ModelGroup[] =>
   unit.modelGroups === undefined ? [] : Object.values(unit.modelGroups);
 
-export const totalModelsOf = (unit: Pick<Unit, 'modelGroups'>, c: Record<string, number>): number =>
-  groupList(unit).reduce((sum, g) => sum + modelsOf(c, g.id), 0);
-
-export const optionsOfGroup = (
-  modelGroup: ModelGroup,
-  group: WargearChoiceGroup
-): WargearOption[] => modelGroup.availableOptions.filter((option) => option.groupId === group.id);
-
 export const optionLabel = (option: WargearOption): string => option.name ?? option.description;
-
-export const groupPicks = (
-  effective: WargearCounts,
-  modelGroupId: string,
-  options: WargearOption[]
-): number => options.reduce((sum, o) => sum + countAt(effective, modelGroupId, o.id), 0);
-
-/** The most picks the choice group allows now (`null`: no cap): `max` per carrier, or per block with `perModels`. */
-export const groupCap = (
-  unit: Pick<Unit, 'modelGroups'>,
-  modelGroupId: string,
-  group: WargearChoiceGroup,
-  ctx: LimitContext
-): number | null => {
-  const bounds = effectiveGroupBounds(unit, modelGroupId, group.id, ctx);
-  if (bounds === undefined || bounds.max === null) return null;
-  if (typeof group.perModels === 'number' && group.perModels > 0) {
-    return bounds.max * Math.floor(totalModelsOf(unit, ctx.composition) / group.perModels);
-  }
-  return (
-    bounds.max *
-    carrierCount(group, modelsOf(ctx.composition, modelGroupId), ctx.wargear, modelGroupId)
-  );
-};
-
-/** The picks the choice group requires now: its effective `min` per carrier. */
-export const groupRequired = (
-  unit: Pick<Unit, 'modelGroups'>,
-  modelGroupId: string,
-  group: WargearChoiceGroup,
-  ctx: LimitContext
-): number => {
-  const bounds = effectiveGroupBounds(unit, modelGroupId, group.id, ctx);
-  return bounds === undefined
-    ? 0
-    : bounds.min *
-        carrierCount(group, modelsOf(ctx.composition, modelGroupId), ctx.wargear, modelGroupId);
-};
-
-/** The option's own cap now (`null`: none beyond its group's): its effective `max` per carrier. */
-export const optionCap = (
-  unit: Pick<Unit, 'modelGroups'>,
-  modelGroupId: string,
-  option: WargearOption,
-  ctx: LimitContext
-): number | null => {
-  const limits = effectiveOptionLimits(unit, modelGroupId, option.id, ctx);
-  if (limits === undefined || limits.max === null) return null;
-  const modelGroup = ownEntry(unit.modelGroups, modelGroupId);
-  const group = modelGroup?.wargearGroups?.find((g) => g.id === option.groupId);
-  const models = modelsOf(ctx.composition, modelGroupId);
-  const carriers =
-    group === undefined ? models : carrierCount(group, models, ctx.wargear, modelGroupId);
-  return limits.max * carriers;
-};
-
-export const optionUnitCap = (
-  unit: Pick<Unit, 'modelGroups'>,
-  modelGroupId: string,
-  option: WargearOption,
-  ctx: LimitContext
-): number | null => effectiveOptionLimits(unit, modelGroupId, option.id, ctx)?.unitMax ?? null;
-
-/** Copies of an option id over every ModelGroup (the scope of `unitMax`). */
-export const unitCopies = (
-  unit: Pick<Unit, 'modelGroups'>,
-  effective: WargearCounts,
-  optionId: string
-): number => groupList(unit).reduce((sum, g) => sum + countAt(effective, g.id, optionId), 0);
 
 /**
  * Every finding in the state `composition` + `picks` (a normalised composition). Pass `effective`

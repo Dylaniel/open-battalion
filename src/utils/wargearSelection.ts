@@ -66,17 +66,19 @@ export type WargearCounts = Record<string, Record<string, number>>;
 /** What the functions need of a unit: its datasheet's model groups and item prices. */
 export type WargearSheet = Pick<Unit, 'modelGroups' | 'wargearPoints' | 'sharedLimits'>;
 
-const groupEntries = (unit: WargearSheet): [string, ModelGroup][] =>
+const groupEntries = (unit: Pick<Unit, 'modelGroups'>): [string, ModelGroup][] =>
   unit.modelGroups === undefined ? [] : Object.entries(unit.modelGroups);
 
 /** Whole models in a ModelGroup (anything not a finite number at or above 0 counts as 0). */
 export const modelsOf = (composition: Record<string, number>, modelGroupId: string): number =>
   Math.floor(countValue(ownEntry(composition, modelGroupId)));
 
-const totalModels = (unit: WargearSheet, composition: Record<string, number>): number =>
-  groupEntries(unit).reduce((sum, [id]) => sum + modelsOf(composition, id), 0);
+export const totalModels = (
+  unit: Pick<Unit, 'modelGroups'>,
+  composition: Record<string, number>
+): number => groupEntries(unit).reduce((sum, [id]) => sum + modelsOf(composition, id), 0);
 
-const optionsOf = (modelGroup: ModelGroup, group: WargearChoiceGroup): WargearOption[] =>
+export const optionsOf = (modelGroup: ModelGroup, group: WargearChoiceGroup): WargearOption[] =>
   modelGroup.availableOptions.filter((option) => option.groupId === group.id);
 
 /** Choice groups ordered topologically: top-level (`parentOptionId === undefined`) first, then children by depth. */
@@ -420,7 +422,8 @@ export const effectiveWargear = (
 };
 
 // ---------------------------------------------------------------------------
-// Limits, in model counts
+// Limits, in model counts. The one copy of this arithmetic: clicks here and the findings the
+// screen shows (`typeFindings.ts`) read the same helpers.
 // ---------------------------------------------------------------------------
 
 const ctxOf = (composition: Record<string, number>, effective: WargearCounts): LimitContext => ({
@@ -428,15 +431,15 @@ const ctxOf = (composition: Record<string, number>, effective: WargearCounts): L
   wargear: effective,
 });
 
-const groupTotal = (
+export const groupTotal = (
   effective: WargearCounts,
   modelGroupId: string,
   options: WargearOption[]
 ): number => options.reduce((sum, option) => sum + countAt(effective, modelGroupId, option.id), 0);
 
 /** The most picks the group allows now (`null`: no cap): `max` per carrier, or per block with `perModels`. */
-const groupCap = (
-  unit: WargearSheet,
+export const groupCap = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   group: WargearChoiceGroup,
   ctx: LimitContext
@@ -453,8 +456,8 @@ const groupCap = (
 };
 
 /** The picks the group requires now: its effective `min` per carrier. */
-const groupRequired = (
-  unit: WargearSheet,
+export const groupRequired = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   group: WargearChoiceGroup,
   ctx: LimitContext
@@ -467,8 +470,8 @@ const groupRequired = (
 };
 
 /** The option's own cap now (`null`: none beyond its group's): its effective `max` per carrier. */
-const optionCap = (
-  unit: WargearSheet,
+export const optionCap = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   option: WargearOption,
   ctx: LimitContext
@@ -483,16 +486,19 @@ const optionCap = (
   return limits.max * carriers;
 };
 
-const optionUnitMax = (
-  unit: WargearSheet,
+export const optionUnitMax = (
+  unit: Pick<Unit, 'modelGroups'>,
   modelGroupId: string,
   option: WargearOption,
   ctx: LimitContext
 ): number | null => effectiveOptionLimits(unit, modelGroupId, option.id, ctx)?.unitMax ?? null;
 
 /** Copies of an option id over every ModelGroup (the scope of `unitMax`). */
-const unitTotal = (unit: WargearSheet, effective: WargearCounts, optionId: string): number =>
-  groupEntries(unit).reduce((sum, [id]) => sum + countAt(effective, id, optionId), 0);
+export const unitTotal = (
+  unit: Pick<Unit, 'modelGroups'>,
+  effective: WargearCounts,
+  optionId: string
+): number => groupEntries(unit).reduce((sum, [id]) => sum + countAt(effective, id, optionId), 0);
 
 // ---------------------------------------------------------------------------
 // Changes
