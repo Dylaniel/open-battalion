@@ -92,7 +92,7 @@ describe('checkKnownList', () => {
 
 describe('loadKnownList', () => {
   it('reports a missing or unparseable file instead of throwing', () => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-validate-errors-'));
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-validate-errors-'));
     const file = path.join(tempDir, 'list.json');
     expect(loadKnownList(file).problems[0]).toContain(`cannot read ${file}`);
     fs.writeFileSync(file, '{ "errors": [', 'utf8');
@@ -135,7 +135,7 @@ describe('repro-check.mjs with a bad known list', () => {
 
   /** Copies the two scripts into `<temp>/scripts`, writes the list beside them when given, and runs repro-check. */
   const runWithList = (listText) => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-repro-refuse-'));
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-repro-refuse-'));
     const scripts = path.join(tempDir, 'scripts');
     fs.mkdirSync(scripts);
     for (const f of ['repro-check.mjs', 'validate-errors.mjs']) fs.copyFileSync(path.join(scriptsDir, f), path.join(scripts, f));

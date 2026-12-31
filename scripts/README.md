@@ -8,7 +8,7 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 |---|---|
 | `parse-bsdata.ts` | The 10th-edition parser and entry point. Reads `raw-data/` and `src/data/stat-corrections.json`, writes private data to `src/data/factions-v3/` and `src/data/chapterOverlays.json`. |
 | `export-public-data.ts` | Thin CLI (`npm run export:public-data`) writing the prose-free public data from the private library. Pure work is `bsdata/publicExport.ts`. |
-| `dataDirs.mjs` | Resolves `@openforge-data` unconditionally to `src/data/public` for Next and Vitest. |
+| `dataDirs.mjs` | Resolves `@openbattalion-data` unconditionally to `src/data/public` for Next and Vitest. |
 | `publicDataShape.mjs` | Std-lib-only zero-prose validator (`findProse`, `isCanonicalJson`, `UNIT_KEYS`) shared by the public exporter and commit guard. |
 | `bsdata/common.ts` | Side-effect-free parser helpers: XML plumbing, `slug`, `uniqueId`, index types and `resolve`, `walkSubtree`, `RunDiagnostics`, `selectionBounds`. |
 | `bsdata/datasheets.ts` | Which entries are datasheets (`discoverDatasheets`), `DATASHEET_LIBRARIES`, `UPGRADE_DATASHEETS`, `BORROWED_DATASHEETS`, `ALLY_LIBRARIES`, `IN_PLAY_ONLY_DATASHEETS`, `NOT_OFFERED_DATASHEETS`, `unusedAllyRows`, `markAllyGroup`, `roleFor`, `datasheetPointsOf`. Pure. |

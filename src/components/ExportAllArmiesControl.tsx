@@ -26,7 +26,7 @@ const downloadJson = (name: string, json: string): void => {
   }
 };
 
-/** Downloads or copies all armies as one `openforge-armies` JSON file (stays on during readOnly/saveBlocked). */
+/** Downloads or copies all armies as one `openbattalion-armies` JSON file (stays on during readOnly/saveBlocked). */
 export default function ExportAllArmiesControl({ armies }: { armies: Army[] }) {
   const [copied, setCopied] = useState<'idle' | 'ok' | 'err'>('idle');
   const [showFallback, setShowFallback] = useState(false);

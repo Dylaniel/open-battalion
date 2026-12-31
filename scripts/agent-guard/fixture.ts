@@ -13,7 +13,9 @@ import path from 'node:path';
  * root/...   folders with and without links
  */
 export function makeTree(): string {
-  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-guard-')));
+  const root = fs.realpathSync.native(
+    fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-guard-'))
+  );
   const at = (name: string): string => path.join(root, name);
   const dir = (name: string): void => {
     fs.mkdirSync(at(name), { recursive: true });

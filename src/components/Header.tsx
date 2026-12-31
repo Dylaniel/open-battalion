@@ -12,7 +12,7 @@ export default function Header({ editionLabel }: HeaderProps) {
           className="h-2.5 w-2.5 rounded-[3px] bg-of-primary dark:bg-of-primary-dark"
         />
         <h1 className="text-base font-extrabold tracking-tight text-of-ink dark:text-of-ink-dark">
-          OpenForge
+          OpenBattalion
         </h1>
       </div>
       {editionLabel !== null && (

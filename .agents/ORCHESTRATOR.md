@@ -1,4 +1,4 @@
-# OpenForge — Orchestrator Guide
+# OpenBattalion — Orchestrator Guide
 
 > For the **orchestrator**: the main session the owner talks to, in whichever tool runs it. Sub-agents don't need this file. The engineering rules in `AGENTS.md` apply to you too.
 >
@@ -164,7 +164,7 @@ Every sub-agent commit ends with its own `[Model: <name>]`.
 
 For High-tier work and the changes §7 lists, after review approves. Procedure: `orchestrator-qa-loop`.
 
-- **A fresh `openforge-qa` tries to fail the change, not pass it:** edge cases, invalid input, rapid clicks, boundaries. Budget about 40 tool calls, or 20 for a narrow re-verification; QA was the largest sub-agent cost in the 2026-12 usage audit.
+- **A fresh `openbattalion-qa` tries to fail the change, not pass it:** edge cases, invalid input, rapid clicks, boundaries. Budget about 40 tool calls, or 20 for a narrow re-verification; QA was the largest sub-agent cost in the 2026-12 usage audit.
 - **Two-strike rule:** at most **two** fix-and-reverify loops per owner prompt. Each has a fresh fixer (never you) and a fresh tester, who gets exactly four artifacts: the failure list, the fixes changelog, the diff and a scope note. Never a transcript or an earlier tester's reasoning.
 - **Hard halt** if loop 2 fails or a critical bug is unresolved: don't merge, freeze the work, and report. Say whether the last failure continues the first defect or is new. **No third loop under any circumstances** without a new owner prompt.
 - **On a pass,** merge first and report after; the owner can ask for a revert.

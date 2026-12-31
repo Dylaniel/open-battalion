@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// OpenForge orchestrator git bookkeeping: CI check, branch status, merge, sync, archive.
+// OpenBattalion orchestrator git bookkeeping: CI check, branch status, merge, sync, archive.
 // Node standard library only. Git is always run with argument arrays (no shell strings),
 // except user-supplied --check-cmd strings, which are run through the shell on purpose.
 import { spawnSync } from 'node:child_process';
@@ -130,7 +130,7 @@ async function ciCheck(repo, branch, ciJson, { quiet = false } = {}) {
   if (ciJson) data = JSON.parse(fs.readFileSync(ciJson, 'utf8'));
   else {
     const url = `https://api.github.com/repos/${ownerRepo(repo)}/actions/runs?branch=${encodeURIComponent(branch)}&per_page=1`;
-    const res = await fetch(url, { headers: { 'User-Agent': 'openforge-of-git', Accept: 'application/vnd.github+json' } });
+    const res = await fetch(url, { headers: { 'User-Agent': 'openbattalion-of-git', Accept: 'application/vnd.github+json' } });
     if (!res.ok) fail(`GitHub API ${res.status} for ${url}`);
     data = await res.json();
   }

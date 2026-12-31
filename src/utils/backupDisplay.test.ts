@@ -8,13 +8,13 @@ describe('backupFileName', () => {
       savedAt: '2026-12-16T18:00:00.000Z',
       size: 10,
     });
-    expect(name).toBe('OpenForge backup 2026-12-16 18-00-00.json');
+    expect(name).toBe('OpenBattalion backup 2026-12-16 18-00-00.json');
     expect(name).not.toMatch(/[:/\\*?"<>|]/);
   });
 
   it('falls back to a plain name when the key has no time', () => {
     expect(backupFileName({ key: 'armies-unreadable-backup', savedAt: null, size: 1 })).toBe(
-      'OpenForge backup.json'
+      'OpenBattalion backup.json'
     );
   });
 });

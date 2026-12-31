@@ -1,9 +1,9 @@
 /**
  * Warhammer 40,000 10th edition: its tables, faction files, points total and warnings.
- * `@openforge-data` resolves via `scripts/dataDirs.mjs` to `src/data/public/`.
+ * `@openbattalion-data` resolves via `scripts/dataDirs.mjs` to `src/data/public/`.
  */
 import type { Unit } from '../types/army';
-import chapterOverlaysJson from '@openforge-data/chapterOverlays.json';
+import chapterOverlaysJson from '@openbattalion-data/chapterOverlays.json';
 import { FACTION_DETACHMENTS } from '../data/detachments';
 import { SUPPORTED_FACTIONS } from '../data/factions';
 import { SUB_FACTIONS } from '../data/subFactions';
@@ -23,8 +23,8 @@ import type { EditionDefinition, FileImporter } from './types';
  */
 const importFactionFile: FileImporter = (slug: string): Promise<unknown> =>
   slug === 'space-marines'
-    ? import('@openforge-data/factions-v3/space-marines.json')
-    : import(`@openforge-data/factions-v3/${slug}.json`);
+    ? import('@openbattalion-data/factions-v3/space-marines.json')
+    : import(`@openbattalion-data/factions-v3/${slug}.json`);
 
 /**
  * Generic 10th-edition units (`src/data/units.json`, holding `Max Point Tester`).

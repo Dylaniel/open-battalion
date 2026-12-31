@@ -21,7 +21,7 @@ describe('createLatestRequest', () => {
   });
 
   it('keeps an older, slower load from applying after a newer one', async () => {
-    // The shape of OpenForgeApp's effect: each load applies only if it is still the latest.
+    // The shape of OpenBattalionApp's effect: each load applies only if it is still the latest.
     const latest = createLatestRequest();
     const applied: string[] = [];
     const run = (label: string, delayMs: number): Promise<void> => {

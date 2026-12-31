@@ -93,8 +93,8 @@ export default function BackupsSection({ refreshOn, readOnly }: BackupsSectionPr
     <SurfaceCard className="mb-6">
       <h3 className="text-lg font-semibold mb-3 text-of-ink dark:text-of-ink-dark">Backups</h3>
       <p className={`${mutedCls} mb-3`}>
-        A copy of your saved armies is kept here when OpenForge cannot read all of them, or before
-        it moves your Warlord out of Characters. Copies are never deleted automatically.
+        A copy of your saved armies is kept here when OpenBattalion cannot read all of them, or
+        before it moves your Warlord out of Characters. Copies are never deleted automatically.
       </p>
       {error !== null && (
         <p role="alert" className={`${errCls} mb-3`}>

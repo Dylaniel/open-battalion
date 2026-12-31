@@ -1,4 +1,4 @@
-// Resolves @openforge-data to the tracked prose-free public dataset (src/data/public).
+// Resolves @openbattalion-data to the tracked prose-free public dataset (src/data/public).
 // Node standard library only, imported by next.config.mjs and vitest.config.mts.
 import path from 'node:path';
 

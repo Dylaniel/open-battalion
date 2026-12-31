@@ -1,6 +1,6 @@
 ---
 name: qa-browser-harness
-description: Browser QA of the OpenForge app with the built-in browser. A tested helper script for setup, localStorage snapshot/restore and seeding, simulated file picks, download capture, storage-full (quota) simulation, other-tab writes, console capture and cleanup.
+description: Browser QA of the OpenBattalion app with the built-in browser. A tested helper script for setup, localStorage snapshot/restore and seeding, simulated file picks, download capture, storage-full (quota) simulation, other-tab writes, console capture and cleanup.
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ Helper: `${CLAUDE_SKILL_DIR}/helpers.js`. If that variable isn't filled in, the 
 
 ## Setup
 
-1. `preview_start` with `{name: "openforge-dev"}` (reuses a running server), then `tabs_context`.
+1. `preview_start` with `{name: "openbattalion-dev"}` (reuses a running server), then `tabs_context`.
 2. Park every other app tab on `http://localhost:3000/__none`. A second app instance reacts to storage events and rewrites storage mid-test.
 3. `navigate` to `http://localhost:3000`, paste `helpers.js`, then call `__qa.snapshot()` FIRST, before seeding anything. A second `snapshot()` keeps the earlier one and returns its `savedAt` and `ageSeconds`. If the snapshot predates your run (it was left by an earlier run), call `snapshot(true)` to overwrite it.
 4. After every reload or navigation, re-paste `helpers.js`: `sessionStorage` (the snapshot) survives a reload, `window.__qa` and all stubs don't.

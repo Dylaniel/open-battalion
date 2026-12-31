@@ -6,8 +6,8 @@ import { ThemeProvider } from '../components/ThemeContext';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'OpenForge — Warhammer Army Builder',
-  description: 'OpenForge: Build, manage, and battle-plan your Warhammer 40,000 armies.',
+  title: 'OpenBattalion — Tabletop Wargaming Army Builder',
+  description: 'OpenBattalion: Build, manage, and battle-plan your tabletop wargaming armies.',
 };
 
 // Runs before the first paint, so `dark:` variants are right from the first frame instead of

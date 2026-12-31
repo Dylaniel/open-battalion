@@ -1,6 +1,6 @@
 ---
 name: orchestrator-review-gate
-description: Orchestrator only. Use when an OpenForge implementer finishes a change - deciding which gate applies (CI only, review, review then QA), briefing a fresh reviewer, and acting on APPROVE, REQUEST_CHANGES or BLOCK.
+description: Orchestrator only. Use when an OpenBattalion implementer finishes a change - deciding which gate applies (CI only, review, review then QA), briefing a fresh reviewer, and acting on APPROVE, REQUEST_CHANGES or BLOCK.
 user-invocable: false
 ---
 
@@ -26,7 +26,7 @@ The rules (which gate applies, one revision round, nothing merges over a BLOCK) 
 
 ## 3. Brief a fresh reviewer
 
-- Type `openforge-reviewer`, `model: sonnet` by default; `haiku` for a small, fully specified Medium change. Never the author, never a previous reviewer.
+- Type `openbattalion-reviewer`, `model: sonnet` by default; `haiku` for a small, fully specified Medium change. Never the author, never a previous reviewer.
 - It preloads `reviewer-checklist` (what to check, the artifact format), so the brief carries only the task specifics. Template: `orchestrator-brief/templates.md` (Reviewer).
 - Give it: the acceptance criteria, the diff range (`git diff main...<branch>`), the declared scope, a scope note (intent, risk areas, owner decisions), and CI status. Nothing from the author's transcript.
 - For data or parser changes, tell it to read `.claude/skills/data-audit/SKILL.md`.

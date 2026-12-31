@@ -26,7 +26,7 @@ export const toArmyFileName = (armyName: string): string => {
 };
 
 /**
- * Download filename for an all-armies export (`openforge-armies-YYYY-MM-DD.json`),
+ * Download filename for an all-armies export (`openbattalion-armies-YYYY-MM-DD.json`),
  * formatted consistently from UTC calendar components so a given `Date` is deterministic.
  */
 export const toAllArmiesFileName = (now: Date = new Date()): string => {
@@ -34,5 +34,5 @@ export const toAllArmiesFileName = (now: Date = new Date()): string => {
   const year = String(date.getUTCFullYear()).padStart(4, '0');
   const month = String(date.getUTCMonth() + 1).padStart(2, '0');
   const day = String(date.getUTCDate()).padStart(2, '0');
-  return `openforge-armies-${year}-${month}-${day}.json`;
+  return `openbattalion-armies-${year}-${month}-${day}.json`;
 };

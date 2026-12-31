@@ -8,6 +8,7 @@ import { clearAllDisabledReason, listPermissions, profileLockNotice } from '../u
 import ActionButton from './ActionButton';
 import ConfirmDialog from './ConfirmDialog';
 import SurfaceCard from './SurfaceCard';
+import UnofficialNotice from './UnofficialNotice';
 
 interface ProfileTabProps {
   armies: Army[];
@@ -19,7 +20,7 @@ interface ProfileTabProps {
   saveBlocked: boolean;
   /** Appends armies imported from an all-armies JSON file. */
   onImportArmies: (imported: Army[]) => void;
-  /** Save failure from `OpenForgeApp`, shown when an import is reverted. */
+  /** Save failure from `OpenBattalionApp`, shown when an import is reverted. */
   saveError: string | null;
 }
 
@@ -112,6 +113,11 @@ export default function ProfileTab(props: ProfileTabProps) {
       </SurfaceCard>
 
       <BackupsSection refreshOn={armies} readOnly={readOnly} />
+
+      <SurfaceCard className="mb-6">
+        <h3 className={`text-lg font-semibold mb-2 ${inkCls}`}>About</h3>
+        <UnofficialNotice />
+      </SurfaceCard>
     </section>
   );
 }

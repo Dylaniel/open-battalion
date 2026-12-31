@@ -16,7 +16,7 @@ describe('installHooks', () => {
     }).trim();
 
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-hooks-'));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-hooks-'));
   });
 
   afterEach(() => {

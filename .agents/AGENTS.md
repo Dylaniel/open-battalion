@@ -1,4 +1,4 @@
-# OpenForge — Agent Rules & Standards
+# OpenBattalion — Agent Rules & Standards
 
 These rules govern all AI-assisted work in this repository. They are **living standards**: update them when a better pattern emerges from the codebase, not on a schedule.
 
@@ -8,7 +8,7 @@ This file holds only the rules that apply everywhere. Knowledge about one part o
 
 ## 0. Who reads what
 
-- **Sub-agents** (started by the orchestrator with a task brief, usually as an `openforge-*` agent type): this file, your brief, and `.agents/RUNBOOK.md` if you run the app. The sub-agent rules below apply to you.
+- **Sub-agents** (started by the orchestrator with a task brief, usually as an `openbattalion-*` agent type): this file, your brief, and `.agents/RUNBOOK.md` if you run the app. The sub-agent rules below apply to you.
 - **The orchestrator** (the main session the owner talks to): this file plus `.agents/ORCHESTRATOR.md`.
 - **Everyone: read the docs that cover your files** before you change or judge them, and follow them as you follow this file: the folder's `README.md`, and every `.claude/rules/` file whose `paths:` lists the file. Your brief should list them; if it doesn't, `node .claude/skills/orchestrator-doc-sync/scripts/doc-check.mjs map <files>` prints them. Don't rely on them loading by themselves: Claude Code adds them only in the checkout the session started in, and only through Read, Edit and Write (or `cat`/`head` on one file), so in a task worktree they don't load (1 of 45 runs, audit 2026-12-21). No other tool loads them.
 
@@ -52,7 +52,7 @@ This file holds only the rules that apply everywhere. Knowledge about one part o
 
 ## 3. State and storage
 
-- Army state lives at the top of `OpenForgeApp.tsx` and is passed down as props. **Do not introduce a global store** (Redux, Zustand, Context for army state) without explicit discussion.
+- Army state lives at the top of `OpenBattalionApp.tsx` and is passed down as props. **Do not introduce a global store** (Redux, Zustand, Context for army state) without explicit discussion.
 - **Saved armies live in the browser's `localStorage`** (no backend, no accounts). Every read and write goes through `src/utils/storedArmies.ts`, never `localStorage` directly: it validates, backs up before any lossy change, and refuses to save when it couldn't. Full rules: `.claude/rules/persistence.md`.
 
 ---

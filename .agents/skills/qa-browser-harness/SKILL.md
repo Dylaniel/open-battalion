@@ -1,6 +1,6 @@
 ---
 name: qa-browser-harness
-description: Browser QA of the OpenForge app with the built-in browser. A tested helper script for setup, localStorage snapshot/restore and seeding, simulated file picks, download capture, storage-full (quota) simulation, other-tab writes, console capture and cleanup.
+description: Browser QA of the OpenBattalion app with the built-in browser. A tested helper script for setup, localStorage snapshot/restore and seeding, simulated file picks, download capture, storage-full (quota) simulation, other-tab writes, console capture and cleanup.
 ---
 
 # qa-browser-harness (stub)

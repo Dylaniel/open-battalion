@@ -2,8 +2,8 @@
 
 Business logic lives here, not in components. Components render and call these functions. This file is a map: which file owns what, and what to check when you change it. The detail is elsewhere, once:
 
-- **How a module works:** its header comment. Read it before changing the module.
-- **Storage, import, points:** `.claude/rules/persistence.md`, `army-import.md` and `points-and-unit-size.md`. Each loads by itself when you open a file it covers.
+- **How a module works:** its header comment. Read it first.
+- **Storage, import, points:** `.claude/rules/persistence.md`, `army-import.md` and `points-and-unit-size.md`. Each auto-loads for the files it covers.
 - **Why:** `designs/6.19-stored-army-references.md` (stored armies), `8.00-wargear-by-model-type.md` (the unit screen) and `21.90-army-limits.md` (what an army may hold).
 
 ## Files
@@ -91,7 +91,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 
 - **Catalogue:** `factions-v3/<slug>.json` -> `loadRoster(roster, edition)` -> `useFactionUnits(edition, faction, subFaction)`. The faction file importer and generic units are the edition's own (`../editions/`). `loadRoster` returns a new array each call but shares the unit objects, so never mutate them. It rejects when a faction file fails to load (a retry works); the hook then gives generic units only, with `failed`.
 - **Adding a unit:** `createArmyUnit` starts at the minimum size (a unit with `modelSwap` at the standard make-up, `getStartingComposition`) with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
-- **In memory:** `OpenForgeApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
+- **In memory:** `OpenBattalionApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
 - **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`) -> compare and warn -> move units to their section (`moveUnitsToRoleSections`; after the comparison, which matches by section and position).
 
@@ -121,7 +121,7 @@ The rules files hold the storage, import and points invariants. Also:
 - **Pricing or minimum size (`unitUtils.ts`), or how items are counted (`typeItems.ts`, `modelTypes.ts`):** load and import reprice every unit, so saved armies change price silently.
 - **Unit ids:** they are unique within an army and mean nothing (`generateArmyUnitId`, `ensureUniqueUnitIds`): never read a datasheet or anything else out of one. `deleteUnit` filters by id, so a duplicate id would delete both units.
 - **Faction or chapter data:** `subFactions.ts` is used by load, import, `useFactionUnits`, the picker and `factionChange.ts`. A datasheet renamed in one roster only is no longer the same one to `factionChange.ts`. After a data change, `rosterConversion.sweep.test.ts` names units that can no longer be carried between rosters.
-- **Storage key or format:** also the `storage` listener in `OpenForgeApp`, `useArmyViewState` and the backup key prefix.
+- **Storage key or format:** also the `storage` listener in `OpenBattalionApp`, `useArmyViewState` and the backup key prefix.
 - **Export format:** files at every `schemaVersion` up to the current one must keep importing (`army-import.md`). A file with no `format` is refused.
 
 ## Easy mistakes

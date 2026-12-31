@@ -1,5 +1,5 @@
 {
-  "openforge-guard": {
+  "openbattalion-guard": {
     "PreToolUse": [
       {
         "matcher": "*",
@@ -13,7 +13,7 @@
       }
     ]
   },
-  "openforge-handoff": {
+  "openbattalion-handoff": {
     "PreInvocation": [
       {
         "type": "command",

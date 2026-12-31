@@ -90,7 +90,7 @@ export async function countInTranscript(file, isCompaction = isAutoBoundary) {
   return count;
 }
 
-export const stateDir = () => path.join(os.tmpdir(), 'openforge-handoff');
+export const stateDir = () => path.join(os.tmpdir(), 'openbattalion-handoff');
 
 function readSavedCount(file) {
   try {

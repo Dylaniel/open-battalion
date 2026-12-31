@@ -61,12 +61,12 @@ const hit = (count: number) => ({
   injectSteps: [{ systemMessage: { systemMessage: handoffMessage(count) } }],
 });
 const announcedFile = () =>
-  path.join(root, 'openforge-handoff', `antigravity-${stateFileName('made-up-conversation')}`);
+  path.join(root, 'openbattalion-handoff', `antigravity-${stateFileName('made-up-conversation')}`);
 
 describe('session-handoff-antigravity.mjs', () => {
   it('prints {} at 4 compactions and the message at 5, in the exact shape', () => {
     expect(run(call(transcript(compactions(4))))).toEqual({});
-    expect(fs.existsSync(path.join(root, 'openforge-handoff'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'openbattalion-handoff'))).toBe(false);
     expect(run(call(transcript(compactions(5))))).toEqual(hit(5));
     expect(hit(5).injectSteps[0].systemMessage.systemMessage).toContain('5 times');
   });
@@ -104,7 +104,7 @@ describe('session-handoff-antigravity.mjs', () => {
   it('ignores a sub-agent', () => {
     const file = transcript(compactions(8));
     expect(run(call(file, { conversationId: 'a-sub-agent' }))).toEqual({});
-    expect(fs.existsSync(path.join(root, 'openforge-handoff'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'openbattalion-handoff'))).toBe(false);
   });
 
   it('handles the full 11-key live PreInvocation payload for main and sub-agent', () => {
@@ -125,17 +125,17 @@ describe('session-handoff-antigravity.mjs', () => {
       workspacePaths: [root],
     };
     expect(run({ ...livePayload, conversationId: 'sub-conv' })).toEqual({});
-    expect(fs.existsSync(path.join(root, 'openforge-handoff'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'openbattalion-handoff'))).toBe(false);
     expect(run(livePayload)).toEqual(hit(5));
   });
 
   it.each(['../../escaped', 'C:\\x', 'n'.repeat(999)])('keeps the file for id %j inside', (id) => {
     const file = transcript(compactions(5));
     expect(run(call(file, { conversationId: id, rootConversationId: id }))).toEqual(hit(5));
-    expect(fs.readdirSync(path.join(root, 'openforge-handoff'))).toEqual([
+    expect(fs.readdirSync(path.join(root, 'openbattalion-handoff'))).toEqual([
       `antigravity-${stateFileName(id)}`,
     ]);
-    expect(fs.readdirSync(root).sort()).toEqual(['openforge-handoff', 'transcript.jsonl']);
+    expect(fs.readdirSync(root).sort()).toEqual(['openbattalion-handoff', 'transcript.jsonl']);
   });
 
   it('says nothing without a conversation id or a readable transcript', () => {
@@ -168,7 +168,7 @@ describe('session-handoff-antigravity.mjs', () => {
   it.each(['.agents', '.'])('is found by the command in hooks.json, started in %s', (folder) => {
     const repo = path.resolve(here, '..');
     const hooks = JSON.parse(fs.readFileSync(path.join(repo, '.agents/hooks.json'), 'utf8'));
-    const [{ command }] = hooks['openforge-handoff'].PreInvocation;
+    const [{ command }] = hooks['openbattalion-handoff'].PreInvocation;
     const input = `\uFEFF${JSON.stringify(call(transcript(compactions(5))))}`;
     const cwd = path.join(repo, folder);
     const result = exec(command, [], input, root, { cwd, shell: true });

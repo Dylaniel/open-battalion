@@ -122,7 +122,7 @@ const describeUnavailable = (stubs: readonly Unit[], edition: ArmyEdition): stri
   if (unknown.length > 0) {
     const rosters: string[] = Array.from(new Set(unknown.map((unit: Unit) => unit.roster ?? '')));
     sentences.push(
-      `${unknown.length} ${plural(unknown.length, 'unit names', 'units name')} a faction OpenForge doesn't know (${listNames(rosters)}), so ${plural(unknown.length, 'it was', 'they were')} kept as ${placeholderPhrase(unknown.length)}: ${listNames(unknown.map((unit: Unit) => unit.name))}.`
+      `${unknown.length} ${plural(unknown.length, 'unit names', 'units name')} a faction OpenBattalion doesn't know (${listNames(rosters)}), so ${plural(unknown.length, 'it was', 'they were')} kept as ${placeholderPhrase(unknown.length)}: ${listNames(unknown.map((unit: Unit) => unit.name))}.`
     );
   }
   if (missing.length > 0) {
@@ -253,7 +253,7 @@ export const importArmy = async (
 };
 
 /**
- * Imports an all-armies JSON export (`format: 'openforge-armies'`): parses all entries, hydrates
+ * Imports an all-armies JSON export (`format: 'openbattalion-armies'` or legacy `'openforge-armies'`): parses all entries, hydrates
  * them in one batch via `hydrateArmies`, enforces `ARMY_POINTS_CEILING` on every hydrated army,
  * and collects per-army warnings. Refuses the entire batch if any known roster fails to load or
  * any army exceeds the ceiling. Never throws or rejects.

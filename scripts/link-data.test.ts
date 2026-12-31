@@ -8,7 +8,7 @@ import { getLinkStatus, linkData, resolveDataSource, unlinkData } from './link-d
 const tempDirs: string[] = [];
 
 const makeTempDir = (): string => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-link-data-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-link-data-'));
   tempDirs.push(dir);
   return dir;
 };

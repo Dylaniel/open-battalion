@@ -4,6 +4,8 @@ import type { StoredArmy, StoredUnit } from '../types/storedArmy';
 import {
   ARMIES_FILE_FORMAT,
   ARMY_FILE_FORMAT,
+  LEGACY_ARMIES_FILE_FORMAT,
+  LEGACY_ARMY_FILE_FORMAT,
   MAX_IMPORT_JSON_LENGTH,
   parseAndValidateArmiesJson,
   parseAndValidateArmyJson,
@@ -88,7 +90,7 @@ const allStored = (army: StoredArmy): StoredUnit[] => [
 
 /** A reference file as an export writes it, with fields overridden by `extra`. */
 const referenceFile = (extra: Record<string, unknown> = {}): Record<string, unknown> => ({
-  format: 'openforge-army',
+  format: 'openbattalion-army',
   schemaVersion: 2,
   id: 'id-in-the-file',
   armyName: 'Test Army',
@@ -196,7 +198,7 @@ describe('parseAndValidateArmyJson: rejected input', () => {
       '{"armyName":{}}',
       'undefined',
       '\u0000',
-      '{"format":"openforge-army"}',
+      '{"format":"openbattalion-army"}',
       '{"format":{},"schemaVersion":[]}',
     ];
     for (const input of inputs) expect(() => parseAndValidateArmyJson(input)).not.toThrow();
@@ -205,7 +207,7 @@ describe('parseAndValidateArmyJson: rejected input', () => {
 
 describe('parseAndValidateArmyJson: a file with no format (task 15.01)', () => {
   const MESSAGE =
-    "This isn't an OpenForge army file, or it was exported by an older version of the app. Export the army again and import that file.";
+    "This isn't an OpenBattalion army file, or it was exported by an older version of the app. Export the army again and import that file.";
   const refusal = { ok: false, error: MESSAGE };
 
   it('refuses it: a full-copy export, a header-less new export and an unrelated object', () => {
@@ -235,7 +237,7 @@ describe('parseAndValidateArmyJson: the file format and version (task 6.19e)', (
     for (const schemaVersion of [8, 99, 2.5e9]) {
       expectRejected(
         parse(referenceFile({ schemaVersion })),
-        'made by a newer version of OpenForge'
+        'made by a newer version of OpenBattalion'
       );
     }
   });
@@ -262,9 +264,28 @@ describe('parseAndValidateArmyJson: the file format and version (task 6.19e)', (
     }
   });
 
-  it('refuses a format that is not openforge-army rather than guessing', () => {
-    for (const format of ['something-else', 'OPENFORGE-ARMY', '', null, 5, true, {}, []]) {
-      expectRejected(parse(referenceFile({ format })), `isn't "openforge-army"`);
+  it('refuses a format that is not openbattalion-army or openforge-army rather than guessing', () => {
+    for (const format of [
+      'something-else',
+      'OPENBATTALION-ARMY',
+      'OPENFORGE-ARMY',
+      '',
+      null,
+      5,
+      true,
+      {},
+      [],
+    ]) {
+      expectRejected(parse(referenceFile({ format })), `isn't "openbattalion-army"`);
+    }
+  });
+
+  it('accepts legacy openforge-army files for backward compatibility', () => {
+    const parsed = parse(referenceFile({ format: LEGACY_ARMY_FILE_FORMAT }));
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.army.armyName).toBe('Test Army');
+      expect(parsed.warning).toBeUndefined();
     }
   });
 });
@@ -505,7 +526,7 @@ describe('parseAndValidateArmyJson: a reference file (task 6.19e)', () => {
 
   it('does not pollute Object.prototype via __proto__ keys, at any depth', () => {
     const hostile =
-      '{"format":"openforge-army","schemaVersion":2,"armyName":"A","faction":"Orks",' +
+      '{"format":"openbattalion-army","schemaVersion":2,"armyName":"A","faction":"Orks",' +
       '"detachment":"","points":1000,"__proto__":{"polluted":true},"constructor":{"x":1},' +
       '"battleline":[{"instanceId":"u","datasheetId":"d","roster":"Orks","name":"U",' +
       '"__proto__":{"polluted":true},"composition":{"__proto__":3,"constructor":2,"ok":1},' +
@@ -554,7 +575,11 @@ describe('serializeArmy (task 6.19e)', () => {
     const army = fullArmy();
     const text = serializeArmy(army);
     expect(text).toBe(
-      JSON.stringify({ format: 'openforge-army', schemaVersion: 7, ...toStoredArmy(army) }, null, 2)
+      JSON.stringify(
+        { format: 'openbattalion-army', schemaVersion: 7, ...toStoredArmy(army) },
+        null,
+        2
+      )
     );
     expect(Object.keys(JSON.parse(text)).slice(0, 2)).toEqual(['format', 'schemaVersion']);
     expect(text).toContain('\n  "format"');
@@ -587,7 +612,7 @@ describe('serializeArmy (task 6.19e)', () => {
   it('leaves out unknown army fields, and cannot be clobbered by one named format', () => {
     const army = { ...makeArmy(), format: 'hacked', schemaVersion: 99, extra: 'x' } as Army;
     const parsed = JSON.parse(serializeArmy(army));
-    expect(parsed.format).toBe('openforge-army');
+    expect(parsed.format).toBe('openbattalion-army');
     expect(parsed.schemaVersion).toBe(7);
     expect('extra' in parsed).toBe(false);
   });
@@ -689,7 +714,11 @@ describe('wargear in export and import files (task 6.9b)', () => {
   it('keeps export, import and export identical', () => {
     const first = serializeArmy(withWargear());
     const army = expectOk(parseAndValidateArmyJson(first));
-    const second = JSON.stringify({ format: 'openforge-army', schemaVersion: 5, ...army }, null, 2);
+    const second = JSON.stringify(
+      { format: 'openbattalion-army', schemaVersion: 5, ...army },
+      null,
+      2
+    );
     expect(JSON.parse(second).battleline).toEqual(JSON.parse(first).battleline);
   });
 
@@ -704,7 +733,7 @@ describe('wargear in export and import files (task 6.9b)', () => {
     expect(expectOk(result).battleline[0].wargear).toEqual({ g: { good: 2 } });
     expect(warningOf(result)).toContain('invalid wargear count');
     const hostile = parseAndValidateArmyJson(
-      '{"format":"openforge-army","schemaVersion":3,"armyName":"A","faction":"Orks","detachment":"","points":10,' +
+      '{"format":"openbattalion-army","schemaVersion":3,"armyName":"A","faction":"Orks","detachment":"","points":10,' +
         '"battleline":[{"instanceId":"u","datasheetId":"d","roster":"Orks","name":"U",' +
         '"wargear":{"__proto__":{"polluted":1},"constructor":{"__proto__":2,"ok":1}}}]}'
     );
@@ -715,7 +744,7 @@ describe('wargear in export and import files (task 6.9b)', () => {
   it('refuses version 8 as made by a newer version, so no choice is dropped silently', () => {
     expectRejected(
       parse(referenceFile({ schemaVersion: 8 })),
-      'made by a newer version of OpenForge'
+      'made by a newer version of OpenBattalion'
     );
   });
 });
@@ -753,7 +782,7 @@ describe('army note in export and import (task 9.01)', () => {
     const first = serializeArmy(makeArmy({ note: 'Regional GT' }));
     const parsed = expectOk(parseAndValidateArmyJson(first));
     const reExported = JSON.stringify(
-      { format: 'openforge-army', schemaVersion: 7, ...parsed },
+      { format: 'openbattalion-army', schemaVersion: 7, ...parsed },
       null,
       2
     );
@@ -781,7 +810,7 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
     ...extra,
   });
 
-  it('serializeAllArmies writes openforge-armies header, schemaVersion 7, known fields, note and empty list', () => {
+  it('serializeAllArmies writes openbattalion-armies header, schemaVersion 7, known fields, note and empty list', () => {
     expect(JSON.parse(serializeAllArmies([]))).toEqual({
       format: ARMIES_FILE_FORMAT,
       schemaVersion: 7,
@@ -810,7 +839,7 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
 
     const text = serializeAllArmies([dirty, second]);
     const parsed = JSON.parse(text);
-    expect(parsed.format).toBe('openforge-armies');
+    expect(parsed.format).toBe('openbattalion-armies');
     expect(parsed.schemaVersion).toBe(7);
     expect(parsed.armies).toHaveLength(2);
     expect(parsed.armies[0].note).toBe('GT Heat 1');
@@ -885,7 +914,7 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
       JSON.stringify(armiesEnvelope(undefined, { schemaVersion: 8 }))
     );
     expect(newer.ok).toBe(false);
-    if (!newer.ok) expect(newer.error).toContain('made by a newer version of OpenForge');
+    if (!newer.ok) expect(newer.error).toContain('made by a newer version of OpenBattalion');
 
     for (const schemaVersion of [0, -1, 1.5, '4', null]) {
       const bad = parseAndValidateArmiesJson(
@@ -901,11 +930,39 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
       expect(singleInAll.error).toContain('Create Army');
     }
 
+    const legacySingleInAll = parseAndValidateArmiesJson(
+      JSON.stringify(referenceFile({ format: LEGACY_ARMY_FILE_FORMAT }))
+    );
+    expect(legacySingleInAll.ok).toBe(false);
+    if (!legacySingleInAll.ok) {
+      expect(legacySingleInAll.error).toContain(LEGACY_ARMY_FILE_FORMAT);
+      expect(legacySingleInAll.error).toContain('Create Army');
+    }
+
     const allInSingle = parseAndValidateArmyJson(serializeAllArmies([makeArmy()]));
     expect(allInSingle.ok).toBe(false);
     if (!allInSingle.ok) {
       expect(allInSingle.error).toContain(`isn't "${ARMY_FILE_FORMAT}"`);
       expect(allInSingle.error).toContain('Profile -> Import All Armies');
+    }
+
+    const legacyAllInSingle = parseAndValidateArmyJson(
+      JSON.stringify(armiesEnvelope(undefined, { format: LEGACY_ARMIES_FILE_FORMAT }))
+    );
+    expect(legacyAllInSingle.ok).toBe(false);
+    if (!legacyAllInSingle.ok) {
+      expect(legacyAllInSingle.error).toContain(LEGACY_ARMIES_FILE_FORMAT);
+      expect(legacyAllInSingle.error).toContain(`isn't "${ARMY_FILE_FORMAT}"`);
+      expect(legacyAllInSingle.error).toContain('Profile -> Import All Armies');
+    }
+
+    const legacyAllOk = parseAndValidateArmiesJson(
+      JSON.stringify(armiesEnvelope(undefined, { format: LEGACY_ARMIES_FILE_FORMAT }))
+    );
+    expect(legacyAllOk.ok).toBe(true);
+    if (legacyAllOk.ok) {
+      expect(legacyAllOk.armies).toHaveLength(1);
+      expect(legacyAllOk.warning).toBeUndefined();
     }
   });
 
@@ -1056,7 +1113,7 @@ describe('the edition of an imported army (task 11.02)', () => {
     return result.error;
   };
 
-  const UNAVAILABLE = "This army is for 11th Edition, which OpenForge doesn't support yet.";
+  const UNAVAILABLE = "This army is for 11th Edition, which OpenBattalion doesn't support yet.";
 
   it('writes each army’s edition on export', () => {
     expect(JSON.parse(serializeArmy(makeArmy())).edition).toBe('10th');
@@ -1088,7 +1145,7 @@ describe('the edition of an imported army (task 11.02)', () => {
     [{ toString: 'not a function', valueOf: null }, 'an object'],
   ])('refuses an unrecognised edition, naming it (%#)', (edition, named) => {
     expect(errorOf(JSON.stringify(file({ edition })))).toBe(
-      `"edition" is ${named}, which isn't an edition OpenForge knows. The editions it knows are "10th" and "11th".`
+      `"edition" is ${named}, which isn't an edition OpenBattalion knows. The editions it knows are "10th" and "11th".`
     );
   });
 
@@ -1159,7 +1216,7 @@ describe('unitWargear in export and import files (task 21.22)', () => {
     expect(imported.battleline[0].unitWargear).toEqual({ banner: 1 });
 
     const hostile = parseAndValidateArmyJson(
-      '{"format":"openforge-army","schemaVersion":7,"armyName":"A","faction":"Orks","detachment":"","points":10,' +
+      '{"format":"openbattalion-army","schemaVersion":7,"armyName":"A","faction":"Orks","detachment":"","points":10,' +
         '"battleline":[{"instanceId":"u","datasheetId":"d","roster":"Orks","name":"U",' +
         '"unitWargear":{"__proto__":1,"constructor":2,"prototype":3,"ok":1,"bad":-1}}]}'
     );

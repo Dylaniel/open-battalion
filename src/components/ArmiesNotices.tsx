@@ -24,8 +24,9 @@ interface ArmiesNoticesProps {
 }
 
 /**
- * The notices about the saved armies. They concern the Armies tab, so `OpenForgeApp` shows them
- * only there; their state lives in `OpenForgeApp`, so a visit to another tab loses none of them.
+ * The notices about the saved armies. They concern the Armies tab, so `OpenBattalionApp` shows
+ * them only there; their state lives in `OpenBattalionApp`, so a visit to another tab loses none of
+ * them.
  * Each stays until dismissed; the import one also goes when a refused save undoes the list.
  */
 export default function ArmiesNotices({

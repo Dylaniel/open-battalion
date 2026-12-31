@@ -473,9 +473,9 @@ describe('in a git repo', () => {
   let base = '';
 
   beforeEach(() => {
-    repo = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-game-data-'));
+    repo = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-game-data-'));
     git('init');
-    git('config', 'user.name', 'OpenForge Test');
+    git('config', 'user.name', 'OpenBattalion Test');
     git('config', 'user.email', 'test@example.com');
     git('config', 'commit.gpgsign', 'false');
     write('readme.txt', 'hi');

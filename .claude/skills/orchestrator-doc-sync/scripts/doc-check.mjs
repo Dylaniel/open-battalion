@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// OpenForge documentation health and coverage checker (read-only).
+// OpenBattalion documentation health and coverage checker (read-only).
 // Node 22 ESM, standard library only.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -64,8 +64,8 @@ export const ALLOW_REFS = new Set([
   'factions-v3/space-marines.json',
   't-au-empire.json',
   'emperor-s-children.json',
-  '@openforge-data/factions-v3/',
-  '@openforge-data/chapterOverlays.json',
+  '@openbattalion-data/factions-v3/',
+  '@openbattalion-data/chapterOverlays.json',
   '10th/',
   'units/',
   'raw-data/',
@@ -182,6 +182,7 @@ const BUILTIN_SYMBOLS = new Set([
   'Tailwind',
   'Next',
   'OpenForge',
+  'OpenBattalion',
   'BSData',
   'Windows',
   'PowerShell',
@@ -661,7 +662,7 @@ function resolvePathCandidates(ref, docPath, repoFilesSet, repoDirPrefixes, base
     if (dirMatches.length > 0) return dirMatches;
   }
 
-  // Bare filename (e.g. `storedArmies.ts`, `OpenForgeApp.tsx`) resolved against tracked basenames.
+  // Bare filename (e.g. `storedArmies.ts`, `OpenBattalionApp.tsx`) resolved against tracked basenames.
   if (!cleanRef.includes('/')) {
     const matches = basenamesMap.get(cleanRef);
     if (matches && matches.length > 0) return matches;

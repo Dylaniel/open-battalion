@@ -12,7 +12,7 @@ const tempDirs: string[] = [];
 const passSchema: SchemaCheck = () => [];
 
 const makeTempDir = (): string => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-export-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-export-test-'));
   tempDirs.push(dir);
   return dir;
 };

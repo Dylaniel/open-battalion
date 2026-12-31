@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Header from './Header';
 import ReferenceTab from './ReferenceTab';
-import OpenForgeTab from './OpenForgeTab';
+import OpenBattalionTab from './OpenBattalionTab';
 import ProfileTab from './ProfileTab';
 import BottomNavigation from './BottomNavigation';
 import PhoneShell from './PhoneShell';
@@ -29,8 +29,8 @@ import {
 } from '../utils/editionView';
 import type { AppTab } from '../utils/editionView';
 
-export default function OpenForgeApp() {
-  const [activeTab, setActiveTab] = useState<AppTab>('openForge');
+export default function OpenBattalionApp() {
+  const [activeTab, setActiveTab] = useState<AppTab>('openBattalion');
   const [editionView, setEditionView] = useState(INITIAL_EDITION_VIEW); // never stored
   const [armies, setArmies] = useState<Army[]>([]);
   // Becomes true only after the initial load has been applied. The save effect
@@ -192,7 +192,7 @@ export default function OpenForgeApp() {
         viewNotice={viewNotice}
         onDismissView={() => setViewNotice(null)}
       />
-      <OpenForgeTab
+      <OpenBattalionTab
         armies={armies}
         setArmies={setArmiesGuarded}
         readOnly={readOnly}
@@ -222,7 +222,7 @@ export default function OpenForgeApp() {
             onChooseEdition={(next) => setEditionView((prev) => chooseReferenceEdition(prev, next))}
           />
         );
-      case 'openForge':
+      case 'openBattalion':
         return armiesTab;
       case 'profile':
         return (

@@ -14,7 +14,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(root, 'src'),
-      '@openforge-data': dataDir,
+      '@openbattalion-data': dataDir,
     },
   },
   test: {

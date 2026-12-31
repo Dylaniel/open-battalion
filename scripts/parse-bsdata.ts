@@ -1,5 +1,5 @@
 /**
- * Task 6.6 — BattleScribe (BSData) → OpenForge data pipeline.
+ * Task 6.6 — BattleScribe (BSData) → OpenBattalion data pipeline.
  *
  * Reads the BSData `wh40k-10e` community catalogues from `raw-data/` (gitignored)
  * and emits 10th-edition-shaped JSON that conforms to the Task 6.4 schema in

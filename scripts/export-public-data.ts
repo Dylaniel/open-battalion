@@ -4,7 +4,7 @@
  *   npm run export:public-data -- [--source <dir>] [--out <dir>] [--check]
  *
  *   --source <dir>  The data repo root or its `10th/` folder (as `link:data` takes it). Without it:
- *                   $OPENFORGE_DATA_DIR, then the sibling `warhammerEditionData` folders. It never
+ *                   $OPENBATTALION_DATA_DIR, then the sibling `warhammerEditionData` folders. It never
  *                   reads this checkout's `src/data/factions-v3` link.
  *   --out <dir>     Default `<repo>/src/data/public`. Gets `factions-v3/<slug>.json` and
  *                   `chapterOverlays.json`.
@@ -33,7 +33,7 @@ const DEFAULT_ROOT = path.resolve(__dirname, '..');
 const FACTIONS = 'factions-v3';
 
 const USAGE = `Usage: npm run export:public-data -- [--source <dir>] [--out <dir>] [--check]
-  --source <dir>  data repo root or its 10th/ folder (default: OPENFORGE_DATA_DIR, then siblings)
+  --source <dir>  data repo root or its 10th/ folder (default: OPENBATTALION_DATA_DIR, then siblings)
   --out <dir>     default src/data/public
   --check         write nothing; exit 1 and list files that differ or are stale
 `;

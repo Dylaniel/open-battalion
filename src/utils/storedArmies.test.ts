@@ -516,7 +516,7 @@ describe('reading armies-v2', () => {
     const outcome = await loadArmiesFromStorage(storage, load);
     expect(outcome.saveBlocked).toBe(true);
     expect(outcome.armies).toEqual([]);
-    expect(outcome.notice).toContain('newer version of OpenForge');
+    expect(outcome.notice).toContain('newer version of OpenBattalion');
     expect(storage.writes).toEqual([]);
     expect(storage.getItem(ARMIES_V2_KEY)).toBe(text);
   });
@@ -663,7 +663,7 @@ describe('reading armies-v2', () => {
     const outcome = await loadArmiesFromStorage(storage, load);
     expect(outcome.saveBlocked).toBe(true);
     expect(outcome.armies).toEqual([]);
-    expect(outcome.notice).toContain('newer version of OpenForge');
+    expect(outcome.notice).toContain('newer version of OpenBattalion');
     expect(storage.writes).toEqual([]);
     expect(storage.getItem(ARMIES_V2_KEY)).toBe(text);
   });
