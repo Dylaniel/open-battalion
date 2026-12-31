@@ -9,6 +9,7 @@ import ImportAllArmiesPanel from './ImportAllArmiesPanel';
 import { clearAllDisabledReason, listPermissions, profileLockNotice } from '../utils/readOnlyList';
 import ActionButton from './ActionButton';
 import ConfirmDialog from './ConfirmDialog';
+import { ISSUE_REPORT_URL } from '../utils/appLinks';
 import SurfaceCard from './SurfaceCard';
 import UnofficialNotice from './UnofficialNotice';
 
@@ -123,6 +124,16 @@ export default function ProfileTab(props: ProfileTabProps) {
       <SurfaceCard className="mb-6">
         <h3 className={`text-lg font-semibold mb-2 ${inkCls}`}>About</h3>
         <UnofficialNotice />
+        <p className="mt-3 text-sm">
+          <a
+            href={ISSUE_REPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-of-primary underline hover:opacity-80 dark:text-of-primary-dark"
+          >
+            Report a Problem
+          </a>
+        </p>
       </SurfaceCard>
     </section>
   );

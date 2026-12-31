@@ -36,6 +36,7 @@ paths:
   - "src/components/ImportAllArmiesPanel.tsx"
   - "src/utils/readOnlyList.ts"
   - "src/utils/fakeStorage.ts"
+  - "src/utils/emergencyBackup.ts"
   - "src/editions/**"
 ---
 # Saved armies: storage rules
