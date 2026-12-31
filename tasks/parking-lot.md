@@ -40,7 +40,7 @@ Printed rules looked up for 10th edition parser work are in the data repo, `docs
 
 ## Code and tooling
 
-- **Unused per-group wargear code** *(from 8.04 review, 2026-12-17; decided 2026-12-23)*: kept through Batch 18, because tests check the current code against it. What it is and when to decide: "Code this batch makes obsolete" in [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md).
+- **One `perModels` reading has no test** *(from 21.99's review, 2026-12-30, low; there before)*: the free room for default items (`roomUnderCaps` in `src/utils/wargearSelection.ts`) also counts the whole unit's models, and no test fails if it counts the group's. No unit in today's data uses `perModels`; add the case with the first one that does.
 - **10th edition BSData `typeName` variants (cosmetic)** *(from 9.32 audit, 2026-12-19; full details in `warhammerEditionData/docs/9.32-10th-edition-data-audit.md`)*: optional normalization of `7` cross-faction singular/plural/case `typeName` variants (`scripts/bsdata/modelTypes.ts`); kept deferred to avoid altering `typeId` stability for saved armies (functional bugs 1–3 moved to `9.40`–`9.43`).
 - **A limit on command output** *(from the context audit, 2026-12-21; owner: wait until the Batch 11 changes are in place)*: `bashOutputMaxChars` at 16,000 would send longer output to a file with a short preview, cutting at most about 30% of command output. Risk: a reviewer could judge a diff from its preview, so the checklist must first require reading the whole saved diff. Not confirmed: that project settings, or a value below the default, are accepted.
 

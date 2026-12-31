@@ -17,13 +17,13 @@
 
 ## Start here
 
-State on 2026-12-30: **Batch 18 is done** (its tasks are in the archive); 21.50 stays for after Batch 8. The owner answered its closing walkthrough on 2026-12-30: do all four points now, as 21.96 to 21.99 under "Batch 18, closing tasks" below. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1970`, no task's differences. **Next: the last one, 21.99, then Batch 24, in a fresh session only.** **Batch 23 (`25.00`–`25.50`) is complete, merged, archived, and pushed**, its live browser QA included. A clean `git clone` of `Dylaniel/warhammer-army-builder` now runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. 21.00, 21.20 (with 21.21 to 21.24) and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
+State on 2026-12-30: **Batch 18 is done** (its tasks are in the archive); 21.50 stays for after Batch 8. Its closing tasks (21.96 to 21.99, with 21.35 and 21.43) were done the same day. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1970`, no task's differences. **Next: Batch 24, in a fresh session only.** **Batch 23 (`25.00`–`25.50`) is complete, merged, archived, and pushed**, its live browser QA included. A clean `git clone` of `Dylaniel/warhammer-army-builder` now runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. 21.00, 21.20 (with 21.21 to 21.24) and 24.01 are merged and archived; every data change is checked with the permanent print check (21.70); 11.56 (11th edition) is half done and waits its turn.
 
-**Batch 17 is done** and its walkthrough of [`known-issues.md`](known-issues.md) held (owner, 2026-12-24): the faction change is on hold there as provisional; the two notes on the [Crucible] rules page stay until someone can look in the book. **Batch 21 is done and archived** (`23.00`–`23.40`, including `23.30`, `23.31`, and `23.32`; `23.40` stays on `task-11.56-all-factions` until 11.56 finishes): summary in [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md). The 21 faults 21.70 found are in the tasks of Batch 18 (owner, 2026-12-24). That batch comes from the full audit against print (21.60): findings in [`21.60-audit-log.md`](21.60-audit-log.md), values in the data repo, `docs/21.60-print-audit.md`.
+**Batch 17 is done** and its walkthrough of [`known-issues.md`](known-issues.md) held (owner, 2026-12-24): the faction change it held back is done (21.96, 21.43); the two notes on the [Crucible] rules page stay until someone can look in the book. **Batch 21 is done and archived** (`23.00`–`23.40`, including `23.30`, `23.31`, and `23.32`; `23.40` stays on `task-11.56-all-factions` until 11.56 finishes): summary in [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md). The 21 faults 21.70 found are in the tasks of Batch 18 (owner, 2026-12-24). That batch comes from the full audit against print (21.60): findings in [`21.60-audit-log.md`](21.60-audit-log.md), values in the data repo, `docs/21.60-print-audit.md`.
 
 **Order of work**
 
-1. **Batch 18:** closing task 21.99 first; the rest is done, except 21.50 (see 3). Since Batch 23 the app reads only `src/data/public/`, so a data change shows in the app, its tests and browser QA only after `export:public-data --source <data worktree>` on the task branch; the exported files are committed there and go through its review. Plan: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md). Read its section "Code this batch makes obsolete" first.
+1. **Batch 18** is done, except 21.50 (see 3). Since Batch 23 the app reads only `src/data/public/`, so a data change shows in the app, its tests and browser QA only after `export:public-data --source <data worktree>` on the task branch; the exported files are committed there and go through its review. Plan: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md).
 2. **Batch 24:** [private task list](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/tasks.md) (`tasks/tasks.md` in the data repo).
 3. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it (following Batch 23's prose-free public export boundary). Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
 4. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
@@ -40,7 +40,6 @@ The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`2
 | `openforge-wt-11th-edition` | *(was `openforge-wt` until 2026-12-30)* On hold until Batch 8: 11th edition work until `23.40`; relink data after merging `main` |
 | `openforge-wt2`, `openforge-wt3` | Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
 | `warhammerEditionData/warhammerEditionData` | Private data repo, on its branch `task-11.56-all-factions` (merge data `main` into it after every data merge). The public export reads this folder unless `--source` says otherwise |
-| `openforge-wt4`, `openforge-wt5`, `warhammerEditionData-wt2`, `warhammerEditionData-wt3` | Worktrees added 2026-12-30 for the closing tasks of Batch 18; remove them when those are done |
 | `warhammerEditionData-wt10` | Data worktree for 10th parser work — on data `main` or the running task's data branch; agent guard blocks deleting it |
 | `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 8: 11th edition checker until `23.40` |
 
@@ -53,22 +52,13 @@ The order of 1 to 3 is the owner's (2026-12-22, 23, 24 and 29); **Batch 23** (`2
 These block nothing.
 
 - **One faction pack, when convenient:** Orks 1.2 (26 August 2026; perhaps only Legends units). The owner has the direct link; whether it still opens is unknown. Space Marines and Adeptus Custodes have no pack on the official site, only an 11th edition Codex, and nothing more is needed for them.
-- **Defaults they can change any time:** three display choices, in [`parking-lot.md`](parking-lot.md).
+- **Defaults they can change any time:** four display choices, in [`parking-lot.md`](parking-lot.md).
 
 ---
 
 ## Open work, by batch
 
 Tasks run in the order listed; numbering is in Process decisions.
-
-## Batch 18, closing tasks
-
-The owner's answers to the closing walkthrough (2026-12-30: "2 - 4 also fix. Do them now in this session."). The faults are described in [`known-issues.md`](known-issues.md). All of them run beside each other, each in its own worktree. All but 21.99 are done. The owner added 21.35 and 21.43 the same day.
-
-- [/] **21.99 Remove the old weapon-picking code** *(app and the data repo's checks)*: the first row of "Code this batch makes obsolete" in the [batch file](batch-18-10th-print-faults.md). The app's tests and the data repo's print and [Crucible] checks keep what they catch without it. The two copies of the limit arithmetic become one (technical choice, orchestrator). Design: [`21.99-remove-old-wargear-code.md`](taskImplDesign/21.99-remove-old-wargear-code.md). The data repo's part is merged (`c0d2c54`): the checks read only live code. The app part is built (`21cc4a0`) and in review; it merges last.
----
-
-**Batch 18, closing tasks (end)**
 
 ## Batch 24
 

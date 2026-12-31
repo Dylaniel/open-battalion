@@ -158,6 +158,7 @@
 | 21.96 A faction change can't leave units behind | `5eb5f76` | Review REQUEST_CHANGES (1 medium, layout) -> fixed -> APPROVE; dialog fix APPROVE; browser QA Pass 1 FAIL (1 major, 2 minor) -> loop 1 PASS; CI green on `c233e97`. |
 | 21.97 Two [Legends] squads | `aa2b206`, data `d03d916` | Review REQUEST_CHANGES (1 medium in a test, 2 low) -> fixed -> APPROVE; browser QA Pass 1 PASS; print check NEW 0, GONE 0, WAITING 6 -> 0, `21.10` 4 -> 0, accepted 1970; CI green on `c2f0ec0`. |
 | 21.98 Saves that an item gives | `4b17159`, data `dae17da` (with 21.35) | Both halves reviewed: REQUEST_CHANGES -> fixed -> APPROVE; browser QA Pass 1 PASS, one minor fault fixed and checked again; print check NEW 0, GONE 0, WAITING 0, accepted 1970; CI green on `0ce06ea`. |
+| 21.99 Remove the old weapon-picking code | `08d2d17`, data `c0d2c54` | Data part: review APPROVE. App part: review REQUEST_CHANGES (test cases only) -> fixed -> APPROVE; 0 of 2,262 units differ from before; print check NEW 0, GONE 0, WAITING 0, accepted 1970; quick look in the browser; CI green on `bb48abd`. |
 | 22.00 Weapon skill on the 10th edition cards | `a3458a0` | APPROVE, no findings; QA PASS in pass 1; CI green on `4cd1efa`. |
 | 22.10 Weapon keywords on the 10th edition cards | `85c6f58` | APPROVE, two low notes that need no change; QA PASS in pass 1; CI green on `2973161`. |
 | 22.20 Ask before a delete that loses work | `79c54d5` | APPROVE three times (first version, pop-up, final look), low notes only; QA: the first version failed pass 1 and was replaced on the owner's design, whose behaviour passed, and the final look was measured in all four places; CI green on `97cd0e4`. |
@@ -1246,6 +1247,15 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Not driven in a browser: a save on an emptied type in Battle Mode (tested only). Rewordings the parser still reads as "no item", such as "+1 OC", are left to the print check.
   - Left for 21.99's branch: the sweep judges none, one, most and restored, not the counts between; the shipped code is right there (reviewer's script).
   - Docs: `src/utils/README.md`, `src/components/README.md`, `src/data/README.md`, `scripts/README.md`, `scripts/bsdata/README.md`, `designs/21.30-names-and-numbers-shown.md`, `designs/25.00-public-prose-free-data.md` and the data repo's `SKILL.md` and `DATA-NOTES.md` in the branches. Caught by: implementers; orchestrator `designs/21.30`.
+
+- [x] **21.99 Remove the old weapon-picking code** *(app and the data repo's checks; owner 2026-12-30; merged 2026-12-30: app `08d2d17`, data `c0d2c54`)*
+  - Gone: `unitWargear.ts`, `unitWarnings.ts`, `getWargearWarnings`, `getModelGroupCounterState`, `getUnitGearWarnings` and their tests. The limit arithmetic has one copy, in `wargearSelection.ts`; clicks, findings and warnings read it.
+  - The tests that compared the live code with the old one judge the live code by fixed cases now. The design's nine planted faults and eight more of the reviewer's are caught that way. The review found two that only the old comparison caught, and one that nothing caught: each has a case of its own now.
+  - No behaviour changed: 71,912 states and 140,244 clicks over all 2,262 units give the same views, warnings, prices and limits; the reviewer's own 58,179 states too.
+  - The data repo's print and [Crucible] checks read only live code and find what they found before.
+  - Done with it, from the reviews of 21.43 and 21.98: a standard item with no free slot is named when a faction change drops it (no unit does that today), and the sweep of item effects judges every count from one to the most.
+  - The last search for unused code: only test helpers and the entries the batch file lists as kept on purpose.
+  - Docs: `src/utils/README.md` and `.claude/rules/points-and-unit-size.md` in the branch; `designs/8.00-wargear-by-model-type.md` by the orchestrator. The task designs `21.35-items-change-numbers.md`, `21.98-item-saves.md` and `21.99-remove-old-wargear-code.md` (last at `08d2d17`) are deleted: what lasts is in `designs/21.30`, the module headers and those docs. Caught by: implementers; the builder named the batch file's row.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 

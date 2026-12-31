@@ -31,6 +31,8 @@
 
 Order: the data first (11.56, 11.58, 11.57, 11.59), then 11.30, 11.40, 11.60, 11.70 and last 11.52.
 
+**Before the first task:** merge data `main` into the branch of `warhammerEditionData-wt-11th-edition`, and app `main` into that of `openforge-wt-11th-edition`. The older check scripts there import app code that 21.99 removed.
+
 - [/] **11.50 Private data repo and 11th data pipeline** *(High tier)*: 11.53 (source capture) is done; open are 11.51 and 11.52 (below). Design: `warhammerEditionData/docs/10.00-11th-data-sources.md` §9.
 - [/] **11.51 11th data parser** *(High tier; steps 11.54 to 11.59, the first two done)*
   - `scripts/ed11/` turns the captures in the data repo's `11th/sources/` (never the live sites) into one file per official faction plus a gaps-and-conflicts report, the same bytes on every run. Rules, joins and traps: `11th/FORMAT.md`. Source order: Owner decisions above.
