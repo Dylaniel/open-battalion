@@ -9004,7 +9004,18 @@
           "shuriken-pistol": "Shuriken pistol"
         },
         "typeId": "voidreaver-felarch",
-        "typeName": "Voidreaver Felarch"
+        "typeName": "Voidreaver Felarch",
+        "itemEffects": [
+          {
+            "name": "Mistshield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "mistshield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -10115,7 +10126,18 @@
           "shuriken-pistol": "Shuriken pistol"
         },
         "typeId": "voidscarred-felarch",
-        "typeName": "Voidscarred Felarch"
+        "typeName": "Voidscarred Felarch",
+        "itemEffects": [
+          {
+            "name": "Mistshield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "mistshield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -12597,7 +12619,19 @@
           "avenger-shuriken-catapult": "Avenger Shuriken Catapult"
         },
         "typeId": "dire-avenger-exarch",
-        "typeName": "Dire Avenger Exarch"
+        "typeName": "Dire Avenger Exarch",
+        "itemEffects": [
+          {
+            "name": "Shimmershield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "weapon-s-diresword-and-shimmershield",
+              "weapon-s-power-glaive-and-shimmershield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -22826,7 +22860,18 @@
           "twin-shuriken-catapult": "Twin Shuriken Catapult"
         },
         "typeId": "shining-spear-exarch",
-        "typeName": "Shining Spear Exarch"
+        "typeName": "Shining Spear Exarch",
+        "itemEffects": [
+          {
+            "name": "Shimmershield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "shimmershield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -23231,7 +23276,18 @@
           "inferno-lance": "Inferno Lance"
         },
         "typeId": "skathach-wraithknight-legends",
-        "typeName": "Skathach Wraithknight [Legends]"
+        "typeName": "Skathach Wraithknight [Legends]",
+        "itemEffects": [
+          {
+            "name": "Scattershield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "left-arm-scattershield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -26058,7 +26114,16 @@
           "close-combat-weapon": "Close Combat Weapon"
         },
         "typeId": "serpents-scale-platform",
-        "typeName": "Serpent's Scale Platform"
+        "typeName": "Serpent's Scale Platform",
+        "itemEffects": [
+          {
+            "name": "Serpent Shield",
+            "set": {
+              "invulnerableSave": "5+"
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "storm-guardian": {
         "id": "storm-guardian",
@@ -31975,7 +32040,18 @@
           "ghostswords": "Ghostswords"
         },
         "typeId": "wraithblade",
-        "typeName": "Wraithblade"
+        "typeName": "Wraithblade",
+        "itemEffects": [
+          {
+            "name": "Forceshield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "weapon-ghostaxe-and-forceshield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -32338,7 +32414,18 @@
           "suncannon": "Suncannon"
         },
         "typeId": "wraithknight",
-        "typeName": "Wraithknight"
+        "typeName": "Wraithknight",
+        "itemEffects": [
+          {
+            "name": "Scattershield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "left-arm-scattershield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -32538,7 +32625,18 @@
           "scattershield": "Scattershield"
         },
         "typeId": "wraithknight",
-        "typeName": "Wraithknight"
+        "typeName": "Wraithknight",
+        "itemEffects": [
+          {
+            "name": "Scattershield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "left-arm-scattershield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

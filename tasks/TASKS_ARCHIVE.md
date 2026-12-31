@@ -138,6 +138,7 @@
 | 21.32 Rule names and values | `4d744d8`, data `5fba6e7` | Review REQUEST_CHANGES -> fixed -> re-review APPROVE (1 low); browser QA Pass 1 PASS; print check NEW 0, GONE 0, accepted 1930, 21.30 2335 -> 330; CI green on `bef380e`. |
 | 21.33 Transport, Orders and extra statlines | `a848845`, data `a0a0730` | Review REQUEST_CHANGES -> fixed -> re-review APPROVE (3 low); browser QA Pass 1 FAIL (one label) -> fixed -> loop 1 PASS; print check NEW 0, GONE 0, accepted 1980, 21.30 330 -> 0; CI green on `938faca`. |
 | 21.34 Invulnerable saves with their number | `09b3bd7`, data `961e133` | Review REQUEST_CHANGES (1 medium, 3 low) -> fixed -> re-review APPROVE (1 low); browser QA Pass 1 PASS; print check NEW 0, GONE 0, accepted 1980 -> 1974; CI green on `f75e863`. |
+| 21.35 Items that change another number | `4b17159`, data `dae17da` (with 21.98) | Same gate as 21.98. |
 | 21.40 Missing units: Titans and Unaligned Forces | `4ae0155`–`6aade1b` (closed 2026-12-29 with 21.42) | Two subtasks, each reviewed APPROVE and browser QA PASS. Print check `21.40`: 0 left. |
 | 21.41 Right units per faction | `4ae0155`, data `52a7b3f` | Review APPROVE (2 low); browser QA Pass 1 PASS; print check NEW 0, GONE 0, accepted 1709, 21.40 44 -> 29, 21.30 1629 -> 1631; CI green on `1a7cf85`. |
 | 21.42 Titans and Unaligned Forces | `6aade1b`, data `8406b5b` | Review APPROVE (5 low); browser QA Pass 1 (1A+1B) PASS; print check NEW 0, GONE 0, accepted 1854, 21.40 29 -> 0; CI green on `941a055`. |
@@ -155,6 +156,7 @@
 | 21.95 Batch 18 review and QA leftovers | `70cc10e`, data `66d5bed` | Review APPROVE (3 low); patch REQUEST_CHANGES (2 low) -> fixed -> APPROVE; last fixes APPROVE; browser QA Pass 1 PASS, re-test PASS; print check NEW 0, GONE 0, accepted 1974 -> 1970; CI green on `144f2a3`. |
 | 21.96 A faction change can't leave units behind | `5eb5f76` | Review REQUEST_CHANGES (1 medium, layout) -> fixed -> APPROVE; dialog fix APPROVE; browser QA Pass 1 FAIL (1 major, 2 minor) -> loop 1 PASS; CI green on `c233e97`. |
 | 21.97 Two [Legends] squads | `aa2b206`, data `d03d916` | Review REQUEST_CHANGES (1 medium in a test, 2 low) -> fixed -> APPROVE; browser QA Pass 1 PASS; print check NEW 0, GONE 0, WAITING 6 -> 0, `21.10` 4 -> 0, accepted 1970; CI green on `c2f0ec0`. |
+| 21.98 Saves that an item gives | `4b17159`, data `dae17da` (with 21.35) | Both halves reviewed: REQUEST_CHANGES -> fixed -> APPROVE; browser QA Pass 1 PASS, one minor fault fixed and checked again; print check NEW 0, GONE 0, WAITING 0, accepted 1970; CI green on `0ce06ea`. |
 | 22.00 Weapon skill on the 10th edition cards | `a3458a0` | APPROVE, no findings; QA PASS in pass 1; CI green on `4cd1efa`. |
 | 22.10 Weapon keywords on the 10th edition cards | `85c6f58` | APPROVE, two low notes that need no change; QA PASS in pass 1; CI green on `2973161`. |
 | 22.20 Ask before a delete that loses work | `79c54d5` | APPROVE three times (first version, pop-up, final look), low notes only; QA: the first version failed pass 1 and was replaced on the owner's design, whose behaviour passed, and the final look was measured in all four places; CI green on `97cd0e4`. |
@@ -1099,6 +1101,11 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Review REQUEST_CHANGES: every value right, but the check could miss a lost save under some notes; fixed (`5f53da7`, `f75e863`, data `38f5cab`), fresh re-review APPROVE. Browser QA Pass 1 PASS on `374e133`; the later fixes change nothing visible (script over 2,262 units), so the browser wasn't run again. Not tested: 320 px, most [Crucible] characters on screen.
   - Left open: a save that only an item gives (42 units, `known-issues.md`).
 
+- [x] **21.35 Items that change another number** *(parser, data, screen; added by the owner 2026-12-30; merged with 21.98 on 2026-12-30: app `4b17159`, data `dae17da`)*
+  - Wounds, toughness, armour save, Move, OC and Leadership that an item gives show on the statline of the models that hold it: changed and marked when all have it, with "* Changed by ..."; a line with the count when only some do. Everything else is under 21.98.
+  - Numbers print already counts in a statline aren't added twice (`IN_STATLINE`); items whose holders the text doesn't name are listed by hand (`ITEM_HOLDERS`).
+  - Weapon numbers that an item changes, and fixed equipment that stands only among the abilities, went to the parking lot (Batch 1 PL).
+
 - [x] **21.40 Missing units: Titans and Unaligned Forces** *(closed 2026-12-29 with 21.42)*
   - Subtasks: 21.41 right units per faction (`4ae0155`, data `52a7b3f`), 21.42 Titans and Unaligned Forces (`6aade1b`, data `8406b5b`).
   - The print check has no `21.40` entry left (7 unfixable differences accepted with checked reasons).
@@ -1221,6 +1228,15 @@ From the 2026-12-21 context audit. Its docs changes went straight to `main` (`58
   - Not verified: print's own datasheets (the source is a transcription); header buttons of the Crusader by keyboard.
   - The first run of the tests after the merge had one timeout (62 s of 60, `validate.test.ts`) with three heavy checks beside it; alone it takes 7 s.
   - Docs: `.claude/rules/points-and-unit-size.md`, `src/data/README.md`, `src/utils/README.md`, `scripts/README.md`, `scripts/bsdata/README.md`, `.agents/TABLETOP_RULES.md` and the data repo's `DATA-NOTES.md` in the branches; `designs/8.00` in the sync. The task design `21.97-two-legends-squads.md` (last at `8d6aa09`) is deleted: what it decided is in those. Caught by: implementers; the reviewer `designs/8.00`; orchestrator the tabletop rules.
+
+- [x] **21.98 Saves that an item gives** *(parser, data, screen; owner 2026-12-30; built and merged together with 21.35 on 2026-12-30: app `4b17159`, data `dae17da`)*
+  - A statline shows an invulnerable save its models' items give. When every model on it has the item, the save stands in the INV column; else a line under the statline says how many hold it. Cards, picker and Battle Mode read the same function, `drawItemEffects` (`src/utils/itemEffects.ts`).
+  - The parser (`scripts/bsdata/itemEffects.ts`) reads the item's text by a closed list of forms and stops on a text that names a characteristic with a number it can't read. The public data holds numbers and conditions only, no rules text. 120 units with 21.35.
+  - A model type with no models shows what its first model would have (from the browser QA: the empty Custodian Guard shield line lacked its shield); Battle Mode lists saves only for models that are there.
+  - Checked: all 120 units by a sweep that counts holders by itself; the print check compares the entries with print's own texts through code of its own (127 differences on the old data, 0 on the new); 35 of 35 outputs repeat byte for byte.
+  - Not driven in a browser: a save on an emptied type in Battle Mode (tested only). Rewordings the parser still reads as "no item", such as "+1 OC", are left to the print check.
+  - Left for 21.99's branch: the sweep judges none, one, most and restored, not the counts between; the shipped code is right there (reviewer's script).
+  - Docs: `src/utils/README.md`, `src/components/README.md`, `src/data/README.md`, `scripts/README.md`, `scripts/bsdata/README.md`, `designs/21.30-names-and-numbers-shown.md`, `designs/25.00-public-prose-free-data.md` and the data repo's `SKILL.md` and `DATA-NOTES.md` in the branches. Caught by: implementers; orchestrator `designs/21.30`.
 
 ## Batch 19 — weapon cards and delete questions (completed 2026-12-23)
 

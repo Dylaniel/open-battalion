@@ -8251,7 +8251,18 @@
           "warscythe": "Warscythe"
         },
         "typeId": "lychguard",
-        "typeName": "Lychguard"
+        "typeName": "Lychguard",
+        "itemEffects": [
+          {
+            "name": "Dispersion Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "weapons-hyperphase-sword-and-dispersion-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -13122,7 +13133,19 @@
           "twin-gauss-blaster": "Twin gauss blaster"
         },
         "typeId": "tomb-blade",
-        "typeName": "Tomb Blade"
+        "typeName": "Tomb Blade",
+        "itemEffects": [
+          {
+            "name": "Shieldvanes",
+            "set": {
+              "movement": 8,
+              "save": "3+"
+            },
+            "optionIds": [
+              "shieldvanes"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

@@ -7816,7 +7816,18 @@
           "shuriken-pistol": "Shuriken pistol"
         },
         "typeId": "voidreaver-felarch",
-        "typeName": "Voidreaver Felarch"
+        "typeName": "Voidreaver Felarch",
+        "itemEffects": [
+          {
+            "name": "Mistshield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "mistshield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -8927,7 +8938,18 @@
           "shuriken-pistol": "Shuriken pistol"
         },
         "typeId": "voidscarred-felarch",
-        "typeName": "Voidscarred Felarch"
+        "typeName": "Voidscarred Felarch",
+        "itemEffects": [
+          {
+            "name": "Mistshield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "mistshield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -11967,7 +11989,18 @@
           "close-combat-weapon": "Close Combat Weapon"
         },
         "typeId": "kabalite-archsybarite",
-        "typeName": "Kabalite Archsybarite"
+        "typeName": "Kabalite Archsybarite",
+        "itemEffects": [
+          {
+            "name": "Kabalite icon",
+            "add": {
+              "objectiveControl": 1
+            },
+            "optionIds": [
+              "equipment-kabalite-icon"
+            ]
+          }
+        ]
       },
       "kabalite-agent-with-stinger-pistol": {
         "id": "kabalite-agent-with-stinger-pistol",
@@ -13122,7 +13155,18 @@
           "close-combat-weapon": "Close Combat Weapon"
         },
         "typeId": "sybarite",
-        "typeName": "Sybarite"
+        "typeName": "Sybarite",
+        "itemEffects": [
+          {
+            "name": "Kabalite Icon",
+            "add": {
+              "objectiveControl": 1
+            },
+            "optionIds": [
+              "equipment-kabalite-icon"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

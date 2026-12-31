@@ -8844,7 +8844,15 @@
           "storm-shield": "Storm shield"
         },
         "typeId": "thunderwolf",
-        "typeName": "Thunderwolf"
+        "typeName": "Thunderwolf",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "thunderwolf-w-bolt-pistol": {
         "id": "thunderwolf-w-bolt-pistol",
@@ -10307,7 +10315,18 @@
           "storm-bolter": "Storm bolter"
         },
         "typeId": "venerable-dreadnought",
-        "typeName": "Venerable Dreadnought"
+        "typeName": "Venerable Dreadnought",
+        "itemEffects": [
+          {
+            "name": "Blizzard shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "fenrisian-great-axe-and-blizzard-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -10566,7 +10585,15 @@
           "heirloom-weapon": "Heirloom weapon"
         },
         "typeId": "wolf-guard",
-        "typeName": "Wolf Guard"
+        "typeName": "Wolf Guard",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            }
+          }
+        ]
       },
       "wolf-guard-w-bolt-pistol": {
         "id": "wolf-guard-w-bolt-pistol",
@@ -11623,7 +11650,18 @@
           "storm-shield": "Storm Shield"
         },
         "typeId": "wolf-guard-battle-leader",
-        "typeName": "Wolf Guard Battle Leader"
+        "typeName": "Wolf Guard Battle Leader",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "wounds": 6
+            },
+            "optionIds": [
+              "replace-storm-shield-storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -12798,7 +12836,18 @@
           "power-weapon": "Power weapon"
         },
         "typeId": "wolf-guard-battle-leader-in-terminator-armour-legends",
-        "typeName": "Wolf Guard Battle Leader in Terminator Armour [Legends]"
+        "typeName": "Wolf Guard Battle Leader in Terminator Armour [Legends]",
+        "itemEffects": [
+          {
+            "name": "Relic shield",
+            "set": {
+              "wounds": 6
+            },
+            "optionIds": [
+              "replace-power-weapon-relic-shield-and-close-combat-weapon"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -14073,7 +14122,18 @@
           "bolt-pistol": "Bolt pistol"
         },
         "typeId": "wolf-guard-battle-leader-on-thunderwolf-legends",
-        "typeName": "Wolf Guard Battle Leader on Thunderwolf [Legends]"
+        "typeName": "Wolf Guard Battle Leader on Thunderwolf [Legends]",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "relic-weapon-storm-shield-and-close-combat-weapon"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -14217,7 +14277,18 @@
           "master-crafted-power-weapon-and-storm-shield": "Master-crafted Power Weapon and Storm Shield"
         },
         "typeId": "wolf-guard-headtakers",
-        "typeName": "Wolf Guard Headtakers"
+        "typeName": "Wolf Guard Headtakers",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "weapon-option-master-crafted-power-weapon-and-storm-shield"
+            ]
+          }
+        ]
       },
       "hunting-wolves": {
         "id": "hunting-wolves",
@@ -14575,7 +14646,18 @@
           "master-crafted-power-weapon-and-storm-shield": "Master-crafted Power Weapon and Storm Shield"
         },
         "typeId": "wolf-guard-headtakers",
-        "typeName": "Wolf Guard Headtakers"
+        "typeName": "Wolf Guard Headtakers",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "weapon-option-master-crafted-power-weapon-and-storm-shield"
+            ]
+          }
+        ]
       },
       "hunting-wolves": {
         "id": "hunting-wolves",
@@ -15180,7 +15262,18 @@
           "close-combat-weapon": "Close combat weapon"
         },
         "typeId": "wolf-guard-pack-leader-legends",
-        "typeName": "Wolf Guard Pack Leader [Legends]"
+        "typeName": "Wolf Guard Pack Leader [Legends]",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -15832,7 +15925,18 @@
           }
         ],
         "typeId": "wolf-guard-pack-leader-in-terminator-armour-legends",
-        "typeName": "Wolf Guard Pack Leader in Terminator Armour [Legends]"
+        "typeName": "Wolf Guard Pack Leader in Terminator Armour [Legends]",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -16293,7 +16397,18 @@
           }
         ],
         "typeId": "wolf-guard-pack-leader",
-        "typeName": "Wolf Guard Pack Leader"
+        "typeName": "Wolf Guard Pack Leader",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "storm-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -16571,7 +16686,18 @@
           "storm-bolter-master-crafted-power-weapon": "Storm Bolter & Master-crafted Power Weapon"
         },
         "typeId": "wolf-guard-terminator-pack-leader",
-        "typeName": "Wolf Guard Terminator Pack Leader"
+        "typeName": "Wolf Guard Terminator Pack Leader",
+        "itemEffects": [
+          {
+            "name": "Storm Shield",
+            "set": {
+              "wounds": 4
+            },
+            "optionIds": [
+              "weapons-storm-shield-master-crafted-power-weapon"
+            ]
+          }
+        ]
       },
       "wolf-guard-terminator-w-storm-bolter": {
         "id": "wolf-guard-terminator-w-storm-bolter",
@@ -17977,7 +18103,18 @@
           "relic-weapon": "Relic Weapon"
         },
         "typeId": "wolf-lord-on-thunderwolf-legends",
-        "typeName": "Wolf Lord on Thunderwolf [Legends]"
+        "typeName": "Wolf Lord on Thunderwolf [Legends]",
+        "itemEffects": [
+          {
+            "name": "Relic shield",
+            "set": {
+              "wounds": 7
+            },
+            "optionIds": [
+              "replace-relic-weapon-relic-shield-and-close-combat-weapon"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -20686,7 +20823,18 @@
           "storm-bolter": "Storm bolter"
         },
         "typeId": "wulfen-dreadnought",
-        "typeName": "Wulfen Dreadnought"
+        "typeName": "Wulfen Dreadnought",
+        "itemEffects": [
+          {
+            "name": "Blizzard shield",
+            "set": {
+              "invulnerableSave": "4+"
+            },
+            "optionIds": [
+              "wargear-blizzard-shield"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [

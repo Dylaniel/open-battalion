@@ -15,6 +15,7 @@ Business logic lives here, not in components. Components render and call these f
 | `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits`, `isValidPoints` and `inListOrder` (the card order). Imports types only, so any module may import it |
 | `unitUtils.ts` | Points, model counts, minimum size, `hasSizeRaisedMin`, unit ids, `SUPPORTED_FACTIONS` (re-exported from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit` (Duplicate), `describeUnitComposition` (the roster line: one entry per type name, so same-named types are added up), `getStartingComposition` (a new unit's models). Imports the type layer (`typeItems.ts`, `modelTypes.ts`) to price paid wargear, so neither may import it, nor anything that does |
 | `resolveUnit.ts` | A [Crucible] character as its picks make it: `resolveUnit` (statlines, abilities, weapons), `describePickChanges`, `getStatlines`. For drawing only |
+| `itemEffects.ts` | What held items change on the statlines (`ModelGroup.itemEffects`, `Unit.itemEffects`; types in `../types/itemEffect.ts`): `drawItemEffects` (numbers, notes, marks per statline), the picker's default squad and Battle Mode's item save cards. A type with no models shows what its first model would have. For drawing only |
 | `crucibleView.ts` | [Crucible] unit screen helpers: pick change/keyword/weapon-profile lines, companion limit notes, `weaponStep` footers, empty-section text, ordered `getCrucibleSections` |
 | `pointTiers.ts`, `itemPrice.ts` | Leaf modules both sides import: the usable point tiers; an item's key and the price of one copy (`Unit.wargearPoints`) |
 | `unitNormalize.ts` | `normalizeStoredUnit`: repairs one unit built from storage or a file; leaves a `missingDatasheet` stub alone |
@@ -85,7 +86,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load (and whether it failed), and whether the loaded units are current. The whole roster comes beside the list (`rosterUnits`) |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
 | `hooks/useRemovedPicks.ts` | The unit screen's "Removed" line: cleared when the stored list is put back or replaced |
-| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; made-up units with shared limits; made-up units for `pointsByType` and `modelSwap`; `testCrucibleUnit.ts`: a made-up [Crucible] character; independent model/name oracle for `typeRemoval.sweep.test.ts` |
+| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts` | Tests only: an in-memory `Storage`; `REAL_DATA_DIR` / `HAS_REAL_DATA` (the tracked prose-free `src/data/public/`) and `PRIVATE_DATA_DIR` / `HAS_PRIVATE_DATA` (optional private link for `raw-data/` or verbatim prose tests); made-up 11th edition data put into the registry for one test; a made-up unit with paid items; made-up units with shared limits; made-up units for `pointsByType` and `modelSwap`; `testCrucibleUnit.ts`: a made-up [Crucible] character; `testItemUnit.ts`: made-up units whose items change a statline; independent model/name oracle for `typeRemoval.sweep.test.ts` |
 
 ## Data flow
 
@@ -104,7 +105,7 @@ The rules files hold the storage, import and points invariants. Also:
 - A refused click in the type layer, and a refused change in `keepWithinCeiling`, returns the same object, so `===` means nothing changed.
 - Lookups by id from data or files use own properties only, so a key such as `__proto__` is harmless.
 - `useFactionUnits` returns no units while a changed faction or edition is loading.
-- A result of `resolveUnit` never goes into army state: draw with it, and click, price and store the unit as it is. The click functions of `unitTypeWargear.ts` refuse one.
+- A result of `resolveUnit` or `drawItemEffects` never goes into army state: draw with it, and click, price and store the unit as it is. The click functions of `unitTypeWargear.ts` refuse one.
 - Only the picker hides duplicate and `inPlayOnly` datasheets. Rosters and saved armies keep every id, so never use the hook's `units` to look up a datasheet by id.
 
 ## Before you change X, also check Y
@@ -114,6 +115,7 @@ The rules files hold the storage, import and points invariants. Also:
 - **Stored unit shape:** `sanitizeStoredUnit`, `toStoredUnit` and `hydrateUnit` must read and write the same fields. A new field bumps `ARMIES_SCHEMA_VERSION`.
 - **A new unit category:** add it to `CATEGORIES`, `Army` and `StoredArmy`. The type check then finds the objects that build an army field by field, but not the mappings from category names and unit roles: `armyCategories.ts`, and the category list in `ArmyDetailTab`.
 - **A [Crucible] pick's `effect`** changes what is drawn, never a limit (`limitModifiers` do) or a price (`wargearPoints`, `weaponStep`). A new screen that shows a unit's stats, abilities or weapons calls `resolveUnit` first.
+- **Item effects** (`itemEffects.ts`) read the composition, the carried items and their caps, and never change a stored unit. A new screen that shows a statline or a save calls `drawItemEffects` after `resolveUnit`; one that lists saves with no statline passes `heldOnly`, so a type with no models adds none. The units, items and fixed holders the data has are pinned in `itemEffects.sweep.test.ts`: a data change that adds or drops one updates the pins.
 - **Model types:** `typeId` / `typeName` are not saved (picks are keyed by group id), so changing them in the data leaves saved armies as they are. `moveModel` (`unitUtils.ts`) is the only way a model changes group inside a type. It refuses a move that load would clamp away (`getPotentialBounds`).
 - **What counts as a default or a limit** (`wargearSelection.ts`, `wargearLimits.ts`, `getModelGroupBounds`): changes warnings and counters on saved armies at the next load, and the price of a unit with paid items.
 - **Limit helpers** are repeated on purpose in `typeFindings.ts` and `wargearSelection.ts`; `typeFindings.parity.test.ts` checks they agree.

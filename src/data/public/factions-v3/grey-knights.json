@@ -1943,7 +1943,16 @@
           "storm-bolter": "Storm bolter"
         },
         "typeId": "terminator",
-        "typeName": "Terminator"
+        "typeName": "Terminator",
+        "itemEffects": [
+          {
+            "name": "Ancient's Banner",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "terminator-with-narthecium": {
         "id": "terminator-with-narthecium",
@@ -8169,7 +8178,16 @@
           "storm-bolter": "Storm bolter"
         },
         "typeId": "paladin",
-        "typeName": "Paladin"
+        "typeName": "Paladin",
+        "itemEffects": [
+          {
+            "name": "Ancient's Banner",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true
+          }
+        ]
       },
       "paladin-with-heavy-weapon": {
         "id": "paladin-with-heavy-weapon",

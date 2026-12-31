@@ -1066,6 +1066,18 @@
         "name": "Daemonic Icon",
         "groupId": "daemonic-icon"
       }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
+      }
     ]
   },
   {
@@ -1197,6 +1209,18 @@
         "exclusiveWith": [],
         "name": "Daemonic Icon",
         "groupId": "daemonic-icon"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
       }
     ]
   },
@@ -10284,6 +10308,18 @@
         "exclusiveWith": [],
         "name": "Instrument of Chaos",
         "groupId": "instrument-of-chaos"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
       }
     ]
   },
@@ -21177,7 +21213,18 @@
           "witstealer-sword": "Witstealer sword"
         },
         "typeId": "keeper-of-secrets",
-        "typeName": "Keeper of Secrets"
+        "typeName": "Keeper of Secrets",
+        "itemEffects": [
+          {
+            "name": "Shining aegis",
+            "set": {
+              "save": "3+"
+            },
+            "optionIds": [
+              "wargear-shining-aegis"
+            ]
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -23613,6 +23660,18 @@
           "invulnerableSave": "4+"
         }
       }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
+      }
     ]
   },
   {
@@ -23791,6 +23850,18 @@
         "exclusiveWith": [],
         "name": "Instrument of Chaos",
         "groupId": "instrument-of-chaos"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
       }
     ]
   },
@@ -24016,6 +24087,18 @@
         "exclusiveWith": [],
         "name": "Instrument of Chaos",
         "groupId": "instrument-of-chaos"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
       }
     ]
   },
@@ -24347,6 +24430,18 @@
         "exclusiveWith": [],
         "name": "Instrument of Chaos",
         "groupId": "instrument-of-chaos"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
       }
     ]
   },
@@ -28279,6 +28374,18 @@
         "exclusiveWith": [],
         "name": "Instrument of Chaos",
         "groupId": "instrument-of-chaos"
+      }
+    ],
+    "itemEffects": [
+      {
+        "name": "Daemonic Icon",
+        "set": {
+          "leadership": "6+"
+        },
+        "optionIds": [
+          "daemonic-icon"
+        ],
+        "wholeUnit": true
       }
     ]
   },

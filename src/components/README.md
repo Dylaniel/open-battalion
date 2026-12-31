@@ -30,7 +30,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
       CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
       UnitDetailTab          one unit; draws `resolveUnit(unit)`, its clicks change the stored unit
         MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
-        UnitStatsCard        StatGrid per model type (`changed` highlights [Crucible] changes), WeaponRows (both also used by AvailableUnitRow), then each extra statline with its weapons and the transport and Orders line (`utils/unitNumbers.ts`); StatCell is one labelled value of a statline or a weapon
+        UnitStatsCard        StatGrid per model type, as `drawItemEffects` draws it (`changed` marks [Crucible] and item changes, `notes` the items that change no number), WeaponRows (both also used by AvailableUnitRow), then each extra statline with its weapons and the transport and Orders line (`utils/unitNumbers.ts`); StatCell is one labelled value of a statline or a weapon
         UnitModelsSection    "Models and Wargear": a WargearTypeBlock per model type, then UnitWargearBlock
           WargearTypeBlock   WargearItemRow per item; a one-model type adds a WargearGroupBlock per top-level choice group; WargearEffectNote
             WargearGroupBlock  WargearGroupOptionRow per option; WargearChildGroups renders nested bundle choice groups (`parentOptionId`) indented below the option row
@@ -86,7 +86,7 @@ OpenForgeApp              armies state, async load/save effects, active tab, bot
 
 ## Before you change the unit screen (task 8.04)
 
-- **Drawn and stored unit.** Stats, weapons and abilities are drawn from `resolveUnit` (`utils/resolveUnit.ts`: a [Crucible] character's follow its picks), here, in the picker row and in Battle Mode. Never hand its result to a handler.
+- **Drawn and stored unit.** Stats, weapons and abilities are drawn from `resolveUnit` (`utils/resolveUnit.ts`: a [Crucible] character's follow its picks), here, in the picker row and in Battle Mode. Over it, `drawItemEffects` (`utils/itemEffects.ts`) adds what held items change: in `UnitStatsCard`, the picker row and Battle Mode. Never hand either result to a handler.
 - **One view per render.** `UnitDetailTab` builds `getUnitTypeView`, `getUnitGearView`, `getTypeLabels`, `getHeaderReasons` and `getUnitTypeWarnings` once (`useMemo` on the unit) and passes slices down. A view can take about 11 ms, so a block or row must never build its own.
 - **Clicks derive from `prevUnit`** inside `onUpdate((prevUnit) => ...)`, through `applyTypeCountChange`, `applyTypeItemChange`, `applyTypeWargearChange` or `applyUnitGearChange`. They set `totalPoints` themselves: a header click changes the tier, and any click can add or take a paid item.
 - **What a click took away:** the `apply...` functions report it through `onRemoved`; `CrucibleNoticeBanner` is the one place it shows (the name is from 20.20, when only [Crucible] characters had it). The line stays until it is dismissed, a newer loss replaces it or the unit is left, however the unit changes meanwhile (`nextRemovedPicks`). It also clears when the stored list is put back or replaced (`revertToken`, `replaceToken`), which may bring back what it names.
