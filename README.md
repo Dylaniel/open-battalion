@@ -1,8 +1,8 @@
-# OpenBattalion — Tabletop Wargaming Army Builder
+# OpenBattalion™ — Tabletop Wargaming Army Builder
 
 A mobile-first tabletop wargaming army builder, compatible with 10th-edition squad-based tabletop army lists. Build lists by faction and detachment, scale squads model group by model group with tier-based points, designate a Warlord, and run a phase-by-phase Battle Mode at the table.
 
-> **Unofficial fan-made project:** OpenBattalion is an unofficial, fan-made tabletop wargaming army builder. It is not affiliated with, endorsed by, or sponsored by Games Workshop.
+> **Unofficial fan-made project:** OpenBattalion™ is an unofficial, fan-made tabletop wargaming army builder. It is not affiliated with, endorsed by, or sponsored by Games Workshop.
 
 Everything runs in the browser: armies are saved to `localStorage`, and there is no backend or account system.
 
@@ -50,10 +50,12 @@ Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3.
 
 AI agents start with `AGENTS.md` (Claude Code reaches it through `CLAUDE.md`), which says which guide applies to them. Contributors should read `.agents/AGENTS.md` before changing anything, the `README.md` of each folder they change, and `tasks/tasks.md` for what is in flight. A folder's `CLAUDE.md` only imports its README, so agents get it automatically.
 
-## Licence
+## License & Trademark
 
 Copyright (C) 2025–2026 Dylaniel.
 
-OpenBattalion's source code is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [`LICENSE`](LICENSE) for the full text.
+OpenBattalion™'s source code is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License, or (at your option) any later version, with additional terms under GPL-3.0 Section 7(c) and 7(e). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [`LICENSE`](LICENSE) for the full text.
 
-The licence covers this project's own code only. All third-party game names, trademarks, rules text, and datasheet content remain the property of their respective owners (including Games Workshop), and the unit data derived from the BSData community catalogues is subject to that project's own terms; neither is licensed here.
+**Trademark:** The name **OpenBattalion™**, associated logos, and official project branding are not licensed under GPL-3.0. All trademark rights are reserved; see [`TRADEMARK.md`](TRADEMARK.md) for what is permitted (including factual attribution and redistribution of unmodified code) and what requires prior written permission (including using the OpenBattalion™ name or branding for any modified fork or third-party public deployment).
+
+The GPL-3.0 license covers this project's own source code only. All third-party game names, trademarks, rules text, and datasheet content remain the property of their respective owners (including Games Workshop), and the unit data derived from the BSData community catalogues is subject to that project's own terms; neither is licensed here.
