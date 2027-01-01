@@ -33,7 +33,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
         MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
         UnitStatsCard        StatGrid per model type, as `drawItemEffects` draws it (`changed` marks [Crucible] and item changes, `notes` the items that change no number), WeaponRows (both also used by AvailableUnitRow), then each extra statline with its weapons and the transport and Orders line (`utils/unitNumbers.ts`); StatCell is one labelled value of a statline or a weapon
         UnitModelsSection    "Models and Wargear": a WargearTypeBlock per model type, then UnitWargearBlock
-          WargearTypeBlock   WargearItemRow per item; a one-model type adds a WargearGroupBlock per top-level choice group; WargearEffectNote
+          WargearTypeBlock   WargearTypeHeader, WargearItemRow per item; a one-model type adds a WargearGroupBlock per top-level choice group; WargearEffectNote
             WargearGroupBlock  WargearGroupOptionRow per option; WargearChildGroups renders nested bundle choice groups (`parentOptionId`) indented below the option row
           UnitWargearBlock   unit-level keyword and gear choices (WargearGroupBlock)
         CrucibleChoiceSections   [Crucible] unit screen: warnings, one closed AccordionCard per choice group (WargearGroupBlock + pick details / step footer), Total unit cost card
@@ -96,7 +96,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
 - **A button draws a flag the view computed by running the click** (`canIncrease`, `canDecrease`, `canAdd`, `canRemove`), so the two never disagree.
 - **How an item class is drawn** is `ITEM_PRESENTATION` in `WargearItemRow.tsx` (owner questions Q1 and Q2 in `tasks/parking-lot.md`). Change the answer there only.
 - **Names:** use the `getTypeLabels` label, never `view.name`, in anything the user reads: two types can share a name. Accessible names carry the item and the type ("Add Pyrecannon to Sternguard Veteran"); QA finds buttons by them.
-- **Reasons:** every disabled button has one (`title` plus hidden text), except a "-" at 0. Render hidden text only when a control's `aria-describedby` points at it.
+- **Reasons:** every disabled button has one (`title` plus visible muted text pointed at by `aria-describedby`), except a "-" at 0. Render a reason element only when a control's `aria-describedby` points at it.
 - A unit with no `modelGroups` uses `UnitCompositionSection`, and a `missingDatasheet` stub shows only its message.
 
 ## Rules that load with some files

@@ -1,45 +1,51 @@
 import type { ReactNode } from 'react';
-import type { WargearAction, WargearOptionView } from '../utils/wargearSelection';
+import { getGroupOptionReason } from '../utils/typeReasons';
+import type { WargearAction, WargearGroupView, WargearOptionView } from '../utils/wargearSelection';
 import StepperButton from './StepperButton';
 import WargearChildGroups from './WargearChildGroups';
 import WargearPriceChip from './WargearPriceChip';
-import type { WargearGroupView } from '../utils/wargearSelection';
 
 interface WargearGroupOptionRowProps {
-  kind: 'select' | 'counter';
+  group: WargearGroupView;
   option: WargearOptionView;
-  optionCount: number;
   ownerLabel: string;
   radioName: string;
-  unavailable: boolean;
   unavailableId: string;
-  disabledReason: string;
   baseId: string;
   childGroups?: WargearGroupView[];
   onChange: (optionId: string, action: WargearAction) => void;
   renderOptionDetail?: (option: WargearOptionView) => ReactNode;
 }
 
+const reasonCls = 'text-[11px] leading-snug text-of-subtle dark:text-of-subtle-dark';
+
 /** One option row (radio/checkbox or counter) of a `WargearGroupBlock`, plus any nested child groups. */
 export default function WargearGroupOptionRow({
-  kind,
+  group,
   option,
-  optionCount,
   ownerLabel,
   radioName,
-  unavailable,
   unavailableId,
-  disabledReason,
   baseId,
   childGroups,
   onChange,
   renderOptionDetail,
 }: WargearGroupOptionRowProps) {
+  const { kind, unavailable } = group;
+  const optionCount = group.options.length;
   const selectDisabled = option.count === 0 && !option.canAdd;
+  const selectReason = selectDisabled ? getGroupOptionReason(group, option, 'select') : undefined;
+  const addReason = !option.canAdd ? getGroupOptionReason(group, option, 'add') : undefined;
+  const removeReason =
+    option.count > 0 && !option.canRemove
+      ? getGroupOptionReason(group, option, 'remove')
+      : undefined;
   const selectReasonId = `${baseId}-${option.id}-sel-reason`;
   const addReasonId = `${baseId}-${option.id}-add-reason`;
-  const describe = (fallbackId: string): string | undefined =>
-    unavailable ? unavailableId : fallbackId;
+  const removeReasonId = `${baseId}-${option.id}-rem-reason`;
+  const bothDifferent =
+    addReason !== undefined && removeReason !== undefined && addReason !== removeReason;
+  const describe = (fallbackId: string): string => (unavailable ? unavailableId : fallbackId);
   return (
     <li>
       {kind === 'select' ? (
@@ -51,7 +57,7 @@ export default function WargearGroupOptionRow({
             name={radioName}
             checked={option.count > 0}
             disabled={selectDisabled}
-            title={selectDisabled ? disabledReason : undefined}
+            title={selectReason}
             aria-describedby={selectDisabled ? describe(selectReasonId) : undefined}
             onClick={() => {
               if (option.count > 0 && option.canRemove) onChange(option.id, 'remove');
@@ -61,16 +67,16 @@ export default function WargearGroupOptionRow({
             }}
             className={`${renderOptionDetail ? 'mt-0.5 ' : ''}h-4 w-4 shrink-0 accent-of-primary dark:accent-of-primary-dark`}
           />
-          {selectDisabled && !unavailable && (
-            <span id={selectReasonId} className="sr-only">
-              {disabledReason}
-            </span>
-          )}
           <div className="min-w-0 flex-1">
             <span className="break-words text-sm">
               {option.name}
               {option.points !== undefined && <WargearPriceChip points={option.points} />}
             </span>
+            {selectReason !== undefined && !unavailable && (
+              <p id={selectReasonId} className={reasonCls}>
+                {selectReason}
+              </p>
+            )}
             {renderOptionDetail?.(option)}
           </div>
         </label>
@@ -81,12 +87,24 @@ export default function WargearGroupOptionRow({
               {option.name}
               {option.points !== undefined && <WargearPriceChip points={option.points} />}
             </span>
+            {removeReason !== undefined && !unavailable && (
+              <p id={removeReasonId} className={reasonCls}>
+                {bothDifferent ? `−: ${removeReason}` : removeReason}
+              </p>
+            )}
+            {addReason !== undefined && !unavailable && addReason !== removeReason && (
+              <p id={addReasonId} className={reasonCls}>
+                {bothDifferent ? `+: ${addReason}` : addReason}
+              </p>
+            )}
             {renderOptionDetail?.(option)}
           </div>
           <div className="flex shrink-0 items-center space-x-3">
             <StepperButton
               variant="secondary"
               aria-label={`Remove ${option.name} from ${ownerLabel}`}
+              title={removeReason}
+              aria-describedby={removeReason !== undefined ? describe(removeReasonId) : undefined}
               onClick={() => onChange(option.id, 'remove')}
               disabled={!option.canRemove}
             >
@@ -98,18 +116,13 @@ export default function WargearGroupOptionRow({
             <StepperButton
               variant="primary"
               aria-label={`Add ${option.name} to ${ownerLabel}`}
-              title={!option.canAdd ? disabledReason : undefined}
-              aria-describedby={!option.canAdd ? describe(addReasonId) : undefined}
+              title={addReason}
+              aria-describedby={addReason !== undefined ? describe(addReasonId) : undefined}
               onClick={() => onChange(option.id, 'add')}
               disabled={!option.canAdd}
             >
               +
             </StepperButton>
-            {!option.canAdd && !unavailable && (
-              <span id={addReasonId} className="sr-only">
-                {disabledReason}
-              </span>
-            )}
           </div>
         </div>
       )}

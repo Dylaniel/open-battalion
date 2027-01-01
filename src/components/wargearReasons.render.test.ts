@@ -1,0 +1,199 @@
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import type { Unit } from '../types/army';
+import { HAS_REAL_DATA, loadRealFactionSync } from '../utils/testRealData';
+import { getHeaderReasons } from '../utils/typeReasons';
+import {
+  applyTypeItemChange,
+  applyTypeWargearChange,
+  getUnitTypeView,
+} from '../utils/unitTypeWargear';
+import { createArmyUnit } from '../utils/unitUtils';
+import WargearEffectNote from './WargearEffectNote';
+import WargearGroupBlock from './WargearGroupBlock';
+import WargearItemRow from './WargearItemRow';
+import WargearTypeBlock from './WargearTypeBlock';
+
+const real = (faction: string, id: string): Unit =>
+  createArmyUnit((loadRealFactionSync(faction) as Unit[]).find((u) => u.id === id) as Unit);
+
+const noop = () => {};
+
+describe('WargearEffectNote (Note 3)', () => {
+  it('omits +/- sign when withSign is false and pluralizes counts > 1', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(WargearEffectNote, {
+        id: 'note-1',
+        sign: '+',
+        withSign: false,
+        effects: [{ key: 'model:grenadier', name: 'Grenadier', delta: -2 }],
+      })
+    );
+    expect(html).toContain('>also removes 2 Grenadiers<');
+    expect(html).not.toContain('+ also');
+    expect(html).not.toContain('− also');
+  });
+
+  it('keeps +/- sign by default for counter buttons', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(WargearEffectNote, {
+        id: 'note-2',
+        sign: '+',
+        effects: [{ key: 'flamer', name: 'Flamer', delta: 1 }],
+      })
+    );
+    expect(html).toContain('>+ also adds 1 Flamer<');
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('wargear reason rendering (Notes 1b, 2c, 3, 4b, 5, 6)', () => {
+  it('Note 1b & 4b: WargearTypeBlock sets tabIndex={-1} for focus fallback and renders visible reasons', () => {
+    const base = real('adeptus-mechanicus', 'sicarian-infiltrators');
+    const unit: Unit = {
+      ...base,
+      composition: {
+        'sicarian-infiltrator-power-weapon-stubcarbine': 3,
+        'sicarian-infiltrator-taser-goad-flechette-blaster': 0,
+        'sicarian-infiltrator-princeps-power-weapon-stub-carbine': 1,
+        'sicarian-infiltrator-princeps-taser-goad-flechette-blaster': 1,
+      },
+    };
+    const views = getUnitTypeView(unit);
+    const princeps = views.find((v) => v.id === 'sicarian-infiltrator-princeps')!;
+    const reasons = getHeaderReasons(unit, views)[princeps.id];
+    const html = renderToStaticMarkup(
+      React.createElement(WargearTypeBlock, {
+        view: princeps,
+        label: 'Sicarian Infiltrator Princeps',
+        reasons,
+        onItemChange: noop,
+        onCountChange: noop,
+        onGroupChange: noop,
+      })
+    );
+    expect(html).toContain('tabindex="-1"');
+    expect(html).toContain('Add another model or remove a weapon first');
+    expect(html).not.toContain('class="sr-only">Add another model or remove a weapon first');
+  });
+
+  it('Note 3: Death Korps Heavy Weapons Team checkbox hint has no leading +/- and pluralizes', () => {
+    const unit = real('astra-militarum', 'death-korps-grenadier-squad-legends');
+    const hwt = getUnitTypeView(unit).find((v) => v.id === 'heavy-weapons-team')!;
+    const html = renderToStaticMarkup(
+      React.createElement(WargearTypeBlock, {
+        view: hwt,
+        label: 'Heavy Weapons Team',
+        reasons: getHeaderReasons(unit, getUnitTypeView(unit))[hwt.id],
+        onItemChange: noop,
+        onCountChange: noop,
+        onGroupChange: noop,
+      })
+    );
+    expect(html).toContain('>also removes 2 Grenadiers<');
+  });
+
+  it('Note 4b: WargearItemRow renders visible muted reason text linked by aria-describedby', () => {
+    let unit = real('aeldari', 'corsair-skyreavers');
+    unit = applyTypeItemChange(unit, 'skyreaver', 'corsair blaster', 'add');
+    unit = applyTypeItemChange(unit, 'skyreaver', 'flamer', 'add');
+    const fusion = getUnitTypeView(unit)
+      .find((v) => v.id === 'skyreaver')!
+      .items.find((i) => i.key === 'fusion gun')!;
+    const html = renderToStaticMarkup(
+      React.createElement(WargearItemRow, {
+        item: fusion,
+        typeLabel: 'Skyreaver',
+        onChange: noop,
+      })
+    );
+    expect(html).toContain('Press &quot;-&quot; on Close Combat Weapon first');
+    expect(html).not.toContain('class="sr-only">Press');
+    expect(html).toContain('aria-describedby=');
+  });
+
+  it('Note 2c & 4b: Crisis Fireknife Shas’vre disabled "-" has title, aria-describedby, and visible reason', () => {
+    const unit = real('t-au-empire', 'crisis-fireknife-battlesuits');
+    const weapons = getUnitTypeView(unit)
+      .find((v) => v.id === 'crisis-fireknife-shasvre')!
+      .groups!.find((g) => g.id === 'weapons')!;
+    const html = renderToStaticMarkup(
+      React.createElement(WargearGroupBlock, {
+        group: weapons,
+        ownerLabel: "Crisis Fireknife Shas'vre",
+        onChange: noop,
+      })
+    );
+    expect(html).toContain('Add 1 Plasma rifle instead');
+    expect(html).toContain('Add 1 Missile pod instead');
+    expect(html).toContain('title="Add 1 Plasma rifle instead"');
+    expect(html).toContain('aria-describedby=');
+    expect(html).not.toContain('class="sr-only"');
+  });
+
+  it('Note 5: Krieg Command Squad Bolt pistol shows visible Select Laspistol first reason', () => {
+    const base = real('astra-militarum', 'krieg-command-squad');
+    const unit = applyTypeWargearChange(
+      base,
+      'veteran-guardsman-w-chainsword',
+      'laspistol-plasma-pistol',
+      'select'
+    );
+    const group = getUnitTypeView(unit)
+      .find((v) => v.id === 'veteran-guardsman-w-chainsword')!
+      .groups!.find((g) => g.id === 'laspistol')!;
+    const html = renderToStaticMarkup(
+      React.createElement(WargearGroupBlock, {
+        group,
+        ownerLabel: 'Veteran Guardsman',
+        onChange: noop,
+      })
+    );
+    expect(html).toContain('Select Laspistol first');
+    expect(html).not.toContain('class="sr-only"');
+  });
+
+  it('Note 6: Broadside Shas’vre shows shared cap context and explicit None radio option', () => {
+    const raw = (loadRealFactionSync('t-au-empire') as Unit[]).find(
+      (u) => u.id === 'broadside-battlesuits'
+    ) as Unit;
+    let unit = createArmyUnit(raw);
+    unit = applyTypeWargearChange(
+      unit,
+      'broadside-shasvre',
+      'support-systems-0-2-weapon-support-system',
+      'add'
+    );
+    unit = applyTypeWargearChange(
+      unit,
+      'broadside-shasvre',
+      'secondary-weapons-twin-plasma-rifle',
+      'select'
+    );
+    const vre = getUnitTypeView(unit).find((v) => v.id === 'broadside-shasvre')!;
+    const support = vre.groups!.find((g) => g.id === 'support-systems-0-2')!;
+    const secondary = vre.groups!.find((g) => g.id === 'secondary-weapons')!;
+
+    const supportHtml = renderToStaticMarkup(
+      React.createElement(WargearGroupBlock, {
+        group: support,
+        ownerLabel: "Broadside Shas'vre",
+        onChange: noop,
+      })
+    );
+    expect(supportHtml).toContain('1 of 2 (2 of 2 shared)');
+    expect(supportHtml).toContain('1 slot used by Secondary Weapons');
+
+    const secondaryHtml = renderToStaticMarkup(
+      React.createElement(WargearGroupBlock, {
+        group: secondary,
+        ownerLabel: "Broadside Shas'vre",
+        onChange: noop,
+      })
+    );
+    expect(secondaryHtml).toContain('>None<');
+    const names = Array.from(secondaryHtml.matchAll(/name="([^"]+)"/g)).map((m) => m[1]);
+    expect(names.length).toBe(3); // None + 2 weapon options
+    expect(new Set(names).size).toBe(1); // all share the same unique radio group name
+  });
+});

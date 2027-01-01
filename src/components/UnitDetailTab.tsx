@@ -72,7 +72,7 @@ export default function UnitDetailTab({
 
   const change = (apply: (from: Unit, onRemoved?: OnPicksRemoved) => Unit) => {
     let said = NOTHING_REMOVED;
-    apply(unit, (takenOff, withModel) => (said = { takenOff, withModel }));
+    apply(unit, (takenOff, withModel, counts) => (said = { takenOff, withModel, counts }));
     const accepted = onUpdate((prevUnit) => apply(prevUnit));
     setRemoved((standing) => nextRemovedPicks(standing, said, accepted));
   };
@@ -110,7 +110,7 @@ export default function UnitDetailTab({
       <div className="pointer-events-none sticky top-of-topbar z-30 [&>*]:pointer-events-auto">
         {refusal}
         <CrucibleNoticeBanner
-          notice={describeRemovedPicks(removed.takenOff, removed.withModel)}
+          notice={describeRemovedPicks(removed.takenOff, removed.withModel, removed.counts)}
           onDismiss={() => setRemoved(NOTHING_REMOVED)}
         />
       </div>
