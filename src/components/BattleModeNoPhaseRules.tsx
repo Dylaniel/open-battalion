@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { BattleModeRule } from '../utils/battleModeRules';
 import AccordionCard from './AccordionCard';
-import BattleModeRuleCard from './BattleModeRuleCard';
+import BattleModeRuleList from './BattleModeRuleList';
 
 interface BattleModeNoPhaseRulesProps {
   rules: BattleModeRule[];
@@ -26,11 +26,7 @@ export default function BattleModeNoPhaseRules({
       title="Passive or no set phase"
       subtitle={`${rules.length} to check in any phase`}
     >
-      <div className="space-y-3">
-        {rules.map((rule, idx) => (
-          <BattleModeRuleCard key={idx} rule={rule} />
-        ))}
-      </div>
+      <BattleModeRuleList rules={rules} />
     </AccordionCard>
   );
 }

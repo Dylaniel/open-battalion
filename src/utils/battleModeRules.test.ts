@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Army, DetachmentBonus, GamePhase, Unit } from '../types/army';
-import { getBattleModeRules, type BattleModeRule } from './battleModeRules';
+import { getBattleModeRules, groupBattleModeRules, type BattleModeRule } from './battleModeRules';
 import { HERO, heroWith } from './testCrucibleUnit';
 import { itemGroup, itemUnit } from './testItemUnit';
 
@@ -338,5 +338,30 @@ describe('saves that items give', () => {
   it('gives no card for an item nobody holds, or for an 11th edition army', () => {
     expect(cards(guard(0))).toEqual([]);
     expect(cards(guard(3), { edition: '11th' })).toEqual([]);
+  });
+
+  it('carries optional group on BattleModeRule and keeps groups separated per unit', () => {
+    const chosen = unit('Chosen Hero', {
+      abilities: [
+        { name: 'Option A', description: 'Do A.', group: 'Stances' },
+        { name: 'Plain', description: 'Always on.' },
+        { name: 'Option B', description: 'Do B.', group: 'Stances' },
+      ],
+    });
+    const other = unit('Other Hero', {
+      abilities: [{ name: 'Option C', description: 'Do C.', group: 'Stances' }],
+    });
+    const rules = getBattleModeRules(army([chosen, other]), 'All').forPhase;
+    expect(rules.map((r) => [r.unitName, r.ruleName, r.group])).toEqual([
+      ['Chosen Hero', 'Option A', 'Stances'],
+      ['Chosen Hero', 'Plain', undefined],
+      ['Chosen Hero', 'Option B', 'Stances'],
+      ['Other Hero', 'Option C', 'Stances'],
+    ]);
+    const grouped = groupBattleModeRules(rules);
+    expect(grouped).toHaveLength(3);
+    expect(grouped[0]).toMatchObject({ kind: 'group', unitName: 'Chosen Hero', group: 'Stances' });
+    expect(grouped[1]).toMatchObject({ kind: 'single', rule: { ruleName: 'Plain' } });
+    expect(grouped[2]).toMatchObject({ kind: 'group', unitName: 'Other Hero', group: 'Stances' });
   });
 });

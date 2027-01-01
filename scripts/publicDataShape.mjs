@@ -64,7 +64,7 @@ const PROSE_KEYS = new Set([
   'legend',
 ]);
 const OPTION_ARRAYS = new Set(['availableOptions', 'unitWargearOptions']);
-const ABILITY_KEYS = new Set(['name', 'phase']);
+const ABILITY_KEYS = new Set(['name', 'phase', 'group']);
 const BONUS_KEYS = new Set(['validationKeys', 'name', 'phase']);
 const OVERLAY_KEYS = ['baseFaction', 'excludedBaseUnitIds'];
 const MAX_ABILITY_TEXT = 80;

@@ -388,6 +388,7 @@ const abilityObject: Fields<Ability> = {
   name: 'required',
   description: 'optional',
   phase: 'optional',
+  group: 'optional',
 };
 const modelsCount: Fields<ModelsCount> = {
   kind: 'required',
@@ -726,6 +727,7 @@ const abilityObjectTypes = {
   name: sString,
   description: sString,
   phase: sArray(sRef('gamePhase')),
+  group: sString,
 } as const satisfies ValueMap<Ability>;
 
 const modelsCountTypes = {

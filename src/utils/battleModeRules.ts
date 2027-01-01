@@ -7,7 +7,7 @@
  */
 import type { Army, DetachmentBonus, GamePhase, Unit } from '../types/army';
 import type { StratagemEntry } from '../types/reference';
-import { abilityParts } from './abilityDisplay';
+import { abilityGroup, abilityParts } from './abilityDisplay';
 import { getArmyUnits } from './armyDefinitions';
 import { shownAbilities } from './chapterRule';
 import { invulnerableSaveRuleNames } from './invulnerableSave';
@@ -23,11 +23,50 @@ export interface BattleModeRule {
   ruleName: string;
   /** Absent for a rule the data gives no text (the public prose-free data). */
   description?: string;
+  /** Optional heading for selectable abilities printed as a "choose one" section. */
+  group?: string;
   source: RuleSource;
   weaponName?: string;
   /** Empty when the rule is tied to no phase. */
   phases: GamePhase[];
 }
+
+export type GroupedBattleModeEntry =
+  | { kind: 'single'; rule: BattleModeRule }
+  | { kind: 'group'; unitName: string; group: string; rules: BattleModeRule[] };
+
+/**
+ * Groups Battle Mode rules sharing the same unit and non-empty `group` heading at the position of
+ * their first member. Two units with the same heading stay separate.
+ */
+export const groupBattleModeRules = (
+  rules: readonly BattleModeRule[]
+): GroupedBattleModeEntry[] => {
+  const out: GroupedBattleModeEntry[] = [];
+  const byKey = new Map<string, Extract<GroupedBattleModeEntry, { kind: 'group' }>>();
+  for (const rule of rules) {
+    const group = rule.group?.trim();
+    if (group === undefined || group === '') {
+      out.push({ kind: 'single', rule });
+      continue;
+    }
+    const key = `${rule.unitName}\0${group}`;
+    const existing = byKey.get(key);
+    if (existing !== undefined) {
+      existing.rules.push(rule);
+    } else {
+      const bucket: Extract<GroupedBattleModeEntry, { kind: 'group' }> = {
+        kind: 'group',
+        unitName: rule.unitName,
+        group,
+        rules: [rule],
+      };
+      byKey.set(key, bucket);
+      out.push(bucket);
+    }
+  }
+  return out;
+};
 
 export interface BattleModeRules {
   /** The rules for the chosen phase; every rule when the choice is "All". */
@@ -82,10 +121,12 @@ const unitRules = (stored: Unit, keys: readonly string[], army: Army): BattleMod
   ).map((ruleName) => ({ unitName: unit.name, ruleName, source: 'Ability', phases: [] }));
   const abilities: BattleModeRule[] = shownAbilities(unit, army).map((ability) => {
     const { name, description } = abilityParts(ability);
+    const group = abilityGroup(ability);
     return {
       unitName: unit.name,
       ruleName: name,
       ...(description === undefined ? {} : { description }),
+      ...(group === undefined ? {} : { group }),
       source: 'Ability',
       phases: resolvePhases(typeof ability === 'string' ? undefined : ability.phase, description),
     };

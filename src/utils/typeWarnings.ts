@@ -16,9 +16,10 @@ import { collectFindings, isDerivedShortfall, optionLabel } from './typeFindings
 import { formatUnitGearWarning } from './unitGear';
 import type { WargearCounts } from './wargearSelection';
 
-/** "Weapon" -> "a weapon"; a plural name ("Arm Weapons") -> "arm weapons". */
+/** "Weapon" -> "a weapon"; "Allegiance" -> "an allegiance"; plural ("Arm Weapons") -> "arm weapons". */
 const chooseLabel = (groupName: string): string => {
   const lower = groupName.trim().toLowerCase();
+  if (/^[aeiou]/.test(lower) && !lower.endsWith('s')) return `an ${lower}`;
   return lower.endsWith('s') ? lower : `a ${lower}`;
 };
 

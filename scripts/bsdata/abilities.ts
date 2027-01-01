@@ -28,6 +28,7 @@ import {
   normaliseRuleName,
   removedRuleKey,
   resolveAddedRules,
+  stripAbilityMarkup,
 } from './addedRules';
 import type { RuleValueOverride } from './addedRules';
 import { CTAN_POWERS_PROFILE, META_SUBTREES, MELEE_PROFILE, RANGED_PROFILE, attr, listOf, newDiagnostics, resolve } from './common';
@@ -58,6 +59,66 @@ export const CHOICE_ABILITY_PROFILES: readonly string[] = [
   'Warmaster',
   'Wrathful Presence',
 ];
+
+/**
+ * Plain `Abilities` profiles that print as a "choose one" section on the datasheet (task 27.20).
+ * Keyed by BSData datasheet id so headings never leak onto unrelated datasheets sharing a name.
+ */
+export interface PlainChoiceAbilityGroup {
+  datasheetId: string;
+  group: string;
+  names: readonly string[];
+}
+
+export const PLAIN_CHOICE_ABILITY_GROUPS: readonly PlainChoiceAbilityGroup[] = [
+  {
+    datasheetId: '9f5f-d769-7900-c8a1',
+    group: 'Relics of the Matriarchs',
+    names: [
+      'The Fiery Heart (Aura)',
+      'Censer of the Sacred Rose (Aura)',
+      'Simulacrum of the Ebon Chalice (Aura)',
+      'Simulacrum of the Argent Shroud (Aura)',
+      'Icon of the Valorous Heart (Aura)',
+      'Petals of the Bloody Rose (Aura)',
+    ],
+  },
+  {
+    datasheetId: '7135-8430-eb02-ded4',
+    group: 'Icon of War',
+    names: ['Fanatical Devotion', 'Adaptive Tactics', 'The Fires of Mars'],
+  },
+  {
+    datasheetId: '635b-21f4-f801-453',
+    group: 'Vanguard of the Dark City',
+    names: ['Masters of the Shadowed Sky', 'Speed of the Kill', 'Visions of Butchery'],
+  },
+  {
+    datasheetId: '1e0a-cf2b-6602-2a34',
+    group: 'Daemon Prince of Slaanesh',
+    names: ['Beguiling Form', 'Daemonic Speed', 'Enthralling Hypnosis (Aura)'],
+  },
+];
+
+/** Returns the "choose one" section heading for a selectable ability candidate, if any. */
+export const choiceAbilityGroupOf = (
+  datasheetId: string | undefined,
+  candidate: Pick<Candidate, 'name' | 'displayName' | 'part'>,
+  plainGroups: readonly PlainChoiceAbilityGroup[] = PLAIN_CHOICE_ABILITY_GROUPS
+): string | undefined => {
+  const profileType = candidate.part === undefined ? undefined : attr(candidate.part.node, 'typeName');
+  if (profileType !== undefined && CHOICE_ABILITY_PROFILES.includes(profileType)) {
+    return profileType;
+  }
+  if (datasheetId === undefined) return undefined;
+  const shownName = normaliseRuleName(candidate.displayName ?? candidate.name);
+  const rawName = normaliseRuleName(candidate.name);
+  for (const row of plainGroups) {
+    if (row.datasheetId !== datasheetId) continue;
+    if (row.names.includes(shownName) || row.names.includes(rawName)) return row.group;
+  }
+  return undefined;
+};
 
 /** Beside one of these, a rule link only explains its text. */
 const EXPLAINING_PROFILES: readonly string[] = [ABILITY_PROFILE, ...CHOICE_ABILITY_PROFILES];
@@ -203,6 +264,7 @@ const isCrusadeContent = (node: XmlNode): boolean => /^\s*crusade content/i.test
 export interface NamedAbility {
   name: string;
   description: string;
+  group?: string;
 }
 
 /** Why something found beneath a datasheet is not one of its abilities. Most telling first. */
@@ -832,10 +894,15 @@ const walkDatasheet = (
 
   return {
     added,
-    abilities: keptCandidates(ordered).map((c) => ({
-      name: normaliseRuleName(candidateDisplayName(c)),
-      description: c.description,
-    })),
+    abilities: keptCandidates(ordered).map((c) => {
+      const ability: NamedAbility = {
+        name: normaliseRuleName(candidateDisplayName(c)),
+        description: stripAbilityMarkup(c.description),
+      };
+      const group = choiceAbilityGroupOf(datasheetId, c);
+      if (group !== undefined) ability.group = group;
+      return ability;
+    }),
     candidates: found.concat(sheetRules),
     ordered,
     unknownConditions: Array.from(new Set(unknownConditions)),

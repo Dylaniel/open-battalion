@@ -28,6 +28,7 @@ import {
   normaliseRuleName,
   removedRuleKey,
   resolveAddedRules,
+  stripAbilityMarkup,
   unusedAddedRules,
   unusedRemovedRules,
   unusedRuleValueOverrides,
@@ -69,6 +70,24 @@ describe('normaliseRuleName', () => {
     expect(normaliseRuleName('Old Scout [Legends]')).toBe('Old Scout [Legends]');
     expect(normaliseRuleName('Lucky Banner [Totem]')).toBe('Lucky Banner [Totem]');
     expect(normaliseRuleName('Plain Name')).toBe('Plain Name');
+    expect(normaliseRuleName('Echo Pulse:')).toBe('Echo Pulse');
+    expect(normaliseRuleName('Echo Pulse:  ')).toBe('Echo Pulse');
+    expect(normaliseRuleName('  Echo Pulse  ')).toBe('Echo Pulse');
+    expect(normaliseRuleName('Damaged: 1-6 wounds remaining')).toBe('Damaged: 1-6 wounds remaining');
+  });
+});
+
+describe('stripAbilityMarkup', () => {
+  it('removes BSData emphasis markup while preserving placeholders, bullets, and single asterisks', () => {
+    expect(stripAbilityMarkup('^^**Fortifications**^^ and **^^Transport^^**')).toBe(
+      'Fortifications and Transport'
+    );
+    expect(stripAbilityMarkup('[^^Lethal Hits^^] vs ^**Vehicle**')).toBe(
+      '[Lethal Hits] vs Vehicle'
+    );
+    expect(stripAbilityMarkup('Select <FACTION> unit.\n■ First item\n*Note text')).toBe(
+      'Select <FACTION> unit.\n■ First item\n*Note text'
+    );
   });
 });
 

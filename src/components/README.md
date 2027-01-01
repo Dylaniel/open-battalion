@@ -41,7 +41,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
         UnitCompositionSection   units with no modelGroups
         UnitAbilitiesSection
       BattleModeTab          read-only rules by phase (`utils/battleModeRules.ts`): BattleModePhaseSelector,
-                             BattleModeRuleCard, BattleModeStratagems (the Reference tab's
+                             BattleModeRuleList, BattleModeRuleCard, BattleModeStratagems (the Reference tab's
                              ReferenceStratagems), BattleModeNoPhaseRules
 ```
 

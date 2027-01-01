@@ -463,6 +463,22 @@ describe('the ability rows of one datasheet', () => {
     expect(correctionProblems(unseen)).toEqual([expect.stringMatching(/changes nothing kept/)]);
   });
 
+  it('matches an ability correction whose value still carries BSData emphasis markup', () => {
+    const markedRow = row({
+      profileId: 'a',
+      characteristic: 'Description',
+      bsdata: 'Old ^^**words**^^.',
+      value: 'New ^^**words**^^.',
+    });
+    const node = ability('A', 'Old ^^**words**^^.');
+    const run = newCorrectionRun([markedRow]);
+    const corrected = correctProfiles(run, 'd', indexOf({ a: node }));
+    reading(node);
+    corrected.settle(unitShowing([{ name: 'A', description: 'New words.' }]));
+    corrected.restore();
+    expect(correctionProblems(run)).toEqual([]);
+  });
+
   it('does not count a unit that shows the words without reading the profile', () => {
     const run = newCorrectionRun([textRow]);
     const corrected = correctProfiles(run, 'd', indexOf({ a: ability('A', 'Old words.') }));
