@@ -85,11 +85,17 @@ const accumulateCounts = (
   names: readonly string[],
   counts?: Readonly<Record<string, number>>
 ): void => {
-  const seen = new Map<string, number>();
+  const seenOwned = new Set<string>();
   names.forEach((name) => {
     const key = itemKeyOf(name);
-    const add = counts !== undefined && !seen.has(key) ? (counts[key] ?? 1) : 1;
-    seen.set(key, 1);
+    let add = 1;
+    if (counts !== undefined && Object.prototype.hasOwnProperty.call(counts, key)) {
+      if (seenOwned.has(key)) return;
+      seenOwned.add(key);
+      const count = counts[key];
+      if (count <= 0) return;
+      add = count;
+    }
     const existing = target.get(key);
     if (existing !== undefined) existing.count += add;
     else target.set(key, { name, count: add });

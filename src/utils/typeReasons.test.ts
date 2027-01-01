@@ -405,8 +405,8 @@ describe.runIf(HAS_REAL_DATA)('batch 26 task 27.40 actionable reasons', { timeou
     expect(getGroupOptionReason(weapons, plasma, 'remove')).toBe('Add 1 Missile pod instead');
     expect(
       getGroupOptionReason(
-        { ...weapons, options: [{ ...missile, canAdd: false }] },
-        { ...missile, canAdd: false },
+        { ...weapons, options: [{ ...missile, canAdd: false, removeInsteadAdd: undefined }] },
+        { ...missile, canAdd: false, removeInsteadAdd: undefined },
         'remove'
       )
     ).toBe('At the minimum required');
@@ -479,5 +479,27 @@ describe.runIf(HAS_REAL_DATA)('batch 26 task 27.40 actionable reasons', { timeou
     unit = applyTypeCountChange(unit, 'atalan-wolfquad', 1);
     const reasons = getHeaderReasons(unit, getUnitTypeView(unit));
     expect(reasons['atalan-jackal'].decrease).toBe('Remove 1 Atalan Wolfquad first');
+  });
+
+  it('Finding 2: Wulfen Dreadnought and Warhound Titan never emit misleading Add-instead reasons', () => {
+    const wulfen = real(loadRealFactionSync('space-wolves'), 'wulfen-dreadnought');
+    const wulfenGroup = view(wulfen, 'wulfen-dreadnought').groups!.find((g) => g.id === 'wargear')!;
+    const claw = wulfenGroup.options.find((o) => o.id === 'wargear-great-wolf-claw')!;
+    expect(claw.count).toBe(1);
+    expect(claw.canRemove).toBe(false);
+    expect(claw.removeInsteadAdd).toBeUndefined();
+    expect(getGroupOptionReason(wulfenGroup, claw, 'remove')).toBe('At the minimum required');
+
+    const warhound = real(loadRealFactionSync('space-marines'), 'warhound-titan');
+    const warhoundGroup = view(warhound, 'warhound-titan').groups!.find((g) => g.id === 'weapons')!;
+    const vulcan = warhoundGroup.options.find(
+      (o) => o.id === 'weapons-warhound-vulcan-mega-bolter'
+    )!;
+    expect(vulcan.count).toBe(1);
+    expect(vulcan.canRemove).toBe(false);
+    expect(vulcan.removeInsteadAdd).toBe('Warhound plasma blastgun');
+    expect(getGroupOptionReason(warhoundGroup, vulcan, 'remove')).toBe(
+      'Add 1 Warhound plasma blastgun instead'
+    );
   });
 });

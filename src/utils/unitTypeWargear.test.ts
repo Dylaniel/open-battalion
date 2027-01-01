@@ -300,6 +300,39 @@ describe('describeRemovedPicks counts and deduplication (Note 7)', () => {
       'Removed with the model: Melta. Removed, no longer possible: Flamer.'
     );
   });
+
+  it('Finding 3: does not double-count duplicate names when counts owns the key', () => {
+    expect(
+      describeRemovedPicks(['Meltagun', 'Meltagun'], [], {
+        takenOff: { meltagun: 2 },
+        withModel: {},
+      })
+    ).toBe('Removed, no longer possible: Meltagun (2).');
+  });
+
+  it('Finding 3: skips items whose owned count is 0 or negative', () => {
+    expect(
+      describeRemovedPicks(['Meltagun'], [], {
+        takenOff: { meltagun: 0 },
+        withModel: {},
+      })
+    ).toBeNull();
+  });
+
+  it('Finding 3: ignores prototype keys when reading counts', () => {
+    expect(
+      describeRemovedPicks(['toString', 'toString'], [], {
+        takenOff: {},
+        withModel: {},
+      })
+    ).toBe('Removed, no longer possible: toString (2).');
+    expect(
+      describeRemovedPicks(['constructor'], [], {
+        takenOff: {},
+        withModel: {},
+      })
+    ).toBe('Removed, no longer possible: constructor.');
+  });
 });
 
 describe.runIf(HAS_REAL_DATA)('Broadside shared-cap group metadata (Note 6)', () => {

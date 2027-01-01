@@ -1101,6 +1101,8 @@ export interface WargearOptionView {
   count: number;
   canAdd: boolean;
   canRemove: boolean;
+  /** Another option in the same group whose `add` reduces this option's count. */
+  removeInsteadAdd?: string;
   /** The price of one copy; only on a paid item. */
   points?: number;
 }
@@ -1251,18 +1253,36 @@ export const getWargearView = (
             countAt(effective, modelGroupId, option.id) > 0
         )
         .map((option): WargearOptionView => {
+          const count = countAt(effective, modelGroupId, option.id);
           const change = (action: WargearAction): boolean =>
             !sameWargear(
               changeWargear(unit, composition, picks, modelGroupId, option.id, action),
               picks
             );
+          const canAdd = change(selecting ? 'select' : 'add');
+          const canRemove = change('remove');
+          let removeInsteadAdd: string | undefined;
+          if (!selecting && count > 0 && !canRemove) {
+            for (const other of options) {
+              if (other.id === option.id) continue;
+              const next = changeWargear(unit, composition, picks, modelGroupId, other.id, 'add');
+              if (
+                !sameWargear(next, picks) &&
+                countAt(effectiveWargear(unit, composition, next), modelGroupId, option.id) < count
+              ) {
+                removeInsteadAdd = optionName(other);
+                break;
+              }
+            }
+          }
           const price = getItemPrice(unit, itemKeyOf(optionName(option)));
           return {
             id: option.id,
             name: optionName(option),
-            count: countAt(effective, modelGroupId, option.id),
-            canAdd: change(selecting ? 'select' : 'add'),
-            canRemove: change('remove'),
+            count,
+            canAdd,
+            canRemove,
+            ...(removeInsteadAdd === undefined ? {} : { removeInsteadAdd }),
             ...(price === undefined ? {} : { points: price }),
           };
         });

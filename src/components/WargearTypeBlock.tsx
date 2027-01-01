@@ -45,7 +45,11 @@ export default function WargearTypeBlock({
   const prevShowsCounter = useRef(view.showsCounter);
 
   useEffect(() => {
-    if (prevShowsCounter.current && !view.showsCounter && focusInCounter.current) {
+    const focusLost =
+      focusInCounter.current ||
+      (typeof document !== 'undefined' &&
+        (document.activeElement === null || document.activeElement === document.body));
+    if (prevShowsCounter.current && !view.showsCounter && focusLost) {
       focusInCounter.current = false;
       sectionRef.current?.focus();
     }
@@ -56,7 +60,7 @@ export default function WargearTypeBlock({
     focusInCounter.current = true;
   };
   const handleCounterBlur = (e: FocusEvent<HTMLDivElement>) => {
-    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+    if (e.relatedTarget !== null && !e.currentTarget.contains(e.relatedTarget as Node)) {
       focusInCounter.current = false;
     }
   };
@@ -84,7 +88,12 @@ export default function WargearTypeBlock({
   // A type no click can bring a model of: name only, dimmed, no dead counter.
   if (isUnavailableType(view)) {
     return (
-      <section aria-label={label} className="space-y-1 opacity-60">
+      <section
+        ref={sectionRef}
+        tabIndex={-1}
+        aria-label={label}
+        className="space-y-1 opacity-60 focus:outline-none"
+      >
         <h3 className="text-sm font-bold text-of-ink dark:text-of-ink-dark">{label}</h3>
         <p className="text-xs text-of-subtle dark:text-of-subtle-dark">
           Not available with the current choices.

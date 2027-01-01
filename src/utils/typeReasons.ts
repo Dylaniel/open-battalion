@@ -111,11 +111,8 @@ export const getGroupOptionReason = (
     return option.canAdd ? undefined : 'At its limit';
   }
   if (option.canRemove || option.count === 0) return undefined;
-  const alt = group.options.find((o) => o !== option && o.canAdd);
-  if (alt !== undefined) {
-    return group.limit !== null && group.required >= group.limit
-      ? `Add 1 ${alt.name} instead`
-      : 'Add another option first';
+  if (option.removeInsteadAdd !== undefined) {
+    return `Add 1 ${option.removeInsteadAdd} instead`;
   }
   return group.total <= group.required
     ? 'At the minimum required'

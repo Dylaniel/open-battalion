@@ -117,7 +117,11 @@ export default function WargearGroupOptionRow({
               variant="primary"
               aria-label={`Add ${option.name} to ${ownerLabel}`}
               title={addReason}
-              aria-describedby={addReason !== undefined ? describe(addReasonId) : undefined}
+              aria-describedby={
+                addReason !== undefined
+                  ? describe(addReason === removeReason ? removeReasonId : addReasonId)
+                  : undefined
+              }
               onClick={() => onChange(option.id, 'add')}
               disabled={!option.canAdd}
             >

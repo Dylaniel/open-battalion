@@ -35,11 +35,14 @@ export default function WargearGroupBlock({
   const radioName = `${baseId}-${group.id}`;
   const unavailableId = `${baseId}-unavailable`;
   const shared = group.sharedLimit;
+  const selectedOption =
+    group.kind === 'select' ? group.options.find((o) => o.count > 0) : undefined;
   const showNoneOption =
-    group.kind === 'select' && group.options.length > 1 && group.required === 0;
-  const selectedOption = showNoneOption ? group.options.find((o) => o.count > 0) : undefined;
-  const noneDisabled =
-    group.unavailable || (selectedOption !== undefined && !selectedOption.canRemove);
+    group.kind === 'select' &&
+    group.options.length > 1 &&
+    group.required === 0 &&
+    (selectedOption === undefined || selectedOption.canRemove);
+  const noneDisabled = group.unavailable;
   const sharedSuffix = shared !== undefined ? ` (${shared.count} of ${shared.max} shared)` : '';
   return (
     <div className={group.unavailable ? 'opacity-60' : undefined}>
@@ -91,6 +94,7 @@ export default function WargearGroupBlock({
                 name={radioName}
                 checked={selectedOption === undefined}
                 disabled={noneDisabled}
+                title={group.unavailable ? 'Not available with the current choices' : undefined}
                 aria-describedby={group.unavailable ? unavailableId : undefined}
                 onChange={() => {
                   if (selectedOption !== undefined && selectedOption.canRemove) {

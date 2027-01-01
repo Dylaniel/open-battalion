@@ -196,4 +196,61 @@ describe.runIf(HAS_REAL_DATA)('wargear reason rendering (Notes 1b, 2c, 3, 4b, 5,
     expect(names.length).toBe(3); // None + 2 weapon options
     expect(new Set(names).size).toBe(1); // all share the same unique radio group name
   });
+
+  it('Finding 1: hides None radio when required===0 and selected option cannot be removed', () => {
+    const cases: Array<[string, string, string, string]> = [
+      ['leagues-of-votann', 'einhyr-hearthguard', 'hesyr', 'exchange-melee-weapon-for-hammer'],
+      ['space-wolves', 'venerable-dreadnought', 'venerable-dreadnought', 'replace-assault-cannon'],
+      ['aeldari', 'ynnari-wyches', 'hekatrix', 'pistol-choice'],
+    ];
+    for (const [faction, unitId, typeId, groupId] of cases) {
+      const unit = real(faction, unitId);
+      const group = getUnitTypeView(unit)
+        .find((v) => v.id === typeId)!
+        .groups!.find((g) => g.id === groupId)!;
+      const html = renderToStaticMarkup(
+        React.createElement(WargearGroupBlock, {
+          group,
+          ownerLabel: unit.name,
+          onChange: noop,
+        })
+      );
+      expect(html, `${faction}/${unitId}/${groupId}`).not.toContain('>None<');
+    }
+  });
+
+  it('Finding 4: no dangling aria-describedby on counter + when addReason === removeReason', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(WargearGroupBlock, {
+        group: {
+          id: 'unavailable-counter',
+          name: 'Unavailable Counter',
+          kind: 'counter',
+          total: 1,
+          limit: 1,
+          required: 1,
+          unavailable: true,
+          options: [
+            {
+              id: 'opt-a',
+              name: 'Option A',
+              count: 1,
+              canAdd: false,
+              canRemove: false,
+            },
+          ],
+        },
+        ownerLabel: 'Test Owner',
+        onChange: noop,
+      })
+    );
+    const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g)).map((m) => m[1]));
+    const refs = Array.from(html.matchAll(/aria-describedby="([^"]+)"/g)).flatMap((m) =>
+      m[1].split(/\s+/)
+    );
+    expect(refs.length).toBeGreaterThanOrEqual(2);
+    for (const ref of refs) {
+      expect(ids.has(ref), `dangling aria-describedby="${ref}"`).toBe(true);
+    }
+  });
 });
