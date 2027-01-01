@@ -257,7 +257,7 @@ export const SIZE_LIMITS = {
   importedReadme: 20_000,
   rule: 13_000,
   agents: 13_000,
-  orchestrator: 27_000,
+  orchestrator: 21_000,
   tasks: 30_000,
   skill: 10_000,
 };
@@ -1042,9 +1042,32 @@ export function mapFiles(repoRoot, files) {
   return results;
 }
 
+function getSizeCheckFiles(repoRoot) {
+  const resolved = path.resolve(repoRoot);
+  const top = spawnSync('git', ['rev-parse', '--show-toplevel'], {
+    cwd: resolved,
+    encoding: 'utf8',
+  });
+  if (top.status === 0 && top.stdout && samePath(top.stdout.trim(), resolved)) {
+    const ls = spawnSync(
+      'git',
+      ['-c', 'core.quotePath=false', 'ls-files', '--cached', '--others', '--exclude-standard'],
+      {
+        cwd: resolved,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }
+    );
+    if (ls.status === 0) {
+      return [...new Set(ls.stdout.split(/\r?\n/).filter(Boolean).map((f) => toPosix(f)))];
+    }
+  }
+  return getRepoFiles(resolved);
+}
+
 export function checkSizes(repoRoot) {
   const resolvedRoot = path.resolve(repoRoot);
-  const repoFiles = getRepoFiles(resolvedRoot);
+  const repoFiles = getSizeCheckFiles(resolvedRoot);
   const activeDocs = repoFiles.filter(isActiveDoc);
 
   const docs = [];

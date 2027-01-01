@@ -60,6 +60,7 @@ How `src/data/factions-v3/` and `src/data/chapterOverlays.json` are produced (10
 | `generate-icons.mjs` | Deterministically generates PNG icons and `favicon.ico` in `public/` using Node built-in `zlib` (no extra deps). |
 | `stamp-sw.mjs` | Post-build step in `npm run build`: hashes the exported static assets and index HTML in `out/` and stamps the exported service worker without mutating `public/sw.js`. |
 | `verify.mjs` | `npm run verify`: see below. |
+| `check-no-dev-server.mjs` | `prebuild` guard: exits 1 if port 3000 is listening (protects `.next`). |
 | `code-outline.mjs` | Read-only map of source files for agents: `node scripts/code-outline.mjs <file>...` lists declarations with line ranges; `--symbol <name>` prints one. See `--help`. |
 
 A push to a remote with no tracking refs, or by URL, has its whole history checked, so old data files in that history block it. That is intended, because the push really would publish them: ask the owner, don't skip the hook.

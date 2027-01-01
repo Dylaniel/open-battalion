@@ -9,6 +9,7 @@ import {
   hasRealData,
   parseSkippedTests,
   PRIVATE_SKIPPED_NOTICE,
+  resolveLinkedPrivateSource,
   runChecks,
   tail,
 } from './verify.mjs';
@@ -123,6 +124,35 @@ describe('buildChecks', () => {
       args: expect.arrayContaining([expect.stringContaining('import-roundtrip.ts')]),
     });
   });
+
+  it('forwards --source to data public export when privateSource is given', () => {
+    const withSource = buildChecks({
+      root: '.',
+      data: true,
+      linked: true,
+      privateLinked: true,
+      privateSource: '/data/10th',
+    });
+    expect(withSource.find((c) => c.name === 'data public export')?.args).toEqual([
+      'node_modules/tsx/dist/cli.mjs',
+      'scripts/export-public-data.ts',
+      '--check',
+      '--source',
+      '/data/10th',
+    ]);
+
+    const withoutSource = buildChecks({
+      root: '.',
+      data: true,
+      linked: true,
+      privateLinked: true,
+    });
+    expect(withoutSource.find((c) => c.name === 'data public export')?.args).toEqual([
+      'node_modules/tsx/dist/cli.mjs',
+      'scripts/export-public-data.ts',
+      '--check',
+    ]);
+  });
 });
 
 describe('helpers', () => {
@@ -154,5 +184,35 @@ describe('helpers', () => {
 
   it('keeps only the end of a long output', () => {
     expect(tail('a\nb\nc\n', 2)).toBe('b\nc');
+  });
+
+  it('resolveLinkedPrivateSource returns linked parent dir, or undefined for real/missing dirs', () => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-verify-link-'));
+    const targetParent = path.join(dir, 'warhammerEditionData-wt', '10th');
+    const targetFactions = path.join(targetParent, 'factions-v3');
+    const repo = path.join(dir, 'repo');
+    const linkPath = path.join(repo, 'src', 'data', 'factions-v3');
+    fs.mkdirSync(targetFactions, { recursive: true });
+    fs.mkdirSync(path.join(repo, 'src', 'data'), { recursive: true });
+
+    // Missing link -> undefined
+    expect(resolveLinkedPrivateSource(repo)).toBeUndefined();
+
+    // Real non-link directory -> undefined
+    fs.mkdirSync(linkPath, { recursive: true });
+    expect(resolveLinkedPrivateSource(repo)).toBeUndefined();
+    fs.rmdirSync(linkPath);
+
+    // Symlink/junction -> linked parent (10th/) dir
+    fs.symlinkSync(
+      targetFactions,
+      linkPath,
+      process.platform === 'win32' ? 'junction' : 'dir'
+    );
+    try {
+      expect(resolveLinkedPrivateSource(repo)).toBe(fs.realpathSync(targetParent));
+    } finally {
+      fs.unlinkSync(linkPath);
+    }
   });
 });

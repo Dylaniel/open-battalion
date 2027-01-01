@@ -26,8 +26,32 @@ export function hasRealData(root) {
   return hasPair(path.join(root, 'src', 'data', 'public'));
 }
 
-/** A check is { name, args } (arguments to node), or { name, error } for one that cannot run. */
-export function buildChecks({ root, data = false, linked, privateLinked = linked }) {
+/**
+ * Returns the linked `10th/` directory if `src/data/factions-v3` is a symlink/junction,
+ * or `undefined` if missing, broken, or a real directory.
+ */
+export function resolveLinkedPrivateSource(root) {
+  const fullPath = path.join(root, 'src', 'data', 'factions-v3');
+  try {
+    const stat = fs.lstatSync(fullPath);
+    if (!stat.isSymbolicLink()) return undefined;
+    return path.dirname(fs.realpathSync(fullPath));
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * A check is { name, args } (arguments to node), or { name, error } for one that cannot run.
+ * @param {{ root: string, data?: boolean, linked: boolean, privateLinked?: boolean, privateSource?: string }} options
+ */
+export function buildChecks({
+  root,
+  data = false,
+  linked,
+  privateLinked = linked,
+  privateSource,
+}) {
   const docCheck = '.claude/skills/orchestrator-doc-sync/scripts/doc-check.mjs';
   const tsx = 'node_modules/tsx/dist/cli.mjs';
   const audit = '.claude/skills/data-audit/scripts';
@@ -50,7 +74,15 @@ export function buildChecks({ root, data = false, linked, privateLinked = linked
     ? { name: 'data round-trip', args: [tsx, `${audit}/import-roundtrip.ts`, '--repo', root] }
     : { name: 'data round-trip', error: roundTripError };
   const publicExport = privateLinked
-    ? { name: 'data public export', args: [tsx, 'scripts/export-public-data.ts', '--check'] }
+    ? {
+        name: 'data public export',
+        args: [
+          tsx,
+          'scripts/export-public-data.ts',
+          '--check',
+          ...(privateSource ? ['--source', privateSource] : []),
+        ],
+      }
     : { name: 'data public export', error: privateError };
   return [...checks, repro, roundTrip, publicExport];
 }
@@ -124,8 +156,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const linked = hasRealData(root);
   const privateLinked = hasPrivateData(root);
+  const privateSource = privateLinked ? resolveLinkedPrivateSource(root) : undefined;
   process.exitCode = await runChecks(
-    buildChecks({ root, data: args.includes('--data'), linked, privateLinked }),
+    buildChecks({ root, data: args.includes('--data'), linked, privateLinked, privateSource }),
     {
       run: (nodeArgs) => runNode(root, nodeArgs),
       log: (line) => console.log(line),

@@ -1,11 +1,17 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getLinkStatus, linkData, resolveDataSource, unlinkData } from './link-data.mjs';
 
 const tempDirs: string[] = [];
+let savedDataDirEnv: string | undefined;
+
+beforeEach(() => {
+  savedDataDirEnv = process.env.OPENBATTALION_DATA_DIR;
+  delete process.env.OPENBATTALION_DATA_DIR;
+});
 
 const makeTempDir = (): string => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-link-data-'));
@@ -24,6 +30,11 @@ const writeFakeTenthData = (tenthDir: string, includeRawData = true): void => {
 };
 
 afterEach(() => {
+  if (savedDataDirEnv === undefined) {
+    delete process.env.OPENBATTALION_DATA_DIR;
+  } else {
+    process.env.OPENBATTALION_DATA_DIR = savedDataDirEnv;
+  }
   while (tempDirs.length > 0) {
     const dir = tempDirs.pop() as string;
     const appDir = path.join(dir, 'warhammer-army-builder');
@@ -69,6 +80,22 @@ describe('link-data.mjs', () => {
 
     expect(resolveDataSource(app, repoRoot)).toBe(tenth);
     expect(resolveDataSource(app, tenth)).toBe(tenth);
+  });
+
+  it('uses OPENBATTALION_DATA_DIR fallback, with explicit --source taking precedence', () => {
+    const ws = makeTempDir();
+    const app = path.join(ws, 'warhammer-army-builder');
+    const envTenth = path.join(ws, 'env-data', '10th');
+    const explicitTenth = path.join(ws, 'explicit-data', '10th');
+    const siblingTenth = path.join(ws, 'warhammerEditionData', '10th');
+    fs.mkdirSync(app, { recursive: true });
+    writeFakeTenthData(envTenth);
+    writeFakeTenthData(explicitTenth);
+    writeFakeTenthData(siblingTenth);
+
+    process.env.OPENBATTALION_DATA_DIR = envTenth;
+    expect(resolveDataSource(app)).toBe(envTenth);
+    expect(resolveDataSource(app, explicitTenth)).toBe(explicitTenth);
   });
 
   it('links, reports status, re-links idempotently, and unlinks without touching source files', () => {
