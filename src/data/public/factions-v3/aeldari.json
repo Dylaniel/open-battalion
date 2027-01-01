@@ -26108,10 +26108,12 @@
         "maxQuantity": 1,
         "availableOptions": [],
         "equippedWargear": [
-          "close-combat-weapon"
+          "close-combat-weapon",
+          "serpent-shield"
         ],
         "wargearNames": {
-          "close-combat-weapon": "Close Combat Weapon"
+          "close-combat-weapon": "Close Combat Weapon",
+          "serpent-shield": "Serpent Shield"
         },
         "typeId": "serpents-scale-platform",
         "typeName": "Serpent's Scale Platform",

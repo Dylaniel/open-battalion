@@ -12,6 +12,7 @@ export const TENTH_COPY_LIMITS: CopyLimits = {
   unique: 1,
   uniqueNames: TENTH_UNIQUE_DATASHEETS,
   warlordBattleline: [{ warlord: 'Wazdakka Gutsmek', datasheets: ['Warbikers'] }],
+  selfBattleline: ['Belisarius Cawl'],
   // Names that count as one datasheet: print says so, or it is the same character twice.
   // `[Legends]` twins need no entry; `getUnitCopyKey` drops that tag.
   sameNames: [

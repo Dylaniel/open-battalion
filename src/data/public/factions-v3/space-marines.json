@@ -26283,7 +26283,8 @@
         ],
         "equippedWargear": [
           "champions-blade",
-          "bolt-pistol"
+          "bolt-pistol",
+          "astartes-shield"
         ],
         "wargearGroups": [
           {
@@ -26301,7 +26302,8 @@
         ],
         "wargearNames": {
           "champions-blade": "Champion's Blade",
-          "bolt-pistol": "Bolt pistol"
+          "bolt-pistol": "Bolt pistol",
+          "astartes-shield": "Astartes Shield"
         },
         "typeId": "company-champion",
         "typeName": "Company Champion",

@@ -20,7 +20,12 @@ import { isSwapClick } from './testMakeupUnits';
 import { findModelType, getModelTypes, isPlainMember } from './modelTypes';
 import { sanitizeWargear } from './storedArmyShape';
 import { unprintedMinimums } from './testRemovalOracle';
-import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
+import {
+  collectFindings,
+  introducesUnpicked,
+  introducesViolation,
+  isDerivedShortfall,
+} from './typeFindings';
 import type { Finding } from './typeFindings';
 import { collectUnitGearFindings, formatUnitGearWarning } from './unitGear';
 import { buildItems, countItem, itemKeyOf } from './typeItems';
@@ -927,11 +932,25 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               );
               const allowUnder =
                 click.kind === 'header' && (click.delta > 0 || unitHasSizeRaisedMin);
-              const judged = (findings: Finding[]): Finding[] =>
+              const beforeNorm = normalizeModelGroupComposition(before, before.composition);
+              const judged = (findings: Finding[], comp: Record<string, number>): Finding[] =>
                 findings.filter(
-                  (f) => (!squad || !isTheynWeapon(f)) && (!allowUnder || f.kind !== 'modelsUnder')
+                  (f) =>
+                    (!squad || !isTheynWeapon(f)) &&
+                    (!allowUnder || f.kind !== 'modelsUnder') &&
+                    (click.kind !== 'item' ||
+                      f.kind !== 'modelsUnder' ||
+                      !isDerivedShortfall(
+                        unit,
+                        comp,
+                        f,
+                        getModelTypes(unit).find((t) => t.members.some((m) => m.id === f.groupId))
+                      ))
                 );
-              const worse = worsened(judged(beforeFindings), judged(afterFindings));
+              const worse = worsened(
+                judged(beforeFindings, beforeNorm),
+                judged(afterFindings, normal)
+              );
               if (
                 worse === undefined &&
                 squad &&

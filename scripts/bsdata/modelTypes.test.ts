@@ -473,15 +473,15 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
   // Squad veterans' claws loadout: one more group, the first merge of its unit.
   // 21.42 added 474 allied units (451 single-group, 23 Wall of Martyrs Defence Line with 2 groups
   // merged into 1 type): +497 groups, +474 types.
-  it('counts 2,734 types from 3,544 groups', () => {
+  it('counts 2,735 types from 3,545 groups', () => {
     let groups = 0;
     let types = 0;
     units.forEach(({ unit }) => {
       groups += groupsOf(unit).length;
       types += typesIn(unit).size;
     });
-    expect(groups).toBe(3544);
-    expect(types).toBe(2734);
+    expect(groups).toBe(3545);
+    expect(types).toBe(2735);
   });
 
   it('splits units into 1,831 one-group, 165 several-group without a merge, and 266 with a merge', () => {
@@ -501,7 +501,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       const n = typesIn(unit).size;
       byCount[n] = (byCount[n] ?? 0) + 1;
     });
-    expect(byCount).toEqual({ 1: 1914, 2: 293, 3: 25, 4: 11, 5: 9, 6: 8, 11: 2 });
+    expect(byCount).toEqual({ 1: 1914, 2: 293, 3: 24, 4: 12, 5: 9, 6: 8, 11: 2 });
   });
 
   it('makes the one-type shapes the design names: a vehicle and a character are one type each', () => {

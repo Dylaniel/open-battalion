@@ -14,6 +14,7 @@ interface UnitMenuProps {
 
 const ITEM_CLS = 'w-full px-3 py-2 text-left transition-colors';
 const PLAIN_CLS = 'text-of-ink hover:bg-of-inset dark:text-of-ink-dark dark:hover:bg-of-inset-dark';
+const DISABLED_CLS = 'cursor-not-allowed text-of-disabled-ink dark:text-of-disabled-ink-dark';
 
 /**
  * The content of a unit's ⋮ menu. It is mounted only while the menu is open, so the delete
@@ -51,8 +52,18 @@ export default function UnitMenu({
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex flex-col py-1 text-sm">
-        <button type="button" onClick={onDuplicate} className={`${ITEM_CLS} ${PLAIN_CLS}`}>
+        <button
+          type="button"
+          onClick={() => {
+            if (unit.inPlayOnly !== true) onDuplicate();
+          }}
+          disabled={unit.inPlayOnly === true}
+          className={`${ITEM_CLS} ${unit.inPlayOnly === true ? DISABLED_CLS : PLAIN_CLS}`}
+        >
           Duplicate
+          {unit.inPlayOnly === true && (
+            <span className="block text-xs font-normal">No longer offered</span>
+          )}
         </button>
         {category === 'Characters' && (
           <button
@@ -61,7 +72,7 @@ export default function UnitMenu({
               if (!unit.isWarlord) onMakeWarlord();
             }}
             disabled={unit.isWarlord}
-            className={`${ITEM_CLS} ${unit.isWarlord ? 'cursor-not-allowed text-of-disabled-ink dark:text-of-disabled-ink-dark' : PLAIN_CLS}`}
+            className={`${ITEM_CLS} ${unit.isWarlord ? DISABLED_CLS : PLAIN_CLS}`}
           >
             Make Warlord (HQ)
           </button>

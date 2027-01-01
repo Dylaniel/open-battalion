@@ -8910,11 +8910,13 @@
         "availableOptions": [],
         "equippedWargear": [
           "close-combat-weapon",
-          "navis-heavy-shotgun"
+          "navis-heavy-shotgun",
+          "endurant-shield"
         ],
         "wargearNames": {
           "close-combat-weapon": "Close combat weapon",
-          "navis-heavy-shotgun": "Navis heavy shotgun"
+          "navis-heavy-shotgun": "Navis heavy shotgun",
+          "endurant-shield": "Endurant shield"
         },
         "typeId": "navis-armsman-w-heavy-shotgun",
         "typeName": "Navis Armsman w/ heavy shotgun",

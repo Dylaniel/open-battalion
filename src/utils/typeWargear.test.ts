@@ -2640,3 +2640,71 @@ describe('two make-ups one click apart (modelSwap, task 21.97)', () => {
     expect(view(unit, 'gun-team').decreaseEffects).toEqual([]);
   });
 });
+
+describe.runIf(HAS_REAL_DATA)(
+  '11-19 model Guard special-weapon remove and re-add (task 27.10)',
+  () => {
+    const growTo = (unit: Unit, typeId: string, leaderTypeId: string, total: number): Unit => {
+      let current = unit;
+      const curTotal = () => Object.values(current.composition ?? {}).reduce((s, n) => s + n, 0);
+      while (curTotal() < total) {
+        const nextTrooper = applyTypeCountChange(current, typeId, 1);
+        const next =
+          nextTrooper !== current ? nextTrooper : applyTypeCountChange(current, leaderTypeId, 1);
+        if (next === current) break;
+        current = next;
+      }
+      expect(curTotal()).toBe(total);
+      return current;
+    };
+
+    it.each([
+      [
+        'cadian-shock-troops',
+        'shock-trooper',
+        'shock-trooper-sergeant',
+        'flamer',
+        [10, 11, 12, 13, 20],
+      ],
+      [
+        'catachan-jungle-fighters',
+        'jungle-fighter',
+        'jungle-fighter-sergeant',
+        'flamer',
+        [10, 11, 12, 13, 20],
+      ],
+      [
+        'death-korps-of-krieg',
+        'death-korps-trooper',
+        'death-korps-watchmaster',
+        'flamer',
+        [10, 11, 20],
+      ],
+    ] as const)(
+      '%s (%s) allows removing and re-adding %s at %j models without breaking limits',
+      (unitId, typeId, leaderTypeId, weaponKey, sizes) => {
+        const base = createArmyUnit(realUnit(astraMilitarum, unitId));
+        for (const size of sizes) {
+          const sized = growTo(base, typeId, leaderTypeId, size);
+          // Add flamer if the squad doesn't start with one (at 11-19 it must be allowed!).
+          const withFlamer =
+            itemOf(sized, typeId, weaponKey).count > 0 ? sized : add(sized, typeId, weaponKey);
+          const flamerCount = itemOf(withFlamer, typeId, weaponKey).count;
+          expect(flamerCount).toBeGreaterThanOrEqual(1);
+
+          // Remove the flamer.
+          const without = remove(withFlamer, typeId, weaponKey);
+          expect(itemOf(without, typeId, weaponKey).count).toBe(flamerCount - 1);
+
+          // Re-add the flamer: must succeed at every size including 11, 12, 13!
+          const readded = add(without, typeId, weaponKey);
+          expect(itemOf(readded, typeId, weaponKey).count).toBe(flamerCount);
+          expect(readded).not.toBe(without);
+
+          // Confirm the unit total did not change and no illegal over-limit state was created.
+          expect(Object.values(readded.composition ?? {}).reduce((s, n) => s + n, 0)).toBe(size);
+        }
+      }
+    );
+  }
+);

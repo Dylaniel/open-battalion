@@ -1901,11 +1901,13 @@
         "availableOptions": [],
         "equippedWargear": [
           "heavy-bolt-pistol",
-          "master-crafted-power-weapon"
+          "master-crafted-power-weapon",
+          "storm-shield"
         ],
         "wargearNames": {
           "heavy-bolt-pistol": "Heavy Bolt Pistol",
-          "master-crafted-power-weapon": "Master-crafted power weapon"
+          "master-crafted-power-weapon": "Master-crafted power weapon",
+          "storm-shield": "Storm Shield"
         },
         "typeId": "veteran-sergeant-metaurus",
         "typeName": "Veteran Sergeant Metaurus",
@@ -1935,11 +1937,13 @@
         "availableOptions": [],
         "equippedWargear": [
           "archeotech-laspistol",
-          "power-weapon"
+          "power-weapon",
+          "refractor-field"
         ],
         "wargearNames": {
           "archeotech-laspistol": "Archeotech Laspistol",
-          "power-weapon": "Power Weapon"
+          "power-weapon": "Power Weapon",
+          "refractor-field": "Refractor Field"
         },
         "typeId": "gaius-silva",
         "typeName": "Gaius Silva",

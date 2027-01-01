@@ -316,3 +316,118 @@ describe.runIf(HAS_REAL_DATA)('real allied units in armies', () => {
     );
   });
 });
+
+describe('faction-specific allied points caps (task 27.10)', () => {
+  const factionArmy = (faction: string, units: Unit[], points = 2000): Army => ({
+    ...army([], points),
+    faction,
+    otherDatasheets: units,
+  });
+  const named = (id: string, name: string, points: number, faction = 'Test'): Unit =>
+    fakeSheet(id, faction, points, { name, totalPoints: points });
+
+  const cases: [string, string, string, number, number, number][] = [
+    ["Emperor's Children", 'Legions of Excess', 'Daemonettes', 500, 1000, 1500],
+    ['Drukhari', 'Harlequins and Anhrathe', 'Troupe', 250, 500, 750],
+    ['World Eaters', 'Blood Legions', 'Bloodletters', 500, 1000, 1500],
+    ['Death Guard', 'Plague Legions', 'Plaguebearers', 500, 1000, 1500],
+    ['Thousand Sons', 'Scintillating Legions', 'Pink Horrors', 500, 1000, 1500],
+  ];
+
+  it.each(cases)(
+    'enforces %s (%s) brackets at %i / %i / %i pts',
+    (faction, label, unitName, incursion, strikeForce, onslaught) => {
+      for (const [limit, cap] of [
+        [1000, incursion],
+        [2000, strikeForce],
+        [3000, onslaught],
+      ] as const) {
+        const atCap = factionArmy(faction, [named('u1', unitName, cap)], limit);
+        expect(getAllyBreaches(atCap, TENTH_ALLY_RULES)).toEqual([]);
+        const overCap = factionArmy(faction, [named('u1', unitName, cap + 1)], limit);
+        const msg = `An army of this size can have no more than ${cap.toLocaleString('en-US')} points of ${label}.`;
+        expect(getAllyBreaches(overCap, TENTH_ALLY_RULES)).toMatchObject([
+          { kind: 'faction-ally-points', size: cap + 1, message: msg },
+        ]);
+        expect(getArmyChangeError(atCap, overCap)).toBe(msg);
+        expect(
+          getArmyCompositionWarnings(overCap, TENTH_ALLY_RULES).filter(
+            (w) => w.kind === 'ally-limit'
+          )
+        ).toEqual([{ kind: 'ally-limit', message: msg }]);
+      }
+    }
+  );
+
+  it('prevents saved over-cap armies from growing while allowing edits, shrinking, and lowering points limit', () => {
+    const over = factionArmy("Emperor's Children", [named('d1', 'Daemonettes', 550)], 1000);
+    expect(getArmyChangeError(over, { ...over, armyName: 'Renamed' })).toBeNull();
+    expect(
+      getArmyChangeError(
+        over,
+        factionArmy("Emperor's Children", [named('d1', 'Daemonettes', 500)], 1000)
+      )
+    ).toBeNull();
+    expect(
+      getArmyChangeError(
+        over,
+        factionArmy(
+          "Emperor's Children",
+          [named('d1', 'Daemonettes', 550), named('f1', 'Fiends', 1)],
+          1000
+        )
+      )
+    ).toBe('An army of this size can have no more than 500 points of Legions of Excess.');
+
+    const atStrikeForce = factionArmy('Drukhari', [named('t1', 'Troupe', 400)], 2000);
+    const lowered = { ...atStrikeForce, points: 1000 };
+    expect(getArmyChangeError(atStrikeForce, lowered)).toBeNull();
+    expect(getAllyBreaches(lowered, TENTH_ALLY_RULES)).toMatchObject([
+      {
+        kind: 'faction-ally-points',
+        size: 400,
+        message:
+          'An army of this size can have no more than 250 points of Harlequins and Anhrathe.',
+      },
+    ]);
+  });
+
+  it('does not apply a faction cap to other factions and ignores prototype keys safely', () => {
+    const daemons = factionArmy('Chaos Daemons', [named('d1', 'Daemonettes', 1800)], 2000);
+    expect(getAllyBreaches(daemons, TENTH_ALLY_RULES)).toEqual([]);
+
+    const protoFaction = factionArmy('__proto__', [named('p1', 'constructor', 999)], 1000);
+    expect(getAllyBreaches(protoFaction, TENTH_ALLY_RULES)).toEqual([]);
+
+    const protoUnits = factionArmy(
+      'Death Guard',
+      [
+        named('p1', '__proto__', 999),
+        named('p2', 'constructor', 999),
+        named('p3', 'prototype', 999),
+        named('p4', 'toString', 999),
+      ],
+      1000
+    );
+    expect(getAllyBreaches(protoUnits, TENTH_ALLY_RULES)).toEqual([]);
+  });
+
+  it('matches Crucible daemons and Legends Corsairs in real faction data', async () => {
+    const real = createRealDataLoader();
+    const ec = await real.loadRoster("Emperor's Children", '10th');
+    const herald = ec.find((u) => u.name === 'Daemonic Herald [Crucible]');
+    expect(herald).toBeDefined();
+    const ecArmy = factionArmy("Emperor's Children", [named('h1', herald!.name, 501)], 1000);
+    expect(getAllyBreaches(ecArmy, TENTH_ALLY_RULES)).toMatchObject([
+      { kind: 'faction-ally-points', size: 501 },
+    ]);
+
+    const drukhari = await real.loadRoster('Drukhari', '10th');
+    const cloudDancers = drukhari.find((u) => u.name === 'Corsair Cloud Dancer Band [Legends]');
+    expect(cloudDancers).toBeDefined();
+    const drukhariArmy = factionArmy('Drukhari', [named('c1', cloudDancers!.name, 251)], 1000);
+    expect(getAllyBreaches(drukhariArmy, TENTH_ALLY_RULES)).toMatchObject([
+      { kind: 'faction-ally-points', size: 251 },
+    ]);
+  });
+});

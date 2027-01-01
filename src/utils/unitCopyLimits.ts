@@ -65,7 +65,7 @@ const isBattlelineOrTransport = (category: UnitCategory, unit: Unit): boolean =>
   unit.role === 'DEDICATED_TRANSPORT';
 
 /** The keys of the datasheets the army's Warlord makes Battleline. */
-const getWarlordBattlelineKeys = (army: Army, limits: CopyLimits): Set<string> => {
+export const getWarlordBattlelineKeys = (army: Army, limits: CopyLimits): Set<string> => {
   const characters = Array.isArray(army.characters) ? army.characters : [];
   const warlords = new Set(
     characters
