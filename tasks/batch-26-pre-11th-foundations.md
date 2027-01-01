@@ -13,18 +13,6 @@
 
 ---
 
-## 27.20 Names, headings and ability texts
-
-*(Formerly Batch 3 PL; data export and screen; review + QA; 5 notes.)* Settles prose-free `publicExport.ts` normalization (markup stripping, trailing colons, keyword casing) and selectable-ability grouping once before Batch 27 (`28.00`–`28.60`). Done when: a script over all units finds none of these.
-
-- **Small text faults** *(from 18.00 QA; there before)*: "Choose a allegiance" (`chooseLabel` in `typeWarnings.ts` and `wargearSelection.ts` always writes "a"); raw markup such as `^^**Legiones Daemonica^^**` in ability text, in all 34 files. And the same weapon keyword with different capitals (Anti-*, Sustained Hits, Devastating Wounds, Rapid Fire, Ignores Cover; 21.80 made Twin-linked uniform); the print export mixes capitals too, so no source decides.
-- **Abilities to choose from aren't marked as a choice** *(from 19.10 QA, 2026-12-22)*: Magnus, Angron, Abaddon and six others say "select one of the abilities in the ... section", but the three stand in the list like any other. Needs a group name on the ability in the data, and a heading on the unit page and in Battle Mode.
-- **Old weapon names left in group headings, and a small guard** *(from 21.83's review, 2026-12-29, low)*: after 21.83's renames two model group names and a shared limit's name on Fortis Kill Team still say "superfrag/superkrak missile launcher" where the gear says "rocket launcher", and Kommandos' model group "Kommandos w/ Kustom shoota" carries "Speshul Kommando shoota". Needs a display-only rename for group names. And `gearFixes.ts` doesn't refuse one item listed twice in the same append list.
-- **`[Crucible]` ability options show their name twice** *(from the Batch 23 live browser QA, 2026-12-27, minor; new with the prose-free data)*: the option's label is the ability's name, and `OptionDetail` in `CrucibleChoiceSections.tsx` prints the same name under it, now without a text. 490 of the 501 ability options, on all 90 characters; the other 11 repeat it with "(Aura)" added. Leaving out a line that equals the label and has no text would do it.
-- **Three ability names end in a colon** *(from the same QA, 2026-12-27, minor; the source writes them so)*: "Cegorach’s Favour:" (Troupe Master, in Aeldari and Drukhari) and "Pelt of the Doppelgangrel:" (Lukas the Trickster [Legends]). Trim it in the public export (`scripts/bsdata/publicExport.ts`) or in `abilityParts`; the other 1,775 units have none.
-
----
-
 ## 27.30 Saved armies in rare states
 
 *(Formerly Batch 6 PL; storage; review + QA; 5 notes.)* Hardens storage-full deadlocks, multi-tab backup races, and silent over-max squad shrinks before Batch 27 bumps `StoredArmy` (`28.51`), adds 11th hydration/stubs (`28.60`), and adds 10th→11th translation (`28.70`). Done when: no state in the notes changes or blocks an army without telling the player, and no save is lost.

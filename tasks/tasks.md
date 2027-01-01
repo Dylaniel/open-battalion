@@ -61,7 +61,6 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 Full notes and acceptance criteria: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md). Ordered to settle shared contracts once before Batch 27 (11th edition).
 
-- [ ] **27.20 Names, headings and ability texts** *(formerly Batch 3 PL; data export and screen; review + QA; 5 notes)*. Settles prose-free `publicExport.ts` normalization (markup, colons, keyword casing), selectable-ability grouping, old weapon names in headings, and duplicate `[Crucible]` ability labels.
 - [ ] **27.30 Saved armies in rare states** *(formerly Batch 6 PL; storage; review + QA; 5 notes)*. Fixes storage-full deadlock, multi-tab backup races, silent over-max squad shrinks, `+`/`-` variant entry cleanup, and malformed `unit.wargear` guard.
 - [ ] **27.40 Buttons that say why and what to do** *(formerly Batch 2 PL; screen and wargear reasons; review + QA; 8 notes)*. Improves disabled `+`/`-` reasons (and touch visibility), checkbox hints, `Broadside Battlesuits` heading/clear option, "Removed" counts, and over-limit focus/reason leftovers.
 
