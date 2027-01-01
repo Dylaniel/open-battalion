@@ -431,7 +431,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -591,7 +591,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -3111,7 +3111,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Assault",
           "Pistol"
         ],
@@ -3447,7 +3447,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Assault",
           "Pistol"
         ],
@@ -4307,7 +4307,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -4467,7 +4467,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -5792,7 +5792,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5952,7 +5952,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -6944,9 +6944,18 @@
       "Damaged: 1-6 Wounds Remaining",
       "Supreme Commander",
       "Serpentine",
-      "Beguiling Form",
-      "Daemonic Speed",
-      "Enthralling Hypnosis (Aura)",
+      {
+        "name": "Beguiling Form",
+        "group": "Daemon Prince of Slaanesh"
+      },
+      {
+        "name": "Daemonic Speed",
+        "group": "Daemon Prince of Slaanesh"
+      },
+      {
+        "name": "Enthralling Hypnosis (Aura)",
+        "group": "Daemon Prince of Slaanesh"
+      },
       "Thrill Seekers",
       "Deep Strike",
       "Deadly Demise D6"
@@ -7297,7 +7306,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Assault",
           "Pistol"
         ],

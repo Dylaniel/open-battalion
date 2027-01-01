@@ -57,7 +57,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Blast",
           "Ignores Cover",
           "Indirect Fire"
@@ -752,7 +752,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast"
         ],
         "ballisticSkill": 3
@@ -808,7 +808,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -3079,7 +3079,7 @@
         "armourPenetration": -6,
         "damage": "D6+1",
         "abilities": [
-          "Anti-Titanic 4+",
+          "Anti-TITANIC 4+",
           "Devastating Wounds"
         ],
         "ballisticSkill": 3
@@ -6232,7 +6232,7 @@
         "armourPenetration": -6,
         "damage": "D6+1",
         "abilities": [
-          "Anti-Titanic 4+",
+          "Anti-TITANIC 4+",
           "Devastating Wounds"
         ],
         "ballisticSkill": 3
@@ -7664,7 +7664,7 @@
         "abilities": [
           "Torrent",
           "Ignores Cover",
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Twin-linked"
         ]
       },
@@ -7928,7 +7928,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast"
         ],
         "ballisticSkill": 3
@@ -7983,7 +7983,7 @@
         "abilities": [
           "Torrent",
           "Ignores Cover",
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Twin-linked"
         ]
       },
@@ -8671,7 +8671,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -9004,7 +9004,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "ballisticSkill": 4
       },
@@ -9060,7 +9060,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],

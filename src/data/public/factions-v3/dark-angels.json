@@ -127,7 +127,7 @@
         "armourPenetration": -3,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -420,7 +420,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -462,7 +462,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2
@@ -2100,7 +2100,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 4
       },
@@ -2692,8 +2692,8 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 2
       },
@@ -3728,7 +3728,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -4009,7 +4009,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 4
       },
@@ -4432,7 +4432,7 @@
         "armourPenetration": -2,
         "damage": "D6",
         "abilities": [
-          "Anti-Character 4+",
+          "Anti-CHARACTER 4+",
           "Devastating Wounds",
           "Hazardous",
           "Precision",
@@ -4450,7 +4450,7 @@
         "armourPenetration": -2,
         "damage": "D3",
         "abilities": [
-          "Anti-Chaos 2+",
+          "Anti-CHAOS 2+",
           "Psychic"
         ],
         "weaponSkill": 2
@@ -4831,7 +4831,7 @@
         "armourPenetration": -3,
         "damage": 2,
         "abilities": [
-          "Anti-Psyker 2+"
+          "Anti-PSYKER 2+"
         ],
         "weaponSkill": 2
       }
@@ -5000,7 +5000,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5072,7 +5072,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2
@@ -6827,12 +6827,19 @@
       "Primarch of the First Legion",
       {
         "name": "Mist-wreathed Shadow Realms",
+        "group": "Primarch of the First Legion",
         "phase": [
           "Command"
         ]
       },
-      "Martial Exemplar (Aura)",
-      "No Hiding From the Watchers (Aura)",
+      {
+        "name": "Martial Exemplar (Aura)",
+        "group": "Primarch of the First Legion"
+      },
+      {
+        "name": "No Hiding From the Watchers (Aura)",
+        "group": "Primarch of the First Legion"
+      },
       "The Emperor's Shield",
       "Dark Angels Bodyguard",
       "Invulnerable Save",

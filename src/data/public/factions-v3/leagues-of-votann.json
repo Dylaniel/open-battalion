@@ -633,8 +633,8 @@
         "armourPenetration": -2,
         "damage": 4,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 2
       },
@@ -6314,8 +6314,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "ballisticSkill": 3
       },
@@ -6371,8 +6371,8 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "ballisticSkill": 3
       },
@@ -6481,8 +6481,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -6520,8 +6520,8 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -7753,8 +7753,8 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "ballisticSkill": 3
       },
@@ -7834,8 +7834,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -7861,8 +7861,8 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -9795,8 +9795,8 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "ballisticSkill": 3
       },
@@ -9918,8 +9918,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -9945,8 +9945,8 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 3+",
-          "Anti-Vehicle 3+"
+          "Anti-MONSTER 3+",
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },

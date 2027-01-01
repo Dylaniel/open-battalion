@@ -328,7 +328,7 @@
         "armourPenetration": -3,
         "damage": 3,
         "abilities": [
-          "Anti-Psyker 5+",
+          "Anti-PSYKER 5+",
           "Devastating Wounds"
         ],
         "weaponSkill": 2
@@ -4627,7 +4627,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Psyker 5+",
+          "Anti-PSYKER 5+",
           "Devastating Wounds"
         ],
         "weaponSkill": 2
@@ -4942,7 +4942,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Psyker 5+",
+          "Anti-PSYKER 5+",
           "Devastating Wounds"
         ],
         "weaponSkill": 2
@@ -8518,7 +8518,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Rapid fire 2"
+          "Rapid Fire 2"
         ],
         "ballisticSkill": 2
       },
@@ -8945,7 +8945,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Psyker 5+",
+          "Anti-PSYKER 5+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3

@@ -62,9 +62,18 @@
     "abilities": [
       "The Warmaster",
       "Dark Destiny",
-      "Paragon of Hatred (Aura)",
-      "Mark of Chaos Ascendant (Aura)",
-      "Lord of the Traitor Legions (Aura)",
+      {
+        "name": "Paragon of Hatred (Aura)",
+        "group": "Warmaster"
+      },
+      {
+        "name": "Mark of Chaos Ascendant (Aura)",
+        "group": "Warmaster"
+      },
+      {
+        "name": "Lord of the Traitor Legions (Aura)",
+        "group": "Warmaster"
+      },
       "Leader",
       "Invulnerable Save",
       "SUPREME COMMANDER",
@@ -13443,7 +13452,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -13521,7 +13530,7 @@
         "armourPenetration": -3,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Extra Attacks"
         ],
         "weaponSkill": 3
@@ -13562,7 +13571,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -15337,7 +15346,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -20474,7 +20483,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -20935,7 +20944,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Extra Attacks"
         ],
         "weaponSkill": 2
@@ -22514,7 +22523,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast"
         ],
         "ballisticSkill": 3
@@ -27788,7 +27797,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast",
           "Heavy"
         ],
@@ -30011,7 +30020,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 2+"
+          "Anti-VEHICLE 2+"
         ],
         "ballisticSkill": 3
       },
@@ -36555,7 +36564,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -36647,7 +36656,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Psychic"
         ],
         "weaponSkill": 3
@@ -36662,7 +36671,7 @@
         "armourPenetration": -3,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Extra Attacks"
         ],
         "weaponSkill": 3
@@ -36717,7 +36726,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -37935,7 +37944,7 @@
         "armourPenetration": -3,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Extra Attacks"
         ],
         "weaponSkill": 3
@@ -37990,7 +37999,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],

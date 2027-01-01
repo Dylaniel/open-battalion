@@ -12865,9 +12865,18 @@
       "Damaged: 1-6 wounds remaining",
       "Voice of the Triarch",
       "The Silent King (Aura)",
-      "Phaeron of the Stars (Aura)",
-      "Phaeron of the Blades (Aura)",
-      "Relentless March (Aura)",
+      {
+        "name": "Phaeron of the Stars (Aura)",
+        "group": "Triarch Abilities"
+      },
+      {
+        "name": "Phaeron of the Blades (Aura)",
+        "group": "Triarch Abilities"
+      },
+      {
+        "name": "Relentless March (Aura)",
+        "group": "Triarch Abilities"
+      },
       "SUPREME COMMANDER",
       "Deadly Demise D6+3 (Szarekh model only)",
       "Triarchal Menhirs",

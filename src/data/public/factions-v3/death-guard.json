@@ -7939,7 +7939,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -11629,7 +11629,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -12607,7 +12607,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast"
         ],
         "ballisticSkill": 3
@@ -14412,10 +14412,17 @@
       "Lord of the Death Guard",
       "Damaged: 1-6 wounds remaining",
       "Invulnerable Save",
-      "Diseased Influence",
-      "Boon of Death",
+      {
+        "name": "Diseased Influence",
+        "group": "Lord of the Death Guard"
+      },
+      {
+        "name": "Boon of Death",
+        "group": "Lord of the Death Guard"
+      },
       {
         "name": "Inflamed Reprisal",
+        "group": "Lord of the Death Guard",
         "phase": [
           "Shooting"
         ]
@@ -15276,7 +15283,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -15322,7 +15329,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -15337,7 +15344,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -15352,7 +15359,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -15411,7 +15418,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent",
           "Twin-linked"
@@ -15471,7 +15478,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Pistol",
           "Precision"
         ],
@@ -15487,7 +15494,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Ignores Cover",
           "Pistol",
           "Torrent"
@@ -17369,7 +17376,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -17415,7 +17422,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -17430,7 +17437,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -17445,7 +17452,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -17533,7 +17540,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent",
           "Twin-linked"
@@ -17593,7 +17600,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Pistol",
           "Precision"
         ],
@@ -17609,7 +17616,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Ignores Cover",
           "Pistol",
           "Torrent"
@@ -20035,7 +20042,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast",
           "Heavy"
         ],
@@ -20691,7 +20698,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 2+"
+          "Anti-VEHICLE 2+"
         ],
         "ballisticSkill": 3
       },
@@ -23583,7 +23590,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -23629,7 +23636,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -23644,7 +23651,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -23659,7 +23666,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent"
         ]
@@ -23718,7 +23725,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Torrent",
           "Twin-linked"
@@ -23778,7 +23785,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Pistol",
           "Precision"
         ],
@@ -23794,7 +23801,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Ignores Cover",
           "Pistol",
           "Torrent"

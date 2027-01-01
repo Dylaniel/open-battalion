@@ -134,8 +134,8 @@
         "damage": 2,
         "abilities": [
           "Lance",
-          "Anti-monster 4+",
-          "Anti-vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 2
       },
