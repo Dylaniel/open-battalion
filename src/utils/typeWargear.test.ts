@@ -2708,3 +2708,41 @@ describe.runIf(HAS_REAL_DATA)(
     );
   }
 );
+
+describe.runIf(HAS_REAL_DATA)(
+  '+ then - returns models from variant entries back to the base member (task 27.30)',
+  { timeout: 30_000 },
+  () => {
+    it('Death Company Marines (blood-angels) returns to the exact starting plain-member composition', () => {
+      const bloodAngels = loadRealFactionSync('blood-angels');
+      const base = createArmyUnit(realUnit(bloodAngels, 'death-company-marines'));
+      const start = { ...base.composition };
+      const type = typeOf(base, 'death-company-marine');
+      for (const item of type.items) {
+        if (!item.canAdd) continue;
+        const added = add(base, 'death-company-marine', item.key);
+        const afterItem = itemOf(added, 'death-company-marine', item.key);
+        if (!afterItem.canRemove) continue;
+        const removed = remove(added, 'death-company-marine', item.key);
+        expect(removed.composition).toEqual(start);
+        expect(removed.wargear).toBeUndefined();
+      }
+    });
+
+    it('Paladin Squad (grey-knights) returns to the exact starting plain-member composition', () => {
+      const greyKnights = loadRealFactionSync('grey-knights');
+      const base = createArmyUnit(realUnit(greyKnights, 'paladin-squad'));
+      const start = { ...base.composition };
+      const type = typeOf(base, 'paladin');
+      for (const item of type.items) {
+        if (!item.canAdd) continue;
+        const added = add(base, 'paladin', item.key);
+        const afterItem = itemOf(added, 'paladin', item.key);
+        if (!afterItem.canRemove) continue;
+        const removed = remove(added, 'paladin', item.key);
+        expect(removed.composition).toEqual(start);
+        expect(removed.wargear).toBeUndefined();
+      }
+    });
+  }
+);
