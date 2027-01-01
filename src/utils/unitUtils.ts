@@ -160,7 +160,7 @@ const getPotentialBounds = (group: ModelGroup): { min: number; max: number } => 
  * once total models passes the smaller branch's max). Shrinking back through
  * intermediate sizes may dip below that raised minimum (down to `group.minQuantity`)
  * and warn until the squad returns to the smaller branch, except where a base member
- * that shares its type is between printed sizes (`isDerivedShortfall`, `typeWarnings.ts`).
+ * that shares its type is between printed sizes (`isDerivedShortfall`, `typeFindings.ts`).
  */
 export const hasSizeRaisedMin = (group: ModelGroup): boolean =>
   (group.limitModifiers ?? []).some(
@@ -734,7 +734,7 @@ export const getWarlordStatus = (army: Army): WarlordStatus => {
     return { state: 'no-characters' };
   }
 
-  const hasWarlord = characters.some((unit) => unit.isWarlord === true);
+  const hasWarlord = characters.some((unit) => unit?.isWarlord === true);
   return hasWarlord ? { state: 'ok' } : { state: 'no-warlord-designated' };
 };
 

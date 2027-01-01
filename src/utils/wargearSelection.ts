@@ -63,6 +63,54 @@ import type { LimitContext } from './wargearLimits';
 /** Per ModelGroup id, per option id, how many models took the option. */
 export type WargearCounts = Record<string, Record<string, number>>;
 
+const isSafeWargearKey = (key: string): boolean =>
+  key !== '__proto__' && key !== 'constructor' && key !== 'prototype';
+
+/**
+ * Keeps only valid stored wargear counts (`Record<string, Record<string, number>>` with safe
+ * integer counts >= 1 and prototype-safe keys). Returns the same object when already valid, or
+ * `undefined` when invalid or empty after dropping bad entries. Never throws on `null`, strings,
+ * arrays, or malformed nested values.
+ */
+export const normalizeWargearCounts = (picks: unknown): WargearCounts | undefined => {
+  if (picks === undefined) return undefined;
+  if (picks === null || typeof picks !== 'object' || Array.isArray(picks)) return undefined;
+  const record = picks as Record<string, unknown>;
+  let changed = false;
+  const result: WargearCounts = {};
+  for (const groupId of Object.keys(record)) {
+    const counts = record[groupId];
+    if (
+      !isSafeWargearKey(groupId) ||
+      counts === null ||
+      typeof counts !== 'object' ||
+      Array.isArray(counts)
+    ) {
+      changed = true;
+      continue;
+    }
+    const inner = counts as Record<string, unknown>;
+    let innerChanged = false;
+    const kept: Record<string, number> = {};
+    for (const optionId of Object.keys(inner)) {
+      const count = inner[optionId];
+      if (!isSafeWargearKey(optionId) || !Number.isSafeInteger(count) || (count as number) < 1) {
+        innerChanged = true;
+        continue;
+      }
+      kept[optionId] = count as number;
+    }
+    if (Object.keys(kept).length > 0) {
+      result[groupId] = innerChanged ? kept : (inner as Record<string, number>);
+      if (innerChanged) changed = true;
+    } else {
+      changed = true;
+    }
+  }
+  if (!changed) return picks as WargearCounts;
+  return Object.keys(result).length > 0 ? result : undefined;
+};
+
 /** What the functions need of a unit: its datasheet's model groups and item prices. */
 export type WargearSheet = Pick<Unit, 'modelGroups' | 'wargearPoints' | 'sharedLimits'>;
 
@@ -360,8 +408,9 @@ interface ModelGroupWargear {
 const computeUnitWargear = (
   unit: WargearSheet,
   composition: Record<string, number>,
-  picks: WargearCounts | undefined
+  rawPicks: WargearCounts | undefined
 ): ModelGroupWargear[] => {
+  const picks = normalizeWargearCounts(rawPicks);
   const first: ModelGroupWargear[] = [];
   let yields = false;
   groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
@@ -620,8 +669,9 @@ const leanDefaults = (
 export const stripRedundantDefaults = (
   unit: WargearSheet,
   composition: Record<string, number>,
-  picks: WargearCounts | undefined
+  rawPicks: WargearCounts | undefined
 ): WargearCounts | undefined => {
+  const picks = normalizeWargearCounts(rawPicks);
   if (picks === undefined) return undefined;
   let result: WargearCounts | undefined = picks;
   groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
@@ -840,12 +890,13 @@ const trimToLoweredCaps = (
 export const changeWargear = (
   unit: WargearSheet & Pick<Unit, 'crucible'>,
   composition: Record<string, number>,
-  picks: WargearCounts | undefined,
+  rawPicks: WargearCounts | undefined,
   modelGroupId: string,
   optionId: string,
   action: WargearAction,
   judgeShared = true
 ): WargearCounts | undefined => {
+  const picks = normalizeWargearCounts(rawPicks);
   const modelGroup = ownEntry(unit.modelGroups, modelGroupId);
   const option = modelGroup?.availableOptions.find((o) => o.id === optionId);
   if (modelGroup === undefined || option === undefined) return picks;
@@ -980,9 +1031,11 @@ const limitsOn = (
 export const dropImpossiblePicks = (
   unit: WargearSheet & Pick<Unit, 'crucible'>,
   composition: Record<string, number>,
-  before: WargearCounts | undefined,
-  after: WargearCounts | undefined
+  rawBefore: WargearCounts | undefined,
+  rawAfter: WargearCounts | undefined
 ): PickRemoval => {
+  const before = normalizeWargearCounts(rawBefore);
+  const after = normalizeWargearCounts(rawAfter);
   if (unit.crucible !== true) return { picks: after, removed: [] };
   const effectiveBefore = effectiveWargear(unit, composition, before);
   const ctxBefore = ctxOf(composition, effectiveBefore);
@@ -1106,8 +1159,9 @@ const loadoutNames = (modelGroup: ModelGroup): string[] => {
 export const getWargearView = (
   unit: WargearSheet,
   composition: Record<string, number>,
-  picks: WargearCounts | undefined
+  rawPicks: WargearCounts | undefined
 ): ModelGroupWargearView[] => {
+  const picks = normalizeWargearCounts(rawPicks);
   const effective = effectiveWargear(unit, composition, picks);
   const ctx = ctxOf(composition, effective);
   const views: ModelGroupWargearView[] = [];
