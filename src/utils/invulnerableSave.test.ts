@@ -159,6 +159,7 @@ describe('the rules Battle Mode lists', () => {
         'Loud',
       ]);
       expect(rules.noPhase[0]).toEqual({
+        unitId: 'squad',
         unitName: 'Test Squad',
         ruleName: 'Invulnerable Save 5+',
         source: 'Ability',

@@ -23,7 +23,7 @@ import type {
   Weapon,
 } from '../../src/types/army';
 import { GAME_PHASES, isGamePhase, readPhases } from '../../src/utils/rulePhases';
-import { findProse } from '../publicDataShape.mjs';
+import { checkAbilityGroup, findProse } from '../publicDataShape.mjs';
 import type { SchemaCheck } from './schema';
 
 export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
@@ -194,12 +194,18 @@ const transformUnit = (
       problems.push(`${where}: an ability needs a string name`);
       return entry;
     }
-    if (entry.group !== undefined && (typeof entry.group !== 'string' || entry.group.trim() === '')) {
-      problems.push(`${where}: ability group must be a non-empty string`);
-      return entry;
+    if (Object.hasOwn(entry, 'group') && entry.group !== undefined) {
+      const problem = checkAbilityGroup(entry.group);
+      if (problem !== null) {
+        problems.push(`${where}: ${problem}`);
+        return entry;
+      }
     }
     const name = cleanAbilityName(entry.name);
-    const group = typeof entry.group === 'string' ? entry.group.trim() : undefined;
+    const group =
+      Object.hasOwn(entry, 'group') && typeof entry.group === 'string'
+        ? entry.group.trim()
+        : undefined;
     const phase = phasesOf(entry, where, problems);
     if (pick) {
       report.pickAbilities += 1;

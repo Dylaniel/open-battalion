@@ -60,4 +60,45 @@ describe('selectable ability grouping rendering', () => {
     expect(noPhaseHtml).toContain('War Aspects (choose one)');
     expect(noPhaseHtml).toContain('3 to check in any phase');
   });
+
+  it('renders 2 separate (choose one) boxes of 3 rules each for duplicate Raiders', () => {
+    const raiderRules = (unitId: string): BattleModeRule[] => [
+      {
+        unitId,
+        unitName: 'Raider',
+        ruleName: 'Option 1',
+        group: 'Vanguard',
+        source: 'Ability',
+        phases: [],
+      },
+      {
+        unitId,
+        unitName: 'Raider',
+        ruleName: 'Option 2',
+        group: 'Vanguard',
+        source: 'Ability',
+        phases: [],
+      },
+      {
+        unitId,
+        unitName: 'Raider',
+        ruleName: 'Option 3',
+        group: 'Vanguard',
+        source: 'Ability',
+        phases: [],
+      },
+    ];
+    const html = renderToStaticMarkup(
+      React.createElement(BattleModeRuleList, {
+        rules: [...raiderRules('raider-1'), ...raiderRules('raider-2')],
+      })
+    );
+    const sections = html.split('Vanguard (choose one)');
+    expect(sections).toHaveLength(3);
+    for (const box of sections.slice(1)) {
+      expect(box).toContain('Option 1');
+      expect(box).toContain('Option 2');
+      expect(box).toContain('Option 3');
+    }
+  });
 });

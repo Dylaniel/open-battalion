@@ -364,4 +364,58 @@ describe('saves that items give', () => {
     expect(grouped[1]).toMatchObject({ kind: 'single', rule: { ruleName: 'Plain' } });
     expect(grouped[2]).toMatchObject({ kind: 'group', unitName: 'Other Hero', group: 'Stances' });
   });
+
+  it('keeps duplicate copies of the same datasheet in separate groups by unitId', () => {
+    const makeRaider = (id: string): Unit => ({
+      ...unit('Raider', {
+        abilities: [
+          { name: 'Ability 1', description: 'One.', group: 'Vanguard' },
+          { name: 'Ability 2', description: 'Two.', group: 'Vanguard' },
+          { name: 'Ability 3', description: 'Three.', group: 'Vanguard' },
+        ],
+      }),
+      id,
+    });
+    const rules = getBattleModeRules(
+      army([makeRaider('raider-1'), makeRaider('raider-2')]),
+      'All'
+    ).forPhase;
+    expect(rules).toHaveLength(6);
+    expect(rules.slice(0, 3).every((r) => r.unitId === 'raider-1')).toBe(true);
+    expect(rules.slice(3, 6).every((r) => r.unitId === 'raider-2')).toBe(true);
+
+    const grouped = groupBattleModeRules(rules);
+    expect(grouped).toHaveLength(2);
+    expect(grouped[0]).toMatchObject({
+      kind: 'group',
+      unitId: 'raider-1',
+      unitName: 'Raider',
+      group: 'Vanguard',
+    });
+    expect(grouped[1]).toMatchObject({
+      kind: 'group',
+      unitId: 'raider-2',
+      unitName: 'Raider',
+      group: 'Vanguard',
+    });
+    if (grouped[0].kind === 'group' && grouped[1].kind === 'group') {
+      expect(grouped[0].rules).toHaveLength(3);
+      expect(grouped[1].rules).toHaveLength(3);
+    }
+
+    // Legacy rules without unitId still fall back to grouping by unitName.
+    const legacyGrouped = groupBattleModeRules([
+      { unitName: 'Legacy', ruleName: 'A', group: 'Stance', source: 'Ability', phases: [] },
+      { unitName: 'Legacy', ruleName: 'B', group: 'Stance', source: 'Ability', phases: [] },
+      {
+        unitId: 'Legacy',
+        unitName: 'Other',
+        ruleName: 'C',
+        group: 'Stance',
+        source: 'Ability',
+        phases: [],
+      },
+    ]);
+    expect(legacyGrouped).toHaveLength(2);
+  });
 });

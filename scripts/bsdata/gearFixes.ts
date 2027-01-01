@@ -1330,6 +1330,22 @@ const checkPatch = (index: SourceIndex, sheet: XmlNode, fix: GearFix, patch: Nod
   }
 };
 
+const canonicalKey = (value: unknown): string => {
+  if (Array.isArray(value)) return '[' + value.map(canonicalKey).join(',') + ']';
+  if (value !== null && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    return (
+      '{' +
+      Object.keys(record)
+        .sort()
+        .map((key) => JSON.stringify(key) + ':' + canonicalKey(record[key]))
+        .join(',') +
+      '}'
+    );
+  }
+  return JSON.stringify(value);
+};
+
 const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   if (patch.op === 'bounds') return withBounds(node, patch.id, patch.min, patch.max);
   if (patch.op === 'default') return { ...node, '@_defaultSelectionEntryId': patch.entryId };
@@ -1368,6 +1384,19 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
         }
         if (id !== undefined && seen.some((c) => attr(c, 'id') === id)) {
           throw new Error(patch.id + ' already holds link ' + id);
+        }
+        if (targetId === undefined && id === undefined) {
+          const itemKey = canonicalKey(item);
+          if (
+            seen.some(
+              (c) =>
+                attr(c, 'targetId') === undefined &&
+                attr(c, 'id') === undefined &&
+                canonicalKey(c) === itemKey
+            )
+          ) {
+            throw new Error(patch.id + ' already holds duplicate link ' + itemKey);
+          }
         }
         seen.push(item);
       }

@@ -19,6 +19,8 @@ import { isGamePhase, readPhases } from './rulePhases';
 export type RuleSource = 'Ability' | 'Unit Detachment Bonus' | 'Weapon Detachment Bonus';
 
 export interface BattleModeRule {
+  /** Army-unit instance id, keeping duplicate copies of a datasheet separate when grouping. */
+  unitId?: string;
   unitName: string;
   ruleName: string;
   /** Absent for a rule the data gives no text (the public prose-free data). */
@@ -33,11 +35,12 @@ export interface BattleModeRule {
 
 export type GroupedBattleModeEntry =
   | { kind: 'single'; rule: BattleModeRule }
-  | { kind: 'group'; unitName: string; group: string; rules: BattleModeRule[] };
+  | { kind: 'group'; unitId?: string; unitName: string; group: string; rules: BattleModeRule[] };
 
 /**
- * Groups Battle Mode rules sharing the same unit and non-empty `group` heading at the position of
- * their first member. Two units with the same heading stay separate.
+ * Groups Battle Mode rules sharing the same unit instance and non-empty `group` heading at the
+ * position of their first member. Prefers `unitId` when present, falling back to `unitName` for
+ * legacy callers without `unitId`.
  */
 export const groupBattleModeRules = (
   rules: readonly BattleModeRule[]
@@ -50,13 +53,15 @@ export const groupBattleModeRules = (
       out.push({ kind: 'single', rule });
       continue;
     }
-    const key = `${rule.unitName}\0${group}`;
+    const unitKey = rule.unitId !== undefined ? `id:${rule.unitId}` : `name:${rule.unitName}`;
+    const key = `${unitKey}\0${group}`;
     const existing = byKey.get(key);
     if (existing !== undefined) {
       existing.rules.push(rule);
     } else {
       const bucket: Extract<GroupedBattleModeEntry, { kind: 'group' }> = {
         kind: 'group',
+        ...(rule.unitId === undefined ? {} : { unitId: rule.unitId }),
         unitName: rule.unitName,
         group,
         rules: [rule],
@@ -88,6 +93,7 @@ const resolvePhases = (explicit: readonly string[] | undefined, text?: string): 
 const bonusRules = (
   bonuses: DetachmentBonus[] | undefined,
   keys: readonly string[],
+  unitId: string,
   unitName: string,
   source: RuleSource,
   weaponName?: string
@@ -97,6 +103,7 @@ const bonusRules = (
     .map((bonus) => {
       const { name, description } = abilityParts(bonus);
       return {
+        unitId,
         unitName,
         ruleName: name,
         ...(description === undefined ? {} : { description }),
@@ -118,11 +125,18 @@ const unitRules = (stored: Unit, keys: readonly string[], army: Army): BattleMod
     army.edition === '10th'
       ? [...invulnerableSaveRuleNames(items.unit), ...itemSaveRuleNames(items)]
       : []
-  ).map((ruleName) => ({ unitName: unit.name, ruleName, source: 'Ability', phases: [] }));
+  ).map((ruleName) => ({
+    unitId: unit.id,
+    unitName: unit.name,
+    ruleName,
+    source: 'Ability',
+    phases: [],
+  }));
   const abilities: BattleModeRule[] = shownAbilities(unit, army).map((ability) => {
     const { name, description } = abilityParts(ability);
     const group = abilityGroup(ability);
     return {
+      unitId: unit.id,
       unitName: unit.name,
       ruleName: name,
       ...(description === undefined ? {} : { description }),
@@ -134,9 +148,16 @@ const unitRules = (stored: Unit, keys: readonly string[], army: Army): BattleMod
   return [
     ...saves,
     ...abilities,
-    ...bonusRules(unit.detachmentBonuses, keys, unit.name, 'Unit Detachment Bonus'),
+    ...bonusRules(unit.detachmentBonuses, keys, unit.id, unit.name, 'Unit Detachment Bonus'),
     ...(unit.weapons ?? []).flatMap((weapon) =>
-      bonusRules(weapon.detachmentBonuses, keys, unit.name, 'Weapon Detachment Bonus', weapon.name)
+      bonusRules(
+        weapon.detachmentBonuses,
+        keys,
+        unit.id,
+        unit.name,
+        'Weapon Detachment Bonus',
+        weapon.name
+      )
     ),
   ];
 };

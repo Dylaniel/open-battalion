@@ -11,7 +11,7 @@ export default function BattleModeRuleList({ rules }: { rules: BattleModeRule[] 
       {grouped.map((entry, idx) =>
         entry.kind === 'group' ? (
           <div
-            key={`group-${entry.unitName}-${entry.group}-${idx}`}
+            key={`group-${entry.unitId ?? entry.unitName}-${entry.group}-${idx}`}
             className="space-y-2 rounded-control border border-of-border bg-of-inset/60 p-2.5 dark:border-of-border-dark dark:bg-of-inset-dark/60"
           >
             <p className="text-xs font-bold uppercase tracking-wide text-of-ink dark:text-of-ink-dark">

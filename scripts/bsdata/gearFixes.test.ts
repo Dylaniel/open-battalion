@@ -678,6 +678,49 @@ describe('Custodian Guard shieldless vexilla and fixed shields/fields (task 27.1
         new Set()
       )
     ).toThrow(/already holds group sub/);
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        sheet,
+        fixOf({ patches: [{ id: 'g', op: 'append', links: [{ '@_name': 'x' }, { '@_name': 'x' }] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds duplicate link/);
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        sheet,
+        fixOf({
+          patches: [
+            {
+              id: 'g',
+              op: 'append',
+              links: [
+                { '@_name': 'x', '@_type': 'entry' },
+                { '@_type': 'entry', '@_name': 'x' },
+              ],
+            },
+          ],
+        }),
+        new Set()
+      )
+    ).toThrow(/already holds duplicate link/);
+
+    const existingKeyless: XmlNode = {
+      '@_id': 'g',
+      '@_name': 'Group',
+      entryLinks: { entryLink: [{ '@_name': 'x' }] },
+    };
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        { '@_id': 'sheet', ...many('selectionEntryGroups', 'selectionEntryGroup', [existingKeyless]) },
+        fixOf({ patches: [{ id: 'g', op: 'append', links: [{ '@_name': 'x' }] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds duplicate link/);
   });
 
   it('renames model group headings without changing group ids and reports unused groupRenames', () => {
