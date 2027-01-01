@@ -152,11 +152,11 @@ function bindingNames(name) {
   return name.elements.flatMap((e) => (ts.isOmittedExpression(e) ? [] : bindingNames(e.name)));
 }
 
-function variableEntries(statement, sf, nest = true) {
-  const list = statement.declarationList;
+function variableListEntries(list, statement, sf, nest = true) {
   const flags = list.flags & ts.NodeFlags.BlockScoped;
   const kind = flags === ts.NodeFlags.Const ? 'const' : flags === ts.NodeFlags.Let ? 'let' : 'var';
-  const single = list.declarations.length === 1;
+  const single = list.declarations.length === 1 && statement !== null;
+  const exported = statement ? hasModifier(statement, ts.SyntaxKind.ExportKeyword) : false;
   return list.declarations.map((declaration) => {
     const fn = functionIn(declaration.initializer);
     const cls = classIn(declaration.initializer);
@@ -164,7 +164,7 @@ function variableEntries(statement, sf, nest = true) {
     const type = fn && declaration.type ? `: ${print(declaration.type, sf)} = ` : '';
     const isIdentifier = ts.isIdentifier(declaration.name);
     return entry(sf, node, kind, print(declaration.name, sf), {
-      exported: hasModifier(statement, ts.SyntaxKind.ExportKeyword),
+      exported,
       signature: fn ? `${type}${signatureOf(fn, sf)}` : '',
       aliases: isIdentifier ? [] : bindingNames(declaration.name),
       children: !nest ? [] : cls ? memberEntries(cls, sf) : innerFunctions(fn, sf),
@@ -173,6 +173,10 @@ function variableEntries(statement, sf, nest = true) {
       innerName: cls?.name?.text,
     });
   });
+}
+
+function variableEntries(statement, sf, nest = true) {
+  return variableListEntries(statement.declarationList, statement, sf, nest);
 }
 
 function memberEntry(member, sf) {
@@ -309,7 +313,7 @@ function isShadowed(node, scopes) {
 }
 
 /** 'describe', 'it'... for `describe(`, `it.skip(`, `test.each(table)(`; otherwise null. */
-function testCallName(node, locals) {
+function testCallName(node, locals, shadowed) {
   if (!ts.isCallExpression(node)) return null;
   // `it.each(table)` is itself a call: only the outer call, which has the title, counts.
   const callee = node.expression;
@@ -329,14 +333,17 @@ function testCallName(node, locals) {
   if (!ts.isIdentifier(part) || !TEST_CALLS.has(part.text)) return null;
   if (!node.arguments.length) return null;
   const scopes = locals.get(part.text);
-  if (scopes && isShadowed(node, scopes)) return null;
+  if (scopes && isShadowed(node, scopes)) {
+    shadowed?.add(part.text);
+    return null;
+  }
   return [part.text, ...parts].join('.');
 }
 
-function testEntries(root, sf, locals) {
+function testEntries(root, sf, locals, shadowed) {
   const found = [];
   const visit = (node) => {
-    const name = testCallName(node, locals);
+    const name = testCallName(node, locals, shadowed);
     if (!name) {
       ts.forEachChild(node, visit);
       return;
@@ -344,7 +351,10 @@ function testEntries(root, sf, locals) {
     const [first, ...rest] = node.arguments;
     const title = ts.isStringLiteralLike(first) ? oneLine(first.text) : print(first, sf);
     found.push(
-      entry(sf, node, name, title, { isTest: true, children: rest.flatMap((a) => testEntries(a, sf, locals)) })
+      entry(sf, node, name, title, {
+        isTest: true,
+        children: rest.flatMap((a) => testEntries(a, sf, locals, shadowed)),
+      })
     );
   };
   visit(root);
@@ -380,6 +390,7 @@ export function outline(source, fileName) {
   const locallyExported = new Set();
   const isTest = TEST_FILE.test(fileName);
   const locals = localTestNames(sf);
+  const shadowedSet = new Set();
   for (const statement of sf.statements) {
     const range = [lineOf(sf, statement.getStart(sf)), lineOf(sf, statement.end)];
     if (ts.isImportDeclaration(statement) || ts.isImportEqualsDeclaration(statement)) {
@@ -390,12 +401,12 @@ export function outline(source, fileName) {
     if (declared) {
       if (isTest) {
         for (const e of declared) {
-          for (const t of testEntries(e.node, sf, locals)) placeTest(e.children, t);
+          for (const t of testEntries(e.node, sf, locals, shadowedSet)) placeTest(e.children, t);
         }
       }
       entries.push(...declared);
     } else {
-      const tests = isTest ? testEntries(statement, sf, locals) : [];
+      const tests = isTest ? testEntries(statement, sf, locals, shadowedSet) : [];
       entries.push(...tests);
       const isTestCall =
         ts.isExpressionStatement(statement) && tests[0]?.node === statement.expression;
@@ -421,7 +432,8 @@ export function outline(source, fileName) {
     line: lineOf(sf, d.start ?? 0),
     message: ts.flattenDiagnosticMessageText(d.messageText, ' '),
   }));
-  return { sf, lines, entries, imports, others, errors };
+  const shadowed = [...shadowedSet].sort();
+  return { sf, lines, entries, imports, others, errors, shadowed };
 }
 
 function rangeList(ranges) {
@@ -453,7 +465,7 @@ function describeEntry(e) {
 }
 
 export function formatOutline(filePath, result) {
-  const { lines, entries, imports, others, errors } = result;
+  const { lines, entries, imports, others, errors, shadowed } = result;
   const out = [`${filePath} (${lines.length} lines)`];
   const add = (list, depth) => {
     for (const e of list) {
@@ -468,6 +480,10 @@ export function formatOutline(filePath, result) {
   if (others.length) {
     skipped.push(`${count(others.length, 'other top-level statement')} (lines ${rangeList(others)})`);
   }
+  if (shadowed?.length) {
+    const noun = shadowed.length === 1 ? 'shadowed test name' : 'shadowed test names';
+    skipped.push(`${noun}: ${shadowed.join(', ')} (calls not listed)`);
+  }
   if (skipped.length) out.push(`  not listed: ${skipped.join('; ')}`);
   if (errors.length) out.push(`  ${errorLine(errors)}`);
   return out.join('\n');
@@ -478,26 +494,39 @@ export function symbols(result) {
   const { sf, entries } = result;
   const found = [];
   const seen = new Set();
-  const add = (e, parents) => {
+  const add = (e, parentPrefixes) => {
     // A top-level or listed entry and the deep walk can both reach one declaration.
     const node = ts.isVariableStatement(e.node) ? e.node.declarationList.declarations[0] : e.node;
     if (seen.has(node)) return;
     seen.add(node);
-    const names = [e.name, e.innerName, ...e.aliases].filter(Boolean);
-    found.push({ ...e, names, qualified: names.map((n) => [...parents, n].join('.')) });
+    const names = [...new Set([e.name, e.innerName, ...e.aliases].filter(Boolean))];
+    const qualified = [
+      ...new Set(parentPrefixes.flatMap((prefix) => names.map((n) => [...prefix, n].join('.')))),
+    ];
+    found.push({ ...e, names, qualified });
   };
-  const addTree = (list, parents) => {
+  const nextPrefixes = (parentPrefixes, ownNames) => {
+    const unique = [...new Set(ownNames.filter(Boolean))];
+    if (!unique.length) return parentPrefixes;
+    return parentPrefixes.flatMap((prefix) => {
+      const last = prefix[prefix.length - 1];
+      return unique.map((n) => (n === last ? prefix : [...prefix, n]));
+    });
+  };
+  const addTree = (list, parentPrefixes) => {
     for (const e of list) {
-      add(e, parents);
-      addTree(e.children, e.name ? [...parents, e.name] : parents);
+      add(e, parentPrefixes);
+      addTree(e.children, nextPrefixes(parentPrefixes, [e.name, e.innerName]));
     }
   };
-  addTree(entries, []);
+  addTree(entries, [[]]);
 
-  const walk = (node, parents) => {
+  const walk = (node, parentPrefixes) => {
     let list = null;
+    const isVarList = ts.isVariableDeclarationList(node) && !ts.isVariableStatement(node.parent);
     if (ts.isFunctionDeclaration(node)) list = [functionEntry(node, sf, false)];
     else if (ts.isVariableStatement(node)) list = variableEntries(node, sf, false);
+    else if (isVarList) list = variableListEntries(node, null, sf, false);
     else if (ts.isClassElement(node)) list = [memberEntry(node, sf)].filter(Boolean);
     else if (
       ts.isClassDeclaration(node) ||
@@ -511,19 +540,29 @@ export function symbols(result) {
     }
     // Plain local variables are not symbols; top-level ones are already in the tree.
     for (const e of list ?? []) {
-      const isLocalValue = ts.isVariableStatement(node) && !e.signature && !e.isClass;
-      if (!isLocalValue) add(e, parents);
+      const isLocalValue =
+        (ts.isVariableStatement(node) || isVarList) && !e.signature && !e.isClass;
+      if (!isLocalValue) add(e, parentPrefixes);
     }
     // In `const a = 1, b = 2` each declarator names only its own contents, not its siblings'.
-    const shared = ts.isVariableStatement(node) && node.declarationList.declarations.length > 1;
-    const name =
-      (shared ? null : list?.[0]?.name) ??
-      (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) ? node.name.text : null);
-    const last = parents[parents.length - 1];
-    const next = name && name !== last ? [...parents, name] : parents;
+    const shared =
+      (ts.isVariableStatement(node) && node.declarationList.declarations.length > 1) ||
+      (isVarList && node.declarations.length > 1);
+    let next = parentPrefixes;
+    if (!shared && list?.[0]) {
+      next = nextPrefixes(parentPrefixes, [list[0].name, list[0].innerName]);
+    } else if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
+      const parentList = node.parent;
+      const singleInList =
+        ts.isVariableDeclarationList(parentList) && parentList.declarations.length === 1;
+      if (!singleInList) {
+        const cls = classIn(node.initializer);
+        next = nextPrefixes(parentPrefixes, [node.name.text, cls?.name?.text]);
+      }
+    }
     ts.forEachChild(node, (child) => walk(child, next));
   };
-  ts.forEachChild(sf, (node) => walk(node, []));
+  ts.forEachChild(sf, (node) => walk(node, [[]]));
   return found.sort((a, b) => a.start - b.start);
 }
 
@@ -554,7 +593,11 @@ function startWithComments(sf, node) {
 export function formatSymbol(filePath, result, symbol) {
   let { node, end } = symbol;
   // One declarator of several reads as nothing without its `const` line and comment.
-  if (ts.isVariableDeclaration(node) && ts.isVariableStatement(node.parent.parent)) {
+  if (
+    ts.isVariableDeclaration(node) &&
+    ts.isVariableDeclarationList(node.parent) &&
+    ts.isVariableStatement(node.parent.parent)
+  ) {
     node = node.parent.parent;
     end = lineOf(result.sf, node.end);
   }
@@ -577,7 +620,7 @@ function distance(a, b) {
   return previous[b.length];
 }
 
-function suggestions(name, names) {
+function suggestions(name, names, testOnlyNames = new Set()) {
   const wanted = name.toLowerCase();
   const close = names.filter((n) => {
     const other = n.toLowerCase();
@@ -588,7 +631,9 @@ function suggestions(name, names) {
   });
   const [label, list] = close.length ? ['Close names', close] : ['Available names', names];
   if (!list.length) return 'The file has no named declarations.';
-  const shown = list.slice(0, MAX_NAMES).map((n) => shorten(n, 60));
+  const shown = list
+    .slice(0, MAX_NAMES)
+    .map((n) => (testOnlyNames.has(n) ? shorten(n, MAX_TITLE) : n));
   const more = list.length - shown.length;
   return `${label}: ${shown.join(', ')}${more ? `, +${more} more` : ''}`;
 }
@@ -613,7 +658,7 @@ function parseArgs(argv) {
 }
 
 /** The whole CLI without the process: returns the exit code. Reads files, writes none. */
-export function run(argv, { out = console.log, err = console.error } = {}) {
+export function runOutline(argv, { out = console.log, err = console.error } = {}) {
   const args = parseArgs(argv);
   if (args.help) {
     out(HELP);
@@ -656,8 +701,13 @@ export function run(argv, { out = console.log, err = console.error } = {}) {
   if (blocks.length) out(blocks.join('\n\n'));
   if (failed) return 2;
   if (blocks.length) return 0;
-  const names = [...new Set(parsed.flatMap(([, r]) => symbols(r).flatMap((s) => s.names)))];
-  err(`No declaration named "${args.symbol}". ${suggestions(args.symbol, names)}`);
+  const allSymbols = parsed.flatMap(([, r]) => symbols(r));
+  const names = [...new Set(allSymbols.flatMap((s) => s.names))];
+  const declNames = new Set(allSymbols.filter((s) => !s.isTest).flatMap((s) => s.names));
+  const testOnlyNames = new Set(names.filter((n) => !declNames.has(n)));
+  err(
+    `No declaration named "${args.symbol}". ${suggestions(args.symbol, names, testOnlyNames)}`
+  );
   return 1;
 }
 
@@ -666,5 +716,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   process.stdout.on('error', (error) => {
     if (error.code !== 'EPIPE') throw error;
   });
-  process.exitCode = run(process.argv.slice(2));
+  process.exitCode = runOutline(process.argv.slice(2));
 }

@@ -5,7 +5,14 @@ import path from 'node:path';
 import ts from 'typescript';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { findSymbols, formatOutline, formatSymbol, outline, run, symbols } from './code-outline.mjs';
+import {
+  findSymbols,
+  formatOutline,
+  formatSymbol,
+  outline,
+  runOutline,
+  symbols,
+} from './code-outline.mjs';
 
 const script = path.join(process.cwd(), 'scripts', 'code-outline.mjs');
 const lines = (...rows: string[]) => rows.join('\n') + '\n';
@@ -197,6 +204,31 @@ describe('outline', () => {
     expect(text).not.toMatch(/"(helper|parameter|hoisted)"/);
   });
 
+  it('reports shadowed test runner calls on the not listed line', () => {
+    const single = map(
+      lines('const it = base.extend({});', "it('custom test', () => {});"),
+      'custom.test.ts'
+    );
+    expect(single).toContain('not listed:');
+    expect(single).toContain('shadowed test name: it (calls not listed)');
+    expect(single).not.toMatch(/^ +[\d-]+ it "/m);
+
+    const multi = map(
+      lines(
+        'const it = base.extend({});',
+        'const test = base.extend({});',
+        "it('one', () => {});",
+        "test('two', () => {});"
+      ),
+      'multi.test.ts'
+    );
+    expect(multi).toContain('shadowed test names: it, test (calls not listed)');
+
+    // Declaring a helper without calling it does not emit the shadowed notice.
+    const unused = map(lines('const test = (s: string) => s;'), 'unused.test.ts');
+    expect(unused).not.toContain('shadowed test name');
+  });
+
   it('lists no false test in limits.test.ts, which declares its own `test`', () => {
     const file = 'scripts/bsdata/limits.test.ts';
     const result = outline(fs.readFileSync(file, 'utf8'), file);
@@ -236,10 +268,35 @@ describe('outline', () => {
     expect(printed(source, 'Named')).toEqual(printed(source, 'C'));
     expect(printed(source, 'Named')).toHaveLength(1);
     expect(printed(source, 'C.run')).toHaveLength(1);
+    expect(printed(source, 'Named.run')).toHaveLength(1);
+    expect(printed(source, 'Named.run')).toEqual(printed(source, 'C.run'));
+    const sameName = lines('const Same = class Same {', '  run() {}', '};');
+    expect(findSymbols(outline(sameName, 'a.ts'), 'Same.run')[0].qualified).toEqual(['Same.run']);
     expect(map('export default (class Named { run() {} });')).toContain('method run()');
     expect(printed('function f() { const D = class Other {}; }', 'Other')).toHaveLength(1);
+    expect(
+      printed('function f() { const D = class Other { run() {} }; }', 'f.Other.run')
+    ).toHaveLength(1);
+    expect(
+      printed('function f() { const D = class Other { run() {} }; }', 'f.D.run')
+    ).toHaveLength(1);
     // The inner name is not visible outside, so exporting that name exports something else.
     expect(map(lines('const C = class Named {};', 'export { Named };'))).toContain('  1 const C');
+  });
+
+  it('finds functions and classes declared in a for-loop initializer', () => {
+    const source = lines(
+      'function loop() {',
+      '  for (const fn = () => 1; false; ) {}',
+      '  for (const K = class Inner { m() {} }; false; ) {}',
+      '}'
+    );
+    expect(printed(source, 'fn')).toHaveLength(1);
+    expect(printed(source, 'loop.fn')).toHaveLength(1);
+    expect(printed(source, 'K')).toHaveLength(1);
+    expect(printed(source, 'Inner')).toHaveLength(1);
+    expect(printed(source, 'loop.K.m')).toHaveLength(1);
+    expect(printed(source, 'loop.Inner.m')).toHaveLength(1);
   });
 
   it('says what it left out, and reports syntax errors', () => {
@@ -338,24 +395,45 @@ describe('--symbol', () => {
   });
 });
 
-describe('run', () => {
+describe('runOutline', () => {
   let dir = '';
   beforeAll(() => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'outline-'));
     fs.writeFileSync(path.join(dir, 'a.ts'), 'export function alpha() {}\n');
     fs.writeFileSync(path.join(dir, 'b.md'), '# no\n');
+    fs.writeFileSync(
+      path.join(dir, 'long.test.ts'),
+      lines(
+        `export function ${'veryLongDeclarationName'.repeat(4)}() {}`,
+        `it('${'long test title '.repeat(10)}end', () => {});`
+      )
+    );
   });
   afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   const call = (...argv: string[]) => {
     const out: string[] = [];
     const err: string[] = [];
-    const code = run(argv, {
+    const code = runOutline(argv, {
       out: (s: string) => out.push(s),
       err: (s: string) => err.push(s),
     });
     return { code, out: out.join('\n'), err: err.join('\n') };
   };
+
+  it('keeps full declaration names in suggestions while truncating long test titles at 100 chars', () => {
+    const longDecl = 'veryLongDeclarationName'.repeat(4);
+    const file = path.join(dir, 'long.test.ts');
+    const miss = call(file, '--symbol', 'missingName');
+    expect(miss.code).toBe(1);
+    expect(miss.err).toContain(longDecl);
+    expect(call(file, '--symbol', longDecl).code).toBe(0);
+
+    const cutTitle = /Available names: [^,]+, ([^,\n]+)/.exec(miss.err)?.[1] ?? '';
+    expect(cutTitle.endsWith('...')).toBe(true);
+    expect(cutTitle.length).toBe(100);
+    expect(call(file, '--symbol', cutTitle).code).toBe(0);
+  });
 
   it('exits 0 for an outline, a found symbol and --help', () => {
     const file = path.join(dir, 'a.ts');
