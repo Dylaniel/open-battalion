@@ -4,7 +4,7 @@ import { getBattleModeRules } from '../utils/battleModeRules';
 import ActionButton from './ActionButton';
 import BattleModeNoPhaseRules from './BattleModeNoPhaseRules';
 import BattleModePhaseSelector from './BattleModePhaseSelector';
-import BattleModeRuleCard from './BattleModeRuleCard';
+import BattleModeRuleList from './BattleModeRuleList';
 import BattleModeStratagems from './BattleModeStratagems';
 
 interface BattleModeTabProps {
@@ -41,9 +41,7 @@ export default function BattleModeTab({ army, onBack }: BattleModeTabProps) {
             Rules for the {activePhase} phase
           </h3>
         )}
-        {forPhase.map((rule, idx) => (
-          <BattleModeRuleCard key={idx} rule={rule} />
-        ))}
+        <BattleModeRuleList rules={forPhase} />
         {forPhase.length === 0 && (
           <p className="py-4 text-center text-of-subtle dark:text-of-subtle-dark">
             {activePhase === 'All'

@@ -64,14 +64,43 @@ const PROSE_KEYS = new Set([
   'legend',
 ]);
 const OPTION_ARRAYS = new Set(['availableOptions', 'unitWargearOptions']);
-const ABILITY_KEYS = new Set(['name', 'phase']);
+const ABILITY_KEYS = new Set(['name', 'phase', 'group']);
 const BONUS_KEYS = new Set(['validationKeys', 'name', 'phase']);
 const OVERLAY_KEYS = ['baseFaction', 'excludedBaseUnitIds'];
-const MAX_ABILITY_TEXT = 80;
+export const MAX_ABILITY_TEXT = 80;
 const MAX_OPTION_DESCRIPTION = 160;
 const MAX_PLAIN_STRING = 100;
+const BSDATA_MARKUP_RE = /\^\^|\*\*/;
+const HTML_TAG_RE = /<[^>]*>/;
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const hasControlChar = (text) => {
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) return true;
+  }
+  return false;
+};
+
+/**
+ * Validates an ability's optional `group` heading. Returns a problem message when invalid, or null.
+ * Shared by `findProse` and `bsdata/publicExport.ts` so both enforce identical rules.
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+export function checkAbilityGroup(value) {
+  if (typeof value !== 'string') return 'ability group must be a string';
+  const trimmed = value.trim();
+  if (trimmed === '') return 'ability group must be a non-empty string';
+  if (hasControlChar(value)) return 'ability group must not contain control characters';
+  if (value.length > MAX_ABILITY_TEXT) {
+    return `ability group longer than ${MAX_ABILITY_TEXT} characters`;
+  }
+  if (BSDATA_MARKUP_RE.test(trimmed)) return 'ability group must not contain BSData markup';
+  if (HTML_TAG_RE.test(trimmed)) return 'ability group must not contain HTML tags';
+  return null;
+}
 
 /**
  * Finds what the public data must not contain.
@@ -135,7 +164,13 @@ export function findProse(kind, value) {
         }
       } else if (isObject(entry)) {
         if (role === 'weapon') add(at, 'a weapon ability must be a string');
-        else checkKeys(at, entry, ABILITY_KEYS, 'an ability');
+        else {
+          checkKeys(at, entry, ABILITY_KEYS, 'an ability');
+          if (Object.hasOwn(entry, 'group') && entry.group !== undefined) {
+            const problem = checkAbilityGroup(entry.group);
+            if (problem !== null) add(`${at}.group`, problem);
+          }
+        }
       } else {
         add(at, 'not a string or an object');
       }

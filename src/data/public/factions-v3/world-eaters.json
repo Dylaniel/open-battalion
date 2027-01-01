@@ -242,9 +242,18 @@
       "Invulnerable Save",
       "Reborn in Blood",
       "Wrathful Presence",
-      "The Blood God's Favour",
-      "Driven by Ultimate Rage (Aura)",
-      "Overwhelming Wrath (Aura)",
+      {
+        "name": "The Blood God's Favour",
+        "group": "Wrathful Presence"
+      },
+      {
+        "name": "Driven by Ultimate Rage (Aura)",
+        "group": "Wrathful Presence"
+      },
+      {
+        "name": "Overwhelming Wrath (Aura)",
+        "group": "Wrathful Presence"
+      },
       "Damaged: 1-6 wounds remaining",
       "SUPREME COMMANDER",
       "Deadly Demise D6",
@@ -1893,7 +1902,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 3
       },
@@ -2091,7 +2100,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3072,7 +3081,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3256,7 +3265,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3480,7 +3489,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3690,7 +3699,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3931,7 +3940,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -7960,7 +7969,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -11983,7 +11992,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -13061,7 +13070,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast"
         ],
         "ballisticSkill": 3
@@ -15036,7 +15045,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast",
           "Heavy"
         ],
@@ -15692,7 +15701,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 2+"
+          "Anti-VEHICLE 2+"
         ],
         "ballisticSkill": 3
       },

@@ -779,9 +779,18 @@
     "abilities": [
       "The Dark Master (Aura)",
       "Shadow Form",
-      "Wreathed in Shadows (Aura, Psychic)",
-      "Pall of Despair (Aura, Psychic)",
-      "Shadow Lord (Aura, Psychic)",
+      {
+        "name": "Wreathed in Shadows (Aura, Psychic)",
+        "group": "Shadow Form"
+      },
+      {
+        "name": "Pall of Despair (Aura, Psychic)",
+        "group": "Shadow Form"
+      },
+      {
+        "name": "Shadow Lord (Aura, Psychic)",
+        "group": "Shadow Form"
+      },
       "Invulnerable Save",
       "SUPREME COMMANDER",
       "Damaged: 1-6 wounds remaining",
@@ -10205,7 +10214,7 @@
     ],
     "abilities": [
       {
-        "name": "Horrifying Beauty ",
+        "name": "Horrifying Beauty",
         "phase": [
           "Fight"
         ]
@@ -10505,7 +10514,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Assault",
           "Pistol"
         ],
@@ -12236,7 +12245,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Assault",
           "Pistol"
         ],
@@ -18882,7 +18891,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Assault",
           "Pistol"
         ],
@@ -20842,7 +20851,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Character 3+",
+          "Anti-CHARACTER 3+",
           "Precision"
         ],
         "weaponSkill": 2

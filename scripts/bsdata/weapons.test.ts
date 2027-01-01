@@ -182,11 +182,25 @@ describe('collectWeapons', () => {
   it('normalizes keyword spellings and dice casing', () => {
     expect(normalizeWeaponKeyword('Twin Linked')).toBe('Twin-linked');
     expect(normalizeWeaponKeyword('Twin-Linked')).toBe('Twin-linked');
-    expect(normalizeWeaponKeyword('Anti Vehicle 3+')).toBe('Anti-Vehicle 3+');
+    expect(normalizeWeaponKeyword('Anti Vehicle 3+')).toBe('Anti-VEHICLE 3+');
+    expect(normalizeWeaponKeyword('Anti-vehicle 4+')).toBe('Anti-VEHICLE 4+');
     expect(normalizeWeaponKeyword('Anti-fly 2')).toBe('Anti-FLY 2+');
     expect(normalizeWeaponKeyword('Anti-FLY 2')).toBe('Anti-FLY 2+');
     expect(normalizeWeaponKeyword('Anti-Fly 3+')).toBe('Anti-FLY 3+');
-    expect(normalizeWeaponKeyword('Anti-Infantry 4+')).toBe('Anti-Infantry 4+');
+    expect(normalizeWeaponKeyword('Anti-Infantry 4+')).toBe('Anti-INFANTRY 4+');
+    expect(normalizeWeaponKeyword('Anti-infantry 3+')).toBe('Anti-INFANTRY 3+');
+    expect(normalizeWeaponKeyword('Anti-Character 2+')).toBe('Anti-CHARACTER 2+');
+    expect(normalizeWeaponKeyword('Anti-character 4+')).toBe('Anti-CHARACTER 4+');
+    expect(normalizeWeaponKeyword('Anti-Monster 4+')).toBe('Anti-MONSTER 4+');
+    expect(normalizeWeaponKeyword('Anti-Psyker 2+')).toBe('Anti-PSYKER 2+');
+    expect(normalizeWeaponKeyword('Anti-Titanic 4+')).toBe('Anti-TITANIC 4+');
+    expect(normalizeWeaponKeyword('Anti-Daemon 2+')).toBe('Anti-DAEMON 2+');
+    expect(normalizeWeaponKeyword('Devastating wounds')).toBe('Devastating Wounds');
+    expect(normalizeWeaponKeyword('Ignores cover')).toBe('Ignores Cover');
+    expect(normalizeWeaponKeyword('Rapid fire 2')).toBe('Rapid Fire 2');
+    expect(normalizeWeaponKeyword('Rapid fire d3')).toBe('Rapid Fire D3');
+    expect(normalizeWeaponKeyword('Sustained hits 1')).toBe('Sustained Hits 1');
+    expect(normalizeWeaponKeyword('Sustained hits d3')).toBe('Sustained Hits D3');
     expect(normalizeDice('2d6+2')).toBe('2D6+2');
     expect(normalizeDice('d3')).toBe('D3');
   });

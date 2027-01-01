@@ -637,7 +637,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Devastating Wounds",
           "Precision",
           "Rapid Fire 1"
@@ -654,7 +654,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -1501,7 +1501,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Devastating Wounds",
           "Precision",
           "Rapid Fire 1"
@@ -3246,7 +3246,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Chaos 2+",
+          "Anti-CHAOS 2+",
           "Precision"
         ],
         "weaponSkill": 2
@@ -3847,7 +3847,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Devastating Wounds",
           "Precision",
           "Rapid Fire 1"
@@ -3864,7 +3864,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5790,7 +5790,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5806,7 +5806,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Devastating Wounds",
           "Precision",
           "Rapid Fire 1"
@@ -5929,7 +5929,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "weaponSkill": 2
       },
@@ -7042,7 +7042,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -7058,7 +7058,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Devastating Wounds",
           "Precision",
           "Rapid Fire 1"
@@ -7181,7 +7181,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "weaponSkill": 2
       },
@@ -10249,7 +10249,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -10265,7 +10265,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Devastating Wounds",
           "Precision",
           "Rapid Fire 1"
@@ -10388,7 +10388,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "weaponSkill": 2
       },
@@ -11703,7 +11703,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "weaponSkill": 3
       },
@@ -12025,7 +12025,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Psyker 2+",
+          "Anti-PSYKER 2+",
           "Devastating Wounds",
           "Precision",
           "Rapid Fire 1"
@@ -12042,7 +12042,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -14325,12 +14325,30 @@
     "abilities": [
       "Damaged: 1-6 Wounds Remaining",
       "Relics of the Matriarchs",
-      "The Fiery Heart (Aura)",
-      "Censer of the Sacred Rose (Aura)",
-      "Simulacrum of the Ebon Chalice (Aura)",
-      "Simulacrum of the Argent Shroud (Aura)",
-      "Icon of the Valorous Heart (Aura)",
-      "Petals of the Bloody Rose (Aura)",
+      {
+        "name": "The Fiery Heart (Aura)",
+        "group": "Relics of the Matriarchs"
+      },
+      {
+        "name": "Censer of the Sacred Rose (Aura)",
+        "group": "Relics of the Matriarchs"
+      },
+      {
+        "name": "Simulacrum of the Ebon Chalice (Aura)",
+        "group": "Relics of the Matriarchs"
+      },
+      {
+        "name": "Simulacrum of the Argent Shroud (Aura)",
+        "group": "Relics of the Matriarchs"
+      },
+      {
+        "name": "Icon of the Valorous Heart (Aura)",
+        "group": "Relics of the Matriarchs"
+      },
+      {
+        "name": "Petals of the Bloody Rose (Aura)",
+        "group": "Relics of the Matriarchs"
+      },
       "Solemn Procession",
       "Invulnerable Save",
       "Leader",

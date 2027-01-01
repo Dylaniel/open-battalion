@@ -203,3 +203,15 @@ describe('keyword changes BSData puts where they are not read', () => {
     expect(() => build(sheet, options)).toThrow('keyword change not read');
   });
 });
+
+describe('BSData markup stripping on [Crucible] abilities', () => {
+  it('strips ^^**, **^^, ^^, **, and stray ^ from pick-effect ability descriptions', () => {
+    const marked = entry('s-mark', 'Marked Pick', {
+      extra: text('Marked Pick', 'Grants **^^Infantry^^** and [^^Lethal Hits^^] vs ^**Vehicle**.'),
+    });
+    const { option } = finish(hero(third + marked));
+    expect(option('specialisms-marked-pick').effect?.abilities).toEqual([
+      { name: 'Marked Pick', description: 'Grants Infantry and [Lethal Hits] vs Vehicle.' },
+    ]);
+  });
+});

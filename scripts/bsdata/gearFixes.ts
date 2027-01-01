@@ -72,6 +72,8 @@ export interface GearFix {
   patches?: NodePatch[];
   /** Built options renamed, keeping their ids: a default bundle that holds one item more. */
   renames?: { modelGroupId: string; optionId: string; name: string }[];
+  /** Model group display names renamed without changing their ids (saved armies key on id). */
+  groupRenames?: { modelGroupId: string; name: string }[];
   /** Carried items renamed in `wargearNames` by id without changing the id (optional `modelGroupId`). */
   itemRenames?: { modelGroupId?: string; id: string; name: string }[];
   /**
@@ -731,6 +733,16 @@ export const GEAR_FIXES: readonly GearFix[] = [
     why:
       'BSData omits the zero cap on the grenade launcher model below five models, and names the ' +
       'two rocket launchers missile launchers',
+    groupRenames: [
+      {
+        modelGroupId: 'kill-team-intercessor-w-superfrag-missile-launcher',
+        name: 'Kill Team Intercessor w/ superfrag rocket launcher',
+      },
+      {
+        modelGroupId: 'kill-team-intercessor-w-superkrak-missile-launcher',
+        name: 'Kill Team Intercessor w/ superkrak rocket launcher',
+      },
+    ],
     itemRenames: [
       {
         modelGroupId: 'kill-team-intercessor-w-superfrag-missile-launcher',
@@ -1107,6 +1119,12 @@ export const GEAR_FIXES: readonly GearFix[] = [
     datasheetId: '303-267f-e45c-6aa9',
     unit: 'Kommandos',
     why: 'BSData names speshul Kommando shoota as kustom shoota',
+    groupRenames: [
+      {
+        modelGroupId: 'kommandos-w-kustom-shoota',
+        name: 'Kommandos w/ Speshul Kommando shoota',
+      },
+    ],
     itemRenames: [{ modelGroupId: 'kommandos-w-kustom-shoota', id: 'kustom-shoota', name: 'Speshul Kommando shoota' }],
   },
   {
@@ -1312,6 +1330,22 @@ const checkPatch = (index: SourceIndex, sheet: XmlNode, fix: GearFix, patch: Nod
   }
 };
 
+const canonicalKey = (value: unknown): string => {
+  if (Array.isArray(value)) return '[' + value.map(canonicalKey).join(',') + ']';
+  if (value !== null && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    return (
+      '{' +
+      Object.keys(record)
+        .sort()
+        .map((key) => JSON.stringify(key) + ':' + canonicalKey(record[key]))
+        .join(',') +
+      '}'
+    );
+  }
+  return JSON.stringify(value);
+};
+
 const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   if (patch.op === 'bounds') return withBounds(node, patch.id, patch.min, patch.max);
   if (patch.op === 'default') return { ...node, '@_defaultSelectionEntryId': patch.entryId };
@@ -1341,38 +1375,54 @@ const patched = (node: XmlNode, patch: NodePatch): XmlNode => {
   if (patch.op === 'append') {
     const copy = { ...node };
     if (patch.links !== undefined) {
-      const existing = listOf(node, 'entryLinks', 'entryLink');
+      const seen = [...listOf(node, 'entryLinks', 'entryLink')];
       for (const item of patch.links) {
         const targetId = attr(item, 'targetId');
         const id = attr(item, 'id');
-        if (targetId !== undefined && existing.some((c) => attr(c, 'targetId') === targetId)) {
+        if (targetId !== undefined && seen.some((c) => attr(c, 'targetId') === targetId)) {
           throw new Error(patch.id + ' already holds link to ' + targetId);
         }
-        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+        if (id !== undefined && seen.some((c) => attr(c, 'id') === id)) {
           throw new Error(patch.id + ' already holds link ' + id);
         }
+        if (targetId === undefined && id === undefined) {
+          const itemKey = canonicalKey(item);
+          if (
+            seen.some(
+              (c) =>
+                attr(c, 'targetId') === undefined &&
+                attr(c, 'id') === undefined &&
+                canonicalKey(c) === itemKey
+            )
+          ) {
+            throw new Error(patch.id + ' already holds duplicate link ' + itemKey);
+          }
+        }
+        seen.push(item);
       }
-      copy.entryLinks = { entryLink: existing.concat(patch.links) };
+      copy.entryLinks = { entryLink: seen };
     }
     if (patch.entries !== undefined) {
-      const existing = listOf(node, 'selectionEntries', 'selectionEntry');
+      const seen = [...listOf(node, 'selectionEntries', 'selectionEntry')];
       for (const item of patch.entries) {
         const id = attr(item, 'id');
-        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+        if (id !== undefined && seen.some((c) => attr(c, 'id') === id)) {
           throw new Error(patch.id + ' already holds entry ' + id);
         }
+        seen.push(item);
       }
-      copy.selectionEntries = { selectionEntry: existing.concat(patch.entries) };
+      copy.selectionEntries = { selectionEntry: seen };
     }
     if (patch.groups !== undefined) {
-      const existing = listOf(node, 'selectionEntryGroups', 'selectionEntryGroup');
+      const seen = [...listOf(node, 'selectionEntryGroups', 'selectionEntryGroup')];
       for (const item of patch.groups) {
         const id = attr(item, 'id');
-        if (id !== undefined && existing.some((c) => attr(c, 'id') === id)) {
+        if (id !== undefined && seen.some((c) => attr(c, 'id') === id)) {
           throw new Error(patch.id + ' already holds group ' + id);
         }
+        seen.push(item);
       }
-      copy.selectionEntryGroups = { selectionEntryGroup: existing.concat(patch.groups) };
+      copy.selectionEntryGroups = { selectionEntryGroup: seen };
     }
     return copy;
   }
@@ -1488,6 +1538,11 @@ export const applyGearRenames = (
     const carried = (wargearGroups ?? []).find((w) => (w.defaultOptionIds ?? []).includes(rename.optionId))?.replaces;
     if (carried?.length === 1 && wargearNames?.[carried[0]] !== undefined) wargearNames[carried[0]] = rename.name;
     used.add(gearFixKey(fix, 'rename', rename.modelGroupId + '/' + rename.optionId));
+  });
+  (fix?.groupRenames ?? []).forEach((rename) => {
+    if (fix === undefined || !Object.prototype.hasOwnProperty.call(modelGroups, rename.modelGroupId)) return;
+    modelGroups[rename.modelGroupId].name = rename.name;
+    used.add(gearFixKey(fix, 'groupRename', rename.modelGroupId));
   });
   (fix?.itemRenames ?? []).forEach((rename) => {
     if (fix === undefined) return;
@@ -1678,6 +1733,7 @@ export const unusedGearFixes = (fixes: readonly GearFix[], used: ReadonlySet<str
       ...(fix.carried ?? []).map((c): [string, string] => ['carried', c.modelId]),
       ...(fix.locked ?? []).map((id): [string, string] => ['locked', id]),
       ...(fix.renames ?? []).map((r): [string, string] => ['rename', r.modelGroupId + '/' + r.optionId]),
+      ...(fix.groupRenames ?? []).map((r): [string, string] => ['groupRename', r.modelGroupId]),
       ...(fix.itemRenames ?? []).map((r): [string, string] => ['itemRename', (r.modelGroupId ?? '*') + '/' + r.id]),
       ...(fix.notOffered?.options ?? []).map((opt): [string, string] => ['notOffered', notOfferedKey(opt)]),
       ...(fix.notOffered?.weapons ?? []).map((id): [string, string] => ['weapon', id]),

@@ -248,6 +248,28 @@ describe(
         'Trooper: 0 models, below its minimum of 1',
       ]);
     });
+
+    it('uses "an" for vowel-initial singular group names, "a" for consonant-initial, and omits article for plurals', () => {
+      const withGroup = (name: string) =>
+        getTypeWarnings(
+          {
+            ...sheet,
+            modelGroups: {
+              trooper: {
+                ...trooper,
+                wargearGroups: [{ ...choice, name, min: 1, max: 1 }],
+              },
+            },
+          },
+          { trooper: 1 },
+          undefined
+        );
+      expect(withGroup('Allegiance')).toEqual(['Choose an allegiance for 1 Trooper']);
+      expect(withGroup('Aura')).toEqual(['Choose an aura for 1 Trooper']);
+      expect(withGroup('Weapon')).toEqual(['Choose a weapon for 1 Trooper']);
+      expect(withGroup('Arm Weapons')).toEqual(['Choose arm weapons for 1 Trooper']);
+      expect(withGroup('Auras')).toEqual(['Choose auras for 1 Trooper']);
+    });
   }
 );
 

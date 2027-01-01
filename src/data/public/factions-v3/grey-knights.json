@@ -1343,7 +1343,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -1626,7 +1626,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2
@@ -2168,7 +2168,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Psychic"
         ],
@@ -2279,7 +2279,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -2295,7 +2295,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Psychic"
         ],
@@ -2396,7 +2396,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2
@@ -3128,7 +3128,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3144,7 +3144,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Psychic"
         ],
@@ -3319,7 +3319,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2
@@ -3440,7 +3440,7 @@
         "armourPenetration": -3,
         "damage": 3,
         "abilities": [
-          "Anti-Character 2+",
+          "Anti-CHARACTER 2+",
           "Precision",
           "Psychic"
         ],
@@ -4981,7 +4981,7 @@
         "armourPenetration": -3,
         "damage": 3,
         "abilities": [
-          "Anti-Character 2+",
+          "Anti-CHARACTER 2+",
           "Precision",
           "Psychic"
         ],
@@ -6718,7 +6718,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Daemon 2+",
+          "Anti-DAEMON 2+",
           "Ignores Cover",
           "Psychic"
         ],
@@ -6734,7 +6734,7 @@
         "armourPenetration": -4,
         "damage": 3,
         "abilities": [
-          "Anti-Daemon 2+",
+          "Anti-DAEMON 2+",
           "Psychic"
         ],
         "weaponSkill": 2
@@ -9301,7 +9301,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Psychic"
         ],
@@ -11667,7 +11667,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -11712,7 +11712,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Ignores Cover",
           "Psychic"
         ],
@@ -11855,7 +11855,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2

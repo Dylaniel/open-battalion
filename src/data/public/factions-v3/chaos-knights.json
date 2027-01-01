@@ -6447,8 +6447,8 @@
         "armourPenetration": -3,
         "damage": 6,
         "abilities": [
-          "Anti-Monster 2+",
-          "Anti-Vehicle 2+"
+          "Anti-MONSTER 2+",
+          "Anti-VEHICLE 2+"
         ],
         "weaponSkill": 3
       },

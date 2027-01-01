@@ -18,10 +18,22 @@ import type { Forces, PathStep } from './hidden';
 
 /**
  * Turns BSData's bracketed `[Aura]` / `[Psychic]` tags into print's parentheses `(Aura)` /
- * `(Psychic)`. Leaves tags such as `[Legends]` and `[Makari]` alone.
+ * `(Psychic)`, trims surrounding whitespace, and removes trailing colons. Leaves tags such as
+ * `[Legends]` and `[Makari]` alone.
  */
 export const normaliseRuleName = (name: string): string =>
-  name.replace(/\[((?:Aura|Psychic)(?:, (?:Aura|Psychic))*)\]/g, '($1)');
+  name
+    .replace(/\[((?:Aura|Psychic)(?:, (?:Aura|Psychic))*)\]/g, '($1)')
+    .trim()
+    .replace(/:\s*$/, '')
+    .trim();
+
+/**
+ * Strips raw BSData emphasis markup (`^^**`, `**^^`, `^^`, `**`, stray `^**`, stray `^`) from
+ * ability descriptions while preserving `<FACTION>` placeholders and single `*` markers.
+ */
+export const stripAbilityMarkup = (text: string): string =>
+  text.replace(/\^\^\*\*|\*\*\^\^|\^\^|\*\*|\^/g, '').trim();
 
 /* ------------------------------------------------------------------ */
 /* Rule-link value modifiers and overrides                             */

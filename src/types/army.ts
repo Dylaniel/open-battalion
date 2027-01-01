@@ -49,6 +49,8 @@ export interface Ability {
   name: string;
   description?: string;
   phase?: GamePhase[];
+  /** Optional heading for selectable abilities printed as a "choose one" section. */
+  group?: string;
 }
 
 interface UnitStats {

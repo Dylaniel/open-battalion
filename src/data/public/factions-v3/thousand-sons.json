@@ -628,7 +628,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -1206,7 +1206,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -2319,7 +2319,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3042,7 +3042,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3264,7 +3264,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3472,7 +3472,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -4020,7 +4020,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -6968,7 +6968,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -9930,7 +9930,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -10905,7 +10905,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast"
         ],
         "ballisticSkill": 3
@@ -11765,7 +11765,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -12810,14 +12810,21 @@
       "Invulnerable Save",
       "Unearthly Power",
       "Lord of the Planet of the Sorcerers (Psychic)",
-      "Impossible Form (Psychic)",
+      {
+        "name": "Impossible Form (Psychic)",
+        "group": "Crimson King"
+      },
       {
         "name": "Treason of Tzeentch (Psychic)",
+        "group": "Crimson King",
         "phase": [
           "Shooting"
         ]
       },
-      "Time Flux (Aura, Psychic)",
+      {
+        "name": "Time Flux (Aura, Psychic)",
+        "group": "Crimson King"
+      },
       "SUPREME COMMANDER",
       "Deep Strike",
       "Deadly Demise D6",
@@ -14225,7 +14232,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Blast",
           "Heavy"
         ],
@@ -14880,7 +14887,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 2+"
+          "Anti-VEHICLE 2+"
         ],
         "ballisticSkill": 3
       },
@@ -17325,7 +17332,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],

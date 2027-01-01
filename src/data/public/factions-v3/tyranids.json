@@ -2745,7 +2745,7 @@
         "armourPenetration": 0,
         "damage": 2,
         "abilities": [
-          "Anti-vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "ballisticSkill": 3
@@ -2866,7 +2866,7 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Vehicle 2+"
+          "Anti-VEHICLE 2+"
         ],
         "ballisticSkill": 3
       },
@@ -3947,8 +3947,8 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 5+",
-          "Anti-Vehicle 5+",
+          "Anti-MONSTER 5+",
+          "Anti-VEHICLE 5+",
           "Twin-linked"
         ],
         "weaponSkill": 3
@@ -3963,8 +3963,8 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 5+",
-          "Anti-Vehicle 5+",
+          "Anti-MONSTER 5+",
+          "Anti-VEHICLE 5+",
           "Twin-linked"
         ],
         "weaponSkill": 3
@@ -6399,7 +6399,7 @@
         "armourPenetration": 0,
         "damage": 3,
         "abilities": [
-          "Anti-infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Extra Attacks"
         ],
@@ -8675,7 +8675,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-infantry 3+",
+          "Anti-INFANTRY 3+",
           "Extra Attacks"
         ],
         "weaponSkill": 2
@@ -10325,7 +10325,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Psyker 4+",
+          "Anti-PSYKER 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3
@@ -12568,7 +12568,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-infantry 2+"
+          "Anti-INFANTRY 2+"
         ],
         "ballisticSkill": 3
       },
@@ -12582,7 +12582,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-infantry 2+"
+          "Anti-INFANTRY 2+"
         ],
         "weaponSkill": 3
       }
@@ -14456,7 +14456,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+"
+          "Anti-INFANTRY 2+"
         ],
         "weaponSkill": 3
       }

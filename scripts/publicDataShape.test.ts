@@ -3,8 +3,10 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  checkAbilityGroup,
   findProse,
   isCanonicalJson,
+  MAX_ABILITY_TEXT,
   MAX_VIOLATIONS,
   PUBLIC_FACTION_PATH,
   PUBLIC_OVERLAY_PATH,
@@ -272,6 +274,49 @@ describe('findProse', () => {
     const weaponLongAbility = cleanUnit();
     weaponLongAbility.weapons[0].abilities = ['x'.repeat(81)];
     expect(findProse('faction', [weaponLongAbility]).length).toBeGreaterThan(0);
+  });
+
+  it('rule 4b: validates ability.group identically on unit and pick abilities', () => {
+    const invalidGroups: unknown[] = [
+      '',
+      '   ',
+      42,
+      true,
+      null,
+      ['In your Command phase', 'select one unit'],
+      { a: 'short', b: 'text' },
+      { h: 'word '.repeat(18) },
+      'X'.repeat(120),
+      'A'.repeat(MAX_ABILITY_TEXT + 1),
+      'word '.repeat(18).trim(),
+      '<script>alert(1)</script>',
+      '^^**Daemon**^^',
+      'Line\nBreak',
+      'Control\u0007Char',
+    ];
+    for (const group of invalidGroups) {
+      expect(checkAbilityGroup(group), JSON.stringify(group)).not.toBeNull();
+
+      const unitAbility = cleanUnit();
+      unitAbility.abilities = [{ name: 'Choice', group } as never];
+      expect(findProse('faction', [unitAbility]).length, JSON.stringify(group)).toBeGreaterThan(0);
+
+      const pickAbility = cleanUnit();
+      pickAbility.modelGroups.trooper.availableOptions[0].effect.abilities = [
+        { name: 'Pick', group } as never,
+      ];
+      expect(findProse('faction', [pickAbility]).length, JSON.stringify(group)).toBeGreaterThan(0);
+    }
+
+    expect(checkAbilityGroup('Triarch Abilities')).toBeNull();
+    expect(checkAbilityGroup('A'.repeat(MAX_ABILITY_TEXT))).toBeNull();
+
+    const validUnit = cleanUnit();
+    validUnit.abilities = [{ name: 'Choice', group: 'Triarch Abilities' } as never];
+    validUnit.modelGroups.trooper.availableOptions[0].effect.abilities = [
+      { name: 'Pick', group: 'A'.repeat(MAX_ABILITY_TEXT) } as never,
+    ];
+    expect(findProse('faction', [validUnit])).toEqual([]);
   });
 
   it('rule 5: enforces unit keys and required string id, name, faction', () => {

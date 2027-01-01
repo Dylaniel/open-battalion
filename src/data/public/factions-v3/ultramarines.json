@@ -118,7 +118,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-infantry 2+"
+          "Anti-INFANTRY 2+"
         ],
         "weaponSkill": 2
       },
@@ -346,7 +346,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Ignores Cover",
           "Torrent"
@@ -561,7 +561,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 2+"
+          "Anti-INFANTRY 2+"
         ],
         "weaponSkill": 2
       },
@@ -1178,7 +1178,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Tyranids 4+",
+          "Anti-TYRANIDS 4+",
           "Pistol"
         ],
         "ballisticSkill": 3
@@ -1193,7 +1193,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Tyranids 4+"
+          "Anti-TYRANIDS 4+"
         ],
         "ballisticSkill": 3
       },
@@ -1207,7 +1207,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Tyranids 4+"
+          "Anti-TYRANIDS 4+"
         ],
         "weaponSkill": 3
       }

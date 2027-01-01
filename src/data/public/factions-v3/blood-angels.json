@@ -169,7 +169,7 @@
         "damage": 1,
         "abilities": [
           "Assault",
-          "Devastating wounds",
+          "Devastating Wounds",
           "Twin-linked"
         ],
         "ballisticSkill": 3
@@ -1448,7 +1448,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Melta 2"
         ],
@@ -1607,7 +1607,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -1649,7 +1649,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2
@@ -10013,7 +10013,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -10085,7 +10085,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 2
@@ -13475,7 +13475,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-vehicle 2+",
+          "Anti-VEHICLE 2+",
           "Pistol"
         ],
         "ballisticSkill": 3
@@ -13519,7 +13519,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -14831,7 +14831,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Melta 2"
         ],

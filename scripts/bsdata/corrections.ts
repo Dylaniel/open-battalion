@@ -13,6 +13,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import type { Unit } from '../../src/types/army';
 import { ABILITY_PROFILE, CHOICE_ABILITY_PROFILES } from './abilities';
+import { stripAbilityMarkup } from './addedRules';
 import { attr, listOf, resolve, slug, textOf, toNumber } from './common';
 import type { SourceIndex, XmlNode } from './common';
 import { BOX_ABILITY_PROFILES } from './unitNumbers';
@@ -392,7 +393,8 @@ const shows = (unit: Unit, row: Correction): boolean => {
   return abilities.some((ability) =>
     row.characteristic === 'name'
       ? ability.name === row.value || ability.name.startsWith(row.value + ' ')
-      : ability.description.includes(row.value) && (row.ability === undefined || ability.name === row.ability)
+      : ability.description.includes(stripAbilityMarkup(row.value)) &&
+        (row.ability === undefined || ability.name === row.ability)
   );
 };
 

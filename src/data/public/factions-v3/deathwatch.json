@@ -331,7 +331,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 4
       },
@@ -1132,7 +1132,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3226,7 +3226,7 @@
       },
       "kill-team-intercessor-w-superfrag-missile-launcher": {
         "id": "kill-team-intercessor-w-superfrag-missile-launcher",
-        "name": "Kill Team Intercessor w/ superfrag missile launcher",
+        "name": "Kill Team Intercessor w/ superfrag rocket launcher",
         "category": "follower",
         "stats": {
           "movement": 6,
@@ -3256,7 +3256,7 @@
       },
       "kill-team-intercessor-w-superkrak-missile-launcher": {
         "id": "kill-team-intercessor-w-superkrak-missile-launcher",
-        "name": "Kill Team Intercessor w/ superkrak missile launcher",
+        "name": "Kill Team Intercessor w/ superkrak rocket launcher",
         "category": "follower",
         "stats": {
           "movement": 6,
@@ -3373,7 +3373,7 @@
       },
       {
         "id": "kill-team-intercessor-2",
-        "name": "Kill Team Intercessor w/ vengor launcher / superfrag missile launcher / superkrak missile launcher",
+        "name": "Kill Team Intercessor w/ vengor launcher / superfrag rocket launcher / superkrak rocket launcher",
         "count": [
           {
             "kind": "models",
@@ -3885,7 +3885,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5367,7 +5367,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Ignores Cover",
           "Torrent"

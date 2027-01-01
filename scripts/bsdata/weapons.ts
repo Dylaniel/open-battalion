@@ -33,20 +33,25 @@ export const normalizeDice = (raw: string): string => {
 };
 
 /**
- * Normalizes known BSData weapon keyword spelling differences in one place (task 21.81):
+ * Normalizes known BSData weapon keyword spelling and casing differences in one place (tasks 21.81,
+ * 27.20):
  * - `Twin Linked` / `Twin-Linked` -> `Twin-linked`
- * - `Anti Vehicle 3+` -> `Anti-Vehicle 3+` (adds missing hyphen after `Anti`)
- * - `Anti-Fly` / `Anti-fly` -> `Anti-FLY`
- * - `Anti-X N` -> `Anti-X N+` (adds missing `+`)
+ * - `Anti <target> <N>(+)` -> `Anti-<TARGET> <N>+` (adds missing hyphen/`+`, upper-cases target)
+ * - Uniform Title Case for `Devastating Wounds`, `Ignores Cover`, `Rapid Fire <X>`, `Sustained Hits <X>`
  */
 export const normalizeWeaponKeyword = (raw: string): string => {
-  let kw = raw.trim().replace(/\s+/g, ' ');
+  const kw = raw.trim().replace(/\s+/g, ' ');
   if (/^twin[\s-]+linked$/i.test(kw)) return 'Twin-linked';
   const antiMatch = /^anti[\s-]+([a-z][a-z -]*?)\s+([1-6])(\+)?$/i.exec(kw);
   if (antiMatch !== null) {
-    const target = /^fly$/i.test(antiMatch[1]) ? 'FLY' : antiMatch[1];
-    kw = 'Anti-' + target + ' ' + antiMatch[2] + '+';
+    return 'Anti-' + antiMatch[1].toUpperCase() + ' ' + antiMatch[2] + '+';
   }
+  if (/^devastating wounds$/i.test(kw)) return 'Devastating Wounds';
+  if (/^ignores cover$/i.test(kw)) return 'Ignores Cover';
+  const rapidMatch = /^rapid fire\s+(\S+)$/i.exec(kw);
+  if (rapidMatch !== null) return 'Rapid Fire ' + normalizeDice(rapidMatch[1]);
+  const sustainedMatch = /^sustained hits\s+(\S+)$/i.exec(kw);
+  if (sustainedMatch !== null) return 'Sustained Hits ' + normalizeDice(sustainedMatch[1]);
   return kw;
 };
 

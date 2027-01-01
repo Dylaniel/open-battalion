@@ -372,7 +372,7 @@
         "armourPenetration": -3,
         "damage": "D6+1",
         "abilities": [
-          "Sustained hits 1",
+          "Sustained Hits 1",
           "Twin-linked"
         ],
         "ballisticSkill": 4
@@ -789,7 +789,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Extra Attacks"
         ],
@@ -918,7 +918,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -1065,7 +1065,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "ballisticSkill": 3
       },
@@ -1079,7 +1079,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Heavy",
           "Precision"
         ],
@@ -1109,8 +1109,8 @@
         "armourPenetration": -2,
         "damage": "D3",
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Heavy",
           "Precision"
         ],
@@ -1212,7 +1212,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3
@@ -1287,7 +1287,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3
@@ -3067,7 +3067,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "ballisticSkill": 4
@@ -3082,7 +3082,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "ballisticSkill": 4
       },
@@ -3096,7 +3096,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "ballisticSkill": 4
       },
@@ -3360,7 +3360,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3507,7 +3507,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "ballisticSkill": 3
       },
@@ -3521,7 +3521,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Heavy",
           "Precision"
         ],
@@ -3551,8 +3551,8 @@
         "armourPenetration": -2,
         "damage": "D3",
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Heavy",
           "Precision"
         ],
@@ -3682,7 +3682,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3
@@ -3769,7 +3769,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3
@@ -3812,7 +3812,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Walker 2+",
+          "Anti-WALKER 2+",
           "Lance",
           "Sustained Hits 2"
         ],
@@ -5156,7 +5156,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+"
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 4
       },
@@ -5170,7 +5170,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Rapid Fire 2"
         ],
         "ballisticSkill": 4
@@ -5197,7 +5197,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Blast"
         ],
         "ballisticSkill": 4
@@ -5366,7 +5366,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 2+"
+          "Anti-VEHICLE 2+"
         ],
         "ballisticSkill": 4
       },
@@ -5722,7 +5722,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5869,7 +5869,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "ballisticSkill": 3
       },
@@ -5883,7 +5883,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Heavy",
           "Precision"
         ],
@@ -5913,8 +5913,8 @@
         "armourPenetration": -2,
         "damage": "D3",
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Heavy",
           "Precision"
         ],
@@ -6016,7 +6016,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3
@@ -6091,7 +6091,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 3
@@ -8360,7 +8360,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "ballisticSkill": 4
@@ -8375,7 +8375,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Lance"
         ],
@@ -9043,7 +9043,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Extra Attacks"
         ],
@@ -9117,7 +9117,7 @@
         "damage": 1,
         "abilities": [
           "Blast",
-          "Ignores cover"
+          "Ignores Cover"
         ],
         "ballisticSkill": 4
       }
@@ -10074,7 +10074,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Precision"
         ],
         "weaponSkill": 4
@@ -10104,7 +10104,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Devastating Wounds",
           "Precision"
         ],
@@ -10616,7 +10616,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -10949,7 +10949,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "ballisticSkill": 4
       },
@@ -11005,7 +11005,7 @@
         "armourPenetration": -1,
         "damage": "D3",
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -11754,7 +11754,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Heavy",
           "Precision"
         ],
@@ -11875,7 +11875,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Walker 2+",
+          "Anti-WALKER 2+",
           "Lance",
           "Sustained Hits 2"
         ],
@@ -12142,7 +12142,7 @@
         "abilities": [
           "Heavy",
           "Precision",
-          "Anti-Infantry 3+"
+          "Anti-INFANTRY 3+"
         ],
         "ballisticSkill": 3
       },
@@ -12158,8 +12158,8 @@
         "abilities": [
           "Heavy",
           "Precision",
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "ballisticSkill": 3
       },
@@ -13392,7 +13392,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds"
         ],
         "weaponSkill": 4
@@ -13484,7 +13484,7 @@
         "armourPenetration": -2,
         "damage": "D3+3",
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "weaponSkill": 4
       },
@@ -13804,7 +13804,10 @@
       }
     ],
     "abilities": [
-      "Fanatical Devotion",
+      {
+        "name": "Fanatical Devotion",
+        "group": "Icon of War"
+      },
       "Mechanicus Bodyguard",
       {
         "name": "Secutor of Olympus",
@@ -15294,7 +15297,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Vehicle 4+"
+          "Anti-VEHICLE 4+"
         ],
         "ballisticSkill": 3
       },

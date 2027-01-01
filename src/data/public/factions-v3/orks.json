@@ -509,7 +509,7 @@
         "armourPenetration": -3,
         "damage": 5,
         "abilities": [
-          "Anti-Vehicle 4+"
+          "Anti-VEHICLE 4+"
         ],
         "ballisticSkill": 5
       },
@@ -1271,8 +1271,8 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -1300,8 +1300,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 2
       }
@@ -1631,8 +1631,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 2
       },
@@ -2600,7 +2600,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -3059,7 +3059,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5064,7 +5064,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -5330,8 +5330,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -5345,8 +5345,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Hazardous"
         ],
@@ -5362,8 +5362,8 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Twin-linked"
         ],
         "weaponSkill": 3
@@ -10222,7 +10222,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -10396,8 +10396,8 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -10471,8 +10471,8 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Twin-linked"
         ],
         "weaponSkill": 2
@@ -10499,8 +10499,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -10514,8 +10514,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Hazardous"
         ],
@@ -10543,8 +10543,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 2
       },
@@ -10584,7 +10584,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Extra Attacks",
           "Precision"
         ],
@@ -11480,8 +11480,8 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Extra Attacks"
         ],
         "weaponSkill": 3
@@ -11523,8 +11523,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 2+",
-          "Anti-Vehicle 2+",
+          "Anti-MONSTER 2+",
+          "Anti-VEHICLE 2+",
           "Snagged"
         ],
         "ballisticSkill": 5
@@ -12086,8 +12086,8 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Extra Attacks"
         ],
         "weaponSkill": 3
@@ -12129,8 +12129,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 2+",
-          "Anti-Vehicle 2+",
+          "Anti-MONSTER 2+",
+          "Anti-VEHICLE 2+",
           "Snagged"
         ],
         "ballisticSkill": 5
@@ -12764,7 +12764,7 @@
       },
       "kommandos-w-kustom-shoota": {
         "id": "kommandos-w-kustom-shoota",
-        "name": "Kommandos w/ Kustom shoota",
+        "name": "Kommandos w/ Speshul Kommando shoota",
         "category": "follower",
         "stats": {
           "movement": 6,
@@ -13131,7 +13131,7 @@
         "armourPenetration": -3,
         "damage": "D6+1",
         "abilities": [
-          "Anti-Vehicle 3+"
+          "Anti-VEHICLE 3+"
         ],
         "ballisticSkill": 5
       },
@@ -13815,7 +13815,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Extra Attacks",
           "Precision"
         ],
@@ -14092,7 +14092,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -15477,8 +15477,8 @@
         "armourPenetration": -1,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 2
       },
@@ -15928,7 +15928,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -16664,8 +16664,8 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 4
       }
@@ -16987,7 +16987,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Extra Attacks",
           "Precision"
         ],
@@ -17344,7 +17344,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Extra Attacks",
           "Precision"
         ],
@@ -18627,8 +18627,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -18671,8 +18671,8 @@
         "damage": 2,
         "abilities": [
           "Assault",
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "ballisticSkill": 5
       },
@@ -18686,8 +18686,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Lance"
         ],
         "weaponSkill": 3
@@ -19250,8 +19250,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -21209,7 +21209,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -22266,7 +22266,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Devastating Wounds",
           "Rapid Fire 1"
         ],
@@ -22440,8 +22440,8 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -22515,8 +22515,8 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Twin-linked"
         ],
         "weaponSkill": 2
@@ -22543,8 +22543,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 3
       },
@@ -22558,8 +22558,8 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+",
           "Devastating Wounds",
           "Hazardous"
         ],
@@ -22587,8 +22587,8 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+",
-          "Anti-Vehicle 4+"
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
         ],
         "weaponSkill": 2
       },
@@ -22628,7 +22628,7 @@
         "armourPenetration": 0,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+",
+          "Anti-INFANTRY 4+",
           "Extra Attacks",
           "Precision"
         ],
@@ -23923,7 +23923,10 @@
       }
     ],
     "abilities": [
-      "Turbo Engine",
+      {
+        "name": "Turbo Engine",
+        "group": "Throttlerokkit Shokka Engine"
+      },
       {
         "name": "Fixit da Grot",
         "phase": [
@@ -23931,9 +23934,13 @@
         ]
       },
       "Waaagh! Wazdakka",
-      "Pulse Jet",
+      {
+        "name": "Pulse Jet",
+        "group": "Throttlerokkit Shokka Engine"
+      },
       {
         "name": "Shokk Attack Engine",
+        "group": "Throttlerokkit Shokka Engine",
         "phase": [
           "Command"
         ]
@@ -24650,7 +24657,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Monster 4+",
+          "Anti-MONSTER 4+",
           "Pistol"
         ],
         "ballisticSkill": 5

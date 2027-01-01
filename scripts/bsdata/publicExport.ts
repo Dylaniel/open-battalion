@@ -23,16 +23,17 @@ import type {
   Weapon,
 } from '../../src/types/army';
 import { GAME_PHASES, isGamePhase, readPhases } from '../../src/utils/rulePhases';
-import { findProse } from '../publicDataShape.mjs';
+import { checkAbilityGroup, findProse } from '../publicDataShape.mjs';
 import type { SchemaCheck } from './schema';
 
 export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 export type JsonObject = { [key: string]: JsonValue };
 
-/** An ability in the public data: its name and, when known, the phases it is used in. */
+/** An ability in the public data: its name and, when known, its group and the phases it is used in. */
 export interface PublicAbility {
   name: string;
   phase?: GamePhase[];
+  group?: string;
 }
 export interface PublicDetachmentBonus {
   validationKeys: string[];
@@ -90,8 +91,10 @@ export interface PublicExportReport {
 /** Most problems an error lists. */
 export const MAX_PROBLEMS = 50;
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
-const ABILITY_KEYS: readonly string[] = ['name', 'description', 'phase'];
+const ABILITY_KEYS: readonly string[] = ['name', 'description', 'phase', 'group'];
 const BONUS_KEYS: readonly string[] = ['validationKeys', 'name', 'description', 'phase'];
+
+const cleanAbilityName = (name: string): string => name.trim().replace(/:\s*$/, '').trim();
 
 export class PublicExportError extends Error {
   readonly problems: string[];
@@ -179,7 +182,7 @@ const transformUnit = (
   problems: string[]
 ): JsonObject => {
   const mapAbility = (entry: JsonValue, where: string, pick: boolean): JsonValue => {
-    if (typeof entry === 'string' && !pick) return entry;
+    if (typeof entry === 'string' && !pick) return cleanAbilityName(entry);
     if (!isObject(entry)) {
       problems.push(`${where}: an ability must be ${pick ? 'an object' : 'a string or an object'}`);
       return entry;
@@ -191,17 +194,32 @@ const transformUnit = (
       problems.push(`${where}: an ability needs a string name`);
       return entry;
     }
+    if (Object.hasOwn(entry, 'group') && entry.group !== undefined) {
+      const problem = checkAbilityGroup(entry.group);
+      if (problem !== null) {
+        problems.push(`${where}: ${problem}`);
+        return entry;
+      }
+    }
+    const name = cleanAbilityName(entry.name);
+    const group =
+      Object.hasOwn(entry, 'group') && typeof entry.group === 'string'
+        ? entry.group.trim()
+        : undefined;
     const phase = phasesOf(entry, where, problems);
     if (pick) {
       report.pickAbilities += 1;
-      return phase.length > 0 ? { name: entry.name, phase } : { name: entry.name };
+      const out: JsonObject = { name };
+      if (group !== undefined) out.group = group;
+      if (phase.length > 0) out.phase = phase;
+      return out;
     }
     if (phase.length > 0) {
       report.abilitiesPhased += 1;
-      return { name: entry.name, phase };
+      return group !== undefined ? { name, group, phase } : { name, phase };
     }
     report.abilitiesPlain += 1;
-    return entry.name;
+    return group !== undefined ? { name, group } : name;
   };
 
   const mapAbilities = (list: JsonValue, where: string, pick: boolean): JsonValue => {

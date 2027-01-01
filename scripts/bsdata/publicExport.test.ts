@@ -469,4 +469,86 @@ describe('toPublicUnit & buildPublicExport', () => {
     expect(caught).toBeInstanceOf(PublicExportError);
     expect(caught?.problems).toHaveLength(MAX_PROBLEMS);
   });
+
+  it('keeps group on grouped abilities, trims trailing colons/whitespace, and rejects blank groups', () => {
+    const unit = fullPrivateUnit();
+    unit.abilities = [
+      { name: 'Choice A:  ', description: 'SECRET A', group: 'Triarch Abilities' },
+      {
+        name: 'Choice B ',
+        description: 'In your Command phase, do B.',
+        group: 'Triarch Abilities',
+      },
+      { name: 'Ungrouped:', description: 'SECRET U' },
+      'Bare Trailing: ',
+    ];
+    unit.modelGroups!.leader.availableOptions[0].effect!.abilities = [
+      { name: 'Pick A:', description: 'SECRET P', group: 'Special Choice' },
+    ];
+    const exported = toPublicUnit(unit, newReport());
+    expect(exported.abilities).toEqual([
+      { name: 'Choice A', group: 'Triarch Abilities' },
+      { name: 'Choice B', group: 'Triarch Abilities', phase: ['Command'] },
+      'Ungrouped',
+      'Bare Trailing',
+    ]);
+    expect(exported.modelGroups!.leader.availableOptions[0].effect!.abilities).toEqual([
+      { name: 'Pick A', group: 'Special Choice' },
+    ]);
+
+    const blankGroup = fullPrivateUnit();
+    blankGroup.abilities = [{ name: 'Bad', group: '   ' }];
+    expect(() => toPublicUnit(blankGroup, newReport())).toThrow(PublicExportError);
+  });
+
+  it('rejects every invalid ability.group payload identically in toPublicUnit and buildPublicExport', () => {
+    const invalidGroups: unknown[] = [
+      '',
+      '   ',
+      42,
+      true,
+      null,
+      ['In your Command phase', 'select one unit'],
+      { a: 'short', b: 'text' },
+      { h: 'word '.repeat(18) },
+      'X'.repeat(120),
+      'A'.repeat(81),
+      'word '.repeat(18).trim(),
+      '<script>alert(1)</script>',
+      '^^**Daemon**^^',
+      'Line\nBreak',
+      'Control\u0007Char',
+    ];
+    for (const group of invalidGroups) {
+      const badUnit = fullPrivateUnit();
+      badUnit.abilities = [{ name: 'Choice', group } as never];
+      expect(() => toPublicUnit(badUnit, newReport()), JSON.stringify(group)).toThrow(
+        PublicExportError
+      );
+      expect(
+        () =>
+          buildPublicExport(
+            { factions: [{ slug: 'orks', units: [badUnit] }], overlays: {} },
+            passSchema
+          ),
+        JSON.stringify(group)
+      ).toThrow(PublicExportError);
+
+      const badPick = fullPrivateUnit();
+      badPick.modelGroups!.leader.availableOptions[0].effect!.abilities = [
+        { name: 'Pick', group } as never,
+      ];
+      expect(() => toPublicUnit(badPick, newReport()), JSON.stringify(group)).toThrow(
+        PublicExportError
+      );
+    }
+
+    const okUnit = fullPrivateUnit();
+    okUnit.abilities = [{ name: 'Choice', group: 'A'.repeat(80) }];
+    const built = buildPublicExport(
+      { factions: [{ slug: 'orks', units: [okUnit] }], overlays: {} },
+      passSchema
+    );
+    expect(built.files[0].text).toContain('A'.repeat(80));
+  });
 });

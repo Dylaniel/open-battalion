@@ -40,7 +40,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Monster 4+"
+          "Anti-MONSTER 4+"
         ],
         "weaponSkill": 2
       },
@@ -1642,7 +1642,7 @@
         "armourPenetration": -1,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 3+",
+          "Anti-INFANTRY 3+",
           "Blast",
           "Heavy",
           "Indirect Fire"
@@ -12431,10 +12431,19 @@
       "Will of Iron",
       "Orders",
       "Leader",
-      "Inspiring Hero (Aura)",
+      {
+        "name": "Inspiring Hero (Aura)",
+        "group": "Hero of Hades Hive"
+      },
       "Hero of Hades Hive",
-      "Counterstrategist",
-      "Decisive Command",
+      {
+        "name": "Counterstrategist",
+        "group": "Hero of Hades Hive"
+      },
+      {
+        "name": "Decisive Command",
+        "group": "Hero of Hades Hive"
+      },
       "Invulnerable Save (4+)",
       "Voice Of Command"
     ],
@@ -20956,7 +20965,7 @@
         "armourPenetration": -2,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Torrent"
         ]
       },
@@ -26877,7 +26886,7 @@
         "armourPenetration": -2,
         "damage": 1,
         "abilities": [
-          "Anti-Infantry 4+"
+          "Anti-INFANTRY 4+"
         ],
         "weaponSkill": 2
       },
@@ -30086,7 +30095,7 @@
         "armourPenetration": -2,
         "damage": 3,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Blast",
           "Indirect Fire"
         ],
@@ -38502,7 +38511,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Pistol",
           "Precision"
         ],
@@ -38518,7 +38527,7 @@
         "armourPenetration": -1,
         "damage": 2,
         "abilities": [
-          "Anti-Infantry 2+",
+          "Anti-INFANTRY 2+",
           "Precision"
         ],
         "weaponSkill": 2

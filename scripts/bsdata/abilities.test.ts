@@ -13,6 +13,8 @@ import {
   unusedListedProfiles,
   CHOICE_ABILITY_PROFILES,
   EXPLAINING_RULE_LINKS,
+  PLAIN_CHOICE_ABILITY_GROUPS,
+  choiceAbilityGroupOf,
 } from './abilities';
 import { isNode, newDiagnostics } from './common';
 import type { IndexedNode, SourceIndex, XmlNode } from './common';
@@ -558,10 +560,10 @@ describe('profile types of their own', () => {
     const result = survey(unit, [linked, library, rule('Note'), rule('Hover')]);
     expect(result.abilities).toEqual([
       { name: 'Own', description: 'Own text' },
-      { name: 'First Choice', description: 'first words' },
-      { name: 'Linked Choice', description: 'linked words' },
-      { name: 'Grouped', description: 'grouped words' },
-      { name: 'Gear Choice', description: 'gear words' },
+      { name: 'First Choice', description: 'first words', group: type },
+      { name: 'Linked Choice', description: 'linked words', group: other },
+      { name: 'Grouped', description: 'grouped words', group: type },
+      { name: 'Gear Choice', description: 'gear words', group: type },
     ]);
     expect(result.wargearRules).toEqual([]);
     expect(result.candidates.find((c) => c.name === 'Gift')?.left?.cause).toBe('enhancement');
@@ -657,5 +659,37 @@ describe('the Transport and Orders boxes', () => {
       ],
     });
     expect(names(walker)).toContain('Hardy');
+  });
+});
+
+describe('selectable ability groups and markup stripping', () => {
+  it('tags CHOICE_ABILITY_PROFILES entries with their typeName and strips emphasis markup', () => {
+    const choiceType = CHOICE_ABILITY_PROFILES[0];
+    const choiceProfile: XmlNode = {
+      ...entry('p-choice', 'Pick One'),
+      '@_typeName': choiceType,
+      characteristics: {
+        characteristic: [{ '@_name': 'Ability', '#text': '^^**Friendly**^^ gain [^^Sustained Hits^^].' }],
+      },
+    };
+    const plain = ability('Plain Rule', 'Cannot target ^**Monster** models.');
+    const walker = sheet({ profiles: [choiceProfile, plain] });
+    expect(survey(walker).abilities).toEqual([
+      { name: 'Pick One', description: 'Friendly gain [Sustained Hits].', group: choiceType },
+      { name: 'Plain Rule', description: 'Cannot target Monster models.' },
+    ]);
+  });
+
+  it('tags plain-Abilities selectable groups only on their matching datasheet id', () => {
+    const [sample] = PLAIN_CHOICE_ABILITY_GROUPS;
+    expect(
+      choiceAbilityGroupOf(sample.datasheetId, { name: sample.names[0] })
+    ).toBe(sample.group);
+    expect(
+      choiceAbilityGroupOf('some-other-datasheet', { name: sample.names[0] })
+    ).toBeUndefined();
+    expect(
+      choiceAbilityGroupOf(sample.datasheetId, { name: 'Unrelated Ability' })
+    ).toBeUndefined();
   });
 });

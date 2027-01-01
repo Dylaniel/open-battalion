@@ -638,4 +638,114 @@ describe('Custodian Guard shieldless vexilla and fixed shields/fields (task 27.1
       expect(fix?.carried).toContainEqual({ modelId, items: [item] });
     }
   });
+
+  it('rejects intra-array duplicates in patch.op === append', () => {
+    const group: XmlNode = { '@_id': 'g', '@_name': 'Group' };
+    const sheet: XmlNode = { '@_id': 'sheet', ...many('selectionEntryGroups', 'selectionEntryGroup', [group]) };
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([{ '@_id': 't1' }]),
+        sheet,
+        fixOf({ patches: [{ id: 'g', op: 'append', links: [linkTo('l1', 'Gun', 't1'), linkTo('l2', 'Gun', 't1')] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds link to t1/);
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([{ '@_id': 't1' }, { '@_id': 't2' }]),
+        sheet,
+        fixOf({ patches: [{ id: 'g', op: 'append', links: [linkTo('l1', 'A', 't1'), linkTo('l1', 'B', 't2')] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds link l1/);
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        sheet,
+        fixOf({ patches: [{ id: 'g', op: 'append', entries: [{ '@_id': 'e1' }, { '@_id': 'e1' }] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds entry e1/);
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        sheet,
+        fixOf({ patches: [{ id: 'g', op: 'append', groups: [{ '@_id': 'sub' }, { '@_id': 'sub' }] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds group sub/);
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        sheet,
+        fixOf({ patches: [{ id: 'g', op: 'append', links: [{ '@_name': 'x' }, { '@_name': 'x' }] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds duplicate link/);
+
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        sheet,
+        fixOf({
+          patches: [
+            {
+              id: 'g',
+              op: 'append',
+              links: [
+                { '@_name': 'x', '@_type': 'entry' },
+                { '@_type': 'entry', '@_name': 'x' },
+              ],
+            },
+          ],
+        }),
+        new Set()
+      )
+    ).toThrow(/already holds duplicate link/);
+
+    const existingKeyless: XmlNode = {
+      '@_id': 'g',
+      '@_name': 'Group',
+      entryLinks: { entryLink: [{ '@_name': 'x' }] },
+    };
+    expect(() =>
+      applyGearPatches(
+        indexOf([]),
+        { '@_id': 'sheet', ...many('selectionEntryGroups', 'selectionEntryGroup', [existingKeyless]) },
+        fixOf({ patches: [{ id: 'g', op: 'append', links: [{ '@_name': 'x' }] }] }),
+        new Set()
+      )
+    ).toThrow(/already holds duplicate link/);
+  });
+
+  it('renames model group headings without changing group ids and reports unused groupRenames', () => {
+    const groups: Record<string, ModelGroup> = {
+      'old-id': {
+        id: 'old-id',
+        name: 'Old heading',
+        category: 'follower',
+        stats: { movement: 6, toughness: 4, save: '3+', wounds: 1, leadership: '6+', objectiveControl: 1 },
+        minQuantity: 0,
+        maxQuantity: 1,
+        availableOptions: [],
+        equippedWargear: [],
+      },
+    };
+    const fix = fixOf({
+      groupRenames: [
+        { modelGroupId: 'old-id', name: 'New heading' },
+        { modelGroupId: 'missing-id', name: 'Unused' },
+      ],
+    });
+    const used = new Set([fix.datasheetId]);
+    applyGearRenames(groups, fix, used);
+    expect(groups['old-id'].id).toBe('old-id');
+    expect(groups['old-id'].name).toBe('New heading');
+    expect(unusedGearFixes([fix], used)).toEqual(['Test unit: groupRename missing-id']);
+  });
 });

@@ -7,7 +7,7 @@
 
 import type { Ability, ModelGroup, UnitStats, Weapon, WargearOption } from '../../src/types/army';
 import type { AbilitySurvey, Candidate, NamedAbility } from './abilities';
-import { normaliseRuleName } from './addedRules';
+import { normaliseRuleName, stripAbilityMarkup } from './addedRules';
 import { attr, resolve, slug } from './common';
 import type { SourceIndex, XmlNode } from './common';
 import { markRow, rowKey } from './crucible';
@@ -306,7 +306,7 @@ export const finishCrucible = (input: FinishInput): FinishedUnit => {
   if (conditions.length > 0) throw new Error(input.context + ': an invulnerable save with a condition');
   const abilities = others.map(({ fullName, description }) => ({
     name: normaliseRuleName(fullName),
-    description,
+    description: stripAbilityMarkup(description),
   }));
   const withSave = (stats: UnitStats): UnitStats =>
     save === undefined ? stats : { ...stats, invulnerableSave: save };
@@ -327,7 +327,9 @@ export const finishCrucible = (input: FinishInput): FinishedUnit => {
       moved
         .filter((c) => slug(c.name) === slug(pick.name))
         .slice(0, 1)
-        .forEach((c) => adds.push({ name: c.name, description: c.description }));
+        .forEach((c) =>
+          adds.push({ name: normaliseRuleName(c.name), description: stripAbilityMarkup(c.description) })
+        );
     }
     const roll = given.invulnerableSave;
     if (roll !== undefined && (save === undefined || parseInt(roll, 10) <= parseInt(save, 10))) {
