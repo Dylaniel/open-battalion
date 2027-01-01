@@ -41,13 +41,16 @@ export function resolveLinkedPrivateSource(root) {
   }
 }
 
-/** A check is { name, args } (arguments to node), or { name, error } for one that cannot run. */
+/**
+ * A check is { name, args } (arguments to node), or { name, error } for one that cannot run.
+ * @param {{ root: string, data?: boolean, linked: boolean, privateLinked?: boolean, privateSource?: string }} options
+ */
 export function buildChecks({
   root,
   data = false,
   linked,
   privateLinked = linked,
-  privateSource = undefined,
+  privateSource,
 }) {
   const docCheck = '.claude/skills/orchestrator-doc-sync/scripts/doc-check.mjs';
   const tsx = 'node_modules/tsx/dist/cli.mjs';
