@@ -13,21 +13,6 @@
 
 ---
 
-## 27.10 Rules and numbers the app may miss, plus Custodian Guard vexilla
-
-*(Formerly Batch 1 PL + Custodian Guard from `known-issues.md`; research, then data and army rules; review + QA; 8 notes.)* Settles cross-army/allied caps (`28.53`), Warlord-granted Battleline / army-rule enforcement (`28.52`), and `inPlayOnly` duplicate blocking / equipment stat modifiers (`28.60`) before Batch 27. Done when: each is checked against print, and every real difference is fixed and tested.
-
-- **"No Battleline units" although a Warlord makes some** *(from 21.91, 2026-12-28; there before, low)*: the warning looks only at the Battleline section, so an army whose Battleline is Wazdakka's Warbikers or Belisarius Cawl still gets it.
-- **Items that change their bearer's weapon numbers** *(from 21.35's design, 2026-12-30; not checked against the weapon rows yet)*: Grav Talon, Soul Trap and Spotter, on 4 units. The weapon rows may not count them.
-- **Some fixed equipment may not be listed** *(from 21.98's design, 2026-12-30; not checked against print's equipment lines yet)*: the Endurant shield, the Refractor Field, the Serpent shield and the Company Champion's shield seem to stand only among the unit's abilities, not in its equipment.
-- **Units from another army without their cap** *(from 21.94's research, 2026-12-28; not verified)*: Genestealer Cults, Emperor's Children, Imperial Knights and Drukhari offer units that belong to another army or to a detachment the app may not offer, with no limit on their points.
-- **Duplicate still copies a unit that is no longer offered** *(from 21.41's QA, 2026-12-29, low)*: a saved Death Company Intercessors, Land Raider Banisher or other unit marked `inPlayOnly` can be duplicated up to its copy limit, although the picker doesn't offer it.
-- **Two army rules are not enforced** *(21.94, 2026-12-28)*: the Ynnari detachment, which the app doesn't offer, makes Yvraine or The Yncarne the Warlord; and the caps on an Agents of the Imperium retinue and its characters. Also unconfirmed, for want of the detachment's print: whether the daemon Characters in World Eaters, Death Guard and Thousand Sons may be Warlord.
-- **A special weapon taken off at 11 to 19 models may not go back on** *(21.93, 2026-12-30, low; there before)*: Cadian Shock Troops, Catachan Jungle Fighters and Death Korps of Krieg. "+" is refused by the plain troopers' minimum that the data derives for 20 models; at 10 and 20, the only sizes print has, it works.
-- **A Custodian Guard can't take the vexilla without a shield** *(from `known-issues.md`, found in 21.35's design, 2026-12-30; there before)*: Adeptus Custodes, Custodian Guard. Print lets one model swap its guardian spear for the vexilla set with or without the praesidium shield; the app has only the one with the shield. Checked: print's saved options table. Severity: low. Recommended: a hand fix in the parser, with the next 10th edition data task.
-
----
-
 ## 27.20 Names, headings and ability texts
 
 *(Formerly Batch 3 PL; data export and screen; review + QA; 5 notes.)* Settles prose-free `publicExport.ts` normalization (markup stripping, trailing colons, keyword casing) and selectable-ability grouping once before Batch 27 (`28.00`–`28.60`). Done when: a script over all units finds none of these.
