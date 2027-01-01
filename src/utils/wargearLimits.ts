@@ -32,8 +32,16 @@ export interface LimitEnv extends LimitContext {
 }
 
 /** `record[id]` for an own property only: ids like "constructor" or "__proto__" find nothing. */
-export const ownEntry = <T>(record: Record<string, T> | undefined, id: string): T | undefined =>
-  record !== undefined && Object.prototype.hasOwnProperty.call(record, id) ? record[id] : undefined;
+export const ownEntry = <T>(
+  record: Record<string, T> | null | undefined,
+  id: string
+): T | undefined =>
+  record != null &&
+  typeof record === 'object' &&
+  !Array.isArray(record) &&
+  Object.prototype.hasOwnProperty.call(record, id)
+    ? record[id]
+    : undefined;
 
 /** A count from the state: anything not a finite number at or above 0 counts as 0. */
 export const countValue = (n: unknown): number =>

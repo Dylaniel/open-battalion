@@ -10,6 +10,7 @@ import {
   effectiveUnitGroupBounds,
   effectiveUnitOptionLimits,
   holds,
+  ownEntry,
 } from './wargearLimits';
 import type { LimitEnv } from './wargearLimits';
 import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
@@ -463,5 +464,16 @@ describe('effectiveUnitGroupBounds and effectiveUnitOptionLimits (task 21.22)', 
     expect(
       effectiveUnitOptionLimits(unit, 'missing', { composition: { a: 5 }, wargear: {} })
     ).toBeUndefined();
+  });
+});
+
+describe('ownEntry malformed record guard (task 27.30)', () => {
+  it('returns undefined for null, undefined, primitives, arrays, and inherited keys', () => {
+    expect(ownEntry(null, 'a')).toBeUndefined();
+    expect(ownEntry(undefined, 'a')).toBeUndefined();
+    expect(ownEntry('str' as unknown as Record<string, number>, '0')).toBeUndefined();
+    expect(ownEntry([1, 2] as unknown as Record<string, number>, '0')).toBeUndefined();
+    expect(ownEntry({ a: 1 }, 'toString')).toBeUndefined();
+    expect(ownEntry({ a: 1 }, 'a')).toBe(1);
   });
 });

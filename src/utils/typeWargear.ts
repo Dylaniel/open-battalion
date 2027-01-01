@@ -91,6 +91,7 @@ import {
   changeWargear,
   effectiveWargear,
   getWargearView,
+  normalizeWargearCounts,
   sameWargear,
   shiftStartPicks,
   stripRedundantDefaults,
@@ -559,6 +560,10 @@ const removeClean = (c: ItemClick): TypeState | null => {
       if (countAt(c.start.wargear, from.id, option.id) < 1) continue;
       const lifted = stepPick(c.unit, c.start, from, option.id, 'remove');
       if (lifted === null) continue;
+      if (from !== c.base) {
+        const toBase = stepMove(c.unit, lifted, from, c.base);
+        if (toBase !== null && legal(c, toBase, -1)) return toBase;
+      }
       if (legal(c, lifted, -1)) return lifted;
       const moved = moves(lifted);
       if (moved !== null) return moved;
@@ -1358,9 +1363,10 @@ export const getTypeViews = (
   picks: WargearCounts | undefined,
   typeId?: string
 ): TypeView[] => {
-  const state: TypeState = { composition, wargear: picks };
+  const safePicks = normalizeWargearCounts(picks);
+  const state: TypeState = { composition, wargear: safePicks };
   const groupViews = new Map<string, WargearGroupView[]>();
-  getWargearView(unit, composition, picks).forEach((v) => groupViews.set(v.id, v.groups));
+  getWargearView(unit, composition, safePicks).forEach((v) => groupViews.set(v.id, v.groups));
   return getModelTypes(unit)
     .filter((type) => typeId === undefined || type.id === typeId)
     .map((type) => typeViewOf(unit, state, type, groupViews));

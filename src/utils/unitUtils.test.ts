@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { afterEach, beforeAll, describe, it, expect, vi } from 'vitest';
-import type { ModelGroup, Unit } from '../types/army';
+import type { Army, ModelGroup, Unit } from '../types/army';
 import {
   applyModelGroupDelta,
   calculateArmyPoints,
@@ -17,6 +17,7 @@ import {
   getUnitPickerPrice,
   getUnitMinModels,
   getUsableTiers,
+  getWarlordStatus,
   hasSizeRaisedMin,
   moveModel,
   normalizeModelGroupComposition,
@@ -1591,5 +1592,32 @@ describe('a new unit with two make-ups (modelSwap, task 21.97)', () => {
   it('leaves a unit without a swap starting at its fewest', () => {
     const unit = byTypeUnit();
     expect(getStartingComposition(unit)).toEqual(normalizeModelGroupComposition(unit, undefined));
+  });
+});
+
+describe('getWarlordStatus', () => {
+  it('ignores null or undefined entries in army.characters without throwing', () => {
+    const army = {
+      id: 'a1',
+      armyName: 'Test',
+      edition: '10th',
+      faction: 'Orks',
+      detachment: 'War Horde',
+      points: 2000,
+      characters: [null as unknown as Unit, undefined as unknown as Unit],
+      battleline: [],
+      dedicatedTransports: [],
+      otherDatasheets: [],
+      alliedUnits: [],
+    } satisfies Army;
+    expect(getWarlordStatus(army)).toEqual({ state: 'no-warlord-designated' });
+    expect(
+      getWarlordStatus({
+        ...army,
+        characters: [null as unknown as Unit, makeUnit({ isWarlord: true })],
+      })
+    ).toEqual({
+      state: 'ok',
+    });
   });
 });

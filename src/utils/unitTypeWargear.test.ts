@@ -5,11 +5,12 @@ import {
   applyTypeCountChange,
   applyTypeItemChange,
   applyTypeWargearChange,
+  getUnitGearView,
   getUnitTypeView,
   getUnitTypeWarnings,
 } from './unitTypeWargear';
 import { calculateUnitPoints, createArmyUnit, normalizeModelGroupComposition } from './unitUtils';
-import { changeWargear, getWargearView } from './wargearSelection';
+import { changeWargear, getWargearView, normalizeWargearCounts } from './wargearSelection';
 import { CHIEF, paidUnit, WALKER } from './testPaidUnit';
 import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
 
@@ -219,5 +220,54 @@ describe('applyTypeWargearChange with paid items (made-up unit)', () => {
       unit = applyTypeWargearChange(unit, CHIEF, id, 'add');
     });
     expect(unit.totalPoints).toBe(123 + 2 * 1 + 3);
+  });
+});
+
+describe('malformed unit.wargear guards (task 27.30)', () => {
+  const malformedInputs: unknown[] = [
+    null,
+    'bad',
+    ['bad'],
+    123,
+    { [CHIEF]: null },
+    { [CHIEF]: 'bad' },
+    { [CHIEF]: { 'star-blade': null } },
+    JSON.parse('{"__proto__":{"x":1}}'),
+    { constructor: { x: 1 }, prototype: { x: 1 } },
+  ];
+
+  it('normalizes malformed wargear to undefined without throwing', () => {
+    for (const bad of malformedInputs) {
+      expect(normalizeWargearCounts(bad)).toBeUndefined();
+    }
+  });
+
+  it('handles malformed unit.wargear safely across view, warnings, and click entry points', () => {
+    for (const bad of malformedInputs) {
+      const unit: Unit = { ...createArmyUnit(paidUnit()), wargear: bad as Unit['wargear'] };
+      expect(() => getUnitTypeView(unit)).not.toThrow();
+      expect(() => getUnitTypeWarnings(unit)).not.toThrow();
+      expect(() => getUnitGearView(unit)).not.toThrow();
+      expect(() =>
+        getWargearView(unit, normalizeModelGroupComposition(unit, unit.composition), unit.wargear)
+      ).not.toThrow();
+      expect(() =>
+        changeWargear(
+          unit,
+          normalizeModelGroupComposition(unit, unit.composition),
+          unit.wargear,
+          CHIEF,
+          'star-blade',
+          'select'
+        )
+      ).not.toThrow();
+
+      const updated = applyTypeWargearChange(unit, CHIEF, 'star-blade', 'select');
+      expect(updated.wargear).toEqual({ [CHIEF]: { 'star-blade': 1 } });
+
+      // Removing the pick leaves `wargear` absent rather than keeping the malformed value.
+      const cleared = applyTypeWargearChange(updated, CHIEF, 'star-blade', 'remove');
+      expect('wargear' in cleared).toBe(false);
+    }
   });
 });

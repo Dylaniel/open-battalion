@@ -24,11 +24,18 @@ export const trackerAfterLoad = (loaded: Army[]): SaveTracker => ({
 });
 
 /**
- * Shown when the browser refused a save. The `saveArmiesToStorage` message comes first
- * (storage may be full or blocked); this says what happened to the change and what helps.
+ * Shown when the browser refused a save after a user edit. The `saveArmiesToStorage` message comes
+ * first (storage may be full or blocked); this says the change was undone and what helps.
  */
 export const saveRefusedMessage = (reason: string): string =>
   `${reason} That change was undone, so what you see matches what is saved. Export or delete an army to free space.`;
+
+/**
+ * Shown when the browser refused saving the loaded list itself (e.g. a plain role-section move
+ * on initial load with full storage). Nothing was undone on screen.
+ */
+export const initialSaveRefusedMessage = (reason: string): string =>
+  `${reason} The updated list on screen could not be saved yet. Export or delete an army or backup to free space.`;
 
 /**
  * One run of the save effect, as a decision:
@@ -57,7 +64,8 @@ export const runSave = (storage: Storage, armies: Army[], tracker: SaveTracker):
     kind: 'reverted',
     tracker: { lastSaved: tracker.lastSaved, revertedTo: tracker.lastSaved },
     armies: tracker.lastSaved,
-    message: saveRefusedMessage(reason),
+    message:
+      armies === tracker.lastSaved ? initialSaveRefusedMessage(reason) : saveRefusedMessage(reason),
   };
 };
 

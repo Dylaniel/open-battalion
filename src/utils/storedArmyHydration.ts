@@ -183,6 +183,8 @@ export type HydrationStatus =
 export interface HydratedUnit {
   unit: Unit;
   status: HydrationStatus;
+  /** Set when normalization clamped one or more saved model-group counts down. */
+  shrunk?: { fromModels: number; toModels: number };
 }
 
 const CATEGORY_ROLES: Record<UnitCategory, UnitRole> = {
@@ -241,8 +243,37 @@ const findDatasheet = (
   return sameName.length === 1 ? { sheet: sameName[0], relinked: true } : null;
 };
 
+/** Whether any model group present in `modelGroups` had its count clamped down by normalization. */
+const findCompositionShrink = (
+  before: Record<string, number> | undefined,
+  after: Record<string, number> | undefined,
+  modelGroups: Unit['modelGroups']
+): { fromModels: number; toModels: number } | undefined => {
+  if (before === undefined || after === undefined || modelGroups === undefined) return undefined;
+  let clampedDown = false;
+  for (const groupId of Object.keys(modelGroups)) {
+    const raw = Object.prototype.hasOwnProperty.call(before, groupId) ? before[groupId] : undefined;
+    const kept = Object.prototype.hasOwnProperty.call(after, groupId) ? after[groupId] : undefined;
+    if (
+      typeof raw === 'number' &&
+      Number.isFinite(raw) &&
+      typeof kept === 'number' &&
+      Number.isFinite(kept) &&
+      kept < Math.floor(raw)
+    ) {
+      clampedDown = true;
+      break;
+    }
+  }
+  if (!clampedDown) return undefined;
+  return { fromModels: totalModels(before), toModels: totalModels(after) };
+};
+
 /** The current datasheet with the stored instance state on it, then repaired by `normalizeStoredUnit`. */
-const applyStoredState = (stored: RosteredUnit, sheet: Unit): Unit => {
+const applyStoredState = (
+  stored: RosteredUnit,
+  sheet: Unit
+): { unit: Unit; shrunk?: { fromModels: number; toModels: number } } => {
   // Share the cached datasheet's nested objects (no deep copy), but never inherit instance state.
   const unit: Unit = { ...sheet };
   delete unit.composition;
@@ -293,9 +324,16 @@ const applyStoredState = (stored: RosteredUnit, sheet: Unit): Unit => {
     });
     if (Object.keys(keptUnit).length > 0) unit.unitWargear = keptUnit;
   }
+  const beforeComposition = unit.composition;
   unit.quantity = stored.quantity ?? 1;
   if (stored.isWarlord === true) unit.isWarlord = true;
-  return normalizeStoredUnit(unit);
+  const normalized = normalizeStoredUnit(unit);
+  const shrunk = findCompositionShrink(
+    beforeComposition,
+    normalized.composition,
+    sheet.modelGroups
+  );
+  return shrunk === undefined ? { unit: normalized } : { unit: normalized, shrunk };
 };
 
 /**
@@ -312,9 +350,11 @@ export const hydrateUnit = (
   if (index === null) return { unit: buildStub(stored, category), status: 'rosterFailed' };
   const found = findDatasheet(stored, index);
   if (found === null) return { unit: buildStub(stored, category), status: 'missing' };
+  const applied = applyStoredState(stored, found.sheet);
   return {
-    unit: applyStoredState(stored, found.sheet),
+    unit: applied.unit,
     status: found.relinked ? 'relinked' : 'found',
+    ...(applied.shrunk === undefined ? {} : { shrunk: applied.shrunk }),
   };
 };
 
@@ -331,12 +371,46 @@ export interface UnitReport {
 /** Rosters by `rosterKey`; one that failed to load is `null` (an absent one counts as failed). */
 export type RosterIndexes = ReadonlyMap<string, RosterIndex | null>;
 
+/** A saved unit whose model counts were clamped down during hydration. */
+export interface CompositionShrink {
+  armyId: string;
+  armyName: string;
+  unitName: string;
+  fromModels: number;
+  toModels: number;
+}
+
+/** Human-readable load notice for units whose saved composition was clamped down. */
+export const describeCompositionShrinks = (
+  shrinks: readonly CompositionShrink[]
+): string | null => {
+  if (shrinks.length === 0) return null;
+  const byArmy = new Map<string, CompositionShrink[]>();
+  shrinks.forEach((shrink) => {
+    const list = byArmy.get(shrink.armyId) ?? [];
+    list.push(shrink);
+    byArmy.set(shrink.armyId, list);
+  });
+  const parts: string[] = [];
+  byArmy.forEach((list) => {
+    const details = list.map((s) =>
+      s.fromModels !== s.toModels
+        ? `${s.unitName} (${s.fromModels} to ${s.toModels} models)`
+        : `${s.unitName} (model counts adjusted)`
+    );
+    parts.push(`In "${list[0].armyName}": ${details.join(', ')}.`);
+  });
+  return `Some units had model counts lowered to fit the current datasheet limits. ${parts.join(' ')}`;
+};
+
 export interface HydratedArmy {
   army: Army;
   /** Units whose roster loaded but whose datasheet was not found (stubs). */
   missing: UnitReport[];
   /** Units found again by name after their id was not found. */
   relinked: UnitReport[];
+  /** Units whose saved model counts were clamped down during hydration. */
+  shrunk: CompositionShrink[];
 }
 
 /** Synchronous core of `hydrateArmy`: every roster the army uses must already be in `indexes`. */
@@ -346,6 +420,7 @@ export const hydrateArmyWithRosters = (
 ): HydratedArmy => {
   const missing: UnitReport[] = [];
   const relinked: UnitReport[] = [];
+  const shrunk: CompositionShrink[] = [];
   const hydrateCategory = (category: UnitCategory): Unit[] =>
     stored[category].map((entry: StoredUnit): Unit => {
       const unit: RosteredUnit = withRoster(entry, stored);
@@ -363,6 +438,15 @@ export const hydrateArmyWithRosters = (
       };
       if (result.status === 'missing') missing.push(report);
       if (result.status === 'relinked') relinked.push(report);
+      if (result.shrunk !== undefined) {
+        shrunk.push({
+          armyId: stored.id,
+          armyName: stored.armyName,
+          unitName: unit.name,
+          fromModels: result.shrunk.fromModels,
+          toModels: result.shrunk.toModels,
+        });
+      }
       return result.unit;
     });
   const extra: Record<string, unknown> = { ...stored };
@@ -386,7 +470,7 @@ export const hydrateArmyWithRosters = (
   if (stored.subFaction !== undefined) army.subFaction = stored.subFaction;
   if (stored.note !== undefined) army.note = stored.note;
   // Stored instance ids are unique; this repairs a hand-edited duplicate (silent, like load).
-  return { army: ensureUniqueUnitIds(army), missing, relinked };
+  return { army: ensureUniqueUnitIds(army), missing, relinked, shrunk };
 };
 
 export interface HydrationResult {
@@ -397,6 +481,8 @@ export interface HydrationResult {
   missing: UnitReport[];
   /** Units re-linked by name. */
   relinked: UnitReport[];
+  /** Units whose saved model counts were clamped down during hydration. */
+  shrunk: CompositionShrink[];
 }
 
 export type RosterLoad = (roster: string, edition: ArmyEdition) => Promise<Unit[]>;
@@ -448,6 +534,7 @@ export const hydrateArmies = async (
     failedRosters,
     missing: hydrated.flatMap((entry: HydratedArmy) => entry.missing),
     relinked: hydrated.flatMap((entry: HydratedArmy) => entry.relinked),
+    shrunk: hydrated.flatMap((entry: HydratedArmy) => entry.shrunk),
   };
 };
 

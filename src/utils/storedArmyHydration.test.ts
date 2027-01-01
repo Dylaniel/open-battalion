@@ -680,6 +680,7 @@ describe('a datasheet that is not found', () => {
         failedRosters: [],
         missing: [],
         relinked: [],
+        shrunk: [],
       });
       const one = await hydrateArmies([storedArmy()], async () => {
         throw new Error('never called');
@@ -748,11 +749,21 @@ describe('armies follow the data', () => {
     });
     const clamped = await hydrateArmy(stored, fixtureLoad({ Orks: [smaller] }));
     expect(clamped.army.battleline[0].composition).toEqual({ grunt: 6, boss: 1 });
+    expect(clamped.shrunk).toEqual([
+      {
+        armyId: stored.id,
+        armyName: stored.armyName,
+        unitName: stored.battleline[0].name,
+        fromModels: 9,
+        toModels: 7,
+      },
+    ]);
     const tooFew: StoredArmy = saved();
     tooFew.battleline[0].composition = { grunt: 1, boss: 1 };
     const raised = await hydrateArmy(tooFew, fixtureLoad({ Orks: [V1] }));
     expect(raised.army.battleline[0].composition).toEqual({ grunt: 5, boss: 1 });
     expect(raised.army.battleline[0].totalPoints).toBe(110);
+    expect(raised.shrunk).toEqual([]);
   });
 
   it('resets an option that no longer exists and keeps the others', async () => {

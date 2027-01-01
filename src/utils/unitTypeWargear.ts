@@ -17,8 +17,13 @@ import type { TypeState, TypeView } from './typeWargear';
 import { buildUnitGearView, changeUnitWargear } from './unitGear';
 import type { UnitGearGroupView } from './unitGear';
 import { calculateUnitPoints, normalizeModelGroupComposition } from './unitUtils';
-import { dropImpossiblePicks, effectiveWargear, sameWargear } from './wargearSelection';
-import type { WargearAction } from './wargearSelection';
+import {
+  dropImpossiblePicks,
+  effectiveWargear,
+  normalizeWargearCounts,
+  sameWargear,
+} from './wargearSelection';
+import type { WargearAction, WargearCounts } from './wargearSelection';
 
 /**
  * The type screen over an army unit (task 8.03): the unit's own (normalised) composition and
@@ -77,16 +82,27 @@ export const describeRemovedPicks = (
 
 const stateOf = (unit: Unit): TypeState => ({
   composition: normalizeModelGroupComposition(unit, unit.composition),
-  wargear: unit.wargear,
+  wargear: normalizeWargearCounts(unit.wargear),
 });
 
+/** Whether normalized `a` matches raw stored `b` (rejecting `null`, strings, and arrays as unequal to `undefined`). */
+const sameStoredWargear = (a: WargearCounts | undefined, b: unknown): boolean =>
+  a === b ||
+  (b !== null && typeof b === 'object' && !Array.isArray(b) && sameWargear(a, b as WargearCounts));
+
 /** The unit screen by model type (`getTypeViews`); empty for a stand-in or a unit without model groups. */
-export const getUnitTypeView = (unit: Unit, typeId?: string): TypeView[] =>
-  usable(unit) ? getTypeViews(unit, stateOf(unit).composition, unit.wargear, typeId) : [];
+export const getUnitTypeView = (unit: Unit, typeId?: string): TypeView[] => {
+  if (!usable(unit)) return [];
+  const state = stateOf(unit);
+  return getTypeViews(unit, state.composition, state.wargear, typeId);
+};
 
 /** What is over a limit or still to choose, in sentences that name the type (`getTypeWarnings`). */
-export const getUnitTypeWarnings = (unit: Unit): string[] =>
-  usable(unit) ? getTypeWarnings(unit, stateOf(unit).composition, unit.wargear) : [];
+export const getUnitTypeWarnings = (unit: Unit): string[] => {
+  if (!usable(unit)) return [];
+  const state = stateOf(unit);
+  return getTypeWarnings(unit, state.composition, state.wargear);
+};
 
 /** What a click took away, by the state it led to. */
 interface Lost {
@@ -125,7 +141,11 @@ const withState = (
     if (Object.keys(gear).length === 0) delete updated.unitWargear;
     else updated.unitWargear = gear;
   }
-  if (gear === undefined && sameWargear(picks, unit.wargear) && sameComposition(unit, after)) {
+  if (
+    gear === undefined &&
+    sameStoredWargear(picks, unit.wargear) &&
+    sameComposition(unit, after)
+  ) {
     return unit;
   }
   updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
@@ -250,18 +270,22 @@ export const applyTypeWargearChange = (
 /** Unit-level gear and keyword choice views (`buildUnitGearView`); empty for a stand-in or unit without modelGroups. */
 export const getUnitGearView = (unit: Unit): UnitGearGroupView[] => {
   if (!usable(unit)) return [];
-  const composition = stateOf(unit).composition;
-  return buildUnitGearView(unit, composition, effectiveWargear(unit, composition, unit.wargear));
+  const state = stateOf(unit);
+  return buildUnitGearView(
+    unit,
+    state.composition,
+    effectiveWargear(unit, state.composition, state.wargear)
+  );
 };
 
 /** Applies one unit-level gear or keyword pick (`changeUnitWargear`), repricing `totalPoints`. */
 export const applyUnitGearChange = (unit: Unit, optionId: string, action: WargearAction): Unit => {
   if (!writable(unit)) return unit;
-  const composition = stateOf(unit).composition;
-  const modelWargear = effectiveWargear(unit, composition, unit.wargear);
+  const state = stateOf(unit);
+  const modelWargear = effectiveWargear(unit, state.composition, state.wargear);
   const next = changeUnitWargear(
     unit,
-    composition,
+    state.composition,
     unit.unitWargear,
     optionId,
     action,

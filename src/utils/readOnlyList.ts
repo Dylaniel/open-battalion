@@ -9,7 +9,7 @@ import type { Army } from '../types/army';
 
 /** The one line shown above the list while it is read-only. */
 export const READ_ONLY_LIST_NOTICE =
-  "Saving is off because a backup of your stored armies couldn't be made; your armies are shown read-only.";
+  "Saving is off because a backup of your stored armies couldn't be made; your armies are shown read-only. You can delete old backups on Profile to free space, then reload.";
 
 /** Why a disabled button is disabled (its title). */
 export const READ_ONLY_REASON = 'Unavailable while saving is off (your armies are read-only).';
@@ -35,9 +35,11 @@ export interface ListPermissions {
 }
 
 /**
- * What the army list and Profile may do. Read-only turns off everything but looking and
- * downloading. When saving is blocked without read-only, Clear All Armies is off too (the empty
- * list could not be saved), while backup Delete stays enabled.
+ * What the army list and Profile may do. Read-only turns off everything that changes armies or
+ * saves over `armies-v2`, while keeping Download and backup Delete enabled: deleting an existing
+ * backup only calls `storage.removeItem` and never overwrites `armies-v2`, so users can free
+ * space in-app and reload out of read-only. When saving is blocked without read-only, Clear All
+ * Armies is off too (the empty list could not be saved), while backup Delete stays enabled.
  */
 export const listPermissions = (
   readOnly: boolean,
@@ -46,7 +48,7 @@ export const listPermissions = (
   canCreate: !readOnly,
   canChange: !readOnly,
   canView: !readOnly,
-  canDeleteStored: !readOnly,
+  canDeleteStored: true,
   canClearAll: !readOnly && !saveBlocked,
 });
 
