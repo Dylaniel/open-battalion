@@ -13,19 +13,6 @@
 
 ---
 
-## 27.00 Test and check tools
-
-*(Formerly Batch 8 PL; tooling; review; 6 notes.)* Run first: zero design overhead, and removes friction for every task that follows. Done when: each has a test that failed before.
-
-- **`verify -- --data` can't pass in a worktree linked to another data folder** *(2026-12-29, low, tooling)*: without a source it compares the export with the main data folder; with `OPENBATTALION_DATA_DIR` set, `link-data.test.ts` fails. Until then: plain `verify` plus the export's `--check --source`.
-- **The full test run times out on the owner's machine** *(from 21.00's merge, 2026-12-25)*: with Vitest's default number of workers, three of five full runs that day failed, by 2, 3 and 5 tests. The five, in a run with nothing else on the machine, were all time limits (`githooks`, `install-hooks`, `link-data`, `doc-check`, `crucibleView`); of the others only an `of-git` test is known by name. With `--maxWorkers=4` all pass, as they do in CI. `npm run verify` and `of-git.mjs merge` stop on it, so 21.00 was merged by hand after a clean run with four workers. Cheapest fix: a worker cap in the Vitest config; the longest tests are `typeWargear.property.test.ts` and `typeWargear.overSize.test.ts`.
-- **Lower the lint line cap for `OpenBattalionTab.tsx`** *(from 11.03, 2026-12-21)*: `ArmyCard` moved out, so the file is 204 lines against a cap of 263 in `.eslintrc.json`. Lower the cap with the next code change there, so it can't grow back unnoticed.
-- **Small gaps in `scripts/code-outline.mjs`** *(from 14.10 review, 2026-12-21, minor)*: a test file that declares its own runner (`const it = base.extend({})`) has the tests inside its `describe` blocks left out with no notice; names in the "Close names" and "Available names" lists are cut at 60 characters and can't be pasted back; `Named.run` doesn't resolve for a class expression (`C.run` does); a function in a `for (...)` initializer isn't found. No tracked file is affected. Its exported name `run` also makes `doc-check.mjs map` list nearly every doc under "Other mentions" for this one file.
-- **Stricter check scripts** *(from 12.01 review, 2026-12-21, minor)*: `diff-units.mjs` (data repo) ignores unknown flags, so a mistyped `--outside` runs without its assertion and exits 0, and it crashes with exit 1 on invalid JSON instead of exit 2. `doc-check.mjs sizes` lists files with `git ls-files`, so a new unstaged doc over its limit passes locally, and CI doesn't run it on the repo. Its limits leave a lot of room (on 2026-12-23 `ORCHESTRATOR.md` 14 KB against 27, `tasks.md` 17 against 30): lower them.
-- **One small guard never built** *(from the December context audit, 2026-12-21; found again 2026-12-23)*: a `prebuild` step that refuses to build while the dev server runs on port 3000 (building then corrupts `.next`). Today only the written rule covers it. (The `commit-msg` git hook shipped in `23.00`.)
-
----
-
 ## 27.10 Rules and numbers the app may miss, plus Custodian Guard vexilla
 
 *(Formerly Batch 1 PL + Custodian Guard from `known-issues.md`; research, then data and army rules; review + QA; 8 notes.)* Settles cross-army/allied caps (`28.53`), Warlord-granted Battleline / army-rule enforcement (`28.52`), and `inPlayOnly` duplicate blocking / equipment stat modifiers (`28.60`) before Batch 27. Done when: each is checked against print, and every real difference is fixed and tested.

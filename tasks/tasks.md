@@ -61,7 +61,6 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 Full notes and acceptance criteria: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md). Ordered to settle shared contracts once before Batch 27 (11th edition).
 
-- [ ] **27.00 Test and check tools** *(formerly Batch 8 PL; tooling; review; 6 notes)*. Fix `verify -- --data`, Vitest worker timeouts, `OpenBattalionTab.tsx` lint cap, `code-outline.mjs` gaps, stricter `diff-units.mjs` / `doc-check.mjs`, and `prebuild` guard against running dev server.
 - [ ] **27.10 Rules and numbers the app may miss, plus Custodian Guard vexilla** *(formerly Batch 1 PL + `known-issues.md`; research, data and army rules; review + QA; 8 notes)*. Settles cross-army caps, Warlord-granted Battleline / army rules, `inPlayOnly` duplicate blocking, weapon/equipment modifiers, 11–19 model special-weapon re-add, and Custodian Guard vexilla without shield.
 - [ ] **27.20 Names, headings and ability texts** *(formerly Batch 3 PL; data export and screen; review + QA; 5 notes)*. Settles prose-free `publicExport.ts` normalization (markup, colons, keyword casing), selectable-ability grouping, old weapon names in headings, and duplicate `[Crucible]` ability labels.
 - [ ] **27.30 Saved armies in rare states** *(formerly Batch 6 PL; storage; review + QA; 5 notes)*. Fixes storage-full deadlock, multi-tab backup races, silent over-max squad shrinks, `+`/`-` variant entry cleanup, and malformed `unit.wargear` guard.
