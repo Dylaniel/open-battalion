@@ -1,6 +1,6 @@
 # Batch 18 — where 10th edition differs from print
 
-> **Closed 2026-12-30, except 21.50.** The points of the owner's walkthrough that day are done too: 21.96 to 21.99, with 21.35 and 21.43 (in the archive).
+> **Closed 2026-12-30; remaining work moved to Batch 28 (`29.00`–`29.10`) on 2027-01-01.** The points of the owner's walkthrough on 2026-12-30 are done too: 21.96 to 21.99, with 21.35 and 21.43 (in the archive). `21.50` moved to **Batch 28** as **`29.00`** (in `tasks/tasks.md`), and retiring the 10th edition parser is now **`29.10`**.
 
 > Faults checked against print, moved here from the parking lot on 2026-12-22 because a verified fault never stays there. 21.70 is done (2026-12-24, in the archive); the rest, except 21.50, runs after Batch 17 and before Batch 8; 21.50 after Batch 8 (owner, 2026-12-22). New ones wait in [`known-issues.md`](known-issues.md) until the end of the batch that found them; the 21 that 21.70 found are in the tasks below since 2026-12-24. "Print" means Wahapedia's 10th edition pages or export, and BSData where an entry says so; no GW document was read.
 > **When a task starts,** move its whole section (the task, its subtasks and the points below them) into `tasks.md`, under a batch header and footer; `of-git.mjs archive` reads tasks from there.
@@ -20,7 +20,7 @@ From the dead-code scan of 2026-12-23 and the owner's decisions of that day. "Ob
 | Code | State now | When it can go |
 |---|---|---|
 | Old weapon-picking code, all in `src/utils/`: `unitWargear.ts`, `unitWarnings.ts`; `getWargearWarnings`, `chooseLabel` (`wargearSelection.ts`; `derivedDefaults`, once listed here, is in use and stays); `getModelGroupCounterState` (`unitUtils.ts`); `getUnitGearWarnings` (`unitGear.ts`) | No screen has called it since 8.04. About a dozen test files compare the current code with it, and so do the data repo's print check and Crucible check (`print-walks.mjs`, `print-options-worker.mjs`, `crucible-worker.mjs`, `crucible-compare.mjs`) | **Gone** (21.99, 2026-12-30) |
-| The 10th edition parser: `scripts/parse-bsdata.ts`, `scripts/bsdata/`, `scripts/fetch-data.js`, the `data-audit` skill's `repro-check` and `known-validate-errors.json`, and what `scripts/agent-guard/` and `package.json` say about them | In use: this batch's fixes go through it. The 11th edition parser (`scripts/ed11/`) imports none of it. **Not everything in `scripts/bsdata/` can go:** the public export (`scripts/export-public-data.ts`) uses `schema.ts` and `publicExport.ts`, so move those two first; the data repo's print check loads some of its modules too | When 10th edition is finished: after this batch **and** 21.50, which may still need data from it. The finished files in the data repo stay |
+| The 10th edition parser: `scripts/parse-bsdata.ts`, `scripts/bsdata/`, `scripts/fetch-data.js`, the `data-audit` skill's `repro-check` and `known-validate-errors.json`, and what `scripts/agent-guard/` and `package.json` say about them | In use: this batch's fixes go through it. The 11th edition parser (`scripts/ed11/`) imports none of it. **Not everything in `scripts/bsdata/` can go:** the public export (`scripts/export-public-data.ts`) uses `schema.ts` and `publicExport.ts`, so move those two first; the data repo's print check loads some of its modules too | **Task `29.10` (Batch 28):** after `29.00` (formerly `21.50`), which may still need data from it. The finished files in the data repo stay |
 | `10th/factions/` and `10th/factions-v2/` (data repo) | Old formats, kept as history; the app reads only `factions-v3/` | With the parser |
 
 **If a comparison test fails during 21.10 or 21.20,** find out which side is right first. If the task changed the rule on purpose, change the old code to match, or limit the comparison to what still applies, and say so in the report. Never loosen the test just to make it pass.
@@ -69,12 +69,14 @@ Done 2026-12-30 (21.31 to 21.34, in the archive); this section's list at commit 
 
 Done 2026-12-29 (21.41 and 21.42, in the archive); this section's list at commit `6aade1b`. Print check `21.40`: 0 left (7 unfixable differences accepted with checked reasons).
 
-## 21.50 10th edition enhancements
+## 21.50 10th edition enhancements *(moved to Batch 28 as `29.00`)*
 
-- [ ] **21.50 10th edition enhancements** *(High tier: storage, points maths and screens; review, then QA)*. Done when: A character can take an enhancement of the army's detachment, with its price and text, within the printed limits.
+> Tracked in [`tasks.md`](tasks.md) under **Batch 28 (`29.00`)**; reuses `28.52`'s (formerly `11.42`) enhancement picker. Kept below for its historical notes.
 
-- **10th edition enhancements can't be picked or read** *(from 19.10, 2026-12-22)*: units carry each enhancement's name and price in `options`, but no screen offers them. Their text was only in the overlong ability lists 19.10 cleaned up, so whatever offers them (11.42 adds a picker for 11th) must have the parser read it again.
-- **Settle before it starts:** "with its price and text" above is older than Batch 23, which took rules text out of the public data. Decide what the picker shows instead. The owner confirmed on 2026-12-30 that the task waits for Batch 8's picker.
+- [ ] **29.00 10th edition enhancements (formerly `21.50`)** *(High tier: storage, points maths and screens; review, then QA)*. Done when: A character can take an enhancement of the army's detachment, with its price and text, within the printed limits.
+
+- **10th edition enhancements can't be picked or read** *(from 19.10, 2026-12-22)*: units carry each enhancement's name and price in `options`, but no screen offers them. Their text was only in the overlong ability lists 19.10 cleaned up, so whatever offers them (`28.52` adds a picker for 11th) must have the parser read it again.
+- **Settle before it starts:** "with its price and text" above is older than Batch 23, which took rules text out of the public data. Decide what the picker shows instead. The owner confirmed on 2026-12-30 that the task waits for Batch 27's (formerly Batch 8) picker.
 
 ## 21.90 Limits that hold
 

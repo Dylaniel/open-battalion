@@ -16,7 +16,7 @@ The two entries on the rules page wait for someone to look in the physical book 
 
 - **The rules page for the [Crucible] characters has more details that look like slips** *(found in 20.20, 2026-12-24; the page's, not ours)*: the Death Guard's supercharged plasma pistol, the World Eaters combi-bolter, the army rule of the Null Maiden, and the three Chaos Daemons characters, which have no invulnerable save on their cards although ordinary daemons have one. We follow the page in all of them. The full list with values: the data repo's `docs/20.20-page-oddities.md`. Severity: low, but the missing save matters in play. Recommended: keep the page's version until someone can look in the book; then a row each in `10th/stat-corrections.json`.
 
-- **A Custodian Guard can't take the vexilla without a shield** *(found in 21.35's design, 2026-12-30; there before)*: Adeptus Custodes, Custodian Guard. Print lets one model swap its guardian spear for the vexilla set with or without the praesidium shield; the app has only the one with the shield. Checked: print's saved options table. Severity: low. Recommended: a hand fix in the parser, with the next 10th edition data task.
+*(The Custodian Guard vexilla entry moved to Batch 26, task `27.10`, in [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md) on 2027-01-01.)*
 
 The 21 faults of 21.70 went to the tasks of [Batch 18](batch-18-10th-print-faults.md) on 2026-12-24.
 
