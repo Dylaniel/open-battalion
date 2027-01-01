@@ -82,8 +82,9 @@ import {
 } from './typeFindings';
 import type { Finding } from './typeFindings';
 import { copiesGone, leavingModels, onceEach, removalNames, trimExcess } from './typeRemoval';
-import { readsModelsOnly } from './sharedLimits';
+import { readsModelsOnly, evaluateSharedLimits } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
+import { formatCountName } from './typeLabels';
 import { applyModelGroupDelta, getUnitMinModels, hasSizeRaisedMin, moveModel } from './unitUtils';
 import { effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
@@ -142,11 +143,16 @@ export interface TypeItemView {
    */
   traded?: { insteadAdd?: string };
   /**
-   * Only on an item the type has none of, whose "+" is refused just because every model it could go
-   * on holds another picked item. `takeOff` names the item whose "-" is enough to free one; absent
-   * when one "-" is not.
+   * Only on an item whose "+" is refused because every model it could go on holds another picked
+   * item, or because another item holds a shared limit slot. `takeOff` names the item whose "-"
+   * frees it; absent when one "-" is not enough.
    */
   heldBy?: { takeOff?: string };
+  /**
+   * Only on a carried `option` item whose "-" is refused until another item is removed (`takeOff`)
+   * or another weapon is added (`addFirst`).
+   */
+  removeBlockedBy?: { takeOff?: string; addFirst?: boolean };
   /** The price of one copy; only on a paid item. */
   points?: number;
 }
@@ -680,7 +686,7 @@ const countByRule = (
   unit: Unit,
   state: TypeState,
   type: ModelType,
-  onBlocked?: (breach: SharedBreach) => void
+  onBlocked?: (reason: string) => void
 ): TypeState => {
   const start = pruneStale(state, type);
   const priority = getMemberPriority(unit, type);
@@ -697,7 +703,7 @@ const countByRule = (
     if (countPasses(judge, member, after)) return next;
     const breach = grownSharedBreach(judge.before, after);
     // Only the final pass (allowMissing = true) reports what stands in the way.
-    if (breach !== undefined && allowMissing) onBlocked?.(breach);
+    if (breach !== undefined && allowMissing) onBlocked?.(blockedReason(breach));
     return null;
   };
   for (const allowMissing of [false, true]) {
@@ -722,7 +728,7 @@ const TRIM_MODELS = 40;
 interface Answer {
   asked: string;
   removal: string | undefined;
-  breach: SharedBreach | undefined;
+  reason: string | undefined;
 }
 
 /**
@@ -739,20 +745,46 @@ const countDown = (
   state: TypeState,
   type: ModelType,
   items: ItemModel[],
-  onBlocked?: (breach: SharedBreach) => void
+  onBlocked?: (reason: string) => void
 ): TypeRemoval | undefined => {
   let known = answers.get(unit);
   if (known === undefined) answers.set(unit, (known = new Map()));
   const asked = JSON.stringify([unit, state]);
   let answer = known.get(type.id);
   if (answer?.asked !== asked) {
-    let breach: SharedBreach | undefined;
-    const found = searchRemoval(unit, state, type, items, (b) => (breach = b));
-    answer = { asked, removal: found === undefined ? undefined : JSON.stringify(found), breach };
+    let reason: string | undefined;
+    const found = searchRemoval(unit, state, type, items, (r) => (reason = r));
+    answer = { asked, removal: found === undefined ? undefined : JSON.stringify(found), reason };
     known.set(type.id, answer);
   }
-  if (answer.breach !== undefined) onBlocked?.({ ...answer.breach });
+  if (answer.reason !== undefined) onBlocked?.(answer.reason);
   return answer.removal === undefined ? undefined : (JSON.parse(answer.removal) as TypeRemoval);
+};
+
+/**
+ * Reason when a header "-" is blocked because another model group's `max` dropped below its
+ * current count (e.g. Atalan Jackals shrinking from 8 to 7 while 2 Atalan Wolfquads remain).
+ */
+const blockingModelsOver = (
+  unit: Unit,
+  type: ModelType,
+  before: Finding[],
+  after: Finding[]
+): string | undefined => {
+  const beforeExcess = new Map<string, number>();
+  before.forEach((f) => {
+    if (f.kind === 'modelsOver') beforeExcess.set(f.groupId, f.count - f.limit);
+  });
+  for (const f of after) {
+    if (f.kind !== 'modelsOver') continue;
+    const excess = f.count - f.limit;
+    if (excess <= (beforeExcess.get(f.groupId) ?? 0)) continue;
+    const group = ownEntry(unit.modelGroups, f.groupId);
+    if (group === undefined || type.members.some((m) => m.id === group.id)) continue;
+    const name = group.typeName ?? group.name;
+    return `Remove ${formatCountName(excess, name)} first`;
+  }
+  return undefined;
 };
 
 /**
@@ -767,7 +799,7 @@ const searchRemoval = (
   state: TypeState,
   type: ModelType,
   items: ItemModel[],
-  onBlocked: (breach: SharedBreach) => void
+  onBlocked: (reason: string) => void
 ): TypeRemoval | undefined => {
   const start = pruneStale(state, type);
   const judge = judgeFor(unit, start);
@@ -816,11 +848,13 @@ const searchRemoval = (
   const swapped = swapState(unit, state, type, -1);
   if (swapped !== undefined) return { state: swapped, left: swapped };
   if (leaving.length > 0) {
-    const breach = grownSharedBreach(
-      judge.before,
-      countFindings(unit, leaving[0].state(), true, -1)
-    );
-    if (breach !== undefined) onBlocked(breach);
+    const after = countFindings(unit, leaving[0].state(), true, -1);
+    const breach = grownSharedBreach(judge.before, after);
+    if (breach !== undefined) onBlocked(blockedReason(breach));
+    else {
+      const over = blockingModelsOver(unit, type, judge.before, after);
+      if (over !== undefined) onBlocked(over);
+    }
   }
   return undefined;
 };
@@ -1015,7 +1049,7 @@ const applyCount = (
   type: ModelType,
   delta: 1 | -1,
   items: ItemModel[] = buildItems(unit, type),
-  onBlocked?: (breach: SharedBreach) => void
+  onBlocked?: (reason: string) => void
 ): TypeState => {
   if (delta < 0) return countDown(unit, state, type, items, onBlocked)?.state ?? state;
   // A fixed or one-model type never grows past its number, whatever room the unit and groups leave.
@@ -1232,6 +1266,73 @@ const heldByOthers = (
 /** Most removals `heldByOthers` tries when checking whether taking other items off frees a model. */
 const HELD_BY_STEPS = 200;
 
+/**
+ * Checks whether an uncarried item's "+" is blocked by a full shared limit, returning the name of
+ * another item whose "-" frees a shared-limit slot so "+" succeeds (e.g. Corsair Skyreavers).
+ */
+const sharedLimitHeldBy = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  items: ItemModel[],
+  item: ItemModel
+): { takeOff: string } | undefined => {
+  if ((unit.sharedLimits?.length ?? 0) === 0) return undefined;
+  const beforeShared = evaluateSharedLimits(unit, {
+    composition: state.composition,
+    wargear: effectiveWargear(unit, state.composition, state.wargear),
+  });
+  const atMax = beforeShared
+    .map((s, i) => (s.max !== null && s.count >= s.max ? i : -1))
+    .filter((i) => i >= 0);
+  if (atMax.length === 0) return undefined;
+  const others = items.filter(
+    (it) => it !== item && (it.itemClass === 'option' || it.itemClass === 'label')
+  );
+  for (const other of others) {
+    const next = applyItem(unit, state, type, items, other, 'remove');
+    if (next === state) continue;
+    const afterShared = evaluateSharedLimits(unit, {
+      composition: next.composition,
+      wargear: effectiveWargear(unit, next.composition, next.wargear),
+    });
+    if (
+      atMax.some((i) => afterShared[i].count < beforeShared[i].count) &&
+      applyItem(unit, next, type, items, item, 'add') !== next
+    ) {
+      return { takeOff: other.name };
+    }
+  }
+  return undefined;
+};
+
+/**
+ * Checks why a carried `option` item's "-" is refused: removing another item first (Hernkyn
+ * Yaegirs specialists) or adding another weapon first (Crisis Battlesuits [Legends] burst cannon).
+ */
+const removeBlockedByOther = (
+  unit: Unit,
+  state: TypeState,
+  type: ModelType,
+  items: ItemModel[],
+  item: ItemModel
+): { takeOff?: string; addFirst?: boolean } | undefined => {
+  const others = items.filter(
+    (it) => it !== item && (it.itemClass === 'option' || it.itemClass === 'label')
+  );
+  const removable = (s: TypeState): boolean =>
+    applyItem(unit, s, type, items, item, 'remove') !== s;
+  for (const other of others) {
+    const next = applyItem(unit, state, type, items, other, 'remove');
+    if (next !== state && removable(next)) return { takeOff: other.name };
+  }
+  for (const other of others) {
+    const next = applyItem(unit, state, type, items, other, 'add');
+    if (next !== state && removable(next)) return { addFirst: true };
+  }
+  return undefined;
+};
+
 const typeViewOf = (
   unit: Unit,
   state: TypeState,
@@ -1273,8 +1374,13 @@ const typeViewOf = (
     const add = click('add');
     const remove = click('remove');
     const heldBy =
-      !single && count === 0 && !add.ok && item.providers.length > 0
-        ? heldByOthers(unit, state, type, items, item)
+      !single && !add.ok && item.providers.length > 0
+        ? (heldByOthers(unit, state, type, items, item) ??
+          (count === 0 ? sharedLimitHeldBy(unit, state, type, items, item) : undefined))
+        : undefined;
+    const removeBlockedBy =
+      !single && count > 0 && !remove.ok && item.providers.length > 0 && item.itemClass === 'option'
+        ? removeBlockedByOther(unit, state, type, items, item)
         : undefined;
     itemViews.push({
       key: item.key,
@@ -1286,6 +1392,7 @@ const typeViewOf = (
       addEffects: add.effects,
       removeEffects: remove.effects,
       ...(heldBy === undefined ? {} : { heldBy }),
+      ...(removeBlockedBy === undefined ? {} : { removeBlockedBy }),
       ...(price === undefined ? {} : { points: price }),
     });
   });
@@ -1300,10 +1407,10 @@ const typeViewOf = (
     own.traded = partner === undefined ? {} : { insteadAdd: partner.name };
   });
   const models = type.members.reduce((sum, m) => sum + modelsOf(state.composition, m.id), 0);
-  let upBlock: SharedBreach | undefined;
-  let downBlock: SharedBreach | undefined;
-  const up = applyCount(unit, state, type, 1, items, (b) => (upBlock ??= b));
-  const removal = countDown(unit, state, type, items, (b) => (downBlock ??= b));
+  let upBlock: string | undefined;
+  let downBlock: string | undefined;
+  const up = applyCount(unit, state, type, 1, items, (r) => (upBlock ??= r));
+  const removal = countDown(unit, state, type, items, (r) => (downBlock ??= r));
   const down = removal?.state ?? state;
   const view: TypeView = {
     id: type.id,
@@ -1325,10 +1432,8 @@ const typeViewOf = (
             swapEffects(unit, state, down, type, -1)
           ),
     items: itemViews,
-    ...(up === state && upBlock !== undefined ? { increaseBlockedBy: blockedReason(upBlock) } : {}),
-    ...(down === state && downBlock !== undefined
-      ? { decreaseBlockedBy: blockedReason(downBlock) }
-      : {}),
+    ...(up === state && upBlock !== undefined ? { increaseBlockedBy: upBlock } : {}),
+    ...(down === state && downBlock !== undefined ? { decreaseBlockedBy: downBlock } : {}),
   };
   if (single) {
     const member = type.members[0];

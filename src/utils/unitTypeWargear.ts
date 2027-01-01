@@ -3,7 +3,7 @@ import { itemKeyOf } from './itemPrice';
 import { findModelType } from './modelTypes';
 import { isResolvedUnit } from './resolveUnit';
 import { buildItems, isTradedDefault } from './typeItems';
-import { lostNames, namesGone, onceEach, removalNames } from './typeRemoval';
+import { copiesGone, lostNames, namesGone, onceEach, removalNames } from './typeRemoval';
 import type { LostSkip } from './typeRemoval';
 import { getTypeWarnings } from './typeWarnings';
 import {
@@ -44,16 +44,27 @@ const usable = (unit: Unit): boolean =>
 /** Whether a click may write to the unit. */
 const writable = (unit: Unit): boolean => usable(unit) && !isResolvedUnit(unit);
 
+/** Exact copy counts removed by key (`itemKeyOf`), per bucket. */
+export interface RemovalCounts {
+  takenOff: Record<string, number>;
+  withModel: Record<string, number>;
+}
+
 /**
  * Told what a click took away: the picks a limit took off, and the weapons that left with a
  * removed model. Not called when it took nothing.
  */
-export type OnPicksRemoved = (takenOff: string[], withModel: string[]) => void;
+export type OnPicksRemoved = (
+  takenOff: string[],
+  withModel: string[],
+  counts?: RemovalCounts
+) => void;
 
 /** What a click took away, as `OnPicksRemoved` told it. */
 export interface RemovedPicks {
   takenOff: string[];
   withModel: string[];
+  counts?: RemovalCounts;
 }
 
 export const NOTHING_REMOVED: RemovedPicks = { takenOff: [], withModel: [] };
@@ -69,15 +80,53 @@ export const nextRemovedPicks = (
 ): RemovedPicks =>
   accepted && (said.takenOff.length > 0 || said.withModel.length > 0) ? said : standing;
 
+const accumulateCounts = (
+  target: Map<string, { name: string; count: number }>,
+  names: readonly string[],
+  counts?: Readonly<Record<string, number>>
+): void => {
+  const seen = new Map<string, number>();
+  names.forEach((name) => {
+    const key = itemKeyOf(name);
+    const add = counts !== undefined && !seen.has(key) ? (counts[key] ?? 1) : 1;
+    seen.set(key, 1);
+    const existing = target.get(key);
+    if (existing !== undefined) existing.count += add;
+    else target.set(key, { name, count: add });
+  });
+};
+
+const formatList = (entries: Map<string, { name: string; count: number }>): string =>
+  Array.from(entries.values())
+    .map(({ name, count }) => (count > 1 ? `${name} (${count})` : name))
+    .join(', ');
+
 /** The line the unit screen shows for what a click took away, or `null` for nothing. */
 export const describeRemovedPicks = (
   takenOff: readonly string[],
-  withModel: readonly string[] = []
+  withModel: readonly string[] = [],
+  counts?: RemovalCounts
 ): string | null => {
+  const modelMap = new Map<string, { name: string; count: number }>();
+  const limitMap = new Map<string, { name: string; count: number }>();
+  accumulateCounts(modelMap, withModel, counts?.withModel);
+  accumulateCounts(limitMap, takenOff, counts?.takenOff);
+  if (modelMap.size === 0 && limitMap.size === 0) return null;
+  const overlaps = Array.from(modelMap.keys()).some((key) => limitMap.has(key));
+  if (overlaps) {
+    const combined = new Map<string, { name: string; count: number }>();
+    modelMap.forEach((value, key) => combined.set(key, { ...value }));
+    limitMap.forEach((value, key) => {
+      const existing = combined.get(key);
+      if (existing !== undefined) existing.count += value.count;
+      else combined.set(key, { ...value });
+    });
+    return `Removed: ${formatList(combined)}.`;
+  }
   const lines: string[] = [];
-  if (withModel.length > 0) lines.push(`Removed with the model: ${withModel.join(', ')}.`);
-  if (takenOff.length > 0) lines.push(`Removed, no longer possible: ${takenOff.join(', ')}.`);
-  return lines.length === 0 ? null : lines.join(' ');
+  if (modelMap.size > 0) lines.push(`Removed with the model: ${formatList(modelMap)}.`);
+  if (limitMap.size > 0) lines.push(`Removed, no longer possible: ${formatList(limitMap)}.`);
+  return lines.join(' ');
 };
 
 const stateOf = (unit: Unit): TypeState => ({
@@ -151,15 +200,47 @@ const withState = (
   updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
   if (onRemoved !== undefined) {
     const had = { ...unit, composition: before.composition };
-    const told = (): { withModel: string[]; takenOff: string[] } => {
-      if (lost.left !== undefined) return removalNames(had, lost.left, updated, lost.typeId);
+    const told = (): RemovedPicks => {
+      if (lost.left !== undefined) {
+        const names = removalNames(had, lost.left, updated, lost.typeId);
+        const leftUnit: Unit = {
+          ...had,
+          composition: lost.left.composition,
+          wargear: lost.left.wargear,
+          ...(lost.left.unitWargear === undefined ? {} : { unitWargear: lost.left.unitWargear }),
+        };
+        const modelCounts = copiesGone(names.withModel, had, leftUnit);
+        const limitCounts = copiesGone(names.takenOff, leftUnit, updated);
+        return {
+          ...names,
+          counts: {
+            withModel: Object.fromEntries(
+              names.withModel.map((name, i) => [itemKeyOf(name), modelCounts[i]])
+            ),
+            takenOff: Object.fromEntries(
+              names.takenOff.map((name, i) => [itemKeyOf(name), limitCounts[i]])
+            ),
+          },
+        };
+      }
       const final = { ...after, wargear: picks };
       const elsewhere = lostNames(unit, before, final, { typeId: lost.typeId });
       const names = onceEach(lost.takenOff(after).concat(removed));
-      return { withModel: [], takenOff: namesGone(names, had, updated, elsewhere) };
+      const takenOff = namesGone(names, had, updated, elsewhere);
+      const limitCounts = copiesGone(takenOff, had, updated);
+      return {
+        withModel: [],
+        takenOff,
+        counts: {
+          withModel: {},
+          takenOff: Object.fromEntries(
+            takenOff.map((name, i) => [itemKeyOf(name), limitCounts[i]])
+          ),
+        },
+      };
     };
-    const { takenOff, withModel } = told();
-    if (takenOff.length > 0 || withModel.length > 0) onRemoved(takenOff, withModel);
+    const { takenOff, withModel, counts } = told();
+    if (takenOff.length > 0 || withModel.length > 0) onRemoved(takenOff, withModel, counts);
   }
   return updated;
 };

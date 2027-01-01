@@ -56,7 +56,8 @@ import type {
   WargearOption,
 } from '@/types/army';
 import { getItemPrice, itemKeyOf } from './itemPrice';
-import { growsSharedOver } from './sharedLimits';
+import { evaluateSharedLimits, growsSharedOver } from './sharedLimits';
+import type { SharedLimitState } from './sharedLimits';
 import { countValue, effectiveGroupBounds, effectiveOptionLimits, ownEntry } from './wargearLimits';
 import type { LimitContext } from './wargearLimits';
 
@@ -1104,6 +1105,16 @@ export interface WargearOptionView {
   points?: number;
 }
 
+export interface WargearSharedLimitView {
+  name: string;
+  count: number;
+  max: number;
+  /** Copies used outside this choice group toward the shared cap. */
+  otherCount: number;
+  /** Names of other choice groups in the same model group sharing this cap. */
+  otherGroups: string[];
+}
+
 export interface WargearGroupView {
   id: string;
   name: string;
@@ -1118,6 +1129,8 @@ export interface WargearGroupView {
   unavailable: boolean;
   /** Parent option id in the same ModelGroup when this group is nested inside a bundle option (task 21.23). */
   parentOptionId?: string;
+  /** Shared cap spanning this choice group and at least one other group/option. */
+  sharedLimit?: WargearSharedLimitView;
 }
 
 interface ModelGroupWargearView {
@@ -1149,6 +1162,52 @@ const loadoutNames = (modelGroup: ModelGroup): string[] => {
     });
 };
 
+const sharedLimitFor = (
+  unit: WargearSheet,
+  modelGroupId: string,
+  group: WargearChoiceGroup,
+  options: WargearOption[],
+  ctx: LimitContext,
+  states: SharedLimitState[]
+): WargearSharedLimitView | undefined => {
+  if (unit.sharedLimits === undefined || unit.sharedLimits.length === 0) return undefined;
+  const optionIds = new Set(options.map((o) => o.id));
+  const modelGroup = ownEntry(unit.modelGroups, modelGroupId);
+  for (let i = 0; i < unit.sharedLimits.length; i += 1) {
+    const shared = unit.sharedLimits[i];
+    const state = states[i];
+    if (state === undefined || state.max === null) continue;
+    const refs = shared.count.flatMap((c) => (c.kind === 'option' ? c.refs : []));
+    const inThis = refs.filter((r) => r.modelGroupId === modelGroupId && optionIds.has(r.optionId));
+    if (inThis.length === 0) continue;
+    const others = refs.filter(
+      (r) => r.modelGroupId !== modelGroupId || !optionIds.has(r.optionId)
+    );
+    if (others.length === 0 && !shared.count.some((c) => c.kind !== 'option')) continue;
+    const thisCount = inThis.reduce(
+      (sum, r) => sum + countAt(ctx.wargear, r.modelGroupId, r.optionId),
+      0
+    );
+    const otherGroups = new Set<string>();
+    others.forEach((r) => {
+      if (r.modelGroupId !== modelGroupId) return;
+      const opt = modelGroup?.availableOptions.find((o) => o.id === r.optionId);
+      const otherGroup = modelGroup?.wargearGroups?.find((g) => g.id === opt?.groupId);
+      if (otherGroup !== undefined && otherGroup.id !== group.id) {
+        otherGroups.add(otherGroup.name);
+      }
+    });
+    return {
+      name: shared.name,
+      count: state.count,
+      max: state.max,
+      otherCount: Math.max(0, state.count - thisCount),
+      otherGroups: Array.from(otherGroups),
+    };
+  }
+  return undefined;
+};
+
 /**
  * The wargear section as data: per ModelGroup that has models and has something to choose (a
  * ModelGroup with no choice groups and no options shows nothing). A choice group that can never
@@ -1164,6 +1223,7 @@ export const getWargearView = (
   const picks = normalizeWargearCounts(rawPicks);
   const effective = effectiveWargear(unit, composition, picks);
   const ctx = ctxOf(composition, effective);
+  const sharedStates = evaluateSharedLimits(unit, ctx);
   const views: ModelGroupWargearView[] = [];
   groupEntries(unit).forEach(([modelGroupId, modelGroup]) => {
     const models = modelsOf(composition, modelGroupId);
@@ -1207,6 +1267,7 @@ export const getWargearView = (
           };
         });
       if (views.length === 0) return;
+      const sharedLimit = sharedLimitFor(unit, modelGroupId, group, options, ctx, sharedStates);
       groups.push({
         id: group.id,
         name: group.name,
@@ -1217,6 +1278,7 @@ export const getWargearView = (
         required: groupRequired(unit, modelGroupId, group, ctx),
         unavailable: limit === 0 && total === 0,
         ...(group.parentOptionId === undefined ? {} : { parentOptionId: group.parentOptionId }),
+        ...(sharedLimit === undefined ? {} : { sharedLimit }),
       });
     });
     if (groups.length === 0) return;
