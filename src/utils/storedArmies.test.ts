@@ -28,6 +28,7 @@ import { TENTH_EDITION } from '../editions/tenth';
 import { decideArmyView } from '../hooks/armyViewDecision';
 import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './unitTypeWargear';
 import { ARMY_POINTS_CEILING, getArmyTotalPoints } from './armyLimits';
+import { runSave, trackerAfterLoad } from './saveOutcome';
 import { createRealDataLoader, HAS_REAL_DATA } from './testRealData';
 import { fakeEditionLoader, fakeEleventhEdition } from './testEditions';
 
@@ -1638,5 +1639,139 @@ describe.runIf(HAS_REAL_DATA)('a saved unit moves to its section (task 21.92)', 
     const reloaded = await loadArmiesFromStorage(storage, load);
     expect(reloaded.armies[0].characters).toHaveLength(1);
     expect(reloaded.notice).toContain('Chaplain Grimaldus to Characters');
+  });
+
+  it('does not claim a plain initial-load section move was undone when storage is full', async () => {
+    const storage = storedAs([templars({ otherDatasheets: [grimaldus] })]);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(outcome.armies[0].characters).toHaveLength(1);
+    storage.failSet = (key) => key === ARMIES_V2_KEY;
+    const step = runSave(storage, outcome.armies, trackerAfterLoad(outcome.armies));
+    expect(step.kind).toBe('reverted');
+    if (step.kind !== 'reverted') return;
+    expect(step.message).not.toMatch(/was undone/i);
+    expect(step.message).toMatch(/updated list on screen/i);
+  });
+});
+
+describe('concurrent duplicate backup convergence (task 27.30)', () => {
+  it('converges on the lexicographically first backup key when two tabs write the same text', async () => {
+    const raw = '{not valid json';
+    const key1 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.001Z`;
+    const key2 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.002Z`;
+    // Simulate Tab B writing key2 right after Tab A checked for existing backups and wrote key1.
+    const backing = new Map<string, string>([[ARMIES_V2_KEY, raw]]);
+    let injectedTabB = false;
+    const storage: Storage = {
+      get length() {
+        return backing.size;
+      },
+      clear() {
+        backing.clear();
+      },
+      key(index: number) {
+        return Array.from(backing.keys())[index] ?? null;
+      },
+      getItem(key: string) {
+        return backing.get(key) ?? null;
+      },
+      setItem(key: string, value: string) {
+        backing.set(key, value);
+        if (!injectedTabB && key.startsWith(ARMIES_BACKUP_PREFIX)) {
+          injectedTabB = true;
+          backing.set(key2, value);
+        }
+      },
+      removeItem(key: string) {
+        backing.delete(key);
+      },
+    };
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2027-01-01T00:00:00.001Z'));
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(listBackups(storage).map((b) => b.key)).toEqual([key1]);
+    expect(readBackup(storage, key1)).toBe(raw);
+    expect(readBackup(storage, key2)).toBeNull();
+    expect(outcome.notice).toContain(key1);
+  });
+
+  it('keeps the backup valid even if removing a duplicate throws', async () => {
+    const raw = '{not valid json';
+    const key1 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.001Z`;
+    const key2 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.002Z`;
+    const storage = new FakeStorage();
+    storage.setItem(ARMIES_V2_KEY, raw);
+    storage.setItem(key1, raw);
+    storage.setItem(key2, raw);
+    storage.removeItem = () => {
+      throw new Error('blocked');
+    };
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(outcome.notice).toContain(key1);
+    expect(storage.getItem(key1)).toBe(raw);
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('over-max squad shrink backup and notice (task 27.30)', () => {
+  const dcWithBoltRifles = (altCount: number): Record<string, unknown> =>
+    army({
+      id: 'ba-1',
+      armyName: 'Blood Host',
+      faction: 'Space Marines',
+      subFaction: 'Blood Angels',
+      detachment: 'Liberator Assault Group',
+      otherDatasheets: [
+        stored('dc-1', {
+          datasheetId: 'death-company-marines-with-bolt-rifles',
+          roster: 'Blood Angels',
+          name: 'Death Company Marines with Bolt Rifles',
+          composition: {
+            'death-company-marine-w-bolt-rifle': 7,
+            'death-company-marine-w-eviscerator': 0,
+            'death-company-marine-w-alternate-weapons': altCount,
+          },
+        }),
+      ],
+    });
+
+  it('backs up and notifies when Death Company Marines with Bolt Rifles is clamped 7+3 -> 7+2 (10 -> 9)', async () => {
+    const storage = storedAs([dcWithBoltRifles(3)]);
+    const before = storage.getItem(ARMIES_V2_KEY);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(outcome.readOnly).toBe(false);
+    const unit = outcome.armies[0].otherDatasheets[0];
+    expect(unit.composition?.['death-company-marine-w-alternate-weapons']).toBe(2);
+    expect(unit.composition?.['death-company-marine-w-bolt-rifle']).toBe(7);
+    expect(outcome.notice).toContain('Blood Host');
+    expect(outcome.notice).toContain('Death Company Marines with Bolt Rifles');
+    expect(outcome.notice).toContain('10 to 9 models');
+    const saved = listBackups(storage);
+    expect(saved).toHaveLength(1);
+    expect(readBackup(storage, saved[0].key)).toBe(before);
+    expect(outcome.notice).toContain(saved[0].key);
+
+    // Reloading after saving the clamped squad is silent and creates no extra backup.
+    expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
+    const second = await loadArmiesFromStorage(storage, load);
+    expect(second.notice).toBeNull();
+    expect(listBackups(storage)).toHaveLength(1);
+  });
+
+  it('falls back to read-only without overwriting storage when shrink backup fails', async () => {
+    const storage = storedAs([dcWithBoltRifles(3)]);
+    const before = storage.getItem(ARMIES_V2_KEY);
+    storage.failSet = (key) => key.startsWith(ARMIES_BACKUP_PREFIX);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(true);
+    expect(outcome.readOnly).toBe(true);
+    expect(outcome.notice).toContain('Death Company Marines with Bolt Rifles');
+    expect(outcome.notice).toContain('10 to 9 models');
+    expect(outcome.notice).toContain('A backup could not be made');
+    expect(storage.getItem(ARMIES_V2_KEY)).toBe(before);
+    expect(listBackups(storage)).toEqual([]);
   });
 });

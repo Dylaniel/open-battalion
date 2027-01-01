@@ -3,7 +3,7 @@ import { describeSectionMoves, moveArmiesToRoleSections } from './armyCategories
 import { ARMIES_SCHEMA_VERSION, ARMIES_V2_KEY } from '../types/storedArmy';
 import { formatRosterName, loadRoster } from './rosterLoader';
 import type { RosterRef } from './rosterLoader';
-import { hydrateArmies, toStoredArmy } from './storedArmyHydration';
+import { describeCompositionShrinks, hydrateArmies, toStoredArmy } from './storedArmyHydration';
 import type { HydrationResult, RosterLoad } from './storedArmyHydration';
 import { parseStoredEnvelope } from './storedArmyShape';
 
@@ -83,12 +83,14 @@ const describeFailedRosters = (failedRosters: readonly RosterRef[]): string | nu
     : `The ${joinNames(failedRosters.map(formatRosterName))} faction data could not be loaded, so those units show as unavailable and are not counted in points. Your choices for them are kept; reload the page to try again.`;
 
 /**
- * Keeps the stored text before a load saves over it without a Warlord it held (task 21.92). The
- * same key rules as `backUpStoredText`, with its own wording: nothing was unreadable.
+ * Keeps the stored text before a load saves over it without a Warlord it held (task 21.92) or
+ * with lowered model counts. The same key rules as `backUpStoredText`, with its own wording:
+ * nothing was unreadable.
  */
-const backUpBeforeDroppingWarlord = (
+const backUpBeforeAdjusting = (
   storage: Storage,
-  source: string
+  source: string,
+  reasonLabel: string
 ): { notice: string; saveBlocked: boolean } => {
   try {
     const key = writeBackup(storage, source);
@@ -97,7 +99,7 @@ const backUpBeforeDroppingWarlord = (
       saveBlocked: false,
     };
   } catch (error) {
-    console.error('Could not back up stored armies before removing a Warlord:', error);
+    console.error(`Could not back up stored armies before ${reasonLabel}:`, error);
     return {
       notice:
         'A backup could not be made, so your stored armies were left untouched, and nothing will be saved until you reload the page.',
@@ -145,11 +147,13 @@ export const NEWER_VERSION_NOTICE =
 const SAVE_FAILED_MESSAGE =
   'Your armies could not be saved to this browser (storage may be full or blocked).';
 
+const isBackupKey = (key: string): boolean => key.startsWith(ARMIES_BACKUP_PREFIX);
+
 /** Finds an existing backup key holding exactly this text, or null. */
 const findBackupKey = (storage: Storage, text: string): string | null => {
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
-    if (key !== null && key.startsWith(ARMIES_BACKUP_PREFIX) && storage.getItem(key) === text) {
+    if (key !== null && isBackupKey(key) && storage.getItem(key) === text) {
       return key;
     }
   }
@@ -164,11 +168,42 @@ const newBackupKey = (storage: Storage): string => {
   return key;
 };
 
+/**
+ * Keeps only the lexicographically first backup holding `source`, removing later duplicates safely.
+ * Because concurrent tabs sort identically, both converge on keeping `matching[0]` and never remove
+ * the sole copy. Errors during cleanup are swallowed so a completed backup still succeeds.
+ */
+const removeDuplicateBackups = (storage: Storage, source: string, keepFallback: string): string => {
+  try {
+    const matching: string[] = [];
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (key !== null && isBackupKey(key) && storage.getItem(key) === source) {
+        matching.push(key);
+      }
+    }
+    if (matching.length <= 1) return matching[0] ?? keepFallback;
+    matching.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const kept = matching[0];
+    for (let i = 1; i < matching.length; i++) {
+      try {
+        storage.removeItem(matching[i]);
+      } catch (error) {
+        console.error('Could not remove duplicate backup:', error);
+      }
+    }
+    return kept;
+  } catch (error) {
+    console.error('Could not scan for duplicate backups:', error);
+    return keepFallback;
+  }
+};
+
 /** Puts `source` under a backup key (an identical backup is reused) and returns it; may throw. */
 const writeBackup = (storage: Storage, source: string): string => {
   const key = findBackupKey(storage, source) ?? newBackupKey(storage);
   if (storage.getItem(key) !== source) storage.setItem(key, source);
-  return key;
+  return removeDuplicateBackups(storage, source, key);
 };
 
 /**
@@ -240,7 +275,11 @@ const loadStoredV2 = async (
       const shown = moveArmiesToRoleSections(readable.armies);
       return unbackedUpOutcome(
         { ...readable, armies: shown.armies },
-        joinNotices([backup.notice, describeSectionMoves(shown.moves)]) ?? backup.notice
+        joinNotices([
+          backup.notice,
+          describeSectionMoves(shown.moves),
+          describeCompositionShrinks(readable.shrunk),
+        ]) ?? backup.notice
       );
     }
     backupNotice = backup.notice;
@@ -249,13 +288,19 @@ const loadStoredV2 = async (
   // Units whose datasheet changed section since they were saved (task 21.92).
   const { armies, moves } = moveArmiesToRoleSections(hydrated.armies);
   const moveNotice: string | null = describeSectionMoves(moves);
-  // A dropped Warlord is a lost choice: back up first. A lossy load already did, of this text.
-  if (backupNotice === null && moves.some((move) => move.lostWarlord)) {
-    const backup = backUpBeforeDroppingWarlord(storage, text);
+  const shrinkNotice: string | null = describeCompositionShrinks(hydrated.shrunk);
+  const lostWarlord = moves.some((move) => move.lostWarlord);
+  // A dropped Warlord or clamped-down squad is a lost choice: back up first.
+  if (backupNotice === null && (lostWarlord || hydrated.shrunk.length > 0)) {
+    const backup = backUpBeforeAdjusting(
+      storage,
+      text,
+      lostWarlord ? 'removing a Warlord' : 'lowering model counts'
+    );
     if (backup.saveBlocked) {
       return readOnlyOutcome(
         armies,
-        joinNotices([moveNotice, backup.notice]) ?? backup.notice,
+        joinNotices([moveNotice, shrinkNotice, backup.notice]) ?? backup.notice,
         hydrated.failedRosters
       );
     }
@@ -264,7 +309,12 @@ const loadStoredV2 = async (
   return {
     ...emptyOutcome(),
     armies,
-    notice: joinNotices([moveNotice, backupNotice, describeFailedRosters(hydrated.failedRosters)]),
+    notice: joinNotices([
+      moveNotice,
+      shrinkNotice,
+      backupNotice,
+      describeFailedRosters(hydrated.failedRosters),
+    ]),
   };
 };
 
@@ -332,8 +382,6 @@ export interface BackupInfo {
 
 const BACKUP_KEY_TIME =
   /^armies-unreadable-backup-(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z)(?:-\d+)?$/;
-
-const isBackupKey = (key: string): boolean => key.startsWith(ARMIES_BACKUP_PREFIX);
 
 /** The time in a backup key (see `newBackupKey`), or null when the key has none or it is not a real date. */
 const backupTime = (key: string): string | null => {
