@@ -73,6 +73,7 @@ import {
   grownSharedBreach,
   introducesUnpicked,
   introducesViolation,
+  isDerivedShortfall,
   isMissing,
   isRaisedBaseShortfall,
   modelsOf,
@@ -278,7 +279,20 @@ const passes = (
 ): boolean => {
   const found = collectFindings(judge.unit, s.composition, s.wargear, effective, s.unitWargear);
   const after =
-    move === undefined ? found : found.filter((f) => !followsMove(judge.unit, move, s, f));
+    move === undefined
+      ? found
+      : found.filter(
+          (f) =>
+            !followsMove(judge.unit, move, s, f) &&
+            !isDerivedShortfall(
+              judge.unit,
+              s.composition,
+              f,
+              f.kind === 'modelsUnder'
+                ? getModelTypes(judge.unit).find((t) => t.members.some((m) => m.id === f.groupId))
+                : undefined
+            )
+        );
   if (introducesViolation(judge.before, after)) return false;
   return allowUnpicked || !introducesUnpicked(judge.before, after);
 };
@@ -288,7 +302,7 @@ const passes = (
 // ---------------------------------------------------------------------------
 
 const stepMove = (unit: Unit, s: TypeState, from: ModelGroup, to: ModelGroup): TypeState | null => {
-  const next = moveModel(asUnit(unit, s), s.composition, from.id, to.id);
+  const next = moveModel(asUnit(unit, s), s.composition, from.id, to.id, true);
   return next === s.composition ? null : { composition: next, wargear: s.wargear };
 };
 

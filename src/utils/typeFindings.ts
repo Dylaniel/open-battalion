@@ -14,6 +14,8 @@
 
 import type { ModelGroup, Unit, WargearOption } from '@/types/army';
 import { getBaseMember, getModelTypes, isRequiredSplitModel } from './modelTypes';
+import type { ModelType } from './modelTypes';
+import { getUsableTiers } from './pointTiers';
 import { findSharedBreaches } from './sharedLimits';
 import type { SharedBreach } from './sharedLimits';
 import { getUnitModelCeiling, hasSizeRaisedMin } from './unitUtils';
@@ -283,6 +285,31 @@ export const isRaisedBaseShortfall = (unit: Unit, f: Finding): boolean => {
   const type = getModelTypes(unit).find((t) => t.members.some((m) => m.id === group.id));
   return type !== undefined && getBaseMember(unit, type).id === group.id;
 };
+
+/** Whether `total` lies between two priced sizes and is none of them. */
+const isBetweenSizes = (unit: Unit, total: number): boolean => {
+  const sizes = getUsableTiers(unit).map((tier) =>
+    Object.values(tier.composition).reduce((sum, n) => sum + n, 0)
+  );
+  return !sizes.includes(total) && sizes.some((n) => n < total) && sizes.some((n) => n > total);
+};
+
+/**
+ * A minimum the datasheet does not print (task 21.93): a base member short only of a size-raised
+ * minimum (`isRaisedBaseShortfall`), in a type where other loadouts share its models, at a size
+ * between two printed ones. At a printed size, and for a member alone in its type, the warning
+ * and refusal stand.
+ */
+export const isDerivedShortfall = (
+  unit: Unit,
+  composition: Record<string, number>,
+  f: Finding,
+  type: ModelType | undefined
+): boolean =>
+  type !== undefined &&
+  type.members.length > 1 &&
+  isRaisedBaseShortfall(unit, f) &&
+  isBetweenSizes(unit, totalModelsOf(unit, composition));
 
 /** Whether `after` has a required choice unpicked that is new or larger than in `before`. */
 export const introducesUnpicked = (before: Finding[], after: Finding[]): boolean =>

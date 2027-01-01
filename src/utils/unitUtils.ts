@@ -391,7 +391,8 @@ export const moveModel = (
   unit: Unit,
   composition: Record<string, number>,
   fromGroupId: string,
-  toGroupId: string
+  toGroupId: string,
+  allowRaisedBaseMin = false
 ): Record<string, number> => {
   const groups = unit.modelGroups;
   if (!groups || fromGroupId === toGroupId) return composition;
@@ -418,7 +419,9 @@ export const moveModel = (
   if (toCount + 1 > getPotentialBounds(to).max) return composition;
   const fromBefore = getModelGroupBounds(unit, from, composition);
   const fromAfter = getModelGroupBounds(unit, from, after);
-  if (fromCount - 1 < Math.min(fromBefore.min, fromAfter.min)) return composition;
+  const skipFromMin =
+    allowRaisedBaseMin && hasSizeRaisedMin(from) && fromCount - 1 >= from.minQuantity;
+  if (!skipFromMin && fromCount - 1 < Math.min(fromBefore.min, fromAfter.min)) return composition;
   const toBefore = getModelGroupBounds(unit, to, composition);
   const toAfter = getModelGroupBounds(unit, to, after);
   if (toCount + 1 > Math.max(toBefore.max, toAfter.max)) return composition;

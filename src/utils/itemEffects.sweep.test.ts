@@ -1082,30 +1082,55 @@ describe.skipIf(!HAS_REAL_DATA)('the pinned squads', () => {
     expect(printed(squad, sergeant).wounds).toBeLessThan(wounds as number);
   });
 
-  it('Custodian Guard with and without a vexilla', () => {
+  it('Custodian Guard with and without a vexilla (shielded W4/OC3 and shieldless W3/OC3)', () => {
     const spear = 'custodian-guard-guardian-spear';
     const shield = 'custodian-guard-sentinel-blade-praesidium-shield';
-    const vexilla = 'custodian-guard-vexilla-praesidium-shield-misericordia';
+    const shieldedVexilla = 'custodian-guard-vexilla-praesidium-shield-misericordia';
+    const shieldlessVexilla = 'custodian-guard-vexilla-misericordia';
     const made = createArmyUnit(realUnit('adeptus-custodes', 'custodian-guard'));
-    const squad = (flags: number): Unit => ({
-      ...made,
-      composition: { [spear]: 2, [shield]: 2, [vexilla]: flags },
+
+    expect(Object.keys(made.modelGroups ?? {})).toContain(shieldedVexilla);
+    expect(Object.keys(made.modelGroups ?? {})).toContain(shieldlessVexilla);
+    expect(printed(made, shieldedVexilla).wounds).toBe(4);
+    expect(printed(made, shieldedVexilla).objectiveControl).toBe(3);
+    expect(printed(made, shieldlessVexilla).wounds).toBe(3);
+    expect(printed(made, shieldlessVexilla).objectiveControl).toBe(3);
+    expect(made.sharedLimits).toContainEqual({
+      id: 'vexilla',
+      name: 'Custodian Guard (Vexilla, Praesidium Shield & Misericordia) and 1 more',
+      count: [{ kind: 'models', modelGroupIds: [shieldedVexilla, shieldlessVexilla] }],
+      max: 1,
     });
-    const banner = entryOf(made, vexilla, 'Vexilla').add?.objectiveControl as number;
+
+    const banner = entryOf(made, shieldedVexilla, 'Vexilla').add?.objectiveControl as number;
     const plate = entryOf(made, shield, 'Praesidium Shield').add?.wounds as number;
 
-    for (const flags of [0, 1]) {
-      const unit = squad(flags);
+    for (const [withShield, withoutShield] of [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+    ] as const) {
+      const hasVexilla = withShield + withoutShield;
+      const unit: Unit = {
+        ...made,
+        composition: {
+          [spear]: 2,
+          [shield]: 2,
+          [shieldedVexilla]: withShield,
+          [shieldlessVexilla]: withoutShield,
+        },
+      };
       for (const id of [spear, shield]) {
         expect(drawnStats(unit, id).objectiveControl).toBe(
-          (printed(unit, id).objectiveControl as number) + flags * banner
+          (printed(unit, id).objectiveControl as number) + hasVexilla * banner
         );
       }
       expect(drawnStats(unit, shield).wounds).toBe(
         (printed(unit, shield).wounds as number) + plate
       );
       expect(drawnStats(unit, spear).wounds).toBe(printed(unit, spear).wounds);
-      expect(drawnStats(unit, vexilla)).toEqual(printed(unit, vexilla));
+      expect(drawnStats(unit, shieldedVexilla)).toEqual(printed(unit, shieldedVexilla));
+      expect(drawnStats(unit, shieldlessVexilla)).toEqual(printed(unit, shieldlessVexilla));
     }
   });
 

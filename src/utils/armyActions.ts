@@ -50,8 +50,11 @@ export const addUnit = (prev: Army, category: string, unit: Unit): ArmyAction =>
   return refuse(prev, error);
 };
 
-/** Adds `copy` (`copyArmyUnit`, which is never the Warlord). */
+/** Adds `copy` (`copyArmyUnit`, which is never the Warlord). Refuses `inPlayOnly` units. */
 export const duplicateUnit = (prev: Army, category: string, copy: Unit): ArmyAction => {
+  if (copy.inPlayOnly === true) {
+    return refuse(prev, `${copy.name} can't be duplicated because it is no longer offered.`);
+  }
   const army = appendUnitToCategory(prev, category, copy);
   const error = getArmyChangeError(prev, army);
   return error === null ? { army, error, notice: null } : refuse(prev, error);

@@ -150,6 +150,45 @@ const clawsVeteran: XmlNode = {
   ]),
 };
 
+/**
+ * The Custodian Guard vexilla bearer without a praesidium shield (W3, OC3): print allows the
+ * vexilla with Misericordia alone or with the shield (+1 W). BSData has only the shielded entry.
+ */
+const shieldlessVexilla: XmlNode = {
+  '@_id': 'fix-custodian-guard-vexilla-misericordia',
+  '@_type': 'model',
+  '@_name': 'Custodian Guard (Vexilla & Misericordia)',
+  ...list('constraints', 'constraint', [bound('fix-custodian-guard-vexilla-misericordia-max', 'max', 1)]),
+  ...list('profiles', 'profile', [
+    {
+      '@_id': 'fix-custodian-guard-vexilla-misericordia-profile',
+      '@_name': 'Custodian Guard (Vexilla)',
+      '@_hidden': 'false',
+      '@_typeId': 'c547-1836-d8a-ff4f',
+      '@_typeName': 'Unit',
+      ...list('characteristics', 'characteristic', [
+        { '#text': '6"', '@_name': 'M', '@_typeId': 'e703-ecb6-5ce7-aec1' },
+        { '#text': '6', '@_name': 'T', '@_typeId': 'd29d-cf75-fc2d-34a4' },
+        { '#text': '2+', '@_name': 'SV', '@_typeId': '450-a17e-9d5e-29da' },
+        { '#text': '3', '@_name': 'W', '@_typeId': '750a-a2ec-90d3-21fe' },
+        { '#text': '6+', '@_name': 'LD', '@_typeId': '58d2-b879-49c7-43bc' },
+        { '#text': '3', '@_name': 'OC', '@_typeId': 'bef7-942a-1a23-59f8' },
+      ]),
+    },
+  ]),
+  ...list('entryLinks', 'entryLink', [
+    link(
+      'fix-custodian-guard-vexilla-misericordia-weapon',
+      'Misericordia',
+      'd7ff-997-fc78-bac',
+      list('constraints', 'constraint', [
+        bound('fix-custodian-guard-vexilla-misericordia-weapon-min', 'min', 1),
+        bound('fix-custodian-guard-vexilla-misericordia-weapon-max', 'max', 1),
+      ])
+    ),
+  ]),
+};
+
 /** A T'au datasheet print gives fewer drones than BSData. `losesPod`: the Missile Drone's weapon goes too. */
 const fewerDrones = (
   datasheetId: string,
@@ -411,10 +450,13 @@ export const GEAR_FIXES: readonly GearFix[] = [
       "BSData's claws link on the veterans has no limits, so it read as carried gear, and it " +
       "closes both weapon groups for the pair: each veteran trades their own, so the claws are " +
       'a second loadout; the veterans also lack a close combat weapon',
-    carried: ['7fda-f23f-c551-4bfd', 'fix-command-squad-claws-veteran'].map((modelId) => ({
-      modelId,
-      items: ['Close combat weapon'],
-    })),
+    carried: [
+      ...['7fda-f23f-c551-4bfd', 'fix-command-squad-claws-veteran'].map((modelId) => ({
+        modelId,
+        items: ['Close combat weapon'],
+      })),
+      { modelId: '2c78-106f-a2c9-23c9', items: ['Astartes Shield'] },
+    ],
     patches: [
       // Five models: the three named ones and two veterans, of either loadout.
       { id: '3b0b-ae33-ba2e-a2e8', op: 'bounds', min: 5, max: 5 },
@@ -1136,6 +1178,50 @@ export const GEAR_FIXES: readonly GearFix[] = [
             list('constraints', 'constraint', [bound('fix-defence-line-second-max', 'max', 1)])
           ),
         ],
+      },
+    ],
+  },
+  // Task 27.10: fixed shields/fields carried on the model group instead of ITEM_HOLDERS.
+  {
+    datasheetId: '24d5-9987-4d2-b42b',
+    unit: 'Imperial Navy Breachers',
+    why: 'the armsman w/ heavy shotgun always carries the Endurant shield, which BSData omits as gear',
+    carried: [{ modelId: 'ee2d-f163-bc31-a90f', items: ['Endurant shield'] }],
+  },
+  {
+    datasheetId: 'b793-b77e-9e49-d397',
+    unit: 'Wardens of Ultramar',
+    why: 'Gaius Silva carries a Refractor Field and Veteran Sergeant Metaurus carries a Storm Shield',
+    carried: [
+      { modelId: 'd8dd-5401-5ac7-5922', items: ['Refractor Field'] },
+      { modelId: '4b4d-ba83-4eba-ba61', items: ['Storm Shield'] },
+    ],
+  },
+  {
+    datasheetId: '5452-c4a7-59fb-f05c',
+    unit: 'Storm Guardians',
+    why: "the Serpent's Scale Platform always carries the Serpent Shield, which BSData omits as gear",
+    carried: [{ modelId: 'efed-ef67-bd12-2330', items: ['Serpent Shield'] }],
+  },
+  {
+    datasheetId: '91b3-2e1c-e642-d213',
+    unit: 'Custodian Guard',
+    why: 'print allows a vexilla bearer with Misericordia and no Praesidium Shield (W3, OC3); at most one vexilla per unit',
+    patches: [{ id: 'a293-9470-77c1-c8da', op: 'append', entries: [shieldlessVexilla] }],
+    sharedLimits: [
+      {
+        id: 'vexilla',
+        name: 'Custodian Guard (Vexilla, Praesidium Shield & Misericordia) and 1 more',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: [
+              'custodian-guard-vexilla-praesidium-shield-misericordia',
+              'custodian-guard-vexilla-misericordia',
+            ],
+          },
+        ],
+        max: 1,
       },
     ],
   },

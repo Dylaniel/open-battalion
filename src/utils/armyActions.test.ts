@@ -328,3 +328,31 @@ describe('an edition without Warlord rules', () => {
     expect(deleteUnit(added.army, 'w').notice).toBeNull();
   });
 });
+
+describe('inPlayOnly duplicate blocking (task 27.10)', () => {
+  it('refuses to duplicate an inPlayOnly unit and returns the same army object', () => {
+    const retired = {
+      ...anyUnit('Retired Unit'),
+      id: 'retired-1',
+      role: 'ELITES' as const,
+      inPlayOnly: true,
+    };
+    const before = army('Space Marines', { otherDatasheets: [retired] });
+    const result = duplicateUnit(before, 'Other Datasheets', copyArmyUnit(retired));
+    expect(result.army).toBe(before);
+    expect(result.error).toBe("Retired Unit can't be duplicated because it is no longer offered.");
+    expect(result.notice).toBeNull();
+  });
+
+  it('still duplicates ordinary units normally', () => {
+    const normal = {
+      ...anyUnit('Ordinary Squad'),
+      id: 'ord-1',
+      role: 'ELITES' as const,
+    };
+    const before = army('Space Marines', { otherDatasheets: [normal] });
+    const result = duplicateUnit(before, 'Other Datasheets', copyArmyUnit(normal));
+    expect(result.error).toBeNull();
+    expect(result.army.otherDatasheets).toHaveLength(2);
+  });
+});

@@ -2529,6 +2529,41 @@
             "inStatline": true
           }
         ]
+      },
+      "custodian-guard-vexilla-misericordia": {
+        "id": "custodian-guard-vexilla-misericordia",
+        "name": "Custodian Guard (Vexilla & Misericordia)",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 3,
+          "leadership": "6+",
+          "objectiveControl": 3,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 0,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "misericordia"
+        ],
+        "wargearNames": {
+          "misericordia": "Misericordia"
+        },
+        "typeId": "custodian-guard-vexilla-misericordia",
+        "typeName": "Custodian Guard (Vexilla & Misericordia)",
+        "itemEffects": [
+          {
+            "name": "Vexilla",
+            "add": {
+              "objectiveControl": 1
+            },
+            "wholeUnit": true,
+            "inStatline": true
+          }
+        ]
       }
     },
     "pointTiers": [
@@ -2536,7 +2571,8 @@
         "composition": {
           "custodian-guard-guardian-spear": 4,
           "custodian-guard-sentinel-blade-praesidium-shield": 0,
-          "custodian-guard-vexilla-praesidium-shield-misericordia": 0
+          "custodian-guard-vexilla-praesidium-shield-misericordia": 0,
+          "custodian-guard-vexilla-misericordia": 0
         },
         "points": 160
       },
@@ -2544,9 +2580,26 @@
         "composition": {
           "custodian-guard-guardian-spear": 5,
           "custodian-guard-sentinel-blade-praesidium-shield": 0,
-          "custodian-guard-vexilla-praesidium-shield-misericordia": 0
+          "custodian-guard-vexilla-praesidium-shield-misericordia": 0,
+          "custodian-guard-vexilla-misericordia": 0
         },
         "points": 200
+      }
+    ],
+    "sharedLimits": [
+      {
+        "id": "vexilla",
+        "name": "Custodian Guard (Vexilla, Praesidium Shield & Misericordia) and 1 more",
+        "count": [
+          {
+            "kind": "models",
+            "modelGroupIds": [
+              "custodian-guard-vexilla-praesidium-shield-misericordia",
+              "custodian-guard-vexilla-misericordia"
+            ]
+          }
+        ],
+        "max": 1
       }
     ]
   },

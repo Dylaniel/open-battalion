@@ -7,7 +7,12 @@ import { getArmyUnits } from './armyDefinitions';
 import { getExclusionBreaches, getWarlordBreach } from './armyRules';
 import { itemKeyOf } from './itemPrice';
 import { countUnitItems } from './typeItems';
-import { countUnitCopies, joinNames } from './unitCopyLimits';
+import {
+  countUnitCopies,
+  getUnitCopyKey,
+  getWarlordBattlelineKeys,
+  joinNames,
+} from './unitCopyLimits';
 import { getWarlordStatus, normalizeModelGroupComposition, WarlordStatus } from './unitUtils';
 import { effectiveWargear } from './wargearSelection';
 
@@ -155,7 +160,25 @@ export const getArmyCompositionWarnings = (
     }
   }
 
-  if (!Array.isArray(army.battleline) || army.battleline.length === 0) {
+  const allUnits = getArmyUnits(army);
+  const hasBattleline = (): boolean => {
+    if (Array.isArray(army.battleline) && army.battleline.length > 0) return true;
+    const grantedKeys = getWarlordBattlelineKeys(army, TENTH_COPY_LIMITS);
+    for (const name of TENTH_COPY_LIMITS.selfBattleline ?? []) {
+      grantedKeys.add(getUnitCopyKey(name, TENTH_COPY_LIMITS));
+    }
+    if (grantedKeys.size === 0) return false;
+    return allUnits.some(
+      (unit) =>
+        unit !== null &&
+        typeof unit === 'object' &&
+        typeof unit.name === 'string' &&
+        unit.name.trim() !== '' &&
+        grantedKeys.has(getUnitCopyKey(unit.name, TENTH_COPY_LIMITS))
+    );
+  };
+
+  if (!hasBattleline()) {
     warnings.push({
       kind: 'no-battleline',
       message: 'No Battleline units in this army.',
@@ -185,7 +208,6 @@ export const getArmyCompositionWarnings = (
     });
   }
 
-  const allUnits = getArmyUnits(army);
   const itemLimits = collectArmyItemLimits(allUnits);
   if (itemLimits.size > 0) {
     const itemCounts = countArmyItems(allUnits);

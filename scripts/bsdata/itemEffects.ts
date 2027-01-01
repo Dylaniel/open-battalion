@@ -51,21 +51,8 @@ export interface ItemDiagnostics {
  * unit, item or group is gone stops the run.
  */
 export const ITEM_HOLDERS: readonly ItemHolder[] = [
-  // Imperial Navy Breachers
-  {
-    datasheetId: '24d5-9987-4d2-b42b',
-    item: 'Endurant shield',
-    group: 'navis-armsman-w-heavy-shotgun',
-  },
-  // Wardens of Ultramar
-  { datasheetId: 'b793-b77e-9e49-d397', item: 'Storm Shield', group: 'veteran-sergeant-metaurus' },
-  { datasheetId: 'b793-b77e-9e49-d397', item: 'Refractor Field', group: 'gaius-silva' },
-  // Storm Guardians
-  { datasheetId: '5452-c4a7-59fb-f05c', item: 'Serpent Shield', group: 'serpents-scale-platform' },
   // Azrael
   { datasheetId: '81bd-ce4e-229f-a88', item: 'The Lion Helm', group: 'azrael' },
-  // Command Squad [Legends]: the veterans' options name the item, so no name finds the champion
-  { datasheetId: '78ae-14b4-56d0-cc9d', item: 'Astartes Shield', group: 'company-champion' },
   // Hell's Last [Legends]
   { datasheetId: '2408-cf76-fe11-c6da', item: 'Regimental Banner', group: 'lesks-hero-4' },
   // Deathwing Command Squad [Legends]
@@ -81,7 +68,7 @@ export const ITEM_HOLDERS: readonly ItemHolder[] = [
   { datasheetId: '4042-67ce-8d45-ed33', item: 'Jump Pack', group: 'edryc-setorax' },
 ];
 
-/** Custodian Guard's vexilla bearer: its statline has its shield's and its banner's numbers. */
+/** Custodian Guard's vexilla bearers: their statlines already count the shield (where held) and banner. */
 export const IN_STATLINE: readonly CountedRow[] = [
   {
     datasheetId: '91b3-2e1c-e642-d213',
@@ -93,6 +80,12 @@ export const IN_STATLINE: readonly CountedRow[] = [
     datasheetId: '91b3-2e1c-e642-d213',
     item: 'Vexilla',
     group: 'custodian-guard-vexilla-praesidium-shield-misericordia',
+    reference: 'custodian-guard-guardian-spear',
+  },
+  {
+    datasheetId: '91b3-2e1c-e642-d213',
+    item: 'Vexilla',
+    group: 'custodian-guard-vexilla-misericordia',
     reference: 'custodian-guard-guardian-spear',
   },
 ];

@@ -20,6 +20,8 @@ export interface CopyLimits {
     readonly warlord: string;
     readonly datasheets: readonly string[];
   }[];
+  /** Datasheets that count as Battleline for the warning even outside the Battleline section. */
+  readonly selfBattleline?: readonly string[];
 }
 
 /** Which units must be the Warlord, can't be, or keep others out. Names are datasheet names. */
@@ -39,18 +41,35 @@ export interface ArmyRules {
   }[];
 }
 
+/** One ascending bracket mapping an army's points limit to an allied points cap. */
+export interface AllyPointsCap {
+  readonly armyPointsUpTo: number;
+  readonly points: number;
+}
+
+/** A faction-specific combined points cap on named allied datasheets. */
+export interface FactionAllyCap {
+  /** Army faction (`Army.faction`), matched with `normalizeName`. */
+  readonly faction: string;
+  /** Display label used in warning and refusal messages. */
+  readonly label: string;
+  /** Datasheet names counted toward this cap (matched with `normalizeName`, `[Crucible]` kept). */
+  readonly units: readonly string[];
+  /** Ascending brackets: the first row holding the army's points limit wins. */
+  readonly pointsCaps: readonly AllyPointsCap[];
+}
+
 /** What an army may take of other forces (`Unit.allyGroup`), judged by `utils/allyLimits.ts`. */
 export interface AllyRules {
   /**
    * The most points of Unaligned Forces by the army's points limit: the first row that holds it,
    * rows in ascending order.
    */
-  readonly unalignedPointsCaps: readonly {
-    readonly armyPointsUpTo: number;
-    readonly points: number;
-  }[];
+  readonly unalignedPointsCaps: readonly AllyPointsCap[];
   /** The most Titans. No Titan may be beside an Unaligned unit either. */
   readonly titans: number;
+  /** Optional faction-specific combined points caps on named allied datasheets. */
+  readonly factionAllyCaps?: readonly FactionAllyCap[];
 }
 
 /**

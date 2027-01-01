@@ -547,10 +547,16 @@ describe("the Command Squad's claws veteran", () => {
     ]),
     ...many('entryLinks', 'entryLink', [linkTo('7285-2871-2264-e8f1', 'Twin lightning claws', '8bd8-a0de-a0b9-a72e')]),
   };
+  const champion: XmlNode = {
+    '@_id': '2c78-106f-a2c9-23c9',
+    '@_name': 'Company Champion',
+    '@_type': 'model',
+    ...many('constraints', 'constraint', [limit('min', 1), limit('max', 1)]),
+  };
   const sheet: XmlNode = {
     '@_id': fix.datasheetId,
     ...many('selectionEntryGroups', 'selectionEntryGroup', [
-      { '@_id': '3b0b-ae33-ba2e-a2e8', ...many('selectionEntries', 'selectionEntry', [veteran]) },
+      { '@_id': '3b0b-ae33-ba2e-a2e8', ...many('selectionEntries', 'selectionEntry', [veteran, champion]) },
     ]),
   };
   const index = indexOf(shared.concat({ '@_id': '829e-39a5-30b7-e772', '@_name': 'Command Squad' }));
@@ -559,7 +565,7 @@ describe("the Command Squad's claws veteran", () => {
     const used = new Set<string>();
     const [wrapper] = listOf(applyGearPatches(index, sheet, fix, used).sheet, 'selectionEntryGroups', 'selectionEntryGroup');
     expect(constraintsOn(wrapper)).toEqual([['min', '5'], ['max', '5']]);
-    const [ordinary, clawed] = listOf(wrapper, 'selectionEntries', 'selectionEntry');
+    const [ordinary, champ, clawed] = listOf(wrapper, 'selectionEntries', 'selectionEntry');
     expect(constraintsOn(ordinary)).toEqual([['min', '0'], ['max', '2']]);
     expect(constraintsOn(clawed)).toEqual([['max', '2']]);
 
@@ -567,6 +573,7 @@ describe("the Command Squad's claws veteran", () => {
     const build = (node: XmlNode) =>
       buildWargear(index, node, diagnostics, 'Test unit', fix.datasheetId, [], [], [], undefined, [], [], [], [fix]);
     expect(build(clawed)).toMatchObject({ equipped: ['twin-lightning-claws', 'close-combat-weapon'], options: [], groups: [] });
+    expect(build(champ)).toMatchObject({ equipped: ['astartes-shield'], options: [], groups: [] });
     const plain = build(ordinary);
     expect(plain.equipped).toEqual(['test-pistol', 'test-rifle', 'close-combat-weapon']);
     expect(plain.options.map((o) => o.name)).toEqual(['Test pistol', 'Test flamer', 'Test rifle', 'Test fist']);
@@ -592,5 +599,43 @@ describe("the Death Korps Grenadiers' number (task 21.97)", () => {
       { field: 'min', op: 'set', value: 7, when },
       { field: 'max', op: 'set', value: 7, when },
     ]);
+  });
+});
+
+describe('Custodian Guard shieldless vexilla and fixed shields/fields (task 27.10)', () => {
+  it('adds the shieldless vexilla with W3/OC3 and caps both vexilla groups at 1', () => {
+    const fix = GEAR_FIXES.find((f) => f.datasheetId === '91b3-2e1c-e642-d213')!;
+    expect(fix.patches).toHaveLength(1);
+    expect(fix.patches?.[0]).toMatchObject({ id: 'a293-9470-77c1-c8da', op: 'append' });
+    expect(fix.sharedLimits).toEqual([
+      {
+        id: 'vexilla',
+        name: 'Custodian Guard (Vexilla, Praesidium Shield & Misericordia) and 1 more',
+        count: [
+          {
+            kind: 'models',
+            modelGroupIds: [
+              'custodian-guard-vexilla-praesidium-shield-misericordia',
+              'custodian-guard-vexilla-misericordia',
+            ],
+          },
+        ],
+        max: 1,
+      },
+    ]);
+  });
+
+  it('carries all five fixed shields/fields via gearFixes', () => {
+    const expected: [string, string, string][] = [
+      ['24d5-9987-4d2-b42b', 'ee2d-f163-bc31-a90f', 'Endurant shield'],
+      ['b793-b77e-9e49-d397', 'd8dd-5401-5ac7-5922', 'Refractor Field'],
+      ['b793-b77e-9e49-d397', '4b4d-ba83-4eba-ba61', 'Storm Shield'],
+      ['5452-c4a7-59fb-f05c', 'efed-ef67-bd12-2330', 'Serpent Shield'],
+      ['78ae-14b4-56d0-cc9d', '2c78-106f-a2c9-23c9', 'Astartes Shield'],
+    ];
+    for (const [datasheetId, modelId, item] of expected) {
+      const fix = GEAR_FIXES.find((f) => f.datasheetId === datasheetId);
+      expect(fix?.carried).toContainEqual({ modelId, items: [item] });
+    }
   });
 });

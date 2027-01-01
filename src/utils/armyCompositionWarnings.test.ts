@@ -620,3 +620,58 @@ describe('Warlord and exclusion warnings', () => {
     ]);
   });
 });
+
+describe('Warlord-granted Battleline and selfBattleline (task 27.10)', () => {
+  it('suppresses no-battleline when Wazdakka Gutsmek is Warlord with Warbikers, not otherwise', () => {
+    const withWazdakkaWarlord = makeArmy({
+      faction: 'Orks',
+      characters: [makeUnit('w1', 'Wazdakka Gutsmek', 'HQ', { isWarlord: true })],
+      otherDatasheets: [makeUnit('b1', 'Warbikers', 'FAST_ATTACK')],
+    });
+    expect(getArmyCompositionWarnings(withWazdakkaWarlord).map((w) => w.kind)).not.toContain(
+      'no-battleline'
+    );
+
+    const withWazdakkaNonWarlord = makeArmy({
+      faction: 'Orks',
+      characters: [
+        makeUnit('wb', 'Warboss', 'HQ', { isWarlord: true }),
+        makeUnit('w1', 'Wazdakka Gutsmek', 'HQ', { isWarlord: false }),
+      ],
+      otherDatasheets: [makeUnit('b1', 'Warbikers', 'FAST_ATTACK')],
+    });
+    expect(getArmyCompositionWarnings(withWazdakkaNonWarlord).map((w) => w.kind)).toContain(
+      'no-battleline'
+    );
+  });
+
+  it('suppresses no-battleline for Belisarius Cawl even when not Warlord, keeping copy limit 1', () => {
+    const withCawl = makeArmy({
+      faction: 'Adeptus Mechanicus',
+      characters: [
+        makeUnit('t1', 'Tech-Priest Dominus', 'HQ', { isWarlord: true }),
+        makeUnit('c1', 'Belisarius Cawl', 'HQ', { isWarlord: false }),
+      ],
+    });
+    expect(getArmyCompositionWarnings(withCawl).map((w) => w.kind)).not.toContain('no-battleline');
+
+    const withTwoCawls = makeArmy({
+      faction: 'Adeptus Mechanicus',
+      characters: [
+        makeUnit('c1', 'Belisarius Cawl', 'HQ', { isWarlord: true }),
+        makeUnit('c2', 'Belisarius Cawl', 'HQ', { isWarlord: false }),
+      ],
+    });
+    expect(
+      getArmyCompositionWarnings(withTwoCawls).filter((w) => w.kind === 'datasheet-limit')
+    ).toEqual([
+      {
+        kind: 'datasheet-limit',
+        datasheetName: 'Belisarius Cawl',
+        count: 2,
+        limit: 1,
+        message: 'Belisarius Cawl: 2 copies in army (10th ed limit is 1).',
+      },
+    ]);
+  });
+});
