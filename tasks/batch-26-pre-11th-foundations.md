@@ -13,18 +13,6 @@
 
 ---
 
-## 27.30 Saved armies in rare states
-
-*(Formerly Batch 6 PL; storage; review + QA; 5 notes.)* Hardens storage-full deadlocks, multi-tab backup races, and silent over-max squad shrinks before Batch 27 bumps `StoredArmy` (`28.51`), adds 11th hydration/stubs (`28.60`), and adds 10th→11th translation (`28.70`). Done when: no state in the notes changes or blocks an army without telling the player, and no save is lost.
-
-- **Full browser storage leaves no way out inside the app** *(from 21.92's review and QA, 2026-12-28; low)*: when a load needs a backup and storage is full, the armies are read-only, and then deleting an army or a backup is blocked too, so the player can't free space there. After a plain section move with full storage the message says the change "was undone", although the screen shows it; nothing is lost, and the move repeats until a save works.
-- **Two identical backups with two tabs open** *(from 21.92's QA, 2026-12-28; seen once, low)*: two tabs that load the same text at the same moment can each store a backup of it.
-- **A squad saved with too many models of one kind loads smaller without a word** *(from 21.12's re-test, 2026-12-28; hand-made save, not verified in code)*: Death Company Marines with Bolt Rifles saved with three "alternate weapons" models (two are allowed) load with nine models instead of ten. A real save can get there only if a later data update lowers a maximum.
-- **"+" then "-" can leave a model on its variant entry** *(from 16.10 QA, 2026-12-22, trivial)*: on six squads (Death Company Marines, Paladins and others) the stored composition keeps one model on "w/ alternate weapons", now that this entry has a starting weapon. Items, price, limits and the roster line are the same; only the stored data differs. `removeClean` in `typeWargear.ts` could prefer the plain member.
-- **Junk stored `wargear` passes through some clicks** *(from 8.03 QA, minor)*: a non-object or malformed `unit.wargear` survives a header or one-model click unchanged, and `null` throws in `ownEntry`, in the old and the new wargear views alike. Not reachable from the app, since load runs `sanitizeWargear`; a guard in the wrappers would close it.
-
----
-
 ## 27.40 Buttons that say why and what to do
 
 *(Formerly Batch 2 PL; screen and wargear reasons; review + QA; 8 notes.)* Cleans up `typeReasons.ts`, touch-accessible reasons, and radio clearing so `28.60` inherits a clean wargear UI. Done when: every case in the notes shows a reason that, followed, makes the button work.
