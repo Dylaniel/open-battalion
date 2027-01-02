@@ -487,6 +487,30 @@ describe('getArmyCompositionWarnings', () => {
     expect(army).toEqual(snapshot);
   });
 
+  it('warns once for names counted together, listing them with commas', () => {
+    const grinders = ['Khorne', 'Nurgle', 'Slaanesh', 'Tzeentch'].map((mark, i) =>
+      makeUnit(`g${i}`, `${mark} Soul Grinder`, 'ELITES')
+    );
+    const pair = [makeUnit('t1', 'Captain Titus', 'HQ'), makeUnit('t2', 'Lieutenant Titus', 'HQ')];
+    const warnings = getArmyCompositionWarnings(
+      makeArmy({ characters: pair, otherDatasheets: grinders })
+    ).filter((w) => w.kind === 'datasheet-limit');
+
+    expect(warnings.map((w) => w.message)).toEqual([
+      'Captain Titus and Lieutenant Titus: 2 copies in army (10th ed limit is 1).',
+      'Khorne Soul Grinder, Nurgle Soul Grinder, Slaanesh Soul Grinder and Tzeentch Soul Grinder: 4 copies in army (10th ed limit is 3).',
+    ]);
+  });
+
+  it('warns about a second copy of a unique unit', () => {
+    const twice = ['a', 'b'].map((id) => makeUnit(id, 'Abaddon the Despoiler', 'HQ'));
+    const warnings = getArmyCompositionWarnings(makeArmy({ characters: twice }));
+
+    expect(warnings.filter((w) => w.kind === 'datasheet-limit')).toMatchObject([
+      { datasheetName: 'Abaddon the Despoiler', count: 2, limit: 1 },
+    ]);
+  });
+
   it('warns when a loaded or imported army has more than three [Crucible] units', () => {
     const crucibleChar = (id: string): Unit => ({
       ...makeWarlord(id),
@@ -554,6 +578,99 @@ describe('getArmyCompositionWarnings', () => {
         count: 2,
         limit: 1,
         message: 'Test Knife: 2 copies in army (limit is 1).',
+      },
+    ]);
+  });
+});
+
+describe('Warlord and exclusion warnings', () => {
+  const unit = (name: string, isWarlord = false): Unit =>
+    ({ id: name, name, role: 'HQ', isWarlord }) as Unit;
+  const lines = (faction: string, ...characters: Unit[]): string[] =>
+    getArmyCompositionWarnings({
+      id: 'a',
+      armyName: 'A',
+      edition: '10th',
+      faction,
+      detachment: '',
+      points: 2000,
+      characters,
+      battleline: [unit('Boyz')],
+      dedicatedTransports: [],
+      otherDatasheets: [],
+      alliedUnits: [],
+    }).map((w) => w.message);
+
+  it('replaces the no-Warlord line when a unit must be Warlord', () => {
+    expect(lines('Orks', unit('Ghazghkull Thraka'))).toEqual([
+      'Ghazghkull Thraka must be your Warlord.',
+    ]);
+  });
+
+  it('says a barred Warlord cannot be one and that another Character is needed', () => {
+    expect(lines('Tyranids', unit('Deathleaper', true))).toEqual([
+      "Deathleaper can't be your Warlord.",
+      'None of your Characters can be your Warlord. Add another Character.',
+    ]);
+  });
+
+  it('names units that cannot be together', () => {
+    expect(lines("T'au Empire", unit('Commander Farsight', true), unit('Ethereal'))).toEqual([
+      "Commander Farsight and Ethereal can't be in the same army.",
+    ]);
+  });
+});
+
+describe('Warlord-granted Battleline and selfBattleline (task 27.10)', () => {
+  it('suppresses no-battleline when Wazdakka Gutsmek is Warlord with Warbikers, not otherwise', () => {
+    const withWazdakkaWarlord = makeArmy({
+      faction: 'Orks',
+      characters: [makeUnit('w1', 'Wazdakka Gutsmek', 'HQ', { isWarlord: true })],
+      otherDatasheets: [makeUnit('b1', 'Warbikers', 'FAST_ATTACK')],
+    });
+    expect(getArmyCompositionWarnings(withWazdakkaWarlord).map((w) => w.kind)).not.toContain(
+      'no-battleline'
+    );
+
+    const withWazdakkaNonWarlord = makeArmy({
+      faction: 'Orks',
+      characters: [
+        makeUnit('wb', 'Warboss', 'HQ', { isWarlord: true }),
+        makeUnit('w1', 'Wazdakka Gutsmek', 'HQ', { isWarlord: false }),
+      ],
+      otherDatasheets: [makeUnit('b1', 'Warbikers', 'FAST_ATTACK')],
+    });
+    expect(getArmyCompositionWarnings(withWazdakkaNonWarlord).map((w) => w.kind)).toContain(
+      'no-battleline'
+    );
+  });
+
+  it('suppresses no-battleline for Belisarius Cawl even when not Warlord, keeping copy limit 1', () => {
+    const withCawl = makeArmy({
+      faction: 'Adeptus Mechanicus',
+      characters: [
+        makeUnit('t1', 'Tech-Priest Dominus', 'HQ', { isWarlord: true }),
+        makeUnit('c1', 'Belisarius Cawl', 'HQ', { isWarlord: false }),
+      ],
+    });
+    expect(getArmyCompositionWarnings(withCawl).map((w) => w.kind)).not.toContain('no-battleline');
+
+    const withTwoCawls = makeArmy({
+      faction: 'Adeptus Mechanicus',
+      characters: [
+        makeUnit('c1', 'Belisarius Cawl', 'HQ', { isWarlord: true }),
+        makeUnit('c2', 'Belisarius Cawl', 'HQ', { isWarlord: false }),
+      ],
+    });
+    expect(
+      getArmyCompositionWarnings(withTwoCawls).filter((w) => w.kind === 'datasheet-limit')
+    ).toEqual([
+      {
+        kind: 'datasheet-limit',
+        datasheetName: 'Belisarius Cawl',
+        count: 2,
+        limit: 1,
+        message: 'Belisarius Cawl: 2 copies in army (10th ed limit is 1).',
       },
     ]);
   });

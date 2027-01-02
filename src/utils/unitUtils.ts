@@ -1,11 +1,14 @@
 import { Army, ModelGroup, Unit, UnitPointTier, UnitStats } from '../types/army';
-import { effectiveLimit, limitEnvOf } from './wargearLimits';
-import { countAt, effectiveWargear, modelsOf } from './wargearSelection';
+import { countValue, effectiveLimit, limitEnvOf, ownEntry } from './wargearLimits';
+import { effectiveUnitWargear } from './unitGear';
+import { countAt, effectiveWargear, modelsOf, startingWargear } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 import { isValidPoints } from './armyDefinitions';
 import { getItemPrice, itemKeyOf } from './itemPrice';
-import { getUsableTiers, isCountMap } from './pointTiers';
+import { getUsableTiers } from './pointTiers';
 import { countUnitItems } from './typeItems';
+import { getModelTypes } from './modelTypes';
+import type { ModelType } from './modelTypes';
 
 export { getUsableTiers };
 
@@ -49,17 +52,14 @@ const sumCounts = (counts: Record<string, number>): number =>
 
 /**
  * The tier with the fewest total models (ties: the cheapest). Tiers with a
- * malformed composition or no models at all are ignored, so corrupt stored
- * data can never produce a 0-model minimum.
+ * malformed composition, no models, or non-finite points are ignored by
+ * `getUsableTiers`, so corrupt stored data can never produce a 0-model minimum.
  */
 const getSmallestTier = (unit: Unit): UnitPointTier | undefined => {
-  const tiers = Array.isArray(unit.pointTiers) ? unit.pointTiers : [];
   let best: UnitPointTier | undefined;
   let bestTotal = Infinity;
-  for (const tier of tiers) {
-    if (!tier || !isCountMap(tier.composition)) continue;
+  for (const tier of getUsableTiers(unit)) {
     const total = sumCounts(tier.composition);
-    if (total <= 0) continue;
     const cheaper = total === bestTotal && best !== undefined && tier.points < best.points;
     if (total < bestTotal || cheaper) {
       best = tier;
@@ -92,13 +92,23 @@ export const getUnitMinModels = (unit: Unit): number => {
  * as are missing, so a unit that is already large enough is never touched.
  * If tier counts exceed a group's own maximum, or there is no tier, any group
  * with headroom is raised instead.
+ *
+ * A unit with a `modelSwap` (task 21.97) has its smaller make-up as its smallest tier. A
+ * composition with none of the models that make-up brings in is raised to the standard squad
+ * (the swap reversed) instead: it must not gain them by being loaded.
  */
 const raiseToUnitMinimum = (
   unit: Unit,
   groups: Record<string, ModelGroup>,
   composition: Record<string, number>
 ): void => {
-  const min = getUnitMinModels(unit);
+  const swap = unit.modelSwap;
+  const standard =
+    swap !== undefined && Object.keys(swap.in).every((id) => !(composition[id] > 0))
+      ? swap
+      : undefined;
+  const min =
+    getUnitMinModels(unit) + (standard ? sumCounts(standard.out) - sumCounts(standard.in) : 0);
   let total = sumCounts(composition);
   if (total >= min) return;
   const raise = (groupId: string, target: number): void => {
@@ -113,15 +123,20 @@ const raiseToUnitMinimum = (
   };
   const tier = getSmallestTier(unit);
   if (tier) {
-    for (const [groupId, count] of Object.entries(tier.composition)) raise(groupId, count);
+    const counts = { ...tier.composition };
+    if (standard) {
+      for (const [id, n] of Object.entries(standard.in)) counts[id] = (counts[id] ?? 0) - n;
+      for (const [id, n] of Object.entries(standard.out)) counts[id] = (counts[id] ?? 0) + n;
+    }
+    for (const [groupId, count] of Object.entries(counts)) raise(groupId, count);
   }
   for (const groupId of Object.keys(groups)) raise(groupId, Infinity);
 };
 
 /**
  * The widest range a ModelGroup's count can take in any state (task 6.9b): its own
- * `minQuantity` / `maxQuantity`, widened by its `limitModifiers` (a `set` value, a positive
- * `add`; a lowering modifier lets the minimum fall to 0). Load-time clamping uses this, so a
+ * `minQuantity` / `maxQuantity`, widened by its `limitModifiers` in the order they apply (a
+ * `set` value, and every positive `add` on top, so two "+1 max" make 2; a lowering modifier lets the minimum fall to 0). Load-time clamping uses this, so a
  * count the app itself allowed (a second special weapon at exactly 10 models) is not clamped
  * away by the base maximum. The live limits are `getModelGroupBounds`.
  */
@@ -131,14 +146,29 @@ const getPotentialBounds = (group: ModelGroup): { min: number; max: number } => 
   (group.limitModifiers ?? []).forEach((mod) => {
     if (mod.field === 'max') {
       if (mod.op === 'set') max = Math.max(max, mod.value);
-      else if (mod.value > 0 && mod.perCount === undefined)
-        max = Math.max(max, group.maxQuantity + mod.value);
+      else if (mod.value > 0 && mod.perCount === undefined) max += mod.value;
     } else if (mod.field === 'min') {
       if (mod.op === 'set' ? mod.value < group.minQuantity : mod.value < 0) min = 0;
     }
   });
   return { min: Math.max(0, min), max };
 };
+
+/**
+ * Whether a ModelGroup carries a conditional modifier that raises its minimum
+ * above `group.minQuantity` (e.g. a two-size squad's 2nd Sergeant or Hunting Wolf
+ * once total models passes the smaller branch's max). Shrinking back through
+ * intermediate sizes may dip below that raised minimum (down to `group.minQuantity`)
+ * and warn until the squad returns to the smaller branch, except where a base member
+ * that shares its type is between printed sizes (`isDerivedShortfall`, `typeFindings.ts`).
+ */
+export const hasSizeRaisedMin = (group: ModelGroup): boolean =>
+  (group.limitModifiers ?? []).some(
+    (m) =>
+      m.field === 'min' &&
+      m.when !== undefined &&
+      (m.op === 'set' ? m.value > group.minQuantity : m.value > 0)
+  );
 
 /**
  * A ModelGroup's limits in a given composition (task 6.9b): `minQuantity` / `maxQuantity` after
@@ -198,6 +228,38 @@ export const normalizeModelGroupComposition = (
 };
 
 /**
+ * The composition a new unit starts with: the fewest models, and for a unit with a `modelSwap`
+ * (task 21.97) the standard squad, not its smaller make-up (`raiseToUnitMinimum`).
+ */
+export const getStartingComposition = (unit: Unit): Record<string, number> =>
+  normalizeModelGroupComposition(unit, undefined);
+
+/**
+ * The price of a unit whose tiers are read per model type (`Unit.pointsByType`, task 21.97): each
+ * tier holds up to so many of every type, and a squad pays the cheapest tier that holds all of its
+ * types; one that no tier holds pays the tier with the most models. There is no exact-match step:
+ * which loadout group of a type a model is in never counts.
+ */
+const resolvePointsByType = (
+  unit: Unit,
+  tiers: UnitPointTier[],
+  composition: Record<string, number>
+): number => {
+  const types = getModelTypes(unit);
+  const held = (counts: Record<string, number>, type: ModelType): number =>
+    type.members.reduce((sum, m) => sum + (ownEntry(counts, m.id) ?? 0), 0);
+  const wanted = types.map((type) => held(composition, type));
+  let cheapest: number | undefined;
+  let largest = tiers[0];
+  for (const tier of tiers) {
+    if (sumCounts(tier.composition) >= sumCounts(largest.composition)) largest = tier;
+    if (cheapest !== undefined && tier.points >= cheapest) continue;
+    if (types.every((type, i) => held(tier.composition, type) >= wanted[i])) cheapest = tier.points;
+  }
+  return cheapest ?? largest.points;
+};
+
+/**
  * Resolve the total points for a unit's current model-group composition
  * against its `pointTiers` (Task 6.4 schema).
  *
@@ -212,6 +274,8 @@ export const normalizeModelGroupComposition = (
  * Squad silently priced at the 5-model tier). Only falls back to the
  * largest-total tier if the composition's total exceeds every defined
  * tier's total. Malformed tiers (no composition object) are skipped.
+ *
+ * A unit with `pointsByType` is priced by `resolvePointsByType` instead.
  */
 export const resolveModelGroupPoints = (
   unit: Unit,
@@ -221,6 +285,7 @@ export const resolveModelGroupPoints = (
   if (tiers.length === 0) {
     return unit.basePoints;
   }
+  if (unit.pointsByType === true) return resolvePointsByType(unit, tiers, composition);
 
   const exactMatch = tiers.find((tier) => compositionsMatch(tier.composition, composition));
   if (exactMatch) return exactMatch.points;
@@ -266,17 +331,6 @@ export const getUnitModelCeiling = (unit: Unit): number | undefined => {
 };
 
 /**
- * The most models of one ModelGroup that any of the unit's priced tiers has. A datasheet's own
- * priced compositions are legal whatever a limit modifier says (Sanctifiers' hand flamers: 4 in
- * the tier, 2 by the modifiers), so `getUnitWarnings` does not warn up to this count.
- */
-export const getTierGroupMax = (unit: Unit, groupId: string): number =>
-  getUsableTiers(unit).reduce((max, tier) => {
-    const count = tier.composition[groupId];
-    return typeof count === 'number' ? Math.max(max, count) : max;
-  }, 0);
-
-/**
  * The composition after one +/- click on a model group's counter. Starts from
  * the unit's normalised composition and keeps the new count inside the
  * group's effective [min, max] (`getModelGroupBounds`), the unit-wide ceiling
@@ -302,7 +356,10 @@ export const applyModelGroupDelta = (
   let next = current;
 
   if (wanted < current) {
-    next = Math.min(current, Math.max(wanted, Math.min(before.min, after.min)));
+    const minFloor = hasSizeRaisedMin(group)
+      ? Math.min(before.min, after.min, group.minQuantity)
+      : Math.min(before.min, after.min);
+    next = Math.min(current, Math.max(wanted, minFloor));
     // Never go below the unit minimum (e.g. a unit whose groups all allow 0).
     next = Math.max(next, current - Math.max(0, total - getUnitMinModels(unit)));
   } else if (wanted > current) {
@@ -334,7 +391,8 @@ export const moveModel = (
   unit: Unit,
   composition: Record<string, number>,
   fromGroupId: string,
-  toGroupId: string
+  toGroupId: string,
+  allowRaisedBaseMin = false
 ): Record<string, number> => {
   const groups = unit.modelGroups;
   if (!groups || fromGroupId === toGroupId) return composition;
@@ -355,13 +413,15 @@ export const moveModel = (
   if (fromCount < 1) return composition;
   const after = { ...composition, [fromGroupId]: fromCount - 1, [toGroupId]: toCount + 1 };
   // A count outside the range a group can ever take is clamped by `normalizeModelGroupComposition`
-  // at the next load (Sword Brethren's twin lightning claws: two stacked "+1" modifiers, but a
-  // potential maximum of 1), so such a move would not survive a save: refuse it.
+  // at the next load (it adds up stacked "+" modifiers: Sword Brethren's twin lightning claws
+  // have two, a potential maximum of 2), so such a move would not survive a save: refuse it.
   if (fromCount - 1 < getPotentialBounds(from).min) return composition;
   if (toCount + 1 > getPotentialBounds(to).max) return composition;
   const fromBefore = getModelGroupBounds(unit, from, composition);
   const fromAfter = getModelGroupBounds(unit, from, after);
-  if (fromCount - 1 < Math.min(fromBefore.min, fromAfter.min)) return composition;
+  const skipFromMin =
+    allowRaisedBaseMin && hasSizeRaisedMin(from) && fromCount - 1 >= from.minQuantity;
+  if (!skipFromMin && fromCount - 1 < Math.min(fromBefore.min, fromAfter.min)) return composition;
   const toBefore = getModelGroupBounds(unit, to, composition);
   const toAfter = getModelGroupBounds(unit, to, after);
   if (toCount + 1 > Math.max(toBefore.max, toAfter.max)) return composition;
@@ -369,34 +429,21 @@ export const moveModel = (
 };
 
 /**
- * What a ModelGroup's counter shows and allows (task 6.9b): its effective `min` / `max` in the
- * unit's composition, and whether a "-" or "+" click would change anything (the click itself is
- * `applyModelGroupDelta`, so the buttons and the click can never disagree).
- */
-export const getModelGroupCounterState = (
-  unit: Unit,
-  group: ModelGroup
-): { min: number; max: number; canDecrease: boolean; canIncrease: boolean } => {
-  const composition = normalizeModelGroupComposition(unit, unit.composition);
-  const current = composition[group.id] ?? group.minQuantity;
-  return {
-    ...getModelGroupBounds(unit, group, composition),
-    canDecrease: applyModelGroupDelta(unit, group, -1)[group.id] < current,
-    canIncrease: applyModelGroupDelta(unit, group, 1)[group.id] > current,
-  };
-};
-
-/**
  * Resolve a representative statline for display purposes (e.g. the
- * unit-picker preview stat block). Prefers the first `leader` model group,
- * then the first defined model group; a unit with no model groups shows its
- * flat `stats`.
+ * unit-picker preview stat block), taken from a model a new squad has
+ * (`getStartingComposition`): the first such `leader` group, else the
+ * first such group, else the first defined one. A unit with no model groups
+ * shows its flat `stats`.
  */
 export const getDisplayStats = (unit: Unit): UnitStats => {
   const groups = unit.modelGroups ? Object.values(unit.modelGroups) : [];
   if (groups.length > 0) {
-    const leader = groups.find((g) => g.category === 'leader');
-    return (leader || groups[0]).stats;
+    const composition = getStartingComposition(unit);
+    const fielded = Object.entries(unit.modelGroups ?? {})
+      .filter(([groupId]) => composition[groupId] > 0)
+      .map(([, group]) => group);
+    const leader = fielded.find((g) => g.category === 'leader');
+    return (leader ?? fielded[0] ?? groups[0]).stats;
   }
   return unit.stats;
 };
@@ -412,19 +459,21 @@ export const getDisplayStats = (unit: Unit): UnitStats => {
  * never be treated as "missing".
  *
  * A unit with paid items is priced as `createArmyUnit` adds it (`calculateUnitPoints` over its
- * default composition), so the copies it carries by default are in the picker's price too.
+ * default composition and starting picks), so the copies it carries from the start are in the
+ * picker's price too.
  */
 export const getUnitPickerPrice = (unit: Unit): number => {
+  if (!unit || typeof unit !== 'object') return 0;
   if (unit.wargearPoints && unit.modelGroups && Object.keys(unit.modelGroups).length > 0) {
-    return calculateUnitPoints({
-      ...unit,
-      composition: normalizeModelGroupComposition(unit, undefined),
-    });
+    const composition = getStartingComposition(unit);
+    const wargear = startingWargear(unit, composition);
+    return toFinitePoints(calculateUnitPoints({ ...unit, composition, wargear })) ?? 0;
   }
-  if (unit.pointTiers && unit.pointTiers.length > 0) {
-    return Math.min(...unit.pointTiers.map((tier) => tier.points));
+  const tiers = getUsableTiers(unit);
+  if (tiers.length > 0) {
+    return toFinitePoints(Math.min(...tiers.map((tier) => tier.points))) ?? 0;
   }
-  return unit.basePoints;
+  return toFinitePoints(unit.basePoints) ?? 0;
 };
 
 /**
@@ -520,6 +569,15 @@ export const calculateUnitWargearPoints = (unit: Unit): number => {
   countUnitItems(unit, composition, effective).forEach((count, key) => {
     total += count * (getItemPrice(unit, key) ?? 0);
   });
+  if (unit.wargearPoints && unit.unitWargearOptions) {
+    const effectiveUnit = effectiveUnitWargear(unit, unit.unitWargear);
+    for (const option of unit.unitWargearOptions) {
+      const count = countValue(ownEntry(effectiveUnit, option.id));
+      if (count <= 0) continue;
+      const price = getItemPrice(unit, itemKeyOf(option.name ?? option.description));
+      if (price !== undefined) total += count * price;
+    }
+  }
   return total;
 };
 
@@ -589,14 +647,17 @@ export const createArmyUnit = (
   selectedOptionIds: string[] = [],
   quantity: number = 1
 ): Unit => {
-  // Task 6.4 schema: seed composition at each model group's minQuantity so
-  // points resolve correctly the moment the unit is added, before the user
-  // touches any counters.
-  const initialComposition = unit.modelGroups
-    ? normalizeModelGroupComposition(unit, undefined)
-    : unit.composition;
+  // Task 6.4 schema: seed the composition so points resolve correctly the moment the unit is
+  // added, before the user touches any counters.
+  const initialComposition = unit.modelGroups ? getStartingComposition(unit) : unit.composition;
 
-  const unitWithComposition: Unit = { ...unit, composition: initialComposition };
+  // The picks a new unit starts with (`startOptionIds`) are stored like any other pick.
+  const wargear = startingWargear(unit, initialComposition ?? {});
+  const unitWithComposition: Unit = {
+    ...unit,
+    composition: initialComposition,
+    ...(wargear === undefined ? {} : { wargear }),
+  };
   const totalPoints = calculateUnitPoints(unitWithComposition, selectedOptionIds);
 
   return {
@@ -673,7 +734,7 @@ export const getWarlordStatus = (army: Army): WarlordStatus => {
     return { state: 'no-characters' };
   }
 
-  const hasWarlord = characters.some((unit) => unit.isWarlord === true);
+  const hasWarlord = characters.some((unit) => unit?.isWarlord === true);
   return hasWarlord ? { state: 'ok' } : { state: 'no-warlord-designated' };
 };
 

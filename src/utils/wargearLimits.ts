@@ -32,8 +32,16 @@ export interface LimitEnv extends LimitContext {
 }
 
 /** `record[id]` for an own property only: ids like "constructor" or "__proto__" find nothing. */
-export const ownEntry = <T>(record: Record<string, T> | undefined, id: string): T | undefined =>
-  record !== undefined && Object.prototype.hasOwnProperty.call(record, id) ? record[id] : undefined;
+export const ownEntry = <T>(
+  record: Record<string, T> | null | undefined,
+  id: string
+): T | undefined =>
+  record != null &&
+  typeof record === 'object' &&
+  !Array.isArray(record) &&
+  Object.prototype.hasOwnProperty.call(record, id)
+    ? record[id]
+    : undefined;
 
 /** A count from the state: anything not a finite number at or above 0 counts as 0. */
 export const countValue = (n: unknown): number =>
@@ -186,6 +194,39 @@ export const effectiveOptionLimits = (
     modelGroup === undefined
       ? undefined
       : modelGroup.availableOptions.find((o) => o.id === optionId);
+  if (option === undefined) return undefined;
+  const env = limitEnvOf(unit, ctx);
+  const min = effectiveLimit(0, option.limitModifiers, 'min', env);
+  return {
+    min: min === null ? 0 : min,
+    max: effectiveLimit(option.max, option.limitModifiers, 'max', env),
+    unitMax: effectiveLimit(option.unitMax, option.limitModifiers, 'unitMax', env),
+  };
+};
+
+/** A unit-level choice group's effective `min` / `max` per unit (`max: null` = no cap). */
+export const effectiveUnitGroupBounds = (
+  unit: Pick<Unit, 'modelGroups' | 'unitWargearGroups'>,
+  groupId: string,
+  ctx: LimitContext
+): { min: number; max: number | null } | undefined => {
+  const group = unit.unitWargearGroups?.find((g) => g.id === groupId);
+  if (group === undefined) return undefined;
+  const env = limitEnvOf(unit, ctx);
+  const min = effectiveLimit(group.min, group.limitModifiers, 'min', env);
+  return {
+    min: min === null ? group.min : min,
+    max: effectiveLimit(group.max, group.limitModifiers, 'max', env),
+  };
+};
+
+/** A unit-level option's effective limits (`max`, `min`, `unitMax`), evaluated across the unit. */
+export const effectiveUnitOptionLimits = (
+  unit: Pick<Unit, 'modelGroups' | 'unitWargearOptions'>,
+  optionId: string,
+  ctx: LimitContext
+): { min: number; max: number | null; unitMax: number | null } | undefined => {
+  const option = unit.unitWargearOptions?.find((o) => o.id === optionId);
   if (option === undefined) return undefined;
   const env = limitEnvOf(unit, ctx);
   const min = effectiveLimit(0, option.limitModifiers, 'min', env);

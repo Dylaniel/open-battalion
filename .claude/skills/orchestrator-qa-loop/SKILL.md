@@ -1,6 +1,6 @@
 ---
 name: orchestrator-qa-loop
-description: Orchestrator only. Use to run OpenForge QA (ORCHESTRATOR.md §6) - the Pass 1 changelog and tester brief, and on failure the fix-and-reverify loop with its four-artifact hand-off, scope-note template, two-loop ceiling and hard-halt report.
+description: Orchestrator only. Use to run OpenBattalion QA (ORCHESTRATOR.md §6) - the Pass 1 changelog and tester brief, and on failure the fix-and-reverify loop with its four-artifact hand-off, scope-note template, two-loop ceiling and hard-halt report.
 user-invocable: false
 ---
 
@@ -15,7 +15,7 @@ The rules (QA after review for High tier, at most two fix loops per user prompt,
    - Only one browser-driving tester at a time. Data-only or static QA can run in a worktree, in parallel with anything.
 2. **Changelog and test criteria.** Write a short bulleted list: exactly what UI elements, state changes or data mutations were built, plus the edge cases you most want attacked.
    - **Checkers, validators and guards:** the primary attack is constructing a real defect or dangerous command that still exits `0` or returns ALLOW (false negative), and verifying every non-zero ignored, skipped or leftover bucket is itemized by unit and cause.
-3. **Spawn** a fresh `openforge-qa`.
+3. **Spawn** a fresh `openbattalion-qa`.
    - `sonnet` for adversarial QA of High-tier work. `haiku` only for re-verifying a narrow, already-specified fix.
    - It preloads `qa-browser-harness`. For data QA, also name `.claude/skills/data-audit/SKILL.md`.
    - Template: `orchestrator-brief/templates.md` (QA tester, Pass 1).
@@ -29,7 +29,7 @@ Each loop is a fresh fixer, then a fresh tester. Budget: two loops per user prom
 
 1. **Folder.** Create `<scratchpad>/qa-<task>-loop<N>/`.
 2. **`1-failure-list.md`.** For each defect: an id (D1, D2, …), severity, file/function/line, repro steps, and observed against expected. Copy it from the tester's report, tightened. Mark findings you deliberately defer, and say where they go.
-3. **Fixer.** Spawn a fresh `openforge-implementer` with the failure list, the diff so far, the acceptance criteria and a scope note. Template: Fixer.
+3. **Fixer.** Spawn a fresh `openbattalion-implementer` with the failure list, the diff so far, the acceptance criteria and a scope note. Template: Fixer.
 4. **`2-fixes-changelog.md`.** From the fixer's report: per defect, what changed (file:line) and the commit hash. Check its claims against the diff yourself.
 5. **`3-diff.patch` and `3-diff-stat.txt`.** These hold the actual change, not the changelog's description of it:
    ```
@@ -39,7 +39,7 @@ Each loop is a fresh fixer, then a fresh tester. Budget: two loops per user prom
    For data branches, restrict the patch to code (`-- scripts src/types src/utils src/components ...`) and describe the data effect in the scope note; a regenerated-JSON patch is too large to read.
 6. **`4-scope-note.md`.** Use the template below.
 7. **Push and check CI.** Then, if `tasks/` or `.agents/` changed, merge `main` into the branch. Do this before the tester starts, never during its run.
-8. **Re-verify tester.** Spawn a **fresh** `openforge-qa` with the folder path and nothing else from earlier passes: no transcripts, no prior tester's reasoning. Template: Re-verify tester.
+8. **Re-verify tester.** Spawn a **fresh** `openbattalion-qa` with the folder path and nothing else from earlier passes: no transcripts, no prior tester's reasoning. Template: Re-verify tester.
 
 ### Scope note template
 

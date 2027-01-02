@@ -1,6 +1,11 @@
 import type { Army, ArmyEdition, Unit } from '../types/army';
 import type { StoredArmy } from '../types/storedArmy';
 import { ARMY_POINTS_CEILING, getArmyTotalPoints } from './armyLimits';
+import {
+  describeSectionMoves,
+  moveArmiesToRoleSections,
+  moveUnitsToRoleSections,
+} from './armyCategories';
 import { parseAndValidateArmiesJson, parseAndValidateArmyJson } from './armyIO';
 import { CATEGORIES } from './armyDefinitions';
 import type { UnitCategory } from './armyDefinitions';
@@ -117,7 +122,7 @@ const describeUnavailable = (stubs: readonly Unit[], edition: ArmyEdition): stri
   if (unknown.length > 0) {
     const rosters: string[] = Array.from(new Set(unknown.map((unit: Unit) => unit.roster ?? '')));
     sentences.push(
-      `${unknown.length} ${plural(unknown.length, 'unit names', 'units name')} a faction OpenForge doesn't know (${listNames(rosters)}), so ${plural(unknown.length, 'it was', 'they were')} kept as ${placeholderPhrase(unknown.length)}: ${listNames(unknown.map((unit: Unit) => unit.name))}.`
+      `${unknown.length} ${plural(unknown.length, 'unit names', 'units name')} a faction OpenBattalion doesn't know (${listNames(rosters)}), so ${plural(unknown.length, 'it was', 'they were')} kept as ${placeholderPhrase(unknown.length)}: ${listNames(unknown.map((unit: Unit) => unit.name))}.`
     );
   }
   if (missing.length > 0) {
@@ -128,6 +133,13 @@ const describeUnavailable = (stubs: readonly Unit[], edition: ArmyEdition): stri
   return sentences;
 };
 
+/** `text` as the end of a sentence: with one period, though a value from the file ends it with some. */
+const endSentence = (text: string): string => {
+  let end: number = text.length;
+  while (text[end - 1] === '.') end -= 1;
+  return `${text.slice(0, end)}.`;
+};
+
 /** The choices current data changed or dropped, as one sentence. */
 const describeChoiceLosses = (losses: readonly ChoiceLoss[]): string | null => {
   const lost: ChoiceLoss[] = losses.filter(
@@ -136,7 +148,9 @@ const describeChoiceLosses = (losses: readonly ChoiceLoss[]): string | null => {
   if (lost.length === 0) return null;
   const listed: string = lost.slice(0, MAX_LISTED_LOSSES).map(describeLoss).join('; ');
   const more: number = lost.length - MAX_LISTED_LOSSES;
-  return `${lost.length} ${plural(lost.length, 'choice', 'choices')} in the file did not carry over to the current data: ${listed}${more > 0 ? `; and ${more} more` : ''}.`;
+  return endSentence(
+    `${lost.length} ${plural(lost.length, 'choice', 'choices')} in the file did not carry over to the current data: ${listed}${more > 0 ? `; and ${more} more` : ''}`
+  );
 };
 
 /** Wraps `load` so only known roster names reach it (untrusted names become stubs). */
@@ -225,17 +239,21 @@ export const importArmy = async (
     const warnings: string[] = [];
     if (parsed.warning !== undefined) warnings.push(parsed.warning);
     warnings.push(...collectArmyWarnings(parsed.army, army, hydrated.failedRosters));
+    // After the comparison, which matches units by section and position (task 21.92).
+    const moved = moveUnitsToRoleSections(army);
+    const moveWarning: string | null = describeSectionMoves(moved.moves);
+    if (moveWarning !== null) warnings.push(moveWarning);
 
     return warnings.length > 0
-      ? { ok: true, army, warning: warnings.join(' ') }
-      : { ok: true, army };
+      ? { ok: true, army: moved.army, warning: warnings.join(' ') }
+      : { ok: true, army: moved.army };
   } catch {
     return { ok: false, error: IMPORT_FAILED_MESSAGE };
   }
 };
 
 /**
- * Imports an all-armies JSON export (`format: 'openforge-armies'`): parses all entries, hydrates
+ * Imports an all-armies JSON export (`format: 'openbattalion-armies'` or legacy `'openforge-armies'`): parses all entries, hydrates
  * them in one batch via `hydrateArmies`, enforces `ARMY_POINTS_CEILING` on every hydrated army,
  * and collects per-army warnings. Refuses the entire batch if any known roster fails to load or
  * any army exceeds the ceiling. Never throws or rejects.
@@ -278,9 +296,13 @@ export const importAllArmies = async (
       }
     }
 
+    const moved = moveArmiesToRoleSections(hydrated.armies);
+    const moveWarning: string | null = describeSectionMoves(moved.moves, 'the file');
+    if (moveWarning !== null) warnings.push(moveWarning);
+
     return warnings.length > 0
-      ? { ok: true, armies: hydrated.armies, warning: warnings.join(' ') }
-      : { ok: true, armies: hydrated.armies };
+      ? { ok: true, armies: moved.armies, warning: warnings.join(' ') }
+      : { ok: true, armies: moved.armies };
   } catch {
     return { ok: false, error: IMPORT_ALL_FAILED_MESSAGE };
   }

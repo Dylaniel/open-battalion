@@ -1,0 +1,194 @@
+[
+  {
+    "id": "aethon-shaan",
+    "name": "Aethon Shaan",
+    "faction": "Raven Guard",
+    "role": "HQ",
+    "basePoints": 110,
+    "stats": {
+      "movement": 14,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "claws-of-severax",
+        "name": "Claws of Severax",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2",
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Chapter Master of the Raven Guard",
+      "Master of Shadows",
+      "Blackwing Mantle",
+      "Invulnerable Save",
+      "Deep Strike",
+      "Oath of Moment",
+      "Stealth",
+      "Lone Operative"
+    ],
+    "modelGroups": {
+      "aethon-shaan": {
+        "id": "aethon-shaan",
+        "name": "Aethon Shaan",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "claws-of-severax"
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy Bolt Pistol",
+          "claws-of-severax": "Claws of Severax"
+        },
+        "typeId": "aethon-shaan",
+        "typeName": "Aethon Shaan"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aethon-shaan": 1
+        },
+        "points": 110
+      }
+    ]
+  },
+  {
+    "id": "kayvaan-shrike",
+    "name": "Kayvaan Shrike",
+    "faction": "Raven Guard",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blackout",
+        "name": "Blackout",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Pistol",
+          "Precision"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "the-ravens-talons",
+        "name": "The Raven's Talons",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision",
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Shadowmaster",
+      "Echo of the Ravenspire",
+      "Leader",
+      "Inspiring Commander",
+      "Invulnerable Save",
+      "Oath of Moment",
+      "Lone Operative",
+      "Deep Strike",
+      "Stealth"
+    ],
+    "modelGroups": {
+      "kayvaan-shrike": {
+        "id": "kayvaan-shrike",
+        "name": "Kayvaan Shrike",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "blackout",
+          "the-ravens-talons"
+        ],
+        "wargearNames": {
+          "blackout": "Blackout",
+          "the-ravens-talons": "The Raven's Talons"
+        },
+        "typeId": "kayvaan-shrike",
+        "typeName": "Kayvaan Shrike"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kayvaan-shrike": 1
+        },
+        "points": 100
+      }
+    ]
+  }
+]

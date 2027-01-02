@@ -31,7 +31,7 @@ const row = (extra: Partial<Correction> = {}): Correction => ({
 
 const tempDirs: string[] = [];
 const makeTempDir = (): string => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-corrections-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-corrections-'));
   tempDirs.push(dir);
   return dir;
 };
@@ -58,12 +58,27 @@ describe('parseCorrections', () => {
 
   it.each<[string, unknown, RegExp]>([
     ['not an array', { rows: [] }, /array of rows/],
+    ['an empty list', [], /must not be empty/],
     ['a row that is no object', ['x'], /row 1: not an object/],
     ['a missing field', [{ ...row(), source: undefined }], /"source" is missing/],
     ['an empty datasheet id', [{ ...row(), datasheetId: '' }], /"datasheetId" is missing or empty/],
     ['a misspelt key', [{ ...row(), datasheetID: 'd-1' }], /unknown key "datasheetID"/],
     ['an unknown characteristic', [row({ characteristic: 'Q' })], /unknown characteristic "Q"/],
     ['a value that changes nothing', [row({ value: '7' })], /same as "bsdata"/],
+    ['Range with equal spellings', [row({ characteristic: 'Range', bsdata: '12"', value: '12' })], /same as "bsdata"/],
+    ['Range N/A case-insensitively equal', [row({ characteristic: 'Range', bsdata: 'n/a', value: 'N/A' })], /same as "bsdata"/],
+    ['BS with and without plus', [row({ characteristic: 'BS', bsdata: '3+', value: '3' })], /same as "bsdata"/],
+    ['WS with and without plus', [row({ characteristic: 'WS', bsdata: '4', value: '4+' })], /same as "bsdata"/],
+    ['AP dash vs zero', [row({ characteristic: 'AP', bsdata: '-', value: '0' })], /same as "bsdata"/],
+    ['AP zero vs dash', [row({ characteristic: 'AP', bsdata: '0', value: '-' })], /same as "bsdata"/],
+    ['dice case difference in A', [row({ characteristic: 'A', bsdata: '2d6', value: '2D6' })], /same as "bsdata"/],
+    ['Keywords whitespace difference', [row({ characteristic: 'Keywords', bsdata: 'Alpha,  Beta', value: 'Alpha, Beta' })], /same as "bsdata"/],
+    ['M with and without quotes', [row({ characteristic: 'M', bsdata: '6"', value: '6' })], /same as "bsdata"/],
+    ['M dash vs zero', [row({ characteristic: 'M', bsdata: '-', value: '0' })], /same as "bsdata"/],
+    ['M aircraft plus variants', [row({ characteristic: 'M', bsdata: '20"+', value: '20+' })], /same as "bsdata"/],
+    ['SV with and without plus', [row({ characteristic: 'SV', bsdata: '3', value: '3+' })], /same as "bsdata"/],
+    ['LD with and without plus', [row({ characteristic: 'LD', bsdata: '6+', value: '6' })], /same as "bsdata"/],
+    ['constraint leading zero', [{ constraintId: 'c-1', bsdata: '07', value: '7', source: 'invented' }], /same as "bsdata"/],
     ['"ability" beside a BSData value', [row({ ability: 'X' })], /"ability" belongs to a row/],
     ['a null row without "ability"', [row({ bsdata: null, characteristic: 'Description', value: 'T.' })], /"ability" is missing/],
     ['a null row for a number', [row({ bsdata: null, ability: 'X' })], /must be "Description"/],
@@ -78,7 +93,7 @@ describe('parseCorrections', () => {
     ['D', ['1', 'D3', 'D6+2'], ['2.5', 'D6 + 1', '*']],
     ['BS', ['3+', '3', 'N/A', 'n/a'], ['7+', '3x', '-']],
     ['WS', ['2+', '6'], ['N/A', '1+']],
-    ['S', ['0', '9', '12'], ['5x', '5.0', '8+', '-1', '2D6', '*']],
+    ['S', ['0', '9', '12', '2D6', 'D6+6'], ['5x', '5.0', '8+', '-1', '2d6', '*']],
     ['AP', ['0', '-1', '-6', '-'], ['1', '-1.0', '\u22121', '\u20131', '*']],
   ])('takes only the forms %s can have', (characteristic, good, bad) => {
     const load = (value: string) => parse([row(), row({ profileId: 'p-2', characteristic, bsdata: 'x', value })]);
@@ -120,7 +135,7 @@ describe('loadCorrections', () => {
   it('names the data folder to link again when the copy is missing', () => {
     const { data, original, load } = setup();
     fs.writeFileSync(original, '[]');
-    expect(load).toThrow('is missing. Run `npm run link:data -- --source "' + data + '"`');
+    expect(load).toThrow('is missing. Run `node scripts/link-data.mjs --source "' + data + '"`');
   });
 
   it('refuses a leftover copy when the data folder has no file', () => {
@@ -178,6 +193,34 @@ describe('correctCharacteristics', () => {
     const lacking = correctCharacteristics([row({ characteristic: 'WS' })], 'p-1', 'd-1', chars, false);
     expect(lacking.problems).toEqual([expect.stringMatching(/no such characteristic/)]);
   });
+
+  it('refuses Melee as a ranged weapon Range correction', () => {
+    const rangedChars = new Map([['Range', '12"']]);
+    const bad = correctCharacteristics(
+      [row({ characteristic: 'Range', bsdata: '12"', value: 'Melee' })],
+      'p-1',
+      'd-1',
+      rangedChars,
+      false
+    );
+    expect(bad.characteristics.get('Range')).toBe('12"');
+    expect(bad.applied).toEqual([]);
+    expect(bad.problems).toEqual([expect.stringMatching(/ranged weapon cannot have range Melee/)]);
+  });
+
+  it('allows correcting a ranged weapon whose BSData Range is wrongly Melee', () => {
+    const rangedChars = new Map([['Range', 'Melee']]);
+    const fixed = correctCharacteristics(
+      [row({ characteristic: 'Range', bsdata: 'Melee', value: '12"' })],
+      'p-1',
+      'd-1',
+      rangedChars,
+      false
+    );
+    expect(fixed.characteristics.get('Range')).toBe('12"');
+    expect(fixed.applied).toHaveLength(1);
+    expect(fixed.problems).toEqual([]);
+  });
 });
 
 describe('corrections in collectWeapons', () => {
@@ -186,7 +229,17 @@ describe('corrections in collectWeapons', () => {
     '@_id': id,
     '@_name': 'Glimmer Pole',
     '@_typeName': MELEE_PROFILE,
-    characteristics: { characteristic: { '@_name': 'A', '#text': attacks } },
+    characteristics: {
+      characteristic: [
+        { '@_name': 'Range', '#text': 'Melee' },
+        { '@_name': 'A', '#text': attacks },
+        { '@_name': 'WS', '#text': '3+' },
+        { '@_name': 'S', '#text': '4' },
+        { '@_name': 'AP', '#text': '0' },
+        { '@_name': 'D', '#text': '1' },
+        { '@_name': 'Keywords', '#text': '-' },
+      ],
+    },
   });
   const sheet = (id: string, ...profiles: XmlNode[]): XmlNode => ({
     '@_id': id,
@@ -198,7 +251,16 @@ describe('corrections in collectWeapons', () => {
     '@_name': 'Glimmer Pole',
     '@_typeName': RANGED_PROFILE,
     characteristics: {
-      characteristic: Object.entries(characteristics).map(([name, text]) => ({ '@_name': name, '#text': text })),
+      characteristic: Object.entries({
+        Range: '24"',
+        A: '1',
+        BS: '3+',
+        S: '4',
+        AP: '0',
+        D: '1',
+        Keywords: '-',
+        ...characteristics,
+      }).map(([name, text]) => ({ '@_name': name, '#text': text })),
     },
   });
 
@@ -253,7 +315,17 @@ describe('corrections in collectWeapons', () => {
     const rows = [row({ characteristic: 'Range', bsdata: 'Melee', value: '6' })];
     const melee: XmlNode = {
       ...profile('p-1', '7'),
-      characteristics: { characteristic: { '@_name': 'Range', '#text': 'Melee' } },
+      characteristics: {
+        characteristic: [
+          { '@_name': 'Range', '#text': 'Melee' },
+          { '@_name': 'A', '#text': '2' },
+          { '@_name': 'WS', '#text': '3+' },
+          { '@_name': 'S', '#text': '4' },
+          { '@_name': 'AP', '#text': '0' },
+          { '@_name': 'D', '#text': '1' },
+          { '@_name': 'Keywords', '#text': '-' },
+        ],
+      },
     };
     const { run } = attacksOf(rows, [sheet('d-1', melee)]);
     expect(run.applied.size).toBe(0);
@@ -265,6 +337,15 @@ describe('corrections in collectWeapons', () => {
       unit: 'd-1',
     });
     expect(weapon.range).toBe(18);
+
+    const meleeOnGun = newCorrectionRun([row({ characteristic: 'Range', bsdata: '12"', value: 'Melee' })]);
+    const [unchanged] = collectWeapons(index, sheet('d-1', shot('p-1', { Range: '12"' })), newDiagnostics(), {
+      run: meleeOnGun,
+      unit: 'd-1',
+    });
+    expect(unchanged.range).toBe(12);
+    expect(meleeOnGun.applied.size).toBe(0);
+    expect(correctionProblems(meleeOnGun)).toEqual([expect.stringMatching(/ranged weapon cannot have range Melee/)]);
   });
 
   it('reports a row that matches no profile, or no datasheet', () => {
@@ -382,6 +463,22 @@ describe('the ability rows of one datasheet', () => {
     expect(correctionProblems(unseen)).toEqual([expect.stringMatching(/changes nothing kept/)]);
   });
 
+  it('matches an ability correction whose value still carries BSData emphasis markup', () => {
+    const markedRow = row({
+      profileId: 'a',
+      characteristic: 'Description',
+      bsdata: 'Old ^^**words**^^.',
+      value: 'New ^^**words**^^.',
+    });
+    const node = ability('A', 'Old ^^**words**^^.');
+    const run = newCorrectionRun([markedRow]);
+    const corrected = correctProfiles(run, 'd', indexOf({ a: node }));
+    reading(node);
+    corrected.settle(unitShowing([{ name: 'A', description: 'New words.' }]));
+    corrected.restore();
+    expect(correctionProblems(run)).toEqual([]);
+  });
+
   it('does not count a unit that shows the words without reading the profile', () => {
     const run = newCorrectionRun([textRow]);
     const corrected = correctProfiles(run, 'd', indexOf({ a: ability('A', 'Old words.') }));
@@ -438,6 +535,31 @@ describe('the ability rows of one datasheet', () => {
   });
 });
 
+describe('the rows of a Transport or Orders box', () => {
+  const box = (type: string, text: string) => ({
+    '@_name': 'Test Walker',
+    '@_typeName': type,
+    characteristics: { characteristic: [{ '@_name': 'Capacity', '#text': text }] },
+  });
+
+  it('corrects the text of a box profile', () => {
+    const node = box('Transport', 'Old words.');
+    const textRow = row({ profileId: 'a', characteristic: 'Description', bsdata: 'Old words.', value: 'New words.' });
+    const run = newCorrectionRun([textRow]);
+    correctProfiles(run, 'd', indexOf({ a: node }));
+    expect(node.characteristics.characteristic[0]['#text']).toBe('New words.');
+    expect(correctionProblems(run)).not.toContainEqual(expect.stringMatching(/not an ability profile/));
+  });
+
+  it('fails a null row whose entry holds the box under another name', () => {
+    const run = newCorrectionRun([
+      row({ profileId: 'e', characteristic: 'Description', bsdata: null, value: 'Added.', ability: 'Orders' }),
+    ]);
+    correctProfiles(run, 'd', indexOf({ e: { profiles: { profile: [box('Orders', 'Words.')] } } })).restore();
+    expect(correctionProblems(run)).toEqual([expect.stringMatching(/has this ability after all/)]);
+  });
+});
+
 describe('the name and keyword rows of a weapon', () => {
   const sheet = {
     '@_id': 'd-1',
@@ -449,7 +571,12 @@ describe('the name and keyword rows of a weapon', () => {
           '@_typeName': MELEE_PROFILE,
           characteristics: {
             characteristic: [
+              { '@_name': 'Range', '#text': 'Melee' },
               { '@_name': 'A', '#text': '2' },
+              { '@_name': 'WS', '#text': '3+' },
+              { '@_name': 'S', '#text': '4' },
+              { '@_name': 'AP', '#text': '0' },
+              { '@_name': 'D', '#text': '1' },
               { '@_name': 'Keywords', '#text': 'Lethal Hits' },
             ],
           },
@@ -474,5 +601,65 @@ describe('the name and keyword rows of a weapon', () => {
     const run = newCorrectionRun([row({ profileId: 'w', characteristic: 'Keywords', bsdata: 'Lethal Hits', value: '-' })]);
     const weapons = collectWeapons(indexOf({}), sheet, newDiagnostics(), { run, unit: 'u' });
     expect(weapons[0].abilities).toEqual([]);
+  });
+});
+
+describe('constraint rows', () => {
+  const bound = (value = '7'): XmlNode => ({
+    '@_id': 'c-1',
+    '@_type': 'min',
+    '@_field': 'selections',
+    '@_value': value,
+  });
+  const fileRow = { constraintId: 'c-1', bsdata: '7', value: '2', source: 'invented' };
+  const parsed = () => parseCorrections(JSON.stringify([fileRow]));
+  const unit = { id: 'u', faction: 'Made-up', name: 'Squad', abilities: [] } as unknown as Unit;
+
+  it('is read as a row of the constraint', () => {
+    expect(parsed()).toEqual([
+      { profileId: 'c-1', characteristic: 'selections', constraint: true, bsdata: '7', value: '2', source: 'invented' },
+    ]);
+  });
+
+  it.each([
+    [{ profileId: 'p-1' }, '"profileId" does not belong'],
+    [{ characteristic: 'A' }, '"characteristic" does not belong'],
+    [{ ability: 'x' }, '"ability" does not belong'],
+    [{ value: '-1' }, 'is not a form'],
+    [{ value: '1.5' }, 'is not a form'],
+    [{ value: '7' }, 'is the same as "bsdata"'],
+    [{ bsdata: null }, '"bsdata" is missing or empty'],
+  ])('refuses %j', (change, message) => {
+    expect(() => parseCorrections(JSON.stringify([{ ...fileRow, ...change }]))).toThrow(message);
+  });
+
+  it('gives the new number while a datasheet reads it, and reports it', () => {
+    const node = bound();
+    const run = newCorrectionRun(parsed());
+    const corrected = correctProfiles(run, 'd', indexOf({ 'c-1': node }));
+    expect(node['@_value']).toBe('2');
+    corrected.settle(unit);
+    corrected.restore();
+    expect(node['@_value']).toBe('7');
+    expect(correctionProblems(run)).toEqual([]);
+    expect(Array.from(run.applied.values())).toEqual(['Made-up / Squad: constraint c-1 - min']);
+  });
+
+  it.each([
+    ['no datasheet reads it', bound(), 'changes nothing kept'],
+    ['BSData has another number', bound('8'), 'BSData does not have the value'],
+    ['the id is no selections constraint', { ...bound(), '@_field': 'points' }, 'not a selections constraint'],
+  ])('fails where %s', (_, node, message) => {
+    const run = newCorrectionRun(parsed());
+    const corrected = correctProfiles(run, 'd', indexOf({ 'c-1': node as XmlNode }));
+    corrected.settle(unit);
+    corrected.restore();
+    expect(correctionProblems(run)).toEqual([expect.stringContaining(message)]);
+  });
+
+  it('fails on an id nothing has', () => {
+    const run = newCorrectionRun(parsed());
+    correctProfiles(run, 'd', indexOf({})).settle(unit);
+    expect(correctionProblems(run)).toEqual([expect.stringContaining('constraint c-1')]);
   });
 });

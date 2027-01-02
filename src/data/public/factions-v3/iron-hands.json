@@ -1,0 +1,225 @@
+[
+  {
+    "id": "caanok-var",
+    "name": "Caanok Var",
+    "faction": "Iron Hands",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "axiom-strike",
+        "name": "Axiom - Strike",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "axiom-sweep",
+        "name": "Axiom - Sweep",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "type": "Rapid Fire",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Cold and Calculating",
+      "Cerebrex Logic Engine",
+      "Leader",
+      "Invulnerable Save",
+      "Feel No Pain 5+",
+      "Deep Strike",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "caanok-var": {
+        "id": "caanok-var",
+        "name": "Caanok Var",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "storm-bolter",
+          "axiom"
+        ],
+        "wargearNames": {
+          "storm-bolter": "Storm Bolter",
+          "axiom": "Axiom"
+        },
+        "typeId": "caanok-var",
+        "typeName": "Caanok Var"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "caanok-var": 1
+        },
+        "points": 100
+      }
+    ]
+  },
+  {
+    "id": "iron-father-feirros",
+    "name": "Iron Father Feirros",
+    "faction": "Iron Hands",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": "2+",
+      "wounds": 6,
+      "leadership": "6+",
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gorgons-wrath",
+        "name": "Gorgon's Wrath",
+        "type": "Assault",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "harrowhand",
+        "name": "Harrowhand",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "medusan-manipuli",
+        "name": "Medusan Manipuli",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Rites of Tempering",
+      "Iron Father",
+      "Master of the Forge",
+      "Leader",
+      "Inspiring Commander",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "iron-father-feirros": {
+        "id": "iron-father-feirros",
+        "name": "Iron Father Feirros",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": "2+",
+          "wounds": 6,
+          "leadership": "6+",
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "gorgons-wrath",
+          "harrowhand",
+          "medusan-manipuli"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt Pistol",
+          "gorgons-wrath": "Gorgon's Wrath",
+          "harrowhand": "Harrowhand",
+          "medusan-manipuli": "Medusan Manipuli"
+        },
+        "typeId": "iron-father-feirros",
+        "typeName": "Iron Father Feirros"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "iron-father-feirros": 1
+        },
+        "points": 95
+      }
+    ]
+  }
+]

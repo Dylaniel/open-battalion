@@ -1,11 +1,12 @@
 {
-  "name": "openforge",
+  "name": "openbattalion",
+  "description": "Mobile-first tabletop wargaming army builder",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "prebuild": "node scripts/check-no-dev-server.mjs",
+    "build": "next build && node scripts/stamp-sw.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "next lint --fix",
@@ -13,10 +14,11 @@
     "prepare": "node scripts/install-hooks.mjs",
     "link:data": "node scripts/link-data.mjs",
     "parse:bsdata": "node --max-old-space-size=8192 ./node_modules/tsx/dist/cli.mjs scripts/parse-bsdata.ts",
-    "parse:11e": "tsx scripts/parse-11e.ts"
+    "parse:11e": "tsx scripts/parse-11e.ts",
+    "export:public-data": "node ./node_modules/tsx/dist/cli.mjs scripts/export-public-data.ts"
   },
   "dependencies": {
-    "next": "15.4.1",
+    "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
@@ -29,7 +31,7 @@
     "ajv": "6.12.6",
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
-    "eslint-config-next": "15.4.1",
+    "eslint-config-next": "15.5.31",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-prettier": "^5.4.0",
     "fast-xml-parser": "^5.10.1",
@@ -39,5 +41,10 @@
     "tsx": "^4.23.6",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
   }
 }

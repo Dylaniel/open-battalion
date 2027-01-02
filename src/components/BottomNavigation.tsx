@@ -1,6 +1,6 @@
 'use client';
 
-type TabId = 'reference' | 'openForge' | 'profile';
+type TabId = 'reference' | 'openBattalion' | 'profile';
 
 interface BottomNavigationProps {
   activeTab: TabId;
@@ -20,7 +20,7 @@ const TABS: readonly TabDef[] = [
     path: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
   },
   {
-    id: 'openForge',
+    id: 'openBattalion',
     label: 'Armies',
     path: 'M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z',
   },

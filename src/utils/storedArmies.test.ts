@@ -23,9 +23,12 @@ import { toStoredArmy } from './storedArmyHydration';
 import { serializeArmy } from './armyIO';
 import { importArmy } from './armyImport';
 import { createArmyUnit } from './unitUtils';
+import { countUnitCopies, getUnitCopyKey } from './unitCopyLimits';
+import { TENTH_EDITION } from '../editions/tenth';
 import { decideArmyView } from '../hooks/armyViewDecision';
 import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './unitTypeWargear';
 import { ARMY_POINTS_CEILING, getArmyTotalPoints } from './armyLimits';
+import { runSave, trackerAfterLoad } from './saveOutcome';
 import { createRealDataLoader, HAS_REAL_DATA } from './testRealData';
 import { fakeEditionLoader, fakeEleventhEdition } from './testEditions';
 
@@ -127,7 +130,11 @@ describe('stored armies that are partly wrong', () => {
     're-ids duplicate unit ids silently: not lossy, no backup, no notice',
     async () => {
       const storage = storedAs([
-        army({ id: 'a', characters: [stored('dup')], battleline: [stored('dup'), stored('dup')] }),
+        army({
+          id: 'a',
+          characters: [stored('dup', { datasheetId: 'big-mek', name: 'Big Mek' })],
+          battleline: [stored('dup'), stored('dup')],
+        }),
       ]);
       const outcome = await loadArmiesFromStorage(storage, load);
       const [loaded] = outcome.armies;
@@ -281,7 +288,7 @@ const chosenArmies = async (): Promise<Army[]> => {
       ...emptyArmy('a2', 'Veterans'),
       faction: 'Space Marines',
       subFaction: 'Blood Angels',
-      battleline: [sternguard],
+      otherDatasheets: [sternguard],
     },
   ];
 };
@@ -292,9 +299,9 @@ describe.runIf(HAS_REAL_DATA)('schemaVersion 1 to 5 envelopes keep every choice'
     // Each version holds only what existed then: wargear from 3, note from 4.
     for (const record of expected) {
       if (version < 4) delete record.note;
-      if (version < 3) record.battleline.forEach((u) => delete u.wargear);
+      if (version < 3) record.otherDatasheets.forEach((u) => delete u.wargear);
     }
-    if (version >= 3) expect(expected[1].battleline[0].wargear).toBeDefined();
+    if (version >= 3) expect(expected[1].otherDatasheets[0].wargear).toBeDefined();
     if (version >= 4) expect(expected[0].note).toBe('Heat 2');
     // Before version 6 no army named its edition. Before version 5 every unit also named its
     // roster and its selected options.
@@ -312,6 +319,7 @@ describe.runIf(HAS_REAL_DATA)('schemaVersion 1 to 5 envelopes keep every choice'
         ...record,
         characters: record.characters.map(asVersion4),
         battleline: record.battleline.map(asVersion4),
+        otherDatasheets: record.otherDatasheets.map(asVersion4),
       };
     });
     const storage = newStorage();
@@ -322,7 +330,7 @@ describe.runIf(HAS_REAL_DATA)('schemaVersion 1 to 5 envelopes keep every choice'
     expect(outcome.saveBlocked).toBe(false);
     expect(backupKeys(storage)).toEqual([]);
     expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
-    expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(6);
+    expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(7);
     expect(v2Armies(storage)).toEqual(expected);
   });
 });
@@ -434,7 +442,7 @@ describe('reading armies-v2', () => {
   );
 
   it.runIf(HAS_REAL_DATA)(
-    'loads a version 2 envelope unchanged, with no write, and the next save writes version 6',
+    'loads a version 2 envelope unchanged, with no write, and the next save writes version 7',
     async () => {
       const storage = newStorage();
       const text = v2Of([storedArmy()], 2);
@@ -448,7 +456,7 @@ describe('reading armies-v2', () => {
       expect(storage.getItem(ARMIES_V2_KEY)).toBe(text);
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
       const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-      expect(saved.schemaVersion).toBe(6);
+      expect(saved.schemaVersion).toBe(7);
       expect(saved.armies[0].battleline[0].name).toBe('Beast Snagga Boyz');
       expect('wargear' in saved.armies[0].battleline[0]).toBe(false);
       // And what the next load sees is the same army.
@@ -471,7 +479,8 @@ describe('reading armies-v2', () => {
           [
             storedArmy({
               faction: 'Space Marines',
-              battleline: [
+              battleline: [],
+              otherDatasheets: [
                 {
                   instanceId: 'u1',
                   datasheetId: 'sternguard-veteran-squad',
@@ -488,27 +497,27 @@ describe('reading armies-v2', () => {
       const outcome = await loadArmiesFromStorage(storage, load);
       expect(outcome.notice).toBeNull();
       // The model group the datasheet lacks is dropped (back to the default); the pick stays.
-      expect(outcome.armies[0].battleline[0].wargear).toEqual({
+      expect(outcome.armies[0].otherDatasheets[0].wargear).toEqual({
         'sternguard-veteran-sergeant': { 'weapon-option-combi-weapon': 1 },
       });
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
       const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-      expect(saved.schemaVersion).toBe(6);
-      expect(saved.armies[0].battleline[0].wargear).toEqual({
+      expect(saved.schemaVersion).toBe(7);
+      expect(saved.armies[0].otherDatasheets[0].wargear).toEqual({
         'sternguard-veteran-sergeant': { 'weapon-option-combi-weapon': 1 },
       });
     }
   );
 
-  it('refuses a version 7 envelope with the newer-version notice and writes nothing', async () => {
+  it('refuses a version 8 envelope with the newer-version notice and writes nothing', async () => {
     const storage = newStorage();
-    const text = v2Of([storedArmy()], 7);
+    const text = v2Of([storedArmy()], 8);
     storage.setItem(ARMIES_V2_KEY, text);
     storage.writes.length = 0;
     const outcome = await loadArmiesFromStorage(storage, load);
     expect(outcome.saveBlocked).toBe(true);
     expect(outcome.armies).toEqual([]);
-    expect(outcome.notice).toContain('newer version of OpenForge');
+    expect(outcome.notice).toContain('newer version of OpenBattalion');
     expect(storage.writes).toEqual([]);
     expect(storage.getItem(ARMIES_V2_KEY)).toBe(text);
   });
@@ -655,7 +664,7 @@ describe('reading armies-v2', () => {
     const outcome = await loadArmiesFromStorage(storage, load);
     expect(outcome.saveBlocked).toBe(true);
     expect(outcome.armies).toEqual([]);
-    expect(outcome.notice).toContain('newer version of OpenForge');
+    expect(outcome.notice).toContain('newer version of OpenBattalion');
     expect(storage.writes).toEqual([]);
     expect(storage.getItem(ARMIES_V2_KEY)).toBe(text);
   });
@@ -696,9 +705,9 @@ describe('reading armies-v2', () => {
           characters: [
             {
               instanceId: 'm',
-              datasheetId: 'necron-warriors',
+              datasheetId: 'overlord',
               roster: 'Necrons',
-              name: 'Necron Warriors',
+              name: 'Overlord',
             },
           ],
         }),
@@ -739,7 +748,7 @@ describe('saveArmiesToStorage', () => {
     const storage = newStorage();
     expect(saveArmiesToStorage(storage, armies)).toBeNull();
     const text = storage.getItem(ARMIES_V2_KEY) as string;
-    expect(text).toBe(JSON.stringify({ schemaVersion: 6, armies: [JSON.parse(text).armies[0]] }));
+    expect(text).toBe(JSON.stringify({ schemaVersion: 7, armies: [JSON.parse(text).armies[0]] }));
     expect(JSON.parse(text).armies[0]).toMatchObject({ id: 'legacy-0', armyName: 'Test Army' });
   });
 
@@ -1174,9 +1183,9 @@ describe.runIf(HAS_REAL_DATA)('units edited by model type (task 8.03)', { timeou
     detachment: 'D',
     points: 2000,
     characters: [],
-    battleline: [unit],
+    battleline: unit.role === 'TROOPS' ? [unit] : [],
     dedicatedTransports: [],
-    otherDatasheets: [],
+    otherDatasheets: unit.role === 'TROOPS' ? [] : [unit],
     alliedUnits: [],
   });
 
@@ -1189,14 +1198,14 @@ describe.runIf(HAS_REAL_DATA)('units edited by model type (task 8.03)', { timeou
     const storage = newStorage();
     expect(saveArmiesToStorage(storage, armies)).toBeNull();
     const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-    expect(saved.schemaVersion).toBe(6);
+    expect(saved.schemaVersion).toBe(7);
     // Stored as per-group composition and picks: no type-level field exists.
-    expect(Object.keys(saved.armies[0].battleline[0]).sort()).toEqual(
+    expect(Object.keys(saved.armies[0].otherDatasheets[0]).sort()).toEqual(
       ['composition', 'datasheetId', 'instanceId', 'name', 'wargear'].sort()
     );
     const outcome = await loadArmiesFromStorage(storage, load);
     expect(outcome.notice).toBeNull();
-    const back = [outcome.armies[0].battleline[0], outcome.armies[1].battleline[0]];
+    const back = [outcome.armies[0].otherDatasheets[0], outcome.armies[1].battleline[0]];
     [sternguard, sisters].forEach((edited, i) => {
       expect(back[i].composition).toEqual(edited.composition);
       expect(back[i].wargear).toEqual(edited.wargear);
@@ -1304,7 +1313,7 @@ describe('the trimmed stored format (schema version 5, task 15.10)', () => {
   };
 
   it.runIf(HAS_REAL_DATA)(
-    'loads version 4 silently and saves it as version 6 with nothing lost',
+    'loads version 4 silently and saves it as version 7 with nothing lost',
     async () => {
       const storage = v4Store();
       const outcome = await loadArmiesFromStorage(storage, load);
@@ -1316,7 +1325,7 @@ describe('the trimmed stored format (schema version 5, task 15.10)', () => {
       // Exactly what may differ: the version, the added edition (10th), a roster equal to the
       // army's and empty options.
       const expected = JSON.parse(V4_TEXT);
-      expected.schemaVersion = 6;
+      expected.schemaVersion = 7;
       const { id, armyName, ...rest } = expected.armies[0];
       const army = { id, armyName, edition: '10th', ...rest };
       expected.armies = [army];
@@ -1423,8 +1432,8 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
   const savedArmy = (storage: FakeStorage): Record<string, unknown> =>
     JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).armies[0];
 
-  it.each([1, 2, 3, 4, 5])(
-    'upgrades version %i silently as 10th, with no backup, and then stores 6',
+  it.each([1, 2, 3, 4, 5, 6])(
+    'upgrades version %i silently as 10th, with no backup, and then stores 7',
     async (version) => {
       const storage = holding(textOf([record()], version));
       const outcome = await loadArmiesFromStorage(storage, fakeEditionLoader().loadRoster);
@@ -1433,7 +1442,7 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
       expect(outcome.armies[0].edition).toBe('10th');
       expect(outcome.armies[0].battleline[0].totalPoints).toBe(80);
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
-      expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(6);
+      expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(7);
       expect(savedArmy(storage).edition).toBe('10th');
       expect(backups(storage)).toEqual([]);
     }
@@ -1494,5 +1503,275 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
     } finally {
       restore();
     }
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('a saved unit moves to its section (task 21.92)', () => {
+  const sheet = (instanceId: string, datasheetId: string, name: string, extra = {}) => ({
+    instanceId,
+    datasheetId,
+    name,
+    ...extra,
+  });
+  const grimaldus = sheet('u1', 'chaplain-grimaldus', 'Chaplain Grimaldus');
+  const calgar = sheet('u2', 'marneus-calgar', 'Marneus Calgar');
+  const wardens = sheet('u3', 'wardens-of-ultramar', 'Wardens of Ultramar', { isWarlord: true });
+
+  const templars = (extra = {}) =>
+    army({ id: 'bt', faction: 'Space Marines', subFaction: 'Black Templars', ...extra });
+  const ultras = (extra = {}) =>
+    army({ id: 'um', faction: 'Space Marines', subFaction: 'Ultramarines', ...extra });
+  const plain = () => storedAs([templars({ otherDatasheets: [grimaldus] })]);
+  const demoted = () => storedAs([ultras({ characters: [wardens], otherDatasheets: [calgar] })]);
+
+  const backups = (storage: FakeStorage) => listBackups(storage);
+
+  it('loads a plain move with a notice and no backup, then is silent once saved', async () => {
+    const storage = plain();
+    const first = await loadArmiesFromStorage(storage, load);
+    expect(first.armies[0].characters.map((u) => u.name)).toEqual(['Chaplain Grimaldus']);
+    expect(first.armies[0].otherDatasheets).toEqual([]);
+    expect(first.notice).toBe(
+      'A unit has moved to a different section of the army. In "Test Army": Chaplain Grimaldus to Characters.'
+    );
+    expect(first.saveBlocked).toBe(false);
+    expect(backups(storage)).toEqual([]);
+
+    expect(saveArmiesToStorage(storage, first.armies)).toBeNull();
+    const second = await loadArmiesFromStorage(storage, load);
+    expect(second.notice).toBeNull();
+    expect(second.armies).toEqual(first.armies);
+  });
+
+  it('numbers armies that share a name as the cards show them, newest first', async () => {
+    const outcome = await loadArmiesFromStorage(
+      storedAs([
+        templars({ id: 'a', armyName: 'Dawn Host', otherDatasheets: [grimaldus] }),
+        ultras({ id: 'b', armyName: 'Dawn Host' }),
+        ultras({ id: 'c', armyName: 'dawn HOST', otherDatasheets: [calgar] }),
+      ]),
+      load
+    );
+    const which = (number: number) =>
+      `(army ${number} of the 3 with this name, counted from the top of your list)`;
+    expect(outcome.notice).toBe(
+      'Some units have moved to a different section of the army. ' +
+        `In "Dawn Host" ${which(3)}: Chaplain Grimaldus to Characters. ` +
+        `In "dawn HOST" ${which(1)}: Marneus Calgar to Characters.`
+    );
+  });
+
+  it('backs up once before dropping a Warlord, and names both moves in one notice', async () => {
+    const storage = demoted();
+    const before = storage.getItem(ARMIES_V2_KEY);
+    const first = await loadArmiesFromStorage(storage, load);
+    expect(first.armies[0].characters.map((u) => u.name)).toEqual(['Marneus Calgar']);
+    expect(first.armies[0].otherDatasheets.map((u) => u.name)).toEqual(['Wardens of Ultramar']);
+    expect(first.armies[0].otherDatasheets[0].isWarlord).toBeUndefined();
+    expect(first.notice).toContain(
+      'In "Test Army": Wardens of Ultramar to Other Datasheets (no longer the Warlord), Marneus Calgar to Characters.'
+    );
+    expect(backups(storage)).toHaveLength(1);
+    expect(readBackup(storage, backups(storage)[0].key)).toBe(before);
+    expect(first.notice).toContain(backups(storage)[0].key);
+    expect(first.saveBlocked).toBe(false);
+
+    expect(saveArmiesToStorage(storage, first.armies)).toBeNull();
+    const second = await loadArmiesFromStorage(storage, load);
+    expect(second.notice).toBeNull();
+    expect(backups(storage)).toHaveLength(1);
+  });
+
+  it('is read-only, writing nothing, when the backup of a Warlord fails', async () => {
+    const storage = demoted();
+    const before = storage.getItem(ARMIES_V2_KEY);
+    storage.quota = (before?.length ?? 0) + 50;
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(true);
+    expect(outcome.readOnly).toBe(true);
+    expect(outcome.armies[0].otherDatasheets.map((u) => u.name)).toEqual(['Wardens of Ultramar']);
+    expect(outcome.notice).toContain('no longer the Warlord');
+    expect(outcome.notice).toContain('A backup could not be made');
+    expect(storage.getItem(ARMIES_V2_KEY)).toBe(before);
+    expect(storage.writes.filter((w) => w.key === ARMIES_V2_KEY)).toEqual([]);
+    expect(backups(storage)).toEqual([]);
+  });
+
+  it('moves and backs up once when the load was already lossy', async () => {
+    const storage = storedAs([ultras({ characters: [wardens, { junk: true }] })]);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.armies[0].otherDatasheets).toHaveLength(1);
+    expect(outcome.notice).toContain('no longer the Warlord');
+    expect(backups(storage)).toHaveLength(1);
+  });
+
+  it('still names the moves when a lossy load cannot be backed up', async () => {
+    const storage = storedAs([templars({ otherDatasheets: [grimaldus, { junk: true }] })]);
+    storage.failSet = (key) => key.startsWith(ARMIES_BACKUP_PREFIX);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.readOnly).toBe(true);
+    expect(outcome.armies[0].characters).toHaveLength(1);
+    expect(outcome.notice).toContain('Chaplain Grimaldus to Characters');
+  });
+
+  it('counts a moved unit under its own copy limit, not the one of its old section', async () => {
+    const four = (datasheetId: string, name: string) =>
+      [1, 2, 3, 4].map((n) => sheet(`${datasheetId}-${n}`, datasheetId, name));
+    const storage = storedAs([
+      templars({
+        battleline: four('sternguard-veteran-squad', 'Sternguard Veteran Squad'),
+        otherDatasheets: four('intercessor-squad', 'Intercessor Squad'),
+      }),
+    ]);
+    const [loaded] = (await loadArmiesFromStorage(storage, load)).armies;
+    const limits = TENTH_EDITION.copyLimits!;
+    const counts = countUnitCopies(loaded, limits);
+    const of = (name: string) => counts.get(getUnitCopyKey(name, limits));
+    expect(of('Sternguard Veteran Squad')).toMatchObject({ count: 4, limit: 3 });
+    expect(of('Intercessor Squad')).toMatchObject({ count: 4, limit: 6 });
+  });
+
+  it('moves on a reload caused by another tab writing the old sections', async () => {
+    const storage = storedAs([templars()]);
+    expect((await loadArmiesFromStorage(storage, load)).notice).toBeNull();
+    storage.setItem(ARMIES_V2_KEY, envelope([templars({ otherDatasheets: [grimaldus] })]));
+    expect(shouldReloadForStorageEvent(storage, ARMIES_V2_KEY)).toBe(true);
+    const reloaded = await loadArmiesFromStorage(storage, load);
+    expect(reloaded.armies[0].characters).toHaveLength(1);
+    expect(reloaded.notice).toContain('Chaplain Grimaldus to Characters');
+  });
+
+  it('does not claim a plain initial-load section move was undone when storage is full', async () => {
+    const storage = storedAs([templars({ otherDatasheets: [grimaldus] })]);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(outcome.armies[0].characters).toHaveLength(1);
+    storage.failSet = (key) => key === ARMIES_V2_KEY;
+    const step = runSave(storage, outcome.armies, trackerAfterLoad(outcome.armies));
+    expect(step.kind).toBe('reverted');
+    if (step.kind !== 'reverted') return;
+    expect(step.message).not.toMatch(/was undone/i);
+    expect(step.message).toMatch(/updated list on screen/i);
+  });
+});
+
+describe('concurrent duplicate backup convergence (task 27.30)', () => {
+  it('converges on the lexicographically first backup key when two tabs write the same text', async () => {
+    const raw = '{not valid json';
+    const key1 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.001Z`;
+    const key2 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.002Z`;
+    // Simulate Tab B writing key2 right after Tab A checked for existing backups and wrote key1.
+    const backing = new Map<string, string>([[ARMIES_V2_KEY, raw]]);
+    let injectedTabB = false;
+    const storage: Storage = {
+      get length() {
+        return backing.size;
+      },
+      clear() {
+        backing.clear();
+      },
+      key(index: number) {
+        return Array.from(backing.keys())[index] ?? null;
+      },
+      getItem(key: string) {
+        return backing.get(key) ?? null;
+      },
+      setItem(key: string, value: string) {
+        backing.set(key, value);
+        if (!injectedTabB && key.startsWith(ARMIES_BACKUP_PREFIX)) {
+          injectedTabB = true;
+          backing.set(key2, value);
+        }
+      },
+      removeItem(key: string) {
+        backing.delete(key);
+      },
+    };
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2027-01-01T00:00:00.001Z'));
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(listBackups(storage).map((b) => b.key)).toEqual([key1]);
+    expect(readBackup(storage, key1)).toBe(raw);
+    expect(readBackup(storage, key2)).toBeNull();
+    expect(outcome.notice).toContain(key1);
+  });
+
+  it('keeps the backup valid even if removing a duplicate throws', async () => {
+    const raw = '{not valid json';
+    const key1 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.001Z`;
+    const key2 = `${ARMIES_BACKUP_PREFIX}-2027-01-01T00:00:00.002Z`;
+    const storage = new FakeStorage();
+    storage.setItem(ARMIES_V2_KEY, raw);
+    storage.setItem(key1, raw);
+    storage.setItem(key2, raw);
+    storage.removeItem = () => {
+      throw new Error('blocked');
+    };
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(outcome.notice).toContain(key1);
+    expect(storage.getItem(key1)).toBe(raw);
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('over-max squad shrink backup and notice (task 27.30)', () => {
+  const dcWithBoltRifles = (altCount: number): Record<string, unknown> =>
+    army({
+      id: 'ba-1',
+      armyName: 'Blood Host',
+      faction: 'Space Marines',
+      subFaction: 'Blood Angels',
+      detachment: 'Liberator Assault Group',
+      otherDatasheets: [
+        stored('dc-1', {
+          datasheetId: 'death-company-marines-with-bolt-rifles',
+          roster: 'Blood Angels',
+          name: 'Death Company Marines with Bolt Rifles',
+          composition: {
+            'death-company-marine-w-bolt-rifle': 7,
+            'death-company-marine-w-eviscerator': 0,
+            'death-company-marine-w-alternate-weapons': altCount,
+          },
+        }),
+      ],
+    });
+
+  it('backs up and notifies when Death Company Marines with Bolt Rifles is clamped 7+3 -> 7+2 (10 -> 9)', async () => {
+    const storage = storedAs([dcWithBoltRifles(3)]);
+    const before = storage.getItem(ARMIES_V2_KEY);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(false);
+    expect(outcome.readOnly).toBe(false);
+    const unit = outcome.armies[0].otherDatasheets[0];
+    expect(unit.composition?.['death-company-marine-w-alternate-weapons']).toBe(2);
+    expect(unit.composition?.['death-company-marine-w-bolt-rifle']).toBe(7);
+    expect(outcome.notice).toContain('Blood Host');
+    expect(outcome.notice).toContain('Death Company Marines with Bolt Rifles');
+    expect(outcome.notice).toContain('10 to 9 models');
+    const saved = listBackups(storage);
+    expect(saved).toHaveLength(1);
+    expect(readBackup(storage, saved[0].key)).toBe(before);
+    expect(outcome.notice).toContain(saved[0].key);
+
+    // Reloading after saving the clamped squad is silent and creates no extra backup.
+    expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
+    const second = await loadArmiesFromStorage(storage, load);
+    expect(second.notice).toBeNull();
+    expect(listBackups(storage)).toHaveLength(1);
+  });
+
+  it('falls back to read-only without overwriting storage when shrink backup fails', async () => {
+    const storage = storedAs([dcWithBoltRifles(3)]);
+    const before = storage.getItem(ARMIES_V2_KEY);
+    storage.failSet = (key) => key.startsWith(ARMIES_BACKUP_PREFIX);
+    const outcome = await loadArmiesFromStorage(storage, load);
+    expect(outcome.saveBlocked).toBe(true);
+    expect(outcome.readOnly).toBe(true);
+    expect(outcome.notice).toContain('Death Company Marines with Bolt Rifles');
+    expect(outcome.notice).toContain('10 to 9 models');
+    expect(outcome.notice).toContain('A backup could not be made');
+    expect(storage.getItem(ARMIES_V2_KEY)).toBe(before);
+    expect(listBackups(storage)).toEqual([]);
   });
 });

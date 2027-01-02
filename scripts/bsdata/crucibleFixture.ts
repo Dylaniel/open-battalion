@@ -70,7 +70,13 @@ export const entry = (id: string, name: string, bits: EntryBits = {}): string =>
   (bits.weapon === undefined
     ? ''
     : `<profiles><profile typeName="${bits.weapon}" name="${name}"><characteristics>` +
+      `<characteristic name="Range">${bits.weapon === 'Melee Weapons' ? 'Melee' : '12"'}</characteristic>` +
+      '<characteristic name="A">1</characteristic>' +
+      `<characteristic name="${bits.weapon === 'Melee Weapons' ? 'WS' : 'BS'}">3+</characteristic>` +
       `<characteristic name="S">${bits.strength ?? '1'}</characteristic>` +
+      '<characteristic name="AP">0</characteristic>' +
+      '<characteristic name="D">1</characteristic>' +
+      '<characteristic name="Keywords">-</characteristic>' +
       '</characteristics></profile></profiles>') +
   (bits.extra ?? '') +
   '</selectionEntry>';
@@ -153,7 +159,7 @@ export const tableOf = (options: Options): CrucibleSection[] => [
 ];
 
 export interface Built {
-  unit: WargearSheet;
+  unit: WargearSheet & { crucible: true };
   composition: Record<string, number>;
   added: XmlNode[];
   index: SourceIndex;
@@ -200,7 +206,8 @@ export const build = (datasheet: string, options: Options = {}, models = 1, shar
     options.unit === undefined ? unit : options.unit(unit)
   );
   return {
-    unit: { modelGroups: built.modelGroups },
+    // As the parser marks it: the engine leaves such a unit's picks to `dropImpossiblePicks`.
+    unit: { modelGroups: built.modelGroups, crucible: true },
     composition: built.pointTiers[0].composition,
     added: built.added,
     index,

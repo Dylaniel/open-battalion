@@ -23,7 +23,8 @@ interface WargearItemRowProps {
  *   are read-only, its count following the other picks. The alternatives are 'count' or 'hidden';
  *   "+ undoes the latest swap" is a logic change in `typeWargear.ts`, not a presentation one.
  * `reason` is the short explanation on a disabled button of that class (`title` and its accessible
- * description). The other classes get theirs from `getItemReason` ("At its limit").
+ * description). The other classes, and a traded default (whose buttons work), get theirs from
+ * `getItemReason` ("At its limit").
  */
 const ITEM_PRESENTATION: Record<
   TypeItemClass,
@@ -42,7 +43,8 @@ export const isItemShown = (itemClass: TypeItemClass): boolean =>
 /** One wargear item of a model type: its name, how many models carry it, and "-" / "+". */
 export default function WargearItemRow({ item, typeLabel, onChange }: WargearItemRowProps) {
   const baseId = useId();
-  const { control, reason } = ITEM_PRESENTATION[item.itemClass];
+  const { control, reason: classReason } = ITEM_PRESENTATION[item.itemClass];
+  const reason = item.traded === undefined ? classReason : undefined;
   if (control === 'hidden') return null;
 
   const addNoteId = `${baseId}-add`;
@@ -54,10 +56,12 @@ export default function WargearItemRow({ item, typeLabel, onChange }: WargearIte
   const addReason = hasButtons && !item.canAdd ? (reason ?? getItemReason(item, 'add')) : undefined;
   const removeReason =
     hasButtons && !item.canRemove ? (reason ?? getItemReason(item, 'remove')) : undefined;
-  // One hidden text when both buttons give the same reason (a fixed item).
+  // One visible reason line when both buttons give the same reason (a fixed or default item).
   const sameReason = addReason !== undefined && addReason === removeReason;
+  const bothDifferent = addReason !== undefined && removeReason !== undefined && !sameReason;
   const hasAddNote = item.canAdd && item.addEffects.length > 0;
   const hasRemoveNote = item.canRemove && item.removeEffects.length > 0;
+  const reasonCls = 'text-[11px] leading-snug text-of-subtle dark:text-of-subtle-dark';
   // Only ids that exist are referenced.
   const describedBy = (ids: Array<string | false>): string | undefined => {
     const found = ids.filter((id): id is string => id !== false);
@@ -72,14 +76,14 @@ export default function WargearItemRow({ item, typeLabel, onChange }: WargearIte
           {item.points !== undefined && <WargearPriceChip points={item.points} />}
         </span>
         {addReason !== undefined && (
-          <span id={addReasonId} className="sr-only">
-            {addReason}
-          </span>
+          <p id={addReasonId} className={reasonCls}>
+            {bothDifferent ? `+: ${addReason}` : addReason}
+          </p>
         )}
         {removeReason !== undefined && !sameReason && (
-          <span id={removeReasonId} className="sr-only">
-            {removeReason}
-          </span>
+          <p id={removeReasonId} className={reasonCls}>
+            {bothDifferent ? `−: ${removeReason}` : removeReason}
+          </p>
         )}
         {hasAddNote && <WargearEffectNote id={addNoteId} sign="+" effects={item.addEffects} />}
         {hasRemoveNote && (

@@ -1,4 +1,4 @@
-// OpenForge QA helpers. Paste verbatim into mcp__Claude_Browser__javascript_tool.
+// OpenBattalion QA helpers. Paste verbatim into mcp__Claude_Browser__javascript_tool.
 // Installs window.__qa. Safe to paste twice (second paste is a no-op).
 // window.__qa is lost on reload; sessionStorage (the snapshot) survives it.
 (() => {

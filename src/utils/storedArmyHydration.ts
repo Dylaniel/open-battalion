@@ -9,6 +9,7 @@ import {
   KNOWN_ARMY_FIELDS,
   isValidQuantity,
   sanitizeArmyNote,
+  sanitizeUnitWargear,
   sanitizeWargear,
 } from './storedArmyShape';
 import { getStoredRosterName } from './subFactions';
@@ -63,6 +64,8 @@ const buildStoredUnit = (
   // Same rule as `sanitizeStoredUnit`: wargear it would drop is not stored (task 6.9b).
   const wargear = sanitizeWargear(unit.wargear).wargear;
   if (wargear !== undefined) stored.wargear = wargear;
+  const unitWargear = sanitizeUnitWargear(unit.unitWargear).wargear;
+  if (unitWargear !== undefined) stored.unitWargear = unitWargear;
   // Same rule as `sanitizeStoredUnit`: a quantity it would drop is not stored (it reads as 1).
   if (isValidQuantity(unit.quantity) && unit.quantity !== 1) stored.quantity = unit.quantity;
   if (unit.isWarlord === true) stored.isWarlord = true;
@@ -180,6 +183,8 @@ export type HydrationStatus =
 export interface HydratedUnit {
   unit: Unit;
   status: HydrationStatus;
+  /** Set when normalization clamped one or more saved model-group counts down. */
+  shrunk?: { fromModels: number; toModels: number };
 }
 
 const CATEGORY_ROLES: Record<UnitCategory, UnitRole> = {
@@ -221,6 +226,7 @@ const buildStub = (stored: RosteredUnit, category: UnitCategory): Unit => {
   };
   if (stored.composition !== undefined) stub.composition = { ...stored.composition };
   if (stored.wargear !== undefined) stub.wargear = structuredClone(stored.wargear);
+  if (stored.unitWargear !== undefined) stub.unitWargear = { ...stored.unitWargear };
   if (stored.quantity !== undefined) stub.quantity = stored.quantity;
   if (stored.isWarlord === true) stub.isWarlord = true;
   return stub;
@@ -237,13 +243,43 @@ const findDatasheet = (
   return sameName.length === 1 ? { sheet: sameName[0], relinked: true } : null;
 };
 
+/** Whether any model group present in `modelGroups` had its count clamped down by normalization. */
+const findCompositionShrink = (
+  before: Record<string, number> | undefined,
+  after: Record<string, number> | undefined,
+  modelGroups: Unit['modelGroups']
+): { fromModels: number; toModels: number } | undefined => {
+  if (before === undefined || after === undefined || modelGroups === undefined) return undefined;
+  let clampedDown = false;
+  for (const groupId of Object.keys(modelGroups)) {
+    const raw = Object.prototype.hasOwnProperty.call(before, groupId) ? before[groupId] : undefined;
+    const kept = Object.prototype.hasOwnProperty.call(after, groupId) ? after[groupId] : undefined;
+    if (
+      typeof raw === 'number' &&
+      Number.isFinite(raw) &&
+      typeof kept === 'number' &&
+      Number.isFinite(kept) &&
+      kept < Math.floor(raw)
+    ) {
+      clampedDown = true;
+      break;
+    }
+  }
+  if (!clampedDown) return undefined;
+  return { fromModels: totalModels(before), toModels: totalModels(after) };
+};
+
 /** The current datasheet with the stored instance state on it, then repaired by `normalizeStoredUnit`. */
-const applyStoredState = (stored: RosteredUnit, sheet: Unit): Unit => {
+const applyStoredState = (
+  stored: RosteredUnit,
+  sheet: Unit
+): { unit: Unit; shrunk?: { fromModels: number; toModels: number } } => {
   // Share the cached datasheet's nested objects (no deep copy), but never inherit instance state.
   const unit: Unit = { ...sheet };
   delete unit.composition;
   delete unit.selectedOptions;
   delete unit.wargear;
+  delete unit.unitWargear;
   delete unit.totalPoints;
   delete unit.quantity;
   delete unit.isWarlord;
@@ -278,9 +314,26 @@ const applyStoredState = (stored: RosteredUnit, sheet: Unit): Unit => {
     });
     if (Object.keys(kept).length > 0) unit.wargear = kept;
   }
+  if (stored.unitWargear !== undefined) {
+    const knownUnit = new Set<string>(
+      (Array.isArray(sheet.unitWargearOptions) ? sheet.unitWargearOptions : []).map((o) => o.id)
+    );
+    const keptUnit: Record<string, number> = {};
+    Object.entries(stored.unitWargear).forEach(([optionId, count]) => {
+      if (knownUnit.has(optionId)) keptUnit[optionId] = count;
+    });
+    if (Object.keys(keptUnit).length > 0) unit.unitWargear = keptUnit;
+  }
+  const beforeComposition = unit.composition;
   unit.quantity = stored.quantity ?? 1;
   if (stored.isWarlord === true) unit.isWarlord = true;
-  return normalizeStoredUnit(unit);
+  const normalized = normalizeStoredUnit(unit);
+  const shrunk = findCompositionShrink(
+    beforeComposition,
+    normalized.composition,
+    sheet.modelGroups
+  );
+  return shrunk === undefined ? { unit: normalized } : { unit: normalized, shrunk };
 };
 
 /**
@@ -297,9 +350,11 @@ export const hydrateUnit = (
   if (index === null) return { unit: buildStub(stored, category), status: 'rosterFailed' };
   const found = findDatasheet(stored, index);
   if (found === null) return { unit: buildStub(stored, category), status: 'missing' };
+  const applied = applyStoredState(stored, found.sheet);
   return {
-    unit: applyStoredState(stored, found.sheet),
+    unit: applied.unit,
     status: found.relinked ? 'relinked' : 'found',
+    ...(applied.shrunk === undefined ? {} : { shrunk: applied.shrunk }),
   };
 };
 
@@ -316,12 +371,46 @@ export interface UnitReport {
 /** Rosters by `rosterKey`; one that failed to load is `null` (an absent one counts as failed). */
 export type RosterIndexes = ReadonlyMap<string, RosterIndex | null>;
 
+/** A saved unit whose model counts were clamped down during hydration. */
+export interface CompositionShrink {
+  armyId: string;
+  armyName: string;
+  unitName: string;
+  fromModels: number;
+  toModels: number;
+}
+
+/** Human-readable load notice for units whose saved composition was clamped down. */
+export const describeCompositionShrinks = (
+  shrinks: readonly CompositionShrink[]
+): string | null => {
+  if (shrinks.length === 0) return null;
+  const byArmy = new Map<string, CompositionShrink[]>();
+  shrinks.forEach((shrink) => {
+    const list = byArmy.get(shrink.armyId) ?? [];
+    list.push(shrink);
+    byArmy.set(shrink.armyId, list);
+  });
+  const parts: string[] = [];
+  byArmy.forEach((list) => {
+    const details = list.map((s) =>
+      s.fromModels !== s.toModels
+        ? `${s.unitName} (${s.fromModels} to ${s.toModels} models)`
+        : `${s.unitName} (model counts adjusted)`
+    );
+    parts.push(`In "${list[0].armyName}": ${details.join(', ')}.`);
+  });
+  return `Some units had model counts lowered to fit the current datasheet limits. ${parts.join(' ')}`;
+};
+
 export interface HydratedArmy {
   army: Army;
   /** Units whose roster loaded but whose datasheet was not found (stubs). */
   missing: UnitReport[];
   /** Units found again by name after their id was not found. */
   relinked: UnitReport[];
+  /** Units whose saved model counts were clamped down during hydration. */
+  shrunk: CompositionShrink[];
 }
 
 /** Synchronous core of `hydrateArmy`: every roster the army uses must already be in `indexes`. */
@@ -331,6 +420,7 @@ export const hydrateArmyWithRosters = (
 ): HydratedArmy => {
   const missing: UnitReport[] = [];
   const relinked: UnitReport[] = [];
+  const shrunk: CompositionShrink[] = [];
   const hydrateCategory = (category: UnitCategory): Unit[] =>
     stored[category].map((entry: StoredUnit): Unit => {
       const unit: RosteredUnit = withRoster(entry, stored);
@@ -348,6 +438,15 @@ export const hydrateArmyWithRosters = (
       };
       if (result.status === 'missing') missing.push(report);
       if (result.status === 'relinked') relinked.push(report);
+      if (result.shrunk !== undefined) {
+        shrunk.push({
+          armyId: stored.id,
+          armyName: stored.armyName,
+          unitName: unit.name,
+          fromModels: result.shrunk.fromModels,
+          toModels: result.shrunk.toModels,
+        });
+      }
       return result.unit;
     });
   const extra: Record<string, unknown> = { ...stored };
@@ -371,7 +470,7 @@ export const hydrateArmyWithRosters = (
   if (stored.subFaction !== undefined) army.subFaction = stored.subFaction;
   if (stored.note !== undefined) army.note = stored.note;
   // Stored instance ids are unique; this repairs a hand-edited duplicate (silent, like load).
-  return { army: ensureUniqueUnitIds(army), missing, relinked };
+  return { army: ensureUniqueUnitIds(army), missing, relinked, shrunk };
 };
 
 export interface HydrationResult {
@@ -382,6 +481,8 @@ export interface HydrationResult {
   missing: UnitReport[];
   /** Units re-linked by name. */
   relinked: UnitReport[];
+  /** Units whose saved model counts were clamped down during hydration. */
+  shrunk: CompositionShrink[];
 }
 
 export type RosterLoad = (roster: string, edition: ArmyEdition) => Promise<Unit[]>;
@@ -433,6 +534,7 @@ export const hydrateArmies = async (
     failedRosters,
     missing: hydrated.flatMap((entry: HydratedArmy) => entry.missing),
     relinked: hydrated.flatMap((entry: HydratedArmy) => entry.relinked),
+    shrunk: hydrated.flatMap((entry: HydratedArmy) => entry.shrunk),
   };
 };
 
@@ -493,6 +595,17 @@ const countLostWargear = (before: unknown, after: unknown): number => {
   return lost;
 };
 
+/** How many `unitWargear` picks `before` has that `after` lacks (counts are not compared). */
+const countLostUnitWargear = (before: unknown, after: unknown): number => {
+  if (!isRecord(before)) return 0;
+  let lost = 0;
+  Object.keys(before).forEach((optionId: string) => {
+    const found = isRecord(after) && Object.prototype.hasOwnProperty.call(after, optionId);
+    if (!found) lost += 1;
+  });
+  return lost;
+};
+
 /** Compares one unit's choices with its hydrated counterpart. Prices are not choices and are not compared. */
 const compareUnitChoices = (
   chosen: Unit,
@@ -539,7 +652,9 @@ const compareUnitChoices = (
     .filter((id: unknown): id is string => typeof id === 'string' && !kept.has(id))
     .map((id: string) => optionName(chosen, id));
   if (gone.length > 0) losses.push(loss('options', `no longer available: ${gone.join(', ')}`));
-  const goneWargear: number = countLostWargear(chosen.wargear, hydrated.wargear);
+  const goneWargear: number =
+    countLostWargear(chosen.wargear, hydrated.wargear) +
+    countLostUnitWargear(chosen.unitWargear, hydrated.unitWargear);
   if (goneWargear > 0) {
     losses.push(
       loss(

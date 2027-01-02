@@ -37,8 +37,40 @@ describe('resolveUnit', () => {
     });
   });
 
+  it('removes and replaces abilities by name when they have no text', () => {
+    const bare = (...optionIds: string[]): Unit => {
+      const unit = heroWith(...optionIds);
+      unit.abilities = ['Leader', 'Born Here', { name: 'Plain' }];
+      const options = unit.modelGroups![HERO].availableOptions;
+      options.find((o) => o.id === 'sky')!.effect!.abilities = [{ name: 'Leader' }];
+      options.find((o) => o.id === 'stone')!.effect!.abilities = [
+        { name: 'Still', phase: ['Movement'] },
+      ];
+      options.find((o) => o.id === 'stone')!.effect!.removeAbilities = ['Plain', 'Leader'];
+      return unit;
+    };
+    const replaced = resolveUnit(bare('sky'));
+    expect(names(replaced)).toEqual(['Leader', 'Born Here', 'Plain']);
+    expect(replaced.abilities[0]).toEqual({ name: 'Leader' });
+    const removed = resolveUnit(bare('stone'));
+    expect(names(removed)).toEqual(['Born Here', 'Still']);
+    expect(removed.abilities[1]).toEqual({ name: 'Still', phase: ['Movement'] });
+  });
+
   it('takes away the abilities a pick removes, then adds its own', () => {
     expect(names(resolveUnit(heroWith('stone')))).toEqual(['Born Here', 'Still']);
+  });
+
+  it('removes a valued rule by its exact valued name and replaces it when the pick gives another value', () => {
+    const unit = heroWith('stone');
+    unit.abilities = [{ name: 'Pulse Blast D3', description: 'Generic pulse.' }, 'Born Here'];
+    const opt = unit.modelGroups![HERO].availableOptions.find((o) => o.id === 'stone')!;
+    opt.effect!.removeAbilities = ['Pulse Blast D3'];
+    opt.effect!.abilities = [{ name: 'Pulse Blast D6', description: 'Generic pulse.' }];
+    expect(names(resolveUnit(unit))).toEqual(['Born Here', 'Pulse Blast D6']);
+
+    opt.effect!.abilities = [{ name: 'Still', description: 'Invented.' }];
+    expect(names(resolveUnit(unit))).toEqual(['Born Here', 'Still']);
   });
 
   it('lists fixed equipment and the weapons the held options name', () => {

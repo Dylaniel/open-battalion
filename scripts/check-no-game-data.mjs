@@ -10,18 +10,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  PUBLIC_FACTION_PATH,
+  PUBLIC_OVERLAY_PATH,
+  findProse,
+  isCanonicalJson,
+} from './publicDataShape.mjs';
+
 const BLOCKED_DIRS = ['src/data/factions', 'src/data/factions-v2', 'src/data/factions-v3'];
 // Any later or renamed copy of the unit data too: factions-v4/, factions-old/.
 const FACTIONS_DIR = /^src\/data\/factions[^/]*\//;
 // Folders of the data repo, and raw-data, wherever a copy of one lies. A link is committed as a
 // file, so the exact names count without a `/` after them; `factions-v*` alone would take in files.
 const BLOCKED_FOLDER =
-  /(?:^|\/)(raw-data|10th|11th|faction-packs|factions-v\d+|factions-v[^/]*(?=\/))(?=\/|$)/;
+  /(?:^|\/)(raw-data|official_sources|10th|11th|faction-packs|factions-v\d+|factions-v[^/]*(?=\/))(?=\/|$)/;
 // The app's own files in folders with those names, by exact path. Their contents are still checked.
 const FOLDER_EXEMPT = new Set([
   'src/data/editions/10th/reference.ts',
   'src/data/editions/11th/reference.ts',
-  'src/data/fallback/factions-v3/space-marines.json',
 ]);
 const DATA_KEYS = /^(pointTiers|modelGroups)$/;
 // The data files without either of those, by keys that one object of theirs has together.
@@ -63,7 +69,7 @@ const isSourceObject = (value) =>
   hasShape(value, SOURCE_SHAPES) ||
   (typeof value.$id === 'string' && value.$id.startsWith(SOURCE_SCHEMA_ID));
 
-// chapterOverlays.json lists the units a chapter lacks; the app's fallback copy lists none.
+// chapterOverlays.json lists the units a chapter lacks.
 const isDataObject = (value) =>
   hasShape(value, DATA_SHAPES) ||
   (Object.hasOwn(value, 'baseFaction') && value.excludedBaseUnitIds?.length > 0);
@@ -115,10 +121,29 @@ function classifyContent(name, content) {
  * Why a file is game data, or null if it isn't.
  * @param {string} filePath Repo-relative, with either kind of separator.
  * @param {() => string} readContent Only called for a file that its path doesn't decide.
+ * @param {() => Buffer} [readBytes] Raw blob bytes for public data checks; falls back to UTF-8 encoding of `readContent()`.
  * @returns {string | null}
  */
-export function classify(filePath, readContent) {
+export function classify(filePath, readContent, readBytes) {
   const written = filePath.replace(/\\/g, '/').replace(/^\.\//, '');
+  const isPublicFaction = PUBLIC_FACTION_PATH.test(written);
+  const isPublicOverlay = written === PUBLIC_OVERLAY_PATH;
+  if (isPublicFaction || isPublicOverlay) {
+    const bytes = readBytes ? readBytes() : Buffer.from(readContent(), 'utf8');
+    const canonical = isCanonicalJson(bytes);
+    if (!canonical.ok) {
+      return `public data is not canonical UTF-8 JSON: ${canonical.reason}`;
+    }
+    const problems = findProse(isPublicFaction ? 'faction' : 'overlays', canonical.value);
+    if (problems.length > 0) {
+      return `public data has prose: ${problems.join('; ')}`;
+    }
+    return null;
+  }
+  if (written.toLowerCase().startsWith('src/data/public/')) {
+    return 'is not a file the public export writes';
+  }
+
   const name = written.toLowerCase();
   const dir = BLOCKED_DIRS.find((d) => name === d || name.startsWith(`${d}/`));
   if (dir) return `is under ${dir}/`;
@@ -152,10 +177,11 @@ function decodeText(bytes) {
   return bytes.toString('utf8').replace(/^\uFEFF/, '');
 }
 
-/** Reads many blobs with one git process. */
-function readBlobs(repo, shas) {
-  const blobs = new Map();
-  if (shas.length === 0) return blobs;
+/** Reads many blobs with one git process, keeping raw bytes for public data paths. */
+function readBlobs(repo, shas, rawShas) {
+  const text = new Map();
+  const raw = new Map();
+  if (shas.length === 0) return { text, raw };
   const out = git(repo, ['cat-file', '--batch'], `${shas.join('\n')}\n`);
   let at = 0;
   for (const sha of shas) {
@@ -163,14 +189,19 @@ function readBlobs(repo, shas) {
     const [, type, size] = out.toString('utf8', at, headerEnd).split(' ');
     if (type !== 'blob') throw new Error(`cannot read git object ${sha}`);
     const end = headerEnd + 1 + Number(size);
-    blobs.set(sha, decodeText(out.subarray(headerEnd + 1, end)));
+    const slice = out.subarray(headerEnd + 1, end);
+    if (rawShas.has(sha)) raw.set(sha, Buffer.from(slice));
+    text.set(sha, decodeText(slice));
     at = end + 1;
   }
-  return blobs;
+  return { text, raw };
 }
 
 /** Blobs read by one git process, so that a long history isn't all held in memory at once. */
 const BATCH = 200;
+
+const isPublicPrefix = (filePath) =>
+  filePath.replace(/\\/g, '/').replace(/^\.\//, '').startsWith('src/data/public/');
 
 /** Classifies [{ path, sha }] entries and returns [{ path, reason }] for the blocked ones. */
 function findBlocked(repo, entries) {
@@ -178,18 +209,34 @@ function findBlocked(repo, entries) {
   const unread = [];
   for (const entry of entries) {
     let wanted = false;
-    const reason = classify(entry.path, () => {
-      wanted = true;
-      return '';
-    });
+    const reason = classify(
+      entry.path,
+      () => {
+        wanted = true;
+        return '';
+      },
+      () => {
+        wanted = true;
+        return Buffer.alloc(0);
+      }
+    );
     if (wanted) unread.push(entry);
     else if (reason) blocked.set(entry.path, reason);
   }
   for (let i = 0; i < unread.length; i += BATCH) {
     const batch = unread.slice(i, i + BATCH);
-    const blobs = readBlobs(repo, [...new Set(batch.map((e) => e.sha))]);
+    const rawShas = new Set(batch.filter((e) => isPublicPrefix(e.path)).map((e) => e.sha));
+    const blobs = readBlobs(
+      repo,
+      [...new Set(batch.map((e) => e.sha))],
+      rawShas
+    );
     for (const { path: file, sha } of batch) {
-      const reason = classify(file, () => blobs.get(sha) ?? '');
+      const reason = classify(
+        file,
+        () => blobs.text.get(sha) ?? '',
+        () => blobs.raw.get(sha) ?? Buffer.alloc(0)
+      );
       if (reason) blocked.set(file, reason);
     }
   }
@@ -268,7 +315,7 @@ export function formatBlocked(blocked) {
   return [
     'Blocked: game data must not be committed or pushed to this public repo.',
     ...blocked.map((b) => `  ${b.path}: ${b.reason}`),
-    'It belongs in the private data repo (warhammerEditionData).',
+    'Only the prose-free export under src/data/public/ may be committed; everything else belongs in the private data repo (warhammerEditionData).',
   ].join('\n');
 }
 

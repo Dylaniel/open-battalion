@@ -1,15 +1,22 @@
+// The height of the sticky bar at the top of the army and unit screens, and where alerts stick under
+// it. In rem like its parts: `py-2.5`, a small ActionButton (`text-xs` line, `py-1.5`, 1px borders)
+// and the bar's 1px bottom border. 51px at the default text size.
+const TOP_BAR_HEIGHT = 'calc(3rem + 3px)';
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // Required for ThemeContext's class-based dark/light toggling on <html>.
   // Without this, every dark: utility across all components is silently dead.
   darkMode: 'class',
   content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
+      spacing: { 'of-topbar': TOP_BAR_HEIGHT },
+      // What a row or button scrolled or focused into view keeps clear: the bar and a little more.
+      scrollMargin: { 'of-under-topbar': `calc(${TOP_BAR_HEIGHT} + 0.5rem)` },
       colors: {
         of: {
           canvas: '#e4e4e7',
@@ -34,10 +41,6 @@ module.exports = {
           'primary-dark': '#38bdf8',
           'primary-ink': '#ffffff',
           'primary-ink-dark': '#082f49',
-          'primary-soft': '#eff6ff',
-          'primary-soft-dark': '#0c4a6e',
-          'primary-soft-ink': '#1d4ed8',
-          'primary-soft-ink-dark': '#bae6fd',
           create: '#ecfdf5',
           'create-dark': '#052e22',
           'create-hover': '#d1fae5',

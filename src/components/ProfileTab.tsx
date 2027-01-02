@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { useTheme } from './ThemeContext';
 import BackupsSection from './BackupsSection';
+import StoragePersistenceSection from './StoragePersistenceSection';
 import { Army } from '../types/army';
+import type { StoragePersistenceStatus } from '../utils/persistentStorage';
 import ExportAllArmiesControl from './ExportAllArmiesControl';
 import ImportAllArmiesPanel from './ImportAllArmiesPanel';
 import { clearAllDisabledReason, listPermissions, profileLockNotice } from '../utils/readOnlyList';
 import ActionButton from './ActionButton';
 import ConfirmDialog from './ConfirmDialog';
+import { ISSUE_REPORT_URL } from '../utils/appLinks';
 import SurfaceCard from './SurfaceCard';
+import UnofficialNotice from './UnofficialNotice';
 
 interface ProfileTabProps {
   armies: Army[];
@@ -19,8 +23,10 @@ interface ProfileTabProps {
   saveBlocked: boolean;
   /** Appends armies imported from an all-armies JSON file. */
   onImportArmies: (imported: Army[]) => void;
-  /** Save failure from `OpenForgeApp`, shown when an import is reverted. */
+  /** Save failure from `OpenBattalionApp`, shown when an import is reverted. */
   saveError: string | null;
+  /** Whether the browser granted persistent storage protection. */
+  persistenceStatus: StoragePersistenceStatus;
 }
 
 export default function ProfileTab(props: ProfileTabProps) {
@@ -111,7 +117,24 @@ export default function ProfileTab(props: ProfileTabProps) {
         )}
       </SurfaceCard>
 
+      <StoragePersistenceSection status={props.persistenceStatus} />
+
       <BackupsSection refreshOn={armies} readOnly={readOnly} />
+
+      <SurfaceCard className="mb-6">
+        <h3 className={`text-lg font-semibold mb-2 ${inkCls}`}>About</h3>
+        <UnofficialNotice />
+        <p className="mt-3 text-sm">
+          <a
+            href={ISSUE_REPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-of-primary underline hover:opacity-80 dark:text-of-primary-dark"
+          >
+            Report a Problem
+          </a>
+        </p>
+      </SurfaceCard>
     </section>
   );
 }

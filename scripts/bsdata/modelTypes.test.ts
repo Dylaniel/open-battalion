@@ -315,12 +315,27 @@ describe('assignModelTypes: override table', () => {
   const run = (override: ModelTypeOverride | undefined): ModelType[] =>
     assignModelTypes('ds-1', groups(), [tierOf(groups())], override === undefined ? {} : { 'ds-1': override });
 
-  it('holds the ten named-model datasheets, each splitting one list of groups apart', () => {
-    expect(Object.keys(MODEL_TYPE_OVERRIDES)).toHaveLength(10);
+  // 21.24 added three: the Iron-master splits a list apart, the other two isolate groups.
+  it('holds thirteen datasheets, none forcing groups together', () => {
+    expect(Object.keys(MODEL_TYPE_OVERRIDES)).toHaveLength(13);
     Object.values(MODEL_TYPE_OVERRIDES).forEach((entry) => {
       expect(entry.together).toBeUndefined();
-      expect(entry.apart).toHaveLength(1);
+      expect((entry.apart ?? []).length + (entry.isolate === undefined ? 0 : 1)).toBe(1);
     });
+  });
+
+  it('isolates a group into its own type and leaves the others together', () => {
+    const types = run({ isolate: ['heavy-intercessor-w-plasma'] });
+    expect(partition(types)).toEqual([['heavy-intercessor-w-melta'], ['heavy-intercessor-w-plasma'], ['heavy-intercessor-w-heavy-bolter']]);
+    // A group that already is alone stays as it is.
+    expect(partition(run({ isolate: ['heavy-intercessor-w-heavy-bolter'] }))).toEqual(partition(run(undefined)));
+  });
+
+  it('throws on an isolated id the unit does not have, or one also forced together', () => {
+    expect(() => run({ isolate: ['no-such-group'] })).toThrow(/unknown model group/);
+    expect(() =>
+      run({ isolate: ['heavy-intercessor-w-melta'], together: [['heavy-intercessor-w-melta', 'heavy-intercessor-w-heavy-bolter']] })
+    ).toThrow(/both together and isolate/);
   });
 
   it('lists the ids no parsed datasheet has, so that a stale entry fails the run', () => {
@@ -380,7 +395,11 @@ const OVERRIDDEN: [string, string, string][] = [
   ['genestealer-cults.json', 'Krieg Command Squad', 'fbcd-274b-0196-b4f6'],
   ['astra-militarum.json', 'Gaunt’s Ghosts', '653d-80-d715-7d55'],
   ['astra-militarum.json', "Hell's Last [Legends]", '2408-cf76-fe11-c6da'],
+  ['genestealer-cults.json', "Hell's Last [Legends]", '2408-cf76-fe11-c6da'],
   ['space-marines.json', 'Company Heroes', '2f2e-d99b-b235-163a'],
+  ['leagues-of-votann.json', 'Brôkhyr Iron-master', '8f33-5601-3707-78f4'],
+  ['agents-of-the-imperium.json', 'Imperial Navy Breachers', '24d5-9987-4d2-b42b'],
+  ['orks.json', 'Grot Tanks [Legends]', '6cc1-586e-5d7c-9a34'],
 ];
 
 describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
@@ -418,9 +437,9 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
     return out;
   };
 
-  it('reads all 1,778 units', () => {
+  it('reads all 2,262 units', () => {
     expect(files).toHaveLength(34);
-    expect(units).toHaveLength(1778);
+    expect(units).toHaveLength(2262);
   });
 
   it('gives every ModelGroup a typeId and a typeName', () => {
@@ -449,18 +468,23 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
     expect(problems).toEqual([]);
   });
 
-  it('counts 2,241 types from 3,022 groups', () => {
+  // 21.24 split three more units (5 more types); Brôkhyr Iron-master was its unit's only merge. It
+  // also added the plain Deathwatch Sergeant group, which joins the Sergeant type, and the Command
+  // Squad veterans' claws loadout: one more group, the first merge of its unit.
+  // 21.42 added 474 allied units (451 single-group, 23 Wall of Martyrs Defence Line with 2 groups
+  // merged into 1 type): +497 groups, +474 types.
+  it('counts 2,735 types from 3,545 groups', () => {
     let groups = 0;
     let types = 0;
     units.forEach(({ unit }) => {
       groups += groupsOf(unit).length;
       types += typesIn(unit).size;
     });
-    expect(groups).toBe(3022);
-    expect(types).toBe(2241);
+    expect(groups).toBe(3545);
+    expect(types).toBe(2735);
   });
 
-  it('splits units into 1,372 one-group, 164 several-group without a merge, and 242 with a merge', () => {
+  it('splits units into 1,831 one-group, 165 several-group without a merge, and 266 with a merge', () => {
     const shape = { one: 0, noMerge: 0, merge: 0 };
     units.forEach(({ unit }) => {
       const groups = groupsOf(unit);
@@ -468,7 +492,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       else if (typesIn(unit).size === groups.length) shape.noMerge += 1;
       else shape.merge += 1;
     });
-    expect(shape).toEqual({ one: 1372, noMerge: 164, merge: 242 });
+    expect(shape).toEqual({ one: 1831, noMerge: 165, merge: 266 });
   });
 
   it('counts units by number of types', () => {
@@ -477,7 +501,7 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       const n = typesIn(unit).size;
       byCount[n] = (byCount[n] ?? 0) + 1;
     });
-    expect(byCount).toEqual({ 1: 1432, 2: 293, 3: 26, 4: 10, 5: 7, 6: 8, 11: 2 });
+    expect(byCount).toEqual({ 1: 1914, 2: 293, 3: 24, 4: 12, 5: 9, 6: 8, 11: 2 });
   });
 
   it('makes the one-type shapes the design names: a vehicle and a character are one type each', () => {
@@ -526,7 +550,8 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
 
   it.each(OVERRIDDEN)('%s %s: every group the table lists is a type of its own, named after it', (file, name, datasheetId) => {
     const unit = find(file, name);
-    const listed = (MODEL_TYPE_OVERRIDES[datasheetId].apart as string[][])[0];
+    const entry = MODEL_TYPE_OVERRIDES[datasheetId];
+    const listed = entry.isolate ?? (entry.apart as string[][])[0];
     const all = groupsOf(unit);
     listed.forEach((id) => {
       const own = all.find((g) => g.id === id) as ModelGroup;

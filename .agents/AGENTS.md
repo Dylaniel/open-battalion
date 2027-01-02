@@ -1,4 +1,4 @@
-# OpenForge — Agent Rules & Standards
+# OpenBattalion — Agent Rules & Standards
 
 These rules govern all AI-assisted work in this repository. They are **living standards**: update them when a better pattern emerges from the codebase, not on a schedule.
 
@@ -8,7 +8,7 @@ This file holds only the rules that apply everywhere. Knowledge about one part o
 
 ## 0. Who reads what
 
-- **Sub-agents** (started by the orchestrator with a task brief, usually as an `openforge-*` agent type): this file, your brief, and `.agents/RUNBOOK.md` if you run the app. The sub-agent rules below apply to you.
+- **Sub-agents** (started by the orchestrator with a task brief, usually as an `openbattalion-*` agent type): this file, your brief, and `.agents/RUNBOOK.md` if you run the app. The sub-agent rules below apply to you.
 - **The orchestrator** (the main session the owner talks to): this file plus `.agents/ORCHESTRATOR.md`.
 - **Everyone: read the docs that cover your files** before you change or judge them, and follow them as you follow this file: the folder's `README.md`, and every `.claude/rules/` file whose `paths:` lists the file. Your brief should list them; if it doesn't, `node .claude/skills/orchestrator-doc-sync/scripts/doc-check.mjs map <files>` prints them. Don't rely on them loading by themselves: Claude Code adds them only in the checkout the session started in, and only through Read, Edit and Write (or `cat`/`head` on one file), so in a task worktree they don't load (1 of 45 runs, audit 2026-12-21). No other tool loads them.
 
@@ -44,7 +44,7 @@ This file holds only the rules that apply everywhere. Knowledge about one part o
 
 ## 2. Data
 
-- **`src/data/factions-v3/` is the live unit data;** it is linked in from the owner's private data repo (`warhammerEditionData`) and never committed here: git hooks and CI block it, and you never bypass them. Read `src/data/README.md` before any data work: it covers the unit shape, chapter rosters and the data's known issues.
+- **Track prose-free public data in `src/data/public/`; keep verbatim output private.** `src/data/public/` holds the 34 canonical prose-free 10th-edition faction JSON files and `chapterOverlays.json` exported by `npm run export:public-data` (zero verbatim GW rules prose, checked by `scripts/check-no-game-data.mjs`). **`src/data/factions-v3/` is the gitignored private-library link** from `warhammerEditionData` (`10th/`): parser runs write full verbatim output there, git hooks and CI block committing it, and you never bypass them. Read `src/data/README.md` before any data work: it covers the unit shape, chapter rosters and the data's known issues.
 - The game rules behind the shapes are in `.agents/TABLETOP_RULES.md`. Points are tier-based by total model count, never per model, and a unit never has fewer models than its minimum.
 - Datasheet ability and rules text is copied verbatim from the source. Nothing is invented. The Reference tab is the exception: its 11th edition guide is our own short summaries with section citations, never copied wording.
 
@@ -52,7 +52,7 @@ This file holds only the rules that apply everywhere. Knowledge about one part o
 
 ## 3. State and storage
 
-- Army state lives at the top of `OpenForgeApp.tsx` and is passed down as props. **Do not introduce a global store** (Redux, Zustand, Context for army state) without explicit discussion.
+- Army state lives at the top of `OpenBattalionApp.tsx` and is passed down as props. **Do not introduce a global store** (Redux, Zustand, Context for army state) without explicit discussion.
 - **Saved armies live in the browser's `localStorage`** (no backend, no accounts). Every read and write goes through `src/utils/storedArmies.ts`, never `localStorage` directly: it validates, backs up before any lossy change, and refuses to save when it couldn't. Full rules: `.claude/rules/persistence.md`.
 
 ---

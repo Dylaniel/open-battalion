@@ -11,6 +11,7 @@ import type { Ability, PickEffect } from '../../src/types/army';
 import { ABILITY_PROFILE, CHOICE_ABILITY_PROFILES, EXPLAINING_RULE_LINKS, WEAPON_ABILITY_RULES } from './abilities';
 import { keptCandidates } from './abilities';
 import type { Candidate } from './abilities';
+import { normaliseRuleName, stripAbilityMarkup } from './addedRules';
 import { META_SUBTREES, attr, listOf, resolve, slug } from './common';
 import type { SourceIndex, XmlNode } from './common';
 import { LEFT_OUT, WEAPON_SLOTS, categoryNames, conditionIds, modifiersOf } from './crucibleRead';
@@ -424,8 +425,15 @@ export const abilitiesOf = (context: EffectContext, pick: Pick): PickAbilities =
   let invulnerableSave: string | undefined;
 
   const give = (name: string, description: string): void => {
-    if (isInvulnerableEntry(name)) invulnerableSave = invulnerableRoll(context.context, name, description);
-    else adds.set(name, { name, description });
+    if (!isInvulnerableEntry(name)) {
+      const cleanName = normaliseRuleName(name);
+      adds.set(cleanName, { name: cleanName, description: stripAbilityMarkup(description) });
+      return;
+    }
+    // A pick's save replaces the statline's: one that holds only sometimes has no field here.
+    if (/invulnerable save against/i.test(description))
+      throw new Error(context.context + ': an invulnerable save with a condition');
+    invulnerableSave = invulnerableRoll(context.context, name, description);
   };
 
   // An ability is named with its value ("Deadly Demise D3"), so that is what the sheet holds.

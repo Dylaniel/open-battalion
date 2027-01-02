@@ -1,5 +1,5 @@
 /**
- * `collectAbilities`: a unit's `abilities`, its own, all of them, and nothing else. No side
+ * `recordAbilities`: a unit's `abilities`, its own, all of them, and nothing else. No side
  * effects, so tests can import it.
  *
  * Read: `Abilities` profiles, and those of the `CHOICE_ABILITY_PROFILES` types, anywhere
@@ -19,13 +19,26 @@
  * that profile and is not listed; a wargear entry with nothing but a rule link is reported.
  */
 
-import { META_SUBTREES, MELEE_PROFILE, RANGED_PROFILE, attr, listOf, newDiagnostics, resolve } from './common';
+import {
+  GENERAL_EXCLUDED_RULES,
+  REMOVED_RULES,
+  RULE_VALUE_OVERRIDES,
+  addedRuleKey,
+  applyRuleNameModifiers,
+  normaliseRuleName,
+  removedRuleKey,
+  resolveAddedRules,
+  stripAbilityMarkup,
+} from './addedRules';
+import type { RuleValueOverride } from './addedRules';
+import { CTAN_POWERS_PROFILE, META_SUBTREES, MELEE_PROFILE, RANGED_PROFILE, attr, listOf, newDiagnostics, resolve } from './common';
 import type { RunDiagnostics, SourceIndex, XmlNode } from './common';
 import { DATASHEET_LIBRARIES, importsRootEntries } from './datasheets';
 import { EXCLUDED_MODEL_ENTRIES } from './excludedModels';
 import { categoryAdds, hiddenState } from './hidden';
 import type { Forces, HiddenResult, PathStep } from './hidden';
 import { UNIT_PROFILE, characteristics } from './modelEntries';
+import { BOX_ABILITY_PROFILES } from './unitNumbers';
 
 export const ABILITY_PROFILE = 'Abilities';
 
@@ -47,10 +60,73 @@ export const CHOICE_ABILITY_PROFILES: readonly string[] = [
   'Wrathful Presence',
 ];
 
-const ABILITY_PROFILES: readonly string[] = [ABILITY_PROFILE, ...CHOICE_ABILITY_PROFILES];
+/**
+ * Plain `Abilities` profiles that print as a "choose one" section on the datasheet (task 27.20).
+ * Keyed by BSData datasheet id so headings never leak onto unrelated datasheets sharing a name.
+ */
+export interface PlainChoiceAbilityGroup {
+  datasheetId: string;
+  group: string;
+  names: readonly string[];
+}
+
+export const PLAIN_CHOICE_ABILITY_GROUPS: readonly PlainChoiceAbilityGroup[] = [
+  {
+    datasheetId: '9f5f-d769-7900-c8a1',
+    group: 'Relics of the Matriarchs',
+    names: [
+      'The Fiery Heart (Aura)',
+      'Censer of the Sacred Rose (Aura)',
+      'Simulacrum of the Ebon Chalice (Aura)',
+      'Simulacrum of the Argent Shroud (Aura)',
+      'Icon of the Valorous Heart (Aura)',
+      'Petals of the Bloody Rose (Aura)',
+    ],
+  },
+  {
+    datasheetId: '7135-8430-eb02-ded4',
+    group: 'Icon of War',
+    names: ['Fanatical Devotion', 'Adaptive Tactics', 'The Fires of Mars'],
+  },
+  {
+    datasheetId: '635b-21f4-f801-453',
+    group: 'Vanguard of the Dark City',
+    names: ['Masters of the Shadowed Sky', 'Speed of the Kill', 'Visions of Butchery'],
+  },
+  {
+    datasheetId: '1e0a-cf2b-6602-2a34',
+    group: 'Daemon Prince of Slaanesh',
+    names: ['Beguiling Form', 'Daemonic Speed', 'Enthralling Hypnosis (Aura)'],
+  },
+];
+
+/** Returns the "choose one" section heading for a selectable ability candidate, if any. */
+export const choiceAbilityGroupOf = (
+  datasheetId: string | undefined,
+  candidate: Pick<Candidate, 'name' | 'displayName' | 'part'>,
+  plainGroups: readonly PlainChoiceAbilityGroup[] = PLAIN_CHOICE_ABILITY_GROUPS
+): string | undefined => {
+  const profileType = candidate.part === undefined ? undefined : attr(candidate.part.node, 'typeName');
+  if (profileType !== undefined && CHOICE_ABILITY_PROFILES.includes(profileType)) {
+    return profileType;
+  }
+  if (datasheetId === undefined) return undefined;
+  const shownName = normaliseRuleName(candidate.displayName ?? candidate.name);
+  const rawName = normaliseRuleName(candidate.name);
+  for (const row of plainGroups) {
+    if (row.datasheetId !== datasheetId) continue;
+    if (row.names.includes(shownName) || row.names.includes(rawName)) return row.group;
+  }
+  return undefined;
+};
+
+/** Beside one of these, a rule link only explains its text. */
+const EXPLAINING_PROFILES: readonly string[] = [ABILITY_PROFILE, ...CHOICE_ABILITY_PROFILES];
+/** What is read as an ability, the Transport and Orders boxes among them (`unitNumbers.ts`). */
+const ABILITY_PROFILES: readonly string[] = [...EXPLAINING_PROFILES, ...BOX_ABILITY_PROFILES];
 
 /** What the parser reads; every other type met on a datasheet goes into the run report. */
-const READ_PROFILES: ReadonlySet<string> = new Set([...ABILITY_PROFILES, UNIT_PROFILE, RANGED_PROFILE, MELEE_PROFILE]);
+const READ_PROFILES: ReadonlySet<string> = new Set([...ABILITY_PROFILES, UNIT_PROFILE, RANGED_PROFILE, MELEE_PROFILE, CTAN_POWERS_PROFILE]);
 
 const isAbilityProfile = (profile: XmlNode): boolean => ABILITY_PROFILES.indexOf(attr(profile, 'typeName') ?? '') !== -1;
 
@@ -64,7 +140,7 @@ const abilityText = (profile: XmlNode): string | undefined => {
 /** The listed types no datasheet held. */
 export const unusedAbilityProfiles = (
   met: ReadonlyMap<string, unknown>,
-  listed: readonly string[] = CHOICE_ABILITY_PROFILES
+  listed: readonly string[] = [...CHOICE_ABILITY_PROFILES, ...BOX_ABILITY_PROFILES]
 ): string[] => listed.filter((type) => !met.has(type));
 
 /** The profile types met that the parser does not read, sorted, with the number of units each. */
@@ -188,6 +264,7 @@ const isCrusadeContent = (node: XmlNode): boolean => /^\s*crusade content/i.test
 export interface NamedAbility {
   name: string;
   description: string;
+  group?: string;
 }
 
 /** Why something found beneath a datasheet is not one of its abilities. Most telling first. */
@@ -199,6 +276,8 @@ export const LEFT_OUT_CAUSES = [
   'weapon-ability',
   'explains-another',
   'excluded-model',
+  'removed-by-table',
+  'general-excluded',
   'hidden-entry',
   'crusade',
   'enhancement',
@@ -213,6 +292,10 @@ export interface LeftOut {
 
 /** One place an ability was found. */
 export interface Candidate extends NamedAbility {
+  /** Output name when it differs from the base `name` (e.g. "Deadly Demise D3"). */
+  displayName?: string;
+  /** True when a value suffix was applied (dedupe prefers valued over unvalued). */
+  valued?: boolean;
   /** Set when this occurrence does not count. */
   left?: LeftOut;
   /** The profile or rule it was read from, and the link that led to it. */
@@ -254,6 +337,10 @@ export interface AbilityContext {
   explainingLinks: ReadonlySet<string>;
   /** Model entries whose rules are not the unit's (`EXCLUDED_MODEL_ENTRIES`). */
   excludedModels: ReadonlySet<string>;
+  /** The faction catalogue file being parsed (used to scope shared-library `ADDED_RULES` rows). */
+  catalogueFile?: string;
+  /** Rule-link value overrides (`RULE_VALUE_OVERRIDES`). */
+  ruleValueOverrides?: readonly RuleValueOverride[];
 }
 
 /**
@@ -328,6 +415,8 @@ export const abilityContextFor = (
     listedAlthoughHidden: new Set(LISTED_ALTHOUGH_HIDDEN),
     explainingLinks: new Set(EXPLAINING_RULE_LINKS),
     excludedModels: new Set(EXCLUDED_MODEL_ENTRIES),
+    catalogueFile,
+    ruleValueOverrides: RULE_VALUE_OVERRIDES,
   };
 };
 
@@ -382,7 +471,7 @@ const hasProfile = (index: SourceIndex, holders: XmlNode[], typeNames: readonly 
   );
 
 /** A model entry, or an entry or group that has model entries beneath it. */
-const holdsModels = (index: SourceIndex, node: XmlNode, seen: Set<XmlNode> = new Set()): boolean => {
+export const holdsModels = (index: SourceIndex, node: XmlNode, seen: Set<XmlNode> = new Set()): boolean => {
   const type = attr(node, 'type');
   if (type === 'model' || type === 'unit' || hasProfile(index, [node], [UNIT_PROFILE])) return true;
   if (seen.has(node)) return false;
@@ -395,7 +484,7 @@ const holdsModels = (index: SourceIndex, node: XmlNode, seen: Set<XmlNode> = new
     .some((child) => META_SUBTREES.indexOf(attr(child, 'name') ?? '') === -1 && holdsModels(index, child, seen));
 };
 
-const pathStepOf = (node: XmlNode, links: XmlNode[]): PathStep => {
+export const pathStepOf = (node: XmlNode, links: XmlNode[]): PathStep => {
   const holders = [node].concat(links);
   const of = (read: (holder: XmlNode) => (string | undefined)[]): string[] =>
     holders.reduce<string[]>((out, holder) => out.concat(read(holder).filter((v): v is string => v !== undefined)), []);
@@ -446,21 +535,61 @@ export interface AbilitySurvey {
   profileTypes: string[];
 }
 
+const candidateDisplayName = (c: Candidate): string => c.displayName ?? c.name;
+
+/** A rule name without a trailing value such as `D3`, `5+`, `6"` or `1`. */
+const TRAILING_RULE_VALUE = /\s+(?:\d*D\d+(?:\+\d+)?|\d+["+]?)$/i;
+const baseRuleName = (name: string): string => name.replace(TRAILING_RULE_VALUE, '').trim();
+const isValuedCandidate = (c: Candidate): boolean =>
+  c.valued === true || baseRuleName(c.name) !== c.name.trim();
+
 /**
- * The occurrences that make a list: those not left out, a name once. One name twice only where
- * each is a different model's and the texts differ.
+ * The occurrences that make a list: those not left out, one per base name, preferring a valued
+ * entry over an unvalued one (e.g. "Deadly Demise D3" over "Deadly Demise", or an `Abilities`
+ * profile literally named "Feel No Pain 5+" over a bare "Feel No Pain" link). One base name
+ * twice only where each is a different model's and the texts differ.
  */
 export const keptCandidates = <T extends Candidate>(ordered: T[]): T[] => {
   const kept: T[] = [];
   ordered.forEach((candidate) => {
     if (candidate.left !== undefined) return;
-    const same = kept.filter((k) => k.name === candidate.name);
+    const base = baseRuleName(candidate.name);
+    const valued = isValuedCandidate(candidate);
+    const sameIndexes: number[] = [];
+    kept.forEach((k, i) => {
+      if (baseRuleName(k.name) === base) sameIndexes.push(i);
+    });
+    if (sameIndexes.length === 0) {
+      kept.push(candidate);
+      return;
+    }
+    if (valued) {
+      if (sameIndexes.every((i) => !isValuedCandidate(kept[i]))) {
+        kept[sameIndexes[0]] = candidate;
+        return;
+      }
+      if (
+        sameIndexes.some(
+          (i) =>
+            isValuedCandidate(kept[i]) &&
+            candidateDisplayName(kept[i]) === candidateDisplayName(candidate)
+        )
+      ) {
+        return;
+      }
+      // Two distinct values for the same base rule (e.g. "Scouts 9\"" and "Scouts 5\"") are kept.
+      kept.push(candidate);
+      return;
+    } else if (sameIndexes.some((i) => isValuedCandidate(kept[i]))) {
+      return;
+    }
+    const same = sameIndexes.map((i) => kept[i]);
     const otherModel =
       candidate.owner !== undefined &&
       same.every(
         (k) => k.owner !== undefined && k.owner !== candidate.owner && !sameText(k.description, candidate.description)
       );
-    if (same.length === 0 || otherModel) kept.push(candidate);
+    if (otherModel) kept.push(candidate);
   });
   return kept;
 };
@@ -492,7 +621,7 @@ const walkDatasheet = (
     if (type === undefined) return;
     profileTypes.add(type);
     // A choice profile with no single text cannot be read, so it is reported like an unread type.
-    if (CHOICE_ABILITY_PROFILES.indexOf(type) !== -1 && abilityText(profile) === undefined) {
+    if (type !== ABILITY_PROFILE && ABILITY_PROFILES.indexOf(type) !== -1 && abilityText(profile) === undefined) {
       profileTypes.add(type + ' (not one characteristic)');
     }
   };
@@ -522,7 +651,8 @@ const walkDatasheet = (
     text: string | undefined,
     frame: Frame,
     how: { infoGroup: boolean; inlineRule: boolean; ruleLink: boolean },
-    part?: Candidate['part']
+    part?: Candidate['part'],
+    extra?: { displayName?: string; valued?: boolean }
   ): void => {
     if (name === undefined || text === undefined || text.trim() === '') return;
     const candidate: Candidate = {
@@ -530,6 +660,8 @@ const walkDatasheet = (
       description: text.trim(),
       via: { ...how, rootLink: frame.rootLink, depth: frame.path.length - 1 },
     };
+    if (extra?.displayName !== undefined) candidate.displayName = extra.displayName;
+    if (extra?.valued === true) candidate.valued = true;
     if (part !== undefined) candidate.part = part;
     if (frame.left !== undefined) candidate.left = frame.left;
     if (frame.owner !== undefined) candidate.owner = frame.owner;
@@ -542,9 +674,11 @@ const walkDatasheet = (
     if (listed) diagnostics.listedHiddenProfiles.add(id);
     // A listed profile is judged without its `hidden` attribute; its modifiers still apply.
     const judged = judge(listed ? { ...profile, '@_hidden': 'false' } : profile, frame);
+    // BSData names a box's profile after the unit: the ability is named after the box.
+    const type = attr(profile, 'typeName') ?? '';
     add(
       found,
-      attr(profile, 'name'),
+      BOX_ABILITY_PROFILES.includes(type) ? type : attr(profile, 'name'),
       abilityText(profile),
       judged,
       { infoGroup, inlineRule: false, ruleLink: false },
@@ -577,6 +711,15 @@ const walkDatasheet = (
     } else if (frame.excludedModel && frame.left === undefined) {
       judged = { ...judged, left: { cause: 'excluded-model', detail: 'a rule of an entry in EXCLUDED_MODEL_ENTRIES' } };
     }
+    const nameMod = applyRuleNameModifiers(
+      name,
+      link,
+      { catalogueId: judged.catalogueIds[0], path: judged.path, forces: context.forces },
+      context.ruleValueOverrides ?? RULE_VALUE_OVERRIDES,
+      judged.left === undefined ? diagnostics.ruleValueOverridesMet : undefined
+    );
+    nameMod.unknownConditions.forEach((c) => unknownConditions.push(describeCondition(index, c)));
+    nameMod.unsupportedTypes.forEach((t) => unknownConditions.push('unsupported name modifier type: ' + t));
     const onSheet = frame.path.length === 1 && !infoGroup && link !== undefined;
     add(
       onSheet ? sheetRules : found,
@@ -584,7 +727,10 @@ const walkDatasheet = (
       rule.description,
       judged,
       { infoGroup, inlineRule: link === undefined, ruleLink: link !== undefined },
-      link === undefined ? { node: rule } : { node: rule, link }
+      link === undefined ? { node: rule } : { node: rule, link },
+      nameMod.displayName !== name || nameMod.valued
+        ? { displayName: nameMod.displayName, valued: nameMod.valued }
+        : undefined
     );
   };
 
@@ -620,7 +766,7 @@ const walkDatasheet = (
       if (stack.has(group)) return;
       stack.add(group);
       const inner = judge(group, link === undefined ? frame : judge(link, frame));
-      read(group, inner, true, hasProfile(index, [group], ABILITY_PROFILES), wargear);
+      read(group, inner, true, hasProfile(index, [group], EXPLAINING_PROFILES), wargear);
       stack.delete(group);
     });
 
@@ -671,9 +817,9 @@ const walkDatasheet = (
 
     // Reported only for an entry with no ability or weapon profile of its own.
     const wargear =
-      modelBearing || hasProfile(index, holders, [...ABILITY_PROFILES, RANGED_PROFILE, MELEE_PROFILE]) ? '' : names[0];
+      modelBearing || hasProfile(index, holders, [...ABILITY_PROFILES, RANGED_PROFILE, MELEE_PROFILE, CTAN_POWERS_PROFILE]) ? '' : names[0];
     // Beside a wargear entry's own Abilities profile, its rules only explain that text.
-    const explained = !modelBearing && hasProfile(index, holders, ABILITY_PROFILES);
+    const explained = !modelBearing && hasProfile(index, holders, EXPLAINING_PROFILES);
     const frameOf = (i: number): Frame => (isSheet && i > 0 ? { ...frame, rootLink: true } : frame);
     holders.forEach((holder, i) => read(holder, frameOf(i), false, explained, wargear));
     holders.forEach((holder, i) => {
@@ -695,6 +841,51 @@ const walkDatasheet = (
     rootLink: false,
   });
 
+  // Apply general exclusions ("Unit Composition") and per-datasheet removals (`REMOVED_RULES`).
+  const datasheetId = attr(datasheet, 'id');
+  const removals = datasheetId === undefined ? [] : REMOVED_RULES.filter((r) => r.datasheetId === datasheetId);
+  const markRemoved = (list: Candidate[]): void => {
+    list.forEach((c) => {
+      if (c.left !== undefined) return;
+      if (GENERAL_EXCLUDED_RULES.has(c.name)) {
+        c.left = { cause: 'general-excluded', detail: 'excluded by GENERAL_EXCLUDED_RULES' };
+        return;
+      }
+      const removal = removals.find((r) => r.name === c.name);
+      if (removal !== undefined) {
+        c.left = { cause: 'removed-by-table', detail: removal.reason };
+        diagnostics.removedRulesMet.add(removedRuleKey(removal));
+      }
+    });
+  };
+  markRemoved(found);
+  markRemoved(sheetRules);
+
+  // Inject `ADDED_RULES` rows for this datasheet; fail if missing target or BSData now provides it.
+  const addedRuleEntries = resolveAddedRules(index, datasheetId, undefined, context.catalogueFile);
+  const existing = found.concat(sheetRules).filter((c) => c.left === undefined);
+  addedRuleEntries.forEach(({ row, name, displayName, valued, description, node }) => {
+    const key = addedRuleKey(row);
+    if (node === undefined || name === '' || description === '') {
+      diagnostics.addedRuleProblems.add(key + ': target rule/profile not found');
+      return;
+    }
+    if (existing.some((c) => c.name === name && (!row.suffix || c.displayName === displayName))) {
+      diagnostics.addedRuleProblems.add(key + ': BSData already provides ' + name);
+      return;
+    }
+    diagnostics.addedRulesMet.add(key);
+    const candidate: Candidate = {
+      name,
+      description,
+      via: { infoGroup: false, inlineRule: false, ruleLink: row.ruleId !== undefined, rootLink: false, depth: 0 },
+      part: { node },
+    };
+    if (displayName !== name) candidate.displayName = displayName;
+    if (valued) candidate.valued = true;
+    sheetRules.push(candidate);
+  });
+
   // A rule the datasheet itself links keeps its place in the list, wherever else it is met.
   const listed = sheetRules.filter((c) => c.left === undefined);
   const ordered = found
@@ -703,7 +894,15 @@ const walkDatasheet = (
 
   return {
     added,
-    abilities: keptCandidates(ordered).map(({ name, description }) => ({ name, description })),
+    abilities: keptCandidates(ordered).map((c) => {
+      const ability: NamedAbility = {
+        name: normaliseRuleName(candidateDisplayName(c)),
+        description: stripAbilityMarkup(c.description),
+      };
+      const group = choiceAbilityGroupOf(datasheetId, c);
+      if (group !== undefined) ability.group = group;
+      return ability;
+    }),
     candidates: found.concat(sheetRules),
     ordered,
     unknownConditions: Array.from(new Set(unknownConditions)),
@@ -731,6 +930,10 @@ export const surveyAbilities = (
       counted.listedHiddenProfiles.forEach((id) => diagnostics.listedHiddenProfiles.add(id));
       counted.judgedRulesMet.forEach((id) => diagnostics.judgedRulesMet.add(id));
       counted.explainingLinksMet.forEach((id) => diagnostics.explainingLinksMet.add(id));
+      counted.ruleValueOverridesMet.forEach((id) => diagnostics.ruleValueOverridesMet.add(id));
+      counted.addedRulesMet.forEach((id) => diagnostics.addedRulesMet.add(id));
+      counted.addedRuleProblems.forEach((id) => diagnostics.addedRuleProblems.add(id));
+      counted.removedRulesMet.forEach((id) => diagnostics.removedRulesMet.add(id));
       return survey;
     }
     more.forEach((category) => addable.add(category));
@@ -747,7 +950,8 @@ export const recordAbilities = (
   skip?: ReadonlySet<XmlNode>
 ): AbilitySurvey => {
   const survey = surveyAbilities(index, datasheet, context, diagnostics, skip);
-  const listed = new Set(survey.abilities.map((a) => a.name));
+  // Compare against base names: `survey.abilities` holds valued output names ("Deadly Demise D3").
+  const listed = new Set(keptCandidates(survey.ordered).map((c) => c.name));
   const causes = new Map<string, number>();
   survey.candidates.forEach(({ name, left }) => {
     if (left === undefined || listed.has(name)) return;
@@ -769,12 +973,3 @@ export const recordAbilities = (
   });
   return survey;
 };
-
-/** `surveyAbilities`' list, with what was left out recorded in the run's diagnostics. */
-export const collectAbilities = (
-  index: SourceIndex,
-  datasheet: XmlNode,
-  context: AbilityContext,
-  diagnostics: RunDiagnostics,
-  unitLabel: string
-): NamedAbility[] => recordAbilities(index, datasheet, context, diagnostics, unitLabel).abilities;

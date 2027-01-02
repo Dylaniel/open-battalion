@@ -1,7 +1,9 @@
-# Batch 22 — automatic fresh-session handover
+# Batch 31 — automatic fresh-session handover (formerly Batch 22)
 
-> **Draft (2026-12-25) — awaiting owner approval and placement in `Order of work`.**
-> Keep this file as the spec for `24.00`. Do not edit active orchestrator rules or implement until the owner approves the task.
+> **Draft (2026-12-25; renumbered 2027-01-01) — optional, unscheduled.** Only needed ahead of Batch 27 (formerly Batch 8) if `24.01`'s 5-compaction handover feels insufficient.
+> Keep this file as the spec for `32.00` (formerly `24.00`). Do not edit active orchestrator rules or implement until the owner approves the task.
+>
+> **Taken out of it (owner, 2026-12-25): 24.01**, in Batch 18 (merged 2026-12-26, `8933322`): for Claude Code and Antigravity alike, and the trigger is **five auto compactions**, not 2–3 finished tasks (the owner first said four, then found that low enough to hit ordinary sessions). The scope ceiling and the hop cap below hold for it too. It hands over at a clean point even inside a long task, as long as a step was finished since the last hand-off. Hand-off prompts open with `/goal `, and Antigravity's native `ConversationService/CreateConversation` launch shipped in 24.01. The checking helper and the CLI wrapper stay here, not started.
 
 ## Why
 
@@ -15,7 +17,7 @@ Long multi-task batches cause orchestrator context to bloat and compact (a compa
 - **Stop when empty or blocked:** if `remainingTasks` is empty, or every remaining task is blocked/waiting on the owner, **no handover is created** — the session stops and reports normally.
 - **Progress and hop cap:** at least one task must finish/merge before handing off (`remainingTasks.length < previousRemaining.length`), and total handover hops cannot exceed `originalScope.length`, preventing infinite zero-progress chains.
 
-## 24.00 Automatic fresh-session handover for Antigravity and Claude Code
+## 32.00 Automatic fresh-session handover for Antigravity and Claude Code (formerly 24.00)
 
 *(High tier: orchestrator automation and scope-ceiling guards; fresh review + adversarial script QA.)*
 

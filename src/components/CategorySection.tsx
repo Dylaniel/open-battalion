@@ -40,7 +40,7 @@ export default function CategorySection({
 }: CategorySectionProps) {
   return (
     <SurfaceCard padding="sm">
-      <div className="flex items-center justify-between px-1 py-1 text-left text-base font-bold uppercase tracking-wide text-of-ink dark:text-of-ink-dark">
+      <div className="flex scroll-mt-of-under-topbar items-center justify-between px-1 py-1 text-left text-base font-bold uppercase tracking-wide text-of-ink dark:text-of-ink-dark">
         <span>{category}</span>
         <StepperButton
           variant="create"
@@ -48,7 +48,7 @@ export default function CategorySection({
           title={`Add to ${category}`}
           aria-label={`Add to ${category}`}
           aria-expanded={isExpanded}
-          className="ml-2"
+          className="ml-2 scroll-mt-of-under-topbar"
         >
           <svg
             aria-hidden="true"

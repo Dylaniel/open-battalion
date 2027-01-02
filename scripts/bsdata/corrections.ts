@@ -1,10 +1,11 @@
 /**
  * Hand-made corrections of what BSData has wrong: weapon numbers, keywords and names, statlines,
- * and the names and texts of abilities (task 19.30, extended by 20.20). The rows live in the
+ * the names and texts of abilities (task 19.30, extended by 20.20), and a selection constraint's
+ * number (task 21.00). The rows live in the
  * private data repo, not here: this module names no value. It reads and checks the file's text,
  * applies the rows, and says which rows were never used. Weapon rows are applied as a profile is
- * read (`correctCharacteristics`); statline and ability rows to the XML itself while a datasheet
- * is built (`correctProfiles`), since those are read in many places. Importing it does nothing,
+ * read (`correctCharacteristics`); statline, ability and constraint rows to the XML itself while a
+ * datasheet is built (`correctProfiles`), since those are read in many places. Importing it does nothing,
  * so tests can.
  */
 
@@ -12,8 +13,10 @@ import * as fs from 'fs';
 import * as path from 'path';
 import type { Unit } from '../../src/types/army';
 import { ABILITY_PROFILE, CHOICE_ABILITY_PROFILES } from './abilities';
-import { attr, listOf, resolve, slug, textOf } from './common';
+import { stripAbilityMarkup } from './addedRules';
+import { attr, listOf, resolve, slug, textOf, toNumber } from './common';
 import type { SourceIndex, XmlNode } from './common';
+import { BOX_ABILITY_PROFILES } from './unitNumbers';
 
 /** The file's name, in the data repo's `10th/` and linked under `src/data/`. */
 export const CORRECTIONS_FILE_NAME = 'stat-corrections.json';
@@ -26,11 +29,11 @@ const DICE = /^([1-9]\d*|([1-9]\d*)?[Dd][36](\+[1-9]\d*)?)$/;
  * would be written as 0 or dropped (`toNumber`), so it is refused.
  */
 const VALUE_FORMS = new Map<string, RegExp>([
-  ['Range', /^([1-9]\d*"?|N\/A|Melee)$/], // N/A and Melee are written as "Melee"
+  ['Range', /^([1-9]\d*"?|N\/A|Melee)$/], // N/A stays N/A on a ranged weapon
   ['A', DICE],
   ['BS', /^([2-6]\+?|N\/A|n\/a)$/], // N/A: no roll to hit, the skill is left out
   ['WS', /^[2-6]\+?$/],
-  ['S', /^(0|[1-9]\d*)$/], // the data holds only a whole number
+  ['S', /^(0|[1-9]\d*|([1-9]\d*)?D[36](\+[1-9]\d*)?)$/], // whole number or upper-case dice expression
   ['AP', /^(-|0|-[1-9]\d*)$/], // an ASCII minus; "-" is 0
   ['D', DICE],
   ['Keywords', /^(-|[^,\s][^\n]*)$/], // a comma-separated list; "-" is none
@@ -50,8 +53,13 @@ const STATLINE = new Set(['M', 'T', 'SV', 'W', 'LD', 'OC']);
 export const CORRECTABLE = Array.from(VALUE_FORMS.keys());
 
 export interface Correction {
-  /** BSData id of the profile; in a row whose `bsdata` is `null`, of the entry that lacks the text. */
+  /**
+   * BSData id of the profile; in a row whose `bsdata` is `null`, of the entry that lacks the text; in
+   * a constraint row (`constraintId` in the file), of the constraint.
+   */
   profileId: string;
+  /** A row that corrects a `selections` min or max constraint's number. */
+  constraint?: true;
   /** BSData id of the datasheet; without it the row holds for every datasheet using the profile. */
   datasheetId?: string;
   characteristic: string;
@@ -65,11 +73,74 @@ export interface Correction {
   ability?: string;
 }
 
-const KEYS = ['profileId', 'datasheetId', 'characteristic', 'bsdata', 'value', 'source', 'ability'];
+const KEYS = ['profileId', 'constraintId', 'datasheetId', 'characteristic', 'bsdata', 'value', 'source', 'ability'];
+/** What a constraint row has in place of a characteristic: the constraint's `field`. */
+const CONSTRAINT = 'selections';
+/** A constraint row's keys that belong to a profile row. */
+const PROFILE_KEYS = ['profileId', 'characteristic', 'ability'];
+const WHOLE_NUMBER = /^\d+$/;
 
 const textValue = (value: unknown): string | undefined => {
   if (typeof value === 'number' && Number.isFinite(value)) return String(value);
   return typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined;
+};
+
+/**
+ * Comparable form of a characteristic value as the parser reads it, so rows whose `bsdata` and
+ * `value` are one value in two spellings (e.g. `12"` and `12`, `3+` and `3`, `-` and `0` for AP)
+ * are refused as no-ops.
+ */
+const normalizeForCompare = (characteristic: string, raw: string, constraint: boolean): string => {
+  const s = raw.trim();
+  if (constraint) return WHOLE_NUMBER.test(s) ? String(parseInt(s, 10)) : s;
+  switch (characteristic) {
+    case 'Range': {
+      if (/^(melee|n\/a)$/i.test(s)) return s.toLowerCase();
+      const stripped = s.replace(/["\u2033]$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    case 'A':
+    case 'D':
+    case 'S': {
+      if (DICE.test(s)) return s.replace(/d/g, 'D');
+      return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+    }
+    case 'BS':
+    case 'WS': {
+      if (/^n\/a$/i.test(s)) return 'n/a';
+      const stripped = s.replace(/\+$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    case 'AP':
+      return s === '-' || s === '0' ? '0' : s;
+    case 'Keywords': {
+      if (s === '-') return '';
+      return s
+        .split(',')
+        .map((k) => k.trim().replace(/\s+/g, ' '))
+        .filter((k) => k !== '' && k !== '-')
+        .join(', ');
+    }
+    case 'M': {
+      if (s === '-' || /^n\/a$/i.test(s)) return '0';
+      const plus = /^([1-9]\d*)(?:"\+|"\s*\+|\+"|\+)$/.exec(s);
+      if (plus !== null) return plus[1] + '+';
+      const stripped = s.replace(/["\u2033]$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    case 'T':
+    case 'W':
+    case 'OC':
+      if (s === '-' || /^n\/a$/i.test(s)) return '0';
+      return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+    case 'SV':
+    case 'LD': {
+      const stripped = s.replace(/\+$/, '');
+      return /^\d+$/.test(stripped) ? String(parseInt(stripped, 10)) : s;
+    }
+    default:
+      return s;
+  }
 };
 
 /** The rows of the file's text. Throws, naming every fault, if anything about it is wrong. */
@@ -81,6 +152,7 @@ export const parseCorrections = (text: string): Correction[] => {
     throw new Error('not valid JSON: ' + (error instanceof Error ? error.message : String(error)));
   }
   if (!Array.isArray(parsed)) throw new Error('the top level must be an array of rows');
+  if (parsed.length === 0) throw new Error('the corrections list must not be empty');
 
   const problems: string[] = [];
   const rows: Correction[] = [];
@@ -101,13 +173,20 @@ export const parseCorrections = (text: string): Correction[] => {
       if (value === undefined) problems.push(where + '"' + key + '" is missing or empty');
       return value ?? '';
     };
+    const constraint = record.constraintId !== undefined;
+    if (constraint) {
+      PROFILE_KEYS.filter((key) => record[key] !== undefined).forEach((key) =>
+        problems.push(where + '"' + key + '" does not belong in a row with "constraintId"')
+      );
+    }
     const row: Correction = {
-      profileId: read('profileId'),
-      characteristic: read('characteristic'),
-      bsdata: record.bsdata === null ? null : read('bsdata'),
+      profileId: read(constraint ? 'constraintId' : 'profileId'),
+      characteristic: constraint ? CONSTRAINT : read('characteristic'),
+      bsdata: record.bsdata === null && !constraint ? null : read('bsdata'),
       value: read('value'),
       source: read('source'),
     };
+    if (constraint) row.constraint = true;
     if (record.datasheetId !== undefined) row.datasheetId = read('datasheetId');
     if (row.bsdata === null) {
       row.ability = read('ability');
@@ -117,14 +196,21 @@ export const parseCorrections = (text: string): Correction[] => {
     } else if (record.ability !== undefined) {
       problems.push(where + '"ability" belongs to a row with "bsdata": null only');
     }
-    const form = VALUE_FORMS.get(row.characteristic);
+    const form = constraint ? WHOLE_NUMBER : VALUE_FORMS.get(row.characteristic);
     if (row.characteristic !== '' && form === undefined) {
       problems.push(where + 'unknown characteristic "' + row.characteristic + '" (one of ' + CORRECTABLE.join(', ') + ')');
     }
     if (form !== undefined && row.value !== '' && !form.test(row.value)) {
       problems.push(where + '"value" "' + row.value + '" is not a form ' + row.characteristic + ' can take');
     }
-    if (row.value !== '' && row.value === row.bsdata) problems.push(where + '"value" is the same as "bsdata"');
+    if (
+      row.value !== '' &&
+      row.bsdata !== null &&
+      normalizeForCompare(row.characteristic, row.value, constraint) ===
+        normalizeForCompare(row.characteristic, row.bsdata, constraint)
+    ) {
+      problems.push(where + '"value" is the same as "bsdata"');
+    }
     const overlaps = rows.some(
       (other) =>
         other.profileId === row.profileId &&
@@ -152,8 +238,8 @@ const dataSourceOf = (outDir: string, root: string): string | undefined => {
 /** Relinking without `--source` picks the main data folder, whatever this checkout was linked to. */
 const relink = (source: string | undefined): string =>
   source === undefined
-    ? '`npm run link:data` (with the same `--source` as before, if it was given one)'
-    : '`npm run link:data -- --source "' + source + '"`';
+    ? '`node scripts/link-data.mjs` (with the same `--source` as before, if it was given one)'
+    : '`node scripts/link-data.mjs --source "' + source + '"`';
 
 /** Where a row is to be changed, for the messages about a row that is wrong. */
 export const editHint = (outDir: string, root: string): string => {
@@ -210,7 +296,7 @@ export const newCorrectionRun = (rows: Correction[]): CorrectionRun => ({
 });
 
 const describeRow = (row: Correction): string =>
-  (row.bsdata === null ? 'entry ' : 'profile ') +
+  (row.constraint ? 'constraint ' : row.bsdata === null ? 'entry ' : 'profile ') +
   row.profileId +
   (row.datasheetId === undefined ? '' : ' on datasheet ' + row.datasheetId) +
   ', ' +
@@ -237,7 +323,9 @@ export const correctCharacteristics = (
     if (row.datasheetId !== undefined && row.datasheetId !== datasheetId) return;
     const now = characteristics.get(row.characteristic);
     if (melee && row.characteristic === 'Range') problems.push(describeRow(row) + ': a melee weapon has no range');
-    else if (now === undefined) problems.push(describeRow(row) + ': the profile has no such characteristic');
+    else if (!melee && row.characteristic === 'Range' && /^melee$/i.test(row.value.trim())) {
+      problems.push(describeRow(row) + ': a ranged weapon cannot have range Melee');
+    } else if (now === undefined) problems.push(describeRow(row) + ': the profile has no such characteristic');
     else if (now !== row.bsdata) problems.push(describeRow(row) + ': BSData does not have the value the row expects');
     else {
       result.set(row.characteristic, row.value);
@@ -247,7 +335,8 @@ export const correctCharacteristics = (
   return { characteristics: result, applied, problems };
 };
 
-const isAbilityType = (type: string): boolean => type === ABILITY_PROFILE || CHOICE_ABILITY_PROFILES.includes(type);
+const isAbilityType = (type: string): boolean =>
+  type === ABILITY_PROFILE || CHOICE_ABILITY_PROFILES.includes(type) || BOX_ABILITY_PROFILES.includes(type);
 
 /** An ability profile's text node: "Description", or the one characteristic of a choice type. */
 const textNodeOf = (profile: XmlNode): XmlNode | undefined => {
@@ -274,8 +363,12 @@ const textModifiers = (profile: XmlNode, text: string): XmlNode[] => {
 const holdsAbility = (index: SourceIndex, holder: XmlNode, name: string, seen: Set<XmlNode> = new Set()): boolean => {
   if (seen.has(holder)) return false;
   seen.add(holder);
-  const named = (profile: XmlNode): boolean =>
-    isAbilityType(attr(profile, 'typeName') ?? '') && slug(attr(profile, 'name') ?? '') === slug(name);
+  // A box's profile (Transport, Orders) holds the ability of its type, whatever it is named.
+  const named = (profile: XmlNode): boolean => {
+    const type = attr(profile, 'typeName') ?? '';
+    const holds = BOX_ABILITY_PROFILES.includes(type) ? type : attr(profile, 'name') ?? '';
+    return isAbilityType(type) && slug(holds) === slug(name);
+  };
   const linked = listOf(holder, 'infoLinks', 'infoLink')
     .map((link) => resolve(index, attr(link, 'targetId')))
     .filter((target): target is XmlNode => target !== undefined);
@@ -287,8 +380,9 @@ const holdsAbility = (index: SourceIndex, holder: XmlNode, name: string, seen: S
   );
 };
 
-/** Whether the unit shows what an ability row set. */
+/** Whether the unit shows what an ability row set; a constraint row's number only has to be read. */
 const shows = (unit: Unit, row: Correction): boolean => {
+  if (row.constraint) return true;
   const abilities = unit.abilities
     .concat(
       Object.values(unit.modelGroups ?? {}).flatMap((group) =>
@@ -299,7 +393,8 @@ const shows = (unit: Unit, row: Correction): boolean => {
   return abilities.some((ability) =>
     row.characteristic === 'name'
       ? ability.name === row.value || ability.name.startsWith(row.value + ' ')
-      : ability.description.includes(row.value) && (row.ability === undefined || ability.name === row.ability)
+      : ability.description.includes(stripAbilityMarkup(row.value)) &&
+        (row.ability === undefined || ability.name === row.ability)
   );
 };
 
@@ -347,12 +442,12 @@ export const correctProfiles = (
   index: SourceIndex
 ): ProfileCorrections => {
   const undo: (() => void)[] = [];
-  const changed: { row: Correction; read: () => boolean }[] = [];
-  /** Writes an ability row's value into these places; the row is judged once the unit is built. */
-  const write = (row: Correction, places: { node: XmlNode; key: string }[]): void => {
+  const changed: { row: Correction; read: () => boolean; of?: string }[] = [];
+  /** Writes an ability or constraint row's value into these places; judged once the unit is built. */
+  const write = (row: Correction, places: { node: XmlNode; key: string }[], of?: string): void => {
     const marks = places.map(({ node, key }) => watched(node, key, row.value));
     undo.push(() => marks.forEach((mark) => mark.restore()));
-    changed.push({ row, read: () => marks.some((mark) => mark.read()) });
+    changed.push({ row, read: () => marks.some((mark) => mark.read()), of });
   };
   const fail = (row: Correction, what: string): void => {
     run.problems.add(describeRow(row) + ': ' + what);
@@ -362,6 +457,15 @@ export const correctProfiles = (
     if (row.datasheetId !== undefined && row.datasheetId !== datasheetId) return;
     const found = index.byId.get(row.profileId)?.node;
     if (found === undefined) return;
+
+    if (row.constraint) {
+      const bound = attr(found, 'type');
+      if (attr(found, 'field') !== CONSTRAINT || (bound !== 'min' && bound !== 'max')) {
+        fail(row, 'not a selections constraint');
+      } else if (toNumber(attr(found, 'value')) !== Number(row.bsdata)) fail(row, another);
+      else write(row, [{ node: found, key: '@_value' }], bound);
+      return;
+    }
     const type = attr(found, 'typeName') ?? '';
 
     if (row.bsdata === null) {
@@ -433,12 +537,12 @@ export const correctProfiles = (
     settle: (unit) => {
       changed
         .filter(({ row, read }) => read() && shows(unit, row))
-        .forEach(({ row }) => {
+        .forEach(({ row, of }) => {
           run.used.add(row);
-          const what = row.ability ?? row.value.split('\n')[0].slice(0, 40);
+          const what = row.constraint ? 'constraint ' + row.profileId : row.ability ?? row.value.split('\n')[0].slice(0, 40);
           run.applied.set(
             [unit.faction, unit.id, row.profileId, row.characteristic, row.ability].join('|'),
-            unit.faction + ' / ' + unit.name + ': ' + what + ' - ' + (row.ability === undefined ? row.characteristic : 'added')
+            unit.faction + ' / ' + unit.name + ': ' + what + ' - ' + (of ?? (row.ability === undefined ? row.characteristic : 'added'))
           );
         });
     },

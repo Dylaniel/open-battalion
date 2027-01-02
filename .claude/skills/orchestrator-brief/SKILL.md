@@ -1,6 +1,6 @@
 ---
 name: orchestrator-brief
-description: Orchestrator only. Use before spawning any OpenForge sub-agent (implementer, fixer, reviewer, QA tester, design agent) and when its report comes back - choosing the agent type and model tier, writing the brief, and checking the result instead of trusting the summary. Templates in templates.md.
+description: Orchestrator only. Use before spawning any OpenBattalion sub-agent (implementer, fixer, reviewer, QA tester, design agent) and when its report comes back - choosing the agent type and model tier, writing the brief, and checking the result instead of trusting the summary. Templates in templates.md.
 user-invocable: false
 ---
 
@@ -12,9 +12,9 @@ The rules (role, caps, Opus escalation, standing authorization) are in `.agents/
 
 | Work | Type | Notes |
 |---|---|---|
-| Code, data, script or config change; fix passes for review or QA | `openforge-implementer` | One branch per task (`task-<id>-<slug>`). Fix passes are always a **fresh** implementer, never the author. It has no browser (owner decision 2026-12-21): QA or you check the running app. |
-| Static review of a change | `openforge-reviewer` | Preloads `reviewer-checklist`. Fresh per review. See `orchestrator-review-gate`. |
-| Adversarial runtime or data QA | `openforge-qa` | Preloads `qa-browser-harness`. Fresh per pass and per loop. See `orchestrator-qa-loop`. |
+| Code, data, script or config change; fix passes for review or QA | `openbattalion-implementer` | One branch per task (`task-<id>-<slug>`). Fix passes are always a **fresh** implementer, never the author. It has no browser (owner decision 2026-12-21): QA or you check the running app. |
+| Static review of a change | `openbattalion-reviewer` | Preloads `reviewer-checklist`. Fresh per review. See `orchestrator-review-gate`. |
+| Adversarial runtime or data QA | `openbattalion-qa` | Preloads `qa-browser-harness`. Fresh per pass and per loop. See `orchestrator-qa-loop`. |
 | Design of a task, before anyone builds it | `Plan` | Which tasks need one, and who does what: `tasks/taskImplDesign/README.md`. You don't write designs yourself. It writes `tasks/taskImplDesign/<id>-<title>.md` and nothing else (or returns the text, and you save it as it is). Check it against the code, bring the owner the product choices, then commit it. The implementer is always a different agent, and its brief names the design. |
 | Read-only investigation | `Explore`, or `Plan` when it needs judgment | Tell it where in the scratchpad to write its output; it changes nothing in the repo. |
 
@@ -24,7 +24,7 @@ The tier table, the task-to-tier matrix and the effort rules are in ORCHESTRATOR
 - pass `model` by family alias (`haiku`, `sonnet`), never a version id;
 - pass `effort` (`low`, `medium` or `high`; never above `high`), and put the choice in the description, e.g. "Review 6.20 (haiku, medium)".
 
-Under another tool, use its equivalent settings (for Antigravity: always pass `Model`, normally `"flash"`, and load context and roles by hand; see `.agents/ANTIGRAVITY.md`). If the role types aren't available, define them or open the brief with the role text from the matching file in `.claude/agents/`, and list the relevant folder READMEs, `.claude/rules/` files and `.claude/skills/` paths under Required reading.
+Under another tool, use its equivalent settings (for Antigravity: always pass `Model` — preferring `"Gemini Helium (High)"`, `"Gemini Helium (Medium)"`, or `"Gemini Helium (Low)"` per effort tier, or `"flash"` / `"flash_lite"` — and load context and roles by hand; see `.agents/ANTIGRAVITY.md`). If the role types aren't available, define them or open the brief with the role text from the matching file in `.claude/agents/`, and list the relevant folder READMEs, `.claude/rules/` files and `.claude/skills/` paths under Required reading.
 
 ## 3. Write the brief
 

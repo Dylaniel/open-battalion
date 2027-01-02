@@ -126,7 +126,7 @@ describe('10th edition', () => {
   it('gives the composition warnings of getArmyCompositionWarnings', () => {
     const warnings = tenth.getCompositionWarnings(army);
     expect(warnings.length).toBeGreaterThan(0);
-    expect(warnings).toEqual(getArmyCompositionWarnings(army));
+    expect(warnings).toEqual(getArmyCompositionWarnings(army, tenth.allyRules));
   });
 });
 
@@ -158,5 +158,19 @@ describe('11th edition', () => {
 
   it('totals an army as the sum of its units', () => {
     expect(eleventh.calculateArmyPoints(army)).toBe(getArmyTotalPoints(army));
+  });
+});
+
+describe('limits on copies of a datasheet (task 21.91)', () => {
+  it('has the 10th edition numbers, and none yet for 11th', () => {
+    expect(tenth.copyLimits).toMatchObject({ datasheet: 3, battlelineOrTransport: 6, unique: 1 });
+    expect(eleventh.copyLimits).toBeNull();
+  });
+});
+
+describe('the Warlord and exclusion rules of each edition', () => {
+  it('are the table in 10th and absent in 11th', () => {
+    expect(getEdition('10th').armyRules?.mustBeWarlord).toContain('Ghazghkull Thraka');
+    expect(getEdition('11th').armyRules).toBeNull();
   });
 });

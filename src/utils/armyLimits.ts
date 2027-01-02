@@ -1,6 +1,8 @@
 import { Army } from '../types/army';
 import { EDITIONS, getEdition } from '../editions/registry';
+import { getAllyGrowthError } from './allyLimits';
 import { getArmyUnits } from './armyDefinitions';
+import { getExclusionGrowthError } from './armyRules';
 import {
   CRUCIBLE_LIMIT_MESSAGE,
   MAX_CRUCIBLE_UNITS,
@@ -8,6 +10,7 @@ import {
   countArmyItems,
   countCrucibleUnits,
 } from './armyCompositionWarnings';
+import { getCopyGrowthError } from './unitCopyLimits';
 
 export { CRUCIBLE_LIMIT_MESSAGE, MAX_CRUCIBLE_UNITS, countArmyItems, countCrucibleUnits };
 
@@ -116,6 +119,24 @@ export const getCrucibleLimitError = (currentArmy: Army, nextArmy: Army): string
   return nextCount > MAX_CRUCIBLE_UNITS && nextCount > currentCount ? CRUCIBLE_LIMIT_MESSAGE : null;
 };
 
+/** Error message if `nextArmy` adds a unit over its edition's limit on copies, else `null`. */
+export const getCopyLimitError = (currentArmy: Army, nextArmy: Army): string | null => {
+  const { copyLimits } = getEdition(nextArmy.edition);
+  return copyLimits === null ? null : getCopyGrowthError(currentArmy, nextArmy, copyLimits);
+};
+
+/** Error message if `nextArmy` puts together units its edition keeps apart, else `null`. */
+export const getExclusionLimitError = (currentArmy: Army, nextArmy: Army): string | null => {
+  const { armyRules } = getEdition(nextArmy.edition);
+  return armyRules === null ? null : getExclusionGrowthError(currentArmy, nextArmy, armyRules);
+};
+
+/** Error message if `nextArmy` takes more allied units or points than its edition allows. */
+export const getAllyLimitError = (currentArmy: Army, nextArmy: Army): string | null => {
+  const { allyRules } = getEdition(nextArmy.edition);
+  return allyRules === null ? null : getAllyGrowthError(currentArmy, nextArmy, allyRules);
+};
+
 /** Error message if `nextArmy` pushes any `armyMax` item above its limit, else `null`. */
 export const getArmyItemLimitError = (currentArmy: Army, nextArmy: Army): string | null => {
   const currentUnits = getArmyUnits(currentArmy);
@@ -139,15 +160,25 @@ export const getArmyItemLimitError = (currentArmy: Army, nextArmy: Army): string
   return error;
 };
 
-/** Reason adding, duplicating or editing a unit in `nextArmy` is refused, or `null`. */
+/**
+ * Reason adding, duplicating or editing a unit in `nextArmy` is refused, or `null`. When several
+ * apply, the first wins: [Crucible], copies of a datasheet, units kept apart, allied units,
+ * `armyMax`, points ceiling.
+ */
 export const getArmyChangeError = (currentArmy: Army, nextArmy: Army): string | null =>
   getCrucibleLimitError(currentArmy, nextArmy) ??
+  getCopyLimitError(currentArmy, nextArmy) ??
+  getExclusionLimitError(currentArmy, nextArmy) ??
+  getAllyLimitError(currentArmy, nextArmy) ??
   getArmyItemLimitError(currentArmy, nextArmy) ??
   getCeilingGrowthError(getArmyTotalPoints(currentArmy), getArmyTotalPoints(nextArmy));
 
-/** `nextArmy`, unless it breaks the [Crucible] limit, an `armyMax` limit or the points ceiling. */
+/** `nextArmy`, unless `getArmyChangeError` would refuse it. */
 export const keepWithinArmyLimits = (prevArmy: Army, nextArmy: Army): Army => {
   if (getCrucibleLimitError(prevArmy, nextArmy) !== null) return prevArmy;
+  if (getCopyLimitError(prevArmy, nextArmy) !== null) return prevArmy;
+  if (getExclusionLimitError(prevArmy, nextArmy) !== null) return prevArmy;
+  if (getAllyLimitError(prevArmy, nextArmy) !== null) return prevArmy;
   if (getArmyItemLimitError(prevArmy, nextArmy) !== null) return prevArmy;
   return keepWithinCeiling(prevArmy, nextArmy);
 };

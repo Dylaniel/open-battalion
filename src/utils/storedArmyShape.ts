@@ -27,6 +27,18 @@ export interface ShapeContext {
 
 export const newShapeContext = (): ShapeContext => ({ warnings: [], lossy: 0 });
 
+/** An untrusted value cut short, so a warning that holds it stays short and ends as it was written. */
+const clip = (text: string): string => (text.length > 40 ? `${text.slice(0, 40)}…` : text);
+
+/** Untrusted field names in quotes (one may end in a period): the first three, then how many more. */
+const listFields = (fields: readonly string[]): string => {
+  const listed: string = fields
+    .slice(0, 3)
+    .map((field: string) => `"${clip(field)}"`)
+    .join(', ');
+  return fields.length > 3 ? `${listed} and ${fields.length - 3} more` : listed;
+};
+
 /** Records a lossy change: one warning plus `count` (default 1) to the lossy total. */
 const noteLoss = (ctx: ShapeContext, message: string, count = 1): void => {
   ctx.warnings.push(message);
@@ -78,6 +90,32 @@ export const sanitizeWargear = (
   return { wargear: Object.keys(wargear).length > 0 ? wargear : undefined, dropped };
 };
 
+/** Rejects prototype-polluting keys (`__proto__`, `constructor`, `prototype`). */
+const isSafeKey = (key: string): boolean =>
+  key !== '__proto__' && key !== 'constructor' && key !== 'prototype';
+
+/**
+ * A stored `unitWargear` read from untrusted text (task 21.22): per option id, a whole number of
+ * at least 1. Rejects non-records and prototype keys (`__proto__`, `constructor`, `prototype`),
+ * keeps `isValidQuantity`, drops `0` silently, and counts bad entries in `dropped`.
+ */
+export const sanitizeUnitWargear = (
+  value: unknown
+): { wargear: Record<string, number> | undefined; dropped: number } => {
+  if (!isRecord(value)) return { wargear: undefined, dropped: value === undefined ? 0 : 1 };
+  const wargear: Record<string, number> = {};
+  let dropped = 0;
+  for (const [optionId, count] of Object.entries(value)) {
+    if (!isSafeKey(optionId)) {
+      dropped += 1;
+      continue;
+    }
+    if (isValidQuantity(count)) wargear[optionId] = count;
+    else if (count !== 0) dropped += 1;
+  }
+  return { wargear: Object.keys(wargear).length > 0 ? wargear : undefined, dropped };
+};
+
 /** The fields a stored unit may have; anything else is unknown. */
 const STORED_UNIT_FIELDS: readonly string[] = [
   'instanceId',
@@ -87,6 +125,7 @@ const STORED_UNIT_FIELDS: readonly string[] = [
   'composition',
   'selectedOptions',
   'wargear',
+  'unitWargear',
   'quantity',
   'isWarlord',
 ];
@@ -148,7 +187,7 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
   ) {
     return null;
   }
-  const label = `Unit "${value.name}"`;
+  const label = `Unit "${clip(value.name)}"`;
   const unit: StoredUnit = {
     instanceId: value.instanceId,
     datasheetId: value.datasheetId,
@@ -209,6 +248,17 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
     }
   }
 
+  if (value.unitWargear !== undefined) {
+    if (!isRecord(value.unitWargear)) {
+      noteLoss(ctx, `${label}: unit wargear was not a record and was dropped.`);
+    } else {
+      const read = sanitizeUnitWargear(value.unitWargear);
+      if (read.dropped > 0)
+        noteLoss(ctx, `${label}: dropped ${read.dropped} invalid unit wargear count(s).`);
+      if (read.wargear !== undefined) unit.unitWargear = read.wargear;
+    }
+  }
+
   if (value.quantity !== undefined) {
     if (!isValidQuantity(value.quantity)) {
       noteLoss(ctx, `${label}: invalid quantity dropped.`);
@@ -227,7 +277,7 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
     (field: string) => !STORED_UNIT_FIELDS.includes(field)
   );
   if (unknown.length > 0)
-    noteLoss(ctx, `${label}: dropped unknown field(s) ${unknown.join(', ')}.`);
+    noteLoss(ctx, `${label}: dropped unknown field(s) ${listFields(unknown)}.`);
   return unit;
 };
 
@@ -277,7 +327,7 @@ export const sanitizeStoredArmy = (
     noteLoss(ctx, `Stored army #${index + 1} is malformed and was dropped.`);
     return null;
   }
-  const label = `Army "${entry.armyName}"`;
+  const label = `Army "${clip(entry.armyName)}"`;
   const extra: Record<string, unknown> = { ...entry };
   KNOWN_ARMY_FIELDS.forEach((field: string) => {
     delete extra[field];
@@ -307,7 +357,7 @@ export const sanitizeStoredArmy = (
     else
       noteLoss(
         ctx,
-        `${label}: "${entry.subFaction}" is not a sub-faction of ${entry.faction}; dropped.`
+        `${label}: "${clip(entry.subFaction)}" is not a sub-faction of ${clip(entry.faction)}; dropped.`
       );
   } else if (entry.subFaction !== undefined) {
     noteLoss(ctx, `${label}: invalid subFaction dropped.`);
@@ -377,9 +427,9 @@ export const readStoredEnvelope = (
 
 /**
  * Parses envelope text into a result. Never throws. There are no per-version steps for lower
- * versions: what 3 and 4 added (`wargear`, `note`) is optional, what 5 leaves out (`roster`,
- * empty `selectedOptions`) is still read when an earlier version wrote it, and a missing `edition`
- * (added by 6) is read by `readArmyEdition`.
+ * versions: what 3, 4 and 7 added (`wargear`, `note`, `unitWargear`) is optional, what 5 leaves out
+ * (`roster`, empty `selectedOptions`) is still read when an earlier version wrote it, and a
+ * missing `edition` (added by 6) is read by `readArmyEdition`.
  */
 export const parseStoredEnvelope = (raw: string, assignIds?: AssignIds): StoredEnvelopeResult => {
   let parsed: unknown;

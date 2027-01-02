@@ -87,7 +87,7 @@ const read = (file: string) => JSON.parse(fs.readFileSync(path.join(repo, file),
 
 /** The command in .agents/hooks.json as it stands. `true` is `cmd /c` on Windows and sh elsewhere. */
 function hook(input: string, shell: boolean | string = true, cwd = path.join(repo, '.agents')) {
-  const [entry] = read('.agents/hooks.json')['openforge-guard'].PreToolUse;
+  const [entry] = read('.agents/hooks.json')['openbattalion-guard'].PreToolUse;
   const options = { input, cwd, shell, encoding: 'utf8', timeout: LIMIT_MS } as const;
   return spawnSync(entry.hooks[0].command, options);
 }
@@ -403,7 +403,7 @@ describe('the hook configurations', () => {
   });
 
   it('runs the Antigravity hook for every tool', () => {
-    expect(read('.agents/hooks.json')['openforge-guard'].PreToolUse[0].matcher).toBe('*');
+    expect(read('.agents/hooks.json')['openbattalion-guard'].PreToolUse[0].matcher).toBe('*');
   });
 
   // Antigravity runs the command with `cmd /c` from .agents/; the others cover another tool or a

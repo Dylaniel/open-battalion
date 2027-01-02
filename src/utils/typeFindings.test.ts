@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import type { ModelGroup, Unit, WargearChoiceGroup, WargearOption } from '@/types/army';
 import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
 import type { Finding } from './typeFindings';
+import { normalizeStoredUnit } from './unitNormalize';
+import { applyTypeCountChange, getUnitTypeWarnings } from './unitTypeWargear';
+import { createArmyUnit } from './unitUtils';
 
 const over = (groupId: string, count: number, limit: number): Finding => ({
   kind: 'modelsOver',
@@ -180,5 +183,146 @@ describe('collectFindings on a fixture', () => {
     const more = collectFindings(unit, { trooper: 3 }, undefined);
     expect(introducesUnpicked(unpicked, more)).toBe(true);
     expect(introducesUnpicked(more, unpicked)).toBe(false);
+  });
+});
+
+describe('tiers and the size ceiling (task 21.00)', () => {
+  const STATS = {
+    movement: 6,
+    toughness: 4,
+    save: '3+',
+    wounds: 2,
+    leadership: '6+',
+    objectiveControl: 1,
+  };
+  const group = (
+    id: string,
+    typeId: string,
+    maxQuantity: number,
+    limitModifiers?: ModelGroup['limitModifiers']
+  ): ModelGroup => ({
+    id,
+    name: id,
+    category: 'follower',
+    stats: STATS,
+    minQuantity: 0,
+    maxQuantity,
+    availableOptions: [],
+    equippedWargear: [],
+    typeId,
+    typeName: typeId,
+    ...(limitModifiers ? { limitModifiers } : {}),
+  });
+  /** Made-up: two loadouts of one type share a limit of 4; up to 9 others. */
+  const sheet: Unit = {
+    id: 'shared',
+    name: 'Shared',
+    faction: 'Test',
+    role: 'TROOPS',
+    basePoints: 10,
+    stats: STATS,
+    options: [],
+    weapons: [],
+    abilities: [],
+    modelGroups: {
+      plain: group('plain', 'guard', 4, [
+        {
+          field: 'max',
+          op: 'add',
+          value: -1,
+          perCount: { kind: 'models', modelGroupIds: ['heavy'] },
+        },
+      ]),
+      heavy: group('heavy', 'guard', 4),
+      other: group('other', 'other', 9),
+    },
+    // A tier with four of `plain`: it must not excuse four of them beside a heavy.
+    pointTiers: [
+      { composition: { plain: 4, heavy: 0, other: 1 }, points: 10 },
+      { composition: { plain: 4, heavy: 0, other: 6 }, points: 20 },
+    ],
+  };
+  const at = (composition: Record<string, number>): Unit => ({
+    ...createArmyUnit(sheet),
+    composition,
+  });
+  const guards = (unit: Unit): number => unit.composition!.plain + unit.composition!.heavy;
+
+  it('finds a count over its limit although a tier holds that many', () => {
+    const unit = at({ plain: 4, heavy: 1, other: 0 });
+    expect(collectFindings(unit, unit.composition!, undefined)).toEqual([over('plain', 4, 3)]);
+  });
+
+  it('refuses a header click past a limit two loadouts share', () => {
+    let unit = at({ plain: 4, heavy: 0, other: 1 });
+    unit = applyTypeCountChange(unit, 'guard', 1);
+    expect(guards(unit)).toBe(4);
+    expect(getUnitTypeWarnings(unit)).toEqual([]);
+  });
+
+  it('warns about a unit above its largest size, keeps it at load and lets it shrink only', () => {
+    const stored = at({ plain: 4, heavy: 0, other: 8 });
+    expect(collectFindings(stored, stored.composition!, undefined)).toEqual([
+      { kind: 'totalOver', count: 12, limit: 10 },
+    ]);
+    const loaded = normalizeStoredUnit(stored);
+    expect(loaded.composition).toEqual(stored.composition);
+    expect(getUnitTypeWarnings(loaded)).toEqual(['Unit: 12 models, over its limit of 10']);
+    expect(applyTypeCountChange(loaded, 'other', 1).composition).toEqual(stored.composition);
+    expect(applyTypeCountChange(loaded, 'other', -1).composition!.other).toBe(7);
+  });
+
+  it('judges a total further over the ceiling as worse, and one nearer as no worse', () => {
+    const totalOver = (count: number): Finding => ({ kind: 'totalOver', count, limit: 10 });
+    expect(introducesViolation([totalOver(12)], [totalOver(13)])).toBe(true);
+    expect(introducesViolation([totalOver(12)], [totalOver(11)])).toBe(false);
+  });
+
+  it('uses carrierCount for child groups (parentOptionId) in choose, groupOver, and optionOver', () => {
+    const sheet: Unit = {
+      id: 'bundle-findings',
+      name: 'Bundle Findings',
+      faction: 'Test',
+      role: 'TROOPS',
+      basePoints: 50,
+      stats: STATS,
+      options: [],
+      weapons: [],
+      abilities: [],
+      modelGroups: {
+        m: {
+          id: 'm',
+          name: 'Trooper',
+          category: 'follower',
+          stats: STATS,
+          minQuantity: 1,
+          maxQuantity: 5,
+          equippedWargear: ['b1'],
+          wargearGroups: [
+            { id: 'outer', name: 'Outer', min: 1, max: 1, defaultOptionIds: ['b1'] },
+            { id: 'sub', name: 'Sub', min: 1, max: 1, defaultOptionIds: [], parentOptionId: 'b2' },
+          ],
+          availableOptions: [
+            { id: 'b1', name: 'B1', groupId: 'outer', description: 'B1' },
+            { id: 'b2', name: 'B2', groupId: 'outer', description: 'B2' },
+            { id: 'c1', name: 'C1', groupId: 'sub', description: 'C1', max: 1 },
+          ],
+          typeId: 'm',
+          typeName: 'Trooper',
+        },
+      },
+      pointTiers: [{ composition: { m: 2 }, points: 50 }],
+    };
+    // Inactive child group (carriers = 0) produces no choose warning even at 2 models.
+    expect(collectFindings(sheet, { m: 2 }, undefined)).toEqual([]);
+    // Picking 1 b2 -> carriers = 1 -> requires 1 pick in sub.
+    expect(collectFindings(sheet, { m: 2 }, { m: { b2: 1 } })).toEqual([
+      { kind: 'choose', groupId: 'm', choiceGroupId: 'sub', missing: 1 },
+    ]);
+    // 2 copies of c1 with only 1 b2 -> groupOver and optionOver at limit 1 (not 2 models).
+    expect(collectFindings(sheet, { m: 2 }, { m: { b2: 1, c1: 2 } })).toEqual([
+      { kind: 'groupOver', groupId: 'm', choiceGroupId: 'sub', total: 2, limit: 1 },
+      { kind: 'optionOver', groupId: 'm', optionId: 'c1', count: 2, limit: 1 },
+    ]);
   });
 });

@@ -15,13 +15,17 @@ import type {
   Ability,
   Characteristic,
   DetachmentBonus,
+  ExtraProfile,
   GamePhase,
   LimitCount,
   LimitModifier,
   LimitTest,
   LimitWhen,
+  LoadoutCapacity,
   ModelGroup,
+  ModelSwap,
   PickEffect,
+  SharedLimit,
   Unit,
   UnitOption,
   UnitPointTier,
@@ -32,7 +36,9 @@ import type {
   WargearOption,
   WeaponStep,
 } from '../../src/types/army';
-import { SCHEMA_FILE } from './schema';
+import type { ItemEffect } from '../../src/types/itemEffect';
+import { loadSchemaCheck, SCHEMA_FILE } from './schema';
+import { fixturePublicUnit, fixtureUnit } from './schemaFixture';
 
 /** Every key of every member of a union (`keyof` alone gives only the shared ones). */
 type AllKeys<T> = T extends unknown ? keyof T : never;
@@ -70,7 +76,7 @@ type ValueSpec =
   | { kind: 'integer' }
   | { kind: 'integerOrNull' }
   | { kind: 'boolean' }
-  | { kind: 'const'; value: string }
+  | { kind: 'const'; value: string | boolean }
   | { kind: 'enum'; values: readonly string[] }
   | { kind: 'array'; items: ValueSpec }
   | { kind: 'record'; values: ValueSpec }
@@ -81,7 +87,7 @@ const sString = { kind: 'string' } as const;
 const sInt = { kind: 'integer' } as const;
 const sIntOrNull = { kind: 'integerOrNull' } as const;
 const sBool = { kind: 'boolean' } as const;
-const sConst = <const V extends string>(value: V) => ({ kind: 'const', value }) as const;
+const sConst = <const V extends string | boolean>(value: V) => ({ kind: 'const', value }) as const;
 const sEnum = <const V extends readonly string[]>(values: V) => ({ kind: 'enum', values }) as const;
 const sArray = <const I extends ValueSpec>(items: I) => ({ kind: 'array', items }) as const;
 const sRecord = <const V extends ValueSpec>(values: V) => ({ kind: 'record', values }) as const;
@@ -96,6 +102,9 @@ interface RefTypeMap {
   pickEffect: PickEffect;
   statChange: NonNullable<PickEffect['set']>;
   statRaise: NonNullable<PickEffect['add']>;
+  itemEffect: ItemEffect;
+  itemSet: NonNullable<ItemEffect['set']>;
+  itemAdd: NonNullable<ItemEffect['add']>;
   keywordChange: NonNullable<PickEffect['keywords']>;
   weaponStep: WeaponStep;
   choiceGroup: WargearChoiceGroup;
@@ -111,6 +120,10 @@ interface RefTypeMap {
   unitOption: UnitOption;
   detachmentBonus: DetachmentBonus;
   gamePhase: GamePhase;
+  modelSwap: ModelSwap;
+  sharedLimit: SharedLimit;
+  loadoutCapacity: LoadoutCapacity;
+  extraProfile: ExtraProfile;
   diceValue: number | string;
   rollValue: number | string;
 }
@@ -186,13 +199,37 @@ const unit: Fields<TenthUnit> = {
   composition: 'army',
   isWarlord: 'army',
   wargear: 'army',
+  unitWargearGroups: 'optional',
+  unitWargearOptions: 'optional',
+  itemEffects: 'optional',
+  unitWargear: 'army',
   datasheetId: 'army',
   roster: 'army',
   missingDatasheet: 'army',
   modelGroups: 'optional',
   pointTiers: 'optional',
+  pointsByType: 'optional',
+  modelSwap: 'optional',
   wargearPoints: 'optional',
   crucible: 'optional',
+  inPlayOnly: 'optional',
+  allyGroup: 'optional',
+  sharedLimits: 'optional',
+  transportCapacity: 'optional',
+  transportCountsUnits: 'optional',
+  transportCapacityWith: 'optional',
+  orders: 'optional',
+  extraProfiles: 'optional',
+};
+const loadoutCapacity: Fields<LoadoutCapacity> = {
+  modelGroupId: 'required',
+  optionId: 'required',
+  capacity: 'required',
+};
+const extraProfile: Fields<ExtraProfile> = {
+  name: 'required',
+  stats: 'required',
+  weapons: 'optional',
 };
 const modelGroup: Fields<ModelGroup> = {
   id: 'required',
@@ -205,10 +242,12 @@ const modelGroup: Fields<ModelGroup> = {
   equippedWargear: 'required',
   wargearGroups: 'optional',
   wargearNames: 'optional',
+  equippedCounts: 'optional',
   limitModifiers: 'optional',
   typeId: 'optional',
   typeName: 'optional',
   weaponStep: 'optional',
+  itemEffects: 'optional',
 };
 const wargearOption: Fields<WargearOption> = {
   id: 'required',
@@ -245,6 +284,29 @@ const statRaise: Fields<NonNullable<PickEffect['add']>> = {
   toughness: 'optional',
   wounds: 'optional',
 };
+const itemEffect: Fields<ItemEffect> = {
+  name: 'required',
+  set: 'optional',
+  add: 'optional',
+  optionIds: 'optional',
+  wholeUnit: 'optional',
+  against: 'optional',
+  when: 'optional',
+  inStatline: 'optional',
+};
+const itemSet: Fields<NonNullable<ItemEffect['set']>> = {
+  movement: 'optional',
+  save: 'optional',
+  wounds: 'optional',
+  leadership: 'optional',
+  invulnerableSave: 'optional',
+};
+const itemAdd: Fields<NonNullable<ItemEffect['add']>> = {
+  toughness: 'optional',
+  wounds: 'optional',
+  objectiveControl: 'optional',
+  leadership: 'optional',
+};
 const keywordChange: Fields<NonNullable<PickEffect['keywords']>> = {
   add: 'optional',
   remove: 'optional',
@@ -263,6 +325,9 @@ const choiceGroup: Fields<WargearChoiceGroup> = {
   replaces: 'optional',
   perModels: 'optional',
   limitModifiers: 'optional',
+  choiceKind: 'optional',
+  parentOptionId: 'optional',
+  startOptionIds: 'optional',
 };
 const pointTier: Fields<UnitPointTier> = {
   composition: 'required',
@@ -303,6 +368,10 @@ const stats: Fields<UnitStats> = {
   objectiveControl: 'required',
   invulnerableSave: 'optional',
   invulnerableSaveCondition: 'optional',
+  invulnerableSaveAgainst: 'optional',
+  invulnerableSaveBetter: 'optional',
+  invulnerableSaveBetterAgainst: 'optional',
+  invulnerableSaveSee: 'optional',
 };
 const unitOption: Fields<UnitOption> = {
   id: 'required',
@@ -312,13 +381,14 @@ const unitOption: Fields<UnitOption> = {
 const detachmentBonus: Fields<DetachmentBonus> = {
   validationKeys: 'required',
   name: 'required',
-  description: 'required',
+  description: 'optional',
   phase: 'required',
 };
 const abilityObject: Fields<Ability> = {
   name: 'required',
-  description: 'required',
+  description: 'optional',
   phase: 'optional',
+  group: 'optional',
 };
 const modelsCount: Fields<ModelsCount> = {
   kind: 'required',
@@ -347,14 +417,34 @@ const anyWhen: Fields<AnyWhen> = {
   any: 'required',
 };
 
+const modelSwap: Fields<ModelSwap> = {
+  out: 'required',
+  in: 'required',
+};
+const sharedLimit: Fields<SharedLimit> = {
+  id: 'required',
+  name: 'required',
+  count: 'required',
+  min: 'optional',
+  max: 'optional',
+  limitModifiers: 'optional',
+};
+
 /** The record of every object shape, by its path under the schema's `definitions`. */
 const shapes: Record<string, Record<string, 'required' | 'optional' | 'army'>> = {
   unit,
+  modelSwap,
+  sharedLimit,
+  loadoutCapacity,
+  extraProfile,
   modelGroup,
   wargearOption,
   pickEffect,
   statChange,
   statRaise,
+  itemEffect,
+  itemSet,
+  itemAdd,
   keywordChange,
   weaponStep,
   choiceGroup,
@@ -380,7 +470,8 @@ const branches: Record<string, number> = {
   condition: 3,
   limitCount: 3,
   ability: 2,
-  'weapon/properties/range': 2,
+  'weapon/properties/range': 3,
+  'stats/properties/movement': 2,
   diceValue: 2,
   rollValue: 2,
 };
@@ -406,8 +497,21 @@ const unitTypes = {
   detachmentBonuses: sArray(sRef('detachmentBonus')),
   modelGroups: sRecord(sRef('modelGroup')),
   pointTiers: sArray(sRef('pointTier')),
+  pointsByType: sConst(true),
+  modelSwap: sRef('modelSwap'),
   wargearPoints: sRecord(sInt),
+  unitWargearGroups: sArray(sRef('choiceGroup')),
+  unitWargearOptions: sArray(sRef('wargearOption')),
+  itemEffects: sArray(sRef('itemEffect')),
   crucible: sBool,
+  inPlayOnly: sBool,
+  allyGroup: sEnum(['titan', 'unaligned']),
+  sharedLimits: sArray(sRef('sharedLimit')),
+  transportCapacity: sInt,
+  transportCountsUnits: sBool,
+  transportCapacityWith: sRef('loadoutCapacity'),
+  orders: sInt,
+  extraProfiles: sArray(sRef('extraProfile')),
 } as const satisfies ValueMap<
   TenthUnit,
   | 'selectedOptions'
@@ -416,10 +520,37 @@ const unitTypes = {
   | 'composition'
   | 'isWarlord'
   | 'wargear'
+  | 'unitWargear'
   | 'datasheetId'
   | 'roster'
   | 'missingDatasheet'
 >;
+
+const loadoutCapacityTypes = {
+  modelGroupId: sString,
+  optionId: sString,
+  capacity: sInt,
+} as const satisfies ValueMap<LoadoutCapacity>;
+
+const extraProfileTypes = {
+  name: sString,
+  stats: sRef('stats'),
+  weapons: sArray(sRef('weapon')),
+} as const satisfies ValueMap<ExtraProfile>;
+
+const modelSwapTypes = {
+  out: sRecord(sInt),
+  in: sRecord(sInt),
+} as const satisfies ValueMap<ModelSwap>;
+
+const sharedLimitTypes = {
+  id: sString,
+  name: sString,
+  count: sArray(sRef('limitCount')),
+  min: sInt,
+  max: sInt,
+  limitModifiers: sArray(sRef('limitModifier')),
+} as const satisfies ValueMap<SharedLimit>;
 
 const modelGroupTypes = {
   id: sString,
@@ -432,10 +563,12 @@ const modelGroupTypes = {
   equippedWargear: sArray(sString),
   wargearGroups: sArray(sRef('choiceGroup')),
   wargearNames: sRecord(sString),
+  equippedCounts: sRecord(sInt),
   limitModifiers: sArray(sRef('limitModifier')),
   typeId: sString,
   typeName: sString,
   weaponStep: sRef('weaponStep'),
+  itemEffects: sArray(sRef('itemEffect')),
 } as const satisfies ValueMap<ModelGroup>;
 
 const wargearOptionTypes = {
@@ -477,6 +610,32 @@ const statRaiseTypes = {
   wounds: sInt,
 } as const satisfies ValueMap<NonNullable<PickEffect['add']>>;
 
+const itemEffectTypes = {
+  name: sString,
+  set: sRef('itemSet'),
+  add: sRef('itemAdd'),
+  optionIds: sArray(sString),
+  wholeUnit: sConst(true),
+  against: sEnum(['ranged']),
+  when: sEnum(['leading', 'objective']),
+  inStatline: sConst(true),
+} as const satisfies ValueMap<ItemEffect>;
+
+const itemSetTypes = {
+  movement: sInt,
+  save: sRef('rollValue'),
+  wounds: sInt,
+  leadership: sRef('rollValue'),
+  invulnerableSave: sRef('rollValue'),
+} as const satisfies ValueMap<NonNullable<ItemEffect['set']>>;
+
+const itemAddTypes = {
+  toughness: sInt,
+  wounds: sInt,
+  objectiveControl: sInt,
+  leadership: sInt,
+} as const satisfies ValueMap<NonNullable<ItemEffect['add']>>;
+
 const keywordChangeTypes = {
   add: sArray(sString),
   remove: sArray(sString),
@@ -497,6 +656,9 @@ const choiceGroupTypes = {
   replaces: sArray(sString),
   perModels: sInt,
   limitModifiers: sArray(sRef('limitModifier')),
+  choiceKind: sEnum(['gear', 'keyword']),
+  parentOptionId: sString,
+  startOptionIds: sArray(sString),
 } as const satisfies ValueMap<WargearChoiceGroup>;
 
 const limitModifierTypes = {
@@ -522,11 +684,11 @@ const weaponTypes = {
   id: sString,
   name: sString,
   type: sEnum(['Pistol', 'Assault', 'Rapid Fire', 'Heavy', 'Melee', 'Grenade']),
-  range: sAnyOf([sInt, sConst('Melee')]),
+  range: sAnyOf([sInt, sConst('Melee'), sConst('N/A')]),
   attacks: sRef('diceValue'),
   ballisticSkill: sInt,
   weaponSkill: sInt,
-  strength: sInt,
+  strength: sRef('diceValue'),
   armourPenetration: sInt,
   damage: sRef('diceValue'),
   abilities: sArray(sString),
@@ -534,7 +696,7 @@ const weaponTypes = {
 } as const satisfies ValueMap<TenthWeapon>;
 
 const statsTypes = {
-  movement: sInt,
+  movement: sAnyOf([sInt, sString]),
   toughness: sInt,
   save: sRef('rollValue'),
   wounds: sInt,
@@ -542,6 +704,10 @@ const statsTypes = {
   objectiveControl: sInt,
   invulnerableSave: sRef('rollValue'),
   invulnerableSaveCondition: sString,
+  invulnerableSaveAgainst: sEnum(['ranged', 'melee']),
+  invulnerableSaveBetter: sRef('rollValue'),
+  invulnerableSaveBetterAgainst: sEnum(['melee', 'psychic']),
+  invulnerableSaveSee: sString,
 } as const satisfies ValueMap<UnitStats>;
 
 const unitOptionTypes = {
@@ -561,6 +727,7 @@ const abilityObjectTypes = {
   name: sString,
   description: sString,
   phase: sArray(sRef('gamePhase')),
+  group: sString,
 } as const satisfies ValueMap<Ability>;
 
 const modelsCountTypes = {
@@ -605,11 +772,11 @@ type CharacteristicStatsOverrides = {
   invulnerableSave: number | string;
 };
 type CharacteristicWeaponOverrides = {
-  range: number | 'Melee';
+  range: number | 'Melee' | 'N/A';
   attacks: number | string;
   ballisticSkill: number;
   weaponSkill: number;
-  strength: number;
+  strength: number | string;
   armourPenetration: number;
   damage: number | string;
 };
@@ -623,12 +790,17 @@ const _verifyTypes: [
       | 'composition'
       | 'isWarlord'
       | 'wargear'
+      | 'unitWargear'
       | 'datasheetId'
       | 'roster'
       | 'missingDatasheet',
       typeof unitTypes
     >
   >,
+  AllTrue<VerifySpecs<ModelSwap, never, typeof modelSwapTypes>>,
+  AllTrue<VerifySpecs<SharedLimit, never, typeof sharedLimitTypes>>,
+  AllTrue<VerifySpecs<LoadoutCapacity, never, typeof loadoutCapacityTypes>>,
+  AllTrue<VerifySpecs<ExtraProfile, never, typeof extraProfileTypes>>,
   AllTrue<VerifySpecs<ModelGroup, never, typeof modelGroupTypes>>,
   AllTrue<VerifySpecs<WargearOption, never, typeof wargearOptionTypes>>,
   AllTrue<VerifySpecs<PickEffect, never, typeof pickEffectTypes>>,
@@ -642,13 +814,30 @@ const _verifyTypes: [
   >,
   AllTrue<VerifySpecs<NonNullable<PickEffect['add']>, never, typeof statRaiseTypes>>,
   AllTrue<VerifySpecs<NonNullable<PickEffect['keywords']>, never, typeof keywordChangeTypes>>,
+  AllTrue<VerifySpecs<ItemEffect, never, typeof itemEffectTypes>>,
+  AllTrue<
+    VerifySpecs<
+      NonNullable<ItemEffect['set']>,
+      never,
+      typeof itemSetTypes,
+      Omit<CharacteristicStatsOverrides, 'toughness' | 'objectiveControl'>
+    >
+  >,
+  AllTrue<VerifySpecs<NonNullable<ItemEffect['add']>, never, typeof itemAddTypes>>,
   AllTrue<VerifySpecs<WeaponStep, never, typeof weaponStepTypes>>,
   AllTrue<VerifySpecs<WargearChoiceGroup, never, typeof choiceGroupTypes>>,
   AllTrue<VerifySpecs<LimitModifier, never, typeof limitModifierTypes>>,
   AllTrue<VerifySpecs<LimitTest, never, typeof limitTestTypes>>,
   AllTrue<VerifySpecs<UnitPointTier, never, typeof pointTierTypes>>,
   AllTrue<VerifySpecs<TenthWeapon, never, typeof weaponTypes, CharacteristicWeaponOverrides>>,
-  AllTrue<VerifySpecs<UnitStats, never, typeof statsTypes, CharacteristicStatsOverrides>>,
+  AllTrue<
+    VerifySpecs<
+      UnitStats,
+      never,
+      typeof statsTypes,
+      Omit<CharacteristicStatsOverrides, 'movement'> & { movement: number | string }
+    >
+  >,
   AllTrue<VerifySpecs<UnitOption, never, typeof unitOptionTypes>>,
   AllTrue<VerifySpecs<DetachmentBonus, never, typeof detachmentBonusTypes>>,
   AllTrue<VerifySpecs<Ability, never, typeof abilityObjectTypes>>,
@@ -686,16 +875,29 @@ const _verifyTypes: [
   true,
   true,
   true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
 ];
 expect(_verifyTypes.every(Boolean)).toBe(true);
 
 const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
   unit: unitTypes,
+  sharedLimit: sharedLimitTypes,
+  loadoutCapacity: loadoutCapacityTypes,
+  extraProfile: extraProfileTypes,
   modelGroup: modelGroupTypes,
   wargearOption: wargearOptionTypes,
   pickEffect: pickEffectTypes,
   statChange: statChangeTypes,
   statRaise: statRaiseTypes,
+  itemEffect: itemEffectTypes,
+  itemSet: itemSetTypes,
+  itemAdd: itemAddTypes,
   keywordChange: keywordChangeTypes,
   weaponStep: weaponStepTypes,
   choiceGroup: choiceGroupTypes,
@@ -716,6 +918,10 @@ const shapePropertySpecs: Record<string, Record<string, ValueSpec>> = {
 
 /** Named schema definitions whose internal ref name is checked directly instead of expanding inline. */
 const NAMED_REFS = new Set<string>([
+  'modelSwap',
+  'sharedLimit',
+  'loadoutCapacity',
+  'extraProfile',
   'stats',
   'unitOption',
   'weapon',
@@ -731,6 +937,9 @@ const NAMED_REFS = new Set<string>([
   'pickEffect',
   'statChange',
   'statRaise',
+  'itemEffect',
+  'itemSet',
+  'itemAdd',
   'keywordChange',
   'condition',
   'limitCount',
@@ -756,7 +965,7 @@ function schemaNodeToSpec(root: Record<string, unknown>, node: Record<string, un
   if (Array.isArray(node.enum)) {
     return { kind: 'enum', values: node.enum.map(String) };
   }
-  if (typeof node.const === 'string') {
+  if (typeof node.const === 'string' || typeof node.const === 'boolean') {
     return { kind: 'const', value: node.const };
   }
   if (Array.isArray(node.anyOf)) {
@@ -933,5 +1142,43 @@ describe('the unit schema matches the types', () => {
     const drift = findSchemaDrift(typeMutated);
     expect(drift).toContainEqual(expect.stringContaining('unit.basePoints: type/enum mismatch'));
     expect(drift).toContainEqual(expect.stringContaining('choiceGroup.max: type/enum mismatch'));
+  });
+});
+
+describe('the unit schema and prose-free rules', () => {
+  const check = loadSchemaCheck();
+  const withAbilities = (abilities: unknown[]): unknown => ({ ...fixtureUnit(), abilities });
+  const withBonuses = (detachmentBonuses: unknown[]): unknown => ({
+    ...fixtureUnit(),
+    detachmentBonuses,
+  });
+
+  it('accepts the full and the prose-free fixture units', () => {
+    expect(check(fixtureUnit())).toEqual([]);
+    expect(check(fixturePublicUnit())).toEqual([]);
+  });
+
+  it('accepts a rule as a bare string, a name, a name with a phase, or a full object', () => {
+    expect(check(withAbilities(['Bare']))).toEqual([]);
+    expect(check(withAbilities([{ name: 'Named' }]))).toEqual([]);
+    expect(check(withAbilities([{ name: 'Timed', phase: ['Charge'] }]))).toEqual([]);
+    expect(
+      check(withAbilities([{ name: 'Full', description: 'Invented.', phase: ['Fight'] }]))
+    ).toEqual([]);
+  });
+
+  it('rejects a rule without a name, or with a key the schema lacks', () => {
+    expect(check(withAbilities([{ description: 'x' }])).length).toBeGreaterThan(0);
+    expect(check(withAbilities([{ name: 'Rule', extra: 1 }])).length).toBeGreaterThan(0);
+  });
+
+  it('lets a detachment bonus omit its text but not its name or phase', () => {
+    const base = { validationKeys: ['Test Detachment'], name: 'Bonus', phase: [] };
+    expect(check(withBonuses([base]))).toEqual([]);
+    expect(check(withBonuses([{ ...base, description: 'Invented.' }]))).toEqual([]);
+    expect(check(withBonuses([{ validationKeys: ['k'], name: 'Bonus' }])).length).toBeGreaterThan(
+      0
+    );
+    expect(check(withBonuses([{ validationKeys: ['k'], phase: [] }])).length).toBeGreaterThan(0);
   });
 });

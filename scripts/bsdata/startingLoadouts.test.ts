@@ -62,7 +62,9 @@ describe('STARTING_LOADOUTS', () => {
     const keys = STARTING_LOADOUTS.map((e) => [e.groupId, e.datasheetId, e.modelId].join('|'));
     expect(new Set(keys).size).toBe(keys.length);
     STARTING_LOADOUTS.forEach((entry) => {
-      expect(entry.optionIds !== undefined || (entry.fixedIds?.length ?? 0) > 0).toBe(true);
+      expect(
+        entry.optionIds !== undefined || (entry.startPickIds?.length ?? 0) > 0 || (entry.fixedIds?.length ?? 0) > 0
+      ).toBe(true);
     });
   });
 });

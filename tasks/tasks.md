@@ -1,4 +1,4 @@
-# OpenForge — Task List
+# OpenBattalion — Task List
 
 > **For AI agents and human contributors alike.** This is the canonical list of **open** work.
 > Completed, verified tasks live in [`TASKS_ARCHIVE.md`](TASKS_ARCHIVE.md). Read it only when an open task points you there.
@@ -17,40 +17,39 @@
 
 ## Start here
 
-State on 2026-12-24: 21.70, the permanent print check, is merged and archived, so everything from here on is checked with it. 11.56 (11th edition) is half done and waits its turn.
+State on 2027-01-01: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and archived** (last completed batch: **Batch 26**; last completed task: **`27.40`**). On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. `28.00` (formerly `11.56`, 11th edition) is half done on branch `task-11.56-all-factions`.
 
-**Batch 17 is done** and its walkthrough of [`known-issues.md`](known-issues.md) held (owner, 2026-12-24): the faction change is on hold there as provisional; the two notes on the [Crucible] rules page stay until someone can look in the book. **Batch 21 is running:** 23.00, 23.10, 23.20, 23.21 and 23.40 are done and archived (`23.40` stays on `task-11.56-all-factions` until 11.56 finishes); **only 23.31 and 23.32 remain** in Batch 21. What is ready for the next session is at the top of the batch file, under "Where it stands". The 21 faults 21.70 found are in the tasks of Batch 18 (owner, 2026-12-24). That batch comes from the full audit against print (21.60): findings in [`21.60-audit-log.md`](21.60-audit-log.md), values in the data repo, `docs/21.60-print-audit.md`.
+**Order of work** *(renumbered 2027-01-01)*
 
-**Order of work**
+1. ~~**Batch 26 — Pre-11th foundations & shared contracts (`27.00`–`27.40`)**~~: **complete & archived 2027-01-01.** Detail: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md).
+2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (`28.00` half done on `task-11.56-all-factions`, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50` (`28.51`–`28.53`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
+3. **Batch 28 — Finish 10th edition & retire its parser (`29.00`–`29.10`)**: `29.00` (10th enhancements, formerly `21.50`, reuses `28.52`'s picker), then `29.10` (retire 10th parser + surviving-code comments from Batch 7 PL).
+4. **Batch 29 — Two-edition UI polish (`30.00`–`30.10`)**: promotes Batches 4 PL and 5 PL so Battle Mode cards, `InSv` statlines, modals, sticky notices, and focus restoration are polished once across both editions. Detail: [`batch-29-ui-polish.md`](batch-29-ui-polish.md).
+5. **Batch 30 — Reports and the fix pass (`31.00`–`31.30`, formerly Batch 14)**: `31.00`–`31.30` (formerly `17.00`–`17.30`).
 
-1. **Batch 21**, mechanical git/CI guards, guard and checker soundness, and verified audit fixes: 23.10–23.40. Detail: [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
-2. **Batch 18**, the other faults where 10th edition differs from print, in this order: 21.00 (prices, sizes, statlines), 21.20 (missing weapons and options), 21.10 (limits), 21.80 (weapon numbers), 21.30 (rules), 21.40 (missing units), 21.90 (limits that hold). Plan: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md). Read its section "Code this batch makes obsolete" first.
-3. **Batch 8**, 11th edition, approved as a whole (merge each task once its gate and CI pass): 11.56 (half done), 11.58, 11.57, 11.59, 11.30, 11.40, 11.60, 11.70 and last 11.52. All of the data comes before the app work that reads it. Plan, decisions and where 11.56 stands: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Then **21.50** (10th edition enhancements), which needs 11.42's picker.
-4. **Batch 14**, reports and the fix pass: 17.00, 17.10, 17.20, 17.30.
+*Optional unscheduled draft:* **Batch 31 — Automatic fresh-session handover (`32.00`, formerly Batch 22 / `24.00`)** — only needed ahead of Batch 27 if `24.01`'s 5-compaction handover feels insufficient. Detail: [`batch-22-session-handover.md`](batch-22-session-handover.md).
 
-The order of 1 to 3 is the owner's (2026-12-22, 23 and 24).
+Since Batch 23 the app reads only `src/data/public/`, so any 10th data change shows in the app, its tests and browser QA only after `export:public-data --source <data worktree>` on the task branch; the exported files are committed there and go through its review. Historical records: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md), [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md), [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md), [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md), [`21.60-audit-log.md`](21.60-audit-log.md), and [private archive](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/TASKS_ARCHIVE.md).
 
 **Where things are** (live branches and free/dirty state: run `node .claude/skills/orchestrator-merge/scripts/of-git.mjs status` and, in the data repo, `git worktree list`; static link notes below, folders in `C:/Users/xboxl/projects/warhammerProject/`):
 
 | Folder | Static role / link |
 |---|---|
-| `warhammer-army-builder` | App main checkout |
-| `openforge-wt` | Paused 11th edition work until `23.40`; relink data after merging `main` |
-| `openforge-wt2`, `openforge-wt3` | Free worktrees. Their data links may point at the main data folder, where a parser run would write into the 11.56 branch: check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
-| `warhammerEditionData/warhammerEditionData` | Private data repo; app reads 10th data from its branch `task-11.56-all-factions` (merge data `main` into it after every data merge) |
-| `warhammerEditionData-wt10` | Data worktree for 10th parser work (agent guard blocks deleting it) |
-| `warhammerEditionData-wt` | Paused 11th edition checker until `23.40` |
+| `open-battalion` | App main checkout of `Dylaniel/open-battalion` *(the folder was `warhammer-army-builder` until 2026-12-31)* (on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
+| `open-battalion-wt-11th-edition` | *(was `openforge-wt-11th-edition` until 2026-12-31)* On hold until Batch 27 (formerly Batch 8): 11th edition work until `23.40`; relink data after merging `main` |
+| `open-battalion-wt2`, `open-battalion-wt3` | *(were `openforge-wt2` and `openforge-wt3` until 2026-12-31)* Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
+| `warhammerEditionData/warhammerEditionData` | Private data repo, on its branch `task-11.56-all-factions` (merge data `main` into it after every data merge). The public export reads this folder unless `--source` says otherwise |
+| `warhammerEditionData-wt10` | Data worktree for 10th parser work — on data `main` or the running task's data branch; agent guard blocks deleting it |
+| `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 27 (formerly Batch 8): 11th edition checker until `23.40` |
 
 **10th edition rules questions already looked up:** data repo `docs/10th-open-questions-lookup.md`, only on branch `task-11.56-all-factions`, so read it in the main data folder above.
-
-**`git stash list` shows two entries** from March 2026. They hold only old `.next` build files; ignore them.
 
 ## Waiting on the owner
 
 These block nothing.
 
 - **One faction pack, when convenient:** Orks 1.2 (26 August 2026; perhaps only Legends units). The owner has the direct link; whether it still opens is unknown. Space Marines and Adeptus Custodes have no pack on the official site, only an 11th edition Codex, and nothing more is needed for them.
-- **Defaults they can change any time:** three display choices, in [`parking-lot.md`](parking-lot.md).
+- **Defaults they can change any time:** four display choices, in [`parking-lot.md`](parking-lot.md).
 
 ---
 
@@ -58,43 +57,56 @@ These block nothing.
 
 Tasks run in the order listed; numbering is in Process decisions.
 
-## Batch 21 — guards, checker soundness and audit fixes
+*(**Batch 27 — 11th edition implementation, `28.00`–`28.80`, formerly Batch 8** is tracked in [`batch-8-11th-edition.md`](batch-8-11th-edition.md) until each primary task starts or `28.00` resumes.)*
 
-Pre-approved (2026-12-24) from the independent audit since `cc97580b` / `49f7dfb4`. `23.00` is merged and archived. Every fix ships a regression test that fails without the fix and passes with it. **What each task fixes, what was checked and what the audit had wrong:** [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md).
+## Batch 28 — Finish 10th edition & retire its parser
 
-- [ ] **23.31 App bugs: logic** *(High: persistence, Battle Mode, Reference, wargear, prices; review + QA)*. Done when: import and reload agree on rosters, hostile overlay and tier data is harmless, no rule is hidden in a phase where it matters, search finds timing and cost, and no picks are left behind.
-- [ ] **23.32 App bugs: screens** *(High: army forms; review + browser QA)*. Done when: form ids are unique, and opening an army or its edit form closes the new-army form.
-- [ ] **23.30 App bugs from the audit**: archived after 23.32.
----
+Runs after Batch 27 so `29.00` reuses `28.52`'s enhancement picker and `29.10` removes the 10th parser instead of cleaning it up first (most of Batch 7 PL dropped).
 
-**Batch 21 (end)**
-
-## Batch 14 — reports and the fix pass
-
-Asked for by the owner on 2026-12-22, in this order, after Batch 8 and 21.50. Reports recommend only: they change no code, agent rules, skills or settings.
-
-- [ ] **17.00 Report: gaps** *(report only)*: what is missing or weak in the app, the data for both editions, the tests and the plan, ranked by effect on users.
-- [ ] **17.10 Parking-lot check and fix-pass task**: a fresh sub-agent (sonnet, high) that has seen none of the earlier work checks every item in `parking-lot.md` against the current code. Real issues become one fix-pass task here (verified differences from the rules are already tasks, in Batch 18); finished or irrelevant ones go; the owner's questions and ideas stay, each with a recommendation. **Show the owner the fix-pass task before starting it.**
-- [ ] **17.20 Report: how the agents work** *(report only)*: where the process wastes effort, with 11.55 as the case study: which agent runs found real problems, and what could have been caught earlier or cheaper. Don't recommend dropping independent review or QA just to save usage. Later evidence: 11.11 (three reviews of wording until the criterion asked for correct entries, not just present ones) and 11.56 (parser and checker agreed on a wrong rule). Saved evidence: data repo `docs/17.20-evidence/` (context audit, usage audit, Antigravity trial, 11.55 QA notes), on branch `task-11.56-all-factions`; and who caught outdated docs, in the archive's `Docs:` lines from 22.00 on.
-- [ ] **17.30 Report: other languages** *(report only)*: the app will have to run on hardware not yet named. State assumptions, show how the answer changes with the target, and ask. Compare TypeScript in a native shell, a shared core in another language, and a full rewrite, from current sources.
+- [ ] **29.00 10th edition enhancements** *(formerly `21.50`; High tier: storage, points maths and screens; review + QA)*. Reuses `28.52`'s (formerly `11.42`) enhancement picker so characters can take detachment enhancements within printed limits. Before starting, decide what the picker shows without rules prose (post-Batch 23). Detail: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md).
+- [ ] **29.10 Retire the 10th edition parser** *(High tier: scripts and repo config; review)*. After `29.00`, move `schema.ts` and `publicExport.ts` out of `scripts/bsdata/` so `scripts/export-public-data.ts` keeps working, then retire `scripts/parse-bsdata.ts`, the rest of `scripts/bsdata/`, `scripts/fetch-data.js`, `repro-check` / `known-validate-errors.json`, and obsolete `10th/factions/` + `10th/factions-v2/` references (details: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md)). Also update the two surviving-code comments from Batch 7 PL: `serializeArmy` (`src/utils/armyIO.ts`) and `WargearTypeBlock.tsx` header.
 
 ---
 
-**Batch 14 (end)**
+**Batch 28 (end)**
 
-## Batch 22 — automatic fresh-session handover
+## Batch 29 — Two-edition UI polish
 
-*Draft (2026-12-25) — awaiting owner approval and placement in Order of work.* Detail: [`batch-22-session-handover.md`](batch-22-session-handover.md).
+Full notes and acceptance criteria: [`batch-29-ui-polish.md`](batch-29-ui-polish.md). Runs after Batches 27 and 28 so both editions' screens are polished in one pass.
 
-- [ ] **24.00 Automatic fresh-session handover for Antigravity and Claude Code** *(High: orchestrator workflow and scope-ceiling guards; review + script QA)*. Prevent stale orchestrator sessions on long batches by handing off to a fresh session after 2–3 completed tasks, supporting both Antigravity (`ConversationService/CreateConversation`) and Claude Code (shared handover file + ready-to-paste prompt + optional CLI chaining wrapper). **Hard scope ceiling:** a handover may carry forward **only** unfinished tasks explicitly provided by the user in the triggering prompt — when that batch or task list finishes (or only blocked tasks remain), the orchestrator must stop and report and **never** create a handover to start the next batch or any unasked task. Done when: a tested handover helper mechanically refuses empty `remainingTasks`, out-of-scope / next-batch IDs, zero-progress hops, exceeded hop caps, and dirty/unpushed trees; both tool paths are documented in `.agents/ORCHESTRATOR.md`, `.agents/ANTIGRAVITY.md`, and `.claude/skills/orchestrator-handover/`; and the 2026-12-22 restart rule is narrowed to intra-batch handovers only.
+- [ ] **30.00 Battle Mode, statlines and picker preview** *(formerly Batch 4 PL; screen; review + QA; 4 notes)*. Fix long unit name truncation, list lasting rules under their trigger phase too, clarify Kill Team Terminator save / leader statline preview, and clarify item stat-modifier attribution.
+- [ ] **30.10 Layout, pop-ups and keyboard focus** *(formerly Batch 5 PL; screen; review + QA; 8 notes)*. Fix `⋮` menu near bottom bar & long-word overflow, native `<dialog>` for export pop-ups (keeping their look), Delete modal focus/multi-tab leftovers, modal trimming & `loadNotice` clear, sticky bar padding & `favicon.ico`, sticky notice scroll margin, long import-message names, and `[Crucible]` screen polish.
 
 ---
 
-**Batch 22 (end)**
+**Batch 29 (end)**
+
+## Batch 30 — Reports and the fix pass (formerly Batch 14)
+
+Asked for by the owner on 2026-12-22, in this order, after Batches 27–29. Reports recommend only: they change no code, agent rules, skills or settings.
+
+- [ ] **31.00 Report: gaps** *(formerly `17.00`; report only)*: what is missing or weak in the app, the data for both editions, the tests and the plan, ranked by effect on users.
+- [ ] **31.10 Parking-lot check and fix-pass task** *(formerly `17.10`)*: a fresh sub-agent (sonnet, high) that has seen none of the earlier work checks every remaining item in `parking-lot.md` against the current code. Real issues become one fix-pass task here; finished or irrelevant ones go; the owner's questions and ideas stay, each with a recommendation. **Show the owner the fix-pass task before starting it.**
+- [ ] **31.20 Report: how the agents work** *(formerly `17.20`; report only)*: where the process wastes effort, with 11.55 as the case study: which agent runs found real problems, and what could have been caught earlier or cheaper. Don't recommend dropping independent review or QA just to save usage. Later evidence: 11.11 and 11.56; saved evidence in data repo `docs/17.20-evidence/` (on `task-11.56-all-factions`) and archive `Docs:` lines from 22.00 on.
+- [ ] **31.30 Report: other languages** *(formerly `17.30`; report only)*: the app will have to run on hardware not yet named. State assumptions, show how the answer changes with the target, and ask. Compare TypeScript in a native shell, a shared core in another language, and a full rewrite, from current sources.
+
+---
+
+**Batch 30 (end)**
+
+## Batch 31 — automatic fresh-session handover (formerly Batch 22)
+
+*Draft (2026-12-25; renumbered 2027-01-01) — optional, unscheduled.* Only needed ahead of Batch 27 if `24.01`'s 5-compaction handover feels insufficient. Detail: [`batch-22-session-handover.md`](batch-22-session-handover.md).
+
+- [ ] **32.00 Automatic fresh-session handover for Antigravity and Claude Code** *(formerly `24.00`; High: orchestrator workflow and scope-ceiling guards; review + script QA)*. Adds a tested handover helper enforcing `originalScope` / `remainingTasks` subset, zero-progress, hop-cap, and clean-tree checks plus Claude Code CLI wrapper and skill docs (`orchestrator-handover/`), narrowing the 2026-12-22 restart rule to intra-batch handovers only.
+
+---
+
+**Batch 31 (end)**
 
 ## Parking Lot
 
-Unscheduled findings, ideas and open questions are in [`parking-lot.md`](parking-lot.md). Read it when planning a batch, or when a change touches wargear limits, the parser or the modals.
+Only unscheduled ideas, defaults the owner can change any time, and uncondensed notes remain in [`parking-lot.md`](parking-lot.md) (Batches 1 PL–6 PL and 8 PL moved to Batches 26 and 29 on 2027-01-01; Batch 7 PL parser-only cleanup dropped for `29.10`). Read it when planning a batch, or when a change touches wargear limits, the parser or the modals.
 
 ---
 
@@ -104,9 +116,12 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 
 ### Product decisions
 
+- **An invulnerable save shows its real number or isn't mentioned**, as print has it: never a 0, never the name alone. *(2026-12-29; task 21.34)*
 - **Tier round-up is intended.** Any total within each model group's min/max can be built; a total that isn't a priced squad size pays the next tier up. Never limit units to the priced sizes. *(2026-08-05)*
 - **A unit can never have 0 models**, only its minimum size or more. *(2026-12-13)*
-- **The rules are always followed; points are the only exception.** What the rules forbid can't be added or chosen, and picks that a click makes impossible are taken off at once, with a line that names them. Never ask the owner about a fix that makes the app follow the rules: make it (said again 2026-12-24). The army's own points limit stays a warning, because having to remove a unit before adding another is a nuisance. *(2026-12-24)* How the orchestrator applies it: something still missing (a required pick, a Warlord) stays a warning, since nobody can build a unit or army in one click; a saved or imported army that breaks a rule loads whole, with a warning, and can't be made worse. On hold by the owner's word (2026-12-24): a change of faction or chapter that leaves units behind, provisional in [`known-issues.md`](known-issues.md). Tasks: 21.90, 11.40, 11.42.
+- **The rules are always followed; points are the only exception.** What the rules forbid can't be added or chosen, and picks that a click makes impossible are taken off at once, with a line that names them. Never ask the owner about a fix that makes the app follow the rules: make it (said again 2026-12-24). The army's own points limit stays a warning, because having to remove a unit before adding another is a nuisance. *(2026-12-24)* How the orchestrator applies it: something still missing (a required pick, a Warlord) stays a warning, since nobody can build a unit or army in one click; a saved or imported army that breaks a rule loads whole, with a warning, and can't be made worse. A change of faction or chapter that leaves units behind is refused too, naming them (owner, 2026-12-30, who lifted the hold of 2026-12-24): 21.96. Tasks: 21.90, 21.96, 11.40, 11.42.
+- **A squad's "-" always works when the smaller squad is legal.** The model that goes is one with the weapon the squad has most of. Where the smaller size allows fewer of a limited weapon, that weapon goes instead, so the result never breaks a rule. A chosen weapon that goes is named. Replaces "Take off a weapon swap first". *(2026-12-29; task 21.93)*
+- **Transports and officers show a labelled number, and nothing about who may ride or be ordered.** Capacity is counted in spaces: an ordinary model takes one and a bulky one more, as each transport's datasheet says. Label: "Transport capacity: N spaces", or "N units" where the box counts whole units. *(2026-12-29; task 21.33)*
 - **4,000 points is the ceiling for any army**, the one hard points limit. The army's own points limit is only a warning. *(2026-12-14)*
 - **`Max Point Tester` stays** in `src/data/units.json`, so the over-points warning can be tested. Before a public launch, put it behind a dev-only flag; don't delete it. *(2026-12-14)*
 - **Wargear uses counters**, one per item per *type* of model (the unit's leader, its main models), defaults included; checkboxes only where the type is a single model. The model is the official app's Infernus Squad screen. *(2026-12-17; why: `designs/8.00-wargear-by-model-type.md`)*
@@ -124,7 +139,7 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 - **Notices stay until dismissed**, and each shows only on the app tab it concerns. *(2026-12-16)*
 - **Duplicate datasheets stay in the data**, so saved armies with either id still load; the picker lists identical ones once. *(2026-12-16)*
 - **Dark mode is the default**, also in screenshots, and the green create buttons use the darker fill and lighter outline of the points counter and delete buttons. *(2026-12-19)*
-- **All game data lives in the private repo** `Dylaniel/warhammerEditionData`. The public repo holds only code and a little made-up data for CI. *(2026-12-21)*
+- **Public repo holds prose-free playable data; private repo is the original-data library.** Superseding the 2026-12-21 ruling: a clean `git clone` of `Dylaniel/open-battalion` must run wholly on its own with unit names, stats, points, full wargear/composition rules, chapter overlays, and full ability name lists — **zero verbatim GW rules prose**. All rules and composition limits stay enforced. `Dylaniel/warhammerEditionData` serves as the private library of original raw/print sources, `stat-corrections.json`, and full verbatim parser output, never a runtime dependency. Batch 23 (`25.00`–`25.50`) implements this. *(2026-12-26; supersedes 2026-12-21)*
 - **11th-edition decisions** are with the plan they constrain: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Read them before any 11th-edition work.
 
 ### Process decisions
@@ -136,14 +151,16 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 - **This project gives up artifacts, workflows and `/loop` self-pacing** to keep their tools out of context; implementers have no browser. *(2026-12-21)*
 - **Ask the owner only what is theirs to choose:** how the app behaves, scope and risk. They know no 11th edition and little 10th, so look rules questions up first and never ask them to check a card. Don't ask again for work already approved. *(2026-12-22)*
 - **No Opus sub-agents** until the owner decides that a collected set of questions is worth it. High effort is fine for research. *(2026-12-22)*
-- **No more folders on the owner's machine:** no new worktrees or shared temp folder beside the repos. Reuse the free worktrees listed in Start here, and keep scratch files in the session's own scratchpad, without copies of `raw-data`. *(2026-12-23)*
-- **No autonomous restarts:** no scheduled resumes, cron jobs or wake-ups unless the owner asks. *(2026-12-22)*
+- **Worktrees: as many in use as implementation agents may run** (owner, 2026-12-30, who replaced "no new worktrees"): at most 4 app worktrees in use at once, the cap in `.agents/ORCHESTRATOR.md` §3, and never more; the same for the data repo. Reuse a free one first, add one only when an agent would otherwise wait for a folder, and remove the added ones when the work ends. A paused worktree isn't in use, but leave it alone. Nothing else beside the repos: scratch files stay in the session's own scratchpad, without copies of `raw-data`.
+- **No autonomous restarts:** no scheduled resumes, cron jobs or wake-ups unless the owner asks. *(2026-12-22)* One exception: after five auto compactions a session hands its own unfinished tasks to a fresh one, never the next batch (24.01). *(owner, 2026-12-25)*
 - **Zero "trivial edit" exemption** (Decision 1): any change to `.ts`, `.tsx`, `.js`, `.mjs` or `.json` (incl. comments, test helpers, `doc-check.mjs`, `known-validate-errors.json`, `print-differences/*.json`) requires a task branch and review gate unless the commit quotes an explicit owner waiver; enforced by `.githooks/pre-commit`. *(2026-12-24)*
 - **Mechanical commit-message enforcement** (Decision 2): `.githooks/commit-msg` rejects commits without `[Model: ...]` as the final non-empty line or non-merge subjects over 72 chars, in both repos. *(2026-12-24)*
 - **No opaque leftover/ignored counters in checkers** (Decision 3): `print-check`, `crucible-check` and `check-11e` must fail or break down every non-zero skipped/leftover count by unit and cause, with no silent forgiveness of self-violated limits or `min > max`. *(2026-12-24)*
 - **No fabricated producer shapes in checker tests** (Decision 4): tests for checkers consuming repo parser/builder output must invoke the real producer on minimal synthetic raw input. *(2026-12-24)*
 - **Import/reload predicate symmetry & prototype-safe JSON** (Decision 5): import guards (`isKnownRoster`, `sanitizeStoredUnit`) match storage reload (`loadRoster`, `toStoredUnit`); every JSON/Record parser in `src/` (incl. `src/editions/`) rejects arrays and `__proto__`/`constructor`/`prototype` keys. *(2026-12-24)*
 - **Public CI runs all synthetic persistence/import tests** (Decision 6): only real-data-only tests stay behind `HAS_REAL_DATA`; synthetic unit tests never skip on public CI. *(2026-12-24)*
+- **Handed-off orchestrator sessions count as the orchestrator.** A session started by a hand-off under the 24.01 rule counts as the orchestrator and may merge and push, recorded as an exception in root `AGENTS.md`; it never covers sub-agents started in an OpenBattalion role or given a task brief. *(2026-12-26)*
+- **24.01 works natively in Antigravity and uses `/goal`.** 24.01 must be proven live in Antigravity and use Antigravity's built-in `ConversationService/CreateConversation` API (with the same scope/hop limits and paste-prompt fallback where unavailable) as well as Claude Code; hand-off prompts open with `/goal ` for both tools. *(2026-12-26)*
 
 
 ### Intentional Out-of-Scope Decisions
@@ -163,9 +180,9 @@ The following items appeared in earlier planning but have been **deliberately sc
 
 Context that shapes decisions but isn't a task. Keep it current.
 
-- **The GitHub repository is public** (`Dylaniel/warhammer-army-builder`). Anything committed, including these docs, is world-readable.
+- **The GitHub repository is public** (`Dylaniel/open-battalion`). Anything committed, including these docs, is world-readable.
 - **Licensed under GPLv3 or later** (owner's choice, 2026-12-13; text in `LICENSE`, notice in `README.md`). Anyone may reuse and change the code, but what they distribute from it must be GPL too. It covers only the project's own code, never Games Workshop material or BSData-derived data.
-- **10th-edition data moved to private `Dylaniel/warhammerEditionData` (2026-12-21).** The working tree contains zero GW/BSData game data; local dev links `warhammerEditionData/10th/` via `npm run link:data` and public CI uses `src/data/fallback/`. Older public git commits still retain historical `factions-v3/` unless history is rewritten with explicit owner approval. Its `10th/raw-data/` may be the only usable BSData copy left (the November 2026 DMCA notice removed the originals), so never run `scripts/fetch-data.js`.
+- **Prose-free playable 10th-edition data committed in `src/data/public/` (Batch 23, 2026-12-26); original sources & verbatim output live in private `Dylaniel/warhammerEditionData`.** A clean `git clone` runs wholly standalone using the 34 canonical prose-free faction JSON files and `chapterOverlays.json` (zero verbatim GW rules prose, enforced by `scripts/check-no-game-data.mjs` and `scripts/publicDataShape.mjs`); `npm run link:data` is optional and used only for `parse:bsdata`, `data-audit` repro, `print-check`, and `HAS_PRIVATE_DATA` tests. The private repo's `10th/raw-data/` may be the only usable BSData copy left (the November 2026 DMCA notice removed the originals), so never run `scripts/fetch-data.js`.
 - **Not yet deployed.** Vercel isn't connected (low priority, owner 2026-12-16). The app is static, with no backend or environment variables, so it needs no special configuration when it is. Vercel's free Hobby plan is for non-commercial use only.
 - **10th edition data is final.** The game has moved to 11th edition, so 10th-edition points and stats no longer change upstream. The 11th-edition plan is `batch-8-11th-edition.md`.
 - **No accounts or server.** Armies live in each user's browser `localStorage`; moving between devices relies on 6.7's import and export.

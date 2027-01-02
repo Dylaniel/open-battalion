@@ -144,6 +144,21 @@ describe('runSave', () => {
       expect(again.armies).toBe(lastSaved);
       expect(storage.getItem(ARMIES_V2_KEY)).toBe(serializeStoredArmies(lastSaved));
     });
+
+    it('uses a non-revert message when saving the initially loaded list itself fails', () => {
+      const initial = [army('A', 600)];
+      const storage = new FakeStorage();
+      storage.quota = 50;
+      const tracker = trackerAfterLoad(initial);
+      const step = runSave(storage, initial, tracker);
+      expect(step.kind).toBe('reverted');
+      if (step.kind !== 'reverted') return;
+      expect(step.armies).toBe(initial);
+      expect(step.message).toMatch(/could not be saved/i);
+      expect(step.message).not.toMatch(/was undone/i);
+      expect(step.message).toMatch(/updated list on screen/i);
+      expect(step.message).toMatch(/backup/i);
+    });
   });
 
   it("after loading another tab's data, the same list counts as saved without a write", () => {

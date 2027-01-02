@@ -1,0 +1,218 @@
+[
+  {
+    "id": "korsarro-khan",
+    "name": "Kor'sarro Khan",
+    "faction": "White Scars",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": "3+",
+      "wounds": 5,
+      "leadership": "6+",
+      "objectiveControl": 1,
+      "invulnerableSave": "4+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "moonfang",
+        "name": "Moonfang",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "type": "Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "For the Khan!",
+      "Trophy Taker",
+      "Leader",
+      "Inspiring Commander",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "korsarro-khan": {
+        "id": "korsarro-khan",
+        "name": "Kor'sarro Khan",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": "3+",
+          "wounds": 5,
+          "leadership": "6+",
+          "objectiveControl": 1,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "moonfang"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "moonfang": "Moonfang"
+        },
+        "typeId": "korsarro-khan",
+        "typeName": "Kor'sarro Khan"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "korsarro-khan": 1
+        },
+        "points": 60
+      }
+    ]
+  },
+  {
+    "id": "suboden-khan",
+    "name": "Suboden Khan",
+    "faction": "White Scars",
+    "role": "HQ",
+    "basePoints": 115,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": "3+",
+      "wounds": 8,
+      "leadership": "6+",
+      "objectiveControl": 2,
+      "invulnerableSave": "4+"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "onslaught-gatling-cannon",
+        "name": "Onslaught Gatling Cannon",
+        "type": "Assault",
+        "range": 24,
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "stormtooth",
+        "name": "Stormtooth",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance",
+          "Anti-MONSTER 4+",
+          "Anti-VEHICLE 4+"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-sword",
+        "name": "Power Sword",
+        "type": "Melee",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "type": "Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Spear of Chogoris",
+      "Skilled Riders",
+      "Leader",
+      "Invulnerable Save",
+      "Oath of Moment"
+    ],
+    "modelGroups": {
+      "suboden-khan": {
+        "id": "suboden-khan",
+        "name": "Suboden Khan",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": "3+",
+          "wounds": 8,
+          "leadership": "6+",
+          "objectiveControl": 2,
+          "invulnerableSave": "4+"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "onslaught-gatling-cannon",
+          "stormtooth",
+          "power-sword"
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy Bolt Pistol",
+          "onslaught-gatling-cannon": "Onslaught Gatling Cannon",
+          "stormtooth": "Stormtooth",
+          "power-sword": "Power Sword"
+        },
+        "typeId": "suboden-khan",
+        "typeName": "Suboden Khan"
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "suboden-khan": 1
+        },
+        "points": 115
+      }
+    ]
+  }
+]

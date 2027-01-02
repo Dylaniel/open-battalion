@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "OpenForge unit data",
+  "title": "OpenBattalion unit data",
   "description": "One faction file: the units of a catalogue as stored, without the fields the app adds to a unit in an army. Meanings are in src/types/army.ts and src/data/README.md.",
   "type": "array",
   "items": { "$ref": "#/definitions/unit" },
@@ -28,11 +28,70 @@
           "additionalProperties": { "$ref": "#/definitions/modelGroup" }
         },
         "pointTiers": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/pointTier" } },
+        "pointsByType": { "const": true },
+        "modelSwap": { "$ref": "#/definitions/modelSwap" },
         "wargearPoints": {
           "type": "object",
           "additionalProperties": { "$ref": "#/definitions/count" }
         },
-        "crucible": { "type": "boolean" }
+        "unitWargearGroups": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/choiceGroup" } },
+        "unitWargearOptions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/wargearOption" } },
+        "itemEffects": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/itemEffect" } },
+        "crucible": { "type": "boolean" },
+        "inPlayOnly": { "type": "boolean" },
+        "allyGroup": { "enum": ["titan", "unaligned"] },
+        "sharedLimits": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/sharedLimit" } },
+        "transportCapacity": { "type": "integer", "minimum": 1 },
+        "transportCountsUnits": { "type": "boolean" },
+        "transportCapacityWith": { "$ref": "#/definitions/loadoutCapacity" },
+        "orders": { "type": "integer", "minimum": 1 },
+        "extraProfiles": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/extraProfile" } }
+      }
+    },
+    "loadoutCapacity": {
+      "description": "The transport capacity that holds while a model carries one option.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modelGroupId", "optionId", "capacity"],
+      "properties": {
+        "modelGroupId": { "$ref": "#/definitions/text" },
+        "optionId": { "$ref": "#/definitions/text" },
+        "capacity": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "extraProfile": {
+      "description": "A statline the datasheet prints for something that is not one of the unit's models.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "stats"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "stats": { "$ref": "#/definitions/stats" },
+        "weapons": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/weapon" } }
+      }
+    },
+    "modelSwap": {
+      "description": "The one step from the standard squad to the smaller make-up (model group id to models).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["out", "in"],
+      "properties": {
+        "out": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } },
+        "in": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } }
+      }
+    },
+    "sharedLimit": {
+      "description": "A limit over several model groups or options together.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "count"],
+      "properties": {
+        "id": { "$ref": "#/definitions/text" },
+        "name": { "$ref": "#/definitions/text" },
+        "count": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/limitCount" } },
+        "min": { "$ref": "#/definitions/count" },
+        "max": { "$ref": "#/definitions/count" },
+        "limitModifiers": { "$ref": "#/definitions/limitModifierList" }
       }
     },
     "modelGroup": {
@@ -63,10 +122,54 @@
           "type": "object",
           "additionalProperties": { "$ref": "#/definitions/text" }
         },
+        "equippedCounts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 2 }
+        },
         "limitModifiers": { "$ref": "#/definitions/limitModifierList" },
         "typeId": { "$ref": "#/definitions/text" },
         "typeName": { "$ref": "#/definitions/text" },
-        "weaponStep": { "$ref": "#/definitions/weaponStep" }
+        "weaponStep": { "$ref": "#/definitions/weaponStep" },
+        "itemEffects": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/itemEffect" } }
+      }
+    },
+    "itemEffect": {
+      "description": "What an item changes on the model that holds it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "set": { "$ref": "#/definitions/itemSet" },
+        "add": { "$ref": "#/definitions/itemAdd" },
+        "optionIds": { "$ref": "#/definitions/idList" },
+        "wholeUnit": { "const": true },
+        "against": { "enum": ["ranged"] },
+        "when": { "enum": ["leading", "objective"] },
+        "inStatline": { "const": true }
+      }
+    },
+    "itemSet": {
+      "description": "Characteristics an item replaces.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "movement": { "$ref": "#/definitions/count" },
+        "save": { "$ref": "#/definitions/rollValue" },
+        "wounds": { "type": "integer", "minimum": 1 },
+        "leadership": { "$ref": "#/definitions/rollValue" },
+        "invulnerableSave": { "$ref": "#/definitions/rollValue" }
+      }
+    },
+    "itemAdd": {
+      "description": "Characteristics an item raises; a better Leadership is negative.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "toughness": { "type": "integer" },
+        "wounds": { "type": "integer" },
+        "objectiveControl": { "type": "integer" },
+        "leadership": { "type": "integer" }
       }
     },
     "wargearOption": {
@@ -158,7 +261,10 @@
         "defaultOptionIds": { "$ref": "#/definitions/idList" },
         "replaces": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
         "perModels": { "type": "integer", "minimum": 1 },
-        "limitModifiers": { "$ref": "#/definitions/limitModifierList" }
+        "limitModifiers": { "$ref": "#/definitions/limitModifierList" },
+        "choiceKind": { "enum": ["gear", "keyword"] },
+        "parentOptionId": { "$ref": "#/definitions/text" },
+        "startOptionIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } }
       }
     },
     "limitModifier": {
@@ -298,11 +404,11 @@
         "id": { "$ref": "#/definitions/text" },
         "name": { "$ref": "#/definitions/text" },
         "type": { "enum": ["Pistol", "Assault", "Rapid Fire", "Heavy", "Melee", "Grenade"] },
-        "range": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "const": "Melee" }] },
+        "range": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "const": "Melee" }, { "const": "N/A" }] },
         "attacks": { "$ref": "#/definitions/diceValue" },
         "ballisticSkill": { "$ref": "#/definitions/skill" },
         "weaponSkill": { "$ref": "#/definitions/skill" },
-        "strength": { "$ref": "#/definitions/count" },
+        "strength": { "$ref": "#/definitions/diceValue" },
         "armourPenetration": { "type": "integer", "maximum": 0 },
         "damage": { "$ref": "#/definitions/diceValue" },
         "abilities": { "type": "array", "items": { "$ref": "#/definitions/text" } },
@@ -320,11 +426,12 @@
       "description": "A rule with its text.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "description"],
+      "required": ["name"],
       "properties": {
         "name": { "$ref": "#/definitions/text" },
         "description": { "type": "string" },
-        "phase": { "type": "array", "items": { "$ref": "#/definitions/gamePhase" } }
+        "phase": { "type": "array", "items": { "$ref": "#/definitions/gamePhase" } },
+        "group": { "$ref": "#/definitions/text" }
       }
     },
     "stats": {
@@ -333,14 +440,23 @@
       "additionalProperties": false,
       "required": ["movement", "toughness", "save", "wounds", "leadership", "objectiveControl"],
       "properties": {
-        "movement": { "$ref": "#/definitions/count" },
+        "movement": {
+          "anyOf": [
+            { "$ref": "#/definitions/count" },
+            { "type": "string", "pattern": "^[1-9][0-9]*\\+$" }
+          ]
+        },
         "toughness": { "type": "integer", "minimum": 1 },
         "save": { "$ref": "#/definitions/rollValue" },
         "wounds": { "type": "integer", "minimum": 1 },
         "leadership": { "$ref": "#/definitions/rollValue" },
         "objectiveControl": { "$ref": "#/definitions/count" },
         "invulnerableSave": { "$ref": "#/definitions/rollValue" },
-        "invulnerableSaveCondition": { "$ref": "#/definitions/text" }
+        "invulnerableSaveCondition": { "$ref": "#/definitions/text" },
+        "invulnerableSaveAgainst": { "enum": ["ranged", "melee"] },
+        "invulnerableSaveBetter": { "$ref": "#/definitions/rollValue" },
+        "invulnerableSaveBetterAgainst": { "enum": ["melee", "psychic"] },
+        "invulnerableSaveSee": { "$ref": "#/definitions/text" }
       }
     },
     "unitOption": {
@@ -358,7 +474,7 @@
       "description": "A bonus a detachment gives to a unit or weapon.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["validationKeys", "name", "description", "phase"],
+      "required": ["validationKeys", "name", "phase"],
       "properties": {
         "validationKeys": { "type": "array", "items": { "$ref": "#/definitions/text" } },
         "name": { "$ref": "#/definitions/text" },
@@ -387,7 +503,7 @@
       "description": "A number or a dice expression such as D6+1.",
       "anyOf": [
         { "type": "integer", "minimum": 1 },
-        { "type": "string", "pattern": "^([1-9][0-9]*)?[Dd][36](\\+[1-9][0-9]*)?$" }
+        { "type": "string", "pattern": "^([1-9][0-9]*)?D[36](\\+[1-9][0-9]*)?$" }
       ]
     },
     "skill": { "description": "A hit roll target.", "type": "integer", "minimum": 2, "maximum": 6 },

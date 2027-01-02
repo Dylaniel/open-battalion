@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// OpenForge worktree helper (Windows): add/detach/remove with node_modules (and raw-data) junctions.
+// OpenBattalion worktree helper (Windows): add/detach/remove with node_modules (and raw-data) junctions.
 // Node standard library only; git and cmd are run with argument arrays.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';

@@ -71,6 +71,12 @@ describe('keyword and removed-ability lines', () => {
         abilities: [{ name: 'Leader', description: 'New text' }],
       })
     ).toBeNull();
+    expect(
+      formatRemovedAbilities({
+        removeAbilities: ['Leader', 'Old Rule'],
+        abilities: [{ name: 'Leader' }],
+      })
+    ).toBe('Removes: Old Rule.');
   });
 });
 
@@ -330,26 +336,40 @@ describe('getCrucibleSections', () => {
     expect(sections[1].optionDetails['ab-1'].abilities).toEqual([
       { name: 'Test Ability', description: 'Invented.' },
     ]);
+
+    // A pick of the public prose-free data names its rules without text.
+    unit.modelGroups![HERO].availableOptions[1].effect = {
+      abilities: [{ name: 'Bare Ability' }, { name: 'Timed Ability', phase: ['Fight'] }],
+    };
+    const prose = getCrucibleSections(unit, getUnitTypeView(unit), otherCounts);
+    expect(prose[1].optionDetails['ab-1'].abilities).toEqual([
+      { name: 'Bare Ability' },
+      { name: 'Timed Ability', phase: ['Fight'] },
+    ]);
     const relicOpt = sections[2].groupView!.options.find((o) => o.id === 'mw-1');
     expect(relicOpt?.canAdd).toBe(false);
     expect(sections[2].optionDetails['mw-1'].blockedReason).toBe('Already in this army.');
   });
 });
 
-describe.runIf(HAS_REAL_DATA)('getCrucibleSections on real [Crucible] datasheets', () => {
-  it('builds every section of every [Crucible] unit cleanly', () => {
-    let checked = 0;
-    readdirSync(REAL_DATA_DIR)
-      .filter((file) => file.endsWith('.json'))
-      .forEach((file) => {
-        const units = JSON.parse(readFileSync(join(REAL_DATA_DIR, file), 'utf8')) as Unit[];
-        units.forEach((unit) => {
-          if (unit.crucible !== true) return;
-          const sections = getCrucibleSections(unit, getUnitTypeView(unit));
-          expect(sections.length).toBeGreaterThan(0);
-          checked += 1;
+describe.runIf(HAS_REAL_DATA)(
+  'getCrucibleSections on real [Crucible] datasheets',
+  { timeout: 30_000 },
+  () => {
+    it('builds every section of every [Crucible] unit cleanly', () => {
+      let checked = 0;
+      readdirSync(REAL_DATA_DIR)
+        .filter((file) => file.endsWith('.json'))
+        .forEach((file) => {
+          const units = JSON.parse(readFileSync(join(REAL_DATA_DIR, file), 'utf8')) as Unit[];
+          units.forEach((unit) => {
+            if (unit.crucible !== true) return;
+            const sections = getCrucibleSections(unit, getUnitTypeView(unit));
+            expect(sections.length).toBeGreaterThan(0);
+            checked += 1;
+          });
         });
-      });
-    expect(checked).toBeGreaterThanOrEqual(80);
-  });
-});
+      expect(checked).toBeGreaterThanOrEqual(80);
+    });
+  }
+);

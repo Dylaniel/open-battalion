@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// OpenForge documentation health and coverage checker (read-only).
+// OpenBattalion documentation health and coverage checker (read-only).
 // Node 22 ESM, standard library only.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -51,6 +51,11 @@ export const ALLOW_REFS = new Set([
   'factions-v3/',
   'src/data/factions-v3',
   'src/data/factions-v3/',
+  'src/data/public',
+  'src/data/public/',
+  'src/data/public/factions-v3',
+  'src/data/public/factions-v3/',
+  'src/data/public/chapterOverlays.json',
   'chapterOverlays.json',
   'src/data/chapterOverlays.json',
   'stat-corrections.json',
@@ -59,13 +64,14 @@ export const ALLOW_REFS = new Set([
   'factions-v3/space-marines.json',
   't-au-empire.json',
   'emperor-s-children.json',
-  '@openforge-data/factions-v3/',
-  '@openforge-data/chapterOverlays.json',
+  '@openbattalion-data/factions-v3/',
+  '@openbattalion-data/chapterOverlays.json',
   '10th/',
   'units/',
   'raw-data/',
   'node_modules/',
   '.next/',
+  'out/',
   'army.json',
   'old.md',
   'new.md',
@@ -177,6 +183,7 @@ const BUILTIN_SYMBOLS = new Set([
   'Tailwind',
   'Next',
   'OpenForge',
+  'OpenBattalion',
   'BSData',
   'Windows',
   'PowerShell',
@@ -250,7 +257,7 @@ export const SIZE_LIMITS = {
   importedReadme: 20_000,
   rule: 13_000,
   agents: 13_000,
-  orchestrator: 27_000,
+  orchestrator: 21_000,
   tasks: 30_000,
   skill: 10_000,
 };
@@ -656,7 +663,7 @@ function resolvePathCandidates(ref, docPath, repoFilesSet, repoDirPrefixes, base
     if (dirMatches.length > 0) return dirMatches;
   }
 
-  // Bare filename (e.g. `storedArmies.ts`, `OpenForgeApp.tsx`) resolved against tracked basenames.
+  // Bare filename (e.g. `storedArmies.ts`, `OpenBattalionApp.tsx`) resolved against tracked basenames.
   if (!cleanRef.includes('/')) {
     const matches = basenamesMap.get(cleanRef);
     if (matches && matches.length > 0) return matches;
@@ -1035,9 +1042,32 @@ export function mapFiles(repoRoot, files) {
   return results;
 }
 
+function getSizeCheckFiles(repoRoot) {
+  const resolved = path.resolve(repoRoot);
+  const top = spawnSync('git', ['rev-parse', '--show-toplevel'], {
+    cwd: resolved,
+    encoding: 'utf8',
+  });
+  if (top.status === 0 && top.stdout && samePath(top.stdout.trim(), resolved)) {
+    const ls = spawnSync(
+      'git',
+      ['-c', 'core.quotePath=false', 'ls-files', '--cached', '--others', '--exclude-standard'],
+      {
+        cwd: resolved,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }
+    );
+    if (ls.status === 0) {
+      return [...new Set(ls.stdout.split(/\r?\n/).filter(Boolean).map((f) => toPosix(f)))];
+    }
+  }
+  return getRepoFiles(resolved);
+}
+
 export function checkSizes(repoRoot) {
   const resolvedRoot = path.resolve(repoRoot);
-  const repoFiles = getRepoFiles(resolvedRoot);
+  const repoFiles = getSizeCheckFiles(resolvedRoot);
   const activeDocs = repoFiles.filter(isActiveDoc);
 
   const docs = [];

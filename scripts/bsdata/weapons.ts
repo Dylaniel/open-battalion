@@ -5,6 +5,7 @@
 
 import type { Weapon } from '../../src/types/army';
 import {
+  CTAN_POWERS_PROFILE,
   MELEE_PROFILE,
   RANGED_PROFILE,
   attr,
@@ -19,11 +20,113 @@ import { correctCharacteristics } from './corrections';
 import type { Correction, CorrectionRun } from './corrections';
 import { characteristics } from './modelEntries';
 
-/** Numeric when possible, otherwise the verbatim source string (e.g. "D6", "2D3"). */
-const numberOrText = (raw: string | undefined): number | string => {
-  const num = toNumber(raw);
-  if (num !== undefined) return num;
-  return raw === undefined ? 0 : raw.trim();
+const DISTANCE_RE = /^[1-9]\d*(?:"|″)?$/;
+const DICE_EXPR_RE = /^([1-9]\d*)?D[36](\+[1-9]\d*)?$/;
+const POSITIVE_INT_RE = /^[1-9]\d*$/;
+const AP_RE = /^(-|0|-[1-9]\d*)$/;
+const SKILL_RE = /^[2-6]\+?$/;
+
+/** Upper-cases the dice letter `d` in dice expressions (e.g. "2d6+2" -> "2D6+2"). */
+export const normalizeDice = (raw: string): string => {
+  const trimmed = raw.trim();
+  return /^([1-9]\d*)?[Dd][36](\+[1-9]\d*)?$/.test(trimmed) ? trimmed.replace(/d/g, 'D') : trimmed;
+};
+
+/**
+ * Normalizes known BSData weapon keyword spelling and casing differences in one place (tasks 21.81,
+ * 27.20):
+ * - `Twin Linked` / `Twin-Linked` -> `Twin-linked`
+ * - `Anti <target> <N>(+)` -> `Anti-<TARGET> <N>+` (adds missing hyphen/`+`, upper-cases target)
+ * - Uniform Title Case for `Devastating Wounds`, `Ignores Cover`, `Rapid Fire <X>`, `Sustained Hits <X>`
+ */
+export const normalizeWeaponKeyword = (raw: string): string => {
+  const kw = raw.trim().replace(/\s+/g, ' ');
+  if (/^twin[\s-]+linked$/i.test(kw)) return 'Twin-linked';
+  const antiMatch = /^anti[\s-]+([a-z][a-z -]*?)\s+([1-6])(\+)?$/i.exec(kw);
+  if (antiMatch !== null) {
+    return 'Anti-' + antiMatch[1].toUpperCase() + ' ' + antiMatch[2] + '+';
+  }
+  if (/^devastating wounds$/i.test(kw)) return 'Devastating Wounds';
+  if (/^ignores cover$/i.test(kw)) return 'Ignores Cover';
+  const rapidMatch = /^rapid fire\s+(\S+)$/i.exec(kw);
+  if (rapidMatch !== null) return 'Rapid Fire ' + normalizeDice(rapidMatch[1]);
+  const sustainedMatch = /^sustained hits\s+(\S+)$/i.exec(kw);
+  if (sustainedMatch !== null) return 'Sustained Hits ' + normalizeDice(sustainedMatch[1]);
+  return kw;
+};
+
+const unreadable = (context: string, name: string, profileId: string | undefined, field: string, raw: string | undefined): never => {
+  throw new Error(
+    context +
+      ': unreadable weapon ' +
+      field +
+      ' on ' +
+      name +
+      (profileId === undefined ? '' : ' (' + profileId + ')') +
+      ': ' +
+      JSON.stringify(raw)
+  );
+};
+
+const parseDiceValue = (
+  raw: string | undefined,
+  context: string,
+  name: string,
+  profileId: string | undefined,
+  field: string
+): number | string => {
+  if (raw === undefined) return unreadable(context, name, profileId, field, raw);
+  const normalized = normalizeDice(raw);
+  if (POSITIVE_INT_RE.test(normalized)) return parseInt(normalized, 10);
+  if (DICE_EXPR_RE.test(normalized)) return normalized;
+  return unreadable(context, name, profileId, field, raw);
+};
+
+const parseRange = (
+  raw: string | undefined,
+  melee: boolean,
+  context: string,
+  name: string,
+  profileId: string | undefined
+): number | 'Melee' | 'N/A' => {
+  if (raw === undefined) return unreadable(context, name, profileId, 'Range', raw);
+  const trimmed = raw.trim();
+  if (melee) {
+    if (!/^melee$/i.test(trimmed)) unreadable(context, name, profileId, 'Range', raw);
+    return 'Melee';
+  }
+  if (/^n\/a$/i.test(trimmed)) return 'N/A';
+  if (DISTANCE_RE.test(trimmed)) {
+    const num = toNumber(trimmed);
+    if (num !== undefined && num >= 1) return num;
+  }
+  return unreadable(context, name, profileId, 'Range', raw);
+};
+
+const parseAp = (
+  raw: string | undefined,
+  context: string,
+  name: string,
+  profileId: string | undefined
+): number => {
+  if (raw === undefined) return unreadable(context, name, profileId, 'AP', raw);
+  const trimmed = raw.trim();
+  if (!AP_RE.test(trimmed)) unreadable(context, name, profileId, 'AP', raw);
+  return trimmed === '-' || trimmed === '0' ? 0 : parseInt(trimmed, 10);
+};
+
+const parseSkill = (
+  raw: string | undefined,
+  context: string,
+  name: string,
+  profileId: string | undefined,
+  field: 'WS' | 'BS'
+): number | undefined => {
+  if (raw === undefined) return unreadable(context, name, profileId, field, raw);
+  const trimmed = raw.trim();
+  if (/^n\/a$/i.test(trimmed)) return undefined;
+  if (!SKILL_RE.test(trimmed)) unreadable(context, name, profileId, field, raw);
+  return parseInt(trimmed.replace(/\+$/, ''), 10);
 };
 
 const WEAPON_TYPE_KEYWORDS: { keyword: string; type: Weapon['type'] }[] = [
@@ -34,24 +137,35 @@ const WEAPON_TYPE_KEYWORDS: { keyword: string; type: Weapon['type'] }[] = [
   { keyword: 'heavy', type: 'Heavy' },
 ];
 
-const weaponFromProfile = (
-  profile: XmlNode,
-  melee: boolean,
-  c: Map<string, string>,
-  diagnostics: RunDiagnostics
-): Weapon | undefined => {
-  const name = attr(profile, 'name');
-  if (name === undefined) return undefined;
-  diagnostics.totalWeaponProfiles += 1;
-
-  const rawKeywords = c.get('Keywords');
-  const abilities =
+const parseKeywords = (rawKeywords: string | undefined, ctanPower: boolean): string[] => {
+  const list =
     rawKeywords === undefined || rawKeywords === '-' || rawKeywords === ''
       ? []
       : rawKeywords
           .split(',')
-          .map((k) => k.trim())
+          .map((k) => normalizeWeaponKeyword(k))
           .filter((k) => k !== '' && k !== '-');
+  if (ctanPower && !list.some((k) => k.toLowerCase() === "c'tan power")) {
+    list.push("C'tan Power");
+  }
+  return list;
+};
+
+const weaponFromProfile = (
+  profile: XmlNode,
+  melee: boolean,
+  ctanPower: boolean,
+  swappedFromRanged: boolean,
+  c: Map<string, string>,
+  diagnostics: RunDiagnostics,
+  context: string
+): Weapon | undefined => {
+  const name = attr(profile, 'name');
+  if (name === undefined) return undefined;
+  const profileId = attr(profile, 'id');
+  diagnostics.totalWeaponProfiles += 1;
+
+  const abilities = parseKeywords(c.get('Keywords'), ctanPower);
 
   let type: Weapon['type'];
   if (melee) {
@@ -73,28 +187,28 @@ const weaponFromProfile = (
     }
   }
 
-  const strength = toNumber(c.get('S'));
-  if (strength === undefined) diagnostics.nonNumericStrength += 1;
-  const ap = toNumber(c.get('AP'));
-  if (ap === undefined) diagnostics.nonNumericAp += 1;
-
-  const rangeRaw = c.get('Range');
-  const rangeNum = toNumber(rangeRaw);
-  const range: number | 'Melee' = melee || rangeNum === undefined ? 'Melee' : rangeNum;
+  const range = parseRange(c.get('Range'), melee, context, name, profileId);
+  const attacks = parseDiceValue(c.get('A'), context, name, profileId, 'A');
+  const strength = parseDiceValue(c.get('S'), context, name, profileId, 'S');
+  if (typeof strength === 'string') diagnostics.nonNumericStrength += 1;
+  const ap = parseAp(c.get('AP'), context, name, profileId);
+  const damage = parseDiceValue(c.get('D'), context, name, profileId, 'D');
 
   const weapon: Weapon = {
     id: slug(name),
     name,
     type,
     range,
-    attacks: numberOrText(c.get('A')),
-    strength: strength === undefined ? 0 : strength,
-    armourPenetration: ap === undefined ? 0 : ap,
-    damage: numberOrText(c.get('D')),
+    attacks,
+    strength,
+    armourPenetration: ap,
+    damage,
     abilities,
   };
 
-  const skill = toNumber(c.get(melee ? 'WS' : 'BS'));
+  const skillField: 'WS' | 'BS' = melee ? 'WS' : 'BS';
+  const rawSkill = swappedFromRanged ? (c.get('WS') ?? c.get('BS')) : c.get(skillField);
+  const skill = parseSkill(rawSkill, context, name, profileId, skillField);
   if (skill !== undefined) {
     if (melee) weapon.weaponSkill = skill;
     else weapon.ballisticSkill = skill;
@@ -115,6 +229,8 @@ export interface CrucibleWeapons {
   datasheetId?: string;
   /** A profile's characteristics with the datasheet's own modifiers on them. */
   read?: (profile: XmlNode) => Map<string, string>;
+  /** Modified characteristics per profile id from `collectWeaponModifiers` (non-Crucible). */
+  modifiers?: ReadonlyMap<string, ReadonlyMap<string, string>>;
 }
 
 /**
@@ -135,6 +251,7 @@ export const collectWeapons = (
 ): Weapon[] => {
   const bySlug = new Map<string, Halves>();
   const datasheetId = crucible.datasheetId ?? attr(datasheet, 'id');
+  const context = corrections?.unit ?? attr(datasheet, 'name') ?? datasheetId ?? 'unknown';
   const note = (name: string, melee: boolean, applied: Correction[]): void => {
     if (corrections === undefined) return;
     const weapon = name + ' (' + (melee ? 'melee' : 'ranged') + ')';
@@ -147,32 +264,47 @@ export const collectWeapons = (
       );
     });
   };
-  const add = (profile: XmlNode, melee: boolean): void => {
-    const read = new Map(crucible.read === undefined ? characteristics(profile) : crucible.read(profile));
+  const add = (profile: XmlNode, profileIsMelee: boolean, ctanPower = false): void => {
+    const profileId = attr(profile, 'id');
+    const baseChars =
+      crucible.read !== undefined
+        ? crucible.read(profile)
+        : (profileId !== undefined ? crucible.modifiers?.get(profileId) : undefined) ?? characteristics(profile);
+    const read = new Map(baseChars);
     // The profile's own name can be corrected like a characteristic.
     read.set('name', attr(profile, 'name') ?? '');
     const corrected = correctCharacteristics(
       corrections?.run.rows ?? [],
-      attr(profile, 'id'),
+      profileId,
       datasheetId,
       read,
-      melee
+      profileIsMelee
     );
     corrected.problems.forEach((problem) => corrections?.run.problems.add(problem));
     const name = corrected.characteristics.get('name');
+    if (name === undefined) return;
+    const weaponId = slug(name);
+    const rawRange = corrected.characteristics.get('Range');
+    const swappedFromRanged = !profileIsMelee && rawRange !== undefined && /^melee$/i.test(rawRange.trim());
+    const melee = profileIsMelee || swappedFromRanged;
+
+    // Only parse & strictly validate profiles that will actually be kept.
+    const held = bySlug.get(weaponId);
+    if (held !== undefined && (held.other !== undefined || held.firstIsMelee === melee)) return;
+
     const named = name === read.get('name') ? profile : { ...profile, '@_name': name };
-    const w = weaponFromProfile(named, melee, corrected.characteristics, diagnostics);
+    const w = weaponFromProfile(named, melee, ctanPower, swappedFromRanged, corrected.characteristics, diagnostics, context);
     if (w === undefined) return;
-    const held = bySlug.get(w.id);
     if (held === undefined) bySlug.set(w.id, { first: w, firstIsMelee: melee });
-    else if (held.other === undefined && held.firstIsMelee !== melee) held.other = w;
-    else return;
+    else bySlug.set(w.id, { ...held, other: w });
     note(w.name, melee, corrected.applied);
   };
   [datasheet, ...extra].forEach((root) =>
     walkSubtree(index, root, diagnostics, 8, (node) => {
       const ranged = profilesOf(node, RANGED_PROFILE, index);
       for (let i = 0; i < ranged.length; i += 1) add(ranged[i], false);
+      const ctan = profilesOf(node, CTAN_POWERS_PROFILE, index);
+      for (let i = 0; i < ctan.length; i += 1) add(ctan[i], false, true);
       const melee = profilesOf(node, MELEE_PROFILE, index);
       for (let i = 0; i < melee.length; i += 1) add(melee[i], true);
     })

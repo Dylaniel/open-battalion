@@ -2,7 +2,9 @@ import React from 'react';
 import { ModelGroup, PickChanges, Unit } from '../types/army';
 import { hasInvulnerableSave } from '../utils/characteristics';
 import { formatStatsCardKeywords } from '../utils/crucibleView';
+import { drawItemEffects, itemNoteLine } from '../utils/itemEffects';
 import { getStatlines } from '../utils/resolveUnit';
+import { unitNumberLabels } from '../utils/unitNumbers';
 import StatGrid from './StatGrid';
 import SurfaceCard from './SurfaceCard';
 import WeaponRows from './WeaponRows';
@@ -22,17 +24,28 @@ export default function UnitStatsCard({
   typeLabels,
   changes,
 }: UnitStatsCardProps) {
+  // The statlines as the held items make them; the drawn unit goes nowhere else.
+  const items = drawItemEffects(unit);
   // One statline per model type (`getStatlines`).
-  const statlines = modelGroups ? getStatlines(unit, typeLabels) : [];
-  const showInvulnerable = hasInvulnerableSave(unit);
-  const changedChars = changes?.characteristics;
-  const hasStatChanges =
-    changes !== undefined && changes.characteristics.length > 0 && changes.changedBy.length > 0;
+  const statlines = modelGroups ? getStatlines(items.unit, typeLabels) : [];
+  const showInvulnerable = hasInvulnerableSave(items.unit);
+  const changedOn = (key: string) => [
+    ...(changes?.characteristics ?? []),
+    ...(items.changed[key] ?? []),
+  ];
+  const notesOn = (key: string) => items.notes[key]?.map(itemNoteLine);
+  const changedBy = Array.from(
+    new Set([
+      ...(changes && changes.characteristics.length > 0 ? changes.changedBy : []),
+      ...Object.values(items.changedBy).flat(),
+    ])
+  );
   const keywordLine = changes
     ? formatStatsCardKeywords(changes.keywordsGained, changes.keywordsLost)
     : null;
   const isCrucible = unit.crucible === true && unit.missingDatasheet !== true;
   const hasWeapons = Boolean(unit.weapons && unit.weapons.length > 0);
+  const numbers = unitNumberLabels(unit);
 
   return (
     <SurfaceCard>
@@ -54,17 +67,44 @@ export default function UnitStatsCard({
                 label={label}
                 stats={stats}
                 showInvulnerable={showInvulnerable}
-                changed={changedChars}
+                changed={changedOn(key)}
+                notes={notesOn(key)}
               />
             ))}
           </div>
         ) : (
-          <StatGrid stats={unit.stats} showInvulnerable={showInvulnerable} changed={changedChars} />
+          <StatGrid
+            stats={unit.stats}
+            showInvulnerable={showInvulnerable}
+            changed={changes?.characteristics}
+          />
         )}
 
-        {hasStatChanges && (
-          <p className="mt-2 text-xs text-of-primary dark:text-of-primary-dark">
-            * Changed by {changes.changedBy.join(', ')}.
+        {/* Statlines of no model of the unit (a pilot), each with its own weapons */}
+        {items.unit.extraProfiles?.map((profile) => (
+          <div key={profile.name} className="mt-2 space-y-1">
+            <StatGrid
+              label={profile.name}
+              stats={profile.stats}
+              showInvulnerable={showInvulnerable}
+              changed={items.changed[profile.name]}
+              notes={notesOn(profile.name)}
+            />
+            {profile.weapons && <WeaponRows weapons={profile.weapons} />}
+          </div>
+        ))}
+
+        {numbers.length > 0 && (
+          <p className="mt-2 flex flex-wrap gap-x-3 text-xs font-bold text-of-muted dark:text-of-muted-dark">
+            {numbers.map((number) => (
+              <span key={number}>{number}</span>
+            ))}
+          </p>
+        )}
+
+        {changedBy.length > 0 && (
+          <p className="mt-2 break-words text-xs text-of-primary dark:text-of-primary-dark">
+            * Changed by {changedBy.join(', ')}.
           </p>
         )}
         {keywordLine !== null && (

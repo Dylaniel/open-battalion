@@ -2,11 +2,33 @@ import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 
-import type { Unit } from '@/types/army';
+import type { SharedLimit, Unit } from '@/types/army';
+import { findSharedBreaches } from './sharedLimits';
+import {
+  CHAMP,
+  duel,
+  onModels,
+  onOptions,
+  SPECIALS,
+  squad,
+  SUIT,
+  suits,
+  TROOPER,
+  TUBE,
+} from './testSharedUnit';
+import { isSwapClick } from './testMakeupUnits';
 import { findModelType, getModelTypes, isPlainMember } from './modelTypes';
 import { sanitizeWargear } from './storedArmyShape';
-import { collectFindings, introducesUnpicked, introducesViolation } from './typeFindings';
-import { buildItems, countItem } from './typeItems';
+import { unprintedMinimums } from './testRemovalOracle';
+import {
+  collectFindings,
+  introducesUnpicked,
+  introducesViolation,
+  isDerivedShortfall,
+} from './typeFindings';
+import type { Finding } from './typeFindings';
+import { collectUnitGearFindings, formatUnitGearWarning } from './unitGear';
+import { buildItems, countItem, itemKeyOf } from './typeItems';
 import type { ItemModel } from './typeItems';
 import type { ItemEffect, TypeView } from './typeWargear';
 import {
@@ -22,19 +44,24 @@ import {
   createArmyUnit,
   getUnitMinModels,
   getUnitModelCeiling,
+  hasSizeRaisedMin,
   moveModel,
   normalizeModelGroupComposition,
 } from './unitUtils';
-import { applyWargearChange, getUnitWargearView } from './unitWargear';
-import { getUnitWarnings } from './unitWarnings';
-import { dropImpossiblePicks, effectiveWargear } from './wargearSelection';
-import type { WargearCounts } from './wargearSelection';
+import {
+  changeWargear,
+  dropImpossiblePicks,
+  effectiveWargear,
+  getWargearView,
+  sameWargear,
+} from './wargearSelection';
+import type { WargearAction, WargearCounts } from './wargearSelection';
 import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
 
 /**
  * The property test of design 8.00 section 3.5: over every real unit (all of `factions-v3`), a
  * seeded random walk of type actions with the invariants checked after every step. About half
- * the units start from a state reached by a few of today's per-group actions (an "old save",
+ * the units start from a state reached by a few per-group clicks (an "old save",
  * which may already carry warnings); the others from the default state. Three in four steps
  * pick among the clicks the view says are enabled, the rest among all clicks, so refusals stay
  * tested. Every refused or bundled item click in a type of up to four members is also searched by brute
@@ -75,54 +102,86 @@ const hash = (text: string): number => {
   return h >>> 0;
 };
 
-const OVER = /(\d+)(?: models| in the unit| chosen)?,? over its limit of (\d+)/;
-const UNDER = /(\d+) models, below its minimum of (\d+)/;
-const MISSING = / \((\d+) more\)/;
+/** Every finding in the unit's state. */
+const findingsOf = (unit: Unit): Finding[] =>
+  collectFindings(unit, normalizeModelGroupComposition(unit, unit.composition), unit.wargear);
 
 /**
- * How far each limit warning is past its limit (or below its minimum), per warning text with its
- * numbers cut out: a list per text, largest first, so two groups with the same name are two
- * entries and never net out.
+ * How far each limit finding is past its limit (or below its minimum), by its kind and ids. A
+ * model group's counts, a choice group's, an option's, a unit-wide cap's and a shared limit's:
+ * not the whole unit's size, a missing required model or unit-level gear. This is the walk's own
+ * judge, apart from the click's (`introducesViolation`).
  */
-const excessOf = (warnings: string[]): Record<string, number[]> => {
-  const excess: Record<string, number[]> = {};
-  const push = (key: string, value: number): void => {
-    (excess[key] = excess[key] ?? []).push(value);
-  };
-  warnings.forEach((w) => {
-    const over = OVER.exec(w);
-    const under = UNDER.exec(w);
-    if (over !== null) push(w.replace(OVER, '#over'), Number(over[1]) - Number(over[2]));
-    else if (under !== null) push(w.replace(UNDER, '#under'), Number(under[2]) - Number(under[1]));
+const excessOf = (findings: Finding[]): Record<string, number> => {
+  const excess: Record<string, number> = {};
+  findings.forEach((f) => {
+    switch (f.kind) {
+      case 'modelsOver':
+        excess[`${f.kind}|${f.groupId}`] = f.count - f.limit;
+        break;
+      case 'modelsUnder':
+        excess[`${f.kind}|${f.groupId}`] = f.limit - f.count;
+        break;
+      case 'groupOver':
+        excess[`${f.kind}|${f.groupId}|${f.choiceGroupId}`] = f.total - f.limit;
+        break;
+      case 'optionOver':
+        excess[`${f.kind}|${f.groupId}|${f.optionId}`] = f.count - f.limit;
+        break;
+      case 'unitOptionOver':
+        excess[`${f.kind}|${f.optionId}`] = f.count - f.limit;
+        break;
+      case 'sharedOver':
+        excess[`${f.kind}|${f.limitId}`] = f.count - f.limit;
+        break;
+      case 'sharedUnder':
+        excess[`${f.kind}|${f.limitId}`] = f.limit - f.count;
+        break;
+    }
   });
-  Object.keys(excess).forEach((key) => excess[key].sort((x, y) => y - x));
   return excess;
 };
 
 /** The first limit that is newly violated or further violated than before, or undefined. */
-const worsened = (before: string[], after: string[]): string | undefined => {
+const worsened = (before: Finding[], after: Finding[]): string | undefined => {
   const was = excessOf(before);
   const now = excessOf(after);
-  return Object.keys(now).find((key) =>
-    now[key].some((value, i) => value > 0 && value > ((was[key] ?? [])[i] ?? 0))
-  );
+  return Object.keys(now).find((key) => now[key] > 0 && now[key] > (was[key] ?? 0));
 };
 
-/** Unpicked choices per "Choose ..." warning (its "(N more)" counted), keyed by the text without it. */
-const missingOf = (warnings: string[]): Record<string, number> => {
+/**
+ * The one limit a click may make worse (task 21.24, design decision 5). The Yaegir Theyn has to
+ * carry what its squad carries and can only be re-armed after the squad is, so a squad model that
+ * changes weapons puts the Theyn's weapon over its limit until then. Named here, not asked of the
+ * engine: any other unit, group or click that makes a limit worse still fails.
+ */
+const isTheynWeapon = (f: Finding): boolean =>
+  f.kind === 'optionOver' &&
+  f.groupId === 'yaegir-theyn' &&
+  (f.optionId === 'weapon-bolt-shotgun' || f.optionId === 'weapon-bolt-revolver-and-plasma-knife');
+
+/**
+ * The other click that may take an item away on a "+" (task 21.24, design 4.3): a default that is
+ * traded for the other default of its group names it on the button. Named here, by unit and item:
+ * any other unit or item whose "+" takes something away still fails.
+ */
+const TRADED_WEAPONS: Record<string, readonly string[]> = {
+  'Crisis Fireknife Battlesuits': ['plasma rifle', 'missile pod'],
+  'Crisis Starscythe Battlesuits': ['burst cannon', 't au flamer'],
+  'XV9 Hazard Battlesuits [Legends]': ['fusion cascade', 'twin hazard burst cannon'],
+};
+
+/** Unpicked required choices, by model group and choice group. */
+const missingOf = (findings: Finding[]): Record<string, number> => {
   const missing: Record<string, number> = {};
-  warnings
-    .filter((w) => w.startsWith('Choose'))
-    .forEach((w) => {
-      const n = MISSING.exec(w);
-      const key = w.replace(MISSING, '');
-      missing[key] = (missing[key] ?? 0) + (n === null ? 1 : Number(n[1]));
-    });
+  findings.forEach((f) => {
+    if (f.kind === 'choose') missing[`${f.groupId}|${f.choiceGroupId}`] = f.missing;
+  });
   return missing;
 };
 
 /** The first choice that is newly unpicked or more unpicked than before, or undefined. */
-const moreMissing = (before: string[], after: string[]): string | undefined => {
+const moreMissing = (before: Finding[], after: Finding[]): string | undefined => {
   const was = missingOf(before);
   const now = missingOf(after);
   return Object.keys(now).find((key) => now[key] > (was[key] ?? 0));
@@ -435,7 +494,28 @@ const clicksOf = (unit: Unit, view: TypeView): Click[] => {
   return clicks;
 };
 
-/** A state reached by a few of today's per-group actions, as the screen made them. */
+/** The per-group view of the unit's own (normalised) composition and picks. */
+const groupViews = (unit: Unit) =>
+  getWargearView(unit, normalizeModelGroupComposition(unit, unit.composition), unit.wargear);
+
+/** The unit after one click on a model group's choice (`changeWargear`), repriced. */
+const changeGroup = (
+  unit: Unit,
+  modelGroupId: string,
+  optionId: string,
+  action: WargearAction
+): Unit => {
+  const composition = normalizeModelGroupComposition(unit, unit.composition);
+  const next = changeWargear(unit, composition, unit.wargear, modelGroupId, optionId, action);
+  if (sameWargear(next, unit.wargear)) return unit;
+  const updated: Unit = { ...unit };
+  if (next === undefined) delete updated.wargear;
+  else updated.wargear = next;
+  updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
+  return updated;
+};
+
+/** A state reached by a few per-group clicks, as a saved army may hold it. */
 const oldSaveState = (sheet: Unit, random: () => number): Unit => {
   let unit = createArmyUnit(sheet);
   const groups = Object.values(sheet.modelGroups ?? {});
@@ -448,7 +528,7 @@ const oldSaveState = (sheet: Unit, random: () => number): Unit => {
       updated.totalPoints = calculateUnitPoints(updated, updated.selectedOptions);
       unit = updated;
     } else {
-      const views = getUnitWargearView(unit).filter((v) => v.models > 0 && v.groups.length > 0);
+      const views = groupViews(unit).filter((v) => v.models > 0 && v.groups.length > 0);
       if (views.length === 0) continue;
       const view = views[Math.floor(random() * views.length)];
       const group = view.groups[Math.floor(random() * view.groups.length)];
@@ -462,11 +542,92 @@ const oldSaveState = (sheet: Unit, random: () => number): Unit => {
           : random() < 0.7
             ? 'add'
             : 'remove';
-      unit = applyWargearChange(unit, view.id, option.id, action);
+      unit = changeGroup(unit, view.id, option.id, action);
     }
   }
   return unit;
 };
+
+/**
+ * No data carries shared limits yet (task 21.11), so made-up units are walked for them: no click
+ * may take a shared maximum further over, from a fresh unit or from one saved outside a limit.
+ */
+describe('type actions over made-up units with shared limits (random walks)', () => {
+  it('never creates or worsens a shared over, and offers only clicks that change the unit', () => {
+    const atTen = { count: { kind: 'models' }, op: 'atLeast', value: 10 } as const;
+    const stepped = (limit: SharedLimit, field: 'min' | 'max', value: number): SharedLimit => ({
+      ...limit,
+      limitModifiers: [{ field, op: 'set', value, when: atTen }],
+    });
+    const sheets: Unit[] = [
+      squad([
+        stepped(onOptions('specials', 'Flamer / Melta', SPECIALS, { max: 1 }), 'max', 3),
+        onModels('tubes', 'Tube', [TUBE], { max: 2 }),
+        stepped(onModels('need', 'Tube', [TUBE], { min: 0 }), 'min', 1),
+        onOptions('rifles', 'Rifle', [`${TROOPER}:rifle`, `${TUBE}:rifle`], { max: 12 }),
+      ]),
+      duel([
+        onOptions(
+          'fists',
+          'Fist / Bomb / Flamer',
+          [`${CHAMP}:fist`, `${CHAMP}:bomb`, `${TROOPER}:flamer`],
+          {
+            max: 2,
+          }
+        ),
+      ]),
+      suits([onOptions('cannons', 'Cannon', [`${SUIT}:cannon`], { max: 5 })]),
+    ];
+    const excess = (unit: Unit): Record<string, number> => {
+      const composition = normalizeModelGroupComposition(unit, unit.composition);
+      const effective = effectiveWargear(unit, composition, unit.wargear);
+      return Object.fromEntries(
+        findSharedBreaches(unit, { composition, wargear: effective })
+          .filter((b) => b.kind === 'sharedOver')
+          .map((b) => [b.limitId, b.count - b.limit])
+      );
+    };
+    let accepted = 0;
+    let refusedByShared = 0;
+    let savedOver = 0;
+    sheets.forEach((sheet) => {
+      for (let walk = 0; walk < 60; walk += 1) {
+        const random = rng(hash(`shared|${sheet.id}|${walk}`));
+        const pick = <T>(items: T[]): T => items[Math.floor(random() * items.length)];
+        const free: Unit = { ...sheet, sharedLimits: undefined };
+        // Half the walks start as an army saved before the limit existed might.
+        let unit: Unit = { ...createArmyUnit(sheet) };
+        if (walk % 2 === 1) {
+          const loose = oldSaveState(free, random);
+          unit = { ...loose, sharedLimits: sheet.sharedLimits };
+          if (Object.keys(excess(unit)).length > 0) savedOver += 1;
+        }
+        const typeIds = getModelTypes(sheet).map((t) => t.id);
+        for (let step = 0; step < 40; step += 1) {
+          const view = getUnitTypeView(unit, pick(typeIds))[0];
+          if (view.increaseBlockedBy !== undefined || view.decreaseBlockedBy !== undefined) {
+            refusedByShared += 1;
+          }
+          const click = pick(clicksOf(unit, view));
+          const after = click.run();
+          expect(after !== unit, `${sheet.id} ${click.what} on ${view.id}`).toBe(click.flag);
+          if (after === unit) continue;
+          accepted += 1;
+          const was = excess(unit);
+          Object.entries(excess(after)).forEach(([id, over]) => {
+            expect(over, `${sheet.id} ${click.what} on ${view.id}: ${id}`).toBeLessThanOrEqual(
+              was[id] ?? 0
+            );
+          });
+          unit = after;
+        }
+      }
+    });
+    expect(accepted).toBeGreaterThan(1500);
+    expect(refusedByShared).toBeGreaterThan(50);
+    expect(savedOver).toBeGreaterThan(10);
+  }, 120_000);
+});
 
 describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)', () => {
   it('keeps every invariant of the type layer for all units of factions-v3', () => {
@@ -500,6 +661,8 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     };
     const failures: string[] = [];
     const bundled = new Set<string>();
+    let theynExempted = 0;
+    const tradeExempted = new Set<string>();
     const fail = (unit: Unit, step: number, what: string): void => {
       if (failures.length < 20) failures.push(`${unit.faction}/${unit.id} step ${step}: ${what}`);
     };
@@ -546,7 +709,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
             const click = pick(live ? enabled : clicks);
             const before = unit;
             const beforeTotals = typeTotals(unit);
-            const beforeWarnings = getUnitWarnings(before);
+            const beforeFindings = findingsOf(before);
             const beforeItems = click.kind === 'oneModel' ? {} : itemCountsOf(before, view.id);
             const clickedItem = view.items.find((i) => i.key === click.itemKey);
             if (
@@ -596,7 +759,27 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
             unit = after;
             if (click.kind !== 'oneModel') {
               // The clicked item moved by exactly one; every other option and label item moved exactly
-              // as the view said beforehand (the side effects are all listed, and only those).
+              // as the view said beforehand (the side effects are all listed, and only those). A
+              // header "-" says its losses as the line after it does, from any type (task 21.93), so
+              // a leaving model's standard gear is in neither.
+              const down = click.kind === 'header' && click.delta < 0;
+              if (down) {
+                let told: string[] = [];
+                applyTypeCountChange(before, view.id, -1, (a, b) => (told = [...a, ...b]));
+                const names = told.map(itemKeyOf).sort();
+                const hinted = click.effects
+                  // A swap's model lines are no weapons; they are checked below.
+                  .filter((e) => e.delta < 0 && !e.key.startsWith('model:'))
+                  .map((e) => e.key)
+                  .sort();
+                if (JSON.stringify(names) !== JSON.stringify(hinted)) {
+                  fail(
+                    unit,
+                    step,
+                    `${click.what}: the line says ${names}, the view said ${hinted}`
+                  );
+                }
+              }
               const afterItems = itemCountsOf(unit, view.id);
               const said: Record<string, number> = {};
               click.effects.forEach((e) => {
@@ -609,6 +792,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                   if (d !== (click.action === 'add' ? 1 : -1))
                     fail(unit, step, `${click.what} changed it by ${d}`);
                 } else if (itemClass === 'option' || itemClass === 'label') {
+                  if (down && (d < 0 || (said[key] ?? 0) < 0)) return;
                   if (d !== (said[key] ?? 0))
                     fail(
                       unit,
@@ -620,7 +804,16 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               if (click.kind === 'item' && click.action === 'add') {
                 // A "+" only ever brings items along (a "-" may also give a model back its
                 // base equipment, so its effects have no fixed sign).
+                const traded = TRADED_WEAPONS[sheet.name] ?? [];
                 click.effects.forEach((e) => {
+                  if (
+                    e.delta < 0 &&
+                    traded.includes(e.key) &&
+                    traded.includes(click.itemKey ?? '')
+                  ) {
+                    tradeExempted.add(sheet.name);
+                    return;
+                  }
                   if (e.delta <= 0)
                     fail(unit, step, `${click.what}: effect ${e.key} ${e.delta} is not positive`);
                 });
@@ -664,9 +857,37 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               if (JSON.stringify(afterTotals) !== JSON.stringify(beforeTotals)) {
                 fail(unit, step, `${click.kind} changed a type total`);
               }
-              // A [Crucible] character's picks have prices of their own (task 20.20).
-              if (!sheet.crucible && unit.totalPoints !== before.totalPoints)
+              // A [Crucible] character's picks have prices of their own (task 20.20), as has a paid
+              // item (`wargearPoints`; the price itself is checked above).
+              if (
+                !sheet.crucible &&
+                !sheet.wargearPoints &&
+                unit.totalPoints !== before.totalPoints
+              )
                 fail(unit, step, 'price changed');
+            } else if (sheet.modelSwap !== undefined) {
+              // A header click on a unit with two make-ups swaps between them (task 21.97), and
+              // the hint names each type's change beyond the click's own step.
+              const delta = click.delta as number;
+              if (!isSwapClick(before, unit, view.id, delta)) {
+                fail(unit, step, `header on ${view.id} is not the swap`);
+              }
+              const moved = Object.keys(beforeTotals)
+                .map((id) => [
+                  `model:${id}`,
+                  afterTotals[id] - beforeTotals[id] - (id === view.id ? delta : 0),
+                ])
+                .filter(([, d]) => d !== 0);
+              const hinted = click.effects
+                .filter((e) => e.key.startsWith('model:'))
+                .map((e) => [e.key, e.delta]);
+              if (JSON.stringify(hinted.sort()) !== JSON.stringify(moved.sort())) {
+                fail(
+                  unit,
+                  step,
+                  `swap hint ${JSON.stringify(hinted)}, moved ${JSON.stringify(moved)}`
+                );
+              }
             } else {
               Object.keys(beforeTotals).forEach((id) => {
                 const d = afterTotals[id] - beforeTotals[id];
@@ -676,10 +897,10 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               });
             }
 
-            const afterWarnings = getUnitWarnings(unit);
+            const afterFindings = findingsOf(unit);
             if (click.kind === 'oneModel') {
-              // A one-model click is exactly today's checkbox on that group; cascades are warned.
-              const old = applyWargearChange(
+              // A one-model click is exactly the per-group click on that group; cascades are warned.
+              const old = changeGroup(
                 before,
                 view.memberIds[0],
                 click.optionId as string,
@@ -696,8 +917,47 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                 fail(unit, step, `one-model ${click.what} differs from changeWargear`);
               }
             } else {
-              // No limit newly violated or further violated, by the per-group engine's own warnings.
-              const worse = worsened(beforeWarnings, afterWarnings);
+              // No limit newly violated or further violated, by the walk's own judge of the findings.
+              const squad =
+                sheet.name === 'Hernkyn Yaegirs' &&
+                view.id === 'hernkyn-yaegir' &&
+                click.kind === 'item';
+              // Owner decision 2026-12-24 (.claude/rules/points-and-unit-size.md, "Shared limits"):
+              // on a header '+' a new 'below its minimum' warning is allowed, never a refusal.
+              // On a header '-' for a unit with a size-raised model-group minimum (task 21.13),
+              // shrinking passes through intermediate sizes where the large-branch minimum warns
+              // until returning to the small branch. OVER and sharedUnder warnings stay strict.
+              const unitHasSizeRaisedMin = Object.values(unit.modelGroups ?? {}).some(
+                hasSizeRaisedMin
+              );
+              const allowUnder =
+                click.kind === 'header' && (click.delta > 0 || unitHasSizeRaisedMin);
+              const beforeNorm = normalizeModelGroupComposition(before, before.composition);
+              const judged = (findings: Finding[], comp: Record<string, number>): Finding[] =>
+                findings.filter(
+                  (f) =>
+                    (!squad || !isTheynWeapon(f)) &&
+                    (!allowUnder || f.kind !== 'modelsUnder') &&
+                    (click.kind !== 'item' ||
+                      f.kind !== 'modelsUnder' ||
+                      !isDerivedShortfall(
+                        unit,
+                        comp,
+                        f,
+                        getModelTypes(unit).find((t) => t.members.some((m) => m.id === f.groupId))
+                      ))
+                );
+              const worse = worsened(
+                judged(beforeFindings, beforeNorm),
+                judged(afterFindings, normal)
+              );
+              if (
+                worse === undefined &&
+                squad &&
+                worsened(beforeFindings, afterFindings) !== undefined
+              ) {
+                theynExempted += 1;
+              }
               if (worse !== undefined) {
                 fail(
                   unit,
@@ -705,7 +965,7 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
                   `limit worse: ${worse} [${click.what} on ${view.id}] BEFORE ${JSON.stringify(before.composition)} ${JSON.stringify(before.wargear)} AFTER ${JSON.stringify(unit.composition)} ${JSON.stringify(unit.wargear)}`
                 );
               }
-              const addedChoose = moreMissing(beforeWarnings, afterWarnings);
+              const addedChoose = moreMissing(beforeFindings, afterFindings);
               if (addedChoose !== undefined) {
                 const grew = Object.keys(unit.composition ?? {}).filter(
                   (id) => (unit.composition?.[id] ?? 0) > (before.composition?.[id] ?? 0)
@@ -724,16 +984,27 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
               }
             }
 
-            // The type warnings are the same rules in other words.
-            const afterNew = getUnitTypeWarnings(unit);
+            // The type warnings say every finding, one sentence per limit.
+            const unitGearW = new Set(
+              collectUnitGearFindings(
+                unit,
+                normal,
+                effectiveWargear(unit, normal, unit.wargear),
+                unit.unitWargear
+              ).map((f) => formatUnitGearWarning(unit, f))
+            );
+            const afterNew = getUnitTypeWarnings(unit).filter((w) => !unitGearW.has(w));
             const typeChoose = /^(?:Vector \d+: )?Choose/;
-            const limitsOld = afterWarnings.filter((w) => !w.startsWith('Choose')).length;
-            const limitsNew = afterNew.filter((w) => !typeChoose.test(w)).length;
-            if (limitsOld !== limitsNew) {
-              fail(unit, step, 'type warnings differ from unit warnings');
+            // The type screen leaves out minimums no datasheet prints (task 21.93).
+            const limitsFound =
+              Object.keys(excessOf(afterFindings)).length -
+              unprintedMinimums(unit, normal, afterFindings);
+            const limitsSaid = afterNew.filter((w) => !typeChoose.test(w)).length;
+            if (limitsFound !== limitsSaid) {
+              fail(unit, step, 'type warnings differ from findings');
             }
             if (
-              afterWarnings.some((w) => w.startsWith('Choose')) !==
+              afterFindings.some((f) => f.kind === 'choose') !==
               afterNew.some((w) => typeChoose.test(w))
             ) {
               fail(unit, step, 'choose warnings differ');
@@ -746,7 +1017,11 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     // eslint-disable-next-line no-console
     console.log(`type walk coverage: ${JSON.stringify(coverage)}`);
     expect(failures).toEqual([]);
-    expect(coverage.units).toBe(1778);
+    // Unused, the Yaegir exemption is stale and goes.
+    expect(theynExempted).toBeGreaterThan(0);
+    // Likewise the traded weapons: each named unit's walk must take the exemption.
+    expect(Array.from(tradeExempted).sort()).toEqual(Object.keys(TRADED_WEAPONS).sort());
+    expect(coverage.units).toBe(2262);
     expect(coverage.skipped).toEqual([]);
     expect(coverage.accepted).toBeGreaterThan(15000);
     // The walks must reach the deep states, not only the easy ones.
@@ -761,6 +1036,6 @@ describe.runIf(HAS_REAL_DATA)('type actions over every real unit (random walks)'
     });
     expect(coverage.cleanClicks).toBeGreaterThan(coverage.bundledClicks);
   }, 300_000);
-  // The 5 s default would be far too tight on a loaded machine: 1,778 units x 18 to 40 steps, each with
+  // The 5 s default would be far too tight on a loaded machine: 2,262 units x 18 to 40 steps, each with
   // a type view built before the click, plus the brute-force search on refused item "+".
 });

@@ -68,6 +68,7 @@ Thumbs.db
 src/styles/output.css
 
 # --- Private Game Data (linked locally via npm run link:data) ---
+# src/data/public/ is deliberately tracked (prose-free export).
 /raw-data/
 /official_sources/
 /src/data/factions/

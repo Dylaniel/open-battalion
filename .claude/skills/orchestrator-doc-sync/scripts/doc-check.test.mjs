@@ -26,7 +26,7 @@ import {
 const tempDirs = [];
 
 function makeTempRepo(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-doc-check-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-doc-check-'));
   tempDirs.push(dir);
   for (const [rel, content] of Object.entries(files)) {
     const abs = path.join(dir, rel);
@@ -416,7 +416,7 @@ describe('sizes byte limits', () => {
       importedReadme: 20000,
       rule: 13000,
       agents: 13000,
-      orchestrator: 27000,
+      orchestrator: 21000,
       tasks: 30000,
       skill: 10000,
     });
@@ -480,6 +480,19 @@ describe('sizes byte limits', () => {
       'shared/README.md': big,
     });
     expect(checkSizes(repo).limits.checked).toEqual([]);
+  });
+
+  it('fails an untracked non-ignored markdown doc over its byte limit in a git repo', () => {
+    const repo = makeTempRepo({
+      'tracked.md': 'ok\n',
+      '.claude/rules/oversized-untracked.md': 'x'.repeat(SIZE_LIMITS.rule + 1),
+    });
+    execFileSync('git', ['init'], { cwd: repo, stdio: 'ignore' });
+    execFileSync('git', ['add', 'tracked.md'], { cwd: repo, stdio: 'ignore' });
+
+    const res = checkSizes(repo);
+    expect(res.limits.over.map((d) => d.doc)).toEqual(['.claude/rules/oversized-untracked.md']);
+    expect(runSizes(repo).code).toBe(1);
   });
 });
 

@@ -18,6 +18,9 @@ export const ELEVENTH_EDITION: EditionDefinition = {
   importFactionFile: () =>
     Promise.reject(new Error('11th edition faction data is not available yet.')),
   genericUnits: [],
+  copyLimits: null,
+  armyRules: null,
+  allyRules: null,
   calculateArmyPoints: sumArmyUnitPoints,
   getCompositionWarnings: () => [],
 };

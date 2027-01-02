@@ -329,3 +329,74 @@ describe('[Crucible] and armyMax army limits', () => {
     expect(keepWithinArmyLimits(heroFirst, plusFixed)).toBe(heroFirst);
   });
 });
+
+describe('limits on copies of a datasheet (task 21.91)', () => {
+  const copy = (name: string): Unit => ({ ...unit(name, 100), role: 'ELITES' });
+  const holding = (name: string, count: number, edition: Army['edition'] = '10th'): Army => ({
+    ...army(),
+    edition,
+    otherDatasheets: Array.from({ length: count }, () => copy(name)),
+  });
+
+  it('refuses the change with the reason and keeps the army, however often it is tried', () => {
+    const full = holding('Trukk', 3);
+    const next = appendUnitToCategory(full, 'Other Datasheets', copy('Trukk'));
+    expect(getArmyChangeError(full, next)).toBe('An army can have no more than 3 Trukk units.');
+    expect(keepWithinArmyLimits(full, next)).toBe(full);
+    expect(keepWithinArmyLimits(full, next)).toBe(full);
+  });
+
+  it('lets an army over the limit delete, edit and take other units', () => {
+    const over = holding('Trukk', 5);
+    const fewer = { ...over, otherDatasheets: over.otherDatasheets.slice(1) };
+    const other = appendUnitToCategory(over, 'Other Datasheets', copy('Deff Dread'));
+    expect(keepWithinArmyLimits(over, fewer)).toBe(fewer);
+    expect(keepWithinArmyLimits(over, other)).toBe(other);
+  });
+
+  it('wins over the points ceiling and gives way to the [Crucible] message', () => {
+    const rich = { ...holding('Trukk', 3), characters: [unit('big', ARMY_POINTS_CEILING - 300)] };
+    const next = appendUnitToCategory(rich, 'Other Datasheets', copy('Trukk'));
+    expect(getArmyChangeError(rich, next)).toContain('Trukk');
+
+    const crucibles: Army = {
+      ...army(),
+      characters: [crucibleUnit(), crucibleUnit(), crucibleUnit()],
+    };
+    const fourth = appendUnitToCategory(crucibles, 'Characters', crucibleUnit());
+    expect(getArmyChangeError(crucibles, fourth)).toBe(CRUCIBLE_LIMIT_MESSAGE);
+  });
+
+  it('refuses nothing in 11th edition', () => {
+    const full = holding('Trukk', 3, '11th');
+    const next = appendUnitToCategory(full, 'Other Datasheets', copy('Trukk'));
+    expect(getArmyChangeError(full, next)).toBeNull();
+    expect(keepWithinArmyLimits(full, next)).toBe(next);
+  });
+});
+
+describe('units that cannot be in an army together', () => {
+  const unit = (name: string): Unit => ({ id: name, name, role: 'HQ', basePoints: 0 }) as Unit;
+  const withCharacters = (...names: string[]): Army => ({
+    id: 'a',
+    armyName: 'A',
+    edition: '10th',
+    faction: "T'au Empire",
+    detachment: '',
+    points: 2000,
+    characters: names.map(unit),
+    battleline: [],
+    dedicatedTransports: [],
+    otherDatasheets: [],
+    alliedUnits: [],
+  });
+
+  it('refuses the change and keeps the army', () => {
+    const before = withCharacters('Commander Farsight');
+    const after = withCharacters('Commander Farsight', 'Ethereal');
+    expect(getArmyChangeError(before, after)).toBe(
+      "Commander Farsight and Ethereal can't be in the same army."
+    );
+    expect(keepWithinArmyLimits(before, after)).toBe(before);
+  });
+});

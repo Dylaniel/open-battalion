@@ -13,7 +13,9 @@ import path from 'node:path';
  * root/...   folders with and without links
  */
 export function makeTree(): string {
-  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'openforge-guard-')));
+  const root = fs.realpathSync.native(
+    fs.mkdtempSync(path.join(os.tmpdir(), 'openbattalion-guard-'))
+  );
   const at = (name: string): string => path.join(root, name);
   const dir = (name: string): void => {
     fs.mkdirSync(at(name), { recursive: true });
@@ -46,6 +48,8 @@ export function makeTree(): string {
   for (const app of ['main', 'wt']) {
     file(`${app}/scripts/parse-bsdata.ts`);
     file(`${app}/src/data/units.json`);
+    file(`${app}/src/data/public/factions-v3/space-marines.json`);
+    file(`${app}/src/data/public/chapterOverlays.json`);
     file(`${app}/README.md`);
     fs.linkSync(at('data/10th/chapterOverlays.json'), at(`${app}/src/data/chapterOverlays.json`));
     fs.linkSync(at('data/10th/stat-corrections.json'), at(`${app}/src/data/stat-corrections.json`));

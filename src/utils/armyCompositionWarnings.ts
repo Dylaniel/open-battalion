@@ -1,8 +1,18 @@
+import { TENTH_COPY_LIMITS } from '../editions/tenthCopyLimits';
+import { TENTH_ARMY_RULES } from '../editions/tenthWarlordRules';
+import type { AllyRules } from '../editions/types';
 import { Army, Unit } from '../types/army';
-import { CATEGORIES, getArmyUnits } from './armyDefinitions';
-import type { UnitCategory } from './armyDefinitions';
+import { getAllyBreaches } from './allyLimits';
+import { getArmyUnits } from './armyDefinitions';
+import { getExclusionBreaches, getWarlordBreach } from './armyRules';
 import { itemKeyOf } from './itemPrice';
 import { countUnitItems } from './typeItems';
+import {
+  countUnitCopies,
+  getUnitCopyKey,
+  getWarlordBattlelineKeys,
+  joinNames,
+} from './unitCopyLimits';
 import { getWarlordStatus, normalizeModelGroupComposition, WarlordStatus } from './unitUtils';
 import { effectiveWargear } from './wargearSelection';
 
@@ -13,10 +23,15 @@ export const CRUCIBLE_LIMIT_MESSAGE = 'An army can have no more than three [Cruc
 export type ArmyCompositionWarningKind =
   | 'no-characters'
   | 'no-warlord-designated'
+  | 'warlord-rule'
+  | 'excluded-together'
+  | 'ally-limit'
   | 'no-battleline'
   | 'datasheet-limit'
   | 'crucible-limit'
-  | 'army-item-limit';
+  | 'army-item-limit'
+  /** Added by `factionChange.ts`, which needs the loaded roster. */
+  | 'wrong-roster';
 
 export interface ArmyCompositionWarning {
   kind: ArmyCompositionWarningKind;
@@ -84,30 +99,38 @@ export const collectArmyItemLimits = (units: readonly Unit[]): Map<string, ArmyI
   return limits;
 };
 
-interface DatasheetCountEntry {
-  displayName: string;
-  count: number;
-  isSixLimit: boolean;
-}
-
-const isSixLimitUnit = (category: UnitCategory, unit: Unit): boolean =>
-  category === 'battleline' ||
-  category === 'dedicatedTransports' ||
-  unit.role === 'TROOPS' ||
-  unit.role === 'DEDICATED_TRANSPORT';
-
 /**
  * Pure, non-blocking 10th edition army composition checks:
- * - Warlord designation (delegates to `getWarlordStatus`)
+ * - Warlord designation (delegates to `getWarlordStatus`), who must or can't be Warlord, and
+ *   units that can't be together (`armyRules.ts`)
+ * - Allied units over their limits (`allyLimits.ts`)
  * - Battleline presence
- * - Rule of 3 (or Rule of 6 for Battleline / Dedicated Transport datasheets)
- * Never mutates `army` and never blocks building or saving.
+ * - Copies of a datasheet: 3, 6 for Battleline / Dedicated Transport, 1 for a unique one
+ * Never mutates `army`. These lines never block; adding a copy over a limit is refused by
+ * `armyLimits.ts`, from the same counts (`unitCopyLimits.ts`).
  */
-export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[] => {
+export const getArmyCompositionWarnings = (
+  army: Army,
+  allyRules: AllyRules | null = null
+): ArmyCompositionWarning[] => {
   const warnings: ArmyCompositionWarning[] = [];
 
   const armyForWarlord: Army = Array.isArray(army.characters) ? army : { ...army, characters: [] };
   const warlordStatus: WarlordStatus = getWarlordStatus(armyForWarlord);
+
+  const breach = getWarlordBreach(army, TENTH_ARMY_RULES);
+  for (const name of breach.barred) {
+    warnings.push({ kind: 'warlord-rule', message: `${name} can't be your Warlord.` });
+  }
+  if (breach.forced !== null) {
+    warnings.push({ kind: 'warlord-rule', message: breach.forced });
+  }
+  if (breach.allBarred) {
+    warnings.push({
+      kind: 'warlord-rule',
+      message: 'None of your Characters can be your Warlord. Add another Character.',
+    });
+  }
 
   if (warlordStatus.state === 'no-characters') {
     warnings.push({
@@ -115,7 +138,11 @@ export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[]
       message:
         'No Warlord designated. Add a Character unit to the Characters section — one of them will need to be your Warlord.',
     });
-  } else if (warlordStatus.state === 'no-warlord-designated') {
+  } else if (
+    warlordStatus.state === 'no-warlord-designated' &&
+    breach.forced === null &&
+    !breach.allBarred
+  ) {
     warnings.push({
       kind: 'no-warlord-designated',
       message:
@@ -123,57 +150,50 @@ export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[]
     });
   }
 
-  if (!Array.isArray(army.battleline) || army.battleline.length === 0) {
+  for (const { message } of getExclusionBreaches(army, TENTH_ARMY_RULES)) {
+    warnings.push({ kind: 'excluded-together', message });
+  }
+
+  if (allyRules !== null) {
+    for (const { message } of getAllyBreaches(army, allyRules)) {
+      warnings.push({ kind: 'ally-limit', message });
+    }
+  }
+
+  const allUnits = getArmyUnits(army);
+  const hasBattleline = (): boolean => {
+    if (Array.isArray(army.battleline) && army.battleline.length > 0) return true;
+    const grantedKeys = getWarlordBattlelineKeys(army, TENTH_COPY_LIMITS);
+    for (const name of TENTH_COPY_LIMITS.selfBattleline ?? []) {
+      grantedKeys.add(getUnitCopyKey(name, TENTH_COPY_LIMITS));
+    }
+    if (grantedKeys.size === 0) return false;
+    return allUnits.some(
+      (unit) =>
+        unit !== null &&
+        typeof unit === 'object' &&
+        typeof unit.name === 'string' &&
+        unit.name.trim() !== '' &&
+        grantedKeys.has(getUnitCopyKey(unit.name, TENTH_COPY_LIMITS))
+    );
+  };
+
+  if (!hasBattleline()) {
     warnings.push({
       kind: 'no-battleline',
       message: 'No Battleline units in this army.',
     });
   }
 
-  const datasheetCounts = new Map<string, DatasheetCountEntry>();
-
-  for (const category of CATEGORIES) {
-    const list = army[category];
-    if (!Array.isArray(list)) continue;
-
-    for (const unit of list) {
-      if (!unit || typeof unit !== 'object') continue;
-
-      const rawName = typeof unit.name === 'string' ? unit.name.trim() : '';
-      // Copies are counted by name; a unit with a blank one by its datasheet. The unit's own
-      // `id` says nothing about which datasheet it is.
-      const fallbackId =
-        typeof unit.datasheetId === 'string' ? unit.datasheetId.trim().toLowerCase() : '';
-      const key = rawName !== '' ? rawName.toLowerCase() : fallbackId;
-
-      if (key === '') continue;
-
-      const sixLimit = isSixLimitUnit(category, unit);
-      const existing = datasheetCounts.get(key);
-      if (existing) {
-        existing.count += 1;
-        if (sixLimit) {
-          existing.isSixLimit = true;
-        }
-      } else {
-        datasheetCounts.set(key, {
-          displayName: rawName || fallbackId,
-          count: 1,
-          isSixLimit: sixLimit,
-        });
-      }
-    }
-  }
-
-  datasheetCounts.forEach((entry) => {
-    const limit = entry.isSixLimit ? 6 : 3;
-    if (entry.count > limit) {
+  countUnitCopies(army, TENTH_COPY_LIMITS).forEach(({ names, count, limit }) => {
+    if (count > limit) {
+      const datasheetName = joinNames(names);
       warnings.push({
         kind: 'datasheet-limit',
-        datasheetName: entry.displayName,
-        count: entry.count,
+        datasheetName,
+        count,
         limit,
-        message: `${entry.displayName}: ${entry.count} copies in army (10th ed limit is ${limit}).`,
+        message: `${datasheetName}: ${count} copies in army (10th ed limit is ${limit}).`,
       });
     }
   });
@@ -188,7 +208,6 @@ export const getArmyCompositionWarnings = (army: Army): ArmyCompositionWarning[]
     });
   }
 
-  const allUnits = getArmyUnits(army);
   const itemLimits = collectArmyItemLimits(allUnits);
   if (itemLimits.size > 0) {
     const itemCounts = countArmyItems(allUnits);

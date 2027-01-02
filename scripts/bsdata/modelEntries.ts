@@ -3,12 +3,13 @@
  * No side effects, so tests can import it.
  */
 
-import type { ModelGroup, UnitPointTier, UnitStats } from '../../src/types/army';
+import type { LimitModifier, LimitWhen, ModelGroup, UnitPointTier, UnitStats } from '../../src/types/army';
 import {
   META_SUBTREES,
   attr,
   isNode,
   listOf,
+  mergeBounds,
   profilesOf,
   resolve,
   selectionBounds,
@@ -17,9 +18,11 @@ import {
   toNumber,
 } from './common';
 import type { Bounds, RunDiagnostics, SourceIndex, XmlNode } from './common';
-import { conditionOf, rawModifiersOf } from './limits';
+import { conditionOf, modelBoundsAt, rawModifiersOf } from './limits';
 import type { CondTree } from './limits';
 import { stemOf } from './modelTypes';
+import { checkMakeups } from './makeups';
+import type { HandMakeups } from './makeups';
 
 export const UNIT_PROFILE = 'Unit';
 
@@ -44,9 +47,19 @@ const statCharacteristic = (raw: string | undefined): number | undefined => {
   return toNumber(raw);
 };
 
+/** Keeps aircraft `N+` Move values (e.g. `20"+`, `20+"`, `20+` -> `"20+"`); `-`/`N/A` stay 0. */
+export const movementCharacteristic = (raw: string | undefined): number | string | undefined => {
+  if (raw === undefined) return undefined;
+  const trimmed = raw.trim();
+  if (trimmed === '-' || trimmed === 'N/A') return 0;
+  const plus = /^([1-9]\d*)(?:"\+|"\s*\+|\+"|\+)$/.exec(trimmed);
+  if (plus !== null) return plus[1] + '+';
+  return toNumber(raw);
+};
+
 export const statsFromProfile = (profile: XmlNode): UnitStats | undefined => {
   const c = characteristics(profile);
-  const movement = statCharacteristic(c.get('M'));
+  const movement = movementCharacteristic(c.get('M'));
   const toughness = statCharacteristic(c.get('T'));
   const wounds = statCharacteristic(c.get('W'));
   const objectiveControl = statCharacteristic(c.get('OC'));
@@ -93,7 +106,13 @@ export interface RawModelEntry {
   ownCost: number;
   /** The entryLink that reached the model entry, when it was found through one (`node` is then a merged copy). */
   linkNode?: XmlNode;
+  /** The model took another of the datasheet's statlines than the first, by its name. */
+  otherStatline?: true;
 }
+
+/** Which model's statline is the unit's own: the first not named apart, else the first. */
+export const mainStatlineIndex = (entries: ReadonlyArray<Pick<RawModelEntry, 'otherStatline'>>): number =>
+  Math.max(entries.findIndex((entry) => !entry.otherStatline), 0);
 
 export const ptsCostOf = (node: XmlNode): number => {
   const costs = listOf(node, 'costs', 'cost');
@@ -153,15 +172,22 @@ export const inheritedMaxFromWrappers = (wrapperBoundsPath: ReadonlyArray<Bounds
   return best;
 };
 
+/** Whether no other model entry of the datasheet is anywhere inside this entry's wrapper group. */
+export const isLoneInWrapper = (entry: RawModelEntry, entries: ReadonlyArray<RawModelEntry>): boolean =>
+  entry.wrapperId !== '' && entries.filter((e) => e.wrapperPath.indexOf(entry.wrapperId) !== -1).length === 1;
+
 /**
  * Resolves a model group's `[min, max]` bounds from its own bounds and enclosing
- * wrapper `max` constraints (`inheritedMaxFromWrappers`).
+ * wrapper `max` constraints (`inheritedMaxFromWrappers`). An entry with no `min` of its own
+ * that is alone in its wrapper (`isLoneInWrapper`) takes the wrapper's: only it can fill it.
  */
 export const modelGroupBounds = (
   entry: RawModelEntry,
-  groupCount: number
+  groupCount: number,
+  lone = false
 ): { min: number; max: number } => {
-  const min = entry.bounds.min === undefined ? (groupCount === 1 ? 1 : 0) : entry.bounds.min;
+  const wrapperMin = lone ? entry.wrapperBounds.min ?? 0 : 0;
+  const min = entry.bounds.min ?? Math.max(wrapperMin, groupCount === 1 ? 1 : 0);
   const inheritedMax = inheritedMaxFromWrappers(entry.wrapperBoundsPath);
   const max =
     entry.bounds.max !== undefined
@@ -199,6 +225,33 @@ const matchFallbackSource = (
   if (exactMatches.length > 1) return undefined;
   const stemMatches = distinctSources.filter((s) => slug(attr(s.profile, 'name') ?? '') === stemSlug);
   return stemMatches.length === 1 ? stemMatches[0] : undefined;
+};
+
+/** The plural spellings of a name's slug; only its last word changes. */
+const pluralsOf = (one: string): string[] => [
+  one + 's',
+  one + 'es',
+  one.replace(/fe?$/, 'ves'),
+  one.replace(/y$/, 'ies'),
+  one.replace(/man$/, 'men'),
+];
+
+const isSameName = (a: string, b: string): boolean => a === b || pluralsOf(a).includes(b) || pluralsOf(b).includes(a);
+
+/**
+ * The one statline named after a model: by its whole name or by a name in its comma list
+ * ("Ana Vell, Bo Ness"), a spelling that matches exactly before a singular or plural one.
+ * Undefined when none or several are.
+ */
+const profileNamedFor = (modelName: string, sources: ReadonlyArray<StatSource>): StatSource | undefined => {
+  const wanted = slug(modelName);
+  const namesOf = (source: StatSource): string[] => {
+    const name = attr(source.profile, 'name') ?? '';
+    return [name, ...name.split(',')].map((part) => slug(part.trim()));
+  };
+  const exact = sources.filter((s) => namesOf(s).includes(wanted));
+  const hits = exact.length > 0 ? exact : sources.filter((s) => namesOf(s).some((n) => isSameName(n, wanted)));
+  return hits.length === 1 ? hits[0] : undefined;
 };
 
 interface UnresolvedModelCandidate {
@@ -242,6 +295,8 @@ export type DraftSquadNode =
       min: number;
       max: number;
       sourceIds: string[];
+      /** BSData's `defaultAmount`: how many of these a new unit starts with. */
+      defaultAmount?: number;
     }
   | {
       kind: 'group';
@@ -276,6 +331,7 @@ export type SquadNode =
       min: number;
       max: number;
       sourceIds: string[];
+      defaultAmount?: number;
     }
   | {
       kind: 'group';
@@ -351,7 +407,7 @@ interface DraftItemRef {
 }
 
 type TempNode =
-  | { kind: 'model'; itemRef: DraftItemRef; sourceIds: string[] }
+  | { kind: 'model'; itemRef: DraftItemRef; sourceIds: string[]; defaultAmount?: number }
   | { kind: 'group'; id: string; groupNode: XmlNode; bounds: Bounds; defaultChildId?: string; children: TempNode[] }
   | { kind: 'choice'; id: string; defaultBranchId?: string; branches: TempBranch[] };
 
@@ -400,7 +456,10 @@ const isSingleSelectionUpgradeWrapper = (index: SourceIndex, groupNode: XmlNode,
       const lName = attr(entryLinks[i], 'name');
       if (lName !== undefined && META_SUBTREES.indexOf(lName) !== -1) continue;
       const target = resolve(index, attr(entryLinks[i], 'targetId'));
-      if (target !== undefined && attr(target, 'type') === 'model') return true;
+      if (target !== undefined) {
+        if (attr(target, 'type') === 'model') return true;
+        if (attr(entryLinks[i], 'type') === 'selectionEntryGroup' && hasModel(target, depth + 1, visited)) return true;
+      }
     }
     const groups = listOf(node, 'selectionEntryGroups', 'selectionEntryGroup');
     for (let i = 0; i < groups.length; i += 1) {
@@ -715,6 +774,15 @@ export const collectSquadLayout = (
     return stats === undefined ? undefined : { stats, profile };
   };
 
+  // A datasheet may carry one statline for each kind of model (a leader, its hounds). The first is
+  // what every model without its own inherits, unless another is named after it.
+  const sheetSources: StatSource[] = [];
+  for (const profile of profilesOf(datasheet, UNIT_PROFILE, index)) {
+    const stats = statsFromProfile(profile);
+    if (stats !== undefined) sheetSources.push({ stats, profile });
+  }
+  const sheetSource = sheetSources.find((s) => s.profile === ownProfile);
+
   interface WalkTarget {
     kind: 'top' | 'branch';
     branchKey?: string;
@@ -758,43 +826,19 @@ export const collectSquadLayout = (
       );
       for (let c = 0; c < childNodes.length; c += 1) outNodes.push(childNodes[c]);
     }
-    for (let i = 0; i < links.length; i += 1) {
-      const linkName = attr(links[i], 'name');
-      if (linkName !== undefined && META_SUBTREES.indexOf(linkName) !== -1) continue;
-      const resolvedTarget = resolve(index, attr(links[i], 'targetId'));
-      if (resolvedTarget === undefined) {
-        diagnostics.unresolvedEntryLinks += 1;
-        continue;
-      }
-      if (attr(resolvedTarget, 'type') !== 'model') continue;
-      // Constraints declared on the link override the shared entry's own.
-      const merged: XmlNode = { ...resolvedTarget };
-      if (isNode(links[i].constraints)) merged.constraints = links[i].constraints;
-      const childNodes = consider(
-        merged,
-        depth + 1,
-        wrapperId,
-        wrapperBounds,
-        inherited,
-        wrapperPath,
-        wrapperBoundsPath,
-        insideOptionalUpgrade,
-        target,
-        links[i]
-      );
-      for (let c = 0; c < childNodes.length; c += 1) outNodes.push(childNodes[c]);
-    }
-    for (let i = 0; i < groups.length; i += 1) {
-      const groupName = attr(groups[i], 'name');
-      if (groupName !== undefined && META_SUBTREES.indexOf(groupName) !== -1) continue;
-      const groupStats = ownStats(groups[i]);
-      const groupBounds = selectionBounds(groups[i]);
-      const groupId = attr(groups[i], 'id') || '';
+    const descendGroup = (
+      groupNode: XmlNode,
+      groupBounds: Bounds,
+      defaultChildId: string | undefined,
+      linkStats?: StatSource
+    ): void => {
+      const groupId = attr(groupNode, 'id') || '';
+      if (groupId !== '' && wrapperPath.indexOf(groupId) !== -1) return;
+      const groupStats = linkStats ?? ownStats(groupNode);
       const nextInherited = groupStats === undefined ? inherited : groupStats;
-      const defaultChildId = attr(groups[i], 'defaultSelectionEntryId');
 
-      if (isSingleSelectionUpgradeWrapper(index, groups[i], groupBounds)) {
-        const upgradeChildren = listOf(groups[i], 'selectionEntries', 'selectionEntry');
+      if (isSingleSelectionUpgradeWrapper(index, groupNode, groupBounds)) {
+        const upgradeChildren = listOf(groupNode, 'selectionEntries', 'selectionEntry');
         const tempBranches: TempBranch[] = [];
         for (let b = 0; b < upgradeChildren.length; b += 1) {
           const branchUpgrade = upgradeChildren[b];
@@ -833,7 +877,7 @@ export const collectSquadLayout = (
         outNodes.push(choiceNode);
       } else {
         const childNodes = descend(
-          groups[i],
+          groupNode,
           depth + 1,
           groupId,
           groupBounds,
@@ -846,13 +890,51 @@ export const collectSquadLayout = (
         const groupTemp: TempNode = {
           kind: 'group',
           id: groupId,
-          groupNode: groups[i],
+          groupNode,
           bounds: normalizeBounds(groupBounds),
           children: childNodes,
         };
         if (defaultChildId !== undefined) groupTemp.defaultChildId = defaultChildId;
         outNodes.push(groupTemp);
       }
+    };
+
+    for (let i = 0; i < links.length; i += 1) {
+      const linkName = attr(links[i], 'name');
+      if (linkName !== undefined && META_SUBTREES.indexOf(linkName) !== -1) continue;
+      const resolvedTarget = resolve(index, attr(links[i], 'targetId'));
+      if (resolvedTarget === undefined) {
+        diagnostics.unresolvedEntryLinks += 1;
+        continue;
+      }
+      if (attr(links[i], 'type') === 'selectionEntryGroup') {
+        const mergedBounds = mergeBounds(selectionBounds(links[i]), selectionBounds(resolvedTarget));
+        const defaultChildId = attr(links[i], 'defaultSelectionEntryId') ?? attr(resolvedTarget, 'defaultSelectionEntryId');
+        descendGroup(resolvedTarget, mergedBounds, defaultChildId, ownStats(links[i]));
+        continue;
+      }
+      if (attr(resolvedTarget, 'type') !== 'model') continue;
+      // Constraints declared on the link override the shared entry's own.
+      const merged: XmlNode = { ...resolvedTarget };
+      if (isNode(links[i].constraints)) merged.constraints = links[i].constraints;
+      const childNodes = consider(
+        merged,
+        depth + 1,
+        wrapperId,
+        wrapperBounds,
+        inherited,
+        wrapperPath,
+        wrapperBoundsPath,
+        insideOptionalUpgrade,
+        target,
+        links[i]
+      );
+      for (let c = 0; c < childNodes.length; c += 1) outNodes.push(childNodes[c]);
+    }
+    for (let i = 0; i < groups.length; i += 1) {
+      const groupName = attr(groups[i], 'name');
+      if (groupName !== undefined && META_SUBTREES.indexOf(groupName) !== -1) continue;
+      descendGroup(groups[i], selectionBounds(groups[i]), attr(groups[i], 'defaultSelectionEntryId'));
     }
     return outNodes;
   };
@@ -896,7 +978,12 @@ export const collectSquadLayout = (
       target.seen.add(id);
     }
     const declared = ownStats(node);
-    const source = declared === undefined ? inherited : declared;
+    // Only what is inherited from the datasheet itself: a nearer group's statline stands.
+    const named =
+      declared === undefined && inherited === sheetSource && sheetSources.length > 1
+        ? profileNamedFor(attr(node, 'name') ?? '', sheetSources)
+        : undefined;
+    const source = declared ?? named ?? inherited;
     const bounds = modelEntryBounds(node, datasheetId, wrapperPath);
     if (insideOptionalUpgrade) {
       bounds.min = 0;
@@ -928,13 +1015,22 @@ export const collectSquadLayout = (
         ownCost,
       };
       if (linkNode !== undefined) entry.linkNode = linkNode;
+      if (named !== undefined && named.profile !== ownProfile) entry.otherStatline = true;
       target.items.push({ resolved: true, entry });
     }
     const ref: DraftItemRef =
       target.kind === 'top'
         ? { kind: 'top', itemIndex }
         : { kind: 'branch', branchKey: target.branchKey, itemIndex };
-    return [{ kind: 'model', itemRef: ref, sourceIds: entrySourceIds(node, linkNode) }];
+    const amount = toNumber((linkNode === undefined ? undefined : attr(linkNode, 'defaultAmount')) ?? attr(node, 'defaultAmount'));
+    return [
+      {
+        kind: 'model',
+        itemRef: ref,
+        sourceIds: entrySourceIds(node, linkNode),
+        ...(amount === undefined ? {} : { defaultAmount: amount }),
+      },
+    ];
   };
 
   const rootNodes: TempNode[] = [];
@@ -959,16 +1055,13 @@ export const collectSquadLayout = (
       rootNodes.push({ kind: 'model', itemRef: { kind: 'top', itemIndex: idx }, sourceIds: entrySourceIds(datasheet) });
     }
   }
-  const ownStatsOfDatasheet = ownProfile === undefined ? undefined : statsFromProfile(ownProfile);
   const topTarget: WalkTarget = { kind: 'top', items: topItems, seen: topSeen };
   const walkedRoot = descend(
     datasheet,
     0,
     '',
     {},
-    ownProfile === undefined || ownStatsOfDatasheet === undefined
-      ? undefined
-      : { stats: ownStatsOfDatasheet, profile: ownProfile },
+    sheetSource,
     [],
     [],
     false,
@@ -986,9 +1079,7 @@ export const collectSquadLayout = (
       distinctSources.push(s);
     }
   };
-  if (ownProfile !== undefined && ownStatsOfDatasheet !== undefined) {
-    addSource({ stats: ownStatsOfDatasheet, profile: ownProfile });
-  }
+  if (sheetSource !== undefined) addSource(sheetSource);
   const collectResolvedSources = (items: ReadonlyArray<WalkItem>): void => {
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i];
@@ -1162,6 +1253,7 @@ export const collectSquadLayout = (
           ownCost: canonical.ownCost,
         };
         if (canonical.linkNode !== undefined) mergedEntry.linkNode = canonical.linkNode;
+        if (canonical.otherStatline) mergedEntry.otherStatline = true;
         const finalIdx = entries.length;
         entries.push(mergedEntry);
         for (let o = 0; o < occs.length; o += 1) {
@@ -1235,6 +1327,7 @@ export const collectSquadLayout = (
             min: b.min,
             max: b.max,
             sourceIds: n.sourceIds,
+            defaultAmount: n.defaultAmount,
           });
         } else if (n.itemRef.branchKey !== undefined) {
           const finalIdx = branchRefToFinal.get(n.itemRef.branchKey + '|' + String(n.itemRef.itemIndex));
@@ -1249,6 +1342,7 @@ export const collectSquadLayout = (
             min: b.min,
             max: b.max,
             sourceIds: n.sourceIds,
+            defaultAmount: n.defaultAmount,
           });
         }
       } else if (n.kind === 'group') {
@@ -1364,6 +1458,7 @@ export const bindSquadTree = (
           min,
           max: Math.max(min, max),
           sourceIds: n.sourceIds,
+          defaultAmount: n.defaultAmount,
         });
       } else if (n.kind === 'group') {
         const boundGroup: SquadNode = {
@@ -1413,6 +1508,7 @@ interface ResolvedNode {
   min: number;
   max: number;
   siblingCap?: { cap: number; siblingGroupIds: string[] };
+  defaultAmount?: number;
   children: ResolvedNode[];
 }
 
@@ -1462,6 +1558,7 @@ const resolveScenarioNode = (
         sourceIds: n.sourceIds,
         min: n.min,
         max: n.max,
+        defaultAmount: n.defaultAmount,
         children: [],
       });
     } else if (n.kind === 'group') {
@@ -1543,6 +1640,14 @@ const applySiblingCapsToRoot = (rootChildren: ReadonlyArray<ResolvedNode>): { mi
   const max = Math.max(min, sumMax);
   return { min, max };
 };
+
+/** Ids of the composition choices and of the groups inside them: their limits hold for one squad size only. */
+export const groupsUnderChoices = (nodes: ReadonlyArray<SquadNode>, inside = false): string[] =>
+  nodes.flatMap((n) => {
+    if (n.kind === 'model') return [];
+    if (n.kind === 'group') return [...(inside ? [n.id] : []), ...groupsUnderChoices(n.children, inside)];
+    return [n.id, ...n.branches.flatMap((b) => groupsUnderChoices(b.children, true))];
+  });
 
 const collectChoicesInTree = (nodes: ReadonlyArray<SquadNode>): Extract<SquadNode, { kind: 'choice' }>[] => {
   const out: Extract<SquadNode, { kind: 'choice' }>[] = [];
@@ -1943,6 +2048,15 @@ const allocateResolvedNode = (
     return capMax;
   };
 
+  // Each kind of model first gets the number it starts with (`defaultAmount`).
+  children.forEach((child, idx) => {
+    const wanted = (child.defaultAmount ?? 0) - alloc[idx];
+    if (wanted <= 0 || remaining <= 0) return;
+    const take = Math.min(wanted, remaining, Math.max(0, effectiveMaxForChild(idx) - alloc[idx]));
+    alloc[idx] += take;
+    remaining -= take;
+  });
+
   if (remaining > 0) {
     const order = children
       .map((child, idx) => ({
@@ -1952,6 +2066,9 @@ const allocateResolvedNode = (
       }))
       .sort((a, b) => {
         if (a.isDefault !== b.isDefault) return a.isDefault ? -1 : 1;
+        const aReq = children[a.idx].min > 0;
+        const bReq = children[b.idx].min > 0;
+        if (aReq !== bReq) return aReq ? -1 : 1;
         if (b.headroom !== a.headroom) return b.headroom - a.headroom;
         return a.idx - b.idx;
       });
@@ -2127,6 +2244,10 @@ export interface PointTierInput {
   groupCosts: Record<string, number>;
   /** Totals to price besides the bounds and the cost thresholds (the `[1..1]` branches). */
   extraTotals: ReadonlyArray<number>;
+  /** The most group counts one search tries; `SEARCH_BUDGET` when left out. */
+  searchBudget?: number;
+  /** The datasheet's make-ups listed by hand (`makeups.ts`): they are the tiers, as they stand. */
+  makeups?: HandMakeups;
 }
 
 export interface PointTiers {
@@ -2134,6 +2255,8 @@ export interface PointTiers {
   usePerModelCost: boolean;
   /** Modifiers read but left out because the tiers cannot express them. */
   unsupported: number;
+  /** What a bound on the search (`MAX_PRICED_COMPOSITIONS`, the search budget) left out, for the run report. */
+  leftOut: string[];
 }
 
 /** The most group-count combinations priced one by one. */
@@ -2165,46 +2288,517 @@ const countsSomeModels = (when: CostCondition): boolean => {
 const isSizeStep = (when: CostCondition): when is { op: CostOp; value: number; groupIds?: string[] } =>
   'op' in when && (when.op === 'atLeast' || when.op === 'greaterThan');
 
-/** Every legal combination of group counts, or undefined when there are too many to list. */
-const legalCompositions = (
+/** The most group counts tried in one search: a bound on the work, far above what a unit needs. */
+const SEARCH_BUDGET = 200000;
+
+interface CountRange {
+  min: number;
+  max: number;
+}
+
+/** The counts a group may take in any composition: its bounds, widened by its limit modifiers. */
+const potentialRange = (group: ModelGroup): CountRange => {
+  const modifiers = group.limitModifiers ?? [];
+  const lowers = modifiers.some((m) => m.field === 'min' && (m.op === 'set' ? m.value < group.minQuantity : m.value < 0));
+  const max = modifiers.reduce((best, m) => {
+    if (m.field !== 'max') return best;
+    if (m.op === 'set') return Math.max(best, m.value);
+    return m.value > 0 ? best + m.value : best;
+  }, group.maxQuantity);
+  return { min: lowers ? 0 : group.minQuantity, max };
+};
+
+/** The tree with each model leaf widened as far as its group's limit modifiers reach. */
+const widenTree = (tree: SquadTree, groups: ReadonlyArray<ModelGroup>): SquadTree => {
+  const deltas = new Map(
+    groups.map((g) => {
+      const range = potentialRange(g);
+      return [g.id, { min: g.minQuantity - range.min, max: range.max - g.maxQuantity }];
+    })
+  );
+  const widen = (nodes: ReadonlyArray<SquadNode>): SquadNode[] =>
+    nodes.map((n) => {
+      if (n.kind === 'model') {
+        const delta = deltas.get(n.groupId) ?? { min: 0, max: 0 };
+        return { ...n, min: Math.max(0, n.min - delta.min), max: n.max + delta.max };
+      }
+      if (n.kind === 'group') return { ...n, children: widen(n.children) };
+      return { ...n, branches: n.branches.map((b) => ({ ...b, children: widen(b.children) })) };
+    });
+  return { children: widen(tree.children) };
+};
+
+const isWithinLimits = (groups: ReadonlyArray<ModelGroup>, composition: Record<string, number>): boolean =>
+  groups.every((group) => {
+    const { min, max } = modelBoundsAt(group, composition);
+    const count = composition[group.id] ?? 0;
+    return count >= min && count <= max;
+  });
+
+const sizeOf = (composition: Record<string, number>): number =>
+  Object.values(composition).reduce((sum, n) => sum + n, 0);
+
+interface Search {
+  groups: ReadonlyArray<ModelGroup>;
+  boundInputs: ReadonlyArray<SquadBoundInput>;
+  /** The tree widened for the limit modifiers (`widenTree`). */
+  tree: SquadTree;
+  /** Only compositions of this many models. */
+  total?: number;
+  /** Counts to try first. */
+  seed?: Record<string, number>;
+  /** Stop once this many are found. */
+  limit: number;
+  /** The most group counts to try. */
+  budget: number;
+}
+
+/** Every wrapper group of the unit: its bounds and the model groups (by position) inside it. */
+const wrapperGroups = (
+  boundInputs: ReadonlyArray<SquadBoundInput>
+): Map<string, { bounds: Bounds; members: number[] }> => {
+  const wrappers = new Map<string, { bounds: Bounds; members: number[] }>();
+  boundInputs.forEach((input, i) => {
+    (input.wrapperPath ?? []).forEach((wrapperId, depth) => {
+      const wrapper = wrappers.get(wrapperId) ?? {
+        bounds: normalizeBounds(input.wrapperBoundsPath?.[depth] ?? {}),
+        members: [],
+      };
+      wrapper.members.push(i);
+      wrappers.set(wrapperId, wrapper);
+    });
+  });
+  return wrappers;
+};
+
+export interface SharedMaxLimits {
+  limits: { groupId: string; modifier: LimitModifier }[];
+  /** Wrapper groups whose max these limits carry wholly. */
+  carried: string[];
+  /** Wrapper groups whose max these limits don't wholly carry. */
+  uncarried: { wrapperId: string; max: number }[];
+}
+
+/**
+ * The app holds a max per model group only, so a wrapper group's max over several of them stays
+ * true just because the unit's size can't pass it. Where `largest`, the largest legal size, is
+ * above the tree's own maximum (a limit modifier raised it), each such wrapper that can now be
+ * exceeded gets its max as a modifier: on a member that may hold that many alone, less one for
+ * each model of the other members. A click on another member then puts that one over its limit.
+ */
+export const sharedMaxLimits = (
+  groups: ReadonlyArray<ModelGroup>,
   boundInputs: ReadonlyArray<SquadBoundInput>,
-  tree: SquadTree
-): Record<string, number>[] | undefined => {
-  const size = boundInputs.reduce((n, g) => n * (g.maxQuantity - g.minQuantity + 1), 1);
-  if (size > MAX_PRICED_COMPOSITIONS) return undefined;
-  let all: Record<string, number>[] = [{}];
-  boundInputs.forEach((g) => {
-    const next: Record<string, number>[] = [];
-    all.forEach((composition) => {
-      for (let n = g.minQuantity; n <= g.maxQuantity; n += 1) next.push({ ...composition, [g.id]: n });
+  tree: SquadTree,
+  largest: number
+): SharedMaxLimits => {
+  const out: SharedMaxLimits = { limits: [], carried: [], uncarried: [] };
+  if (largest <= computeSquadBounds(boundInputs, tree).totalMax) return out;
+  const byId = new Map(groups.map((g) => [g.id, g]));
+  const rangeOf = (id: string): CountRange => {
+    const group = byId.get(id);
+    return group === undefined ? { min: 0, max: 0 } : potentialRange(group);
+  };
+  const carried = new Map<string, string>();
+  wrapperGroups(boundInputs).forEach(({ bounds, members }, wrapperId) => {
+    const max = bounds.max;
+    if (max === undefined || members.length < 2) return;
+    const ids = members.map((i) => boundInputs[i].id);
+    const outsideMin = boundInputs
+      .filter((b) => ids.indexOf(b.id) === -1)
+      .reduce((sum, b) => sum + rangeOf(b.id).min, 0);
+    const reach = ids.reduce((sum, id) => sum + rangeOf(id).max, 0);
+    if (Math.min(reach, largest - outsideMin) <= max) return;
+    const key = `${max}:${ids.join()}`;
+    const carriers = ids.filter((id) => byId.get(id)?.maxQuantity === max);
+    let whole = carriers.length > 0;
+    carriers.forEach((groupId) => {
+      const others = ids.filter((id) => id !== groupId);
+      const modifier: LimitModifier = {
+        field: 'max',
+        op: 'add',
+        value: -1,
+        perCount: { kind: 'models', modelGroupIds: others },
+      };
+      // Two wrappers' limits on one group would subtract twice.
+      if (carried.has(groupId)) {
+        whole = whole && carried.get(groupId) === key;
+        return;
+      }
+      carried.set(groupId, key);
+      // BSData writes this limit itself for some units.
+      const held = byId.get(groupId)?.limitModifiers ?? [];
+      if (held.some((m) => JSON.stringify(m) === JSON.stringify(modifier))) return;
+      out.limits.push({ groupId, modifier });
     });
-    all = next;
+    // With no carrier in the unit, the others must not be able to pass the max by themselves.
+    const rest = ids.filter((id) => carriers.indexOf(id) === -1);
+    if (!whole || rest.reduce((sum, id) => sum + rangeOf(id).max, 0) > max) out.uncarried.push({ wrapperId, max });
+    else out.carried.push(wrapperId);
   });
-  return all.filter((composition) => {
-    const sums = new Map<string, { sum: number; bounds: Bounds }>();
-    boundInputs.forEach((g) => {
-      (g.wrapperPath ?? []).forEach((wrapperId, depth) => {
-        const entry = sums.get(wrapperId) ?? { sum: 0, bounds: normalizeBounds(g.wrapperBoundsPath?.[depth] ?? {}) };
-        entry.sum += composition[g.id];
-        sums.set(wrapperId, entry);
-      });
-    });
-    const inWrappers = Array.from(sums.values()).every(
-      ({ sum, bounds }) => sum >= (bounds.min ?? 0) && sum <= (bounds.max ?? Infinity)
-    );
-    const total = Object.values(composition).reduce((sum, n) => sum + n, 0);
-    return inWrappers && total > 0 && isValidSquadTotal(total, tree);
-  });
+  return out;
 };
 
 /**
- * A unit's point tiers. A price that depends only on the unit's size gets one tier for each run
- * of sizes with one cost. A price that depends on which models are in it gets one tier per legal
- * composition (the app matches a composition exactly before it looks at the size).
+ * Adds branch-scoped shared max caps on `modelGroups` for nested groups inside `[1..1]`
+ * composition branches (e.g. Cadian Shock Troops' Special Weapon sub-pool capped at 2 in the
+ * 10-model branch and 4 in the 20-model branch).
+ */
+export const attachBranchGroupCaps = (
+  tree: SquadTree,
+  modelGroups: Record<string, ModelGroup>
+): void => {
+  const collectMemberIds = (nodes: ReadonlyArray<SquadNode>, out: string[]): void => {
+    for (let i = 0; i < nodes.length; i += 1) {
+      const n = nodes[i];
+      if (n.kind === 'model') {
+        if (out.indexOf(n.groupId) === -1) out.push(n.groupId);
+      } else if (n.kind === 'group') {
+        collectMemberIds(n.children, out);
+      }
+    }
+  };
+  const collectCappedGroups = (
+    nodes: ReadonlyArray<SquadNode>,
+    out: { groupNode: Extract<SquadNode, { kind: 'group' }>; memberIds: string[] }[]
+  ): void => {
+    for (let i = 0; i < nodes.length; i += 1) {
+      const n = nodes[i];
+      if (n.kind === 'group') {
+        if (n.bounds.max !== undefined) {
+          const memberIds: string[] = [];
+          collectMemberIds(n.children, memberIds);
+          if (memberIds.length >= 2) out.push({ groupNode: n, memberIds });
+        }
+        collectCappedGroups(n.children, out);
+      }
+    }
+  };
+  const addMod = (group: ModelGroup, mod: LimitModifier): void => {
+    const existing = group.limitModifiers ?? [];
+    const serialized = JSON.stringify(mod);
+    if (existing.some((m) => JSON.stringify(m) === serialized)) return;
+    group.limitModifiers = existing.concat([mod]);
+  };
+  const choices = collectChoicesInTree(tree.children);
+  for (let c = 0; c < choices.length; c += 1) {
+    const branches = choices[c].branches.slice().sort((a, b) => a.min - b.min);
+    if (branches.length < 2) continue;
+    let disjoint = true;
+    for (let k = 1; k < branches.length; k += 1) {
+      if (branches[k].min <= branches[k - 1].max) {
+        disjoint = false;
+        break;
+      }
+    }
+    if (!disjoint) continue;
+    for (let k = 0; k < branches.length; k += 1) {
+      const br = branches[k];
+      const whenBranch: LimitWhen =
+        k === 0
+          ? { count: { kind: 'models' }, op: 'lessThan', value: branches[1].min }
+          : k === branches.length - 1
+            ? { count: { kind: 'models' }, op: 'atLeast', value: br.min }
+            : {
+                all: [
+                  { count: { kind: 'models' }, op: 'atLeast', value: br.min },
+                  { count: { kind: 'models' }, op: 'lessThan', value: branches[k + 1].min },
+                ],
+              };
+      const capped: { groupNode: Extract<SquadNode, { kind: 'group' }>; memberIds: string[] }[] = [];
+      collectCappedGroups(br.children, capped);
+      for (let g = 0; g < capped.length; g += 1) {
+        const cap = capped[g].groupNode.bounds.max;
+        const memberIds = capped[g].memberIds;
+        if (cap === undefined || cap >= br.min) continue;
+        const maxById = new Map<string, number>();
+        let sumMax = 0;
+        let allWithinCap = true;
+        for (let m = 0; m < memberIds.length; m += 1) {
+          const mg = modelGroups[memberIds[m]];
+          if (mg === undefined) {
+            allWithinCap = false;
+            break;
+          }
+          const mMax = modelBoundsAt(mg, { __branchSize: br.min }).max;
+          if (mMax > cap) {
+            allWithinCap = false;
+            break;
+          }
+          maxById.set(memberIds[m], mMax);
+          sumMax += mMax;
+        }
+        if (!allWithinCap || sumMax <= cap) continue;
+        for (let m = 0; m < memberIds.length; m += 1) {
+          const id = memberIds[m];
+          const mg = modelGroups[id];
+          const mMax = maxById.get(id) ?? 0;
+          const others = memberIds.filter((other) => other !== id);
+          addMod(mg, {
+            field: 'max',
+            op: 'set',
+            value: 0,
+            when: {
+              all: [whenBranch, { count: { kind: 'models', modelGroupIds: others }, op: 'atLeast', value: cap }],
+            },
+          });
+          const upper = Math.min(mMax - 1, cap - 1);
+          for (let rem = 1; rem <= upper; rem += 1) {
+            addMod(mg, {
+              field: 'max',
+              op: 'set',
+              value: rem,
+              when: {
+                all: [whenBranch, { count: { kind: 'models', modelGroupIds: others }, op: 'equalTo', value: cap - rem }],
+              },
+            });
+          }
+        }
+      }
+    }
+    // Per-branch model bounds: where a model group's min or max differs between disjoint `[1..1]`
+    // size branches (including absent = 0..0 in one branch, e.g. Wolf Scouts' carbine, Guard
+    // squads' sergeants/vox/flamers/specials, Jakhals' Dishonoured), emit `set` steps by unit size.
+    const branchModelBounds = (nodes: ReadonlyArray<SquadNode>, out: Map<string, { min: number; max: number }>): void => {
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        if (n.kind === 'model') {
+          const prev = out.get(n.groupId);
+          out.set(
+            n.groupId,
+            prev === undefined
+              ? { min: n.min, max: n.max }
+              : { min: Math.min(prev.min, n.min), max: Math.max(prev.max, n.max) }
+          );
+        } else if (n.kind === 'group') {
+          const inner = new Map<string, { min: number; max: number }>();
+          branchModelBounds(n.children, inner);
+          inner.forEach((b, gid) => {
+            const clampedMax = n.bounds.max === undefined ? b.max : Math.min(b.max, n.bounds.max);
+            const prev = out.get(gid);
+            out.set(
+              gid,
+              prev === undefined
+                ? { min: b.min, max: clampedMax }
+                : { min: Math.min(prev.min, b.min), max: Math.max(prev.max, clampedMax) }
+            );
+          });
+        }
+      }
+    };
+    const perBranch = branches.map((br) => {
+      const m = new Map<string, { min: number; max: number }>();
+      branchModelBounds(br.children, m);
+      return m;
+    });
+    const allIds = new Set<string>();
+    perBranch.forEach((m) => m.forEach((_, id) => allIds.add(id)));
+    const isOptionalEverywhere = (gid: string): boolean =>
+      perBranch.every((m) => (m.get(gid)?.min ?? 0) === 0);
+    const requiredMaxSumFor = (nextBranchIdx: number): number => {
+      let sum = 0;
+      perBranch[nextBranchIdx].forEach((b, gid) => {
+        if (!isOptionalEverywhere(gid)) sum += b.max;
+      });
+      return sum;
+    };
+    allIds.forEach((id) => {
+      const mg = modelGroups[id];
+      if (mg === undefined) return;
+      const existing = mg.limitModifiers ?? [];
+      const hasMaxPerCount = existing.some((m) => m.field === 'max' && m.perCount !== undefined);
+      const hasMinPerCount = existing.some((m) => m.field === 'min' && m.perCount !== undefined);
+      // Prepend branch `set` bounds so existing per-model/per-pool modifiers inside a branch apply after.
+      // `whenMin` steps at `branches[k - 1].max + 1` so moving past branch `k - 1`'s max immediately
+      // activates branch `k`'s minimum (warning for a missing 2nd leader/wolf while growing between
+      // sizes, e.g. Cadian Shock Troops at 11..19 or Wolf Scouts at 7..11).
+      // For `whenMax`, optional-everywhere weapon-carrier groups stay gated at `< branches[k + 1].min`
+      // whenever required groups alone can reach `branches[k + 1].min`, keeping extra specials/vox/
+      // carbines locked until the larger branch's minimum size; required/core/leader groups use
+      // `whenMin` (`<= br.max`) so the squad can grow smoothly through intermediate sizes.
+      const optionalEverywhere = isOptionalEverywhere(id);
+      const branchMods: LimitModifier[] = [];
+      let prevGateOptional = false;
+      for (let k = 0; k < branches.length; k += 1) {
+        const br = branches[k];
+        const whenMin: LimitWhen =
+          k === 0
+            ? { count: { kind: 'models' }, op: 'atMost', value: br.max }
+            : k === branches.length - 1
+              ? { count: { kind: 'models' }, op: 'atLeast', value: branches[k - 1].max + 1 }
+              : {
+                  all: [
+                    { count: { kind: 'models' }, op: 'atLeast', value: branches[k - 1].max + 1 },
+                    { count: { kind: 'models' }, op: 'atMost', value: br.max },
+                  ],
+                };
+        const gateOptional =
+          k < branches.length - 1 &&
+          optionalEverywhere &&
+          requiredMaxSumFor(k + 1) >= branches[k + 1].min;
+        const whenMax: LimitWhen = gateOptional
+          ? k === 0
+            ? { count: { kind: 'models' }, op: 'lessThan', value: branches[1].min }
+            : {
+                all: [
+                  {
+                    count: { kind: 'models' },
+                    op: 'atLeast',
+                    value: prevGateOptional ? br.min : branches[k - 1].max + 1,
+                  },
+                  { count: { kind: 'models' }, op: 'lessThan', value: branches[k + 1].min },
+                ],
+              }
+          : whenMin;
+        prevGateOptional = gateOptional;
+        const b = perBranch[k].get(id) ?? { min: 0, max: 0 };
+        if (!hasMaxPerCount && b.max < mg.maxQuantity) {
+          branchMods.push({ field: 'max', op: 'set', value: b.max, when: whenMax });
+        }
+        if (!hasMinPerCount && b.min > mg.minQuantity) {
+          branchMods.push({ field: 'min', op: 'set', value: b.min, when: whenMin });
+        }
+      }
+      if (branchMods.length > 0) {
+        const deduped = branchMods.filter((bm) => {
+          const s = JSON.stringify(bm);
+          return !existing.some((em) => JSON.stringify(em) === s);
+        });
+        if (deduped.length > 0) mg.limitModifiers = deduped.concat(existing);
+      }
+    });
+  }
+};
+
+/**
+ * Legal compositions: every wrapper group's sum within its bounds, a total the tree allows, and
+ * every group within its effective limits in that composition (no picks). Depth first over the
+ * groups in data order, cut where a wrapper or the total can no longer be met. `stopped` says
+ * what ended the search early: `limit` or the search budget.
+ */
+const searchCompositions = (search: Search): { found: Record<string, number>[]; stopped?: 'limit' | 'budget' } => {
+  const { groups, boundInputs, tree, total, seed, limit, budget } = search;
+  const ranges = boundInputs.map((input) => {
+    const group = groups.find((g) => g.id === input.id);
+    return group === undefined ? { min: input.minQuantity, max: input.maxQuantity } : potentialRange(group);
+  });
+  const rest = (pick: (range: CountRange) => number): number[] =>
+    ranges.map((_, i) => ranges.slice(i + 1).reduce((sum, range) => sum + pick(range), 0));
+  const restMin = rest((r) => r.min);
+  const restMax = rest((r) => r.max);
+
+  const wrappers = wrapperGroups(boundInputs);
+  const wrappersOf = boundInputs.map((_, i) =>
+    Array.from(wrappers.values()).filter((w) => w.members.indexOf(i) !== -1)
+  );
+
+  const found: Record<string, number>[] = [];
+  const validTotals = new Map<number, boolean>();
+  const counts: number[] = [];
+  let nodes = 0;
+  let stopped: 'limit' | 'budget' | undefined;
+  const visit = (i: number, sum: number): void => {
+    if (stopped !== undefined) return;
+    nodes += 1;
+    if (found.length >= limit) stopped = 'limit';
+    else if (nodes > budget) stopped = 'budget';
+    if (stopped !== undefined) return;
+    if (i === boundInputs.length) {
+      let valid = validTotals.get(sum);
+      if (valid === undefined) {
+        valid = sum > 0 && isValidSquadTotal(sum, tree);
+        validTotals.set(sum, valid);
+      }
+      const composition: Record<string, number> = {};
+      boundInputs.forEach((input, k) => (composition[input.id] = counts[k]));
+      if (valid && isWithinLimits(groups, composition)) found.push(composition);
+      return;
+    }
+    let lo = ranges[i].min;
+    let hi = ranges[i].max;
+    if (total !== undefined) {
+      lo = Math.max(lo, total - sum - restMax[i]);
+      hi = Math.min(hi, total - sum - restMin[i]);
+    }
+    wrappersOf[i].forEach((wrapper) => {
+      let done = 0;
+      let still = 0;
+      wrapper.members.forEach((k) => {
+        if (k < i) done += counts[k];
+        else if (k > i) still += ranges[k].max;
+      });
+      lo = Math.max(lo, (wrapper.bounds.min ?? 0) - done - still);
+      hi = Math.min(hi, (wrapper.bounds.max ?? Infinity) - done);
+    });
+    const values: number[] = [];
+    for (let v = lo; v <= hi; v += 1) values.push(v);
+    const first = seed === undefined ? undefined : seed[boundInputs[i].id] ?? 0;
+    if (first !== undefined) values.sort((a, b) => Math.abs(a - first) - Math.abs(b - first) || a - b);
+    for (let v = 0; v < values.length; v += 1) {
+      counts[i] = values[v];
+      visit(i + 1, sum + values[v]);
+    }
+  };
+  visit(0, 0);
+  return { found, stopped };
+};
+
+/**
+ * Every legal composition (`searchCompositions`). None when there are more than
+ * `MAX_PRICED_COMPOSITIONS` of them or the search budget ran out; `gaveUp` says which.
+ */
+const legalCompositions = (
+  groups: ReadonlyArray<ModelGroup>,
+  boundInputs: ReadonlyArray<SquadBoundInput>,
+  tree: SquadTree,
+  budget: number
+): { compositions?: Record<string, number>[]; gaveUp?: string } => {
+  const limit = MAX_PRICED_COMPOSITIONS + 1;
+  const { found, stopped } = searchCompositions({ groups, boundInputs, tree, limit, budget });
+  if (stopped === 'budget') return { gaveUp: 'search budget hit' };
+  if (found.length > MAX_PRICED_COMPOSITIONS) {
+    return { gaveUp: 'more than ' + String(MAX_PRICED_COMPOSITIONS) + ' legal mixes' };
+  }
+  return { compositions: found };
+};
+
+/** A price that is the same for every composition of one size, or undefined when it isn't. */
+const pricesBySize = (
+  compositions: ReadonlyArray<Record<string, number>>,
+  pointsFor: (composition: Record<string, number>) => number
+): Map<number, number> | undefined => {
+  const prices = new Map<number, number>();
+  for (let i = 0; i < compositions.length; i += 1) {
+    const size = sizeOf(compositions[i]);
+    const points = pointsFor(compositions[i]);
+    if (prices.has(size) && prices.get(size) !== points) return undefined;
+    prices.set(size, points);
+  }
+  return prices;
+};
+
+/**
+ * A unit's point tiers. Every tier's composition is legal under the squad tree and the groups'
+ * effective limits. A price that depends only on the unit's size gets one tier for each run of
+ * sizes with one cost, at the run's largest size, and one at the smallest legal size. A price
+ * that depends on which models are in it gets one tier per legal composition (the app matches a
+ * composition exactly before it looks at the size). A model with a `pts` of its own beside a
+ * datasheet price is added to that price, and the datasheet's steps count the models they name.
+ * A datasheet with hand-listed make-ups gets one tier per make-up instead, every group named.
  */
 export const buildPointTiers = (input: PointTierInput): PointTiers => {
-  const { groups, boundInputs, tree, basePoints, groupCosts, extraTotals } = input;
-  const { totalMin, totalMax } = computeSquadBounds(boundInputs, tree);
+  const { groups, boundInputs, tree, basePoints, groupCosts, extraTotals, searchBudget = SEARCH_BUDGET } = input;
+  if (input.makeups !== undefined) {
+    checkMakeups(input.makeups, groups.map((g) => g.id));
+    const listed = input.makeups.makeups.map((makeup) => {
+      const composition = Object.fromEntries(groups.map((g) => [g.id, makeup[g.id] ?? 0]));
+      const points = costAtTotal(basePoints, input.costModifiers, sizeOf(composition), composition);
+      return { composition, points };
+    });
+    listed.sort((a, b) => a.points - b.points || sizeOf(a.composition) - sizeOf(b.composition));
+    return { pointTiers: listed, usePerModelCost: false, unsupported: 0, leftOut: [] };
+  }
+  const squad = computeSquadBounds(boundInputs, tree);
 
   // Some datasheets (mostly 1-3 identical walkers/bikes) price per model in the
   // source: unit cost 0, each model entry carries its own `pts`. That is the
@@ -2212,14 +2806,65 @@ export const buildPointTiers = (input: PointTierInput): PointTiers => {
   // per composition — and every such unit is listed in the diagnostics.
   const hasPerModelCost = boundInputs.some((b) => (groupCosts[b.id] ?? 0) > 0);
   const usePerModelCost = basePoints === 0 && hasPerModelCost;
+  // Models with their own cost on top of the datasheet's.
+  const extraIds = basePoints > 0 ? boundInputs.map((b) => b.id).filter((id) => (groupCosts[id] ?? 0) > 0) : [];
+
+  // Only a group with a limit modifier can make the tree's own sizes and compositions illegal.
+  const limited = groups.some((g) => (g.limitModifiers ?? []).length > 0);
+  const legalTree = limited ? widenTree(tree, groups) : tree;
+
+  const priceOf = (modifiers: CostModifier[], costed: ReadonlyArray<string>) => (composition: Record<string, number>): number =>
+    costed.reduce(
+      (sum, id) => sum + (composition[id] ?? 0) * (groupCosts[id] ?? 0),
+      costAtTotal(basePoints, modifiers, sizeOf(composition), composition)
+    );
+
+  // Sizes no composition was looked for to the end.
+  const unsearched = new Set<number>();
+
+  /** The size's composition: the tree's own where it is legal, else the legal one nearest to it. */
+  const pick = (total: number): Record<string, number> | undefined => {
+    const usual = compositionFor(groups, total, tree);
+    if (!limited) return usual;
+    if (sizeOf(usual) === total && isWithinLimits(groups, usual)) return usual;
+    if (!isValidSquadTotal(total, legalTree)) return undefined;
+    const seed = compositionFor(groups, total, legalTree);
+    const search = { groups, boundInputs, tree: legalTree, total, seed, limit: 1, budget: searchBudget };
+    const { found, stopped } = searchCompositions(search);
+    if (found.length === 0 && stopped === 'budget') unsearched.add(total);
+    return found[0];
+  };
 
   // Which models matter, or is every test about the unit's size?
   let costModifiers = input.costModifiers;
   let unsupported = 0;
   let compositions: Record<string, number>[] | undefined;
-  if (costModifiers.some((m) => countsSomeModels(m.when) && !isSizeStep(m.when))) {
-    compositions = legalCompositions(boundInputs, tree);
+  let tableBySize: Map<number, number> | undefined;
+  const leftOut: string[] = [];
+  let gaveUp: string | undefined;
+  const allLegal = (): Record<string, number>[] | undefined => {
+    const legal = legalCompositions(groups, boundInputs, legalTree, searchBudget);
+    gaveUp = legal.gaveUp;
+    return legal.compositions;
+  };
+  if (extraIds.length > 0) {
+    const legal = allLegal();
+    if (legal !== undefined) {
+      tableBySize = pricesBySize(legal, priceOf(input.costModifiers, extraIds));
+      if (tableBySize === undefined) compositions = legal;
+    } else {
+      const names = extraIds.map((id) => groups.find((g) => g.id === id)?.name ?? id);
+      leftOut.push('the price of an extra model (' + names.join(', ') + '): ' + String(gaveUp));
+    }
   }
+  if (
+    compositions === undefined &&
+    tableBySize === undefined &&
+    costModifiers.some((m) => countsSomeModels(m.when) && !isSizeStep(m.when))
+  ) {
+    compositions = allLegal();
+  }
+  const perExtra = compositions !== undefined && extraIds.length > 0;
   if (compositions === undefined) {
     const bySize: CostModifier[] = [];
     costModifiers.forEach((m) => {
@@ -2227,23 +2872,60 @@ export const buildPointTiers = (input: PointTierInput): PointTiers => {
       else if (isSizeStep(m.when)) bySize.push({ ...m, when: { op: m.when.op, value: m.when.value } });
       else unsupported += 1;
     });
+    if (gaveUp !== undefined) {
+      const counting = costModifiers.filter((mod) => countsSomeModels(mod.when));
+      const dropped = counting.filter((mod) => !isSizeStep(mod.when)).length;
+      // Without an extra model's price a step is read by size in any case.
+      const bySizeOnly = extraIds.length > 0 ? counting.length - dropped : 0;
+      if (dropped > 0) leftOut.push(String(dropped) + ' price step(s) that count models: ' + gaveUp);
+      if (bySizeOnly > 0) {
+        leftOut.push(String(bySizeOnly) + " price step(s) read by the unit's size, not by their models: " + gaveUp);
+      }
+    }
     costModifiers = bySize;
   }
+  const allLeftOut = (): string[] =>
+    unsearched.size === 0
+      ? leftOut
+      : leftOut.concat(
+          'the composition of size(s) ' + Array.from(unsearched).sort((a, b) => a - b).join(', ') + ': search budget hit'
+        );
 
-  const pointsFor = (composition: Record<string, number>): number => {
-    const ids = Object.keys(composition);
-    const total = ids.reduce((sum, id) => sum + composition[id], 0);
-    let points = costAtTotal(basePoints, costModifiers, total, composition);
-    if (!usePerModelCost) return points;
-    for (let i = 0; i < ids.length; i += 1) points += composition[ids[i]] * (groupCosts[ids[i]] ?? 0);
-    return points;
-  };
-  const tier = (composition: Record<string, number>): UnitPointTier => ({ composition, points: pointsFor(composition) });
-  const size = (t: UnitPointTier): number => Object.values(t.composition).reduce((sum, n) => sum + n, 0);
+  const pointsFor = priceOf(
+    costModifiers,
+    usePerModelCost ? boundInputs.map((b) => b.id) : perExtra ? extraIds : []
+  );
+  const tier = (composition: Record<string, number>): UnitPointTier => ({
+    composition,
+    points: tableBySize?.get(sizeOf(composition)) ?? pointsFor(composition),
+  });
+  const size = (t: UnitPointTier): number => sizeOf(t.composition);
 
   if (compositions !== undefined) {
-    const pointTiers = compositions.map(tier).sort((a, b) => a.points - b.points || size(a) - size(b));
-    return { pointTiers, usePerModelCost, unsupported };
+    // With an extra model's cost the app's starting unit is the first of the smallest tiers, so
+    // the tree's own composition of a size comes first among those of one price.
+    const isUsual = (t: UnitPointTier): number => {
+      if (!perExtra) return 0;
+      const usual = pick(size(t)) ?? {};
+      return groups.every((g) => (usual[g.id] ?? 0) === (t.composition[g.id] ?? 0)) ? 0 : 1;
+    };
+    const pointTiers = compositions
+      .map(tier)
+      .sort((a, b) => a.points - b.points || size(a) - size(b) || isUsual(a) - isUsual(b));
+    return { pointTiers, usePerModelCost, unsupported, leftOut: allLeftOut() };
+  }
+
+  // The smallest and the largest size that has a legal composition.
+  let { totalMin, totalMax } = squad;
+  if (limited) {
+    const reach = computeSquadBounds(boundInputs, legalTree);
+    const highest = groups.reduce((sum, g) => sum + potentialRange(g).max, 0);
+    let low = 1;
+    while (low < highest && pick(low) === undefined) low += 1;
+    let high = Math.max(reach.totalMax, totalMax);
+    while (high > low && pick(high) === undefined) high -= 1;
+    totalMin = low;
+    totalMax = high;
   }
 
   // Candidate totals: the declared bounds plus the totals around each cost boundary,
@@ -2251,11 +2933,13 @@ export const buildPointTiers = (input: PointTierInput): PointTiers => {
   // for per-model-costed units, where every legal size has its own cost.
   const candidates: number[] = [totalMin, totalMax, ...extraTotals];
   costModifiers.forEach((m) => candidates.push(...boundaryTotals(m.when)));
+  // A step on some of the models has no boundary of its own, so every priced size is looked at.
+  candidates.push(...Array.from(tableBySize?.keys() ?? []));
   if (usePerModelCost) {
     for (let t = totalMin; t <= Math.min(totalMax, 60); t += 1) candidates.push(t);
   }
   const totals = Array.from(
-    new Set(candidates.filter((t) => t >= totalMin && t <= totalMax && isValidSquadTotal(t, tree)))
+    new Set(candidates.filter((t) => t >= totalMin && t <= totalMax && isValidSquadTotal(t, legalTree)))
   ).sort((a, b) => a - b);
 
   // Collapse each run of one cost to a tier at its largest legal model count — that is the
@@ -2263,11 +2947,18 @@ export const buildPointTiers = (input: PointTierInput): PointTiers => {
   // run: the app prices a size by the smallest tier at or above it, so one tier for both runs
   // would charge the first run the price in between and could raise the unit's minimum size.
   const runs: UnitPointTier[] = [];
+  let smallest: UnitPointTier | undefined;
   for (let i = 0; i < totals.length; i += 1) {
-    const priced = tier(compositionFor(groups, totals[i], tree));
+    const composition = pick(totals[i]);
+    if (composition === undefined) continue;
+    const priced = tier(composition);
+    smallest = smallest ?? priced;
     if (runs.length > 0 && runs[runs.length - 1].points === priced.points) runs[runs.length - 1] = priced;
     else runs.push(priced);
   }
+  // The app reads the smallest tier as the unit's minimum, so the first run's smallest size is
+  // emitted too, at its price. A unit that costs nothing is only put into play, never bought.
+  if (smallest !== undefined && smallest.points > 0 && size(smallest) < size(runs[0])) runs.unshift(smallest);
   const pointTiers = runs.sort((a, b) => a.points - b.points);
-  return { pointTiers, usePerModelCost, unsupported };
+  return { pointTiers, usePerModelCost, unsupported, leftOut: allLeftOut() };
 };

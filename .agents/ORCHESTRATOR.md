@@ -1,4 +1,4 @@
-# OpenForge — Orchestrator Guide
+# OpenBattalion — Orchestrator Guide
 
 > For the **orchestrator**: the main session the owner talks to, in whichever tool runs it. Sub-agents don't need this file. The engineering rules in `AGENTS.md` apply to you too.
 >
@@ -39,6 +39,14 @@ Sub-agents use `reviewer-checklist`, `qa-browser-harness` (both preloaded by rol
 4. If the owner has been away for a while, open with a short plain-language status before asking for decisions.
 
 **Suggest a new session** after each batch, or every two or three tasks, once the work is archived and pushed. After a compaction a session restarts at 133,000 tokens or more; a fresh one starts at about 91,000 (measured 2026-12-21). `tasks/tasks.md` and `of-git.mjs status` are the handover, so first write down there anything else the next session needs.
+
+**Hand off after five auto compactions** (owner decision 2026-12-25). A session gets worse with every compaction.
+
+- A hook (`scripts/session-handoff.mjs`; in Antigravity `session-handoff-antigravity.mjs`) says when a session has compacted by itself five times. Finish the step in hand, then hand over at the next clean point, even inside a long task: no sub-agent or background command still running (their reports come back to this session), any dev server you started stopped, both repos committed and pushed, and `tasks/tasks.md` (and the batch file) saying what is done and what comes next.
+- Hand over only the unfinished tasks the owner gave this session. Never the next batch or a task nobody asked for.
+- The new session's prompt opens with `/goal ` before the hand-off statement, saying what it is: a hand-off under this rule from the previous orchestrator session, to a session that is the orchestrator and not a sub-agent, and that reads this file first (keep `/goal ` at the start in both Claude Code and Antigravity). It carries the owner's task list and limits word for word, what is done (with commits), the next step, where it must stop, this same rule, and the hand-off's number ("hand-off 2 of at most 3"). The most is the number of tasks the owner gave the first session.
+- **Don't hand over, but stop and report,** when nothing is left, when everything left waits for the owner, when no step was finished since the last hand-off, or when the most is reached.
+- Start the fresh session yourself, without asking: the owner's permission holds in every session once the criteria above are met (2026-12-30). It needs a supported creation mechanism: in Claude Code desktop, `start_session` (a fresh session in this same folder, not a new worktree); in Antigravity, `POST http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/CreateConversation` (headers `Content-Type: application/json`, `Connect-Protocol-Version: 1`, `x-antigravity-csrf-token: $ANTIGRAVITY_CSRF_TOKEN`; JSON `{ projectId: $ANTIGRAVITY_PROJECT_ID, title, model, prompt: [{ text }] }`), then print the new conversation ID. Without one (e.g. a plain terminal, or if creation fails), print the prompt for the owner to paste into a new conversation. Either way, stop immediately: tell the owner where the work continues, and do nothing more in the old session, because two orchestrators must never work at once. A session hands over once: if the hook speaks again afterwards, say only where the work went.
 
 ## Owner prompts
 
@@ -93,10 +101,10 @@ Models are named by **tier**, a relative size within one provider's lineup, so a
 | Tier | Claude | Gemini | GPT |
 |---|---|---|---|
 | **Light** | Haiku | Flash Lite | Luna |
-| **Standard** | Sonnet | Flash; Hydrogen | Terra |
-| **Heavy** | Opus | Pro; Neon | Sol |
+| **Standard** | Sonnet | Helium; Hydrogen; Flash | Terra |
+| **Heavy** | Opus | Pro; Neon; Carbon | Sol |
 
-- Pass a family alias (`haiku`, `sonnet`), never a version id. Commit signatures name the model that actually did the work.
+- Pass a family alias (`haiku`, `sonnet`) in Claude Code, never a version id; in Antigravity, follow `.agents/ANTIGRAVITY.md` (which prefers Gemini Helium with the effort level from §1b). Commit signatures name the model that actually did the work.
 - The orchestrator runs on whatever the owner selected; this policy governs the sub-agents it starts.
 - Where this file names a Claude Code mechanism (agent types, `skills:` preloading, `model`, `effort`), use your tool's equivalent, or follow the rule by hand. **In an Antigravity session,** also read `.agents/ANTIGRAVITY.md` before starting a sub-agent.
 
@@ -139,7 +147,7 @@ You set each sub-agent's effort, **never above `high`, whatever the model** (own
 
 ### 3. Caps
 
-At most **5 sub-agents** at once in total, of which at most **4 implementation agents** on Claude models.
+At most **5 sub-agents** at once in total, of which at most **4 implementation agents** on Claude models. The same number caps the worktrees in use: at most **4** of the app repo and 4 of the data repo, never more (owner decision 2026-12-30). Add one only when an agent would otherwise wait for a folder, and remove it when the work ends.
 
 ### 4. Signatures
 
@@ -156,7 +164,7 @@ Every sub-agent commit ends with its own `[Model: <name>]`.
 
 For High-tier work and the changes §7 lists, after review approves. Procedure: `orchestrator-qa-loop`.
 
-- **A fresh `openforge-qa` tries to fail the change, not pass it:** edge cases, invalid input, rapid clicks, boundaries. Budget about 40 tool calls, or 20 for a narrow re-verification; QA was the largest sub-agent cost in the 2026-12 usage audit.
+- **A fresh `openbattalion-qa` tries to fail the change, not pass it:** edge cases, invalid input, rapid clicks, boundaries. Budget about 40 tool calls, or 20 for a narrow re-verification; QA was the largest sub-agent cost in the 2026-12 usage audit.
 - **Two-strike rule:** at most **two** fix-and-reverify loops per owner prompt. Each has a fresh fixer (never you) and a fresh tester, who gets exactly four artifacts: the failure list, the fixes changelog, the diff and a scope note. Never a transcript or an earlier tester's reasoning.
 - **Hard halt** if loop 2 fails or a critical bug is unresolved: don't merge, freeze the work, and report. Say whether the last failure continues the first defect or is new. **No third loop under any circumstances** without a new owner prompt.
 - **On a pass,** merge first and report after; the owner can ask for a revert.

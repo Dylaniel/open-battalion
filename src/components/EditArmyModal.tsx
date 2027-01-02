@@ -1,21 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Army } from '../types/army';
 import ArmyNoteField from './ArmyNoteField';
 import FactionSelects from './FactionSelects';
+import FormDialog from './FormDialog';
 import { getArmyFormError, parsePointsText } from '../utils/armyForm';
+import { createFactionChangeGate } from '../utils/factionChange';
+import { submitArmyEdit, type ArmyEditOutcome } from '../utils/rosterConversion';
 import { getEdition } from '../editions/registry';
 import ActionButton from './ActionButton';
-import SurfaceCard from './SurfaceCard';
 import { FORM_FIELD_CLASS, FORM_LABEL_CLASS } from './formStyles';
 
 const INPUT_CLASS = `min-w-0 flex-1 text-ellipsis ${FORM_FIELD_CLASS}`;
+const TITLE_CLASS =
+  'text-xl font-bold mb-4 text-center text-of-ink dark:text-of-ink-dark outline-none';
+const ERROR_CLASS =
+  'mt-4 max-h-[40dvh] shrink-0 overflow-y-auto break-words text-sm text-of-danger-ink dark:text-of-danger-ink-dark';
 
 interface EditArmyModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (formData: Partial<Army>) => void;
+  onSubmit: (formData: Partial<Army>, outcome: ArmyEditOutcome) => void;
   army: Army;
 }
 
@@ -23,6 +29,7 @@ interface EditArmyModalProps {
 // key it on army.id, so a cross-tab reload (new army object, same record) keeps the
 // typed text, while opening on another army or reopening starts from stored values.
 export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditArmyModalProps) {
+  const idPrefix = useId();
   const [formData, setFormData] = useState({
     armyName: army.armyName,
     faction: army.faction,
@@ -36,46 +43,55 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
 
   const [error, setError] = useState<string | null>(null);
 
+  // A change of faction or chapter waits for the new roster (`factionChange.ts`). Any further
+  // edit, and closing the pop-up, drops the waiting check.
+  const [checking, setChecking] = useState(false);
+  const [gate] = useState(() => createFactionChangeGate(setChecking));
+  useEffect(() => () => gate.cancel(), [gate]);
+  const armyRef = useRef(army);
+  useLayoutEffect(() => {
+    armyRef.current = army;
+  }, [army]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const points = parsePointsText(pointsText);
     const problem = getArmyFormError({ ...formData, points });
     setError(problem);
-    if (problem === null) {
-      const trimmed = formData.note.trim();
-      onSubmit({ ...formData, points, note: trimmed || undefined });
-    }
+    if (problem !== null) return;
+    const note = formData.note.trim() || undefined;
+    const data = { ...formData, points, note };
+    void submitArmyEdit(gate, () => armyRef.current, data, onSubmit, setError);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    gate.cancel();
     setError(null);
 
     if (name === 'points') {
       setPointsText(value);
     } else {
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+      setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <SurfaceCard className="w-full max-w-md mx-auto">
-        <h3 className="text-xl font-bold mb-4 text-center text-of-ink dark:text-of-ink-dark">
-          Edit Army
-        </h3>
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <FormDialog headingId={`${idPrefix}-title`} onCancel={onClose}>
+      <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-col">
+        {/* Scrolls on a short screen; the error and the buttons stay. p-1: focus rings. */}
+        <div className="-m-1 min-h-0 scroll-p-1 space-y-4 overflow-y-auto p-1">
+          <h3 id={`${idPrefix}-title`} tabIndex={-1} className={TITLE_CLASS}>
+            Edit Army
+          </h3>
           <div className="flex items-center mb-2">
-            <label className={FORM_LABEL_CLASS} htmlFor="armyName">
+            <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-armyName`}>
               Army Name
             </label>
             <input
-              id="armyName"
+              id={`${idPrefix}-armyName`}
               name="armyName"
               type="text"
               value={formData.armyName}
@@ -99,16 +115,17 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
               detachment: formData.detachment,
             }}
             onChange={(next) => {
+              gate.cancel();
               setError(null);
               setFormData((prev) => ({ ...prev, ...next, subFaction: next.subFaction }));
             }}
           />
           <div className="flex items-center mb-2">
-            <label className={FORM_LABEL_CLASS} htmlFor="points">
+            <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-points`}>
               Points Limit
             </label>
             <input
-              id="points"
+              id={`${idPrefix}-points`}
               name="points"
               type="text"
               inputMode="numeric"
@@ -119,21 +136,22 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
             />
           </div>
           <ArmyNoteField value={formData.note} onChange={handleInputChange} />
-          {error && (
-            <div role="alert" className="text-sm text-of-danger-ink dark:text-of-danger-ink-dark">
-              {error}
-            </div>
-          )}
-          <div className="flex justify-end gap-2 mt-4">
-            <ActionButton type="button" variant="secondary" onClick={onClose}>
-              Cancel
-            </ActionButton>
-            <ActionButton type="submit" variant="primary">
-              Save Changes
-            </ActionButton>
+        </div>
+        {error && (
+          <div role="alert" className={ERROR_CLASS}>
+            {error}
           </div>
-        </form>
-      </SurfaceCard>
-    </div>
+        )}
+        <div className="mt-4 flex shrink-0 justify-end gap-2">
+          <ActionButton type="button" variant="secondary" onClick={onClose}>
+            Cancel
+          </ActionButton>
+          {/* Not `disabled`, which drops the focus; the gate ignores a second press. */}
+          <ActionButton type="submit" variant="primary" aria-disabled={checking}>
+            Save Changes
+          </ActionButton>
+        </div>
+      </form>
+    </FormDialog>
   );
 }

@@ -2,6 +2,7 @@ import type { Unit } from '@/types/army';
 import { findModelType, getModelTypeTotals } from './modelTypes';
 import type { TypeItemView, TypeView } from './typeWargear';
 import { getUnitMinModels, getUnitModelCeiling, normalizeModelGroupComposition } from './unitUtils';
+import type { WargearGroupView, WargearOptionView } from './wargearSelection';
 
 /**
  * Short reasons for the unit screen's disabled buttons (task 8.04, design section 6), worded from
@@ -23,9 +24,9 @@ const sumOf = (counts: Record<string, number>): number =>
 /**
  * The reasons for every type's disabled header buttons, by type id. "+": the unit is at its most
  * models (the largest priced tier), or the type is at its most; otherwise the engine refused it
- * (a limit or a choice stands in the way). "-": the unit or the type is at its fewest; otherwise
- * weapon swaps still hold models (the click only removes a plain model); otherwise the engine
- * refused it. An enabled button has no entry.
+ * (a limit or a choice stands in the way, a shared limit by name). "-": the unit or the type is at
+ * its fewest; otherwise there is no smaller legal squad (a shared limit by name). An enabled
+ * button has no entry.
  */
 export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, HeaderReasons> => {
   const result: Record<string, HeaderReasons> = {};
@@ -38,20 +39,23 @@ export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, 
     const totals = type === undefined ? undefined : getModelTypeTotals(unit, type);
     if (!view.canIncrease) {
       if (ceiling !== undefined && total >= ceiling) {
-        reasons.increase = 'At the most models for this unit';
+        reasons.increase =
+          totals !== undefined && view.models < totals.min
+            ? 'Remove another model first'
+            : 'At the most models for this unit';
       } else if (totals !== undefined && view.models >= totals.max) {
         reasons.increase = 'At the most models of this type';
       } else {
-        reasons.increase = "Can't add more with the current choices";
+        reasons.increase = view.increaseBlockedBy ?? "Can't add more with the current choices";
       }
     }
     if (!view.canDecrease) {
-      if (total <= floor || (totals !== undefined && view.models <= totals.min)) {
+      if (totals !== undefined && view.models > totals.max && total <= floor) {
+        reasons.decrease = 'Add another model or remove a weapon first';
+      } else if (total <= floor || (totals !== undefined && view.models <= totals.min)) {
         reasons.decrease = 'At the fewest models';
-      } else if (
-        view.items.some((i) => i.itemClass !== 'fixed' && i.itemClass !== 'default' && i.count > 0)
-      ) {
-        reasons.decrease = 'Take off a weapon swap first';
+      } else if (view.decreaseBlockedBy !== undefined) {
+        reasons.decrease = view.decreaseBlockedBy;
       } else {
         reasons.decrease = "Can't remove more with the current choices";
       }
@@ -62,14 +66,56 @@ export const getHeaderReasons = (unit: Unit, views: TypeView[]): Record<string, 
 };
 
 /**
- * The reason an `option` or `label` item's button is disabled, or `undefined` when it is enabled,
- * or when none is needed (a "-" at 0). `fixed` and `default` items return `undefined` here.
+ * The reason an `option` or `label` item's button, or a traded default's (`TypeItemView.traded`), is
+ * disabled, or `undefined` when it is enabled, or when none is needed (a "-" at 0). `fixed` items
+ * and other `default` items return `undefined` here.
  */
 export const getItemReason = (item: TypeItemView, button: 'add' | 'remove'): string | undefined => {
-  if (item.itemClass !== 'option' && item.itemClass !== 'label') return undefined;
-  if (button === 'add') return item.canAdd ? undefined : 'At its limit';
+  const { traded, heldBy, removeBlockedBy } = item;
+  if (item.itemClass !== 'option' && item.itemClass !== 'label' && traded === undefined) {
+    return undefined;
+  }
+  if (button === 'add') {
+    if (item.canAdd) return undefined;
+    if (heldBy === undefined) return 'At its limit';
+    return heldBy.takeOff === undefined
+      ? 'Every model it could go on holds another item'
+      : `Press "-" on ${heldBy.takeOff} first`;
+  }
   if (item.canRemove || item.count === 0) return undefined;
+  if (traded?.insteadAdd !== undefined) return `Add 1 ${traded.insteadAdd} instead`;
+  if (removeBlockedBy?.takeOff !== undefined) {
+    return `Press "-" on ${removeBlockedBy.takeOff} first`;
+  }
+  if (removeBlockedBy?.addFirst) return 'Add another weapon first';
   return "Can't remove with the current choices";
+};
+
+/**
+ * The reason a choice-group option's control is disabled, or `undefined` when enabled or when no
+ * reason is needed (a "-" at 0). Used by `WargearGroupOptionRow` for radio/checkbox and counter
+ * rows.
+ */
+export const getGroupOptionReason = (
+  group: WargearGroupView,
+  option: WargearOptionView,
+  button: 'select' | 'add' | 'remove'
+): string | undefined => {
+  if (group.unavailable) return 'Not available with the current choices';
+  if (button === 'select') {
+    if (option.count > 0 || option.canAdd) return undefined;
+    return option.selectFirst !== undefined ? `Select ${option.selectFirst} first` : 'At its limit';
+  }
+  if (button === 'add') {
+    return option.canAdd ? undefined : 'At its limit';
+  }
+  if (option.canRemove || option.count === 0) return undefined;
+  if (option.removeInsteadAdd !== undefined) {
+    return `Add 1 ${option.removeInsteadAdd} instead`;
+  }
+  return group.total <= group.required
+    ? 'At the minimum required'
+    : "Can't remove with the current choices";
 };
 
 /**

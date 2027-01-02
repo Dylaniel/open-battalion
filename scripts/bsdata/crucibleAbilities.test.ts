@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { abilityContextFor, collectAbilities, surveyAbilities } from './abilities';
+import { abilityContextFor, recordAbilities, surveyAbilities } from './abilities';
 import { newDiagnostics } from './common';
 import { unusedCrucibleRows } from './crucible';
 import { partsOf, unitSaveOf } from './crucibleEffects';
@@ -65,12 +65,12 @@ describe('an ability named with its value', () => {
   });
   const sheet = sheetOf(swap, wrap('infoLinks', link('l-own', 'Boom', 'D3')));
 
-  it('holds it on a [Crucible] character and not on an ordinary unit', () => {
+  it('holds the valued name on both a [Crucible] character and an ordinary unit', () => {
     const { built, context, names } = finish(sheet);
     expect(names()).toEqual(['Boom D3', 'Crucible']);
-    const ordinary = collectAbilities(built.index, built.sheet, context, newDiagnostics(), 'u');
-    expect(ordinary.map((ability) => ability.name)).toContain('Boom');
-    expect(ordinary.map((ability) => ability.name)).not.toContain('Boom D3');
+    const ordinary = recordAbilities(built.index, built.sheet, context, newDiagnostics(), 'u').abilities;
+    expect(ordinary.map((ability) => ability.name)).toContain('Boom D3');
+    expect(ordinary.map((ability) => ability.name)).not.toContain('Boom');
   });
 
   it('names what the sheet holds when a pick takes it away', () => {
@@ -123,6 +123,20 @@ describe('a save given to the whole unit', () => {
     const { unit, effect } = finish(sheetOf(shield, own));
     expect(unit.stats.invulnerableSave).toBe('6+');
     expect(effect('specialisms-shield')?.set).toEqual({ invulnerableSave: '4+' });
+  });
+});
+
+describe('a save with a condition', () => {
+  const sometimes = text('Invulnerable Save (4+)', 'This model has a 4+ invulnerable save against ranged attacks.');
+
+  it('stops the run where it is the character\'s own', () => {
+    const sheet = sheetOf(entry('s-none', 'Plain'), profiles(sometimes));
+    expect(() => finish(sheet)).toThrow('an invulnerable save with a condition');
+  });
+
+  it('stops the run where a pick gives it', () => {
+    const ward = entry('s-ward', 'Ward', { extra: profiles(sometimes) });
+    expect(() => finish(sheetOf(ward, ''))).toThrow('an invulnerable save with a condition');
   });
 });
 

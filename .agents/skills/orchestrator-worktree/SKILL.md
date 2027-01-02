@@ -1,6 +1,6 @@
 ---
 name: orchestrator-worktree
-description: Orchestrator only. Use when starting an OpenForge task branch or running agents in parallel - creating, reusing, detaching and removing git worktrees, linking node_modules and raw-data, and moving a branch into the main checkout for browser QA.
+description: Orchestrator only. Use when starting an OpenBattalion task branch or running agents in parallel - creating, reusing, detaching and removing git worktrees, linking node_modules and raw-data, and moving a branch into the main checkout for browser QA.
 ---
 
 # orchestrator-worktree (stub)

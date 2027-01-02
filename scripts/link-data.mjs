@@ -48,8 +48,8 @@ export function resolveDataSource(repoRoot, explicitSource) {
   if (explicitSource) {
     candidates.push(explicitSource);
   } else {
-    if (process.env.OPENFORGE_DATA_DIR) {
-      candidates.push(process.env.OPENFORGE_DATA_DIR);
+    if (process.env.OPENBATTALION_DATA_DIR) {
+      candidates.push(process.env.OPENBATTALION_DATA_DIR);
     }
     candidates.push(path.resolve(repoRoot, '..', 'warhammerEditionData', '10th'));
     candidates.push(

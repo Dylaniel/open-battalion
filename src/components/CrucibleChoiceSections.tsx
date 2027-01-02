@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import type { Unit } from '../types/army';
+import { crucibleOptionAbilityLine } from '../utils/abilityDisplay';
 import { getCrucibleSections } from '../utils/crucibleView';
 import type { CrucibleOptionDetail } from '../utils/crucibleView';
 import type { TypeView } from '../utils/typeWargear';
@@ -20,11 +21,20 @@ interface CrucibleChoiceSectionsProps {
   onGroupChange: (typeId: string, optionId: string, action: WargearAction) => void;
 }
 
-function OptionDetail({ detail }: { detail: CrucibleOptionDetail | undefined }) {
+function OptionDetail({
+  label,
+  detail,
+}: {
+  label: string;
+  detail: CrucibleOptionDetail | undefined;
+}) {
   if (detail === undefined) return null;
+  const visibleAbilities = detail.abilities
+    .map((ability) => crucibleOptionAbilityLine(ability, label))
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
   const hasContent =
     detail.changeLines.length > 0 ||
-    detail.abilities.length > 0 ||
+    visibleAbilities.length > 0 ||
     detail.weaponProfiles.length > 0 ||
     detail.blockedReason !== null;
   if (!hasContent) return null;
@@ -40,12 +50,15 @@ function OptionDetail({ detail }: { detail: CrucibleOptionDetail | undefined }) 
           {line}
         </p>
       ))}
-      {detail.abilities.map((ability, i) => (
-        <p
-          key={`${ability.name}-${i}`}
-          className="break-words text-of-muted dark:text-of-muted-dark"
-        >
-          <span className="font-semibold">{ability.name}:</span> {ability.description}
+      {visibleAbilities.map(({ name, description }, i) => (
+        <p key={`${name}-${i}`} className="break-words text-of-muted dark:text-of-muted-dark">
+          {description === undefined ? (
+            <span className="font-semibold">{name}</span>
+          ) : (
+            <>
+              <span className="font-semibold">{name}:</span> {description}
+            </>
+          )}
         </p>
       ))}
       {detail.blockedReason !== null && (
@@ -115,7 +128,7 @@ export default function CrucibleChoiceSections({
                   hideHeader={true}
                   onChange={(optionId, action) => onGroupChange(section.typeId, optionId, action)}
                   renderOptionDetail={(opt) => (
-                    <OptionDetail detail={section.optionDetails[opt.id]} />
+                    <OptionDetail label={opt.name} detail={section.optionDetails[opt.id]} />
                   )}
                 />
               )

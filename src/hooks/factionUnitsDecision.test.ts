@@ -96,6 +96,7 @@ describe('loadUnits', () => {
     expect(await loadUnits({ edition: '11th', roster: 'Orks' }, loadRoster)).toEqual({
       key: rosterKey('11th', 'Orks'),
       units: [FAKE_GENERIC_11TH],
+      failed: true,
     });
   });
 });
@@ -103,14 +104,30 @@ describe('loadUnits', () => {
 describe('viewPickerUnits', () => {
   const units = [FAKE_GENERIC_11TH];
   const loaded: LoadedUnits = { key: rosterKey('10th', 'Orks'), units };
-  const waiting = { units: [], loading: true, error: null };
+  const waiting = { units: [], rosterUnits: [], loading: true };
 
   it('shows the units loaded for the wanted edition and roster', () => {
     expect(viewPickerUnits({ edition: '10th', roster: 'Orks' }, loaded, units, false)).toEqual({
       units,
+      rosterUnits: units,
       loading: false,
-      error: null,
     });
+  });
+
+  it('gives the whole roster beside the picker’s shorter list', () => {
+    const view = viewPickerUnits({ edition: '10th', roster: 'Orks' }, loaded, [], false);
+    expect(view.units).toEqual([]);
+    expect(view.rosterUnits).toEqual(units);
+  });
+
+  it('passes a failed load on, only for the roster it was for', () => {
+    const failed: LoadedUnits = { ...loaded, failed: true };
+    expect(viewPickerUnits({ edition: '10th', roster: 'Orks' }, failed, units, false).failed).toBe(
+      true
+    );
+    expect(viewPickerUnits({ edition: '10th', roster: 'Necrons' }, failed, units, false)).toEqual(
+      waiting
+    );
   });
 
   it('stays loading while a load is running', () => {

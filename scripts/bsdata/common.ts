@@ -46,6 +46,7 @@ export const listOf = (node: XmlNode, wrapper: string, item: string): XmlNode[] 
 
 export const RANGED_PROFILE = 'Ranged Weapons';
 export const MELEE_PROFILE = 'Melee Weapons';
+export const CTAN_POWERS_PROFILE = "C'tan Powers";
 
 /**
  * Meta selection groups that exist for BattleScribe roster bookkeeping (Crusade
@@ -115,8 +116,9 @@ export const resolve = (index: SourceIndex, targetId: string | undefined): XmlNo
 
 /**
  * Yields every selectionEntry / selectionEntryGroup reachable beneath `root`,
- * following `entryLink`s through the global index. Stops at META_SUBTREES and at
- * `maxDepth` so Crusade bookkeeping and weapon-modification hooks stay out.
+ * following `entryLink`s through the global index, and the entries and groups written on a
+ * link itself. Stops at META_SUBTREES and at `maxDepth` so Crusade bookkeeping and
+ * weapon-modification hooks stay out.
  */
 export const walkSubtree = (
   index: SourceIndex,
@@ -137,7 +139,11 @@ export const walkSubtree = (
       seen.add(id);
     }
     visit(node, depth);
+    expand(node, depth);
+  };
 
+  /** Steps into what a node holds; a link's own content sits as deep as its target's. */
+  const expand = (node: XmlNode, depth: number): void => {
     const children = listOf(node, 'selectionEntries', 'selectionEntry')
       .concat(listOf(node, 'selectionEntryGroups', 'selectionEntryGroup'))
       .concat(listOf(node, 'sharedSelectionEntries', 'selectionEntry'));
@@ -153,6 +159,7 @@ export const walkSubtree = (
         continue;
       }
       step(target, depth + 1);
+      if (depth + 1 <= maxDepth) expand(links[i], depth + 1);
     }
   };
 
@@ -173,6 +180,13 @@ export interface RunDiagnostics {
   nonNumericAp: number;
   perModelCostedUnits: string[];
   datasheetsWithoutStats: string[];
+  /** Wrapper groups whose shared max the unit's size can pass and no limit carries. */
+  uncarriedSharedMax: string[];
+  /** Shared limits emitted, and maxima left out, per form (`sharedLimits.ts`), with their units. */
+  sharedCarried: Map<string, Set<string>>;
+  sharedSkipped: Map<string, Set<string>>;
+  /** What the bounds of the point tier search left out, as "faction / unit: what: why". */
+  leftOutAtSearchBounds: string[];
   datasheetsWithoutWeapons: string[];
   datasheetsWithoutPoints: string[];
   /** Choice groups that received a perModels scaling ("1 per N models"). */
@@ -193,10 +207,35 @@ export interface RunDiagnostics {
   startingLoadouts: Map<StartingLoadout, string[]>;
   /** Ids of the datasheets parsed into a unit, to catch a model type override that matches none. */
   datasheetIds: Set<string>;
+  /** Datasheets and ids of `gearFixes.ts` the run has applied. */
+  gearFixes: Set<string>;
+  /** Datasheets whose row of `makeups.ts` the run has applied. */
+  makeups: Set<string>;
   /** Ids of the listed model entries a datasheet held and was built without (`excludedModels.ts`). */
   excludedModels: Set<string>;
+  /** Invulnerable saves that could not be read or placed (`invulnerableSaves.ts`). */
+  invulnerableProblems: Set<string>;
+  /** What items change (`itemEffects.ts`): what can't be read, and the table rows met. */
+  itemEffects: { problems: Set<string>; met: Set<string> };
+  /** Listed Transport datasheets met and texts that could not be read (`unitNumbers.ts`). */
+  unitNumbers: { met: Set<string>; problems: Set<string> };
+  /** Extra statline profiles read, and rows a datasheet could not give (`extraProfiles.ts`). */
+  extraProfiles: Set<string>;
+  extraProfileProblems: Set<string>;
   /** Ids of the listed `upgrade` datasheets a catalogue reached (`datasheets.ts`). */
   upgradeDatasheets: Set<string>;
+  /** The borrowed rows that added their datasheet, as `catalogue: id` (`datasheets.ts`). */
+  borrowedDatasheets: Set<string>;
+  /** The ally libraries' receivers and excluded ids the run met (`datasheets.ts`). */
+  allyRows: Set<string>;
+  /** Ids of the listed direct entries a model offered (`modelGroupLinks.ts`). */
+  directOptions: Set<string>;
+  /** Ids of the listed unit-level weapon entries offered (`modelGroupLinks.ts`). */
+  unitWeaponOptions: Set<string>;
+  /** Group ids whose missing options were added (`modelGroupLinks.ts`). */
+  addedGroupOptions: Set<string>;
+  /** Entry ids whose display name was overridden (`modelGroupLinks.ts`). */
+  optionNameOverrides: Set<string>;
   /** Choices (options) that BSData's `defaultAmount` marks as selected by default, by amount. */
   defaultAmountOptions: { total: number; above1: string[]; list: string[] };
   /** Groups where defaultAmount and the group's defaultSelectionEntryId name different options. */
@@ -209,7 +248,7 @@ export interface RunDiagnostics {
   unitMaxOptions: number;
   /** Abilities left out of a unit, per cause (`abilities.ts`), as "faction / unit | ability". */
   abilitiesLeftOut: Map<string, Set<string>>;
-  /** Conditions `collectAbilities` could not decide, in words, with the number of units each was met on. */
+  /** Conditions `recordAbilities` could not decide, in words, with the number of units each was met on. */
   abilityUnknownConditions: Map<string, number>;
   /** Ids of the listed hidden profiles a datasheet held, to catch a listed id that matches none. */
   listedHiddenProfiles: Set<string>;
@@ -217,6 +256,14 @@ export interface RunDiagnostics {
   judgedRulesMet: Set<string>;
   /** Ids of the listed explaining rule links a datasheet held, likewise. */
   explainingLinksMet: Set<string>;
+  /** Rule-value override link ids applied (`addedRules.ts`). */
+  ruleValueOverridesMet: Set<string>;
+  /** Added-rule rows applied (`addedRules.ts`). */
+  addedRulesMet: Set<string>;
+  /** Problems found while applying `ADDED_RULES` (missing target, or BSData now provides it). */
+  addedRuleProblems: Set<string>;
+  /** Removed-rule rows applied (`addedRules.ts`). */
+  removedRulesMet: Set<string>;
   /** Every profile type met on a datasheet, with the units ("faction / unit") that hold it. */
   profileTypes: Map<string, Set<string>>;
   /** Wargear entries whose only ability text would be a rule link, as "entry | rule". */
@@ -246,6 +293,10 @@ export const newDiagnostics = (): RunDiagnostics => ({
   nonNumericAp: 0,
   perModelCostedUnits: [],
   datasheetsWithoutStats: [],
+  uncarriedSharedMax: [],
+  sharedCarried: new Map<string, Set<string>>(),
+  sharedSkipped: new Map<string, Set<string>>(),
+  leftOutAtSearchBounds: [],
   datasheetsWithoutWeapons: [],
   datasheetsWithoutPoints: [],
   abilitiesLeftOut: new Map<string, Set<string>>(),
@@ -253,6 +304,10 @@ export const newDiagnostics = (): RunDiagnostics => ({
   listedHiddenProfiles: new Set<string>(),
   judgedRulesMet: new Set<string>(),
   explainingLinksMet: new Set<string>(),
+  ruleValueOverridesMet: new Set<string>(),
+  addedRulesMet: new Set<string>(),
+  addedRuleProblems: new Set<string>(),
+  removedRulesMet: new Set<string>(),
   profileTypes: new Map<string, Set<string>>(),
   wargearRuleLinks: new Set<string>(),
   perModelsGroups: 0,
@@ -264,8 +319,21 @@ export const newDiagnostics = (): RunDiagnostics => ({
   carriedItemDefaults: [],
   startingLoadouts: new Map<StartingLoadout, string[]>(),
   datasheetIds: new Set<string>(),
+  gearFixes: new Set<string>(),
+  makeups: new Set<string>(),
   excludedModels: new Set<string>(),
+  invulnerableProblems: new Set<string>(),
+  itemEffects: { problems: new Set<string>(), met: new Set<string>() },
+  unitNumbers: { met: new Set<string>(), problems: new Set<string>() },
+  extraProfiles: new Set<string>(),
+  extraProfileProblems: new Set<string>(),
   upgradeDatasheets: new Set<string>(),
+  borrowedDatasheets: new Set<string>(),
+  allyRows: new Set<string>(),
+  directOptions: new Set<string>(),
+  unitWeaponOptions: new Set<string>(),
+  addedGroupOptions: new Set<string>(),
+  optionNameOverrides: new Set<string>(),
   defaultAmountOptions: { total: 0, above1: [], list: [] },
   defaultConflicts: [],
   defaultsOverMax: [],

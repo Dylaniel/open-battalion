@@ -1,27 +1,32 @@
 /**
  * What is over a limit or still to choose, as short sentences that name the model type (task
- * 8.03): the counterpart of `getUnitWarnings` / `getWargearWarnings` for the screen by type,
- * where the user no longer sees the loadout groups ("Sternguard Veteran w/ Special Weapon").
- * Same rules, same findings (`typeFindings.ts`); only the wording differs. Never blocks. A
- * member of a type with several members is named by its loadout in brackets ("Sternguard
- * Veteran (Special Weapon): 2 models, over its limit of 1").
+ * 8.03): the findings of `typeFindings.ts` in words, for the screen by type, where the user does
+ * not see the loadout groups ("Sternguard Veteran w/ Special Weapon"). Never blocks. A member
+ * of a type with several members is named by its loadout in brackets ("Sternguard Veteran
+ * (Special Weapon): 2 models, over its limit of 1"). One finding says nothing here
+ * (`isDerivedShortfall`).
  */
 
 import type { ModelGroup, Unit, WargearChoiceGroup } from '@/types/army';
 import { getModelTypes } from './modelTypes';
 import type { ModelType } from './modelTypes';
 import { loadoutTail } from './typeItems';
-import { collectFindings, optionLabel } from './typeFindings';
+import { formatSharedBreach } from './sharedLimits';
+import { collectFindings, isDerivedShortfall, optionLabel } from './typeFindings';
+import { formatUnitGearWarning } from './unitGear';
 import type { WargearCounts } from './wargearSelection';
 
-/** "Weapon" -> "a weapon"; a plural name ("Arm Weapons") -> "arm weapons". */
+/** "Weapon" -> "a weapon"; "Allegiance" -> "an allegiance"; plural ("Arm Weapons") -> "arm weapons". */
 const chooseLabel = (groupName: string): string => {
   const lower = groupName.trim().toLowerCase();
+  if (/^[aeiou]/.test(lower) && !lower.endsWith('s')) return `an ${lower}`;
   return lower.endsWith('s') ? lower : `a ${lower}`;
 };
 
 const plural = (name: string, n: number): string =>
   n === 1 || /s$/i.test(name) ? name : `${name}s`;
+
+const modelWord = (n: number): string => (n === 1 ? 'model' : 'models');
 
 /** Plain missing-pick wording for [Crucible] characters (`20.00-crucible-characters.md`). */
 const crucibleChooseWarning = (group: WargearChoiceGroup): string => {
@@ -62,12 +67,28 @@ export const getTypeWarnings = (
   const seenCrucibleChoose = new Set<string>();
   collectFindings(unit, composition, picks).forEach((f) => {
     switch (f.kind) {
+      case 'totalOver':
+        lines.push(`Unit: ${f.count} ${modelWord(f.count)}, over its limit of ${f.limit}`);
+        break;
       case 'modelsOver':
-        lines.push(`${where(f.groupId)}: ${f.count} models, over its limit of ${f.limit}`);
+        lines.push(
+          `${where(f.groupId)}: ${f.count} ${modelWord(f.count)}, over its limit of ${f.limit}`
+        );
         break;
       case 'modelsUnder':
-        lines.push(`${where(f.groupId)}: ${f.count} models, below its minimum of ${f.limit}`);
+        if (isDerivedShortfall(unit, composition, f, typeOf(f.groupId)?.type)) break;
+        lines.push(
+          `${where(f.groupId)}: ${f.count} ${modelWord(f.count)}, below its minimum of ${f.limit}`
+        );
         break;
+      case 'typeUnder': {
+        // Said of the unit, as `totalOver` is: no loadout group of the type is short of a model.
+        const name = types.find((type) => type.id === f.typeId)?.name ?? f.typeId;
+        lines.push(
+          `Unit: ${f.count} ${name} ${modelWord(f.count)}, below its minimum of ${f.limit}`
+        );
+        break;
+      }
       case 'choose': {
         const found = typeOf(f.groupId);
         const group = found?.member.wargearGroups?.find((g) => g.id === f.choiceGroupId);
@@ -121,6 +142,15 @@ export const getTypeWarnings = (
         );
         break;
       }
+      case 'sharedOver':
+      case 'sharedUnder':
+        lines.push(formatSharedBreach(f));
+        break;
+      case 'unitGearChoose':
+      case 'unitGearGroupOver':
+      case 'unitGearOptionOver':
+        lines.push(formatUnitGearWarning(unit, f));
+        break;
     }
   });
   return lines.map((line) =>

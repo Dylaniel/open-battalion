@@ -9,10 +9,10 @@
 
 import type { ModelGroup, Unit, WargearOption } from '@/types/army';
 import { itemKeyOf } from './itemPrice';
-import { getBaseMember, getModelTypes } from './modelTypes';
+import { getBaseMember, getModelTypes, isSingleModelType } from './modelTypes';
 import type { ModelType } from './modelTypes';
 import { ownEntry } from './wargearLimits';
-import { countAt, modelsOf } from './wargearSelection';
+import { countAt, equippedCopies, isFilledByDefaults, modelsOf } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 
 export { itemKeyOf };
@@ -20,7 +20,9 @@ export { itemKeyOf };
 /**
  * - `fixed`: every member carries it and no option touches it; nothing can change it.
  * - `default`: derived (the base's own item, a choice group's default): it follows the other picks.
- * - `option`: something can change it (an option to pick, or a member that carries it).
+ * - `option`: something can change it (an option to pick, or a member that carries it). A default
+ *   that can only be traded for another default of its group (`tradeGroups`) stays `default`,
+ *   although it has a provider.
  * - `label`: a pseudo-item named by a member's loadout tail, for a member no real item identifies.
  */
 export type TypeItemClass = 'fixed' | 'default' | 'option' | 'label';
@@ -37,7 +39,7 @@ export interface ItemModel {
   /** The first display name seen for the item. */
   name: string;
   itemClass: TypeItemClass;
-  /** Members that carry it as unreplaced equipment. */
+  /** Members that carry it as unreplaced equipment: one entry per copy a model of theirs carries. */
   equippedBy: ModelGroup[];
   /** Every option of every member that names it, default or not. */
   options: { member: ModelGroup; option: WargearOption }[];
@@ -57,12 +59,56 @@ const unreplacedEquipped = (group: ModelGroup): string[] => {
   return group.equippedWargear.filter((id) => !replaced.has(id));
 };
 
+const isDefaultOptionById = (
+  group: ModelGroup,
+  optionId: string,
+  seen: Set<string> = new Set()
+): boolean => {
+  if (seen.has(optionId)) return false;
+  const option = group.availableOptions.find((o) => o.id === optionId);
+  if (option === undefined) return false;
+  const cg = (group.wargearGroups ?? []).find((g) => g.id === option.groupId);
+  if (cg === undefined || !cg.defaultOptionIds.includes(option.id)) return false;
+  if (cg.parentOptionId === undefined) return true;
+  seen.add(optionId);
+  return isDefaultOptionById(group, cg.parentOptionId, seen);
+};
+
 const isDefaultOption = (group: ModelGroup, option: WargearOption): boolean =>
-  (group.wargearGroups ?? []).some(
-    (g) => g.id === option.groupId && g.defaultOptionIds.includes(option.id)
-  );
+  isDefaultOptionById(group, option.id);
 
 const optionDisplayName = (option: WargearOption): string => option.name ?? option.description;
+
+/**
+ * The type's groups whose defaults can be traded for each other with the item buttons (task 21.24:
+ * Crisis Battlesuits' two weapons, taken as two of one): two or more different defaults fill them.
+ * A one-model type has its choice groups on the screen instead, so it has none.
+ */
+const tradeGroups = (unit: Unit, type: ModelType): Set<string> => {
+  const found = new Set<string>();
+  if (isSingleModelType(unit, type)) return found;
+  type.members.forEach((member) => {
+    (member.wargearGroups ?? []).forEach((group) => {
+      const options = member.availableOptions.filter((o) => o.groupId === group.id);
+      const names = new Set(
+        options
+          .filter((o) => group.defaultOptionIds.includes(o.id))
+          .map((o) => itemKeyOf(optionDisplayName(o)))
+      );
+      if (names.size >= 2 && isFilledByDefaults(group, options)) {
+        found.add(`${member.id}|${group.id}`);
+      }
+    });
+  });
+  return found;
+};
+
+/**
+ * Whether the item is a default that can only be traded for another default of its group
+ * (`tradeGroups`): it stays `default` and yet has buttons.
+ */
+export const isTradedDefault = (item: ItemModel): boolean =>
+  item.itemClass === 'default' && item.providers.length > 0;
 
 /** The loadout tail of a member's name: " w/ X", " with X", a trailing "(X)", or a loadout name. */
 export const loadoutTail = (group: ModelGroup, type: ModelType): string => {
@@ -104,9 +150,10 @@ export const buildItems = (unit: Unit, type: ModelType): ItemModel[] => {
     return found;
   };
   type.members.forEach((member) => {
-    unreplacedEquipped(member).forEach((id) =>
-      entry(equippedName(member, id)).equippedBy.push(member)
-    );
+    unreplacedEquipped(member).forEach((id) => {
+      const item = entry(equippedName(member, id));
+      for (let n = equippedCopies(member, id); n > 0; n -= 1) item.equippedBy.push(member);
+    });
     member.availableOptions.forEach((option) =>
       entry(optionDisplayName(option)).options.push({ member, option })
     );
@@ -140,17 +187,29 @@ export const buildItems = (unit: Unit, type: ModelType): ItemModel[] => {
       (o) => isDefaultOption(base, o) && itemKeyOf(optionDisplayName(o)) === key
     );
 
+  const trades = tradeGroups(unit, type);
   order.forEach((item) => {
     const providers: ItemProvider[] = [];
-    item.options.forEach(({ member, option }) => {
-      if (!isDefaultOption(member, option)) providers.push({ kind: 'option', member, option });
-    });
-    item.equippedBy.forEach((member) => {
+    /** A model moved into `member` brings the item: once per member, and never the base's own. */
+    const addMove = (member: ModelGroup): void => {
       const listed = providers.some((p) => p.kind === 'move' && p.member === member);
       if (member !== base && !carriedByBase(item.key) && !listed) {
         providers.push({ kind: 'move', member });
       }
+    };
+    let tradedDefaults = 0;
+    item.options.forEach(({ member, option }) => {
+      if (!isDefaultOption(member, option)) {
+        providers.push({ kind: 'option', member, option });
+      } else if (trades.has(`${member.id}|${option.groupId}`)) {
+        providers.push({ kind: 'option', member, option });
+        tradedDefaults += 1;
+      } else if (member.minQuantity === 0) {
+        // The default of a model the unit may do without: "+" moves one in, "-" moves it back.
+        addMove(member);
+      }
     });
+    item.equippedBy.forEach(addMove);
     if (item.labelOf !== undefined) providers.push({ kind: 'move', member: item.labelOf });
     const rank = (p: ItemProvider): number => keysOf.get(p.member)?.size ?? 0;
     const index = (p: ItemProvider): number => type.members.indexOf(p.member);
@@ -161,7 +220,7 @@ export const buildItems = (unit: Unit, type: ModelType): ItemModel[] => {
 
     if (item.labelOf !== undefined && item.equippedBy.length === 0 && item.options.length === 0) {
       item.itemClass = 'label';
-    } else if (providers.length > 0) {
+    } else if (providers.length > tradedDefaults) {
       item.itemClass = 'option';
     } else if (
       item.options.length === 0 &&

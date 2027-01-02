@@ -28,20 +28,15 @@ const jsonFiles = (dir: string): string[] =>
 const dataDir = path.resolve(process.cwd(), 'src', 'data');
 
 describe('the unit schema over the catalogue files', () => {
-  it('accepts the public fallback data and units.json', () => {
-    const files = [
-      ...jsonFiles(path.join(dataDir, 'fallback', 'factions-v3')),
-      path.join(dataDir, 'units.json'),
-    ];
-    expect(files.length).toBeGreaterThan(1);
-    for (const file of files) expect(firstError(readJson(file)), file).toBeNull();
+  it('accepts units.json', () => {
+    expect(firstError(readJson(path.join(dataDir, 'units.json')))).toBeNull();
   });
 
   it.skipIf(!HAS_REAL_DATA)(
     'accepts every real unit',
     () => {
       const files = jsonFiles(REAL_DATA_DIR);
-      expect(files.length).toBeGreaterThan(0);
+      expect(files.length).toBe(34);
       for (const file of files) expect(firstError(readJson(file)), file).toBeNull();
     },
     60_000
@@ -71,7 +66,7 @@ const CASES: [string, string, string, string, [string, unknown] | null][] = [
   ['condition', CONDITION, 'op', 'value', ['op', 'atleast']],
   ['pointTier', 'pointTiers.0', 'composition', 'points', null],
   ['weapon', 'weapons.0', 'damage', 'strength', ['type', 'Sniper']],
-  ['ability', 'abilities.0', 'description', 'name', null],
+  ['ability', 'abilities.0', 'name', 'name', null],
   ['stats', `${GROUP}.stats`, 'wounds', 'toughness', null],
   ['weaponStep', `${GROUP}.weaponStep`, 'free', 'points', null],
 ];
@@ -111,11 +106,23 @@ describe('the unit schema beyond the types', () => {
     ['a misspelled field', GROUP, 'typeid', 'x'],
     ['a perCount on a set', MODIFIER, 'perCount', { kind: 'models' }],
     ['a dice value that is not dice', 'weapons.0', 'attacks', 'many'],
+    ['lower-case dice value', 'weapons.0', 'attacks', '2d6+1'],
     ['positive armour penetration', 'weapons.0', 'armourPenetration', 1],
+    ['bad movement string', 'stats', 'movement', '0+'],
   ])('rejects %s', (_label, where, key, value) => {
     const unit = fixtureUnit();
     at(unit, where)[key] = value;
     expect(firstError([unit])).not.toBeNull();
+  });
+
+  it.each([
+    ['N/A range', 'weapons.0', 'range', 'N/A'],
+    ['dice strength', 'weapons.0', 'strength', '2D6+1'],
+    ['N+ movement', 'stats', 'movement', '20+'],
+  ])('accepts %s', (_label, where, key, value) => {
+    const unit = fixtureUnit();
+    at(unit, where)[key] = value;
+    expect(firstError([unit])).toBeNull();
   });
 });
 

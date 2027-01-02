@@ -1,12 +1,14 @@
 /**
- * Task 6.6 — BattleScribe (BSData) → OpenForge data pipeline.
+ * Task 6.6 — BattleScribe (BSData) → OpenBattalion data pipeline.
  *
  * Reads the BSData `wh40k-10e` community catalogues from `raw-data/` (gitignored)
  * and emits 10th-edition-shaped JSON that conforms to the Task 6.4 schema in
  * `src/types/army.ts` (`Unit` / `ModelGroup` / `UnitPointTier`).
  *
- * Output goes to `src/data/factions-v3/`, the live dataset the app runs on. This script
- * never writes to `src/data/factions-v2/` or `src/data/factions/`, which are history.
+ * Output goes to `src/data/factions-v3/` and `src/data/chapterOverlays.json`, the
+ * private-library dataset (the app runs on the prose-free export in `src/data/public/`,
+ * produced by `npm run export:public-data`). This script never writes to `src/data/public/`,
+ * `src/data/factions-v2/` or `src/data/factions/`.
  *
  * Usage:
  *   npm run parse:bsdata              parse + write + validate
@@ -32,7 +34,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { XMLParser } from 'fast-xml-parser';
 
-import type { ModelGroup, Unit, UnitOption, UnitRole } from '../src/types/army';
+import type { ModelGroup, Unit, UnitOption } from '../src/types/army';
 import {
   attr,
   isNode,
@@ -46,16 +48,34 @@ import {
 import type { Catalogue, IndexedNode, RunDiagnostics, SourceIndex, XmlNode } from './bsdata/common';
 import {
   DATASHEET_LIBRARIES,
+  categoryNamesOf,
   datasheetLibraryProblems,
+  datasheetPointsOf,
   discoverDatasheets,
   importsRootEntries,
+  modelCategoryNamesOf,
+  roleFor,
   unusedUpgradeDatasheets,
+  unusedBorrowedDatasheets,
+  unusedAllyRows,
+  markAllyGroup,
+  ALLY_LIBRARIES,
+  markInPlayOnly,
+  unusedInPlayOnly,
 } from './bsdata/datasheets';
 import { unusedExcludedModels, withoutExcludedModels } from './bsdata/excludedModels';
+import { extraProfilesOf, unusedExtraProfiles } from './bsdata/extraProfiles';
+import { applyInvulnerableSaves } from './bsdata/invulnerableSaves';
+import { applyItemEffects, unusedItemRows } from './bsdata/itemEffects';
+import { BOX_ABILITY_PROFILES, applyUnitNumbers, unusedNumberRows } from './bsdata/unitNumbers';
+import {
+  unusedAddedRules,
+  unusedRemovedRules,
+  unusedRuleValueOverrides,
+} from './bsdata/addedRules';
 import {
   LEFT_OUT_CAUSES,
   abilityContextFor,
-  collectAbilities,
   recordAbilities,
   unreadProfiles,
   unusedAbilityProfiles,
@@ -75,26 +95,56 @@ import {
 } from './bsdata/corrections';
 import type { CorrectionRun } from './bsdata/corrections';
 import { attachLimits } from './bsdata/limits';
+import { readSharedLimits } from './bsdata/sharedLimits';
 import type { LimitModelInput } from './bsdata/limits';
 import {
+  attachBranchGroupCaps,
+  groupsUnderChoices,
   bindSquadTree,
   characteristics,
   collectSquadLayout,
   buildPointTiers,
+  mainStatlineIndex,
   costModelOf,
+  isLoneInWrapper,
   modelGroupBounds,
-  ptsCostOf,
   readCostModifiers,
+  sharedMaxLimits,
+  statsFromProfile,
 } from './bsdata/modelEntries';
+import {
+  applyGearPatches,
+  applyGearRenames,
+  applyHandLimits,
+  applyNotOffered,
+  applyOptionMax,
+  GEAR_FIXES,
+  openLockedWhereClosed,
+  unusedGearFixes,
+} from './bsdata/gearFixes';
+import { applyMakeupFields, HAND_MAKEUPS, unusedMakeups } from './bsdata/makeups';
 import { assignModelTypes, MODEL_TYPE_OVERRIDES, unusedModelTypeOverrides } from './bsdata/modelTypes';
 import type { ModelProfile } from './bsdata/modelTypes';
 import { loadSchemaCheck } from './bsdata/schema';
 import { STARTING_LOADOUTS, unusedStartingLoadouts } from './bsdata/startingLoadouts';
 import type { SchemaCheck } from './bsdata/schema';
 import { isValidStats, parseUnitsJson, validateUnit } from './bsdata/validate';
-import { attachSharedUnitCaps, MODEL_GROUP_LINKS, unusedModelGroupLinks } from './bsdata/modelGroupLinks';
+import {
+  ADDED_GROUP_OPTIONS,
+  attachSharedUnitCaps,
+  DIRECT_OPTION_ENTRIES,
+  MODEL_GROUP_LINKS,
+  OPTION_NAME_OVERRIDES,
+  UNIT_WEAPON_OPTIONS,
+  unusedAddedGroupOptions,
+  unusedDirectOptions,
+  unusedModelGroupLinks,
+  unusedOptionNameOverrides,
+  unusedUnitWeaponOptions,
+  withoutLeftOutGroups,
+} from './bsdata/modelGroupLinks';
 import type { CappedModel, ModelGroupLink } from './bsdata/modelGroupLinks';
-import { buildWargear } from './bsdata/wargear';
+import { buildUnitWargear, buildWargear, optionPointsOf } from './bsdata/wargear';
 import type { WargearBuild } from './bsdata/wargear';
 import { applyCrucible, crucibleRowOf, newCrucibleRun, unusedCrucibleRows } from './bsdata/crucible';
 import { chapterCopies } from './bsdata/crucibleChapters';
@@ -105,6 +155,7 @@ import { partsOf } from './bsdata/crucibleEffects';
 import { finishCrucible } from './bsdata/crucibleUnit';
 import type { FinishedUnit } from './bsdata/crucibleUnit';
 import { crucibleProfileReader } from './bsdata/crucibleProfiles';
+import { collectWeaponModifiers } from './bsdata/weaponModifiers';
 import { wrapperNameLookup } from './bsdata/wrapperNames';
 
 /* ------------------------------------------------------------------ */
@@ -233,23 +284,6 @@ const loadSources = (): SourceIndex => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Role                                                                */
-/* ------------------------------------------------------------------ */
-
-const roleFor = (categoryNames: string[]): UnitRole => {
-  const has = (name: string): boolean => categoryNames.indexOf(name) !== -1;
-  if (has('Aircraft')) return 'FLYER';
-  if (has('Dedicated Transport')) return 'DEDICATED_TRANSPORT';
-  if (has('Battleline')) return 'TROOPS';
-  if (has('Character') || has('Epic Hero')) return 'HQ';
-  if (has('Vehicle') || has('Monster') || has('Fortification') || has('Titanic')) {
-    return 'HEAVY_SUPPORT';
-  }
-  if (has('Mounted') || has('Beast') || has('Swarm') || has('Drone')) return 'FAST_ATTACK';
-  return 'ELITES';
-};
-
-/* ------------------------------------------------------------------ */
 /* Datasheet -> Unit                                                   */
 /* ------------------------------------------------------------------ */
 
@@ -269,7 +303,7 @@ const modelProfileOf = (profile: XmlNode): ModelProfile => {
 };
 
 const buildUnit = (
-  index: SourceIndex,
+  source: SourceIndex,
   datasheet: XmlNode,
   faction: string,
   catalogueId: string,
@@ -281,13 +315,17 @@ const buildUnit = (
   const name = attr(datasheet, 'name');
   if (name === undefined) return undefined;
 
-  const categoryNames = listOf(datasheet, 'categoryLinks', 'categoryLink')
-    .map((c) => attr(c, 'name'))
-    .filter((c): c is string => c !== undefined);
+  const categoryNames = categoryNamesOf(datasheet);
 
   // What the unit's models, gear and points are read from. Abilities are read from the whole
   // datasheet: an entry left out as a model can still hold one of the unit's abilities.
-  const sheet = withoutExcludedModels(datasheet, diagnostics.excludedModels);
+  const gearFix = GEAR_FIXES.find((fix) => fix.datasheetId === attr(datasheet, 'id'));
+  const { index, sheet } = applyGearPatches(
+    source,
+    withoutExcludedModels(datasheet, diagnostics.excludedModels),
+    gearFix,
+    diagnostics.gearFixes
+  );
   const squadLayout = collectSquadLayout(index, sheet, diagnostics);
   const modelEntries = squadLayout.entries;
   const usedGroupIds = new Set<string>();
@@ -297,7 +335,7 @@ const buildUnit = (
       entry,
       id: uniqueId(slug(groupName), usedGroupIds),
       name: groupName,
-      ...modelGroupBounds(entry, modelEntries.length),
+      ...modelGroupBounds(entry, modelEntries.length, isLoneInWrapper(entry, modelEntries)),
     };
   });
 
@@ -318,8 +356,18 @@ const buildUnit = (
       bareGroups.length > 1 && max === 1 && maxGroupSize > 1 ? 'leader' : 'follower';
     const wargear: WargearBuild =
       crucible === undefined
-        ? buildWargear(index, entry.node, diagnostics, faction + ' / ' + name + ' / ' + groupName, attr(datasheet, 'id'))
-        : { options: [], equipped: [], groups: [], names: {}, followed: [], baked: [], sources: { options: {}, groups: {} } };
+        ? buildWargear(
+            index,
+            entry.node,
+            diagnostics,
+            faction + ' / ' + name + ' / ' + groupName,
+            attr(datasheet, 'id'),
+            undefined,
+            undefined,
+            undefined,
+            sheet
+          )
+        : { options: [], equipped: [], groups: [], names: {}, counts: {}, locked: [], followed: [], baked: [], sources: { options: {}, groups: {} } };
     const group: ModelGroup = {
       id,
       name: groupName,
@@ -332,6 +380,7 @@ const buildUnit = (
     };
     if (wargear.groups.length > 0) group.wargearGroups = wargear.groups;
     if (wargear.equipped.length > 0) group.wargearNames = wargear.names;
+    if (Object.keys(wargear.counts).length > 0) group.equippedCounts = wargear.counts;
     modelGroups[id] = group;
     orderedGroups.push(group);
     const limitInput: LimitModelInput = { group, node: entry.node, wrapperId: entry.wrapperId, wrapperPath: entry.wrapperPath, build: wargear };
@@ -340,23 +389,41 @@ const buildUnit = (
     wargear.followed.forEach((followed) => usedModelGroupLinks.add(followed.entry));
     cappedModels.push({ group, build: wargear });
   }
-  if (crucible === undefined) attachLimits(index, sheet, { name, faction }, limitInputs, diagnostics);
+  const isSingleModelSheet = squadLayout.entries.length === 1 && squadLayout.entries[0].node === sheet;
+  const unitWargear =
+    crucible === undefined && !isSingleModelSheet
+      ? buildUnitWargear(index, sheet, diagnostics, faction + ' / ' + name, attr(datasheet, 'id'), {
+          catalogueIds: abilityContext.catalogueIds,
+          forces: abilityContext.forces,
+        })
+      : undefined;
+  const errorsRead =
+    crucible === undefined
+      ? attachLimits(index, sheet, { name, faction }, limitInputs, diagnostics, squadLayout.branchUpgradeMins, unitWargear)
+      : new Set<XmlNode>();
+  limitInputs.forEach(({ group, build }) =>
+    (group.wargearGroups ?? []).filter((g) => build.locked.includes(g.id)).forEach(openLockedWhereClosed)
+  );
   attachSharedUnitCaps(cappedModels, attr(datasheet, 'id'));
+  const optionPoints = crucible === undefined ? optionPointsOf(limitInputs, faction + ' / ' + name, unitWargear) : undefined;
 
+  // The unit's own line is the datasheet's main one, not that of a model named apart (its hounds).
+  const main = mainStatlineIndex(bareGroups.map((b) => b.entry));
   const stats =
     orderedGroups.length > 0
-      ? orderedGroups[0].stats
+      ? orderedGroups[main].stats
       : { movement: 0, toughness: 0, save: '-', wounds: 0, leadership: '-', objectiveControl: 0 };
   if (orderedGroups.length === 0) diagnostics.datasheetsWithoutStats.push(faction + ' / ' + name);
 
   // A [Crucible] character's are read once its picks are known.
-  let abilities =
+  let survey =
     crucible === undefined
-      ? collectAbilities(index, datasheet, abilityContext, diagnostics, faction + ' / ' + name)
-      : [];
+      ? recordAbilities(index, datasheet, abilityContext, diagnostics, faction + ' / ' + name)
+      : undefined;
+  let abilities = survey?.abilities ?? [];
 
   // --- points -------------------------------------------------------
-  const basePoints = ptsCostOf(datasheet);
+  const basePoints = datasheetPointsOf(datasheet, abilityContext.rootLinks.get(attr(datasheet, 'id') ?? '') ?? []);
   const costModifiers = readCostModifiers(index, sheet, diagnostics, {
     models: bareGroups.map((b) => costModelOf(b.entry, b.id)),
     branchUpgradeMins: squadLayout.branchUpgradeMins,
@@ -368,27 +435,52 @@ const buildUnit = (
     modelGroups
   );
 
+  const makeups = HAND_MAKEUPS.find((row) => row.datasheetId === attr(datasheet, 'id'));
   const groupCosts: Record<string, number> = {};
   for (let i = 0; i < bareGroups.length; i += 1) groupCosts[bareGroups[i].id] = bareGroups[i].entry.ownCost;
-  const { pointTiers, usePerModelCost, unsupported } = buildPointTiers({
+  const boundInputs = bareGroups.map((b) => ({
+    id: b.id,
+    minQuantity: modelGroups[b.id].minQuantity,
+    maxQuantity: modelGroups[b.id].maxQuantity,
+    wrapperId: b.entry.wrapperId,
+    wrapperBounds: b.entry.wrapperBounds,
+    wrapperPath: b.entry.wrapperPath,
+    wrapperBoundsPath: b.entry.wrapperBoundsPath,
+  }));
+  const { pointTiers, usePerModelCost, unsupported, leftOut } = buildPointTiers({
     groups: orderedGroups,
-    boundInputs: bareGroups.map((b) => ({
-      id: b.id,
-      minQuantity: modelGroups[b.id].minQuantity,
-      maxQuantity: modelGroups[b.id].maxQuantity,
-      wrapperId: b.entry.wrapperId,
-      wrapperBounds: b.entry.wrapperBounds,
-      wrapperPath: b.entry.wrapperPath,
-      wrapperBoundsPath: b.entry.wrapperBoundsPath,
-    })),
+    boundInputs,
     tree: squadTree,
     basePoints,
     costModifiers,
     groupCosts,
     extraTotals: squadLayout.branchCandidateTotals,
+    makeups,
   });
+  if (makeups !== undefined) diagnostics.makeups.add(makeups.datasheetId);
   if (usePerModelCost) diagnostics.perModelCostedUnits.push(faction + ' / ' + name);
   diagnostics.unsupportedCostModifiers += unsupported;
+  leftOut.forEach((what) => diagnostics.leftOutAtSearchBounds.push(faction + ' / ' + name + ': ' + what));
+  // A size raised by a limit modifier can pass a wrapper group's shared max.
+  const skipWrappers = new Set(groupsUnderChoices(squadTree.children));
+  const sizeOf = (composition: Record<string, number>): number =>
+    Object.values(composition).reduce((sum, n) => sum + n, 0);
+  const sizes = pointTiers.map((t) => sizeOf(t.composition));
+  const largest = Math.max(0, ...sizes);
+  if (crucible === undefined) {
+    // Hand-listed make-ups can pass the tree's own size: their wrapper groups' limits stay
+    // shared limits (`sharedLimits.ts`), which hold the minimum too.
+    const reach = makeups === undefined ? largest : 0;
+    const shared = sharedMaxLimits(orderedGroups, boundInputs, squadTree, reach);
+    shared.carried.forEach((wrapperId) => skipWrappers.add(wrapperId));
+    shared.limits.forEach(({ groupId, modifier }) => {
+      modelGroups[groupId].limitModifiers = [...(modelGroups[groupId].limitModifiers ?? []), modifier];
+    });
+    shared.uncarried.forEach((u) =>
+      diagnostics.uncarriedSharedMax.push(`${faction} / ${name}: group ${u.wrapperId}, max ${u.max}`)
+    );
+    attachBranchGroupCaps(squadTree, modelGroups);
+  }
 
   // --- model types (task 8.02) ----------------------------------------
   // Which loadout groups are one model type on the printed datasheet; needs the tiers (rule R2).
@@ -419,9 +511,24 @@ const buildUnit = (
   const built = character ?? { modelGroups, pointTiers, added: [] };
 
   const corrected = { run: corrections, unit: faction + ' / ' + name };
+  const weaponIndex = withoutLeftOutGroups(
+    index,
+    cappedModels.flatMap((model) => model.build.followed.map((followed) => followed.entry))
+  );
   const reading: CrucibleWeapons =
-    crucible === undefined ? {} : { datasheetId, read: crucibleProfileReader(index, sheet, faction + ' / ' + name) };
-  let weapons = collectWeapons(index, sheet, diagnostics, corrected, built.added, reading);
+    crucible === undefined
+      ? {
+          modifiers: collectWeaponModifiers(
+            weaponIndex,
+            sheet,
+            abilityContext.rootLinks.get(datasheetId) ?? [],
+            catalogueId,
+            abilityContext.forces,
+            faction + ' / ' + name
+          ),
+        }
+      : { datasheetId, read: crucibleProfileReader(index, sheet, faction + ' / ' + name) };
+  let weapons = collectWeapons(weaponIndex, sheet, diagnostics, corrected, built.added, reading);
   if (weapons.length === 0) diagnostics.datasheetsWithoutWeapons.push(faction + ' / ' + name);
 
   let finished: FinishedUnit | undefined;
@@ -429,7 +536,7 @@ const buildUnit = (
     const skip = new Set(character.sheet.picks.flatMap((pick) => partsOf(pick).map((part) => part.node)));
     // Each chapter has its own copy of a character, so none of them lends the base copy a rule.
     const own: AbilityContext = { ...abilityContext, catalogueIds: abilityContext.ownCatalogueIds };
-    const survey = recordAbilities(index, datasheet, own, diagnostics, faction + ' / ' + name, skip);
+    survey = recordAbilities(index, datasheet, own, diagnostics, faction + ' / ' + name, skip);
     finished = finishCrucible({
       index,
       catalogueId,
@@ -442,7 +549,7 @@ const buildUnit = (
       weapons,
       ruleCatalogueIds: abilityContext.ruleCatalogueIds,
       weaponsOf: (part) =>
-        collectWeapons(index, part.node, newDiagnostics(), corrected, part.link ? [part.link] : [], reading),
+        collectWeapons(weaponIndex, part.node, newDiagnostics(), corrected, part.link ? [part.link] : [], reading),
     });
     abilities = finished.abilities;
     weapons = finished.weapons;
@@ -475,7 +582,10 @@ const buildUnit = (
     id: uniqueId(slug(name), usedUnitIds),
     name,
     faction,
-    role: roleFor(categoryNames),
+    role: roleFor(
+      categoryNames,
+      modelCategoryNamesOf(modelEntries)
+    ),
     basePoints: effectiveBasePoints,
     stats: finished?.stats ?? stats,
     options,
@@ -484,8 +594,68 @@ const buildUnit = (
     modelGroups: finished?.modelGroups ?? built.modelGroups,
     pointTiers: built.pointTiers,
   };
-  if (finished?.wargearPoints !== undefined) unit.wargearPoints = finished.wargearPoints;
+  applyMakeupFields(unit, makeups);
+  const wargearPoints = finished?.wargearPoints ?? optionPoints;
+  if (wargearPoints !== undefined) unit.wargearPoints = wargearPoints;
+  if (unitWargear !== undefined && unitWargear.groups.length > 0) unit.unitWargearGroups = unitWargear.groups;
+  if (unitWargear !== undefined && unitWargear.options.length > 0) unit.unitWargearOptions = unitWargear.options;
   if (crucible !== undefined) unit.crucible = true;
+  applyGearRenames(unit.modelGroups ?? {}, gearFix, diagnostics.gearFixes);
+  applyNotOffered(unit, gearFix, diagnostics.gearFixes);
+  applyOptionMax(unit, gearFix, diagnostics.gearFixes);
+  // Read once the model types and printed names exist: a limit is named after them.
+  if (crucible === undefined) {
+    const shared = readSharedLimits({
+      index,
+      datasheet: sheet,
+      unit: { name, faction },
+      models: limitInputs,
+      unitBuild: unitWargear,
+      branchUpgradeMins: squadLayout.branchUpgradeMins,
+      largest,
+      smallest: Math.min(...sizes),
+      pricedByMix: pointTiers.some((t, i) =>
+        pointTiers.some((u, j) => j > i && t.points !== u.points && sizeOf(t.composition) === sizeOf(u.composition))
+      ),
+      skipWrappers,
+      errorsRead,
+      diagnostics,
+    });
+    if (shared.length > 0) unit.sharedLimits = shared;
+  }
+  applyHandLimits(unit, gearFix, diagnostics.gearFixes);
+  const boxes = (survey?.candidates ?? [])
+    .filter((candidate) => candidate.left === undefined)
+    .map((candidate) => {
+      const profile = candidate.part?.node ?? {};
+      return {
+        name: candidate.name,
+        text: candidate.description,
+        profileId: attr(profile, 'id'),
+        typed: BOX_ABILITY_PROFILES.includes(attr(profile, 'typeName') ?? ''),
+      };
+    });
+  applyUnitNumbers(unit, datasheetId, boxes, diagnostics.unitNumbers);
+  // Read from the whole datasheet: a pilot's entry is left out as a model.
+  const extras = extraProfilesOf(
+    datasheet,
+    {
+      stats: statsFromProfile,
+      weapons: (entry) =>
+        collectWeapons(weaponIndex, entry, diagnostics, corrected, [], { datasheetId, modifiers: new Map() }),
+    },
+    diagnostics.extraProfiles,
+    diagnostics.extraProfileProblems
+  );
+  if (extras.length > 0) unit.extraProfiles = extras;
+  // Once the extra statlines exist. A [Crucible] character has its save from `finishCrucible`.
+  if (crucible === undefined) {
+    applyInvulnerableSaves(unit, diagnostics.invulnerableProblems);
+    // After the saves: an item's save is compared with the statline's by the app.
+    applyItemEffects(unit, datasheetId, diagnostics.itemEffects);
+  }
+  markInPlayOnly(unit, datasheetId);
+  markAllyGroup(unit, source, datasheetId);
   return unit;
 };
 
@@ -569,7 +739,10 @@ const reportFor = (faction: string, file: string, units: Unit[]): FactionReport 
       if (!Number.isFinite(unit.basePoints) || unit.basePoints <= 0) report.zeroPoints += 1;
       for (let w = 0; w < unitWeapons.length; w += 1) {
         const weapon = unitWeapons[w];
-        if (!Number.isFinite(weapon?.strength) || !Number.isFinite(weapon?.armourPenetration)) {
+        const validStrength =
+          (typeof weapon?.strength === 'number' && Number.isFinite(weapon.strength) && weapon.strength >= 1) ||
+          (typeof weapon?.strength === 'string' && /^([1-9][0-9]*)?D[36](\+[1-9][0-9]*)?$/.test(weapon.strength));
+        if (!validStrength || !Number.isFinite(weapon?.armourPenetration)) {
           report.badWeapons += 1;
           break;
         }
@@ -857,7 +1030,7 @@ const buildChapterOverlays = (
   return out;
 };
 
-/** What `collectAbilities` left out, per cause, and what it could not decide. */
+/** What `recordAbilities` left out, per cause, and what it could not decide. */
 const printAbilityStats = (diagnostics: RunDiagnostics): void => {
   console.log('  abilities left out, per cause (unit and ability name pairs):');
   LEFT_OUT_CAUSES.forEach((cause) => {
@@ -1010,10 +1183,52 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const unusedBorrowed = unusedBorrowedDatasheets(diagnostics.borrowedDatasheets);
+  if (unusedBorrowed.length > 0) {
+    console.error('Borrowed datasheets that add no unit (nothing written):');
+    unusedBorrowed.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedAllies = unusedAllyRows(diagnostics.allyRows);
+  if (unusedAllies.length > 0) {
+    console.error('Ally library rows that add or leave out no unit (nothing written):');
+    unusedAllies.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
   const unusedGroupLinks = unusedModelGroupLinks(MODEL_GROUP_LINKS, usedModelGroupLinks);
   if (unusedGroupLinks.length > 0) {
     console.error('Model group link entries that no model entry links (nothing written):');
     unusedGroupLinks.forEach((entry) => console.error('  - ' + entry.groupId));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedDirect = unusedDirectOptions(DIRECT_OPTION_ENTRIES, diagnostics.directOptions);
+  if (unusedDirect.length > 0) {
+    console.error('Direct option entries that no model offers (nothing written):');
+    unusedDirect.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedUnitOpts = unusedUnitWeaponOptions(UNIT_WEAPON_OPTIONS, diagnostics.unitWeaponOptions);
+  if (unusedUnitOpts.length > 0) {
+    console.error('Unit weapon options that no unit offers (nothing written):');
+    unusedUnitOpts.forEach((u) => console.error('  - ' + u.entryId + ' -> ' + u.modelId));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedAddedOpts = unusedAddedGroupOptions(ADDED_GROUP_OPTIONS, diagnostics.addedGroupOptions);
+  if (unusedAddedOpts.length > 0) {
+    console.error('Added group options whose group was not reached (nothing written):');
+    unusedAddedOpts.forEach((g) => console.error('  - ' + g.groupId));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedNameOverrides = unusedOptionNameOverrides(OPTION_NAME_OVERRIDES, diagnostics.optionNameOverrides);
+  if (unusedNameOverrides.length > 0) {
+    console.error('Option name overrides that matched nothing (nothing written):');
+    unusedNameOverrides.forEach((o) => console.error('  - ' + o.entryId));
     process.exitCode = 1;
     return;
   }
@@ -1031,6 +1246,13 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const unusedHelpers = unusedInPlayOnly(diagnostics.datasheetIds);
+  if (unusedHelpers.length > 0) {
+    console.error('In-play-only or not-offered datasheets that match no datasheet (nothing written):');
+    unusedHelpers.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
   const unusedOverrides = unusedModelTypeOverrides(MODEL_TYPE_OVERRIDES, diagnostics.datasheetIds);
   if (unusedOverrides.length > 0) {
     console.error('Model type overrides that match no datasheet (nothing written):');
@@ -1038,10 +1260,59 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const unusedFixes = unusedGearFixes(GEAR_FIXES, diagnostics.gearFixes);
+  if (unusedFixes.length > 0) {
+    console.error('Gear fixes that match nothing (nothing written):');
+    unusedFixes.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedMakeupRows = unusedMakeups(HAND_MAKEUPS, diagnostics.makeups);
+  if (unusedMakeupRows.length > 0) {
+    console.error('Hand-listed make-ups that match nothing (nothing written):');
+    unusedMakeupRows.forEach((what) => console.error('  - ' + what));
+    process.exitCode = 1;
+    return;
+  }
   const unusedModels = unusedExcludedModels(diagnostics.excludedModels);
   if (unusedModels.length > 0) {
     console.error('Excluded model entries that match nothing (nothing written):');
     unusedModels.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
+  const badNumbers = Array.from(diagnostics.unitNumbers.problems).concat(Array.from(diagnostics.extraProfileProblems));
+  if (badNumbers.length > 0) {
+    console.error('Transport, Orders or extra statlines that cannot be read (nothing written):');
+    badNumbers.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const badSaves = Array.from(diagnostics.invulnerableProblems);
+  if (badSaves.length > 0) {
+    console.error('Invulnerable saves that cannot be read (nothing written):');
+    badSaves.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const badItems = Array.from(diagnostics.itemEffects.problems);
+  if (badItems.length > 0) {
+    console.error('Item effects that cannot be read (nothing written):');
+    badItems.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedItems = unusedItemRows(diagnostics.itemEffects.met);
+  if (unusedItems.length > 0) {
+    console.error('Item holder rows that match nothing (nothing written):');
+    unusedItems.forEach((row) => console.error('  - ' + row));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedNumbers = unusedNumberRows(diagnostics.unitNumbers.met).concat(unusedExtraProfiles(diagnostics.extraProfiles));
+  if (unusedNumbers.length > 0) {
+    console.error('Transport or extra statline rows that match nothing (nothing written):');
+    unusedNumbers.forEach((id) => console.error('  - ' + id));
     process.exitCode = 1;
     return;
   }
@@ -1073,6 +1344,34 @@ const run = (): void => {
     process.exitCode = 1;
     return;
   }
+  const badAddedRules = Array.from(diagnostics.addedRuleProblems);
+  if (badAddedRules.length > 0) {
+    console.error('Added rule rows that cannot be applied (nothing written):');
+    badAddedRules.forEach((problem) => console.error('  - ' + problem));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedAdded = unusedAddedRules(diagnostics.addedRulesMet);
+  if (unusedAdded.length > 0) {
+    console.error('Added rule rows that match nothing (nothing written):');
+    unusedAdded.forEach((row) => console.error('  - ' + row));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedRemoved = unusedRemovedRules(diagnostics.removedRulesMet);
+  if (unusedRemoved.length > 0) {
+    console.error('Removed rule rows that match nothing (nothing written):');
+    unusedRemoved.forEach((row) => console.error('  - ' + row));
+    process.exitCode = 1;
+    return;
+  }
+  const unusedValueOverrides = unusedRuleValueOverrides(diagnostics.ruleValueOverridesMet);
+  if (unusedValueOverrides.length > 0) {
+    console.error('Rule value overrides that match nothing (nothing written):');
+    unusedValueOverrides.forEach((id) => console.error('  - ' + id));
+    process.exitCode = 1;
+    return;
+  }
   const ajvErrors = reports.flatMap((r) => r.ajvSchemaErrors);
   if (ajvErrors.length > 0) {
     console.error('Unit schema errors (nothing written):');
@@ -1091,7 +1390,10 @@ const run = (): void => {
   fs.writeFileSync(OVERLAY_FILE, JSON.stringify(overlays, null, 2) + '\n', { encoding: 'utf8' });
 
   // A listed library is read through its faction, so it is not reported as skipped.
-  const mapped = FACTION_CATALOGUES.map((m) => m.file).concat(DATASHEET_LIBRARIES.map((l) => l.library));
+  const mapped = FACTION_CATALOGUES.map((m) => m.file).concat(
+    DATASHEET_LIBRARIES.map((l) => l.library),
+    ALLY_LIBRARIES.map((l) => l.library)
+  );
   const unmapped = Array.from(index.catalogues.keys()).filter(
     (f) => mapped.indexOf(f) === -1 && f.endsWith('.cat')
   );
@@ -1115,6 +1417,17 @@ const run = (): void => {
   console.log('  non-numeric weapon AP      : ' + String(diagnostics.nonNumericAp));
   console.log('  stat corrections applied   : ' + String(corrections.applied.size));
   Array.from(corrections.applied.values()).sort().forEach((line) => console.log('    - ' + line));
+  [diagnostics.sharedCarried, diagnostics.sharedSkipped].forEach((forms, i) => {
+    console.log(i === 0 ? '  shared limits, by form:' : '  maxima left out of the shared limits, by form:');
+    forms.forEach((units, form) => {
+      console.log('    - ' + form + ': ' + String(units.size) + ' units');
+      if (i === 1) console.log('      ' + Array.from(units).join('; '));
+    });
+  });
+  console.log('  shared maxima not carried  : ' + String(diagnostics.uncarriedSharedMax.length));
+  diagnostics.uncarriedSharedMax.forEach((line) => console.log('    - ' + line));
+  console.log('  left out at a search bound : ' + String(diagnostics.leftOutAtSearchBounds.length));
+  diagnostics.leftOutAtSearchBounds.forEach((line) => console.log('    - ' + line));
   console.log('  datasheets with no stats   : ' + String(diagnostics.datasheetsWithoutStats.length));
   console.log('  datasheets with no weapons : ' + String(diagnostics.datasheetsWithoutWeapons.length));
   console.log('  datasheets with 0 points   : ' + String(diagnostics.datasheetsWithoutPoints.length));

@@ -1,11 +1,17 @@
+import type { ItemEffect } from './itemEffect';
+
 export type GamePhase = 'Command' | 'Movement' | 'Shooting' | 'Charge' | 'Fight';
 
 export interface DetachmentBonus {
   validationKeys: string[];
   name: string;
-  description: string;
+  /** The bonus text: present in the private full library, omitted in the public prose-free data. */
+  description?: string;
   phase: GamePhase[];
 }
+
+/** Which allied force a datasheet belongs to (`Unit.allyGroup`). */
+export type AllyGroup = 'titan' | 'unaligned';
 
 /** The Warhammer 40,000 edition an army is built for. */
 export type ArmyEdition = '10th' | '11th';
@@ -34,11 +40,17 @@ export interface Army {
  */
 export type Characteristic = number | string | null;
 
-/** A rule of a unit with its text. */
+/**
+ * A rule of a unit. `description` is the verbatim rule text in the private full library and is
+ * omitted in the public prose-free data, which keeps the name and an optional `phase`. Read it
+ * through `abilityParts` (src/utils/abilityDisplay.ts) so a rule without text prints no `Name:`.
+ */
 export interface Ability {
   name: string;
-  description: string;
+  description?: string;
   phase?: GamePhase[];
+  /** Optional heading for selectable abilities printed as a "choose one" section. */
+  group?: string;
 }
 
 interface UnitStats {
@@ -52,7 +64,25 @@ interface UnitStats {
   invulnerableSave?: Characteristic;
   /** 11th: when the invulnerable save applies, as printed. Absent when it always does. */
   invulnerableSaveCondition?: string;
+  /** 10th: the save holds only against these attacks. */
+  invulnerableSaveAgainst?: 'ranged' | 'melee';
+  /** 10th: a better roll against one kind of attack; with `invulnerableSaveBetterAgainst`, or neither. */
+  invulnerableSaveBetter?: string;
+  invulnerableSaveBetterAgainst?: 'melee' | 'psychic';
+  /** 10th: the unit's ability (an item) that limits the save. */
+  invulnerableSaveSee?: string;
 }
+
+/** The invulnerable save of one statline as the 10th data holds it. */
+export type InvulnerableSaveFields = {
+  invulnerableSave: string;
+} & Pick<
+  UnitStats,
+  | 'invulnerableSaveAgainst'
+  | 'invulnerableSaveBetter'
+  | 'invulnerableSaveBetterAgainst'
+  | 'invulnerableSaveSee'
+>;
 
 interface UnitOption {
   id: string;
@@ -132,6 +162,22 @@ export interface LimitModifier {
 }
 
 /**
+ * A limit over several model groups or options together (task 21.11): the `count` entries are
+ * summed (a ref listed twice counts twice) and held between `min` and `max`, after the
+ * `limitModifiers` for those two fields. Judged by `src/utils/sharedLimits.ts`.
+ */
+export interface SharedLimit {
+  /** Unique within the unit. */
+  id: string;
+  /** Item or model names only, never rules text. */
+  name: string;
+  count: LimitCount[];
+  min?: number;
+  max?: number;
+  limitModifiers?: LimitModifier[];
+}
+
+/**
  * What a pick of a [Crucible] character does to its datasheet (task 20.20). Read only by
  * `resolveUnit` and `describePickChanges` (src/utils/resolveUnit.ts); it never decides what can
  * be picked (`limitModifiers` do that).
@@ -142,7 +188,7 @@ export interface PickEffect {
   /** Names of the unit's abilities the pick takes away, before `abilities` are added. */
   removeAbilities?: string[];
   /** Characteristics the pick replaces (invulnerable save included), applied first. */
-  set?: Partial<UnitStats>;
+  set?: Partial<Omit<UnitStats, keyof Omit<InvulnerableSaveFields, 'invulnerableSave'>>>;
   /** Characteristics the pick raises, applied after every `set`. */
   add?: Partial<Record<'movement' | 'toughness' | 'wounds', number>>;
   /** Weapon profiles (`Unit.weapons` ids) the pick puts on the sheet. */
@@ -185,7 +231,7 @@ export interface WargearOption {
   exclusiveWith?: string[]; // Prevents conflicting selections
   name?: string; // Display name of the item chosen, e.g. "Combi-weapon" (always set on generated options)
   groupId?: string; // id of the WargearChoiceGroup (in the same ModelGroup.wargearGroups) this option belongs to
-  max?: number; // Cap on this one option when tighter than its group's (only set inside pick-N groups), and whenever a BSData modifier changes the option's own max (then it is that constraint's base value, so `limitModifiers` can add to it)
+  max?: number; // Cap on this one option when tighter than its group's (only set inside pick-N groups), and whenever a BSData modifier changes the option's own max (then it is that constraint's base value, so `limitModifiers` can add to it). 0 with no modifier that raises it: not offered; a pick held from before stays and is warned about
   unitMax?: number; // BSData's plain `max` with scope="unit" (or the unit's own id): most copies of this option across the whole unit, whatever the per-model group max. This is the base value: `limitModifiers` may raise or lower it with the model count or other choices (evaluate with `effectiveLimit`). Absent when BSData sets none. Roster-, model- and other-entry-scoped caps are not expressed (see src/data/README.md)
   limitModifiers?: LimitModifier[]; // Modifiers of this option's `min` / `max` / `unitMax`; omitted when none
   effect?: PickEffect; // [Crucible] picks only: what holding it does to the datasheet
@@ -207,6 +253,16 @@ export interface WargearChoiceGroup {
   replaces?: string[]; // equippedWargear ids this group's default option(s) stand in for; set whenever the group has a known default, including a group with one option (a counter)
   perModels?: number; // when set, `max` applies once per this many models in the unit
   limitModifiers?: LimitModifier[]; // Modifiers of this group's `min` / `max`; omitted when none
+  /** Unit-level choice kind (`keyword` e.g. Allegiance; omitted or `gear` for equipment). */
+  choiceKind?: 'gear' | 'keyword';
+  /** Parent option id in the same ModelGroup when this group is nested inside a bundle option (task 21.23). */
+  parentOptionId?: string;
+  /**
+   * Options a new model starts with, one copy each, as ordinary stored picks the user can take off
+   * (task 21.24, `startingWargear`). Such a group has no `defaultOptionIds` and no `replaces`, and
+   * the item is not in `equippedWargear`.
+   */
+  startOptionIds?: string[];
 }
 
 /**
@@ -224,6 +280,7 @@ export interface ModelGroup {
   equippedWargear: string[]; // Selected loadout IDs for this group; [] valid, never omit
   wargearGroups?: WargearChoiceGroup[]; // Choice slots behind availableOptions; omitted when there are none
   wargearNames?: Record<string, string>; // equippedWargear id -> display name; omitted when nothing is equipped
+  equippedCounts?: Record<string, number>; // Copies per model of an equippedWargear id, only where 2 or more (task 21.24)
   limitModifiers?: LimitModifier[]; // Modifiers of `minQuantity` / `maxQuantity` (field min / max), e.g. one more special weapon at 10 models; omitted when none
   /**
    * The model type this group belongs to (task 8.02). BSData builds one ModelGroup per loadout
@@ -237,6 +294,17 @@ export interface ModelGroup {
   /** Display name of the model type, the same for every member ("Sternguard Veteran"). See `typeId`. */
   typeName?: string;
   weaponStep?: WeaponStep; // [Crucible] only: the price of weapons beyond the free ones
+  itemEffects?: ItemEffect[]; // What items this group can hold change on the statline
+}
+
+/**
+ * The one step from a datasheet's standard squad to its smaller make-up (`Unit.modelSwap`, task
+ * 21.97): the models of `out` leave and those of `in` take their place. No single model's "-"
+ * reaches the smaller squad, so a header click takes the whole step (`typeWargear.ts`).
+ */
+export interface ModelSwap {
+  out: Record<string, number>; // ModelGroup id to the models that leave
+  in: Record<string, number>; // ModelGroup id to the models that come in
 }
 
 /**
@@ -266,6 +334,23 @@ export interface AttachTarget {
   targetFaction: string | null; // The faction of that datasheet; null with `targetId`
 }
 
+/** The capacity that holds while a model carries one option (`Unit.transportCapacityWith`). */
+export interface LoadoutCapacity {
+  modelGroupId: string;
+  optionId: string;
+  capacity: number;
+}
+
+/**
+ * A statline the datasheet prints for something that is not one of the unit's models (a pilot, a
+ * model added during play). It never counts: no model, points, limits or wargear.
+ */
+export interface ExtraProfile {
+  name: string;
+  stats: UnitStats;
+  weapons?: Weapon[];
+}
+
 interface Unit {
   id: string;
   name: string;
@@ -291,6 +376,18 @@ interface Unit {
    */
   wargear?: Record<string, Record<string, number>>;
   /**
+   * Unit-level wargear choice slots and options (task 21.22): datasheet only, never stored.
+   * `min`/`max` on `unitWargearGroups` and `max` on `unitWargearOptions` are per unit.
+   */
+  unitWargearGroups?: WargearChoiceGroup[];
+  unitWargearOptions?: WargearOption[];
+  itemEffects?: ItemEffect[]; // Of unit-level gear: `unitWargearOptions` ids, whole unit
+  /**
+   * Army units only (task 21.22): unit-level wargear/keyword picks beyond defaults, optionId ->
+   * whole count >= 1. Omitted when empty; zero counts are not kept.
+   */
+  unitWargear?: Record<string, number>;
+  /**
    * Army units only (task 6.19a): the catalogue datasheet id this unit was created from. `id`
    * is replaced by a fresh instance id when a unit joins an army, so this keeps the original.
    * Absent on catalogue datasheets.
@@ -312,10 +409,41 @@ interface Unit {
    * and weapons follow its picks (`resolveUnit`, task 20.20).
    */
   crucible?: boolean;
+  /**
+   * Datasheet only, never stored or exported: a model that only appears during a game (a spore
+   * mine another unit launches), or a datasheet print does not give. The unit picker leaves it
+   * out; a roster keeps it, so a saved army holding one still loads.
+   */
+  inPlayOnly?: boolean;
+  /**
+   * Datasheet only, never stored or exported: a unit of another force that this army may take, a
+   * Titan or an Unaligned unit. The picker offers it under Allied Units, it is never the Warlord
+   * and the edition's `allyRules` limit it (`utils/allyLimits.ts`).
+   */
+  allyGroup?: AllyGroup;
+  /** Limits over several model groups or options together (task 21.11). */
+  sharedLimits?: SharedLimit[];
+  /** Datasheet only: the number of the datasheet's Transport box. */
+  transportCapacity?: number;
+  /** Datasheet only: set where that number counts whole units; every other counts models. */
+  transportCountsUnits?: boolean;
+  /** Datasheet only: the capacity in its place while the option is held (`src/utils/unitNumbers.ts`). */
+  transportCapacityWith?: LoadoutCapacity;
+  /** Datasheet only: how many Orders the unit can issue. */
+  orders?: number;
+  /** Datasheet only: further statlines the datasheet prints (task 21.33). */
+  extraProfiles?: ExtraProfile[];
 
   // --- Task 6.4 schema: per-model-group composition ---
   modelGroups?: Record<string, ModelGroup>; // Distinct model types making up this unit, keyed by ModelGroup id
   pointTiers?: UnitPointTier[]; // Valid ModelGroup-count combinations and their total points
+  /**
+   * Datasheet only, never stored: the price depends on how many models of each type the unit has,
+   * not on its size. A tier then holds "up to this many of each type" (`resolveModelGroupPoints`).
+   */
+  pointsByType?: true;
+  /** Datasheet only, never stored: the unit's second make-up, one step from the standard one. */
+  modelSwap?: ModelSwap;
 
   // --- 11th edition datasheet fields (from the data, never stored) ---
   copyPointTiers?: CopyPointBracket[]; // Prices that depend on which copy the unit is

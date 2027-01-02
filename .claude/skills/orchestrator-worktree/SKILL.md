@@ -1,6 +1,6 @@
 ---
 name: orchestrator-worktree
-description: Orchestrator only. Use when starting an OpenForge task branch or running agents in parallel - creating, reusing, detaching and removing git worktrees, linking node_modules and raw-data, and moving a branch into the main checkout for browser QA.
+description: Orchestrator only. Use when starting an OpenBattalion task branch or running agents in parallel - creating, reusing, detaching and removing git worktrees, linking node_modules and raw-data, and moving a branch into the main checkout for browser QA.
 user-invocable: false
 ---
 
@@ -12,30 +12,30 @@ The rules are in `.agents/ORCHESTRATOR.md` §2 and §5: one branch per task, the
 
 ## Layout
 
-- **Main checkout.** `C:/Users/xboxl/projects/warhammerProject/warhammer-army-builder` normally stays on `main`. It is the only checkout the dev server (`openforge-dev`, port 3000) serves.
-- **Worktrees.** They sit beside it as `../openforge-wt`, `../openforge-wt2`, and so on. Reuse a detached one before adding a new one.
+- **Main checkout.** `C:/Users/xboxl/projects/warhammerProject/open-battalion` normally stays on `main`. It is the only checkout the dev server (`openbattalion-dev`, port 3000) serves.
+- **Worktrees.** They sit beside it as `../open-battalion-wt<N>`; one on hold has the reason at the end of its name (`git worktree move`; check first that no link points into it). Reuse a detached one before adding a new one; at most 4 in use at once (ORCHESTRATOR.md §3).
 - **Branch names.** `task-<id>-<slug>`, e.g. `task-8.02-model-type-wargear` (ids: `tasks/tasks.md` Process decisions).
 
 ## Start a task branch
 
 - **In a new worktree:**
   ```
-  git worktree add ../openforge-wt<N> -b task-<id>-<slug> main
+  git worktree add ../open-battalion-wt<N> -b task-<id>-<slug> main
   ```
 - **In an existing detached worktree:**
   ```
-  git -C ../openforge-wt<N> checkout -b task-<id>-<slug> main
+  git -C ../open-battalion-wt<N> checkout -b task-<id>-<slug> main
   ```
 - **`node_modules`.** A fresh worktree has none, and needs it for `tsc`, lint, `tsx` and the parser. Link the main checkout's:
   ```
-  cmd //c "mklink /J ..\\openforge-wt<N>\\node_modules node_modules"
+  cmd //c "mklink /J ..\\open-battalion-wt<N>\\node_modules node_modules"
   ```
 - **Game data.** It is gitignored, and `worktree.mjs add` doesn't link the live data, so the real-data tests are skipped until you run this **in the worktree** (tested 2026-12-21):
   ```
   npm run link:data
   ```
   It links `src/data/factions-v3`, `src/data/chapterOverlays.json`, `src/data/stat-corrections.json` and `raw-data` from the private data repo. The 10th parser refuses to run without the third (19.30), so link a checkout again if it was linked before that.
-- **Check.** Run `git -C ../openforge-wt<N> status --short`. It must be empty: the junctions must not show as untracked.
+- **Check.** Run `git -C ../open-battalion-wt<N> status --short`. It must be empty: the junctions must not show as untracked.
 - **Brief.** Give the agent the worktree's absolute path, and tell it never to touch the main checkout.
 
 ## Moving a branch between checkouts
@@ -53,7 +53,7 @@ A branch can be checked out in only one place.
 - **Detach for reuse.** When a branch merges or moves, detach its worktree with `git -C <wt> checkout --detach`.
 - **Remove a worktree.**
   1. Use `worktree.mjs remove <path>`. It takes every link off first.
-  2. By hand, only if the script fails: remove **each** link with its own `cmd //c "rmdir ..\\openforge-wt<N>\\<link>"` (`node_modules`, `raw-data`, `src/data/factions-v3`; write the path with `\\`), which removes only the link. Check that none is left, then run `git worktree remove ../openforge-wt<N>`.
+  2. By hand, only if the script fails: remove **each** link with its own `cmd //c "rmdir ..\\open-battalion-wt<N>\\<link>"` (`node_modules`, `raw-data`, `src/data/factions-v3`; write the path with `\\`), which removes only the link. Check that none is left, then run `git worktree remove ../open-battalion-wt<N>`.
   
   `git worktree remove` **empties the folder a leftover link points to**, even without `--force` (tested 2026-12-21, Git for Windows 2.50.1). For `raw-data` and `factions-v3` that is the private data repo.
 - **At the end of the work:** remove the worktrees, and run `git worktree prune`.

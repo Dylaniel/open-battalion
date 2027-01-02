@@ -23,15 +23,18 @@ describe('listPermissions', () => {
     });
   });
 
-  it('turns off create, change, view, stored-data deletion and clear-all when read-only', () => {
+  it('keeps backup Delete enabled when read-only while turning off create, change, view and clear-all', () => {
+    // Deleting an existing backup only calls `storage.removeItem` and never overwrites `armies-v2`,
+    // so users can free space in-app and reload out of a storage-full read-only deadlock.
     expect(listPermissions(true)).toEqual({
       canCreate: false,
       canChange: false,
       canView: false,
-      canDeleteStored: false,
+      canDeleteStored: true,
       canClearAll: false,
     });
     expect(listPermissions(true, true).canClearAll).toBe(false);
+    expect(listPermissions(true, true).canDeleteStored).toBe(true);
   });
 
   it('turns off Clear All when saving is blocked without read-only, while keeping backup Delete enabled', () => {
@@ -106,8 +109,10 @@ describe('guardArmiesSetter', () => {
 });
 
 describe('READ_ONLY_LIST_NOTICE', () => {
-  it('says why saving is off and that the armies are read-only', () => {
+  it('says why saving is off, that armies are read-only, and how to free space via Profile backups', () => {
     expect(READ_ONLY_LIST_NOTICE).toContain('backup');
     expect(READ_ONLY_LIST_NOTICE).toContain('read-only');
+    expect(READ_ONLY_LIST_NOTICE).toContain('Profile');
+    expect(READ_ONLY_LIST_NOTICE).toContain('reload');
   });
 });

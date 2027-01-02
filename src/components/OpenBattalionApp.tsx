@@ -1,0 +1,272 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Additional terms under GPL-3.0 Section 7(c) and 7(e) apply; see LICENSE and TRADEMARK.md.
+'use client';
+
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import Header from './Header';
+import ReferenceTab from './ReferenceTab';
+import OpenBattalionTab from './OpenBattalionTab';
+import ProfileTab from './ProfileTab';
+import BottomNavigation from './BottomNavigation';
+import PhoneShell from './PhoneShell';
+import { Army } from '../types/army';
+import ArmiesNotices from './ArmiesNotices';
+import {
+  LoadOutcome,
+  blockedOutcome,
+  loadArmiesFromStorage,
+  shouldReloadForStorageEvent,
+} from '../utils/storedArmies';
+import { SaveTracker, runSave, settleAfterSave, trackerAfterLoad } from '../utils/saveOutcome';
+import { guardArmiesSetter } from '../utils/readOnlyList';
+import { withNewArmyId } from '../utils/armyId';
+import { appendImportedArmies } from '../utils/armyLimits';
+import { createLatestRequest, createPendingTracker } from '../utils/latestRequest';
+import { STORAGE_UNAVAILABLE_NOTICE, getBrowserStorage } from '../utils/browserStorage';
+import {
+  getBrowserStorageManager,
+  requestStoragePersistence,
+  type StoragePersistenceStatus,
+} from '../utils/persistentStorage';
+import {
+  INITIAL_EDITION_VIEW,
+  chooseReferenceEdition,
+  dismissImportNotice,
+  headerPillLabel,
+} from '../utils/editionView';
+import type { AppTab } from '../utils/editionView';
+
+export default function OpenBattalionApp() {
+  const [activeTab, setActiveTab] = useState<AppTab>('openBattalion');
+  const [editionView, setEditionView] = useState(INITIAL_EDITION_VIEW); // never stored
+  const [armies, setArmies] = useState<Army[]>([]);
+  // Becomes true only after the initial load has been applied. The save effect
+  // is gated on it so the initial `[]` never overwrites stored data (including
+  // under StrictMode's double-invoked mount effects). It must be state, not a
+  // ref: a ref set in the load effect would already be true when the save
+  // effect runs in the same commit.
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [usageNotice, setUsageNotice] = useState<string | null>(null);
+  const dismissedUsage = useRef<string | null>(null);
+  // What storage holds as far as this tab knows, used to undo a save the browser refuses.
+  const tracker = useRef<SaveTracker>(trackerAfterLoad([]));
+  const [loadNotice, setLoadNotice] = useState<string | null>(null);
+  // Why the army view or edit closed (another tab changed the army). Kept here, not in the tab,
+  // so it is still there after a visit to another tab.
+  const [viewNotice, setViewNotice] = useState<string | null>(null);
+  const [saveBlocked, setSaveBlocked] = useState(false);
+  const [persistenceStatus, setPersistenceStatus] = useState<StoragePersistenceStatus>('unknown');
+  // True while the list is shown but read-only (the backup a lossy load needed could not be
+  // made, task 8.31). State for the screens; the ref is what `setArmiesGuarded` reads at call time.
+  const [readOnly, setReadOnly] = useState(false);
+  const readOnlyRef = useRef(false);
+  const [replaceToken, setReplaceToken] = useState(0);
+  // Incremented whenever a refused save reverts `armies`, so local action notices clear.
+  const [revertToken, setRevertToken] = useState(0);
+  // Only the newest load may apply its result: loads are async, so a slow older one can finish late.
+  const latestLoad = useRef(createLatestRequest()).current;
+  // True while a reload started by another tab's change is in flight. The save effect waits, so
+  // an edit made here cannot be written over what the other tab just saved, only to be replaced
+  // on screen when the reload applies. State (the effect must re-run when it clears); the tracker
+  // keeps it true while any reload is pending, so a superseded one cannot clear it early or leave it stuck.
+  const [reloading, setReloading] = useState(false);
+  const pendingReloads = useRef(createPendingTracker()).current;
+  // The first load, shared when StrictMode runs the mount effect twice (one read, one backup).
+  const firstLoad = useRef<Promise<LoadOutcome> | null>(null);
+
+  // Stable (only refs and state setters inside), so the effects below can list it as their
+  // one dependency and still run once. Applies a load and, only then, marks armies as loaded.
+  const applyLoaded = useCallback((outcome: LoadOutcome) => {
+    // A load never clears a save warning (6.20: only a later save or a dismiss does).
+    tracker.current = trackerAfterLoad(outcome.armies);
+    setArmies(outcome.armies);
+    setLoadNotice(outcome.notice);
+    setSaveBlocked(outcome.saveBlocked);
+    readOnlyRef.current = outcome.readOnly;
+    setReadOnly(outcome.readOnly);
+    setIsLoaded(true);
+  }, []);
+
+  // Load armies from localStorage on mount, through the safe-load path (async: it loads the
+  // factions' data). `isLoaded` becomes true only when the result is applied, so the save effect
+  // never runs on the initial `[]`. If the browser blocks storage (reading it throws), work in
+  // memory and never save.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const storage = getBrowserStorage(window);
+    if (storage === null) {
+      applyLoaded(blockedOutcome(STORAGE_UNAVAILABLE_NOTICE));
+      return;
+    }
+    const request = latestLoad.next();
+    firstLoad.current ??= loadArmiesFromStorage(storage).finally(() => {
+      firstLoad.current = null;
+    });
+    void firstLoad.current.then((outcome) => {
+      if (latestLoad.isLatest(request)) applyLoaded(outcome);
+    });
+    return () => latestLoad.cancel();
+  }, [applyLoaded, latestLoad]);
+
+  // Ask the browser for persistent storage once on mount; outcome never blocks or alters saves.
+  useEffect(() => {
+    let active = true;
+    const manager = getBrowserStorageManager(typeof window === 'undefined' ? undefined : window);
+    void requestStoragePersistence(manager).then((status) => {
+      if (active) setPersistenceStatus(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Another tab changed the stored list (`armies-v2`, or storage was cleared). Ignore the event
+  // payload and re-read CURRENT storage through the safe-load path, asynchronously; the request
+  // counter makes sure a slower, older load never applies after a newer one. Loop-free: `storage`
+  // events never fire in the writing tab, and the save below writes nothing when its JSON already
+  // equals storage. Loading normalises at most once (the result is stable under a second load), so
+  // at worst one extra write/reload settles it.
+  useEffect(() => {
+    const storage = getBrowserStorage(window);
+    if (storage === null) return;
+    const onStorage = (event: StorageEvent) => {
+      if (event.storageArea !== storage) return;
+      if (!shouldReloadForStorageEvent(storage, event.key)) return;
+      const request = latestLoad.next();
+      pendingReloads.begin();
+      setReloading(true);
+      // One settle path for applied, dropped and failed loads. The state updates share a tick,
+      // so the save effect sees the new armies and the cleared flag together.
+      const settle = (outcome: LoadOutcome | null) => {
+        pendingReloads.end();
+        if (outcome !== null && latestLoad.isLatest(request)) {
+          applyLoaded(outcome);
+          setReplaceToken((n) => n + 1);
+        }
+        setReloading(pendingReloads.isPending());
+      };
+      void loadArmiesFromStorage(storage).then(settle, () => settle(null));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [applyLoaded, latestLoad, pendingReloads]);
+
+  // Save armies whenever they change (`runSave` decides the outcome). If the browser refuses
+  // the write (storage full or blocked), the change is undone so the screen matches what is
+  // saved, and the user is warned. Never saves while unreadable stored data could not be
+  // backed up, or while another tab's change is being reloaded (it runs again once that clears).
+  // The effect re-runs after a revert and then writes nothing (see `runSave`).
+  useEffect(() => {
+    if (!isLoaded || saveBlocked || reloading || typeof window === 'undefined') return;
+    const storage = getBrowserStorage(window);
+    if (storage === null) return;
+    const step = runSave(storage, armies, tracker.current);
+    tracker.current = step.tracker;
+    const after = settleAfterSave(step);
+    if (after.saveError !== undefined) setSaveError(after.saveError);
+    if (after.revertArmies !== null) {
+      setArmies(after.revertArmies);
+      setEditionView(dismissImportNotice); // it may speak of an army the undo removed
+      setRevertToken((n) => n + 1);
+    }
+    if (after.usageNotice !== undefined) {
+      if (after.usageNotice === null) dismissedUsage.current = null;
+      setUsageNotice(after.usageNotice === dismissedUsage.current ? null : after.usageNotice);
+    }
+  }, [armies, isLoaded, saveBlocked, reloading]);
+
+  // What the screens get instead of `setArmies`: while read-only every change is dropped.
+  // (The load and the save effect's revert use the raw `setArmies`.)
+  const setArmiesGuarded = useMemo(
+    () => guardArmiesSetter(setArmies, () => readOnlyRef.current),
+    []
+  );
+
+  // "Clear All Armies": empty the list; a refused save brings the armies back (the save effect).
+  const handleClearAll = () => {
+    if (readOnlyRef.current || saveBlocked) return;
+    setArmiesGuarded([]);
+  };
+
+  const handleImportArmies = (imported: Army[]) => {
+    setArmiesGuarded((prev) => appendImportedArmies(prev, imported.map(withNewArmyId)));
+  };
+
+  // The notices about the saved armies belong to this tab alone (owner decision 2026-12-16).
+  const armiesTab = (
+    <>
+      <ArmiesNotices
+        saveError={saveError}
+        onDismissSaveError={() => setSaveError(null)}
+        usageNotice={usageNotice}
+        onDismissUsage={() => {
+          dismissedUsage.current = usageNotice;
+          setUsageNotice(null);
+        }}
+        loadNotice={loadNotice}
+        onDismissLoad={() => setLoadNotice(null)}
+        readOnly={readOnly}
+        importNotice={editionView.importNotice}
+        onDismissImport={() => setEditionView(dismissImportNotice)}
+        viewNotice={viewNotice}
+        onDismissView={() => setViewNotice(null)}
+      />
+      <OpenBattalionTab
+        armies={armies}
+        setArmies={setArmiesGuarded}
+        readOnly={readOnly}
+        replaceToken={replaceToken}
+        revertToken={revertToken}
+        onNotice={setViewNotice}
+        edition={editionView.edition}
+        onEditionViewChange={setEditionView}
+      />
+    </>
+  );
+
+  const renderActiveTab = () => {
+    // Components only ever see hydrated armies, so they wait for the load.
+    if (!isLoaded && activeTab !== 'reference') {
+      return (
+        <p role="status" className="mx-4 mt-4">
+          Loading armies…
+        </p>
+      );
+    }
+    switch (activeTab) {
+      case 'reference':
+        return (
+          <ReferenceTab
+            edition={editionView.referenceEdition}
+            onChooseEdition={(next) => setEditionView((prev) => chooseReferenceEdition(prev, next))}
+          />
+        );
+      case 'openBattalion':
+        return armiesTab;
+      case 'profile':
+        return (
+          <ProfileTab
+            armies={armies}
+            onClearAll={handleClearAll}
+            readOnly={readOnly}
+            saveBlocked={saveBlocked}
+            onImportArmies={handleImportArmies}
+            saveError={saveError}
+            persistenceStatus={persistenceStatus}
+          />
+        );
+      default:
+        return armiesTab;
+    }
+  };
+
+  return (
+    <PhoneShell
+      header={<Header editionLabel={headerPillLabel(activeTab, editionView)} />}
+      navigation={<BottomNavigation activeTab={activeTab} onTabChange={setActiveTab} />}
+    >
+      {renderActiveTab()}
+    </PhoneShell>
+  );
+}

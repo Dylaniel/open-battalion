@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Army, Unit } from '../types/army';
 import { createArmyUnit, copyArmyUnit } from '../utils/unitUtils';
+import { addUnit, deleteUnit, duplicateUnit, makeWarlord } from '../utils/armyActions';
+import type { ArmyAction } from '../utils/armyActions';
 import {
   countArmyItems,
   getArmyChangeError,
@@ -8,12 +10,10 @@ import {
   keepWithinArmyLimits,
 } from '../utils/armyLimits';
 import { getEdition } from '../editions/registry';
-import { applyArmyEdit } from '../utils/armyForm';
-import {
-  appendUnitToCategory,
-  getCategoryRoles,
-  getUnitsForCategory,
-} from '../utils/armyCategories';
+import { getForeignUnitWarnings } from '../utils/factionChange';
+import { applyRosterEdit } from '../utils/rosterConversion';
+import type { ArmyEditOutcome } from '../utils/rosterConversion';
+import { getUnitsForCategory, isOfferedUnder } from '../utils/armyCategories';
 import { CATEGORIES, getArmyUnits } from '../utils/armyDefinitions';
 import { useFactionUnits } from '../hooks/useFactionUnits';
 import { unitMatchesArmy } from '../utils/subFactions';
@@ -25,11 +25,16 @@ import WarlordWarningBanner from './WarlordWarningBanner';
 import CategorySection from './CategorySection';
 import ArmyTopBar from './ArmyTopBar';
 import CeilingAlert from './CeilingAlert';
+import ArmyNotice from './ArmyNotice';
 
 interface ArmyDetailTabProps {
   army: Army;
+  /** Changes only when a refused save reverted the stored list, clearing local notices. */
+  revertToken: number;
+  /** Changes only when another tab replaced the stored list. */
+  replaceToken: number;
   onBack: () => void;
-  // Functional updater rather than a plain Army: the caller (OpenForgeTab)
+  // Functional updater rather than a plain Army: the caller (OpenBattalionTab)
   // resolves this against the latest committed armies state, not a
   // snapshot captured at render time. This lets N rapid interactions
   // (duplicate/add/delete/etc.) all apply instead of racing against a
@@ -46,6 +51,8 @@ interface ArmyDetailTabProps {
 
 export default function ArmyDetailTab({
   army,
+  revertToken,
+  replaceToken,
   onBack,
   onArmyUpdate,
   isEditing,
@@ -59,14 +66,26 @@ export default function ArmyDetailTab({
   // displayed unit is derived below from the latest `army` prop on every
   // render, so it can never go stale after an update.
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
-  // Why the last add, duplicate or model-count change was refused (4,000-point ceiling).
+  // Why the last change was refused (`getArmyChangeError`, or a Warlord rule).
   const [ceilingError, setCeilingError] = useState<string | null>(null);
-  const { units: allUnits, loading } = useFactionUnits(army.edition, army.faction, army.subFaction);
+  // What the last change did besides what was asked (the Warlord mark moved).
+  const [notice, setNotice] = useState<string | null>(null);
+  // Clear local action notices when a refused save reverts the list (adjust during render).
+  const [lastRevertToken, setLastRevertToken] = useState(revertToken);
+  if (lastRevertToken !== revertToken) {
+    setLastRevertToken(revertToken);
+    setNotice(null);
+  }
+  const picker = useFactionUnits(army.edition, army.faction, army.subFaction);
+  const { units: allUnits, loading } = picker;
 
   const allArmyUnits = getArmyUnits(army);
   const currentPoints = getArmyTotalPoints(army);
   const isOverPoints = currentPoints > army.points;
-  const compositionWarnings = getEdition(army.edition).getCompositionWarnings(army);
+  const compositionWarnings = [
+    ...getEdition(army.edition).getCompositionWarnings(army),
+    ...getForeignUnitWarnings(army, picker),
+  ];
   const selectedUnit = selectedUnitId
     ? (allArmyUnits.find((u) => u.id === selectedUnitId) ?? null)
     : null;
@@ -86,54 +105,31 @@ export default function ArmyDetailTab({
   };
 
   // Get available units for selection
-  const getAvailableUnits = (category: string): Unit[] => {
-    const categoryRoles = getCategoryRoles(category);
-    let filteredUnits = categoryRoles
-      ? allUnits.filter((unit: Unit) => categoryRoles.includes(unit.role))
-      : allUnits;
-    filteredUnits = filteredUnits.filter((unit: Unit) =>
-      unitMatchesArmy(unit.faction, army.faction, army.subFaction, army.edition)
+  const getAvailableUnits = (category: string): Unit[] =>
+    allUnits.filter(
+      (unit: Unit) =>
+        isOfferedUnder(unit, category) &&
+        unitMatchesArmy(unit.faction, army.faction, army.subFaction, army.edition)
     );
-    return filteredUnits;
+
+  // Feedback (`error`/`notice`) reflects the rendered `army` snapshot, while `onArmyUpdate`
+  // always runs `action(prevArmy)` against the latest state (so rapid same-tick double clicks
+  // stay state-safe even if feedback lags by one click).
+  const runAction = (action: (target: Army) => ArmyAction): void => {
+    const { error, notice } = action(army);
+    setCeilingError(error);
+    setNotice(notice);
+    if (error === null) onArmyUpdate((prevArmy) => action(prevArmy).army);
   };
 
   //adds unit selected to the relevant category
   const handleAddUnit = (unit: Unit, category: string): void => {
     const armyUnit = createArmyUnit(unit);
-    if (refuseIfInvalid(appendUnitToCategory(army, category, armyUnit))) return;
-
-    onArmyUpdate((prevArmy) =>
-      keepWithinArmyLimits(prevArmy, appendUnitToCategory(prevArmy, category, armyUnit))
-    );
+    runAction((target) => addUnit(target, category, armyUnit));
   };
 
-  const handleDeleteUnit = (unitId: string, category: string) => {
-    setCeilingError(null);
-    onArmyUpdate((prevArmy) => {
-      const updatedArmy = { ...prevArmy };
-      switch (category) {
-        case 'Characters':
-          updatedArmy.characters = (prevArmy.characters || []).filter((u) => u.id !== unitId);
-          break;
-        case 'Battleline':
-          updatedArmy.battleline = (prevArmy.battleline || []).filter((u) => u.id !== unitId);
-          break;
-        case 'Dedicated Transports':
-          updatedArmy.dedicatedTransports = (prevArmy.dedicatedTransports || []).filter(
-            (u) => u.id !== unitId
-          );
-          break;
-        case 'Other Datasheets':
-          updatedArmy.otherDatasheets = (prevArmy.otherDatasheets || []).filter(
-            (u) => u.id !== unitId
-          );
-          break;
-        case 'Allied Units':
-          updatedArmy.alliedUnits = (prevArmy.alliedUnits || []).filter((u) => u.id !== unitId);
-          break;
-      }
-      return updatedArmy;
-    });
+  const handleDeleteUnit = (unitId: string) => {
+    runAction((target) => deleteUnit(target, unitId));
     setOpenMenuId(null);
   };
 
@@ -142,32 +138,14 @@ export default function ArmyDetailTab({
     // re-invoked by React) so each of N rapid clicks yields a distinct id
     // (see copyArmyUnit in unitUtils).
     const duplicatedUnit = copyArmyUnit(unit);
-    if (refuseIfInvalid(appendUnitToCategory(army, category, duplicatedUnit))) {
-      setOpenMenuId(null);
-      return;
-    }
-
-    onArmyUpdate((prevArmy) =>
-      keepWithinArmyLimits(prevArmy, appendUnitToCategory(prevArmy, category, duplicatedUnit))
-    );
+    runAction((target) => duplicateUnit(target, category, duplicatedUnit));
     setOpenMenuId(null);
   };
 
   const handleMakeWarlord = (unitId: string, category: string) => {
     if (category !== 'Characters') return; // Only characters can be warlord
 
-    setCeilingError(null);
-    onArmyUpdate((prevArmy) => {
-      const updatedArmy = { ...prevArmy };
-      if (updatedArmy.characters) {
-        // remove warlord from all characters, then assign the new one
-        updatedArmy.characters = updatedArmy.characters.map((u) => ({
-          ...u,
-          isWarlord: u.id === unitId,
-        }));
-      }
-      return updatedArmy;
-    });
+    runAction((target) => makeWarlord(target, unitId));
     setOpenMenuId(null);
   };
 
@@ -202,8 +180,11 @@ export default function ArmyDetailTab({
     setExpandedCategory(expandedCategory === category ? null : category);
   };
 
-  const handleEditArmy = (updatedData: Partial<Army>) => {
-    onArmyUpdate((prevArmy) => applyArmyEdit(prevArmy, updatedData));
+  const handleEditArmy = (data: Partial<Army>, { rosterUnits, notice }: ArmyEditOutcome) => {
+    onArmyUpdate((prevArmy) => applyRosterEdit(prevArmy, data, rosterUnits).army);
+    // Both speak of the army as it was: the edit may change the points limit or detachment behind them.
+    setCeilingError(null);
+    setNotice(notice);
     onEditEnd();
   };
 
@@ -217,18 +198,18 @@ export default function ArmyDetailTab({
 
   if (selectedUnit) {
     return (
-      <>
-        <CeilingAlert message={ceilingError} />
-        <UnitDetailTab
-          unit={selectedUnit}
-          otherArmyItemCounts={otherArmyItemCounts}
-          onBack={() => {
-            setCeilingError(null);
-            setSelectedUnitId(null);
-          }}
-          onUpdate={handleUnitUpdate}
-        />
-      </>
+      <UnitDetailTab
+        unit={selectedUnit}
+        army={army}
+        otherArmyItemCounts={otherArmyItemCounts}
+        listVersion={`${revertToken}:${replaceToken}`}
+        refusal={<CeilingAlert message={ceilingError} />}
+        onBack={() => {
+          setCeilingError(null);
+          setSelectedUnitId(null);
+        }}
+        onUpdate={handleUnitUpdate}
+      />
     );
   }
 
@@ -247,6 +228,7 @@ export default function ArmyDetailTab({
       />
 
       <CeilingAlert message={ceilingError} />
+      <ArmyNotice message={notice} onDismiss={() => setNotice(null)} />
 
       <div className="px-4 relative z-10">
         <ArmyHeaderCard army={army} onEdit={onEditStart} />
@@ -266,13 +248,14 @@ export default function ArmyDetailTab({
               onToggleCategory={() => handleToggleCategory(category)}
               onSelectUnit={(unitId) => {
                 setCeilingError(null);
+                setNotice(null);
                 setSelectedUnitId(unitId);
               }}
               onToggleMenu={(unitId) => setOpenMenuId(openMenuId === unitId ? null : unitId)}
               onCloseMenu={() => setOpenMenuId(null)}
               onDuplicate={(unit) => handleDuplicateUnit(unit, category)}
               onMakeWarlord={(unitId) => handleMakeWarlord(unitId, category)}
-              onDelete={(unitId) => handleDeleteUnit(unitId, category)}
+              onDelete={handleDeleteUnit}
               onAddUnit={(unit) => handleAddUnit(unit, category)}
             />
           ))}

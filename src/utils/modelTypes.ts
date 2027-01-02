@@ -24,7 +24,8 @@ export interface ModelType {
 /**
  * - `oneModel`: min = max = 1 over the priced tiers (a sergeant, a character, a vehicle).
  * - `optionalOne`: min 0, max 1 (Corsair Voidscarred's Shade Runner).
- * - `fixed`: min = max above 1 (the Battle Sisters type, any type of a one-tier unit).
+ * - `fixed`: min = max above 1 (the Battle Sisters type, any type of a one-tier unit). No header
+ *   counter unless a saved unit holds more (`TypeView.showsCounter`).
  * - `pool`: anything else; its total can change.
  */
 export type ModelTypeKind = 'oneModel' | 'optionalOne' | 'fixed' | 'pool';
@@ -100,6 +101,25 @@ export const getModelTypeKind = (unit: Unit, type: ModelType): ModelTypeKind => 
   if (min === 0 && max === 1) return 'optionalOne';
   if (min === max && min > 1) return 'fixed';
   return 'pool';
+};
+
+/**
+ * Whether the type is one model every priced size has, split over several loadout groups (a
+ * Sergeant): no group's minimum holds it, so the type's own minimum of 1 is what requires it
+ * (task 21.24). A saved army can be without it.
+ */
+export const isRequiredSplitModel = (unit: Unit, type: ModelType): boolean =>
+  type.members.length > 1 &&
+  type.members.every((m) => m.minQuantity === 0) &&
+  getModelTypeKind(unit, type) === 'oneModel';
+
+/**
+ * Whether a type is drawn by its one ModelGroup's choice groups (checkboxes) and not by items: one
+ * model, or an optional one, with a single loadout.
+ */
+export const isSingleModelType = (unit: Unit, type: ModelType): boolean => {
+  const kind = getModelTypeKind(unit, type);
+  return (kind === 'oneModel' || kind === 'optionalOne') && type.members.length === 1;
 };
 
 /**

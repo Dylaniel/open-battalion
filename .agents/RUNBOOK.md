@@ -1,10 +1,10 @@
-# OpenForge — Runbook
+# OpenBattalion — Runbook
 
 How to run, check and test the app in this environment. Read it before running the dev server, building, or driving the browser. These are hard-won quirks; following them avoids false failures.
 
 ## Running the app
 
-- `.claude/launch.json` defines **`openforge-dev`** (`npm run dev`, port 3000). Start it with `mcp__Claude_Browser__preview_start` using `name: "openforge-dev"`, then `navigate` to http://localhost:3000.
+- `.claude/launch.json` defines **`openbattalion-dev`** (`npm run dev`, port 3000). Start it with `mcp__Claude_Browser__preview_start` using `name: "openbattalion-dev"`, then `navigate` to http://localhost:3000.
 - **Leave the dev server running when you finish.** Other agents may be using it; don't call `preview_stop` unless your brief says to.
 
 ## Reading and driving the page
@@ -25,16 +25,17 @@ The dev server, the browser profile and `localStorage` are shared. Two agents dr
 
 ## Type-check, lint, tests and build
 
-- **Check code with `npm run verify`:** type-check, lint, tests, doc checks and the game-data check, all at once in about 20 seconds, one line each. It says so when the real-data tests were skipped because the data isn't linked: that is not a full check. Add `-- --data` for data or parser work. For one check alone: `npx tsc --noEmit`, `npx next lint --max-warnings 0` and `npm test`.
+- **Check code with `npm run verify`:** type-check, lint, tests, doc checks and the game-data check, all at once in about 20 seconds, one line each. Public clones run all `HAS_REAL_DATA` tests against `src/data/public/`; without the optional private library linked, `verify` notes that private-library-only (`HAS_PRIVATE_DATA`) tests were skipped. Add `-- --data` for data or parser work. For one check alone: `npx tsc --noEmit`, `npx next lint --max-warnings 0` and `npm test`.
 - **Tests:** `npm test` runs every Vitest test once (`vitest run`, config in `vitest.config.mts`: `src/**/*.test.ts` and `scripts/**/*.test.ts`, node environment, no globals). `npm run test:watch` reruns on change. Vitest needs Node `^22.12` or later; this machine and CI run Node 22.
 - **After changing dependencies,** prove the lockfile installs the way CI does: copy only `package.json` and `package-lock.json` into an empty scratch folder and run `npm ci --ignore-scripts --no-audit --no-fund` there. `npm install` can pass where CI's `npm ci` fails: with a lockfile already present, npm 10 only warns about a peer conflict (`npm warn ERESOLVE overriding peer dependency`) and installs anyway, while `npm ci` on the same lockfile stops with ERESOLVE. That happened in 7.11 (Vitest 5 wants `@types/node` >= 22; the project had `^20`; reproduced with npm 10.9.2). Treat that warning as an error.
 - **After pulling or merging a dependency change,** run `npm ci` in that checkout before the checks, or `npm test` and `tsc` run against stale `node_modules`.
-- **Don't run `npm run build` while the dev server is running.** They share `.next`, and building corrupts it, giving spurious 500 errors and `ENOENT routes-manifest.json`. If that happens: stop the preview, delete `.next`, and restart the preview.
+- **Don't run `npm run build` while the dev server is running.** They share `.next`, and building corrupts it, giving spurious 500 errors and `ENOENT routes-manifest.json`. `prebuild` (`scripts/check-no-dev-server.mjs`) now refuses to build while port 3000 is listening. If that still happens: stop the preview, delete `.next`, and restart the preview.
+- **Static export:** `npm run build` uses `output: 'export'`, writes static files to `out/` (gitignored), and runs `scripts/stamp-sw.mjs` to stamp the generated service worker inside `out/` with a build hash. Serve `out/` with a static host or Firebase Hosting (`firebase.json`); `npm start` is not used.
 - **Lint must be clean:** zero warnings and zero errors. CI fails on any warning (task 7.6).
 
 ## Git hooks
 
-`npm install` (or `npm run prepare`) points git at `.githooks/`, for the main checkout and every worktree. `.githooks/pre-commit` blocks direct non-`.md` commits and renames on `main` (allowing real merge commits with MERGE_HEAD and explicit `OPENFORGE_OWNER_WAIVER=1` with a notice) and runs `scripts/check-no-game-data.mjs --staged`; `.githooks/commit-msg` requires a non-empty `[Model: ...]` final line and a non-merge subject of at most 72 characters; `pre-push` runs `scripts/check-no-game-data.mjs`. If one blocks you, fix the issue or take the file out; if it blocks something legitimate, stop and report. Never pass `--no-verify`.
+`npm install` (or `npm run prepare`) points git at `.githooks/`, for the main checkout and every worktree. `.githooks/pre-commit` blocks direct non-`.md` commits and renames on `main` (allowing real merge commits with MERGE_HEAD and explicit `OPENBATTALION_OWNER_WAIVER=1` with a notice) and runs `scripts/check-no-game-data.mjs --staged`; `.githooks/commit-msg` requires a non-empty `[Model: ...]` final line and a non-merge subject of at most 72 characters; `pre-push` runs `scripts/check-no-game-data.mjs`. If one blocks you, fix the issue or take the file out; if it blocks something legitimate, stop and report. Never pass `--no-verify`.
 
 In Claude Code and Antigravity, `scripts/agent-guard/` also checks each command and file write before it runs, and blocks deletes that could reach the linked data, edits to that data, and skipping the git hooks. If it blocks you, do what its message says or report it; don't reach the same end another way. Its known gaps are in `scripts/README.md`.
 
@@ -44,7 +45,7 @@ In Claude Code and Antigravity, `scripts/agent-guard/` also checks each command 
 - Any lint warning fails the job, as does any error or failing test.
 - The job log needs a GitHub sign-in, but step results don't: `curl -s ".../actions/runs/<run id>/jobs"` lists each step's `conclusion`, which is enough to see whether `npm ci`, a check or the build failed.
 - The repository is public, so the result of a branch's latest run can be read without signing in:
-  `curl -s "https://api.github.com/repos/Dylaniel/warhammer-army-builder/actions/runs?branch=<branch>&per_page=1"` (look at `head_sha`, `status` and `conclusion`).
+  `curl -s "https://api.github.com/repos/Dylaniel/open-battalion/actions/runs?branch=<branch>&per_page=1"` (look at `head_sha`, `status` and `conclusion`).
 
 ## Shell and platform
 

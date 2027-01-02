@@ -1,5 +1,6 @@
+import fs from 'node:fs';
 import { afterEach, beforeAll, describe, it, expect, vi } from 'vitest';
-import type { ModelGroup, Unit } from '../types/army';
+import type { Army, ModelGroup, Unit } from '../types/army';
 import {
   applyModelGroupDelta,
   calculateArmyPoints,
@@ -9,16 +10,24 @@ import {
   describeUnitComposition,
   generateArmyUnitId,
   getModelGroupBounds,
+  getStartingComposition,
   getDisplayStats,
   getSafeUnitPoints,
   getUnitModelCeiling,
   getUnitPickerPrice,
   getUnitMinModels,
+  getUsableTiers,
+  getWarlordStatus,
+  hasSizeRaisedMin,
   moveModel,
   normalizeModelGroupComposition,
   resolveModelGroupPoints,
 } from './unitUtils';
 import { HERO, heroWith } from './testCrucibleUnit';
+import { byTypeUnit, swapUnit } from './testMakeupUnits';
+import { isUnitChanged } from './unitChanges';
+import { normalizeStoredUnit } from './unitNormalize';
+import { getUnitTypeWarnings } from './unitTypeWargear';
 import { getItemPrice } from './itemPrice';
 import { getModelTypes } from './modelTypes';
 import { buildItems, countItem, countUnitItems } from './typeItems';
@@ -26,7 +35,7 @@ import { effectiveWargear } from './wargearSelection';
 import { CHIEF, HOOK, paidUnit, SHIELD, WALKER } from './testPaidUnit';
 import unitsJson from '../data/units.json';
 import { composeChapterRoster } from './chapterRoster';
-import { HAS_REAL_DATA, loadRealFactionSync } from './testRealData';
+import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
 
 let blackTemplars: Unit[] = [];
 let adeptaSororitas: Unit[] = [];
@@ -520,6 +529,22 @@ describe.runIf(HAS_REAL_DATA)('composition bounds with limit modifiers (task 6.9
     expect(boundsAt(10).min).toBe(0);
   });
 
+  it('allows the second special weapon veteran from 9 models (the click reaches 10) and shows max 1', () => {
+    const nine = squadOf(9, 1);
+    expect(getModelGroupBounds(nine, special(nine), nine.composition!)).toEqual({ min: 0, max: 1 });
+    expect(applyModelGroupDelta(nine, special(nine), -1)[SPECIAL]).toBe(0);
+    expect(applyModelGroupDelta(nine, special(nine), 1)[SPECIAL]).toBe(2);
+  });
+
+  it('stops at the unit ceiling and minimum', () => {
+    const ten = squadOf(10, 1);
+    expect(applyModelGroupDelta(ten, special(ten), 1)[SPECIAL]).toBe(1);
+    const five = squadOf(5, 0);
+    const bolt = five.modelGroups![BOLT];
+    expect(applyModelGroupDelta(five, bolt, -1)[BOLT]).toBe(4);
+    expect(applyModelGroupDelta(five, bolt, 1)[BOLT]).toBe(5);
+  });
+
   it('reads the raw bounds for a group without modifiers', () => {
     const unit = squadOf(10, 1);
     expect(getModelGroupBounds(unit, unit.modelGroups![BOLT], unit.composition!)).toEqual({
@@ -680,13 +705,27 @@ describe.runIf(HAS_REAL_DATA)('moveModel (task 8.03)', () => {
   });
 
   it('refuses a move past the range a group can ever take (Sword Brethren second claws)', () => {
-    // Two stacked "+1" maximums make the effective limit 2 at 10 models, but the potential
-    // maximum, which load clamps to, is 1: a count of 2 would not survive a save.
+    // Task 21.11: two stacked "+1" maximums add up, so a second pair at 10 models is within the
+    // range load clamps to (it was 1 before, and the second pair could not be clicked).
     const sword = (blackTemplars as unknown as Unit[]).find(
       (u) => u.id === 'sword-brethren-squad'
     ) as Unit;
-    const c = { 'sword-brother': 9, 'sword-brother-w-twin-lightning-claws': 1 };
+    const c = { 'sword-brother': 8, 'sword-brother-w-twin-lightning-claws': 2 };
     expect(moveModel(sword, c, 'sword-brother', 'sword-brother-w-twin-lightning-claws')).toBe(c);
+    const one = { 'sword-brother': 9, 'sword-brother-w-twin-lightning-claws': 1 };
+    expect(moveModel(sword, one, 'sword-brother', 'sword-brother-w-twin-lightning-claws')).toEqual(
+      c
+    );
+    // The header's engine and load read the same bounds.
+    const claws = sword.modelGroups!['sword-brother-w-twin-lightning-claws'];
+    expect(applyModelGroupDelta({ ...sword, composition: one }, claws, 1)).toEqual({
+      'sword-brother': 9,
+      'sword-brother-w-twin-lightning-claws': 1,
+    });
+    const nine = { 'sword-brother': 8, 'sword-brother-w-twin-lightning-claws': 1 };
+    const added = applyModelGroupDelta({ ...sword, composition: nine }, claws, 1);
+    expect(added['sword-brother-w-twin-lightning-claws']).toBe(2);
+    expect(normalizeModelGroupComposition(sword, added)).toEqual(added);
     const none = { 'sword-brother': 10, 'sword-brother-w-twin-lightning-claws': 0 };
     expect(moveModel(sword, none, 'sword-brother', 'sword-brother-w-twin-lightning-claws')).toEqual(
       { 'sword-brother': 9, 'sword-brother-w-twin-lightning-claws': 1 }
@@ -1006,5 +1045,579 @@ describe('the weapon step of a [Crucible] character', () => {
     expect(calculateUnitWargearPoints(unit)).toBe(0);
     unit.wargear = { [HERO]: { knife: 3 } };
     expect(calculateUnitWargearPoints(unit)).toBe(7);
+  });
+});
+
+describe('getUsableTiers and getUnitPickerPrice (malformed tier guards)', () => {
+  it('getUsableTiers rejects empty-model compositions, non-finite/non-number points, null, arrays, and non-objects', () => {
+    const unit = makeUnit({
+      pointTiers: [
+        null as unknown as { composition: Record<string, number>; points: number },
+        ['bad'] as unknown as { composition: Record<string, number>; points: number },
+        'bad' as unknown as { composition: Record<string, number>; points: number },
+        { composition: {}, points: 10 },
+        { composition: { a: 0 }, points: 10 },
+        { composition: { a: 5 }, points: NaN },
+        { composition: { a: 5 }, points: Infinity },
+        { composition: { a: 5 }, points: -Infinity },
+        { composition: { a: 5 }, points: '100' as unknown as number },
+        { composition: { a: 5 }, points: 0 },
+        { composition: { a: 10 }, points: 120 },
+      ],
+    });
+    expect(getUsableTiers(unit)).toEqual([
+      { composition: { a: 5 }, points: 0 },
+      { composition: { a: 10 }, points: 120 },
+    ]);
+  });
+
+  it('getUnitPickerPrice survives null, [null], string pointTiers, empty-model tiers, and non-finite prices', () => {
+    const cases: Array<{ unit: Unit; expected: number }> = [
+      { unit: makeUnit({ basePoints: 45, pointTiers: null as unknown as [] }), expected: 45 },
+      {
+        unit: makeUnit({
+          basePoints: 45,
+          pointTiers: [null] as unknown as {
+            composition: Record<string, number>;
+            points: number;
+          }[],
+        }),
+        expected: 45,
+      },
+      { unit: makeUnit({ basePoints: 45, pointTiers: 'bad' as unknown as [] }), expected: 45 },
+      {
+        unit: makeUnit({ basePoints: 45, pointTiers: [{ composition: {}, points: 10 }] }),
+        expected: 45,
+      },
+      {
+        unit: makeUnit({
+          basePoints: 45,
+          pointTiers: [
+            { composition: { a: 5 }, points: NaN },
+            { composition: { a: 5 }, points: Infinity },
+          ],
+        }),
+        expected: 45,
+      },
+      {
+        unit: makeUnit({
+          basePoints: NaN,
+          pointTiers: [{ composition: { a: 5 }, points: -Infinity }],
+        }),
+        expected: 0,
+      },
+      {
+        unit: makeUnit({
+          basePoints: 50,
+          pointTiers: [
+            { composition: { a: 5 }, points: 0 },
+            { composition: { a: 10 }, points: 80 },
+          ],
+        }),
+        expected: 0,
+      },
+      {
+        unit: makeUnit({
+          basePoints: 0,
+          pointTiers: [],
+        }),
+        expected: 0,
+      },
+    ];
+    for (const { unit, expected } of cases) {
+      expect(() => getUnitPickerPrice(unit)).not.toThrow();
+      expect(getUnitPickerPrice(unit)).toBe(expected);
+    }
+  });
+
+  it('getUsableTiers rejects negative finite tier.points while preserving 0 and positive finite values', () => {
+    const unit = makeUnit({
+      pointTiers: [
+        { composition: { a: 5 }, points: -1 },
+        { composition: { a: 5 }, points: -10 },
+        { composition: { a: 5 }, points: -0.5 },
+        { composition: { a: 5 }, points: 0 },
+        { composition: { a: 10 }, points: 95 },
+      ],
+    });
+    expect(getUsableTiers(unit)).toEqual([
+      { composition: { a: 5 }, points: 0 },
+      { composition: { a: 10 }, points: 95 },
+    ]);
+  });
+
+  it('getUnitPickerPrice ignores negative finite tier.points and never returns a negative price', () => {
+    const cases: Array<{ unit: Unit; expected: number }> = [
+      {
+        unit: makeUnit({
+          basePoints: 50,
+          pointTiers: [
+            { composition: { a: 5 }, points: -10 },
+            { composition: { a: 10 }, points: 80 },
+          ],
+        }),
+        expected: 80,
+      },
+      {
+        unit: makeUnit({
+          basePoints: 50,
+          pointTiers: [
+            { composition: { a: 5 }, points: -1 },
+            { composition: { a: 5 }, points: 0 },
+            { composition: { a: 10 }, points: 80 },
+          ],
+        }),
+        expected: 0,
+      },
+      {
+        unit: makeUnit({
+          basePoints: 45,
+          pointTiers: [
+            { composition: { a: 5 }, points: -10 },
+            { composition: { a: 10 }, points: -0.5 },
+          ],
+        }),
+        expected: 45,
+      },
+      {
+        unit: makeUnit({
+          basePoints: -25,
+          pointTiers: [{ composition: { a: 5 }, points: -10 }],
+        }),
+        expected: 0,
+      },
+    ];
+    for (const { unit, expected } of cases) {
+      const price = getUnitPickerPrice(unit);
+      expect(price).toBeGreaterThanOrEqual(0);
+      expect(price).toBe(expected);
+    }
+  });
+
+  it('prices unitWargear selections via wargearPoints in calculateUnitWargearPoints and calculateUnitPoints', () => {
+    const unit = makeUnit({
+      basePoints: 50,
+      pointTiers: [{ composition: { a: 5 }, points: 50 }],
+      modelGroups: {
+        a: {
+          id: 'a',
+          name: 'A',
+          category: 'follower',
+          stats: {
+            movement: 6,
+            toughness: 4,
+            save: '4+',
+            wounds: 1,
+            leadership: '7+',
+            objectiveControl: 1,
+          },
+          minQuantity: 5,
+          maxQuantity: 5,
+          availableOptions: [],
+          equippedWargear: [],
+        },
+      },
+      unitWargearGroups: [{ id: 'charm', name: 'Charm', min: 0, max: 2, defaultOptionIds: [] }],
+      unitWargearOptions: [
+        { id: 'charm', description: 'Wargear: Charm', name: 'Charm', groupId: 'charm' },
+      ],
+      wargearPoints: { charm: 10 },
+      composition: { a: 5 },
+      unitWargear: { charm: 2 },
+    });
+    expect(calculateUnitWargearPoints(unit)).toBe(20);
+    expect(calculateUnitPoints(unit)).toBe(70);
+  });
+});
+
+describe('starting picks of a new unit (task 21.24)', () => {
+  /** Two models that start with a paid gun, two of one item each, and a price for it. */
+  const sheet = (): Unit =>
+    makeUnit({
+      wargearPoints: { gun: 5 },
+      modelGroups: {
+        gunner: {
+          ...group('gunner', 2, 2),
+          wargearGroups: [
+            {
+              id: 'extra',
+              name: 'Extra',
+              min: 0,
+              max: 1,
+              defaultOptionIds: [],
+              startOptionIds: ['extra-gun'],
+            },
+          ],
+          availableOptions: [
+            { id: 'extra-gun', name: 'Gun', description: 'Gun', groupId: 'extra' },
+          ],
+        },
+      },
+      pointTiers: [{ composition: { gunner: 2 }, points: 40 }],
+    });
+
+  it('are stored on the unit, and are in its price and the picker price', () => {
+    const unit = createArmyUnit(sheet());
+    expect(unit.wargear).toEqual({ gunner: { 'extra-gun': 2 } });
+    expect(unit.totalPoints).toBe(50);
+    expect(getUnitPickerPrice(sheet())).toBe(50);
+  });
+
+  it('leave a unit without them with no wargear field', () => {
+    expect('wargear' in createArmyUnit(squad())).toBe(false);
+  });
+});
+
+describe('getDisplayStats and the models of a new squad', () => {
+  const stats = (wounds: number) => ({
+    movement: 6,
+    toughness: 4,
+    save: 3,
+    wounds,
+    leadership: 6,
+    objectiveControl: 2,
+  });
+  const group = (id: string, min: number, category: 'leader' | 'follower', wounds: number) =>
+    ({
+      id,
+      name: id,
+      category,
+      stats: stats(wounds),
+      minQuantity: min,
+      maxQuantity: 5,
+      equippedWargear: [],
+      availableOptions: [],
+    }) as ModelGroup;
+  const squad = (...groups: ModelGroup[]): Unit =>
+    makeUnit({ modelGroups: Object.fromEntries(groups.map((g) => [g.id, g])) });
+
+  it('skips a leader group a new squad has none of', () => {
+    const unit = squad(group('atv', 0, 'leader', 8), group('bikes', 3, 'follower', 4));
+    expect(getDisplayStats(unit).wounds).toBe(4);
+  });
+
+  it('prefers the first leader group among those fielded', () => {
+    const unit = squad(
+      group('spare', 0, 'leader', 9),
+      group('troops', 4, 'follower', 2),
+      group('sergeant', 1, 'leader', 3)
+    );
+    expect(getDisplayStats(unit).wounds).toBe(3);
+  });
+
+  describe.skipIf(!HAS_REAL_DATA)('over the public data', () => {
+    it('takes every unit preview from a model its new squad has', () => {
+      const slugs = fs
+        .readdirSync(REAL_DATA_DIR)
+        .filter((file) => file.endsWith('.json'))
+        .map((file) => file.replace(/\.json$/, ''));
+      const wrong: string[] = [];
+      for (const unit of slugs.flatMap(loadRealFactionSync)) {
+        const added = createArmyUnit(unit);
+        const groups = Object.entries(unit.modelGroups ?? {});
+        const fielded = groups.filter(([id]) => (added.composition?.[id] ?? 0) > 0);
+        const shown = getDisplayStats(unit);
+        const ok = fielded.length
+          ? fielded.some(([, g]) => g.stats === shown)
+          : shown === (groups[0]?.[1].stats ?? unit.stats);
+        if (!shown || !ok) wrong.push(`${unit.faction}: ${unit.id}`);
+      }
+      expect(wrong).toEqual([]);
+    }, 60_000);
+  });
+});
+
+describe('hasSizeRaisedMin and shrinking across a size-stepped minimum (task 21.13)', () => {
+  const stats = {
+    movement: 6,
+    toughness: 3,
+    save: '5+',
+    wounds: 1,
+    leadership: '7+',
+    objectiveControl: 1,
+  };
+  const group = (
+    id: string,
+    minQuantity: number,
+    maxQuantity: number,
+    limitModifiers?: ModelGroup['limitModifiers']
+  ): ModelGroup => ({
+    id,
+    name: id,
+    category: 'follower',
+    stats,
+    minQuantity,
+    maxQuantity,
+    equippedWargear: [],
+    availableOptions: [],
+    ...(limitModifiers ? { limitModifiers } : {}),
+  });
+
+  it('detects only conditional modifiers that raise min above minQuantity', () => {
+    expect(hasSizeRaisedMin(group('plain', 1, 2))).toBe(false);
+    expect(
+      hasSizeRaisedMin(
+        group('set-up', 1, 2, [
+          {
+            field: 'min',
+            op: 'set',
+            value: 2,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(true);
+    expect(
+      hasSizeRaisedMin(
+        group('add-up', 1, 2, [
+          {
+            field: 'min',
+            op: 'add',
+            value: 1,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(true);
+    expect(hasSizeRaisedMin(group('uncond', 1, 2, [{ field: 'min', op: 'set', value: 2 }]))).toBe(
+      false
+    );
+    expect(
+      hasSizeRaisedMin(
+        group('set-same', 2, 4, [
+          {
+            field: 'min',
+            op: 'set',
+            value: 2,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(false);
+    expect(
+      hasSizeRaisedMin(
+        group('max-only', 1, 2, [
+          {
+            field: 'max',
+            op: 'set',
+            value: 2,
+            when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+          },
+        ])
+      )
+    ).toBe(false);
+  });
+
+  it('allows applyModelGroupDelta to shrink down to group.minQuantity when min is size-raised', () => {
+    const sgt = group('sgt', 1, 2, [
+      {
+        field: 'max',
+        op: 'set',
+        value: 1,
+        when: { count: { kind: 'models' }, op: 'atMost', value: 10 },
+      },
+      {
+        field: 'min',
+        op: 'set',
+        value: 2,
+        when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+      },
+    ]);
+    const trp = group('trp', 6, 18, [
+      {
+        field: 'max',
+        op: 'set',
+        value: 9,
+        when: { count: { kind: 'models' }, op: 'atMost', value: 10 },
+      },
+      {
+        field: 'min',
+        op: 'set',
+        value: 12,
+        when: { count: { kind: 'models' }, op: 'atLeast', value: 11 },
+      },
+    ]);
+    const unit: Unit = {
+      id: 'two-size',
+      name: 'Two Size',
+      faction: 'Test',
+      role: 'TROOPS',
+      stats,
+      basePoints: 60,
+      modelGroups: { sgt, trp },
+      pointTiers: [
+        { points: 60, composition: { sgt: 1, trp: 9 } },
+        { points: 120, composition: { sgt: 2, trp: 18 } },
+      ],
+      composition: { sgt: 2, trp: 18 },
+      abilities: [],
+      weapons: [],
+      options: [],
+      selectedOptions: [],
+      totalPoints: 120,
+    };
+    // 2 sgt + 18 trp = 20 -> shrink sgt to 1 (total 19 >= 11, where sgt effective min is 2).
+    expect(applyModelGroupDelta(unit, sgt, -1)).toEqual({ sgt: 1, trp: 18 });
+    // Cannot drop sgt below its own minQuantity (1).
+    expect(applyModelGroupDelta({ ...unit, composition: { sgt: 1, trp: 18 } }, sgt, -1)).toEqual({
+      sgt: 1,
+      trp: 18,
+    });
+    // Cannot drop below unit minimum (10).
+    expect(applyModelGroupDelta({ ...unit, composition: { sgt: 2, trp: 8 } }, sgt, -1)).toEqual({
+      sgt: 2,
+      trp: 8,
+    });
+  });
+});
+
+describe('pricing by model type (pointsByType, task 21.97)', () => {
+  /** The made-up unit's price lines, written out apart from the code under test. */
+  const expected = (veterans: number, recruits: number): number => {
+    if (veterans <= 4 && recruits === 0) return 100;
+    if (veterans <= 4 && recruits <= 5) return 150;
+    return recruits === 0 ? 180 : 300;
+  };
+
+  it('charges every make-up the cheapest line that holds each type, over any loadouts', () => {
+    const unit = byTypeUnit();
+    for (let veterans = 4; veterans <= 9; veterans += 1) {
+      for (let recruits = 0; recruits <= 10; recruits += 1) {
+        for (const axes of [0, 1, veterans]) {
+          const composition = {
+            chief: 1,
+            veteran: veterans - axes,
+            'veteran-w-axe': axes,
+            recruit: recruits,
+          };
+          expect([veterans, recruits, axes, resolveModelGroupPoints(unit, composition)]).toEqual([
+            veterans,
+            recruits,
+            axes,
+            expected(veterans, recruits),
+          ]);
+        }
+      }
+    }
+  });
+
+  it('rounds a make-up no line lists up, per type and not by the total', () => {
+    const unit = byTypeUnit();
+    // 10 models, as many as the smallest 5-Veteran line has, but Recruits it does not hold.
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 5, recruit: 4 })).toBe(300);
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 4, recruit: 6 })).toBe(300);
+  });
+
+  it('charges the line with the most models when none holds the squad', () => {
+    expect(resolveModelGroupPoints(byTypeUnit(), { chief: 1, veteran: 11, recruit: 0 })).toBe(300);
+  });
+
+  it('leaves a unit without the flag priced by its total', () => {
+    const unit = byTypeUnit();
+    delete unit.pointsByType;
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 5, recruit: 4 })).toBe(150);
+    expect(resolveModelGroupPoints(unit, { chief: 1, veteran: 5 })).toBe(150);
+  });
+});
+
+describe('a new unit with two make-ups (modelSwap, task 21.97)', () => {
+  it('starts as the standard squad, not as the smaller one', () => {
+    const unit = swapUnit();
+    expect(getUnitMinModels(unit)).toBe(9);
+    expect(getStartingComposition(unit)).toEqual({
+      trooper: 9,
+      'gun-team': 0,
+      'trooper-w-melta': 0,
+      'trooper-w-flamer': 0,
+      chief: 1,
+    });
+    const added = createArmyUnit(unit);
+    expect(added.composition).toEqual(getStartingComposition(unit));
+    expect(added.totalPoints).toBe(100);
+    expect(getUnitPickerPrice(unit)).toBe(100);
+  });
+
+  it('is unchanged until a make-up or a count differs (the delete question)', () => {
+    const added = createArmyUnit(swapUnit());
+    expect(isUnitChanged(added)).toBe(false);
+    const smaller = { ...added, composition: { ...added.composition, trooper: 7, 'gun-team': 1 } };
+    expect(isUnitChanged(smaller)).toBe(true);
+  });
+
+  it('keeps a saved smaller squad as it is', () => {
+    const composition = {
+      trooper: 6,
+      'gun-team': 1,
+      'trooper-w-melta': 1,
+      'trooper-w-flamer': 0,
+      chief: 1,
+    };
+    expect(normalizeModelGroupComposition(swapUnit(), composition)).toEqual(composition);
+  });
+
+  const stored = (composition: Record<string, number> | undefined): Unit => ({
+    ...createArmyUnit(swapUnit()),
+    composition,
+  });
+  const squad = (trooper: number, team: number, melta = 0, flamer = 0) => ({
+    trooper,
+    'gun-team': team,
+    'trooper-w-melta': melta,
+    'trooper-w-flamer': flamer,
+    chief: 1,
+  });
+
+  it.each<[string, Record<string, number> | undefined, Record<string, number>]>([
+    ['no composition', undefined, squad(9, 0)],
+    ['an empty composition', {}, squad(9, 0)],
+    ['the Chief and 2 special weapons', { chief: 1, 'trooper-w-melta': 2 }, squad(7, 0, 2)],
+    ['a short squad with the Team at 0', squad(6, 0, 1, 1), squad(7, 0, 1, 1)],
+    ['a complete standard squad', squad(7, 0, 1, 1), squad(7, 0, 1, 1)],
+    ['a complete squad with the Team', squad(6, 1, 1), squad(6, 1, 1)],
+    ['a partial squad with the Team', { 'gun-team': 1 }, squad(7, 1)],
+  ])('loads %s without swapping make-ups', (_label, composition, expected) => {
+    const loaded = normalizeStoredUnit(stored(composition));
+    expect(loaded.composition).toEqual(expected);
+    expect(getUnitTypeWarnings(loaded)).toEqual([]);
+  });
+
+  it('raises a unit without a swap only to its smallest tier, as before', () => {
+    const unit = swapUnit();
+    delete unit.modelSwap;
+    expect(normalizeModelGroupComposition(unit, { chief: 1, 'trooper-w-melta': 2 })).toEqual(
+      squad(6, 0, 2)
+    );
+  });
+
+  it('leaves a unit without a swap starting at its fewest', () => {
+    const unit = byTypeUnit();
+    expect(getStartingComposition(unit)).toEqual(normalizeModelGroupComposition(unit, undefined));
+  });
+});
+
+describe('getWarlordStatus', () => {
+  it('ignores null or undefined entries in army.characters without throwing', () => {
+    const army = {
+      id: 'a1',
+      armyName: 'Test',
+      edition: '10th',
+      faction: 'Orks',
+      detachment: 'War Horde',
+      points: 2000,
+      characters: [null as unknown as Unit, undefined as unknown as Unit],
+      battleline: [],
+      dedicatedTransports: [],
+      otherDatasheets: [],
+      alliedUnits: [],
+    } satisfies Army;
+    expect(getWarlordStatus(army)).toEqual({ state: 'no-warlord-designated' });
+    expect(
+      getWarlordStatus({
+        ...army,
+        characters: [null as unknown as Unit, makeUnit({ isWarlord: true })],
+      })
+    ).toEqual({
+      state: 'ok',
+    });
   });
 });

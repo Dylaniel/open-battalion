@@ -11,7 +11,8 @@ import {
 import { resolveUnit } from './resolveUnit';
 import { crucibleUnit, HERO, heroWith, onlyWith } from './testCrucibleUnit';
 import { effectiveGroupBounds } from './wargearLimits';
-import { dropImpossiblePicks, getWargearWarnings } from './wargearSelection';
+import { wargearFindings } from './testWargearFindings';
+import { dropImpossiblePicks } from './wargearSelection';
 
 const composition = { [HERO]: 1 };
 
@@ -162,7 +163,7 @@ describe('dropImpossiblePicks', () => {
         wargear: next.wargear ?? {},
       })
     ).toEqual({ min: 0, max: 0 });
-    expect(getWargearWarnings(next, composition, next.wargear)).toEqual([]);
+    expect(wargearFindings(next, composition, next.wargear)).toEqual([]);
   });
 
   it('does not refill a required pick', () => {
@@ -174,8 +175,10 @@ describe('dropImpossiblePicks', () => {
   it('leaves other units alone', () => {
     const start = { ...heroWith('sky', 'drake'), crucible: undefined };
     const { unit, removed } = click(start, 'stone', 'select');
-    expect(unit.wargear).toEqual({ [HERO]: { stone: 1, drake: 1 } });
-    expect(removed).toEqual([]);
+    // The click itself clears what it closed on any other unit (task 21.24) and names it
+    // (task 21.93); the radio choice it replaced is not named.
+    expect(unit.wargear).toEqual({ [HERO]: { stone: 1 } });
+    expect(removed).toEqual(['Test Drake']);
     const after = { [HERO]: { stone: 1, drake: 1 } };
     expect(dropImpossiblePicks(start, composition, start.wargear, after).picks).toBe(after);
   });

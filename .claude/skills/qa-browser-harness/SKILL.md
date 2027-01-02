@@ -1,6 +1,6 @@
 ---
 name: qa-browser-harness
-description: Browser QA of the OpenForge app with the built-in browser. A tested helper script for setup, localStorage snapshot/restore and seeding, simulated file picks, download capture, storage-full (quota) simulation, other-tab writes, console capture and cleanup.
+description: Browser QA of the OpenBattalion app with the built-in browser. A tested helper script for setup, localStorage snapshot/restore and seeding, simulated file picks, download capture, storage-full (quota) simulation, other-tab writes, console capture and cleanup.
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ Helper: `${CLAUDE_SKILL_DIR}/helpers.js`. If that variable isn't filled in, the 
 
 ## Setup
 
-1. `preview_start` with `{name: "openforge-dev"}` (reuses a running server), then `tabs_context`.
+1. `preview_start` with `{name: "openbattalion-dev"}` (reuses a running server), then `tabs_context`.
 2. Park every other app tab on `http://localhost:3000/__none`. A second app instance reacts to storage events and rewrites storage mid-test.
 3. `navigate` to `http://localhost:3000`, paste `helpers.js`, then call `__qa.snapshot()` FIRST, before seeding anything. A second `snapshot()` keeps the earlier one and returns its `savedAt` and `ageSeconds`. If the snapshot predates your run (it was left by an earlier run), call `snapshot(true)` to overwrite it.
 4. After every reload or navigation, re-paste `helpers.js`: `sessionStorage` (the snapshot) survives a reload, `window.__qa` and all stubs don't.
@@ -28,7 +28,7 @@ Helper: `${CLAUDE_SKILL_DIR}/helpers.js`. If that variable isn't filled in, the 
 | Call | Does |
 |---|---|
 | `snapshot(force?)` / `restore(clear?)` | Save all localStorage to sessionStorage; put it back exactly, removing keys added since (backups, future keys). `restore` never writes, removes or compares `theme`. It reports `theme` as `'unchanged'` or `'differs from snapshot (left as is)'`. Returns `{byteEqual (every key except theme), differing, extra, removed, theme}`. |
-| `seed(envelopeOrString)` | Writes `armies-v2`. Reload after. Pass `{schemaVersion: 6, armies: [...]}`, each army a `StoredArmy` (`src/types/storedArmy.ts`: `edition` is `"10th"` or `"11th"`; units are references `{instanceId, datasheetId, name, ...}`, not full datasheets; `roster` only for a unit that is not from the army's faction or chapter). Versions 1 to 5 have no `edition` (they are 10th) and 1 to 4 name every roster; they still load, and the app rewrites them as 6. A bare array is unreadable data to the app. Pass a raw string to test corrupt data. |
+| `seed(envelopeOrString)` | Writes `armies-v2`. Reload after. Pass `{schemaVersion: 7, armies: [...]}`, each army a `StoredArmy` (`src/types/storedArmy.ts`: `edition` is `"10th"` or `"11th"`; units are references `{instanceId, datasheetId, name, ...}`, not full datasheets; `roster` only for a unit that is not from the army's faction or chapter). Versions 1 to 5 have no `edition` (they are 10th), 1 to 4 name every roster, and 1 to 6 lack `unitWargear`; they still load, and the app rewrites them as 7. A bare array is unreadable data to the app. Pass a raw string to test corrupt data. |
 | `read()` / `listBackups()` | `{schemaVersion, armies, chars}` parsed from `armies-v2`; `armies-unreadable-backup*` keys with sizes. |
 | `setInput(el, v)` / `setSelect(el, v)` | Native setter plus `input`/`change`, so React sees it. |
 | `byText(text, selector?)` | Element by visible text (exact, else innermost substring). |

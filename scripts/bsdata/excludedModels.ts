@@ -9,8 +9,8 @@ import type { XmlNode } from './common';
 
 /** BSData ids of inline model entries left out of their unit. Check the printed datasheet first. */
 export const EXCLUDED_MODEL_ENTRIES: readonly string[] = [
-  // Canis Rex: the pilot, Sir Hekhtur, is on the table only once the Knight is destroyed and has
-  // a datasheet of his own.
+  // Canis Rex: the pilot, Sir Hekhtur, is on the table only once the Knight is destroyed. Print
+  // alone has a datasheet for him; his statline is added as an extra profile (`extraProfiles.ts`).
   'a41b-81a0-ca89-75c1',
 ];
 
