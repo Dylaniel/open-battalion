@@ -455,4 +455,17 @@ describe('pack-line-not-read pipe escaping', () => {
       'pack.txt:3: Regimental / | `weapons`'
     );
   });
+
+  it('shows factionPack swap text instead of undefined on wargear-option lines', () => {
+    const opt = item({
+      category: 'disagreement',
+      kind: 'wargear-option',
+      path: 'wargear.structured',
+      values: { factionPack: 'add Lamp', kdc: '(no row)' },
+      result: '(no row)',
+    });
+    const md = gapMarkdown({ files: [], items: [opt] });
+    expect(md).toContain('A swap only some sources have: add Lamp');
+    expect(md).not.toContain('undefined');
+  });
 });

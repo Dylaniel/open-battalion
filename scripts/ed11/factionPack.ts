@@ -593,6 +593,7 @@ function parseWeapons(
     melee: [],
   };
   let statKind: 'ranged' | 'melee' = 'ranged';
+  const badStatLine: Record<'ranged' | 'melee', boolean> = { ranged: false, melee: false };
   for (const raw of statsCol) {
     const line = raw.trim();
     if (!line || line.startsWith('*') || isStandaloneInvLine(line)) continue;
@@ -609,18 +610,21 @@ function parseWeapons(
       continue;
     }
     if (!FOOTER_NOTE.test(line)) {
-      issues.push({ path: 'weapons', detail: `${file}:${page}: ${line}` });
-      return { weapons: [], clean: false, rangedClean: false, meleeClean: false };
+      badStatLine[statKind] = true;
     }
   }
 
-  // 3. Pair each kind 1-to-1 when counts match; otherwise fall back that entire kind cleanly.
+  // 3. Pair each kind 1-to-1 when counts match; otherwise fall back that entire kind cleanly
+  // with ONE canonical count-mismatch note (no per-fragment spam).
   const weapons: SheetWeapon[] = [];
-  const kindClean: Record<'ranged' | 'melee', boolean> = { ranged: true, melee: true };
+  const kindClean: Record<'ranged' | 'melee', boolean> = {
+    ranged: !badStatLine.ranged,
+    melee: !badStatLine.melee,
+  };
   for (const kind of ['ranged', 'melee'] as const) {
     const names = namesByKind[kind];
     const stats = statsByKind[kind];
-    if (names.length !== stats.length) {
+    if (badStatLine[kind] || names.length !== stats.length) {
       issues.push({
         path: 'weapons',
         detail: `${file}:${page}: ${kind} count mismatch: ${names.length} names vs ${stats.length} stat rows`,
@@ -870,12 +874,21 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
     const headerBand = fallbackBodyStart > 0 ? statAndRest.slice(0, fallbackBodyStart) : statAndRest;
     const mainBody = fallbackBodyStart > 0 ? statAndRest.slice(fallbackBodyStart) : [];
 
-    const parsedStats = parseStatlines(headerBand, name, file, front.page, issues);
+    // When ABILITIES sits beside the header/statline band (e.g. INQUISITOR OSTROMANDEUS, FORTIS
+    // KILL TEAM), split headerBand at that column too so right-column ability prose never appends
+    // to model names or produces bogus statlines notes.
+    const headerAbCol = colOf(headerBand, /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/, 25);
+    const { left: statBand, right: headerAbilities } =
+      headerAbCol !== null ? splitAt(headerBand, headerAbCol) : { left: headerBand, right: [] };
 
-    // Split mainBody at ABILITIES / CORE ABILITIES / ARMY RULES column. Allow at most 2 chars
-    // leftward snap into a clean whitespace gutter (fixes `equipped` starting 1 char left of
-    // `ABILITIES` on 1-page cards without slicing through `D` or `FACTION:`).
-    const rawAbCol = colOf(mainBody, /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/, 25);
+    const parsedStats = parseStatlines(statBand, name, file, front.page, issues);
+
+    // Split mainBody at ABILITIES / CORE ABILITIES / ARMY RULES column (falling back to headerAbCol
+    // when ABILITIES started up in headerBand). Allow at most 2 chars leftward snap into a clean
+    // whitespace gutter (fixes `equipped` starting 1 char left of `ABILITIES` on 1-page cards
+    // without slicing through `D` or `FACTION:`).
+    const rawAbCol =
+      colOf(mainBody, /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/, 25) ?? headerAbCol;
     const dEndCols = mainBody
       .map((l) => /\bRANGE\s+A\s+(?:BS|WS)\s+S\s+AP\s+D\b/i.exec(l))
       .filter((m): m is RegExpExecArray => m !== null)
@@ -891,13 +904,14 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
         if (cleanBoundary) abCol = c;
       }
     }
-    const { left: frontLeft, right: frontRight } =
+    const { left: frontLeft, right: bodyRight } =
       abCol !== null ? splitAt(mainBody, abCol) : { left: mainBody, right: [] };
+    const frontRight = [...headerAbilities, ...bodyRight];
 
     const parsedWeapons = parseWeapons(frontLeft, file, front.page, issues);
 
-    // Invulnerable save: check preBody (e.g. SHADOW SPECTRES), headerBand, and frontRight.
-    let inv = parseInvBlock([...preBody, ...headerBand], file, front.page, issues);
+    // Invulnerable save: check preBody (e.g. SHADOW SPECTRES), statBand, and frontRight.
+    let inv = parseInvBlock([...preBody, ...statBand], file, front.page, issues);
     if (!inv.found && frontRight.length > 0) {
       inv = parseInvBlock(frontRight, file, front.page, issues);
     }

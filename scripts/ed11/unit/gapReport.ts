@@ -184,7 +184,7 @@ function wargearSubject(item: ReportItem): [string, string?] {
   const { kind, values = {}, detail } = item;
   if (kind === 'wargear-default') return [`What a model starts with: ${detail}`];
   if (kind === 'wargear-option') {
-    const swap = SOURCES.map((s) => values[s]).find((v) => v !== undefined && v !== NO_ROW);
+    const swap = REPORT_SOURCES.map((s) => values[s]).find((v) => v !== undefined && v !== NO_ROW);
     return [`A swap only some sources have: ${swap}`, detail];
   }
   if (isSameWeapon(item)) return [SAME_WEAPON];

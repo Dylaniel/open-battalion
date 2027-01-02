@@ -383,4 +383,31 @@ describe('faction pack precedence in buildUnit', () => {
     expect(card.sheet.loadout).toEqual(['Model A is equipped with: boltgun.']);
     expect(card.issues).toEqual([]);
   });
+
+  it('splits ABILITIES when it sits beside the statline header band', () => {
+    const doc = [
+      'INQUISITOR CARD',
+      '',
+      'M   T   SV  W   LD  OC                          ABILITIES',
+      '6"  3   3+  4   6+  1 INQUISITOR                CORE: Feel No Pain 4+, Leader',
+      '                      LEADER                    FACTION: Assigned Agents',
+      '6"  3   4+  3   8+  1 SIDEKICK',
+      '',
+      'MELEE WEAPON             RANGE A WS S AP D',
+      'Power sword              Melee 5 3+ 4 -2 1',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.statsClean).toBe(true);
+    expect(card.sheet.statlines.map((s) => [s.name, s.stats.wounds])).toEqual([
+      ['INQUISITOR LEADER', '4'],
+      ['SIDEKICK', '3'],
+    ]);
+    expect(card.sheet.abilities.map((a) => a.name)).toEqual([
+      'Feel No Pain',
+      'Leader',
+      'Assigned Agents',
+    ]);
+    expect(card.issues).toEqual([]);
+  });
 });
