@@ -791,4 +791,56 @@ describe('faction pack precedence in buildUnit', () => {
       'Right option two.',
     ]);
   });
+
+  it('Round 16: skips drone rules-reference footnotes (* / **, straight/curly apostrophe, kerned), preserves *** constraint footnotes separately, and splits 2-space 2-sub-column WARGEAR OPTIONS', () => {
+    const doc = [
+      'ROUND SIXTEEN',
+      'M  T  SV  W  LD  OC',
+      '8" 5  3+  4  7+  2',
+      '',
+      'RANGED WEAPONS                       RANGE A BS S AP D    ABILITIES',
+      'Burst cannon                         18"   4 4+ 5 0  1    Core: Deep Strike',
+      '\f',
+      'ROUND SIXTEEN',
+      '',
+      'WARGEAR OPTIONS                                              UNIT COMPOSITION',
+      '■ Model A can take 1 gun.  ■ Model B can take up to 2:            ■ 1 Model A',
+      '  ◦ 1 gun drone**            ◦ 1 shield drone**                   ■ 1 Model B',
+      '                                                                  Every model is equipped with:',
+      '                           ** T\u0007 his drone’s rules can be found   burst cannon.',
+      '                             on the Drones page.',
+      '',
+      '                           *** E\u0007 ach model cannot be',
+      '                              equipped with more than 3',
+      '                              ranged weapons.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.options).toEqual([
+      'Model A can take 1 gun. ◦ 1 gun drone**',
+      'Model B can take up to 2: ◦ 1 shield drone**',
+      '*** Each model cannot be equipped with more than 3 ranged weapons.',
+    ]);
+
+    const straightDoc = [
+      'STRAIGHT APOSTROPHE',
+      'M  T  SV  W  LD  OC',
+      '8" 5  3+  4  7+  2',
+      '',
+      'ABILITIES',
+      'Core: Deep Strike',
+      '\f',
+      'STRAIGHT APOSTROPHE',
+      '',
+      'WARGEAR OPTIONS                                   UNIT COMPOSITION',
+      '■ Model A can take 1 missile drone.*              ■ 1 Model A',
+      '',
+      '  * This drone\'s rules can be found on the Drones page at the end of this document.',
+      '\f',
+    ].join('\n');
+    const [straightCard] = parseFactionPack('test.txt', straightDoc);
+    expect(straightCard.sheet.options).toEqual([
+      'Model A can take 1 missile drone.*',
+    ]);
+  });
 });

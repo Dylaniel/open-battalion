@@ -853,7 +853,8 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
 const ALL_CAPS_RULE_HEADING =
   /^(?!WARGEAR(?:\s+OPTIONS)?$|OR$|AND$|NONE\.?$)[A-Z][A-Z0-9'’\- ]{2,}$/;
 
-const OPTION_PROFILE_NOTE = /^\*\s*The profile for\b/i;
+const OPTION_PROFILE_NOTE =
+  /^(?:\*\s*The profile for\b|\*{1,2}\s*T\s*his drone[’']s rules can be found\b)/i;
 
 /** Parses one single-column list of `WARGEAR OPTIONS` bullets. */
 function parseOptionsColumn(lines: string[]): string[] {
@@ -887,6 +888,8 @@ function parseOptionsColumn(lines: string[]): string[] {
       bullets.push(line.replace(BULLET_LEAD, '').trim());
     } else if (/^[\u25e6\u25ab◦▪]/.test(line) && bullets.length > 0) {
       bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} \u25e6 ${line.replace(BULLET_LEAD, '').trim()}`;
+    } else if (/^\*{3}\s+/.test(line)) {
+      bullets.push(line);
     } else if (bullets.length > 0) {
       bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} ${line}`;
     }
@@ -896,13 +899,13 @@ function parseOptionsColumn(lines: string[]): string[] {
 
 /**
  * Joins wrapped bullet lines (`■ ...` and nested `◦ ...`) from `WARGEAR OPTIONS` or `WARGEAR`.
- * Splits 2-sub-column option layouts (e.g. Fortis Kill Team) vertically when lines carry a second
- * top-level `■` bullet separated by 4+ spaces, reading left then right top-to-bottom.
+ * Splits 2-sub-column option layouts (e.g. Fortis Kill Team, Nemesis Claw) vertically when lines
+ * carry a second top-level `■` bullet separated by 2+ spaces, reading left then right top-to-bottom.
  */
 function parseOptions(lines: string[]): string[] {
   const secondCols: number[] = [];
   for (const raw of lines) {
-    const m = /\S\s{4,}([\u25a0\u2022●])\s/.exec(raw);
+    const m = /\S\s{2,}([\u25a0\u2022●])\s/.exec(raw);
     if (m) secondCols.push(m.index + m[0].indexOf(m[1]));
   }
   if (secondCols.length > 0) {

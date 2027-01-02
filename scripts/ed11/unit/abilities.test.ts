@@ -414,4 +414,76 @@ describe('28.00 no-abilities gap', () => {
       wahapedia: '(no row)',
     });
   });
+
+  it('does not emit ability-presence when gdc and wahapedia agree and only factionPack omits an ability', () => {
+    const findings = new Findings();
+    buildAbilities(
+      [sheet('gdc', [ability('Transport'), ability('Other')]), sheet('wahapedia', [ability('Transport'), ability('Other')])],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Other', { text: 'Pack text.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(findings.list.filter((f) => f.kind === 'ability-presence')).toEqual([]);
+  });
+
+  it('keeps factionPack as (no row) on ability-presence when gdc and wahapedia disagree and pack omits it', () => {
+    const findings = new Findings();
+    buildAbilities(
+      [sheet('gdc', [ability('Other')]), sheet('wahapedia', [ability('Other'), ability('Only Waha')])],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Other', { text: 'Pack text.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(findings.list.find((f) => f.kind === 'ability-presence')?.values).toEqual({
+      factionPack: '(no row)',
+      gdc: '(no row)',
+      wahapedia: 'Only Waha',
+    });
+  });
 });

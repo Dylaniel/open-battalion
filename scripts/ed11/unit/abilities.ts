@@ -105,13 +105,11 @@ export function buildAbilities(
     const attachList =
       main.type === 'special' && /^this model can be attached/i.test(main.text ?? '');
     const packSpeaks = packAbilities.length > 0;
-    const speakingCount = (packSpeaks ? 1 : 0) + (gdc ? 1 : 0) + (waha ? 1 : 0);
-    const presentCount = (pair.pack ? 1 : 0) + (pair.gdc ? 1 : 0) + (pair.waha ? 1 : 0);
-    if (speakingCount >= 2 && presentCount < speakingCount && !attachList) {
+    if (gdc && waha && (!pair.gdc || !pair.waha) && !attachList) {
       const values: ReportStatements = {
         ...(packSpeaks && { factionPack: pair.pack ? pair.pack.name : NO_ROW }),
-        ...(gdc && { gdc: pair.gdc ? pair.gdc.name : NO_ROW }),
-        ...(waha && { wahapedia: pair.waha ? pair.waha.name : NO_ROW }),
+        gdc: pair.gdc ? pair.gdc.name : NO_ROW,
+        wahapedia: pair.waha ? pair.waha.name : NO_ROW,
       };
       findings.differ('ability-presence', path, values);
     }
