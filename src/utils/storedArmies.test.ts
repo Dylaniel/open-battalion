@@ -1775,3 +1775,115 @@ describe.runIf(HAS_REAL_DATA)('over-max squad shrink backup and notice (task 27.
     expect(listBackups(storage)).toEqual([]);
   });
 });
+
+describe('scaling duplicate pricing on hydration (task 28.40)', () => {
+  const scalingSheet: Unit = {
+    id: 'scaled-squad',
+    name: 'Scaled Squad',
+    faction: 'Space Marines',
+    role: 'ELITES',
+    basePoints: 0,
+    stats: {
+      movement: 6,
+      toughness: 4,
+      save: 3,
+      wounds: 2,
+      leadership: 7,
+      objectiveControl: 2,
+    },
+    options: [],
+    weapons: [],
+    abilities: [],
+    modelGroups: {
+      trooper: {
+        id: 'trooper',
+        name: 'Trooper',
+        category: 'follower',
+        stats: {
+          movement: 6,
+          toughness: 4,
+          save: 3,
+          wounds: 2,
+          leadership: 7,
+          objectiveControl: 2,
+        },
+        minQuantity: 5,
+        maxQuantity: 10,
+        availableOptions: [],
+        equippedWargear: [],
+      },
+    },
+    pointTiers: [
+      { composition: { trooper: 5 }, points: 100 },
+      { composition: { trooper: 10 }, points: 180 },
+    ],
+    copyPointTiers: [
+      {
+        minCopy: 1,
+        maxCopy: 1,
+        pointTiers: [
+          { composition: { trooper: 5 }, points: 100 },
+          { composition: { trooper: 10 }, points: 180 },
+        ],
+      },
+      {
+        minCopy: 2,
+        pointTiers: [
+          { composition: { trooper: 5 }, points: 140 },
+          { composition: { trooper: 10 }, points: 250 },
+        ],
+      },
+    ],
+  };
+
+  it('reprices loaded 11th scaling units in roster order and skips missing stubs', async () => {
+    const restore = fakeEleventhEdition({
+      importFactionFile: async () => [scalingSheet],
+    });
+    try {
+      const text = JSON.stringify({
+        schemaVersion: 7,
+        armies: [
+          army({
+            id: 'e11-scale',
+            armyName: 'Scaled Host',
+            edition: '11th',
+            faction: 'Space Marines',
+            characters: [
+              stored('stub-1', {
+                datasheetId: 'scaled-squad',
+                roster: 'Unknown Roster',
+                name: 'Scaled Squad',
+                composition: { trooper: 5 },
+              }),
+            ],
+            battleline: [
+              stored('copy-1', {
+                datasheetId: 'scaled-squad',
+                name: 'Scaled Squad',
+                composition: { trooper: 5 },
+              }),
+            ],
+            otherDatasheets: [
+              stored('copy-2', {
+                datasheetId: 'scaled-squad',
+                name: 'Scaled Squad',
+                composition: { trooper: 10 },
+              }),
+            ],
+          }),
+        ],
+      });
+      const storage = new FakeStorage();
+      storage.setItem(ARMIES_V2_KEY, text);
+      const outcome = await loadArmiesFromStorage(storage);
+      const loaded = outcome.armies[0];
+      expect(loaded.characters[0].missingDatasheet).toBe(true);
+      expect(loaded.characters[0].totalPoints).toBe(0);
+      expect(loaded.battleline[0].totalPoints).toBe(100);
+      expect(loaded.otherDatasheets[0].totalPoints).toBe(250);
+    } finally {
+      restore();
+    }
+  });
+});

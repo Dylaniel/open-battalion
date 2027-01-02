@@ -8,6 +8,7 @@ import UnitMenu from './UnitMenu';
 interface ArmyUnitRowProps {
   unit: Unit;
   category: string;
+  copyOrdinal?: number;
   isMenuOpen: boolean;
   onSelect: () => void;
   onToggleMenu: () => void;
@@ -20,6 +21,7 @@ interface ArmyUnitRowProps {
 export default function ArmyUnitRow({
   unit,
   category,
+  copyOrdinal,
   isMenuOpen,
   onSelect,
   onToggleMenu,
@@ -49,6 +51,11 @@ export default function ArmyUnitRow({
           {unit.isWarlord && (
             <span className="rounded border border-of-points-border bg-of-points-bg px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-of-points-ink dark:border-of-points-border-dark dark:bg-of-points-bg-dark dark:text-of-points-ink-dark">
               HQ
+            </span>
+          )}
+          {copyOrdinal !== undefined && (
+            <span className="rounded border border-of-border-strong bg-of-surface px-1.5 py-0.5 text-[10px] font-semibold text-of-muted dark:border-of-border-strong-dark dark:bg-of-surface-dark dark:text-of-muted-dark">
+              Copy #{copyOrdinal}
             </span>
           )}
         </div>

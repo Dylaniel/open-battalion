@@ -28,7 +28,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
                              (`utils/rosterConversion.ts`; the parent runs that again in its updater)
     ArmyDetailTab            one army; unit add, delete, duplicate, warlord; the 4,000-point ceiling
       ArmyTopBar, ArmyHeaderCard (ExportArmyControl, DownloadArmyButton), WarlordWarningBanner, CeilingAlert, ArmyNotice
-      CategorySection        ArmyUnitRow (in the army; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker)
+      CategorySection        ArmyUnitRow (`Copy #N` badge on scaling units; UnitMenu is its ⋮ menu), AvailableUnitRow (the picker; optional next-copy `price`)
       UnitDetailTab          one unit; draws `resolveUnit(unit)`, its clicks change the stored unit
         MissingDatasheetView fallback card when a stored unit's datasheet is unavailable
         UnitStatsCard        StatGrid per model type, as `drawItemEffects` draws it (`changed` marks [Crucible] and item changes, `notes` the items that change no number), WeaponRows (both also used by AvailableUnitRow), then each extra statline with its weapons and the transport and Orders line (`utils/unitNumbers.ts`); StatCell is one labelled value of a statline or a weapon

@@ -1,11 +1,14 @@
 import React from 'react';
-import { Unit } from '../types/army';
+import { Army, Unit } from '../types/army';
+import { getArmyPickerPrice } from '../utils/armyPricing';
 import AvailableUnitRow from './AvailableUnitRow';
 import ArmyUnitRow from './ArmyUnitRow';
 import StepperButton from './StepperButton';
 import SurfaceCard from './SurfaceCard';
 
 interface CategorySectionProps {
+  army: Army;
+  copyIndexById: ReadonlyMap<string, number>;
   category: string;
   categoryUnits: Unit[];
   availableUnits: Unit[];
@@ -23,6 +26,8 @@ interface CategorySectionProps {
 }
 
 export default function CategorySection({
+  army,
+  copyIndexById,
   category,
   categoryUnits,
   availableUnits,
@@ -67,20 +72,29 @@ export default function CategorySection({
       {/* Display units in this category */}
       {categoryUnits.length > 0 && (
         <div className="mt-2 space-y-2">
-          {categoryUnits.map((unit) => (
-            <ArmyUnitRow
-              key={unit.id}
-              unit={unit}
-              category={category}
-              isMenuOpen={openMenuId === unit.id}
-              onSelect={() => onSelectUnit(unit.id)}
-              onToggleMenu={() => onToggleMenu(unit.id)}
-              onCloseMenu={onCloseMenu}
-              onDuplicate={() => onDuplicate(unit)}
-              onMakeWarlord={() => onMakeWarlord(unit.id)}
-              onDelete={() => onDelete(unit.id)}
-            />
-          ))}
+          {categoryUnits.map((unit) => {
+            const copyOrdinal =
+              unit.copyPointTiers &&
+              unit.copyPointTiers.length > 0 &&
+              unit.missingDatasheet !== true
+                ? copyIndexById.get(unit.id)
+                : undefined;
+            return (
+              <ArmyUnitRow
+                key={unit.id}
+                unit={unit}
+                category={category}
+                copyOrdinal={copyOrdinal}
+                isMenuOpen={openMenuId === unit.id}
+                onSelect={() => onSelectUnit(unit.id)}
+                onToggleMenu={() => onToggleMenu(unit.id)}
+                onCloseMenu={onCloseMenu}
+                onDuplicate={() => onDuplicate(unit)}
+                onMakeWarlord={() => onMakeWarlord(unit.id)}
+                onDelete={() => onDelete(unit.id)}
+              />
+            );
+          })}
         </div>
       )}
 
@@ -97,7 +111,12 @@ export default function CategorySection({
           ) : (
             <>
               {availableUnits.map((unit) => (
-                <AvailableUnitRow key={unit.id} unit={unit} onAdd={() => onAddUnit(unit)} />
+                <AvailableUnitRow
+                  key={unit.id}
+                  unit={unit}
+                  price={getArmyPickerPrice(unit, army)}
+                  onAdd={() => onAddUnit(unit)}
+                />
               ))}
               {availableUnits.length === 0 && (
                 <div className="py-2 text-sm text-of-subtle dark:text-of-subtle-dark">

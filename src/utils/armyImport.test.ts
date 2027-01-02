@@ -4,6 +4,7 @@ import { importAllArmies, importArmy } from './armyImport';
 import type { ArmiesImportResult, ArmyImportResult } from './armyImport';
 import {
   ARMIES_FILE_FORMAT,
+  ARMY_FILE_FORMAT,
   LEGACY_ARMIES_FILE_FORMAT,
   LEGACY_ARMY_FILE_FORMAT,
   MAX_IMPORT_JSON_LENGTH,
@@ -12,14 +13,19 @@ import {
 } from './armyIO';
 import { CATEGORIES } from './armyUnitIds';
 import type { UnitCategory } from './armyUnitIds';
-import { hydrateUnit, buildRosterIndex, toStoredArmy } from './storedArmyHydration';
+import {
+  buildRosterIndex,
+  hydrateArmyWithRosters,
+  hydrateUnit,
+  toStoredArmy,
+} from './storedArmyHydration';
 import type { RosterLoad } from './storedArmyHydration';
 import type { StoredArmy } from '../types/storedArmy';
 import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './unitTypeWargear';
 import { calculateUnitPoints, createArmyUnit } from './unitUtils';
 import { getArmyTotalPoints } from './armyLimits';
 import { FakeStorage } from './fakeStorage';
-import { loadRoster } from './rosterLoader';
+import { loadRoster, rosterKey } from './rosterLoader';
 import { loadArmiesFromStorage, saveArmiesToStorage } from './storedArmies';
 import { createRealDataLoader, HAS_REAL_DATA } from './testRealData';
 import { fakeEditionLoader, fakeEleventhEdition } from './testEditions';
@@ -1911,6 +1917,147 @@ describe('legacy openforge-* format import compatibility', () => {
       expect(result.armies).toHaveLength(1);
       expect(result.armies[0].armyName).toBe('Legacy Single');
       expect(result.warning).toBeUndefined();
+    }
+  });
+});
+
+describe('scaling duplicate pricing in hydrateArmyWithRosters (task 28.40)', () => {
+  const scalingSheet: Unit = {
+    id: 'scaled-elite',
+    name: 'Scaled Elite',
+    faction: 'Space Marines',
+    role: 'ELITES',
+    basePoints: 0,
+    stats: {
+      movement: 6,
+      toughness: 4,
+      save: 3,
+      wounds: 2,
+      leadership: 7,
+      objectiveControl: 2,
+    },
+    options: [],
+    weapons: [],
+    abilities: [],
+    modelGroups: {
+      trooper: {
+        id: 'trooper',
+        name: 'Trooper',
+        category: 'follower',
+        stats: {
+          movement: 6,
+          toughness: 4,
+          save: 3,
+          wounds: 2,
+          leadership: 7,
+          objectiveControl: 2,
+        },
+        minQuantity: 5,
+        maxQuantity: 10,
+        availableOptions: [],
+        equippedWargear: [],
+      },
+    },
+    pointTiers: [
+      { composition: { trooper: 5 }, points: 1900 },
+      { composition: { trooper: 10 }, points: 2500 },
+    ],
+    copyPointTiers: [
+      {
+        minCopy: 1,
+        maxCopy: 1,
+        pointTiers: [
+          { composition: { trooper: 5 }, points: 1900 },
+          { composition: { trooper: 10 }, points: 2500 },
+        ],
+      },
+      {
+        minCopy: 2,
+        pointTiers: [
+          { composition: { trooper: 5 }, points: 2200 },
+          { composition: { trooper: 10 }, points: 3000 },
+        ],
+      },
+    ],
+  };
+
+  it('reprices scaling units in roster order inside hydrateArmyWithRosters', () => {
+    const indexes = new Map([
+      [rosterKey('11th', 'Space Marines'), buildRosterIndex([scalingSheet])],
+    ]);
+    const result = hydrateArmyWithRosters(
+      {
+        id: 'imp-1',
+        armyName: 'Scaled Import',
+        edition: '11th',
+        faction: 'Space Marines',
+        detachment: '',
+        points: 2000,
+        characters: [],
+        battleline: [
+          {
+            instanceId: 'u-first',
+            datasheetId: 'scaled-elite',
+            name: 'Scaled Elite',
+            composition: { trooper: 5 },
+          },
+        ],
+        dedicatedTransports: [],
+        otherDatasheets: [
+          {
+            instanceId: 'u-second',
+            datasheetId: 'scaled-elite',
+            name: 'Scaled Elite',
+            composition: { trooper: 5 },
+          },
+        ],
+        alliedUnits: [],
+      },
+      indexes
+    );
+
+    expect(result.army.battleline[0].totalPoints).toBe(1900);
+    expect(result.army.otherDatasheets[0].totalPoints).toBe(2200);
+  });
+
+  it('refuses an 11th import whose scaled duplicate surcharge exceeds 4,000 points', async () => {
+    const restore = fakeEleventhEdition({ selectable: true });
+    try {
+      const payload = JSON.stringify({
+        format: ARMY_FILE_FORMAT,
+        schemaVersion: 7,
+        armyName: 'Over Ceiling',
+        edition: '11th',
+        faction: 'Space Marines',
+        detachment: '',
+        points: 2000,
+        characters: [],
+        battleline: [],
+        dedicatedTransports: [],
+        otherDatasheets: [
+          {
+            instanceId: 'u1',
+            datasheetId: 'scaled-elite',
+            name: 'Scaled Elite',
+            composition: { trooper: 5 },
+          },
+          {
+            instanceId: 'u2',
+            datasheetId: 'scaled-elite',
+            name: 'Scaled Elite',
+            composition: { trooper: 5 },
+          },
+        ],
+        alliedUnits: [],
+      });
+      const result = await importArmy(payload, async () => [scalingSheet]);
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.error).toContain('4,100');
+        expect(result.error).toContain('4,000');
+      }
+    } finally {
+      restore();
     }
   });
 });
