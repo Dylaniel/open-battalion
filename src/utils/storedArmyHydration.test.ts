@@ -1728,7 +1728,7 @@ describe('a version 7 army and a datasheet with starting picks (task 21.24)', ()
   const index = buildRosterIndex([sheet]);
 
   it('keeps the schema version, and adds no pick to a stored unit', () => {
-    expect(ARMIES_SCHEMA_VERSION).toBe(8);
+    expect(ARMIES_SCHEMA_VERSION).toBe(9);
     const records = [
       storedUnit({ instanceId: 'bare', datasheetId: 'boyz', name: 'Boyz' }),
       storedUnit({

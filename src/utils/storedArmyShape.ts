@@ -1,4 +1,4 @@
-import type { ArmyEdition, BattleSize } from '../types/army';
+import type { ArmyEdition, BattleSize, StoredEnhancement } from '../types/army';
 import type { StoredArmy, StoredUnit } from '../types/storedArmy';
 import { ARMIES_SCHEMA_VERSION } from '../types/storedArmy';
 import { DEFAULT_LEGACY_EDITION, isArmyEdition } from '../editions/registry';
@@ -116,6 +116,27 @@ export const sanitizeUnitWargear = (
   return { wargear: Object.keys(wargear).length > 0 ? wargear : undefined, dropped };
 };
 
+/**
+ * Sanitizes an optional stored `enhancement` reference (task 28.52). Only exact keys
+ * `{ detachment, id, name }` with non-blank strings are accepted; non-records, extra or prototype
+ * keys, and blank/non-string values are rejected.
+ */
+export const sanitizeEnhancement = (
+  value: unknown
+): { enhancement: StoredEnhancement | undefined; invalid: boolean } => {
+  if (value === undefined) return { enhancement: undefined, invalid: false };
+  if (!isRecord(value)) return { enhancement: undefined, invalid: true };
+  const keys = Object.keys(value);
+  if (keys.length !== 3 || keys.some((k) => k !== 'detachment' && k !== 'id' && k !== 'name')) {
+    return { enhancement: undefined, invalid: true };
+  }
+  const { detachment, id, name } = value;
+  if (!isUsableId(detachment) || !isUsableId(id) || !isUsableId(name)) {
+    return { enhancement: undefined, invalid: true };
+  }
+  return { enhancement: { detachment, id, name }, invalid: false };
+};
+
 /** The fields a stored unit may have; anything else is unknown. */
 const STORED_UNIT_FIELDS: readonly string[] = [
   'instanceId',
@@ -128,6 +149,7 @@ const STORED_UNIT_FIELDS: readonly string[] = [
   'unitWargear',
   'quantity',
   'isWarlord',
+  'enhancement',
 ];
 
 /** The army fields the sanitizer checks itself; every other field of an army record survives. */
@@ -305,6 +327,12 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
     else if (value.isWarlord) unit.isWarlord = true;
   }
 
+  if (value.enhancement !== undefined) {
+    const readEnh = sanitizeEnhancement(value.enhancement);
+    if (readEnh.invalid) noteLoss(ctx, `${label}: invalid enhancement dropped.`);
+    else if (readEnh.enhancement !== undefined) unit.enhancement = readEnh.enhancement;
+  }
+
   const unknown: string[] = Object.keys(value).filter(
     (field: string) => !STORED_UNIT_FIELDS.includes(field)
   );
@@ -477,9 +505,10 @@ export const readStoredEnvelope = (
 
 /**
  * Parses envelope text into a result. Never throws. There are no per-version steps for lower
- * versions: what 3, 4, 7 and 8 added (`wargear`, `note`, `unitWargear`, `detachments`, `battleSize`)
- * is optional, what 5 leaves out (`roster`, empty `selectedOptions`) is still read when an earlier
- * version wrote it, and a missing `edition` (added by 6) is read by `readArmyEdition`.
+ * versions: what 3, 4, 7, 8 and 9 added (`wargear`, `note`, `unitWargear`, `detachments`,
+ * `battleSize`, `enhancement`) is optional, what 5 leaves out (`roster`, empty `selectedOptions`)
+ * is still read when an earlier version wrote it, and a missing `edition` (added by 6) is read by
+ * `readArmyEdition`.
  */
 export const parseStoredEnvelope = (raw: string, assignIds?: AssignIds): StoredEnvelopeResult => {
   let parsed: unknown;

@@ -27,6 +27,15 @@ export const getDatasheetCopyKey = (unit: Pick<Unit, 'id' | 'datasheetId'>): str
 const hasCopyPointTiers = (unit: Unit): boolean =>
   Array.isArray(unit.copyPointTiers) && unit.copyPointTiers.length > 0;
 
+/** Valid positive enhancement cost for a unit, else 0. */
+export const getEnhancementPoints = (
+  unit: Pick<Unit, 'enhancement' | 'missingDatasheet'>
+): number => {
+  if (unit.missingDatasheet === true) return 0;
+  const pts = unit.enhancement?.points;
+  return typeof pts === 'number' && Number.isFinite(pts) && pts > 0 ? pts : 0;
+};
+
 /**
  * Finds the `CopyPointBracket` matching `copyOrdinal` (1-based) in `unit.copyPointTiers`.
  * Supports bounded (`minCopy..maxCopy`) and unbounded (`minCopy+`) brackets across all MFM
@@ -117,15 +126,16 @@ export const calculateUnitPointsForCopy = (
   if (unit.missingDatasheet === true) return 0;
   const options = selectedOptionIds ?? unit.selectedOptions ?? [];
   const bracket = getCopyPointBracket(unit, copyOrdinal);
-  return bracket
+  const basePoints = bracket
     ? calculateUnitPoints({ ...unit, pointTiers: bracket.pointTiers }, options)
     : calculateUnitPoints(unit, options);
+  return basePoints + getEnhancementPoints(unit);
 };
 
 /**
  * Walks `CATEGORIES` in roster order and recomputes `totalPoints` for non-missing units with
- * `copyPointTiers`. Units without `copyPointTiers` are untouched, and the original unit,
- * category array, and army references are preserved when nothing changes.
+ * `copyPointTiers` or an assigned `enhancement`. Units without either are untouched, and the
+ * original unit, category array, and army references are preserved when nothing changes.
  */
 export const repriceArmyUnits = (army: Army): Army => {
   const copyCountByKey = new Map<string, number>();
@@ -144,7 +154,7 @@ export const repriceArmyUnits = (army: Army): Army => {
       const copyOrdinal = (copyCountByKey.get(key) ?? 0) + 1;
       copyCountByKey.set(key, copyOrdinal);
 
-      if (!hasCopyPointTiers(unit)) continue;
+      if (!hasCopyPointTiers(unit) && unit.enhancement === undefined) continue;
 
       const nextPoints = calculateUnitPointsForCopy(unit, copyOrdinal);
       if (unit.totalPoints !== nextPoints) {
@@ -164,8 +174,8 @@ export const repriceArmyUnits = (army: Army): Army => {
 
 /**
  * Totals an army's points across all categories in roster order. Non-missing units with
- * `copyPointTiers` are priced via `calculateUnitPointsForCopy`; all other units use
- * `getSafeUnitPoints` (matching `sumArmyUnitPoints`).
+ * `copyPointTiers` or an assigned `enhancement` are priced via `calculateUnitPointsForCopy`;
+ * all other units use `getSafeUnitPoints` (matching `sumArmyUnitPoints`).
  */
 export const calculateScaledArmyPoints = (army: Army): number => {
   const copyCountByKey = new Map<string, number>();
@@ -185,9 +195,10 @@ export const calculateScaledArmyPoints = (army: Army): number => {
       const copyOrdinal = (copyCountByKey.get(key) ?? 0) + 1;
       copyCountByKey.set(key, copyOrdinal);
 
-      total += hasCopyPointTiers(unit)
-        ? calculateUnitPointsForCopy(unit, copyOrdinal)
-        : getSafeUnitPoints(unit);
+      total +=
+        hasCopyPointTiers(unit) || unit.enhancement !== undefined
+          ? calculateUnitPointsForCopy(unit, copyOrdinal)
+          : getSafeUnitPoints(unit);
     }
   }
 

@@ -1,4 +1,4 @@
-import type { ArmyEdition, BattleSize } from './army';
+import type { ArmyEdition, BattleSize, StoredEnhancement } from './army';
 
 /**
  * The stored form of an army (task 6.19, design `designs/6.19-stored-army-references.md`):
@@ -21,9 +21,11 @@ import type { ArmyEdition, BattleSize } from './army';
  * and the next save/export writes 7; 8 (task 28.51) adds an army's optional `detachments` and
  * `battleSize` for 11th edition. Versions 1–7 read as they are (with both omitted on 10th; an 11th
  * army with a non-empty `detachment` and no `detachments` derives `[detachment]`), and an older
- * build refuses 8 instead of dropping extra detachments.
+ * build refuses 8 instead of dropping extra detachments; 9 (task 28.52) adds a unit's optional
+ * `enhancement` (`{ detachment, id, name }`, no price or prose). Versions 1–8 read as they are,
+ * and an older build refuses 9 instead of dropping assigned enhancements.
  */
-export const ARMIES_SCHEMA_VERSION = 8;
+export const ARMIES_SCHEMA_VERSION = 9;
 
 /** The `localStorage` key of the saved armies, in the reference format. */
 export const ARMIES_V2_KEY = 'armies-v2';
@@ -66,6 +68,8 @@ export interface StoredUnit {
   quantity?: number;
   /** Stored only when true. */
   isWarlord?: true;
+  /** Since version 9 (11th edition): assigned enhancement reference (no price or prose). */
+  enhancement?: StoredEnhancement;
 }
 
 export interface StoredArmy {

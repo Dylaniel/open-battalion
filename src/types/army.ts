@@ -19,6 +19,20 @@ export type ArmyEdition = '10th' | '11th';
 /** The matched-play battle size preset for 11th-edition armies. */
 export type BattleSize = 'incursion' | 'strike-force' | 'custom';
 
+/** Minimal stored reference to an assigned 11th-edition enhancement (no price or prose). */
+export interface StoredEnhancement {
+  detachment: string;
+  id: string;
+  name: string;
+}
+
+/** Hydrated in-memory enhancement attached to a unit (resolved from detachment metadata). */
+export interface UnitEnhancement extends StoredEnhancement {
+  points: number;
+  upgrade?: boolean;
+  grantsLeader?: readonly string[];
+}
+
 /** Metadata for one enhancement (or `(Upgrade)`) offered by an 11th-edition detachment. */
 export interface DetachmentEnhancementMeta {
   id: string;
@@ -504,6 +518,11 @@ interface Unit {
   leaderTargets?: AttachTarget[]; // Units this one can join as their Leader
   supportTargets?: AttachTarget[]; // Units this one can join as their Support
   isLegends?: boolean; // A Legends datasheet
+  isEpicHero?: boolean; // Datasheet flag for 11th copy/enhancement limits
+  keywords?: readonly string[]; // Optional unit keywords (e.g. CHARACTER, EPIC HERO)
+  factionKeywords?: readonly string[]; // Optional faction keywords for Army Faction check
+  /** Army units only (11th): assigned enhancement; stored as `StoredEnhancement` (no price/prose). */
+  enhancement?: UnitEnhancement;
 }
 
 export type { Unit, UnitRole, UnitStats, UnitOption, Weapon };

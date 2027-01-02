@@ -83,7 +83,7 @@ describe('real-shaped stored data is not lossy on read (task 6.19e quantity rule
 describe('constants', () => {
   it('names the v2 key and version', () => {
     expect(ARMIES_V2_KEY).toBe('armies-v2');
-    expect(ARMIES_SCHEMA_VERSION).toBe(8);
+    expect(ARMIES_SCHEMA_VERSION).toBe(9);
   });
 });
 
@@ -234,11 +234,11 @@ describe('sanitizeStoredUnit', () => {
   });
 
   it('drops unknown fields and counts them as lossy (the choice made in 6.19c)', () => {
-    const { unit: out, ctx } = run(unit({ totalPoints: 999, modelGroups: {}, enhancement: 'x' }));
+    const { unit: out, ctx } = run(unit({ totalPoints: 999, modelGroups: {}, relic: 'x' }));
     expect(out).toEqual(unit());
     expect(ctx.lossy).toBe(1);
     expect(ctx.warnings[0]).toContain('totalPoints');
-    expect(ctx.warnings[0]).toContain('enhancement');
+    expect(ctx.warnings[0]).toContain('relic');
   });
 
   it('is not fooled by a hostile __proto__ key', () => {
@@ -371,7 +371,7 @@ describe('parseStoredEnvelope', () => {
   });
 
   it('reports a newer version without parsing anything', () => {
-    for (const version of [9, 99, 1_000_000]) {
+    for (const version of [10, 99, 1_000_000]) {
       expect(parseStoredEnvelope(envelope([army()], version))).toEqual({
         status: 'newer',
         schemaVersion: version,
@@ -585,10 +585,10 @@ describe('stored wargear (task 6.9b)', () => {
     expect(v3[0].battleline[0].wargear).toEqual({ g: { a: 1 } });
   });
 
-  it('refuses version 9 as newer, so an older build never drops the choices', () => {
-    expect(parseStoredEnvelope(envelope([army()], 9))).toEqual({
+  it('refuses version 10 as newer, so an older build never drops the choices', () => {
+    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
       status: 'newer',
-      schemaVersion: 9,
+      schemaVersion: 10,
     });
   });
 });
@@ -644,9 +644,9 @@ describe('army note (task 9.01)', () => {
       expect(v4.armies[0].note).toBe('Grand Tournament');
     }
 
-    expect(parseStoredEnvelope(envelope([army()], 9))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
       status: 'newer',
-      schemaVersion: 9,
+      schemaVersion: 10,
     });
   });
 
@@ -754,15 +754,15 @@ describe('stored unitWargear (schema version 7, task 21.22)', () => {
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 
-  it('reads v1-v7 envelopes cleanly with unitWargear undefined and refuses schemaVersion 9', () => {
-    for (const v of [1, 2, 3, 4, 5, 6, 7]) {
+  it('reads v1-v8 envelopes cleanly with unitWargear undefined and refuses schemaVersion 10', () => {
+    for (const v of [1, 2, 3, 4, 5, 6, 7, 8]) {
       const res = parseStoredEnvelope(envelope([army()], v));
       expect(res.status).toBe('ok');
       if (res.status === 'ok') expect(res.armies[0].battleline[0].unitWargear).toBeUndefined();
     }
-    expect(parseStoredEnvelope(envelope([army()], 9))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
       status: 'newer',
-      schemaVersion: 9,
+      schemaVersion: 10,
     });
   });
 
@@ -849,5 +849,47 @@ describe('detachments and battleSize (task 28.51, schemaVersion 8)', () => {
     expect(res.lossy).toBe(0);
     expect(res.armies[0].detachment).toBe('Assault Brethren');
     expect(res.armies[0].detachments).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
+  });
+});
+
+describe('enhancement sanitization (task 28.52, schemaVersion 9)', () => {
+  it('accepts exact { detachment, id, name } and drops invalid/extra/prototype entries as lossy', () => {
+    const validCtx = newShapeContext();
+    const ok = sanitizeStoredUnit(
+      unit({ enhancement: { detachment: 'Strike', id: 'e1', name: 'Relic' } }),
+      validCtx
+    );
+    expect(ok?.enhancement).toEqual({ detachment: 'Strike', id: 'e1', name: 'Relic' });
+    expect(validCtx.lossy).toBe(0);
+
+    const hostileEnh: unknown = JSON.parse(
+      '{"detachment":"Strike","id":"e1","name":"Relic","__proto__":{"x":1}}'
+    );
+    const badValues: unknown[] = [
+      'nope',
+      [],
+      null,
+      { detachment: '', id: 'e1', name: 'Relic' },
+      { detachment: 'Strike', id: 'e1', name: 'Relic', points: 25 },
+      hostileEnh,
+    ];
+    for (const bad of badValues) {
+      const ctx = newShapeContext();
+      const out = sanitizeStoredUnit(unit({ enhancement: bad }), ctx);
+      expect(out?.enhancement).toBeUndefined();
+      expect(ctx.lossy).toBe(1);
+    }
+  });
+
+  it('reads v1-v8 envelopes losslessly and refuses schemaVersion 10 as newer', () => {
+    for (const v of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const res = parseStoredEnvelope(envelope([army()], v));
+      expect(res.status).toBe('ok');
+      if (res.status === 'ok') expect(res.armies[0].battleline[0].enhancement).toBeUndefined();
+    }
+    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
+      status: 'newer',
+      schemaVersion: 10,
+    });
   });
 });

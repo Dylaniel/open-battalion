@@ -30,7 +30,8 @@ import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './un
 import { ARMY_POINTS_CEILING, getArmyTotalPoints } from './armyLimits';
 import { runSave, trackerAfterLoad } from './saveOutcome';
 import { createRealDataLoader, HAS_REAL_DATA } from './testRealData';
-import { fakeEditionLoader, fakeEleventhEdition } from './testEditions';
+import { createRosterLoader } from './rosterLoader';
+import { fakeEditionLoader, fakeEleventhEdition, fakeSheet } from './testEditions';
 
 /** The real faction files, as the app loads them, with no browser. */
 const real = createRealDataLoader();
@@ -330,7 +331,7 @@ describe.runIf(HAS_REAL_DATA)('schemaVersion 1 to 5 envelopes keep every choice'
     expect(outcome.saveBlocked).toBe(false);
     expect(backupKeys(storage)).toEqual([]);
     expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
-    expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(8);
+    expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(9);
     expect(v2Armies(storage)).toEqual(expected);
   });
 });
@@ -456,7 +457,7 @@ describe('reading armies-v2', () => {
       expect(storage.getItem(ARMIES_V2_KEY)).toBe(text);
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
       const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-      expect(saved.schemaVersion).toBe(8);
+      expect(saved.schemaVersion).toBe(9);
       expect(saved.armies[0].battleline[0].name).toBe('Beast Snagga Boyz');
       expect('wargear' in saved.armies[0].battleline[0]).toBe(false);
       // And what the next load sees is the same army.
@@ -502,16 +503,16 @@ describe('reading armies-v2', () => {
       });
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
       const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-      expect(saved.schemaVersion).toBe(8);
+      expect(saved.schemaVersion).toBe(9);
       expect(saved.armies[0].otherDatasheets[0].wargear).toEqual({
         'sternguard-veteran-sergeant': { 'weapon-option-combi-weapon': 1 },
       });
     }
   );
 
-  it('refuses a version 9 envelope with the newer-version notice and writes nothing', async () => {
+  it('refuses a version 10 envelope with the newer-version notice and writes nothing', async () => {
     const storage = newStorage();
-    const text = v2Of([storedArmy()], 9);
+    const text = v2Of([storedArmy()], 10);
     storage.setItem(ARMIES_V2_KEY, text);
     storage.writes.length = 0;
     const outcome = await loadArmiesFromStorage(storage, load);
@@ -748,7 +749,7 @@ describe('saveArmiesToStorage', () => {
     const storage = newStorage();
     expect(saveArmiesToStorage(storage, armies)).toBeNull();
     const text = storage.getItem(ARMIES_V2_KEY) as string;
-    expect(text).toBe(JSON.stringify({ schemaVersion: 8, armies: [JSON.parse(text).armies[0]] }));
+    expect(text).toBe(JSON.stringify({ schemaVersion: 9, armies: [JSON.parse(text).armies[0]] }));
     expect(JSON.parse(text).armies[0]).toMatchObject({ id: 'legacy-0', armyName: 'Test Army' });
   });
 
@@ -1198,7 +1199,7 @@ describe.runIf(HAS_REAL_DATA)('units edited by model type (task 8.03)', { timeou
     const storage = newStorage();
     expect(saveArmiesToStorage(storage, armies)).toBeNull();
     const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-    expect(saved.schemaVersion).toBe(8);
+    expect(saved.schemaVersion).toBe(9);
     // Stored as per-group composition and picks: no type-level field exists.
     expect(Object.keys(saved.armies[0].otherDatasheets[0]).sort()).toEqual(
       ['composition', 'datasheetId', 'instanceId', 'name', 'wargear'].sort()
@@ -1325,7 +1326,7 @@ describe('the trimmed stored format (schema version 5, task 15.10)', () => {
       // Exactly what may differ: the version, the added edition (10th), a roster equal to the
       // army's and empty options.
       const expected = JSON.parse(V4_TEXT);
-      expected.schemaVersion = 8;
+      expected.schemaVersion = 9;
       const { id, armyName, ...rest } = expected.armies[0];
       const army = { id, armyName, edition: '10th', ...rest };
       expected.armies = [army];
@@ -1442,7 +1443,7 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
       expect(outcome.armies[0].edition).toBe('10th');
       expect(outcome.armies[0].battleline[0].totalPoints).toBe(80);
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
-      expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(8);
+      expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(9);
       expect(savedArmy(storage).edition).toBe('10th');
       expect(backups(storage)).toEqual([]);
     }
@@ -1885,6 +1886,106 @@ describe('scaling duplicate pricing on hydration (task 28.40)', () => {
       expect(loaded.characters[0].totalPoints).toBe(0);
       expect(loaded.battleline[0].totalPoints).toBe(100);
       expect(loaded.otherDatasheets[0].totalPoints).toBe(250);
+    } finally {
+      restore();
+    }
+  });
+});
+
+describe('11th enhancement persistence (task 28.52, schemaVersion 9)', () => {
+  it('stores only { detachment, id, name }, resolves on reload, and preserves missing stubs', async () => {
+    const capSheet = fakeSheet('captain', 'Space Marines', 100, { role: 'HQ' });
+    const restore = fakeEleventhEdition({
+      detachmentMeta: {
+        'Space Marines': [
+          {
+            id: 'det-1',
+            name: 'Strike Detachment',
+            dpCost: 1,
+            forceDispositions: [],
+            uniqueTags: [],
+            enhancements: [{ id: 'enh-1', name: 'Blade of Light', points: 25 }],
+          },
+        ],
+      },
+      importFactionFile: async () => [capSheet],
+    });
+    try {
+      const storage = new FakeStorage();
+      const loadedArmy: Army = {
+        id: 'e11-enh',
+        armyName: 'Enhanced Host',
+        edition: '11th',
+        faction: 'Space Marines',
+        detachment: 'Strike Detachment',
+        detachments: ['Strike Detachment'],
+        battleSize: 'incursion',
+        points: 1000,
+        characters: [
+          {
+            ...capSheet,
+            id: 'c1',
+            datasheetId: 'captain',
+            roster: 'Space Marines',
+            totalPoints: 125,
+            enhancement: {
+              detachment: 'Strike Detachment',
+              id: 'enh-1',
+              name: 'Blade of Light',
+              points: 25,
+            },
+          },
+          {
+            ...capSheet,
+            id: 'stub-1',
+            datasheetId: 'gone-unit',
+            roster: 'Space Marines',
+            name: 'Gone Unit',
+            totalPoints: 0,
+            missingDatasheet: true,
+            enhancement: {
+              detachment: 'Strike Detachment',
+              id: 'enh-1',
+              name: 'Blade of Light',
+              points: 0,
+            },
+          },
+        ],
+        battleline: [],
+        dedicatedTransports: [],
+        otherDatasheets: [],
+        alliedUnits: [],
+      };
+      expect(saveArmiesToStorage(storage, [loadedArmy])).toBeNull();
+      const raw = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
+      expect(raw.schemaVersion).toBe(9);
+      expect(raw.armies[0].characters[0].enhancement).toEqual({
+        detachment: 'Strike Detachment',
+        id: 'enh-1',
+        name: 'Blade of Light',
+      });
+      expect('points' in raw.armies[0].characters[0].enhancement).toBe(false);
+
+      const reloaded = await loadArmiesFromStorage(
+        storage,
+        createRosterLoader(async () => ({ default: [capSheet] })).loadRoster
+      );
+      expect(reloaded.notice).toBeNull();
+      expect(reloaded.armies[0].characters[0].enhancement).toEqual({
+        detachment: 'Strike Detachment',
+        id: 'enh-1',
+        name: 'Blade of Light',
+        points: 25,
+      });
+      expect(reloaded.armies[0].characters[0].totalPoints).toBe(125);
+      expect(reloaded.armies[0].characters[1].missingDatasheet).toBe(true);
+      expect(reloaded.armies[0].characters[1].totalPoints).toBe(0);
+      expect(reloaded.armies[0].characters[1].enhancement).toEqual({
+        detachment: 'Strike Detachment',
+        id: 'enh-1',
+        name: 'Blade of Light',
+        points: 0,
+      });
     } finally {
       restore();
     }

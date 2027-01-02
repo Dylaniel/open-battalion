@@ -1,0 +1,175 @@
+import { describe, expect, it } from 'vitest';
+import type { Army, DetachmentMeta, Unit } from '../types/army';
+import { getArmyCompositionWarnings } from './armyCompositionWarnings';
+import { get11thCompositionWarnings } from './armyCompositionWarnings11e';
+
+const STATS = {
+  movement: 6,
+  toughness: 4,
+  save: 3,
+  wounds: 2,
+  leadership: 7,
+  objectiveControl: 1,
+};
+
+const makeUnit = (id: string, overrides: Partial<Unit> = {}): Unit => ({
+  id,
+  datasheetId: overrides.datasheetId ?? id,
+  name: overrides.name ?? `Unit ${id}`,
+  faction: 'Space Marines',
+  role: 'ELITES',
+  basePoints: 100,
+  totalPoints: 100,
+  stats: STATS,
+  options: [],
+  weapons: [],
+  abilities: [],
+  quantity: 1,
+  ...overrides,
+});
+
+const makeArmy = (overrides: Partial<Army> = {}): Army => ({
+  id: 'a-11',
+  armyName: 'Eleventh',
+  edition: '11th',
+  faction: 'Space Marines',
+  detachment: 'Det A',
+  detachments: ['Det A'],
+  battleSize: 'incursion',
+  points: 1000,
+  characters: [makeUnit('warlord', { role: 'HQ', isWarlord: true })],
+  battleline: [],
+  dedicatedTransports: [],
+  otherDatasheets: [],
+  alliedUnits: [],
+  ...overrides,
+});
+
+const META: DetachmentMeta[] = [
+  {
+    id: 'a',
+    name: 'Det A',
+    dpCost: 2,
+    forceDispositions: [],
+    uniqueTags: ['CORE'],
+    enhancements: [],
+  },
+  {
+    id: 'b',
+    name: 'Det B',
+    dpCost: 1,
+    forceDispositions: [],
+    uniqueTags: ['CORE'],
+    enhancements: [],
+  },
+  { id: 'c', name: 'Det C', dpCost: 3, forceDispositions: [], uniqueTags: [], enhancements: [] },
+];
+
+describe('get11thCompositionWarnings', () => {
+  it('never emits 10th no-battleline warning', () => {
+    const warnings = get11thCompositionWarnings(makeArmy({ battleline: [] }), META);
+    expect(warnings).toEqual([]);
+  });
+
+  it('warns on missing characters and missing warlord designation', () => {
+    expect(
+      get11thCompositionWarnings(makeArmy({ characters: [] }), META).map((w) => w.kind)
+    ).toEqual(['no-characters']);
+    expect(
+      get11thCompositionWarnings(
+        makeArmy({ characters: [makeUnit('c1', { role: 'HQ' })] }),
+        META
+      ).map((w) => w.kind)
+    ).toEqual(['no-warlord-designated']);
+  });
+
+  it('warns on mismatched factionKeywords when populated', () => {
+    const foreign = makeUnit('xenos', { factionKeywords: ['ORKS'] });
+    const matching = makeUnit('marine', { factionKeywords: ['SPACE MARINES'] });
+    const warnings = get11thCompositionWarnings(
+      makeArmy({ otherDatasheets: [foreign, matching] }),
+      META
+    );
+    expect(warnings.filter((w) => w.kind === 'faction-keyword')).toHaveLength(1);
+    expect(warnings[0].message).toContain('Unit xenos');
+  });
+
+  it('warns on duplicate detachments, UNIQUE collisions, and DP overage respecting Incursion 3DP exception', () => {
+    // Single 3DP detachment at Incursion is allowed.
+    expect(
+      get11thCompositionWarnings(makeArmy({ detachment: 'Det C', detachments: ['Det C'] }), META)
+    ).toEqual([]);
+
+    // Det A (2DP) + Det B (1DP) at Incursion -> UNIQUE: CORE + 3/2 DP overage.
+    const conflict = get11thCompositionWarnings(
+      makeArmy({ detachments: ['Det A', 'Det B'] }),
+      META
+    );
+    expect(conflict.map((w) => w.kind)).toContain('detachment-unique');
+    expect(conflict.map((w) => w.kind)).toContain('detachment-dp-limit');
+
+    // Duplicate detachment (case-insensitive).
+    const dup = get11thCompositionWarnings(makeArmy({ detachments: ['Det A', 'det a'] }), META);
+    expect(dup.map((w) => w.kind)).toContain('detachment-duplicate');
+  });
+
+  it('warns on copy limits for Incursion/Strike Force and disables limits on Custom > 2,000', () => {
+    const copies = ['1', '2', '3'].map((id) =>
+      makeUnit(id, { datasheetId: 'elite', name: 'Terminators' })
+    );
+    const incursionWarnings = get11thCompositionWarnings(
+      makeArmy({ otherDatasheets: copies }),
+      META
+    );
+    expect(incursionWarnings.filter((w) => w.kind === 'datasheet-limit')).toHaveLength(1);
+
+    const strikeForceWarnings = get11thCompositionWarnings(
+      makeArmy({ battleSize: 'strike-force', points: 2000, otherDatasheets: copies }),
+      META
+    );
+    expect(strikeForceWarnings.filter((w) => w.kind === 'datasheet-limit')).toEqual([]);
+
+    const customWarnings = get11thCompositionWarnings(
+      makeArmy({
+        battleSize: 'custom',
+        points: 2500,
+        otherDatasheets: [...copies, makeUnit('4', { datasheetId: 'elite', name: 'Terminators' })],
+      }),
+      META
+    );
+    expect(customWarnings.filter((w) => w.kind === 'datasheet-limit')).toEqual([]);
+  });
+
+  it('warns on enhancement caps (with Upgrade exemption) and rule violations', () => {
+    const hero = makeUnit('hero', {
+      role: 'HQ',
+      isWarlord: true,
+      isEpicHero: true,
+      enhancement: { detachment: 'Det A', id: 'e1', name: 'Relic', points: 10 },
+    });
+    const troop = makeUnit('troop', {
+      enhancement: { detachment: 'Det A', id: 'e1', name: 'Relic', points: 10 },
+    });
+    const upgrades = ['u1', 'u2', 'u3', 'u4'].map((id) =>
+      makeUnit(id, {
+        enhancement: { detachment: 'Det A', id: 'up', name: 'Upgrade X', points: 5, upgrade: true },
+      })
+    );
+    const warnings = get11thCompositionWarnings(
+      makeArmy({ characters: [hero], otherDatasheets: [troop, ...upgrades] }),
+      META
+    );
+    const kinds = warnings.map((w) => w.kind);
+    expect(kinds).toContain('enhancement-rule');
+    expect(kinds).toContain('enhancement-limit');
+  });
+});
+
+describe('getArmyCompositionWarnings decoupling (parking-lot fix)', () => {
+  it('does not apply 10th copy limits, warlord rules, or no-battleline to an 11th army', () => {
+    const copies = ['1', '2', '3', '4'].map((id) => makeUnit(id, { name: 'Intercessor Squad' }));
+    const eleventh = makeArmy({ otherDatasheets: copies, battleline: [] });
+    const warnings = getArmyCompositionWarnings(eleventh);
+    expect(warnings).toEqual([]);
+  });
+});

@@ -273,7 +273,7 @@ describe('getNextCopyBracket and getArmyPickerPrice', () => {
     const sheet = makeScalingUnit('m3', patternOneThreeAndFourPlus, {
       wargearPoints: { 'plasma gun': 10 },
     });
-    let army = makeArmy();
+    let army = makeArmy({ battleSize: 'custom', points: 2500 });
 
     const expected = [
       { nextCopy: 1, minCopy: 1, price: 60 },
@@ -412,5 +412,33 @@ describe('repriceArmyUnits and armyActions integration', () => {
     // Because the stub was skipped, real-1 is copy #1 (100 pts), not copy #2 (130 pts).
     expect(repriced.otherDatasheets[1].totalPoints).toBe(100);
     expect(calculateScaledArmyPoints(repriced)).toBe(100);
+  });
+
+  it('adds valid enhancement points in calculateUnitPointsForCopy and repriceArmyUnits without copyPointTiers', () => {
+    const plain: Unit = {
+      id: 'c1',
+      datasheetId: 'captain',
+      name: 'Captain',
+      faction: 'Space Marines',
+      role: 'HQ',
+      basePoints: 100,
+      totalPoints: 100,
+      stats: STATS,
+      options: [],
+      weapons: [],
+      abilities: [],
+      enhancement: { detachment: 'Det', id: 'e1', name: 'Relic', points: 25 },
+    };
+    const army = makeArmy({ characters: [plain] });
+    const repriced = repriceArmyUnits(army);
+    expect(repriced.characters[0].totalPoints).toBe(125);
+    expect(calculateScaledArmyPoints(army)).toBe(125);
+    expect(calculateUnitPointsForCopy({ ...plain, missingDatasheet: true }, 1)).toBe(0);
+    expect(
+      calculateUnitPointsForCopy(
+        { ...plain, enhancement: { detachment: 'Det', id: 'e1', name: 'Bad', points: Number.NaN } },
+        1
+      )
+    ).toBe(100);
   });
 });

@@ -367,11 +367,16 @@ describe('limits on copies of a datasheet (task 21.91)', () => {
     expect(getArmyChangeError(crucibles, fourth)).toBe(CRUCIBLE_LIMIT_MESSAGE);
   });
 
-  it('refuses nothing in 11th edition', () => {
+  it('enforces Battle Size copy limits in 11th edition and allows extra copies on Custom > 2,000', () => {
     const full = holding('Trukk', 3, '11th');
     const next = appendUnitToCategory(full, 'Other Datasheets', copy('Trukk'));
-    expect(getArmyChangeError(full, next)).toBeNull();
-    expect(keepWithinArmyLimits(full, next)).toBe(next);
+    expect(getArmyChangeError(full, next)).toBe('An army can have no more than 3 Trukk units.');
+    expect(keepWithinArmyLimits(full, next)).toBe(full);
+
+    const custom: Army = { ...full, battleSize: 'custom', points: 2500 };
+    const nextCustom = appendUnitToCategory(custom, 'Other Datasheets', copy('Trukk'));
+    expect(getArmyChangeError(custom, nextCustom)).toBeNull();
+    expect(keepWithinArmyLimits(custom, nextCustom)).toBe(nextCustom);
   });
 });
 

@@ -50,7 +50,17 @@ type Presence<T, K> = K extends keyof T
   : 'optional' | 'army';
 type Fields<T> = { [K in AllKeys<T>]: Presence<T, K> };
 
-type TenthUnit = Omit<Unit, 'copyPointTiers' | 'leaderTargets' | 'supportTargets' | 'isLegends'>;
+type TenthUnit = Omit<
+  Unit,
+  | 'copyPointTiers'
+  | 'leaderTargets'
+  | 'supportTargets'
+  | 'isLegends'
+  | 'isEpicHero'
+  | 'keywords'
+  | 'factionKeywords'
+  | 'enhancement'
+>;
 type TenthWeapon = Omit<Weapon, 'profileGroup'> & Required<Pick<Weapon, 'type'>>;
 
 type AbilityEntry = Unit['abilities'][number];

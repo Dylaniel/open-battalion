@@ -10,6 +10,8 @@ import {
   keepWithinArmyLimits,
 } from '../utils/armyLimits';
 import { getUnitCopyOrdinals, repriceArmyUnits } from '../utils/armyPricing';
+import { assignEnhancement } from '../utils/enhancements';
+import type { AvailableEnhancement } from '../utils/enhancements';
 import { getEdition } from '../editions/registry';
 import { getForeignUnitWarnings } from '../utils/factionChange';
 import { applyRosterEdit } from '../utils/rosterConversion';
@@ -198,6 +200,16 @@ export default function ArmyDetailTab({
     'Allied Units',
   ];
 
+  const handleAssignEnhancement = (candidate: AvailableEnhancement | null): void => {
+    if (!selectedUnitId) return;
+    const unitId = selectedUnitId;
+    const result = assignEnhancement(army, unitId, candidate);
+    setCeilingError(result.error);
+    if (result.error === null) {
+      onArmyUpdate((prevArmy) => assignEnhancement(prevArmy, unitId, candidate).army);
+    }
+  };
+
   if (selectedUnit) {
     return (
       <UnitDetailTab
@@ -211,6 +223,7 @@ export default function ArmyDetailTab({
           setSelectedUnitId(null);
         }}
         onUpdate={handleUnitUpdate}
+        onAssignEnhancement={handleAssignEnhancement}
       />
     );
   }
