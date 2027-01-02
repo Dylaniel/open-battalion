@@ -1,4 +1,4 @@
-import type { ArmyEdition } from './army';
+import type { ArmyEdition, BattleSize } from './army';
 
 /**
  * The stored form of an army (task 6.19, design `designs/6.19-stored-army-references.md`):
@@ -18,9 +18,12 @@ import type { ArmyEdition } from './army';
  * 10th edition, so versions 1–5 read as they are too, and an older build refuses 6 instead of
  * reading an 11th army as 10th; 7 (task 21.22) adds a unit's `unitWargear` (unit-level gear and
  * allegiance picks beyond defaults). Versions 1–6 read as they are (with `unitWargear` undefined),
- * and the next save/export writes 7.
+ * and the next save/export writes 7; 8 (task 28.51) adds an army's optional `detachments` and
+ * `battleSize` for 11th edition. Versions 1–7 read as they are (with both omitted on 10th; an 11th
+ * army with a non-empty `detachment` and no `detachments` derives `[detachment]`), and an older
+ * build refuses 8 instead of dropping extra detachments.
  */
-export const ARMIES_SCHEMA_VERSION = 7;
+export const ARMIES_SCHEMA_VERSION = 8;
 
 /** The `localStorage` key of the saved armies, in the reference format. */
 export const ARMIES_V2_KEY = 'armies-v2';
@@ -74,6 +77,10 @@ export interface StoredArmy {
   faction: string;
   subFaction?: string;
   detachment: string;
+  /** Since version 8 (11th edition only): selected detachments in order. Omitted on 10th. */
+  detachments?: string[];
+  /** Since version 8 (11th edition only): battle size preset. Omitted on 10th. */
+  battleSize?: BattleSize;
   /** Optional plain-text note; omitted when blank. */
   note?: string;
   points: number;

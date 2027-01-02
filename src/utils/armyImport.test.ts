@@ -446,7 +446,7 @@ describe('importArmy: refusals never reach the loader', () => {
     ['empty text', '   ', 'Paste an exported army JSON string'],
     [
       'a newer version',
-      JSON.stringify({ format: 'openbattalion-army', schemaVersion: 8, armyName: 'x' }),
+      JSON.stringify({ format: 'openbattalion-army', schemaVersion: 9, armyName: 'x' }),
       'made by a newer version of OpenBattalion',
     ],
     [
@@ -998,10 +998,10 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     };
   };
 
-  it('exports schemaVersion 7, and export, import, export is identical with the wargear kept', async () => {
+  it('exports schemaVersion 8, and export, import, export is identical with the wargear kept', async () => {
     const army = await armyWithPicks();
     const first = serializeArmy(army);
-    expect(JSON.parse(first).schemaVersion).toBe(7);
+    expect(JSON.parse(first).schemaVersion).toBe(8);
     expect(JSON.parse(first).otherDatasheets[0].wargear).toEqual(army.otherDatasheets[0].wargear);
     const result = await importArmy(first, load);
     const imported = expectOk(result);
@@ -1028,10 +1028,10 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     expect(imported.otherDatasheets[0].wargear).toBeDefined();
   });
 
-  it('refuses a version 8 file as made by a newer version', async () => {
+  it('refuses a version 9 file as made by a newer version', async () => {
     const text = JSON.stringify({
       ...JSON.parse(serializeArmy(await armyWithPicks())),
-      schemaVersion: 8,
+      schemaVersion: 9,
     });
     const result = await importArmy(text, load);
     expect(result.ok).toBe(false);
@@ -1674,9 +1674,9 @@ describe('importing by edition (task 11.02)', () => {
 
   const mixed = (): Army[] => [
     editionArmy('ten', '10th'),
-    editionArmy('eleven', '11th'),
+    { ...editionArmy('eleven', '11th'), detachments: ['Some Detachment'] },
     editionArmy('ten-chapter', '10th', 'Blood Angels'),
-    editionArmy('eleven-chapter', '11th', 'Blood Angels'),
+    { ...editionArmy('eleven-chapter', '11th', 'Blood Angels'), detachments: ['Some Detachment'] },
   ];
 
   it('round-trips a mixed all-armies file, each army priced by its own edition', async () => {

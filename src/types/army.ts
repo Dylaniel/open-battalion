@@ -16,6 +16,55 @@ export type AllyGroup = 'titan' | 'unaligned';
 /** The Warhammer 40,000 edition an army is built for. */
 export type ArmyEdition = '10th' | '11th';
 
+/** The matched-play battle size preset for 11th-edition armies. */
+export type BattleSize = 'incursion' | 'strike-force' | 'custom';
+
+/** Metadata for one enhancement (or `(Upgrade)`) offered by an 11th-edition detachment. */
+export interface DetachmentEnhancementMeta {
+  id: string;
+  name: string;
+  points: number;
+  upgrade?: boolean;
+  copies?: number;
+  eligibleUnitIds?: readonly string[];
+  grantsLeader?: readonly string[];
+  description?: string;
+}
+
+/** Metadata for one rule offered by an 11th-edition detachment. */
+export interface DetachmentRuleMeta {
+  id: string;
+  name: string;
+  description?: string;
+  phase?: GamePhase[];
+}
+
+/** Metadata for one stratagem offered by an 11th-edition detachment. */
+export interface DetachmentStratagemMeta {
+  id: string;
+  name: string;
+  cp: number;
+  turn?: 'either' | 'yours' | 'opponent';
+  phase?: GamePhase[];
+  when?: string;
+  target?: string;
+  effect?: string;
+  secondaryEffect?: string;
+  restrictions?: string;
+}
+
+/** Metadata for one 11th-edition detachment (DP cost, Force Dispositions, UNIQUE tags, enhancements). */
+export interface DetachmentMeta {
+  id: string;
+  name: string;
+  dpCost: number;
+  forceDispositions: readonly string[];
+  uniqueTags: readonly string[];
+  enhancements: readonly DetachmentEnhancementMeta[];
+  rules?: readonly DetachmentRuleMeta[];
+  stratagems?: readonly DetachmentStratagemMeta[];
+}
+
 export interface Army {
   id: string; // stable, unique within the list; set on create, import and load (see `armyId.ts`)
   armyName: string;
@@ -23,6 +72,10 @@ export interface Army {
   faction: string;
   subFaction?: string; // e.g. 'Blood Angels' under 'Space Marines'
   detachment: string;
+  /** 11th edition only: selected detachments in order (primary synced to `detachment`). Omitted on 10th. */
+  detachments?: string[];
+  /** 11th edition only: battle size preset driving DP, enhancement and copy limits. Omitted on 10th. */
+  battleSize?: BattleSize;
   /** Optional plain-text note; omitted when blank. */
   note?: string;
   points: number;

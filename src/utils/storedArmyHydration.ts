@@ -130,6 +130,12 @@ export const toStoredArmy = (army: Army): StoredArmy => {
     alliedUnits: army.alliedUnits.map(toStored),
   };
   if (army.subFaction !== undefined) stored.subFaction = army.subFaction;
+  if (army.edition === '11th') {
+    if (Array.isArray(army.detachments) && army.detachments.length > 0) {
+      stored.detachments = [...army.detachments];
+    }
+    if (army.battleSize !== undefined) stored.battleSize = army.battleSize;
+  }
   const { note } = sanitizeArmyNote(army.note);
   if (note !== undefined) stored.note = note;
   return stored;
@@ -469,6 +475,8 @@ export const hydrateArmyWithRosters = (
     alliedUnits: hydrateCategory('alliedUnits'),
   };
   if (stored.subFaction !== undefined) army.subFaction = stored.subFaction;
+  if (stored.detachments !== undefined) army.detachments = [...stored.detachments];
+  if (stored.battleSize !== undefined) army.battleSize = stored.battleSize;
   if (stored.note !== undefined) army.note = stored.note;
   // Stored instance ids are unique; this repairs a hand-edited duplicate (silent, like load).
   return { army: repriceArmyUnits(ensureUniqueUnitIds(army)), missing, relinked, shrunk };

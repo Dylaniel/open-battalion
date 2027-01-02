@@ -302,7 +302,9 @@ const validateArmyHeader = (
   const { edition } = editionResult;
   if (!isString(armyName)) return { ok: false, error: '"armyName" must be a string.' };
   if (!isString(faction)) return { ok: false, error: '"faction" must be a string.' };
-  if (!isString(detachment)) return { ok: false, error: '"detachment" must be a string.' };
+  if (!isString(detachment) && !(edition === '11th' && Array.isArray(raw.detachments))) {
+    return { ok: false, error: '"detachment" must be a string.' };
+  }
   if (!isFiniteNumber(points)) return { ok: false, error: '"points" must be a finite number.' };
   // Task 6.21: the one hard limit. Refused here, before any unit work.
   if (points > ARMY_POINTS_CEILING) {

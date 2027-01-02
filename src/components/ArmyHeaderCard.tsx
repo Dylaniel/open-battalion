@@ -1,5 +1,6 @@
 import React from 'react';
-import { formatFactionLabel } from '../utils/subFactions';
+import { formatBattleSizeLabel, formatDetachmentSummary } from '../utils/battleSize';
+import { formatFactionLabel, getArmyDetachments } from '../utils/subFactions';
 import { getEdition } from '../editions/registry';
 import { Army } from '../types/army';
 import ActionButton from './ActionButton';
@@ -12,6 +13,10 @@ interface ArmyHeaderCardProps {
 }
 
 export default function ArmyHeaderCard({ army, onEdit }: ArmyHeaderCardProps) {
+  const detachments = getArmyDetachments(army);
+  const detLabel = detachments.length > 1 ? 'Detachments' : 'Detachment';
+  const battleSizeLabel = army.edition === '11th' ? formatBattleSizeLabel(army.battleSize) : null;
+
   return (
     <SurfaceCard className="mb-4">
       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
@@ -31,8 +36,13 @@ export default function ArmyHeaderCard({ army, onEdit }: ArmyHeaderCardProps) {
       <div className="mb-1 text-sm text-of-muted dark:text-of-muted-dark">
         Faction: {formatFactionLabel(army)}
       </div>
-      <div className="mb-1 text-sm text-of-muted dark:text-of-muted-dark">
-        Detachment: {army.detachment}
+      {battleSizeLabel && (
+        <div className="mb-1 text-sm text-of-muted dark:text-of-muted-dark">
+          Battle Size: {battleSizeLabel}
+        </div>
+      )}
+      <div className="mb-1 break-words text-sm text-of-muted dark:text-of-muted-dark">
+        {detLabel}: {formatDetachmentSummary(army)}
       </div>
       {army.note && (
         <div className="mb-1 break-words text-sm text-of-subtle dark:text-of-subtle-dark">

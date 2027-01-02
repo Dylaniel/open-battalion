@@ -83,7 +83,7 @@ describe('real-shaped stored data is not lossy on read (task 6.19e quantity rule
 describe('constants', () => {
   it('names the v2 key and version', () => {
     expect(ARMIES_V2_KEY).toBe('armies-v2');
-    expect(ARMIES_SCHEMA_VERSION).toBe(7);
+    expect(ARMIES_SCHEMA_VERSION).toBe(8);
   });
 });
 
@@ -371,7 +371,7 @@ describe('parseStoredEnvelope', () => {
   });
 
   it('reports a newer version without parsing anything', () => {
-    for (const version of [8, 99, 1_000_000]) {
+    for (const version of [9, 99, 1_000_000]) {
       expect(parseStoredEnvelope(envelope([army()], version))).toEqual({
         status: 'newer',
         schemaVersion: version,
@@ -585,10 +585,10 @@ describe('stored wargear (task 6.9b)', () => {
     expect(v3[0].battleline[0].wargear).toEqual({ g: { a: 1 } });
   });
 
-  it('refuses version 8 as newer, so an older build never drops the choices', () => {
-    expect(parseStoredEnvelope(envelope([army()], 8))).toEqual({
+  it('refuses version 9 as newer, so an older build never drops the choices', () => {
+    expect(parseStoredEnvelope(envelope([army()], 9))).toEqual({
       status: 'newer',
-      schemaVersion: 8,
+      schemaVersion: 9,
     });
   });
 });
@@ -644,9 +644,9 @@ describe('army note (task 9.01)', () => {
       expect(v4.armies[0].note).toBe('Grand Tournament');
     }
 
-    expect(parseStoredEnvelope(envelope([army()], 8))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 9))).toEqual({
       status: 'newer',
-      schemaVersion: 8,
+      schemaVersion: 9,
     });
   });
 
@@ -754,15 +754,15 @@ describe('stored unitWargear (schema version 7, task 21.22)', () => {
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 
-  it('reads v1-v6 envelopes cleanly with unitWargear undefined and refuses schemaVersion 8', () => {
-    for (const v of [1, 2, 3, 4, 5, 6]) {
+  it('reads v1-v7 envelopes cleanly with unitWargear undefined and refuses schemaVersion 9', () => {
+    for (const v of [1, 2, 3, 4, 5, 6, 7]) {
       const res = parseStoredEnvelope(envelope([army()], v));
       expect(res.status).toBe('ok');
       if (res.status === 'ok') expect(res.armies[0].battleline[0].unitWargear).toBeUndefined();
     }
-    expect(parseStoredEnvelope(envelope([army()], 8))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 9))).toEqual({
       status: 'newer',
-      schemaVersion: 8,
+      schemaVersion: 9,
     });
   });
 
@@ -776,5 +776,78 @@ describe('stored unitWargear (schema version 7, task 21.22)', () => {
     const u2 = sanitizeStoredUnit(unit({ unitWargear: { banner: 2, bad: -1, zero: 0 } }), ctx2);
     expect(u2?.unitWargear).toEqual({ banner: 2 });
     expect(ctx2.lossy).toBe(1);
+  });
+});
+
+describe('detachments and battleSize (task 28.51, schemaVersion 8)', () => {
+  it('sanitizes detachments (deduping and flagging invalid/non-array lossy) and battleSize', () => {
+    const res = parseStoredEnvelope(
+      envelope(
+        [
+          army({
+            edition: '11th',
+            detachment: 'Assault Brethren',
+            detachments: ['Assault Brethren', 'Ironstorm Spearhead', 'Assault Brethren', '  ', 42],
+            battleSize: 'strike-force',
+          }),
+        ],
+        8
+      )
+    );
+    expect(res.status).toBe('ok');
+    if (res.status !== 'ok') return;
+    expect(res.armies[0].detachments).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
+    expect(res.armies[0].battleSize).toBe('strike-force');
+    expect(res.lossy).toBe(1);
+
+    const bad = parseStoredEnvelope(
+      envelope(
+        [army({ edition: '11th', detachment: 'A', detachments: 'nope', battleSize: 'xl' })],
+        8
+      )
+    );
+    expect(bad.status).toBe('ok');
+    if (bad.status !== 'ok') return;
+    expect(bad.armies[0].detachments).toEqual(['A']);
+    expect(bad.armies[0].battleSize).toBeUndefined();
+    expect(bad.lossy).toBe(2);
+  });
+
+  it('derives [detachment] for v1-v7 11th armies without mutating 10th armies', () => {
+    const res = parseStoredEnvelope(
+      envelope(
+        [
+          army({ edition: '11th', detachment: 'Gladius Task Force' }),
+          army({ edition: '10th', detachment: 'War Horde' }),
+        ],
+        7
+      )
+    );
+    expect(res.status).toBe('ok');
+    if (res.status !== 'ok') return;
+    expect(res.lossy).toBe(0);
+    expect(res.armies[0].detachments).toEqual(['Gladius Task Force']);
+    expect('detachments' in res.armies[1]).toBe(false);
+    expect('battleSize' in res.armies[1]).toBe(false);
+  });
+
+  it('syncs blank detachment from detachments[0] for 11th armies', () => {
+    const res = parseStoredEnvelope(
+      envelope(
+        [
+          army({
+            edition: '11th',
+            detachment: '',
+            detachments: ['Assault Brethren', 'Ironstorm Spearhead'],
+          }),
+        ],
+        8
+      )
+    );
+    expect(res.status).toBe('ok');
+    if (res.status !== 'ok') return;
+    expect(res.lossy).toBe(0);
+    expect(res.armies[0].detachment).toBe('Assault Brethren');
+    expect(res.armies[0].detachments).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
   });
 });

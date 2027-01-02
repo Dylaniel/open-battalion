@@ -46,7 +46,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
 ```
 
 - **Shared primitives, use these first:** `SurfaceCard`, `AccordionCard` (collapsible), `ActionButton` (`primary` / `create` / `secondary` / `warning` / `danger`), `ConfirmDialog` (delete questions), `StepperButton` (counters), `PointsBadge`.
-- **Shared form parts:** `FactionSelects` and `FormSelect` (its select, drawn like a text field), `ArmyNoteField` (both army modals; the user sees "Note"), `ImportFileControl` (both import panels). `src/components/formStyles.ts` holds the shared label and field classes.
+- **Shared form parts:** `FactionSelects` (`DetachmentPicker`/`DetachmentRow` on 11th, `FormSelect` on 10th), `ArmyPointsField` (`BattleSizePicker` on 11th), `ArmyNoteField` (both army modals; the user sees "Note"), `ImportFileControl` (both import panels). `src/components/formStyles.ts` holds the shared label and field classes.
 
 ## State flow
 

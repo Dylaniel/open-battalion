@@ -1,4 +1,4 @@
-import type { ArmyEdition } from '../types/army';
+import type { ArmyEdition, BattleSize } from '../types/army';
 import type { StoredArmy, StoredUnit } from '../types/storedArmy';
 import { ARMIES_SCHEMA_VERSION } from '../types/storedArmy';
 import { DEFAULT_LEGACY_EDITION, isArmyEdition } from '../editions/registry';
@@ -138,10 +138,42 @@ export const KNOWN_ARMY_FIELDS: readonly string[] = [
   'faction',
   'subFaction',
   'detachment',
+  'detachments',
+  'battleSize',
   'note',
   'points',
   ...CATEGORIES,
 ];
+
+const isBattleSize = (value: unknown): value is BattleSize =>
+  value === 'incursion' || value === 'strike-force' || value === 'custom';
+
+/**
+ * Sanitizes an optional `detachments` array: keeps non-blank strings in order, deduplicated.
+ * Non-arrays, non-string/blank entries and duplicates are counted in `dropped`.
+ */
+export const sanitizeDetachments = (
+  value: unknown
+): { detachments: string[] | undefined; dropped: number } => {
+  if (value === undefined) return { detachments: undefined, dropped: 0 };
+  if (!Array.isArray(value)) return { detachments: undefined, dropped: 1 };
+  const kept: string[] = [];
+  const seen = new Set<string>();
+  let dropped = 0;
+  for (const item of value) {
+    if (typeof item !== 'string' || item.trim() === '') {
+      dropped += 1;
+      continue;
+    }
+    if (seen.has(item)) {
+      dropped += 1;
+      continue;
+    }
+    seen.add(item);
+    kept.push(item);
+  }
+  return { detachments: kept.length > 0 ? kept : undefined, dropped };
+};
 
 /**
  * Sanitizes an optional army `note` field. Blank or whitespace-only strings canonicalize
@@ -365,6 +397,24 @@ export const sanitizeStoredArmy = (
   const { note, invalid: invalidNote } = sanitizeArmyNote(entry.note);
   if (note !== undefined) army.note = note;
   if (invalidNote) noteLoss(ctx, `${label}: invalid note dropped.`);
+  if (entry.detachments !== undefined) {
+    const readDet = sanitizeDetachments(entry.detachments);
+    if (readDet.dropped > 0) {
+      noteLoss(ctx, `${label}: dropped ${readDet.dropped} invalid or duplicate detachment(s).`);
+    }
+    if (readDet.detachments !== undefined) army.detachments = readDet.detachments;
+  }
+  // v1–v7 11th armies carried only `detachment`: derive `[detachment]` losslessly on read.
+  if (edition === '11th' && army.detachments === undefined && army.detachment.trim() !== '') {
+    army.detachments = [army.detachment];
+  }
+  if (edition === '11th' && army.detachment.trim() === '' && army.detachments !== undefined) {
+    army.detachment = army.detachments[0];
+  }
+  if (entry.battleSize !== undefined) {
+    if (isBattleSize(entry.battleSize)) army.battleSize = entry.battleSize;
+    else noteLoss(ctx, `${label}: invalid battleSize dropped.`);
+  }
   return army;
 };
 
@@ -427,9 +477,9 @@ export const readStoredEnvelope = (
 
 /**
  * Parses envelope text into a result. Never throws. There are no per-version steps for lower
- * versions: what 3, 4 and 7 added (`wargear`, `note`, `unitWargear`) is optional, what 5 leaves out
- * (`roster`, empty `selectedOptions`) is still read when an earlier version wrote it, and a
- * missing `edition` (added by 6) is read by `readArmyEdition`.
+ * versions: what 3, 4, 7 and 8 added (`wargear`, `note`, `unitWargear`, `detachments`, `battleSize`)
+ * is optional, what 5 leaves out (`roster`, empty `selectedOptions`) is still read when an earlier
+ * version wrote it, and a missing `edition` (added by 6) is read by `readArmyEdition`.
  */
 export const parseStoredEnvelope = (raw: string, assignIds?: AssignIds): StoredEnvelopeResult => {
   let parsed: unknown;
