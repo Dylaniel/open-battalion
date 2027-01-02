@@ -95,6 +95,7 @@ export interface PackSheet {
   ref: string;
   sheet: Sheet;
   statsClean: boolean;
+  statsPartial?: boolean;
   invulnerableClean: boolean;
   weaponsClean: boolean;
   rangedWeaponsClean?: boolean;

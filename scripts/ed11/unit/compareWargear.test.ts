@@ -1163,7 +1163,7 @@ describe('28.00 summed printed limits and printed limit precedence', () => {
     });
   });
 
-  it('orders wargear-default values keys as factionPack, kdc, gdc, wahapedia', () => {
+  it('orders wargear-default values keys as factionPack, kdc, gdc, wahapedia and votes odd across all 4', () => {
     const packText: PrintedText = {
       source: 'factionPack',
       sentences: [],
@@ -1180,5 +1180,6 @@ describe('28.00 summed printed limits and printed limit precedence', () => {
     const def = differences.find((d) => d.kind === 'wargear-default');
     expect(def).toBeDefined();
     expect(Object.keys(def!.values!)).toEqual(['factionPack', 'kdc', 'gdc', 'wahapedia']);
+    expect(def!.odd).toEqual(['factionPack', 'kdc']);
   });
 });

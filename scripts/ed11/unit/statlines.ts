@@ -22,7 +22,12 @@ const namesOf = ({ keys, common }: ModelType): string[] =>
   common === undefined ? keys : [...keys, common];
 
 /** The row a source has for a model: by name, else the one 40kdc names, else its only row. */
-function rowFor(sheet: Sheet, model: ModelType, profileName: string | undefined) {
+function rowFor(
+  sheet: Sheet,
+  model: ModelType,
+  profileName: string | undefined,
+  allowSingleRow = true
+) {
   const find = (keys: string[]) => sheet.statlines.find((row) => keys.includes(looseKey(row.name)));
   const byName =
     find(model.keys) ??
@@ -33,7 +38,7 @@ function rowFor(sheet: Sheet, model: ModelType, profileName: string | undefined)
     const named = find([looseKey(profileName)]);
     if (named) return named;
   }
-  return sheet.statlines.length === 1 ? sheet.statlines[0] : undefined;
+  return allowSingleRow && sheet.statlines.length === 1 ? sheet.statlines[0] : undefined;
 }
 
 /** A row's characteristics and save, for the report. */
@@ -92,11 +97,14 @@ function statline(
   const lacking = sheets.filter((s) => !rows[s.source as Source]).map((s) => s.source as Source);
   const usePackStats = pack !== undefined && pack.statsClean && packRow !== undefined;
   const usePackInv = pack !== undefined && pack.invulnerableClean && packRow !== undefined;
-  if (lacking.length || (pack?.statsClean && !packRow)) {
+  const reportPackMissing = Boolean(pack?.statsClean && !pack?.statsPartial && !packRow);
+  if (lacking.length || reportPackMissing) {
     const shown: ReportStatements = {
       ...Object.fromEntries(have.map((s) => [s, rows[s]!.name])),
       ...Object.fromEntries(lacking.map((s) => [s, NO_ROW])),
-      ...(pack?.statsClean && { factionPack: packRow ? packRow.name : NO_ROW }),
+      ...(pack?.statsClean && (!pack.statsPartial || packRow) && {
+        factionPack: packRow ? packRow.name : NO_ROW,
+      }),
     };
     findings.differ('statline-missing', path, shown);
   }
@@ -158,7 +166,7 @@ export function buildStatlines(
     }
     const packRow =
       pack && (pack.statsClean || pack.invulnerableClean)
-        ? rowFor(pack.sheet, model, profile)
+        ? rowFor(pack.sheet, model, profile, !pack.statsPartial)
         : undefined;
     // Models with the same rows in all three sources (and pack) share a statline.
     const signature = JSON.stringify([

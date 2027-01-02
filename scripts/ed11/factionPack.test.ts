@@ -515,4 +515,50 @@ describe('faction pack precedence in buildUnit', () => {
     });
     expect(card.issues).toEqual([]);
   });
+
+  it('Round 9: keeps valid 6-token stat rows alongside a 5-token row, parses front-left DAMAGED:, normalizes U+2011, allows For the Dark Gods, fixes glued bullet digit, and avoids mid-word gutter snap', () => {
+    const doc = [
+      'ROUND NINE',
+      'M  T  SV  W  LD  OC',
+      '6" 4 3+ 2 6+ 1 ALPHA',
+      '12" 5 3+ 4 6+',
+      '                      2 BETA',
+      '                      GAMMA',
+      '',
+      'MELEE WEAPONS            RANGE A WS S AP D      ABILITIES',
+      'Blade                    Melee 3 3+ 4 0 1       For the Dark Gods: Battle\u2011shocked test.',
+      '',
+      'DAMAGED: 1-3 WOUNDS REMAINING',
+      'Subtract 1 from the Hit roll.',
+      '\f',
+      'ROUND NINE',
+      '',
+      'WARGEAR OPTIONS                                 UNIT COMPOSITION',
+      '■ None                                          ■ 1Alpha and 1 Beta',
+      'This unit can join                              This model is equipped with: blade.',
+      'the squad cleanly.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.statsClean).toBe(true);
+    expect(card.statsPartial).toBe(true);
+    expect(card.sheet.statlines).toHaveLength(1);
+    expect(card.sheet.statlines[0].name).toBe('ALPHA');
+    expect(card.issues).toEqual([
+      { path: 'statlines', detail: 'test.txt:1: 12" 5 3+ 4 6+' },
+    ]);
+    expect(card.sheet.abilities.find((a) => a.name === 'For the Dark Gods')).toMatchObject({
+      type: 'datasheet',
+      text: 'Battle-shocked test.',
+    });
+    expect(card.sheet.abilities.find((a) => a.type === 'damaged')).toMatchObject({
+      name: 'Damaged: 1-3 WOUNDS REMAINING',
+      text: 'Subtract 1 from the Hit roll.',
+    });
+    expect(card.sheet.models.map((m) => [m.name, m.min, m.max])).toEqual([
+      ['Alpha', 1, 1],
+      ['Beta', 1, 1],
+    ]);
+    expect(card.sheet.loadout).toEqual(['This model is equipped with: blade.']);
+  });
 });

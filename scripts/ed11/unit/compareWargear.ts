@@ -21,8 +21,8 @@ import { capLimits, describeWays, mostAt, sumLimits } from './swapLimits';
 import { candidatesOf, joiner, needsOf, shape, statementOf, typesOf, unprinted } from './swapMatch';
 import type { Candidate, StructuredSwap } from './swapMatch';
 import type { Squad, SwapLimit, Way } from './swapLimits';
-import { REPORT_SOURCES, SOURCES, vote } from './vote';
-import type { ReportSource, ReportStatements, Source, Statements } from './vote';
+import { REPORT_SOURCES, SOURCES } from './vote';
+import type { ReportSource, ReportStatements, Source } from './vote';
 
 /**
  * What a model keeps of its starting items (40kdc `defaults`) when it gives up `replaces`: for no
@@ -492,7 +492,15 @@ function printedSays(
 }
 
 /** Who is outvoted, by what each statement means rather than how it is worded. */
-const oddOnes = (meanings: ReportStatements): ReportSource[] => vote(meanings as Statements).odd;
+const oddOnes = (meanings: ReportStatements): ReportSource[] => {
+  const speaking = REPORT_SOURCES.filter((s) => meanings[s] !== undefined);
+  for (const source of speaking) {
+    const value = meanings[source]!;
+    const sharing = speaking.filter((other) => meanings[other] === value);
+    if (sharing.length >= 2) return speaking.filter((other) => meanings[other] !== value);
+  }
+  return [];
+};
 
 /** What every swap's comparison reads. */
 interface Context {

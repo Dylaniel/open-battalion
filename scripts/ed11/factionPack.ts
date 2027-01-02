@@ -31,8 +31,10 @@ export interface FactionPackCard {
   ref: string;
   /** Unit name trimmed of any right-hand badge. */
   name: string;
-  /** Whether the front-page header/statlines parsed cleanly. */
+  /** Whether the front-page header/statlines parsed cleanly (true when at least one row parsed). */
   statsClean: boolean;
+  /** True when some statline rows were unreadable and skipped (partial statlines kept). */
+  statsPartial: boolean;
   /** Whether the card's invulnerable save state (value or absence) was read cleanly. */
   invulnerableClean: boolean;
   /** Whether the card's weapons parsed cleanly (overall, and per kind). */
@@ -114,11 +116,10 @@ function splitAt(lines: string[], col: number): { left: string[]; right: string[
  * begin 1-2 spaces left of the heading do not leak stray letters into the left column).
  */
 function snapToGutter(lines: string[], headingCol: number): number {
-  const min = Math.max(15, headingCol - 8);
+  const min = Math.max(15, headingCol - 2);
   let bestCol = headingCol;
   let bestHits = -1;
   for (let c = headingCol; c >= min; c -= 1) {
-    // Count body lines that have a space at `c - 1` and a word boundary right at `c`.
     let midWord = 0;
     let cleanEdge = 0;
     for (const line of lines) {
@@ -289,11 +290,13 @@ function parseSingleStatColumn(
   const statlines: SheetStatline[] = [];
   let clean = true;
   let lastModelRaw = '';
+  let skippingShiftedModel = false;
   for (let i = 0; i < rows.length; i += 1) {
     const raw = rows[i];
     const trimmed = raw.trim();
     if (!trimmed) {
       if (statlines.length > 0 && lastModelRaw) lastModelRaw = '';
+      skippingShiftedModel = false;
       continue;
     }
     if (
@@ -307,14 +310,36 @@ function parseSingleStatColumn(
     }
     const m = STAT_ROW.exec(raw);
     if (!m) {
-      // Wrapped model-name continuation line right beneath a stat row (e.g. "CASSIUS", "TERMINATOR").
+      const indent = raw.search(/\S/);
+      // Shifted OC + model-name line (e.g. `1 SHADOW SPECTRE EXARCH`, `2 KILL TEAM`) belongs to a
+      // row whose 5-token stat line sits on an adjacent line; never overwrite the previous row's name.
       if (
         statlines.length > 0 &&
-        raw.search(/\S/) >= 15 &&
+        indent >= 15 &&
+        !/\d["+]/.test(trimmed) &&
+        /^\d+\s+[A-Z]/.test(trimmed)
+      ) {
+        lastModelRaw = '';
+        skippingShiftedModel = true;
+        continue;
+      }
+      if (
+        skippingShiftedModel &&
+        indent >= 15 &&
         !/\d["+]/.test(trimmed) &&
         /^[A-Z0-9'’\-\s(),]+$/.test(trimmed)
       ) {
-        lastModelRaw = lastModelRaw ? `${lastModelRaw} ${trimmed}` : trimmed;
+        continue;
+      }
+      // Wrapped model-name continuation line right beneath a stat row (e.g. "CASSIUS", "TERMINATOR").
+      if (
+        statlines.length > 0 &&
+        lastModelRaw !== '' &&
+        indent >= 15 &&
+        !/\d["+]/.test(trimmed) &&
+        /^[A-Z0-9'’\-\s(),]+$/.test(trimmed)
+      ) {
+        lastModelRaw = `${lastModelRaw} ${trimmed}`;
         statlines[statlines.length - 1].name = modelName(
           lastModelRaw
             .replace(/^\d+\s+/, '')
@@ -326,8 +351,10 @@ function parseSingleStatColumn(
       issues.push({ path: 'statlines', detail: `${file}:${page}: ${trimmed}` });
       clean = false;
       lastModelRaw = '';
+      skippingShiftedModel = false;
       continue;
     }
+    skippingShiftedModel = false;
     const [, mv, t, sv, w, ld, oc, tail] = m;
     const stats: SheetStatline['stats'] = {};
     const pairs = [
@@ -659,7 +686,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
 
   const commit = (): void => {
     if (!current) return;
-    current.text = current.text ? joined(current.text) : null;
+    current.text = current.text ? joined(current.text).replace(/\u2011/g, '-') : null;
     abilities.push(current);
     current = null;
   };
@@ -744,7 +771,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
       heading &&
       !continuedMidSentence &&
       !heading[1].includes('.') &&
-      !/^(?:On a|If|While|Each|When|At the|In your|Before|After|Once|Until|This|That|Select|Roll|You|For)\b/.test(
+      !/^(?:On a|If|While|Each|When|At the|In your|Before|After|Once|Until|This|That|Select|Roll|You|For (?:each|every|any|all))\b/.test(
         heading[1]
       )
     ) {
@@ -825,9 +852,9 @@ function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutL
     if (/^[\u25e6\u25ab◦▪]/.test(line) && inSubRoster) continue;
     if (/^[\u25a0\u2022●]/.test(line)) {
       inSubRoster = /:\s*$/.test(line);
-      entries.push(line.replace(BULLET_LEAD, '').trim());
+      entries.push(line.replace(BULLET_LEAD, '').trim().replace(/^(\d+)([A-Z])/, '$1 $2'));
     } else if (/^[\u25e6\u25ab◦▪]/.test(line)) {
-      entries.push(line.replace(BULLET_LEAD, '').trim());
+      entries.push(line.replace(BULLET_LEAD, '').trim().replace(/^(\d+)([A-Z])/, '$1 $2'));
     } else if (isEquipped(line) || entries.length === 0) {
       inSubRoster = false;
       entries.push(line);
@@ -963,10 +990,13 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
 
     const abilities = parseAbilitySection(frontRight, 'datasheet');
 
-    // Front-page left-column WARGEAR ABILITIES and ABILITIES (CONTINUED) (e.g. SKATHACH
-    // WRAITHKNIGHT Scattershield, COMMISSAR GRAVES Aquiline Prow & Vox-net).
+    // Front-page left-column DAMAGED:, ABILITIES (CONTINUED), and WARGEAR ABILITIES.
     const frontExtraAbStop =
       /^(?:WARGEAR ABILITIES|ABILITIES\s*\(CONTINUED\)|DAMAGED\s*:|FORTIFICATION\b|UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR$|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT|Before selecting)/i;
+    const frontDamagedAb = sectionSlice(frontLeft, /^DAMAGED\s*:/i, frontExtraAbStop);
+    if (frontDamagedAb.length > 0) {
+      abilities.push(...parseAbilitySection(frontDamagedAb, 'datasheet'));
+    }
     const frontContAb = sectionSlice(frontLeft, /^ABILITIES\s*\(CONTINUED\)$/i, frontExtraAbStop);
     if (frontContAb.length > 0) {
       abilities.push(...parseAbilitySection(frontContAb, 'datasheet'));
@@ -1064,8 +1094,9 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       backPage: back?.page ?? null,
       ref: `${file}:${front.page}`,
       name,
-      statsClean: parsedStats.clean,
-      invulnerableClean: inv.clean && parsedStats.clean,
+      statsClean: parsedStats.statlines.length > 0,
+      statsPartial: !parsedStats.clean && parsedStats.statlines.length > 0,
+      invulnerableClean: inv.clean && parsedStats.statlines.length > 0,
       weaponsClean: parsedWeapons.clean,
       rangedWeaponsClean: parsedWeapons.rangedClean,
       meleeWeaponsClean: parsedWeapons.meleeClean,

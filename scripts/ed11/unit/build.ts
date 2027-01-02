@@ -169,6 +169,7 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
         ref: packCard.ref,
         sheet: packCard.sheet,
         statsClean: packCard.statsClean,
+        statsPartial: packCard.statsPartial,
         invulnerableClean: packCard.invulnerableClean,
         weaponsClean: packCard.weaponsClean,
         rangedWeaponsClean: packCard.rangedWeaponsClean,
