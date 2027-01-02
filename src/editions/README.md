@@ -13,9 +13,9 @@ What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition
 | `tenthUniqueDatasheets.ts` | Names of the datasheets an army may hold once. Its test compares them with BSData; after a data update that adds or renames a character, update this list |
 | `tenthWarlordRules.ts` | 10th's `armyRules`: units that must or can't be Warlord (some only in one faction, one lifted by a detachment) and units that exclude others. Made by hand from print (some faction bars and the lift from BSData only); its test checks the names against the data and BSData, and that every Character a faction bar shares with the faction it comes from is barred or excepted with a reason. A module of its own, like `tenthCopyLimits.ts` |
 | `tenthAllyRules.ts` | 10th's `allyRules` (`AllyRules`, task 21.42): Unaligned Forces points caps by army points limit, the Titan count (one per Imperium/Chaos army, none beside an Unaligned unit), and `factionAllyCaps` (combined points caps for Legions of Excess, Harlequins and Anhrathe, Blood/Plague/Scintillating Legions). `tenth.ts` passes it to `getArmyCompositionWarnings` |
-| `eleventh.ts` | The empty 11th definition (`copyLimits`, `armyRules` and `allyRules` null: nothing is refused, warned or marked). It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
+| `eleventh.ts` | The 11th definition (`selectable: false`; `copyLimits`, `armyRules` and `allyRules` null: nothing is refused, warned or marked; `calculateArmyPoints` uses `calculateScaledArmyPoints`). It never falls back to anything of 10th: no faction names, files, overlays or `units.json` |
 | `chapterOverlays.ts` | `ChapterOverlay` and `parseChapterOverlays`, which narrows an overlay JSON file |
-| `armyPoints.ts` | `sumArmyUnitPoints`, the army total both editions use |
+| `armyPoints.ts` | `sumArmyUnitPoints`, the plain-sum army total used by 10th edition |
 
 Who reads the definitions: `utils/subFactions.ts`, `utils/chapterRoster.ts` and `utils/rosterLoader.ts` take the edition as a required argument; `utils/armyLimits.ts` (`getArmyTotalPoints`, the copy and exclusion limits), `utils/armyActions.ts` and `utils/rosterConversion.ts` (`armyRules`), `ArmyDetailTab` (warnings), `FactionSelects` (faction list) and `utils/armyIO.ts` (import checks) use the army's or the file's; `utils/editionView.ts` (the Armies tab's toggle) reads the labels and `selectable`; `ArmyCard`, `ArmyHeaderCard` and `EditArmyModal` show a label; `hooks/factionUnitsDecision.ts` takes the generic units.
 
@@ -25,7 +25,7 @@ Stored chapters of an edition with no factions yet: see `isStoredChapter` in `.c
 
 No cycles, so imports go one way:
 
-- A definition may import `src/data/*`, `utils/unitUtils.ts`, `utils/armyDefinitions.ts` and `utils/armyCompositionWarnings.ts`. None of those may import the registry. `armyCompositionWarnings.ts` imports `tenthCopyLimits.ts` and `tenthWarlordRules.ts`, which import only types and names.
+- A definition may import `src/data/*`, `utils/unitUtils.ts`, `utils/armyPricing.ts`, `utils/armyDefinitions.ts` and `utils/armyCompositionWarnings.ts`. None of those may import the registry. `armyCompositionWarnings.ts` imports `tenthCopyLimits.ts` and `tenthWarlordRules.ts`, which import only types and names.
 - `utils/subFactions.ts`, `chapterRoster.ts`, `rosterLoader.ts`, `armyLimits.ts`, `armyActions.ts`, `armyIO.ts`, `storedArmyShape.ts` and `editionView.ts` import the registry, so nothing in this folder may import them.
 
 ## Adding an edition

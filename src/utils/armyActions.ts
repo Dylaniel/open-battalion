@@ -8,6 +8,7 @@ import type { Army, Unit } from '../types/army';
 import { appendUnitToCategory } from './armyCategories';
 import { CATEGORIES } from './armyDefinitions';
 import { getArmyChangeError, getCopyLimitError } from './armyLimits';
+import { repriceArmyUnits } from './armyPricing';
 import { assignForcedWarlord, getWarlordRefusal, reassignForcedWarlord } from './armyRules';
 import { joinNames } from './unitCopyLimits';
 
@@ -31,7 +32,7 @@ const lostWarlords = (prev: Army, next: Army): string =>
 
 /** Adds `unit`, which takes the Warlord mark when it must be Warlord. */
 export const addUnit = (prev: Army, category: string, unit: Unit): ArmyAction => {
-  const appended = appendUnitToCategory(prev, category, unit);
+  const appended = repriceArmyUnits(appendUnitToCategory(prev, category, unit));
   const { armyRules } = getEdition(prev.edition);
   const { army, notice } =
     armyRules === null
@@ -55,7 +56,7 @@ export const duplicateUnit = (prev: Army, category: string, copy: Unit): ArmyAct
   if (copy.inPlayOnly === true) {
     return refuse(prev, `${copy.name} can't be duplicated because it is no longer offered.`);
   }
-  const army = appendUnitToCategory(prev, category, copy);
+  const army = repriceArmyUnits(appendUnitToCategory(prev, category, copy));
   const error = getArmyChangeError(prev, army);
   return error === null ? { army, error, notice: null } : refuse(prev, error);
 };
@@ -79,14 +80,15 @@ export const makeWarlord = (prev: Army, unitId: string): ArmyAction => {
 
 /** Removes a unit; never refused. A deleted Warlord's mark goes to the one unit that must have it. */
 export const deleteUnit = (prev: Army, unitId: string): ArmyAction => {
-  const army: Army = { ...prev };
+  const next: Army = { ...prev };
   let wasWarlord = false;
   for (const category of CATEGORIES) {
     const list = prev[category];
     if (!list?.some((u) => u.id === unitId)) continue;
     wasWarlord ||= list.some((u) => u.id === unitId && u.isWarlord === true);
-    army[category] = list.filter((u) => u.id !== unitId);
+    next[category] = list.filter((u) => u.id !== unitId);
   }
+  const army = repriceArmyUnits(next);
 
   const { armyRules } = getEdition(prev.edition);
   if (!wasWarlord || armyRules === null) return { army, error: null, notice: null };

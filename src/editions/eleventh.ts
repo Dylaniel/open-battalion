@@ -2,7 +2,7 @@
  * Warhammer 40,000 11th edition: empty until its data exists. Nothing here may come from 10th
  * edition, so an 11th army can never pick up 10th factions, datasheets or rules.
  */
-import { sumArmyUnitPoints } from './armyPoints';
+import { calculateScaledArmyPoints } from '../utils/armyPricing';
 import type { EditionDefinition } from './types';
 
 export const ELEVENTH_EDITION: EditionDefinition = {
@@ -21,6 +21,6 @@ export const ELEVENTH_EDITION: EditionDefinition = {
   copyLimits: null,
   armyRules: null,
   allyRules: null,
-  calculateArmyPoints: sumArmyUnitPoints,
+  calculateArmyPoints: calculateScaledArmyPoints,
   getCompositionWarnings: () => [],
 };

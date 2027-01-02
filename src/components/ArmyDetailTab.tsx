@@ -9,6 +9,7 @@ import {
   getArmyTotalPoints,
   keepWithinArmyLimits,
 } from '../utils/armyLimits';
+import { getUnitCopyOrdinals, repriceArmyUnits } from '../utils/armyPricing';
 import { getEdition } from '../editions/registry';
 import { getForeignUnitWarnings } from '../utils/factionChange';
 import { applyRosterEdit } from '../utils/rosterConversion';
@@ -81,6 +82,7 @@ export default function ArmyDetailTab({
 
   const allArmyUnits = getArmyUnits(army);
   const currentPoints = getArmyTotalPoints(army);
+  const copyOrdinals = useMemo(() => getUnitCopyOrdinals(army), [army]);
   const isOverPoints = currentPoints > army.points;
   const compositionWarnings = [
     ...getEdition(army.edition).getCompositionWarnings(army),
@@ -163,7 +165,7 @@ export default function ArmyDetailTab({
             const newList = [...list];
             newList[index] = update(list[index]);
             updatedArmy[cat] = newList;
-            return updatedArmy;
+            return repriceArmyUnits(updatedArmy);
           }
         }
       }
@@ -239,6 +241,8 @@ export default function ArmyDetailTab({
           {categories.map((category) => (
             <CategorySection
               key={category}
+              army={army}
+              copyIndexById={copyOrdinals.copyIndexById}
               category={category}
               categoryUnits={getUnitsForCategory(army, category)}
               availableUnits={getAvailableUnits(category)}

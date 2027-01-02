@@ -1,6 +1,7 @@
 import type { Army, ArmyEdition, Unit, UnitRole } from '../types/army';
 import type { StoredArmy, StoredUnit } from '../types/storedArmy';
 import { ensureUniqueUnitIds } from './armyUnitIds';
+import { repriceArmyUnits } from './armyPricing';
 import { CATEGORIES } from './armyDefinitions';
 import type { UnitCategory } from './armyDefinitions';
 import { formatRosterName, loadRoster, rosterKey } from './rosterLoader';
@@ -470,7 +471,7 @@ export const hydrateArmyWithRosters = (
   if (stored.subFaction !== undefined) army.subFaction = stored.subFaction;
   if (stored.note !== undefined) army.note = stored.note;
   // Stored instance ids are unique; this repairs a hand-edited duplicate (silent, like load).
-  return { army: ensureUniqueUnitIds(army), missing, relinked, shrunk };
+  return { army: repriceArmyUnits(ensureUniqueUnitIds(army)), missing, relinked, shrunk };
 };
 
 export interface HydrationResult {

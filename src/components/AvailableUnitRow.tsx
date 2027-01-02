@@ -12,10 +12,11 @@ import WeaponRows from './WeaponRows';
 
 interface AvailableUnitRowProps {
   unit: Unit;
+  price?: number;
   onAdd: () => void;
 }
 
-export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps) {
+export default function AvailableUnitRow({ unit, price, onAdd }: AvailableUnitRowProps) {
   const [expanded, setExpanded] = useState(false);
   // Task 6.4 schema: prefer the unit's modelGroups for the preview
   // statline; a unit with no model groups shows its flat stats.
@@ -24,7 +25,7 @@ export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps)
   // The default squad's statline as its items make it.
   const items = drawPickerItemEffects(drawn);
   const displayStats = getDisplayStats(items.unit);
-  const price = getUnitPickerPrice(unit);
+  const displayedPrice = price ?? getUnitPickerPrice(unit);
 
   return (
     <div className="scroll-mt-of-under-topbar overflow-hidden rounded-control border border-of-border bg-of-inset dark:border-of-border-dark dark:bg-of-inset-dark">
@@ -36,7 +37,12 @@ export default function AvailableUnitRow({ unit, onAdd }: AvailableUnitRowProps)
           {unit.name}
         </span>
         <div className="flex shrink-0 items-center gap-2">
-          <PointsBadge label={`${price} pts`} isZero={price === 0} size="sm" className="shrink-0" />
+          <PointsBadge
+            label={`${displayedPrice} pts`}
+            isZero={displayedPrice === 0}
+            size="sm"
+            className="shrink-0"
+          />
           <ActionButton
             variant="create"
             size="sm"

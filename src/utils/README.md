@@ -13,7 +13,8 @@ Business logic lives here, not in components. Components render and call these f
 | File | Owns |
 |---|---|
 | `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits`, `isValidPoints` and `inListOrder` (the card order). Imports types only, so any module may import it |
-| `unitUtils.ts` | Points, model counts, minimum size, `hasSizeRaisedMin`, unit ids, `SUPPORTED_FACTIONS` (re-exported from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit` (Duplicate), `describeUnitComposition` (the roster line: same-named types are added up), `getStartingComposition` (a new unit's models). Imports `typeItems.ts` and `modelTypes.ts` to price paid wargear, so neither may import it, nor anything that does |
+| `unitUtils.ts` | Points, model counts, min size, `hasSizeRaisedMin`, ids, `SUPPORTED_FACTIONS` (from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit`, `describeUnitComposition`, `getStartingComposition`. Imports `typeItems.ts` and `modelTypes.ts` for paid wargear, so neither may import it |
+| `armyPricing.ts` | 11th `copyPointTiers` pricing: ordinals, `repriceArmyUnits`, `calculateScaledArmyPoints`, `getArmyPickerPrice` |
 | `resolveUnit.ts` | A [Crucible] character as its picks make it: `resolveUnit` (statlines, abilities, weapons), `describePickChanges`, `getStatlines`. For drawing only |
 | `itemEffects.ts` | What held items change on the statlines (`ModelGroup.itemEffects`, `Unit.itemEffects`; types in `../types/itemEffect.ts`): `drawItemEffects` (numbers, notes, marks per statline), the picker's default squad and Battle Mode's item save cards. An empty type shows what its first model would have |
 | `crucibleView.ts` | [Crucible] unit screen helpers: pick change/keyword/weapon-profile lines, companion limit notes, `weaponStep` footers, empty-section text, ordered `getCrucibleSections` |
@@ -94,7 +95,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 - **Adding a unit:** `createArmyUnit` starts at the minimum size (a unit with `modelSwap` at the standard make-up, `getStartingComposition`) with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
 - **In memory:** `OpenBattalionApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
-- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`) -> compare and warn -> move units to their section (`moveUnitsToRoleSections`; after the comparison, which matches by section and position).
+- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`, `repriceArmyUnits`) -> compare and warn -> move units to their section (`moveUnitsToRoleSections`; after the comparison, which matches by section and position).
 
 ## Invariants
 
