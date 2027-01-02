@@ -46,7 +46,7 @@ Order: the data first (`28.00`, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50
 - [x] **28.40 Army-context scaling duplicate-unit pricing & ceiling checks** *(archived 2027-01-02; app `88def9c`; formerly `11.30`)*
 - [/] **28.50 11th army construction: DP multi-detachments, Enhancements, attachments & warnings** *(in progress — moved to `tasks/tasks.md`)*
 - [x] **28.51 11th multi-detachment schema, Battle Size presets & picker UI** *(archived 2027-01-02; app `43af851`; formerly `11.41`)*
-- [/] **28.52 Enhancements, `(Upgrade)` assignment & 11th composition warnings** *(in progress — moved to `tasks/tasks.md`)*
+- [x] **28.52 Enhancements, `(Upgrade)` assignment & 11th composition warnings** *(archived 2027-01-02; app `e62fc30`; formerly `11.42`)*
 - [ ] **28.53 Muster-time `Leader`/`Support` attachment & MFM Allied Units** *(formerly `11.43`; Standard tier; review + QA)*
   - Add `attachedToUnitId` on `Unit` / `StoredUnit` with `⋮` attach/detach action on `ArmyUnitRow`, MFM `LEADER`/`SUPPORT` + enhancement `LEADER:` eligibility validation, unattached `Support` advisory warning, and orphan cleanup on Bodyguard delete; wire `Allied Units` category for MFM-verified allies (`EVERY MODEL HAS THE IMPERIUM KEYWORD` higher points, `BLOOD LEGIONS`, `HARLEQUINS`/`YNNARI`, `Deathwatch Support`).
   - Acceptance criteria: Bodyguards accept 1 Leader + 1 Support cleanly, deleting a Bodyguard clears orphan links, and verified allied units display/price accurately; tests in `unitAttachment.test.ts` and `alliedUnits.test.ts`.
