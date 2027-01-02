@@ -204,6 +204,9 @@ function parseInvBlock(
   return { found: true, clean: false, value: null, condition: '' };
 }
 
+const KW_LABEL = /\bKEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:/i;
+const KW_LABEL_LINE = /^(?:KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:)/i;
+
 function parseKeywordsFromColumn(lines: string[]): string[] {
   const joinedLines: string[] = [];
   for (const raw of lines) {
@@ -211,8 +214,11 @@ function parseKeywordsFromColumn(lines: string[]): string[] {
     if (!trimmed) continue;
     joinedLines.push(trimmed);
   }
-  const text = fixKerning(joinedLines.join(' '))
-    .replace(/\b(?:ALL MODELS|FACTION KEYWORDS|KEYWORDS)\s*:\s*/gi, '')
+  const combined = fixKerning(joinedLines.join(' '));
+  // For `KEYWORDS – ALL MODELS: A, B | <MODEL>: C`, take the unit-wide segment before the first `|`.
+  const unitWide = combined.split('|')[0];
+  const text = unitWide
+    .replace(/\b(?:FACTION KEYWORDS|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?|ALL MODELS|ALL)\s*:\s*/gi, '')
     .replace(/\.$/, '');
   return text
     .split(/[,;]/)
@@ -227,7 +233,7 @@ function extractKeywordBand(lines: string[]): {
   foundKeywords: boolean;
   foundFactionKeywords: boolean;
 } {
-  const kwIdx = lines.findIndex((l) => /\bKEYWORDS:/i.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
+  const kwIdx = lines.findIndex((l) => KW_LABEL.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
   const fkwIdx = lines.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
   const startCandidates = [kwIdx, fkwIdx].filter((i) => i >= 0);
   if (!startCandidates.length) {
@@ -250,7 +256,7 @@ function extractKeywordBand(lines: string[]): {
     leftBand = split.left;
     rightBand = split.right;
   }
-  const kwStart = leftBand.findIndex((l) => /\bKEYWORDS:/i.test(l));
+  const kwStart = leftBand.findIndex((l) => KW_LABEL.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
   const fkwStart = rightBand.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
   // When `FACTION KEYWORDS:` sits above the last weapon rows (e.g. Deathwing Command Squad,
   // Long Fangs), keep the left side of the band before `KEYWORDS:` as part of `body`.
@@ -469,20 +475,21 @@ function parseWeapons(
       .map((t) => t.trim())
       .filter(Boolean);
 
-  // Skip inline reminder prose ("One Shot: ...", "[CONVERSION]: ...", "Fortifications...", etc.)
-  // and their wrapped continuation lines before splitting at `RANGE`.
+  // Skip inline reminder prose ("One Shot: ...", "[CONVERSION]: ...") and stop before
+  // FORTIFICATION rules blocks, keyword bands, or 1-page card sections.
   const bodyLines: string[] = [];
   let inFootnote = false;
   for (const raw of leftLines) {
     const trimmed = raw.trim();
     if (
-      /^(?:KEYWORDS:|FACTION KEYWORDS:|Before selecting|WARGEAR OPTIONS\b|WARGEAR ABILITIES\b|UNIT COMPOSITION\b)/i.test(
+      KW_LABEL_LINE.test(trimmed) ||
+      /^(?:Before selecting|FORTIFICATION\b|WARGEAR OPTIONS\b|WARGEAR ABILITIES\b|UNIT COMPOSITION\b)/i.test(
         trimmed
       )
     ) {
       break;
     }
-    if (/^(?:One Shot\s*:|\[[A-Z0-9\-\s]+\]\s*:|Fortifications?\b)/i.test(trimmed)) {
+    if (/^(?:One Shot\s*:|\[[A-Z0-9\-\s]+\]\s*:)/i.test(trimmed)) {
       inFootnote = !/\.\s*$/.test(trimmed);
       continue;
     }
@@ -568,6 +575,14 @@ function parseWeapons(
       continue;
     }
     if (/^One Shot\b/i.test(line) || /\.\s*$/.test(line)) continue;
+
+    // Wrapped weapon-name continuation starting with a lowercase letter (e.g. Tesseract Ark:
+    // "Tesseract singularity chamber – particle\nhurricane [IGNORES COVER, TORRENT]").
+    if (/^[a-z]/.test(line) && bucket.length > 0) {
+      bucket[bucket.length - 1].name = `${bucket[bucket.length - 1].name} ${line}`;
+      bucket[bucket.length - 1].raw = `${bucket[bucket.length - 1].raw} ${line}`;
+      continue;
+    }
 
     bucket.push({ name: line, tags: [], raw: line });
   }
@@ -727,7 +742,7 @@ function parseOptions(lines: string[]): string[] {
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) continue;
-    if (/^(?:WARGEAR OPTIONS|WARGEAR|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i.test(line)) {
+    if (KW_LABEL_LINE.test(line) || /^(?:WARGEAR OPTIONS|WARGEAR|TRANSPORT|LEADER|SUPPORT)$/i.test(line)) {
       if (!/^(?:WARGEAR OPTIONS|WARGEAR)$/i.test(line)) break;
       continue;
     }
@@ -743,7 +758,7 @@ function parseOptions(lines: string[]): string[] {
 }
 
 const COMP_STOP =
-  /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|[A-Z][A-Z0-9'’\- ]{2,})$/;
+  /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR ABILITIES|FACTION KEYWORDS:|TRANSPORT|[A-Z][A-Z0-9'’\- ]{2,})$/;
 
 /** Joins wrapped lines from `UNIT COMPOSITION` into model bullets and `is equipped with:` sentences. */
 function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutLines: string[] } {
@@ -757,7 +772,7 @@ function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutL
       continue;
     }
     if (/^UNIT COMPOSITION$/i.test(line)) continue;
-    if (COMP_STOP.test(line)) {
+    if (KW_LABEL_LINE.test(line) || COMP_STOP.test(line)) {
       break;
     }
     if (/^Designer[’']s Note\s*:/i.test(line)) {
@@ -931,7 +946,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       const wargearOptLines = sectionSlice(
         backLeft,
         /^(?:WARGEAR OPTIONS|WARGEAR)$/i,
-        /^(?:UNIT COMPOSITION|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i
+        /^(?:UNIT COMPOSITION|WARGEAR ABILITIES|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)/i
       );
       const rawOptions = parseOptions(wargearOptLines);
       const movedFromOptions = rawOptions.filter(isEquipped);
@@ -940,7 +955,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       const compSection = sectionSlice(
         backRight,
         /^UNIT COMPOSITION$/i,
-        /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR ABILITIES|WARGEAR OPTIONS|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
+        /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR ABILITIES|WARGEAR OPTIONS|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT)/i
       );
       const parsedComp = parseCompositionBlock(compSection);
       compLines = parsedComp.compLines;
@@ -949,7 +964,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       const wargearAbSection = sectionSlice(
         backRight,
         /^WARGEAR ABILITIES$/i,
-        /^(?:UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
+        /^(?:UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT)/i
       );
       if (wargearAbSection.length > 0) {
         abilities.push(...parseAbilitySection(wargearAbSection, 'wargear'));

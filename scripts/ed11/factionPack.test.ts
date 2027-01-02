@@ -347,4 +347,40 @@ describe('faction pack precedence in buildUnit', () => {
       'Second (Once per battle, per token)',
     ]);
   });
+
+  it('handles KEYWORDS – ALL MODELS dash lines, stops weapons before FORTIFICATION, and joins lowercase wrapped weapon names', () => {
+    const doc = [
+      'DASH KW CARD',
+      '',
+      'M   T   SV  W   LD  OC',
+      '9"  9   3+  10  6+  3',
+      '',
+      'RANGED WEAPON            RANGE A BS S AP D      ABILITIES',
+      'Singularity – particle',
+      'hurricane [TORRENT]       12"  D6 N/A 6 -1 2    CORE: Deadly Demise 1',
+      '',
+      'FORTIFICATION',
+      'While an enemy unit is only within Engagement Range:',
+      '',
+      'KEYWORDS – ALL MODELS: Vehicle, Fly | LEADER: Character     FACTION KEYWORDS:',
+      '                                                            Necrons',
+      '\f',
+      'DASH KW CARD',
+      '',
+      'WARGEAR                                         UNIT COMPOSITION',
+      '■ Model A is equipped with: boltgun.            ■ 1 Dash Kw Card',
+      '',
+      'KEYWORDS – ALL: Vehicle, Fly | LEADER: Character            FACTION KEYWORDS:',
+      '                                                            Necrons',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.weaponsClean).toBe(true);
+    expect(card.sheet.weapons.map((w) => w.name)).toEqual(['Singularity - particle hurricane']);
+    expect(card.sheet.keywords).toEqual(['Vehicle', 'Fly']);
+    expect(card.sheet.factionKeywords).toEqual(['Necrons']);
+    expect(card.sheet.options).toEqual([]);
+    expect(card.sheet.loadout).toEqual(['Model A is equipped with: boltgun.']);
+    expect(card.issues).toEqual([]);
+  });
 });
