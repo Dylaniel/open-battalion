@@ -704,7 +704,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
       mode = 'wargear';
       continue;
     }
-    if (/^(?:ATTACHED UNIT|LEADER|SUPPORT|UNIT COMPOSITION|TRANSPORT)\b$/i.test(line)) {
+    if (/^(?:ATTACHED UNIT|LEADER|SUPPORT|UNIT COMPOSITION|TRANSPORT|ORDERS)\b$/i.test(line)) {
       commit();
       break;
     }
@@ -766,7 +766,9 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
 
     const heading = /^([A-Z][A-Za-z0-9'’\-\s(),!]{1,65}?):\s*(.*)$/.exec(line);
     const continuedMidSentence =
-      current !== null && !heading?.[2].trim() && Boolean(current.text && !/[.!?"”']$/.test(current.text));
+      current !== null &&
+      ((!heading?.[2].trim() && Boolean(current.text && !/[.!?"”']$/.test(current.text))) ||
+        Boolean(heading && /\b(?:roll\s+(?:one|a|\d*D\d+)|D\d+)$/i.test(heading[1].trim())));
     if (
       heading &&
       !continuedMidSentence &&
@@ -992,7 +994,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
 
     // Front-page left-column DAMAGED:, ABILITIES (CONTINUED), and WARGEAR ABILITIES.
     const frontExtraAbStop =
-      /^(?:WARGEAR ABILITIES|ABILITIES\s*\(CONTINUED\)|DAMAGED\s*:|FORTIFICATION\b|UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR$|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT|Before selecting)/i;
+      /^(?:WARGEAR ABILITIES\b|ABILITIES\s*\(CONTINUED\)|DAMAGED\s*:|FORTIFICATION\b|UNIT COMPOSITION\b|ATTACHED UNIT\b|LEADER\b|SUPPORT\b|WARGEAR OPTIONS\b|WARGEAR$|DEPLOYMENT\b|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT\b|ORDERS\b|Before selecting)/i;
     const frontDamagedAb = sectionSlice(frontLeft, /^DAMAGED\s*:/i, frontExtraAbStop);
     if (frontDamagedAb.length > 0) {
       abilities.push(...parseAbilitySection(frontDamagedAb, 'datasheet'));
@@ -1037,10 +1039,22 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
           : { left: kwExtracted.body, right: [] }
         : { left: kwExtracted.body, right: kwExtracted.body };
 
+      // Move any right-column bullet stranded at the end of a left-column line back to backRight
+      // (fixes `"None ■"` options and missing `■ 1 Death Guard Cultist Champion` bullets).
+      if (back && backCol !== null) {
+        for (let r = 0; r < backLeft.length; r += 1) {
+          const m = /\s{2,}([\u25a0\u25e6\u25ab\u2022●◦▪])$/.exec(backLeft[r]);
+          if (m) {
+            backLeft[r] = backLeft[r].slice(0, m.index).trimEnd();
+            backRight[r] = `${m[1]} ${backRight[r].trimStart()}`;
+          }
+        }
+      }
+
       const wargearOptLines = sectionSlice(
         backLeft,
         /^(?:WARGEAR OPTIONS|WARGEAR)$/i,
-        /^(?:UNIT COMPOSITION|WARGEAR ABILITIES|ABILITIES\s*\(CONTINUED\)|ATTACHED UNIT|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)/i
+        /^(?:UNIT COMPOSITION\b|WARGEAR ABILITIES\b|ABILITIES\s*\(CONTINUED\)|ATTACHED UNIT\b|DEPLOYMENT\b|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT\b|LEADER\b|SUPPORT\b|ORDERS\b)/i
       );
       const rawOptions = parseOptions(wargearOptLines);
       const movedFromOptions = rawOptions.filter(isEquipped);
@@ -1049,14 +1063,14 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       const compSection = sectionSlice(
         backRight,
         /^UNIT COMPOSITION$/i,
-        /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR ABILITIES|WARGEAR OPTIONS|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT)/i
+        /^(?:ATTACHED UNIT\b|LEADER\b|SUPPORT\b|WARGEAR ABILITIES\b|WARGEAR OPTIONS\b|DEPLOYMENT\b|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT\b|ORDERS\b)/i
       );
       const parsedComp = parseCompositionBlock(compSection);
       compLines = parsedComp.compLines;
       loadout = Array.from(new Set([...parsedComp.loadoutLines, ...movedFromOptions]));
 
       const wargearAbStop =
-        /^(?:UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR$|ABILITIES\s*\(CONTINUED\)|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT)/i;
+        /^(?:UNIT COMPOSITION\b|ATTACHED UNIT\b|LEADER\b|SUPPORT\b|WARGEAR OPTIONS\b|WARGEAR$|ABILITIES\s*\(CONTINUED\)|DEPLOYMENT\b|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT\b|ORDERS\b)/i;
       const wargearAbRight = sectionSlice(backRight, /^WARGEAR ABILITIES$/i, wargearAbStop);
       const wargearAbLeft = back
         ? sectionSlice(backLeft, /^WARGEAR ABILITIES$/i, wargearAbStop)

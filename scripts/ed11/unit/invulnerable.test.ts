@@ -361,4 +361,21 @@ describe('28.00 invuln_sv_melee / invuln_sv_ranged and gdc empty-value info', ()
     expect(out).toEqual({ invulnerableSave: 4, invulnerableSaveCondition: 'Against melee attacks only' });
     expect(findings.list).toEqual([]);
   });
+
+  it('prefers condition wording in order factionPack -> gdc -> wahapedia -> kdc', () => {
+    const out: SaveFields = {};
+    const findings = new Findings();
+    voteSave(
+      {
+        kdc: row('Knight', { value: '5', condition: 'Against ranged attacks only' }),
+        gdc: row('Knight', { value: '5', condition: 'Against ranged attacks only.' }),
+        wahapedia: row('Knight', { value: '5', condition: 'Against ranged attacks only' }),
+      },
+      'p',
+      out,
+      findings
+    );
+    expect(out).toEqual({ invulnerableSave: 5, invulnerableSaveCondition: 'Against ranged attacks only.' });
+    expect(findings.list).toEqual([]);
+  });
 });

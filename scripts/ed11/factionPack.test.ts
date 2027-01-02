@@ -561,4 +561,70 @@ describe('faction pack precedence in buildUnit', () => {
     ]);
     expect(card.sheet.loadout).toEqual(['This model is equipped with: blade.']);
   });
+
+  it('Round 10: moves stranded right-column bullets back to backRight, keeps mid-sentence D6: continuations, keeps lowercase leadership rolls., and stops abilities at ORDERS', () => {
+    const doc = [
+      'ROUND TEN',
+      'M  T  SV  W  LD  OC',
+      '6" 3 5+ 3 6+ 1',
+      '',
+      'MELEE WEAPONS            RANGE A WS S AP D      ABILITIES',
+      'Sword                    Melee 3 3+ 4 0 1       Political Overwatch: Re-roll',
+      '                                                Battle-shock tests.',
+      'WARGEAR ABILITIES',
+      'Prow: Select one enemy unit within              ORDERS',
+      'Engagement Range, then roll one D6: on a 4+,    This Officer can issue 1 Order.',
+      'that unit suffers 3 mortal wounds.',
+      '\f',
+      'ROUND TEN',
+      '',
+      'WARGEAR OPTIONS                                 UNIT COMPOSITION',
+      '■ None                                          ■ 1 Leader Model',
+      '                                                ■ 9-19 Trooper Models',
+      'ABILITIES (CONTINUED)                           This model is equipped with: sword.',
+      'Inspiring Hero: Friendly units can re-roll',
+      'leadership rolls.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.options).toEqual([]);
+    expect(card.sheet.models.map((m) => [m.name, m.min, m.max])).toEqual([
+      ['Leader', 1, 1],
+      ['Trooper', 9, 19],
+    ]);
+    expect(card.sheet.abilities.find((a) => a.name === 'Prow')?.text).toBe(
+      'Select one enemy unit within Engagement Range, then roll one D6: on a 4+, that unit suffers 3 mortal wounds.'
+    );
+    expect(card.sheet.abilities.find((a) => a.name === 'Inspiring Hero')?.text).toBe(
+      'Friendly units can re-roll leadership rolls.'
+    );
+    expect(card.sheet.abilities.find((a) => a.name === 'Political Overwatch')?.text).toBe(
+      'Re-roll Battle-shock tests.'
+    );
+  });
+
+  it('Round 10: rescues a stranded right-column bullet on a trailing-space left-column line', () => {
+    const doc = [
+      'BULLET TEST',
+      'M  T  SV  W  LD  OC',
+      '6" 3 6+ 1 7+ 1',
+      '',
+      'MELEE WEAPONS            RANGE A WS S AP D      ABILITIES',
+      'Blade                    Melee 2 4+ 3 0 1       Rule: Works.',
+      '\f',
+      'BULLET TEST',
+      '',
+      'WARGEAR OPTIONS                                  UNIT COMPOSITION',
+      '■ None                                         ■ 1 Alpha',
+      '■ Swap gun for flamer.                         ■ 9-19 Betas',
+      '                                                 Every model is equipped with: blade.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.options).toEqual(['Swap gun for flamer.']);
+    expect(card.sheet.models.map((m) => [m.name, m.min, m.max])).toEqual([
+      ['Alpha', 1, 1],
+      ['Betas', 9, 19],
+    ]);
+  });
 });

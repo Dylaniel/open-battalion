@@ -75,10 +75,11 @@ export function voteSave(
 ): void {
   const speakers = SOURCES.filter((source) => rows[source]);
   const packCondition = pack?.row.invulnerable?.condition || '';
+  const conditionOrder: Source[] = ['gdc', 'wahapedia', 'kdc'];
   const conditions = [
     ...(packCondition ? [packCondition] : []),
-    ...speakers
-      .map((source) => rows[source]!.invulnerable?.condition)
+    ...conditionOrder
+      .map((source) => rows[source]?.invulnerable?.condition)
       .filter((c): c is string => Boolean(c)),
   ];
   const statements: Statements = {};
