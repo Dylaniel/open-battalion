@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import type { FactionPackCard } from '../factionPack';
 import type { MatchResult } from '../match';
 import { buildUnit } from './build';
 import type { UnitInput } from './build';
 import { buildFactions, unitSlugs } from './faction';
 import type { FactionInput } from './faction';
+import { gapMarkdown } from './gapReport';
 import { uncovered } from './nulls';
 import { parseRulings } from './rulings';
 import type { Ruling } from './rulings';
@@ -690,5 +692,137 @@ describe('buildUnit rules about the card and the shared record', () => {
       loadout: ['Keeper is equipped with: 1 Rake.'],
     });
     expect(noteKinds(built)).not.toContain('printed-option-not-compared wargear.printed.options[0]');
+  });
+});
+
+describe('Legends cross-check flag and reporting (28.10)', () => {
+  const packCard = (): FactionPackCard => ({
+    file: 'orks.txt',
+    faction: 'orks',
+    frontPage: 1,
+    backPage: 2,
+    ref: 'orks.txt:1',
+    name: 'KEEPER WATCH',
+    statsClean: false,
+    statsPartial: false,
+    invulnerableClean: false,
+    weaponsClean: false,
+    rangedWeaponsClean: false,
+    meleeWeaponsClean: false,
+    keywordsClean: false,
+    factionKeywordsClean: false,
+    abilitiesClean: false,
+    modelsClean: false,
+    sheet: {
+      source: 'faction-pack',
+      name: 'Keeper Watch',
+      statlines: [],
+      models: [],
+      weapons: [],
+      keywords: [],
+      factionKeywords: [],
+      abilities: [],
+      options: [],
+      loadout: [],
+    },
+    issues: [],
+  });
+
+  const buildFactionRun = (
+    legends: boolean,
+    pack: FactionPackCard | null,
+    rulings: Ruling[] = []
+  ) => {
+    const official = officialUnit({ legends, area: legends ? 'legends' : 'units' });
+    const match = (ref: string) => ({ status: 'matched', refs: [ref] });
+    const packByUnit = pack ? new Map([[official.id, pack]]) : undefined;
+    return buildFactions(
+      {
+        match: {
+          units: [
+            {
+              unit: official,
+              matches: {
+                kdc: match('orks/keeper-watch'),
+                gdc: match('orks:g1'),
+                wahapedia: match('w1'),
+              },
+            },
+          ],
+        } as unknown as MatchResult,
+        official: [official],
+        packByUnit,
+        kdc: [kdcUnit()],
+        gdc: [gdcUnit()],
+        waha: [wahaUnit()],
+        updates: {},
+        rulings,
+      },
+      ['orks']
+    );
+  };
+
+  it('omits notCrossChecked and note for a Legends unit with a pack card, and marks report items', () => {
+    const built = build({ official: officialUnit({ legends: true, area: 'legends' }), pack: packCard() });
+    expect(built.record.legends).toBe(true);
+    expect(built.record).not.toHaveProperty('notCrossChecked');
+    expect(built.findings.list.filter((f) => f.kind === 'legends-not-cross-checked')).toEqual([]);
+
+    const factions = buildFactionRun(true, packCard());
+    const unitItems = factions.items.filter((i) => i.unit === 'keeper-watch');
+    expect(unitItems.length).toBeGreaterThan(0);
+    expect(unitItems.every((i) => i.legends === true)).toBe(true);
+    expect(gapMarkdown(factions)).toContain('### orks: Keeper Watch [Legends]');
+  });
+
+  it('sets notCrossChecked and emits legends-not-cross-checked for a Legends unit without a pack card', () => {
+    const built = build({ official: officialUnit({ legends: true, area: 'legends' }), pack: null });
+    expect(built.record.legends).toBe(true);
+    expect(built.record.notCrossChecked).toBe(true);
+    expect(built.findings.list.filter((f) => f.kind === 'legends-not-cross-checked')).toEqual([
+      {
+        category: 'note',
+        kind: 'legends-not-cross-checked',
+        path: 'sourceRefs.factionPack',
+        detail:
+          'Legends unit with no official faction-pack card; values come only from unofficial sources',
+      },
+    ]);
+  });
+
+  it('omits notCrossChecked, note, legends field and heading badge for a non-Legends unit without a pack card', () => {
+    const built = build({ official: officialUnit({ legends: false }), pack: null });
+    expect(built.record.legends).toBe(false);
+    expect(built.record).not.toHaveProperty('notCrossChecked');
+    expect(built.findings.list.filter((f) => f.kind === 'legends-not-cross-checked')).toEqual([]);
+
+    const factions = buildFactionRun(false, null);
+    const unitItems = factions.items.filter((i) => i.unit === 'keeper-watch');
+    expect(unitItems.length).toBeGreaterThan(0);
+    expect(unitItems.every((i) => !Object.hasOwn(i, 'legends'))).toBe(true);
+    const md = gapMarkdown(factions);
+    expect(md).toContain('### orks: Keeper Watch\n');
+    expect(md).not.toContain('[Legends]');
+  });
+
+  it('attaches legends: true to ruling-unused filed under a Legends unit', () => {
+    const factions = buildFactionRun(true, packCard(), [
+      {
+        unit: 'official-1',
+        field: 'statlines[nobody].save',
+        value: 3,
+        source: 's',
+        reason: 'r',
+      },
+    ]);
+    const unused = factions.items.filter((i) => i.kind === 'ruling-unused');
+    expect(unused).toHaveLength(1);
+    expect(unused[0]).toMatchObject({
+      faction: 'orks',
+      unit: 'keeper-watch',
+      unitName: 'Keeper Watch',
+      legends: true,
+      path: 'statlines[nobody].save',
+    });
   });
 });

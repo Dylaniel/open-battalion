@@ -68,6 +68,7 @@ export interface UnitRecord {
   officialName: string;
   faction: string;
   legends: boolean;
+  notCrossChecked?: true;
   keywords: string[];
   factionKeywords: string[];
   unresolvedKeywords?: string[];
@@ -207,6 +208,13 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
       );
   }
 
+  if (official.legends && !pack)
+    findings.note(
+      'legends-not-cross-checked',
+      'sourceRefs.factionPack',
+      'Legends unit with no official faction-pack card; values come only from unofficial sources'
+    );
+
   if (input.kdcNotUsed !== undefined)
     findings.note('record-not-used', 'sourceRefs.kdc', input.kdcNotUsed);
 
@@ -288,6 +296,7 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
     officialName: official.name,
     faction: official.faction,
     legends: official.legends,
+    ...(official.legends && !pack && { notCrossChecked: true as const }),
     keywords: keywords.agreed,
     factionKeywords: factionKeywords.agreed,
     ...(keywords.unresolved.length && { unresolvedKeywords: keywords.unresolved }),
