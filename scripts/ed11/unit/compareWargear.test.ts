@@ -1182,4 +1182,35 @@ describe('28.00 summed printed limits and printed limit precedence', () => {
     expect(Object.keys(def!.values!)).toEqual(['factionPack', 'kdc', 'gdc', 'wahapedia']);
     expect(def!.odd).toEqual(['factionPack', 'kdc']);
   });
+
+  it('orders uniform wargear-limit values keys as factionPack, kdc, gdc, wahapedia', () => {
+    const wargear: StructuredWargear = {
+      ...structured([]),
+      uniform: [
+        {
+          modelId: 'keeper',
+          choices: [
+            { substitute: false, items: [{ itemId: 'rake', count: 1 }] },
+            { substitute: false, items: [{ itemId: 'flag', count: 1 }] },
+          ],
+        },
+      ],
+    };
+    const findings = new Findings();
+    compareWargear(
+      {
+        wargear,
+        texts: [
+          { source: 'factionPack', sentences: [], loadout: [] },
+          gdc([], []),
+          waha([], []),
+        ],
+        models: [keeper],
+        squads: [],
+      },
+      findings
+    );
+    const uniform = findings.list.find((f) => f.kind === 'wargear-limit');
+    expect(Object.keys(uniform!.values!)).toEqual(['factionPack', 'kdc', 'gdc', 'wahapedia']);
+  });
 });

@@ -627,4 +627,55 @@ describe('faction pack precedence in buildUnit', () => {
       ['Betas', 9, 19],
     ]);
   });
+
+  it('Round 11: stops weapons at ORDERS/DAEMONIC ALLEGIANCE, joins multi-line weapon tags, classifies numeric ranges as ranged, reads ▪ options, skips blank lines before invuln footnote, and keeps wrapped is equipped with sentences whole', () => {
+    const doc = [
+      'ROUND ELEVEN',
+      'M  T  SV  W  LD  OC',
+      '8" 10 2+ 10 6+ 3',
+      '',
+      'RANGED WEAPONS                       RANGE A WS S AP D',
+      'Long rifle',
+      '[DEVASTATING WOUNDS,',
+      'PRECISION]                           36" 2 2+ 6 -2 3',
+      '',
+      'MELEE WEAPONS                        RANGE A WS S AP D      ABILITIES',
+      'Claws                                Melee 6 3+ 10 -1 2     INVULNERABLE SAVE* 6+',
+      '',
+      'DAEMONIC ALLEGIANCE                                         * This invulnerable save is',
+      'Creature of Khorne: +2 S.                                   improved to 4+ against',
+      '                                                            Psychic Attacks.',
+      '\f',
+      'ROUND ELEVEN',
+      '',
+      'WARGEAR OPTIONS                                             UNIT COMPOSITION',
+      '▪ For every 3 models, add 1 token.                          ■ 10 Blue Troopers',
+      '                                                            Every Blue Trooper is equipped with: bolt.',
+      '',
+      '                                                            Every Brimstone Trooper added using the',
+      '                                                            Split ability is equipped with: claws.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.weaponsClean).toBe(true);
+    expect(card.sheet.weapons.map((w) => [w.name, w.kind])).toEqual([
+      ['Long rifle', 'ranged'],
+      ['Claws', 'melee'],
+    ]);
+    expect(card.sheet.weapons[0].tags).toHaveLength(2);
+    expect(card.sheet.weapons[0].tags.map((t) => t.key)).toEqual([
+      'devastating wounds',
+      'precision',
+    ]);
+    expect(card.sheet.statlines[0].invulnerable).toEqual({
+      value: '6',
+      condition: 'This invulnerable save is improved to 4+ against Psychic Attacks',
+    });
+    expect(card.sheet.options).toEqual(['For every 3 models, add 1 token.']);
+    expect(card.sheet.loadout).toEqual([
+      'Every Blue Trooper is equipped with: bolt.',
+      'Every Brimstone Trooper added using the Split ability is equipped with: claws.',
+    ]);
+    expect(card.issues).toEqual([]);
+  });
 });

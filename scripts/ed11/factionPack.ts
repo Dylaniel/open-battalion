@@ -65,7 +65,7 @@ const BADGE_TAIL =
 const WEAPON_STATS_ONLY =
   /^\s*(Melee|\d+(?:"|”|″)?|N[\\/]A|-)\s+(\d*D\d+(?:\+\d+)?|\d+)\s+(\d+\+|N[\\/]A|-)\s+(\d+|N[\\/]A|-|\*)\s+(-?\d+|N[\\/]A)\s+(\d*D\d+(?:\+\d+)?|\d+)\s*$/i;
 const FOOTER_NOTE = /^Before selecting targets for this weapon/i;
-const BULLET_LEAD = /^[\u25a0\u25e6\u25ab\u2022●◦■]\s*/;
+const BULLET_LEAD = /^[\u25a0\u25aa\u25e6\u25ab\u2022●◦■▪]\s*/;
 
 /** Maps a faction-pack file name to its official faction slug per FORMAT.md. */
 export function fileToFaction(file: string): string {
@@ -157,15 +157,27 @@ function parseInvBlock(
   if (idx < 0) return { found: false, clean: true, value: null, condition: '' };
 
   const line = lines[idx].trim();
-  const next = (lines[idx + 1] ?? '').trim();
+  const findFootnote = (fromIdx: number): string => {
+    let fIdx = fromIdx + 1;
+    while (fIdx < lines.length && !lines[fIdx].trim()) fIdx += 1;
+    const first = (lines[fIdx] ?? '').trim();
+    if (!first.startsWith('*')) return '';
+    const parts = [first];
+    for (let k = fIdx + 1; k < lines.length; k += 1) {
+      const t = lines[k].trim();
+      if (!t || /^(?:KEYWORDS\b|FACTION KEYWORDS:|RANGED WEAPONS?|MELEE WEAPONS?|ABILITIES\b|\*)/i.test(t)) break;
+      parts.push(t);
+    }
+    return parts.join(' ');
+  };
 
   // Form A: "5+ INVULNERABLE SAVE" or "5+* INVULNERABLE SAVE * Against ranged attacks only"
   // Form B: "5+ *INVULNERABLE SAVE"
   let m = /^(\d+)\+\s*(\*?)\s*\*?\s*INVULNERABLE SAVE\s*(\*?)(.*)$/i.exec(line);
   if (m) {
     let condition = m[4].trim();
-    if (!condition && (m[2] || m[3] || line.includes('*')) && next.startsWith('*')) {
-      condition = next;
+    if (!condition && (m[2] || m[3] || line.includes('*'))) {
+      condition = findFootnote(idx);
     }
     return {
       found: true,
@@ -179,7 +191,7 @@ function parseInvBlock(
   m = /^INVULNERABLE SAVE\s*(\*?)\s+(\d+)\+\s*(\*?)(.*)$/i.exec(line);
   if (m) {
     let condition = m[4].trim();
-    if (!condition && (m[1] || m[3]) && next.startsWith('*')) condition = next;
+    if (!condition && (m[1] || m[3])) condition = findFootnote(idx);
     return {
       found: true,
       clean: true,
@@ -192,7 +204,7 @@ function parseInvBlock(
   m = /^INSV\s+(\d+)\+\s*(\*?)(.*)$/i.exec(line);
   if (m) {
     let condition = m[3].trim();
-    if (!condition && m[2] && next.startsWith('*')) condition = next;
+    if (!condition && m[2]) condition = findFootnote(idx);
     return {
       found: true,
       clean: true,
@@ -511,7 +523,7 @@ function parseWeapons(
     const trimmed = raw.trim();
     if (
       KW_LABEL_LINE.test(trimmed) ||
-      /^(?:Before selecting|DAMAGED\s*:|FORTIFICATION\b|WARGEAR OPTIONS\b|WARGEAR ABILITIES\b|ABILITIES\s*\(CONTINUED\)|UNIT COMPOSITION\b)/i.test(
+      /^(?:Before selecting|DAMAGED\s*:|FORTIFICATION\b|ORDERS\b|DAEMONIC ALLEGIANCE\b|WARGEAR OPTIONS\b|WARGEAR ABILITIES\b|ABILITIES\s*\(CONTINUED\)|UNIT COMPOSITION\b)/i.test(
         trimmed
       )
     ) {
@@ -577,6 +589,21 @@ function parseWeapons(
     if (/^One Shot\s*:/i.test(line)) continue;
 
     const bucket = namesByKind[nameKind];
+    // Handle multi-line wrapped `[TAG1,\nTAG2]` blocks.
+    if (
+      bucket.length > 0 &&
+      /^\[/.test(bucket[bucket.length - 1].raw) &&
+      !bucket[bucket.length - 1].raw.endsWith(']')
+    ) {
+      if (line.endsWith(']')) {
+        const prev = bucket.pop()!;
+        const joinedTags = `${prev.raw} ${line}`.slice(1, -1);
+        if (bucket.length > 0) bucket[bucket.length - 1].tags.push(...splitTags(joinedTags));
+      } else {
+        bucket[bucket.length - 1].raw = `${bucket[bucket.length - 1].raw} ${line}`;
+      }
+      continue;
+    }
     if (line.startsWith('[') && line.endsWith(']')) {
       if (bucket.length > 0) {
         bucket[bucket.length - 1].tags.push(...splitTags(line.slice(1, -1)));
@@ -589,17 +616,6 @@ function parseWeapons(
       !bucket[bucket.length - 1].name.includes(']')
     ) {
       bucket[bucket.length - 1].name = `${bucket[bucket.length - 1].name} ${line}`;
-      continue;
-    }
-    if (
-      line.endsWith(']') &&
-      bucket.length > 0 &&
-      /^\[/.test(bucket[bucket.length - 1].raw) &&
-      !bucket[bucket.length - 1].raw.endsWith(']')
-    ) {
-      const prev = bucket.pop()!;
-      const joinedTags = `${prev.raw} ${line}`.slice(1, -1);
-      if (bucket.length > 0) bucket[bucket.length - 1].tags.push(...splitTags(joinedTags));
       continue;
     }
     if (/^One Shot\b/i.test(line) || /\.\s*$/.test(line)) continue;
@@ -639,7 +655,11 @@ function parseWeapons(
     const tupleMatch = WEAPON_STATS_ONLY.exec(line);
     if (tupleMatch) {
       const tuple = tupleMatch.slice(1, 7);
-      const kind: 'ranged' | 'melee' = /^melee$/i.test(tuple[0]) ? 'melee' : statKind;
+      const kind: 'ranged' | 'melee' = /^melee$/i.test(tuple[0])
+        ? 'melee'
+        : /\d/.test(tuple[0])
+          ? 'ranged'
+          : statKind;
       statsByKind[kind].push({ tuple, raw: line });
       continue;
     }
@@ -816,7 +836,7 @@ function parseOptions(lines: string[]): string[] {
       if (!/^(?:WARGEAR OPTIONS|WARGEAR)$/i.test(line)) break;
       continue;
     }
-    if (/^[\u25a0\u2022●]/.test(line)) {
+    if (/^[\u25a0\u2022●]/.test(line) || (bullets.length === 0 && /^▪/.test(line))) {
       bullets.push(line.replace(BULLET_LEAD, '').trim());
     } else if (/^[\u25e6\u25ab◦▪]/.test(line) && bullets.length > 0) {
       bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} \u25e6 ${line.replace(BULLET_LEAD, '').trim()}`;
@@ -835,13 +855,18 @@ function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutL
   const entries: string[] = [];
   let inDesignerNote = false;
   let inSubRoster = false;
+  let sawBlank = false;
   for (const raw of lines) {
     const line = fixKerning(raw.trim()).replace(/^(\d+)([A-Z])/, '$1 $2');
     if (!line) {
       inDesignerNote = false;
+      sawBlank = true;
       continue;
     }
-    if (/^UNIT COMPOSITION$/i.test(line)) continue;
+    if (/^UNIT COMPOSITION$/i.test(line)) {
+      sawBlank = false;
+      continue;
+    }
     if (KW_LABEL_LINE.test(line) || COMP_STOP.test(line)) {
       break;
     }
@@ -850,6 +875,9 @@ function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutL
       continue;
     }
     if (inDesignerNote) continue;
+    const afterBlankSentence =
+      sawBlank && entries.length > 0 && /[.!?]$/.test(entries[entries.length - 1]);
+    sawBlank = false;
     // Skip named-member sub-bullets (`◦ Vael Donatus`) beneath a roster count (`■ 8 Kill Team Veterans:`).
     if (/^[\u25e6\u25ab◦▪]/.test(line) && inSubRoster) continue;
     if (/^[\u25a0\u2022●]/.test(line)) {
@@ -857,7 +885,15 @@ function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutL
       entries.push(line.replace(BULLET_LEAD, '').trim().replace(/^(\d+)([A-Z])/, '$1 $2'));
     } else if (/^[\u25e6\u25ab◦▪]/.test(line)) {
       entries.push(line.replace(BULLET_LEAD, '').trim().replace(/^(\d+)([A-Z])/, '$1 $2'));
-    } else if (isEquipped(line) || entries.length === 0) {
+    } else if (
+      entries.length === 0 ||
+      afterBlankSentence ||
+      (isEquipped(line) &&
+        !(
+          entries[entries.length - 1] !== undefined &&
+          /\b(?:the|a|an|using|with)$/i.test(entries[entries.length - 1])
+        ))
+    ) {
       inSubRoster = false;
       entries.push(line);
     } else if (entries[entries.length - 1].endsWith(';') || !/^(?:OR|or:|One of the following:)$/i.test(line)) {

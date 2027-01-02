@@ -123,7 +123,6 @@ export function buildAbilities(
     if (text === null)
       findings.gap('ability-text', `${path}.text`, `no rules text for "${main.name}"`);
     if (
-      !pair.pack &&
       pair.gdc?.text &&
       pair.waha?.text &&
       wordingKey(pair.gdc.text) !== wordingKey(pair.waha.text)

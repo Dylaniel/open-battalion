@@ -646,11 +646,15 @@ export function compareWargear(input: Comparison, findings: Findings): void {
         .map((c) => c.items.map((i) => shown(keyOf(i.itemId))).join(' + ') || 'nothing')
         .join(' or ');
     const except = words(true);
-    const values: ReportStatements = {
+    const rawValues: ReportStatements = {
       kdc: `all models alike: ${words(false)}${except && `, except those that take ${except}`}`,
     };
     for (const { source } of texts)
-      values[source] = 'no such limit read from the printed sentences';
+      rawValues[source] = 'no such limit read from the printed sentences';
+    const values: ReportStatements = {};
+    for (const s of REPORT_SOURCES) {
+      if (rawValues[s] !== undefined) values[s] = rawValues[s];
+    }
     // That is no statement, so nobody is outvoted.
     findings.differ('wargear-limit', 'wargear.structured', values, {
       odd: [],
