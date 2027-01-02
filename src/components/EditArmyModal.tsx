@@ -6,7 +6,7 @@ import ArmyNoteField from './ArmyNoteField';
 import ArmyPointsField from './ArmyPointsField';
 import FactionSelects from './FactionSelects';
 import FormDialog from './FormDialog';
-import { getArmyFormError, parsePointsText } from '../utils/armyForm';
+import { getArmyEditFormError, parsePointsText } from '../utils/armyForm';
 import { createFactionChangeGate } from '../utils/factionChange';
 import { submitArmyEdit, type ArmyEditOutcome } from '../utils/rosterConversion';
 import { getArmyDetachments } from '../utils/subFactions';
@@ -54,7 +54,7 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const points = parsePointsText(pointsText);
-    const problem = getArmyFormError({ ...formData, edition: army.edition, points });
+    const problem = getArmyEditFormError(army, { ...formData, points });
     setError(problem);
     if (problem !== null) return;
     const note = formData.note.trim() || undefined;

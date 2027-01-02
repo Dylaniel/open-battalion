@@ -1,15 +1,28 @@
-import type { Army, ArmyEdition, BattleSize } from '../types/army';
+import type { Army, ArmyEdition, BattleSize, DetachmentMeta } from '../types/army';
 import { getPointsLimitError } from './armyLimits';
+import {
+  getDetachmentBudgetError,
+  getDetachmentEditError,
+  type DetachmentSelectionState,
+} from './battleSize';
 import { sanitizeArmyNote } from './storedArmyShape';
+import { getDetachmentMetaList } from './subFactions';
 
 export interface ArmyFormValues {
   armyName: string;
   faction: string;
+  subFaction?: string;
   detachment: string;
   detachments?: string[];
   battleSize?: BattleSize;
   edition?: ArmyEdition;
   points: number;
+  /** Optional override for 11th detachment metadata; defaults to the registry's list. */
+  detachmentMeta?: readonly DetachmentMeta[];
+  /** Previous saved selection when editing, so already-over-budget armies may be renamed/reduced. */
+  previousDetachments?: DetachmentSelectionState;
+  /** Metadata list for `previousDetachments` when faction/sub-faction changed during edit. */
+  previousDetachmentMeta?: readonly DetachmentMeta[];
 }
 
 /** What the New Army form holds once checked: `points` is the parsed number. */
@@ -96,14 +109,63 @@ export const getPointsTextError = (text: string): string | null =>
 export const getArmyFormError = (values: ArmyFormValues): string | null => {
   if (values.armyName.trim() === '') return 'Enter an army name.';
   if (values.faction === '') return 'Select a faction.';
-  if (values.edition === '11th' || values.detachments !== undefined) {
-    const selected =
-      values.detachments ?? (values.detachment.trim() === '' ? [] : [values.detachment]);
+  const isMulti = values.edition === '11th' || values.detachments !== undefined;
+  const selected = isMulti
+    ? (values.detachments ?? (values.detachment.trim() === '' ? [] : [values.detachment]))
+    : [];
+  if (isMulti) {
     if (selected.length === 0 || selected.every((det) => det.trim() === '')) {
       return 'Select at least one detachment before saving.';
     }
   } else if (values.detachment === '') {
     return 'Select a detachment before saving.';
   }
-  return getPointsLimitError(values.points);
+  const pointsError = getPointsLimitError(values.points);
+  if (pointsError !== null || !isMulti) return pointsError;
+  const metaList =
+    values.detachmentMeta ??
+    (values.edition === '11th'
+      ? getDetachmentMetaList(values.faction, values.subFaction, '11th')
+      : []);
+  const nextState = {
+    detachments: selected,
+    battleSize: values.battleSize,
+    points: values.points,
+  };
+  if (values.previousDetachments !== undefined) {
+    return getDetachmentEditError(
+      values.previousDetachments,
+      nextState,
+      metaList,
+      values.previousDetachmentMeta ?? metaList
+    );
+  }
+  return getDetachmentBudgetError(selected, metaList, values.battleSize, values.points);
+};
+
+/** Checks a form edit against `prevArmy` (for 11th detachment over-budget edits). */
+export const getArmyEditFormError = (
+  prevArmy: Pick<
+    Army,
+    'edition' | 'faction' | 'subFaction' | 'detachment' | 'detachments' | 'battleSize' | 'points'
+  >,
+  values: ArmyFormValues
+): string | null => {
+  const isEleventh = prevArmy.edition === '11th';
+  return getArmyFormError({
+    ...values,
+    edition: prevArmy.edition,
+    previousDetachments: isEleventh
+      ? {
+          detachments: prevArmy.detachments ?? (prevArmy.detachment ? [prevArmy.detachment] : []),
+          battleSize: prevArmy.battleSize,
+          points: prevArmy.points,
+        }
+      : undefined,
+    previousDetachmentMeta:
+      values.previousDetachmentMeta ??
+      (isEleventh
+        ? getDetachmentMetaList(prevArmy.faction, prevArmy.subFaction, '11th')
+        : undefined),
+  });
 };

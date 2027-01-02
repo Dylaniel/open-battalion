@@ -3,6 +3,7 @@ import type { Army } from '../types/army';
 import {
   applyArmyEdit,
   buildNewArmy,
+  getArmyEditFormError,
   getArmyFormError,
   getPointsTextError,
   parsePointsText,
@@ -247,5 +248,121 @@ describe('11th multi-detachment and battleSize form helpers (task 28.51)', () =>
     });
     expect('detachments' in tenthEdited).toBe(false);
     expect('battleSize' in tenthEdited).toBe(false);
+  });
+
+  it('refuses Strike Force -> Incursion 3/2 DP on create and edit, while allowing rename/reduce of over-budget saves', () => {
+    const meta = [
+      {
+        id: 'ironstorm',
+        name: 'Ironstorm Spearhead',
+        dpCost: 2,
+        forceDispositions: ['PRIORITY ASSETS'],
+        uniqueTags: ['IRONSTORM'],
+        enhancements: [],
+      },
+      {
+        id: 'assault-brethren',
+        name: 'Assault Brethren',
+        dpCost: 1,
+        forceDispositions: ['TAKE AND HOLD'],
+        uniqueTags: ['DOCTRINES'],
+        enhancements: [],
+      },
+      {
+        id: 'devastator-brethren',
+        name: 'Devastator Brethren',
+        dpCost: 1,
+        forceDispositions: ['PURGE THE FOE'],
+        uniqueTags: ['DOCTRINES'],
+        enhancements: [],
+      },
+    ];
+
+    // Create with 2+1 = 3 DP at Incursion -> refused
+    expect(
+      getArmyFormError({
+        armyName: 'Incursion List',
+        faction: 'Space Marines',
+        edition: '11th',
+        detachment: 'Ironstorm Spearhead',
+        detachments: ['Ironstorm Spearhead', 'Assault Brethren'],
+        battleSize: 'incursion',
+        points: 1000,
+        detachmentMeta: meta,
+      })
+    ).toBe('Selected detachments require 3 DP, exceeding the 2 DP budget.');
+
+    // Create with UNIQUE collision -> refused
+    expect(
+      getArmyFormError({
+        armyName: 'Bad Unique',
+        faction: 'Space Marines',
+        edition: '11th',
+        detachment: 'Assault Brethren',
+        detachments: ['Assault Brethren', 'Devastator Brethren'],
+        battleSize: 'strike-force',
+        points: 2000,
+        detachmentMeta: meta,
+      })
+    ).toBe('Conflicts between Assault Brethren and Devastator Brethren (UNIQUE: DOCTRINES).');
+
+    // Edit via getArmyEditFormError: legal Strike Force 3/3 -> Incursion 3/2 -> refused
+    expect(
+      getArmyEditFormError(
+        baseArmy({
+          edition: '11th',
+          faction: 'Space Marines',
+          detachment: 'Ironstorm Spearhead',
+          detachments: ['Ironstorm Spearhead', 'Assault Brethren'],
+          battleSize: 'strike-force',
+          points: 2000,
+        }),
+        {
+          armyName: 'Switched',
+          faction: 'Space Marines',
+          detachment: 'Ironstorm Spearhead',
+          detachments: ['Ironstorm Spearhead', 'Assault Brethren'],
+          battleSize: 'incursion',
+          points: 1000,
+          detachmentMeta: meta,
+          previousDetachmentMeta: meta,
+        }
+      )
+    ).toBe('Selected detachments require 3 DP, exceeding the 2 DP budget.');
+
+    // Edit: rename already-over-budget saved army (3/2 -> 3/2) -> allowed
+    const savedOver = {
+      detachments: ['Ironstorm Spearhead', 'Assault Brethren'],
+      battleSize: 'incursion' as const,
+      points: 1000,
+    };
+    expect(
+      getArmyFormError({
+        armyName: 'Renamed Over-Budget',
+        faction: 'Space Marines',
+        edition: '11th',
+        detachment: 'Ironstorm Spearhead',
+        detachments: ['Ironstorm Spearhead', 'Assault Brethren'],
+        battleSize: 'incursion',
+        points: 1000,
+        detachmentMeta: meta,
+        previousDetachments: savedOver,
+      })
+    ).toBeNull();
+
+    // Edit: reduce over-budget army (3/2 -> 2/2) -> allowed
+    expect(
+      getArmyFormError({
+        armyName: 'Reduced',
+        faction: 'Space Marines',
+        edition: '11th',
+        detachment: 'Ironstorm Spearhead',
+        detachments: ['Ironstorm Spearhead'],
+        battleSize: 'incursion',
+        points: 1000,
+        detachmentMeta: meta,
+        previousDetachments: savedOver,
+      })
+    ).toBeNull();
   });
 });

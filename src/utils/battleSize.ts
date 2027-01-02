@@ -119,10 +119,16 @@ export interface CanAddDetachmentResult {
   reason: string | null;
 }
 
+/** True when `candidateName` already appears in `selected` (case-insensitive). */
+const hasDuplicateName = (selected: readonly string[], candidateName: string): boolean => {
+  const lower = candidateName.toLowerCase();
+  return selected.some((name) => name.toLowerCase() === lower);
+};
+
 /**
  * Whether `candidateName` may be added to `selected` (owner decision 2026-12-24: limits refuse,
- * they don't warn). Refuses blank names, duplicates, `UNIQUE:` tag collisions, and DP overages
- * except a single 3DP detachment at Incursion.
+ * they don't warn). Refuses blank names, duplicates (case-insensitive), `UNIQUE:` tag collisions,
+ * and DP overages except a single 3DP detachment at Incursion.
  */
 export const canAddDetachment = (
   selected: readonly string[],
@@ -134,7 +140,7 @@ export const canAddDetachment = (
   if (candidateName.trim() === '') {
     return { allowed: false, reason: 'Select a detachment.' };
   }
-  if (selected.includes(candidateName)) {
+  if (hasDuplicateName(selected, candidateName)) {
     return { allowed: false, reason: `${candidateName} is already selected.` };
   }
   const candidateMeta = findDetachmentMeta(candidateName, metaList);
@@ -164,6 +170,131 @@ export const canAddDetachment = (
     }
   }
   return { allowed: true, reason: null };
+};
+
+/** Selection + battle-size inputs checked for detachment legality. */
+export interface DetachmentSelectionState {
+  readonly detachments: readonly string[];
+  readonly battleSize?: BattleSize;
+  readonly points?: number;
+}
+
+interface DetachmentBreaches {
+  duplicateCount: number;
+  duplicateName: string | null;
+  uniqueCount: number;
+  uniquePair: { first: string; second: string; tag: string } | null;
+  dpUsed: number;
+  dpBudget: number | null;
+  dpOverage: number;
+}
+
+const measureDetachmentBreaches = (
+  selected: readonly string[],
+  metaList: readonly DetachmentMeta[],
+  battleSize?: BattleSize,
+  points?: number
+): DetachmentBreaches => {
+  const seen = new Set<string>();
+  let duplicateCount = 0;
+  let duplicateName: string | null = null;
+  let uniqueCount = 0;
+  let uniquePair: { first: string; second: string; tag: string } | null = null;
+
+  for (let i = 0; i < selected.length; i += 1) {
+    const name = selected[i];
+    const lower = name.toLowerCase();
+    if (seen.has(lower)) {
+      duplicateCount += 1;
+      duplicateName ??= name;
+    } else {
+      seen.add(lower);
+    }
+    const metaI = findDetachmentMeta(name, metaList);
+    if (metaI === undefined || metaI.uniqueTags.length === 0) continue;
+    const tagsI = new Set(metaI.uniqueTags.map((tag) => tag.toUpperCase()));
+    for (let j = i + 1; j < selected.length; j += 1) {
+      const otherName = selected[j];
+      const metaJ = findDetachmentMeta(otherName, metaList);
+      if (metaJ === undefined) continue;
+      const shared = metaJ.uniqueTags.find((tag) => tagsI.has(tag.toUpperCase()));
+      if (shared !== undefined) {
+        uniqueCount += 1;
+        uniquePair ??= { first: name, second: otherName, tag: shared };
+      }
+    }
+  }
+
+  const dpUsed = getDetachmentDpUsed(selected, metaList);
+  const dpBudget = getDpBudget(battleSize, points);
+  const dpOverage =
+    dpBudget !== null &&
+    dpUsed > dpBudget &&
+    !isIncursionSingle3Dp(selected, metaList, battleSize, points)
+      ? dpUsed - dpBudget
+      : 0;
+  return { duplicateCount, duplicateName, uniqueCount, uniquePair, dpUsed, dpBudget, dpOverage };
+};
+
+const formatBreachError = (breaches: DetachmentBreaches): string | null => {
+  if (breaches.duplicateName !== null) {
+    return `${breaches.duplicateName} is selected more than once.`;
+  }
+  if (breaches.uniquePair !== null) {
+    const { first, second, tag } = breaches.uniquePair;
+    return `Conflicts between ${first} and ${second} (UNIQUE: ${tag}).`;
+  }
+  if (breaches.dpOverage > 0 && breaches.dpBudget !== null) {
+    return `Selected detachments require ${breaches.dpUsed} DP, exceeding the ${breaches.dpBudget} DP budget.`;
+  }
+  return null;
+};
+
+/**
+ * Refuses duplicate detachments (case-insensitive), `UNIQUE:` tag collisions, and DP overages
+ * (except a single 3DP detachment at Incursion; no DP limit on custom `> 2,000` pts).
+ */
+export const getDetachmentBudgetError = (
+  selected: readonly string[],
+  metaList: readonly DetachmentMeta[],
+  battleSize?: BattleSize,
+  points?: number
+): string | null =>
+  formatBreachError(measureDetachmentBreaches(selected, metaList, battleSize, points));
+
+/**
+ * Edit variant of `getDetachmentBudgetError`: refuses an edit only when it introduces or worsens
+ * duplicates, `UNIQUE:` collisions, or DP overage compared to the previously saved army.
+ */
+export const getDetachmentEditError = (
+  previous: DetachmentSelectionState,
+  next: DetachmentSelectionState,
+  nextMetaList: readonly DetachmentMeta[],
+  previousMetaList: readonly DetachmentMeta[] = nextMetaList
+): string | null => {
+  const prevB = measureDetachmentBreaches(
+    previous.detachments,
+    previousMetaList,
+    previous.battleSize,
+    previous.points
+  );
+  const nextB = measureDetachmentBreaches(
+    next.detachments,
+    nextMetaList,
+    next.battleSize,
+    next.points
+  );
+  if (nextB.duplicateCount > prevB.duplicateCount && nextB.duplicateName !== null) {
+    return `${nextB.duplicateName} is selected more than once.`;
+  }
+  if (nextB.uniqueCount > prevB.uniqueCount && nextB.uniquePair !== null) {
+    const { first, second, tag } = nextB.uniquePair;
+    return `Conflicts between ${first} and ${second} (UNIQUE: ${tag}).`;
+  }
+  if (nextB.dpOverage > prevB.dpOverage && nextB.dpBudget !== null) {
+    return `Selected detachments require ${nextB.dpUsed} DP, exceeding the ${nextB.dpBudget} DP budget.`;
+  }
+  return null;
 };
 
 /** Compact DP counter label for the detachment picker. */

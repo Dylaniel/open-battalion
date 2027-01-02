@@ -830,4 +830,24 @@ describe('detachments and battleSize (task 28.51, schemaVersion 8)', () => {
     expect('detachments' in res.armies[1]).toBe(false);
     expect('battleSize' in res.armies[1]).toBe(false);
   });
+
+  it('syncs blank detachment from detachments[0] for 11th armies', () => {
+    const res = parseStoredEnvelope(
+      envelope(
+        [
+          army({
+            edition: '11th',
+            detachment: '',
+            detachments: ['Assault Brethren', 'Ironstorm Spearhead'],
+          }),
+        ],
+        8
+      )
+    );
+    expect(res.status).toBe('ok');
+    if (res.status !== 'ok') return;
+    expect(res.lossy).toBe(0);
+    expect(res.armies[0].detachment).toBe('Assault Brethren');
+    expect(res.armies[0].detachments).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
+  });
 });

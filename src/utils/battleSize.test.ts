@@ -7,7 +7,9 @@ import {
   formatBattleSizeLabel,
   formatDetachmentSummary,
   formatDpStatus,
+  getDetachmentBudgetError,
   getDetachmentDpUsed,
+  getDetachmentEditError,
   getDpBudget,
   isIncursionSingle3Dp,
   resolveBattleSizeRules,
@@ -134,13 +136,19 @@ describe('canAddDetachment', () => {
     });
   });
 
-  it('refuses blank and duplicate detachments', () => {
+  it('refuses blank and duplicate detachments (case-insensitive)', () => {
     expect(canAddDetachment([], '   ', META, 'strike-force', 2000).allowed).toBe(false);
     expect(
       canAddDetachment(['Assault Brethren'], 'Assault Brethren', META, 'strike-force', 2000)
     ).toEqual({
       allowed: false,
       reason: 'Assault Brethren is already selected.',
+    });
+    expect(
+      canAddDetachment(['Assault Brethren'], 'assault brethren', META, 'strike-force', 2000)
+    ).toEqual({
+      allowed: false,
+      reason: 'assault brethren is already selected.',
     });
   });
 
@@ -177,6 +185,62 @@ describe('canAddDetachment', () => {
       allowed: true,
       reason: null,
     });
+  });
+});
+
+describe('getDetachmentBudgetError and getDetachmentEditError', () => {
+  it('refuses duplicates (case-insensitive), UNIQUE collisions, and DP overages', () => {
+    expect(
+      getDetachmentBudgetError(['Assault Brethren', 'assault brethren'], META, 'custom', 3000)
+    ).toBe('assault brethren is selected more than once.');
+    expect(
+      getDetachmentBudgetError(['Assault Brethren', 'Devastator Brethren'], META, 'custom', 3000)
+    ).toBe('Conflicts between Assault Brethren and Devastator Brethren (UNIQUE: DOCTRINES).');
+    expect(
+      getDetachmentBudgetError(['Ironstorm Spearhead', 'Assault Brethren'], META, 'incursion', 1000)
+    ).toBe('Selected detachments require 3 DP, exceeding the 2 DP budget.');
+    expect(getDetachmentBudgetError(['Gladius Task Force'], META, 'incursion', 1000)).toBeNull();
+    expect(
+      getDetachmentBudgetError(['Gladius Task Force', 'Ironstorm Spearhead'], META, 'custom', 3000)
+    ).toBeNull();
+  });
+
+  it('allows renaming or reducing an already-over-budget army, and refuses worsening it', () => {
+    const overBudget = {
+      detachments: ['Gladius Task Force', 'Ironstorm Spearhead'],
+      battleSize: 'strike-force' as const,
+      points: 2000,
+    };
+    expect(getDetachmentEditError(overBudget, overBudget, META)).toBeNull();
+    expect(
+      getDetachmentEditError(
+        overBudget,
+        { detachments: ['Gladius Task Force'], battleSize: 'strike-force', points: 2000 },
+        META
+      )
+    ).toBeNull();
+    expect(
+      getDetachmentEditError(
+        overBudget,
+        { ...overBudget, battleSize: 'incursion', points: 1000 },
+        META
+      )
+    ).toBe('Selected detachments require 5 DP, exceeding the 2 DP budget.');
+    expect(
+      getDetachmentEditError(
+        {
+          detachments: ['Ironstorm Spearhead', 'Assault Brethren'],
+          battleSize: 'strike-force',
+          points: 2000,
+        },
+        {
+          detachments: ['Ironstorm Spearhead', 'Assault Brethren'],
+          battleSize: 'incursion',
+          points: 1000,
+        },
+        META
+      )
+    ).toBe('Selected detachments require 3 DP, exceeding the 2 DP budget.');
   });
 });
 

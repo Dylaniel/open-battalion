@@ -408,6 +408,9 @@ export const sanitizeStoredArmy = (
   if (edition === '11th' && army.detachments === undefined && army.detachment.trim() !== '') {
     army.detachments = [army.detachment];
   }
+  if (edition === '11th' && army.detachment.trim() === '' && army.detachments !== undefined) {
+    army.detachment = army.detachments[0];
+  }
   if (entry.battleSize !== undefined) {
     if (isBattleSize(entry.battleSize)) army.battleSize = entry.battleSize;
     else noteLoss(ctx, `${label}: invalid battleSize dropped.`);

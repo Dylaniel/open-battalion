@@ -442,7 +442,7 @@ describe('reading armies-v2', () => {
   );
 
   it.runIf(HAS_REAL_DATA)(
-    'loads a version 2 envelope unchanged, with no write, and the next save writes version 7',
+    'loads a version 2 envelope unchanged, with no write, and the next save writes version 8',
     async () => {
       const storage = newStorage();
       const text = v2Of([storedArmy()], 2);
@@ -1313,7 +1313,7 @@ describe('the trimmed stored format (schema version 5, task 15.10)', () => {
   };
 
   it.runIf(HAS_REAL_DATA)(
-    'loads version 4 silently and saves it as version 7 with nothing lost',
+    'loads version 4 silently and saves it as version 8 with nothing lost',
     async () => {
       const storage = v4Store();
       const outcome = await loadArmiesFromStorage(storage, load);
