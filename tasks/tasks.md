@@ -17,12 +17,12 @@
 
 ## Start here
 
-State on 2027-01-02: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and archived** (last completed batch: **Batch 26**; last completed task: **`28.20`**). On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. `28.00` (`a5aebf8`, data `b4c0eec`), `28.10` (`9342a5f`, data `d5535a8`), and `28.20` (`f410cf3`, data `0704758`) are **complete & archived** (0 checker diffs across 30 unit files + 31 rules files).
+State on 2027-01-02: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and archived** (last completed batch: **Batch 26**; last completed task: **`28.30`**). **11th-edition Data Phase (`28.00`–`28.30`) is complete** (`28.00` `a5aebf8`, `28.10` `9342a5f`, `28.20` `f410cf3`, `28.30` `de63230`; data `6893983`, `check-11e --rules`: `0` differences across 30 unit files + 31 rules files). On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library.
 
 **Order of work** *(renumbered 2027-01-01)*
 
 1. ~~**Batch 26 — Pre-11th foundations & shared contracts (`27.00`–`27.40`)**~~: **complete & archived 2027-01-01.** Detail: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md).
-2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (~~`28.00`~~ done, ~~`28.10`~~ done, ~~`28.20`~~ done, `28.30`), then `28.40`, `28.50` (`28.51`–`28.54`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
+2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (~~`28.00`~~ done, ~~`28.10`~~ done, ~~`28.20`~~ done, ~~`28.30`~~ done), then `28.40`, `28.50` (`28.51`–`28.54`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
 3. **Batch 28 — Finish 10th edition & retire its parser (`29.00`–`29.10`)**: `29.00` (10th enhancements, formerly `21.50`, reuses `28.52`'s picker), then `29.10` (retire 10th parser + surviving-code comments from Batch 7 PL).
 4. **Batch 29 — Two-edition UI polish (`30.00`–`30.10`)**: promotes Batches 4 PL and 5 PL so Battle Mode cards, `InSv` statlines, modals, sticky notices, and focus restoration are polished once across both editions. Detail: [`batch-29-ui-polish.md`](batch-29-ui-polish.md).
 5. **Batch 30 — Reports and the fix pass (`31.00`–`31.30`, formerly Batch 14)**: `31.00`–`31.30` (formerly `17.00`–`17.30`).
@@ -38,7 +38,7 @@ Since Batch 23 the app reads only `src/data/public/`, so any 10th data change sh
 | `open-battalion` | App main checkout of `Dylaniel/open-battalion` *(the folder was `warhammer-army-builder` until 2026-12-31)* (on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
 | `open-battalion-wt-11th-edition` | *(was `openforge-wt-11th-edition` until 2026-12-31)* On hold until Batch 27 (formerly Batch 8): 11th edition work until `23.40`; relink data after merging `main` |
 | `open-battalion-wt2`, `open-battalion-wt3` | *(were `openforge-wt2` and `openforge-wt3` until 2026-12-31)* Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
-| `warhammerEditionData/warhammerEditionData` | Private data repo, on `main` (`fa84706`; merge data `main` into any open data branch after every data merge). The public export reads this folder unless `--source` says otherwise |
+| `warhammerEditionData/warhammerEditionData` | Private data repo, on `main` (`6893983`; merge data `main` into any open data branch after every data merge). The public export reads this folder unless `--source` says otherwise |
 | `warhammerEditionData-wt10` | Data worktree for 10th parser work — on data `main` or the running task's data branch; agent guard blocks deleting it |
 | `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 27 (formerly Batch 8): 11th edition checker until `23.40` |
 
@@ -63,10 +63,10 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 Plan and owner decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Tasks `28.00`–`28.30` change nothing under `src/`. The 11th edition stays switched off until `28.60`.
 
-- [/] **28.30 Final 11th data audit** *(formerly `11.59`; High tier; review + data QA; zero changes under `src/`)*
-  - Add hand-confirmed `weaponNames` in `11th/aliases.json` (+ `weapon-name` / `weapon-name-unused` notes) after auditing all 85 `weapon-missing` items (35 units) against raw sources & packs; audit all 209 `wargear-option` items (48 units) adding confirmed `wargearNames` and documenting remaining genuine discrepancies in `warhammerEditionData/docs/28.30-data-audit.md` (incl. upstream `"Assiganed Agents"` typo noted in `28.20` QA).
-  - Merge multiple single-choice `uniform` rules per `modelId` in `compareWargear.ts` (e.g. Wraithblades/Wraithguard) and add `uniform` text-source tests (`compareWargear.test.ts`).
-  - Routed lows: `check-11e-packs.mjs:712` (`4+ spaces` -> `2+ spaces` JSDoc) and `check-11e-report.mjs:244` (`i.legends ?` -> `i.legends === true ?`).
+- [/] **28.40 Army-context scaling duplicate-unit pricing & ceiling checks** *(formerly `11.30`, from `10.10` & `10.20`; High tier — points maths & hydration; review + autonomous QA; 11th stays switched off until `28.60`)*
+  - Add pure `src/utils/armyPricing.ts` (`getDatasheetCopyKey`, `getCopyPointBracket`, `getUnitCopyOrdinals`, `getNextCopyBracket`, `calculateUnitPointsForCopy`, `repriceArmyUnits`, `calculateScaledArmyPoints`, `getArmyPickerPrice`) supporting all 3 MFM copy-bracket patterns (`1st/2nd+`, `1st-2nd/3rd+`, `1st-3rd/4th+`) in roster order plus paid wargear and selected options.
+  - Wire into `ELEVENTH_EDITION.calculateArmyPoints`, `armyActions.ts` (`addUnit`, `duplicateUnit`, `deleteUnit`), `storedArmyHydration.ts` (`hydrateArmyWithRosters`), `ArmyDetailTab.tsx` (`handleUnitUpdate` + ordinals), `CategorySection.tsx`, `AvailableUnitRow.tsx` (next-copy price), and `ArmyUnitRow.tsx` (`Copy #N` badge on scaling units only).
+  - Tests: `armyPricing.test.ts`, `storedArmies.test.ts`, `armyImport.test.ts`, and component SSR test (`ArmyUnitRow`/`AvailableUnitRow`). 10th armies stay bit-for-bit identical.
 
 ---
 
