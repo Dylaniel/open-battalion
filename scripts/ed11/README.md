@@ -17,7 +17,7 @@ Modules have no side effects on import. Readers take strings and objects, so tes
 | `kdc.ts`, `gdc.ts`, `wahapedia.ts`, `csv.ts`, `factionPack.ts` | The three unofficial sources plus the official Games Workshop faction packs (`11th/faction-packs/*.txt`, 2-page datasheets, Chaos Titans swap). Each record keeps everything its source holds; `readKdcRules`, `readGdcRules`, and `readWahaRules` read detachments, enhancements, stratagems, army rules, and allies. |
 | `kdcShape.ts`, `gdcShape.ts` | The type of every value `unit/` takes from a record the two readers keep whole; a wrong one is reported. |
 | `factions.ts` | The 30 official factions and what each source calls them. |
-| `aliases.ts` | Reads `warhammerEditionData/11th/aliases.json` (data repo): hand-confirmed name differences, each with a reason (unit names between sources; wargear names between a printed sentence and the unit's data; `ruleNames` for detachments, enhancements, and stratagems). |
+| `aliases.ts` | Reads `warhammerEditionData/11th/aliases.json` (data repo): hand-confirmed name differences, each with a reason (unit names between sources; `weaponNames` between weapon profiles; wargear names between a printed sentence and the unit's data; `ruleNames` for detachments, enhancements, and stratagems). |
 | `match.ts` | The matching rules (its header comment), including which unit a 40kdc record with two official ids is used for (`describedUnit`). |
 | `report.ts` | `warhammerEditionData/11th/reports/matching.json` and `warhammerEditionData/11th/reports/matching.md`. |
 | `types.ts`, `text.ts`, `json.ts` | Shared types, name normalisation and ordering, JSON narrowing. |

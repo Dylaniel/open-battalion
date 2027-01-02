@@ -59,6 +59,36 @@ export function parseRuleNames(text: string, file: string): RuleName[] {
   });
 }
 
+/** A weapon name a unit's source uses for a weapon another source names differently. */
+export interface WeaponName {
+  /** Official unit id. */
+  unit: string;
+  /** The name as the aliased source has it (after `- Ranged` / `- Melee` stripping). */
+  alias: string;
+  /** The canonical weapon name. */
+  name: string;
+  reason: string;
+}
+
+/** The optional `weaponNames` list of `aliases.json`. */
+export function parseWeaponNames(text: string, file: string): WeaponName[] {
+  const { weaponNames } = asObject(parseJson(text, file), file);
+  if (weaponNames === undefined) return [];
+  const seen = new Set<string>();
+  return asRecords(weaponNames, file).map((row) => {
+    const entry: WeaponName = {
+      unit: requireString(row, 'unit', file),
+      alias: requireString(row, 'alias', file),
+      name: requireString(row, 'name', file),
+      reason: requireString(row, 'reason', file),
+    };
+    const key = `${entry.unit} ${looseKey(entry.alias)}`;
+    if (seen.has(key)) throw new Error(`${file}: two weapon names for ${key}`);
+    seen.add(key);
+    return entry;
+  });
+}
+
 /** A wargear name a unit's printed sentences use for an item its data names differently. */
 export interface WargearName {
   /** Official unit id. */

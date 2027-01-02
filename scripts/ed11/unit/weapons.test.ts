@@ -305,3 +305,89 @@ describe('bareNames and name keys', () => {
     expect(out.map((w) => [w.id, w.name])).toEqual([['negotiator-pistol', 'Negotiator pistol']]);
   });
 });
+
+describe('buildWeapons weaponNames', () => {
+  it('pairs aliased rows post-strip, keeps canonical display name, and notes sources in code-unit order', () => {
+    const findings = new Findings();
+    const out = buildWeapons(
+      [
+        sheet('wahapedia', [row('Short Lamp')]),
+        sheet('kdc', [row('The Long Lamp - Ranged', {}, { itemId: 'long-lamp' })]),
+      ],
+      findings,
+      undefined,
+      [
+        {
+          unit: 'u1',
+          alias: 'Short Lamp',
+          name: 'The Long Lamp',
+          reason: 'same profile across sources',
+        },
+      ]
+    );
+    expect(out.map((w) => [w.id, w.name, w.itemIds])).toEqual([
+      ['the-long-lamp', 'The Long Lamp', ['long-lamp']],
+    ]);
+    expect(findings.weaponNamesUsed.size).toBe(1);
+    expect(findings.list.filter((f) => f.kind === 'weapon-name')).toEqual([
+      {
+        category: 'note',
+        kind: 'weapon-name',
+        path: 'weapons',
+        detail: '"Short Lamp" in Wahapedia is taken as "The Long Lamp": same profile across sources',
+      },
+    ]);
+  });
+
+  it('pairs multiple aliased profile names to one canonical name by closest characteristics', () => {
+    const findings = new Findings();
+    const out = buildWeapons(
+      [
+        sheet('gdc', [row('Iron Claw', { strength: '4' }), row('Iron Claw', { strength: '8' })]),
+        sheet('wahapedia', [
+          row('Iron Claw - Standard', { strength: '4' }),
+          row('Iron Claw - Heavy', { strength: '8' }),
+        ]),
+      ],
+      findings,
+      undefined,
+      [
+        { unit: 'u1', alias: 'Iron Claw - Standard', name: 'Iron Claw', reason: 'profile suffix' },
+        { unit: 'u1', alias: 'Iron Claw - Heavy', name: 'Iron Claw', reason: 'profile suffix' },
+      ]
+    );
+    expect(out.map((w) => [w.id, w.name, w.strength])).toEqual([
+      ['iron-claw', 'Iron Claw', 4],
+      ['iron-claw-2', 'Iron Claw', 8],
+    ]);
+    expect(findings.list.filter((f) => f.category === 'disagreement')).toEqual([]);
+    expect(findings.weaponNamesUsed.size).toBe(2);
+  });
+
+  it('leaves an alias unused when the canonical weapon is absent from the unit', () => {
+    const findings = new Findings();
+    const out = buildWeapons([sheet('wahapedia', [row('Short Lamp')])], findings, undefined, [
+      { unit: 'u1', alias: 'Short Lamp', name: 'Missing Lamp', reason: 'no match' },
+    ]);
+    expect(out.map((w) => w.id)).toEqual(['short-lamp']);
+    expect(findings.weaponNamesUsed.size).toBe(0);
+    expect(findings.list.filter((f) => f.kind === 'weapon-name')).toEqual([]);
+  });
+
+  it('sorts multiple aliased source names in code-unit order joined by " and "', () => {
+    const findings = new Findings();
+    buildWeapons(
+      [
+        sheet('gdc', [row('The Long Lamp')]),
+        sheet('wahapedia', [row('Short Lamp')]),
+        sheet('kdc', [row('Short Lamp')]),
+      ],
+      findings,
+      undefined,
+      [{ unit: 'u1', alias: 'Short Lamp', name: 'The Long Lamp', reason: 'same weapon' }]
+    );
+    expect(findings.list.find((f) => f.kind === 'weapon-name')?.detail).toBe(
+      '"Short Lamp" in 40kdc and Wahapedia is taken as "The Long Lamp": same weapon'
+    );
+  });
+});

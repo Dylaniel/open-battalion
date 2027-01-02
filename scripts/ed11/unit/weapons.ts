@@ -1,6 +1,7 @@
 // Weapon profiles: pairs the sources' rows by name and melee or ranged, then votes each
 // characteristic and each ability tag.
 
+import type { WeaponName } from '../aliases';
 import { compareText, sorted } from '../text';
 import type { Findings } from './findings';
 import { NO_ROW } from './findings';
@@ -107,13 +108,21 @@ const describe = (row: SheetWeapon): string =>
     `[${row.tags.map(formatTag).join(', ')}]`,
   ].join(', ');
 
+const WEAPON_SOURCE_NAMES: Record<SheetSource, string> = {
+  'faction-pack': 'official faction pack',
+  kdc: '40kdc',
+  gdc: 'game-datacards',
+  wahapedia: 'Wahapedia',
+};
+
 function weapon(
   id: string,
   paired: Group,
   sheets: Sheet[],
   kind: SheetWeapon['kind'],
   findings: Findings,
-  pack?: PackSheet
+  pack?: PackSheet,
+  aliasedRows?: ReadonlySet<SheetWeapon>
 ): Weapon {
   const path = `weapons[${id}]`;
   const { rows } = paired;
@@ -128,8 +137,17 @@ function weapon(
       : (pack.meleeWeaponsClean ?? pack.weaponsClean));
   const packRow = kindClean ? rows['faction-pack'] : undefined;
   const allHave = sheets.map((s) => s.source).filter((s) => rows[s]);
-  // Display name precedence: gdc -> wahapedia -> kdc -> factionPack.
-  const name = have.length > 0 ? rows[have[0]]!.name : rows[allHave[0]]!.name;
+  // Display name precedence: gdc -> wahapedia -> kdc -> factionPack (prefer non-aliased rows).
+  const canonicalHave = have.filter((s) => !aliasedRows?.has(rows[s]!));
+  const canonicalAllHave = allHave.filter((s) => !aliasedRows?.has(rows[s]!));
+  const name =
+    canonicalHave.length > 0
+      ? rows[canonicalHave[0]]!.name
+      : canonicalAllHave.length > 0
+        ? rows[canonicalAllHave[0]]!.name
+        : have.length > 0
+          ? rows[have[0]]!.name
+          : rows[allHave[0]]!.name;
   const lacking = unofficialSheets.map((s) => s.source as Source).filter((s) => !rows[s]);
   if (lacking.length || (kindClean && !packRow)) {
     const shown: ReportStatements = {
@@ -226,7 +244,12 @@ export function bareNames(rows: SheetWeapon[]): SheetWeapon[] {
   });
 }
 
-export function buildWeapons(sheets: Sheet[], findings: Findings, pack?: PackSheet): Weapon[] {
+export function buildWeapons(
+  sheets: Sheet[],
+  findings: Findings,
+  pack?: PackSheet,
+  weaponNames: WeaponName[] = []
+): Weapon[] {
   const cleanPackWeapons = pack
     ? pack.sheet.weapons.filter((w) =>
         w.kind === 'ranged'
@@ -238,32 +261,58 @@ export function buildWeapons(sheets: Sheet[], findings: Findings, pack?: PackShe
     pack && cleanPackWeapons.length > 0
       ? [{ ...pack.sheet, weapons: cleanPackWeapons }, ...sheets]
       : sheets;
+  // Pre-strip `- Ranged` / `- Melee` suffixes so weaponNames match post-strip names.
+  const strippedSheets = allSheets.map((sheet) => ({
+    source: sheet.source,
+    rows: bareNames(sheet.weapons),
+  }));
+  const presentKeys = new Set<string>();
+  for (const { rows } of strippedSheets) {
+    for (const row of rows) presentKeys.add(`${row.kind}/${looseKey(row.name)}`);
+  }
+  const aliasByKey = new Map<string, WeaponName>();
+  for (const entry of weaponNames) aliasByKey.set(looseKey(entry.alias), entry);
+  const usedAliases = new Map<WeaponName, Set<SheetSource>>();
+  const aliasedRows = new Set<SheetWeapon>();
   // Rows are grouped by melee or ranged and the loose name (so names differing only in number
   // fall together); within a group, profiles are paired by their values.
   const byName = new Map<
     string,
     { kind: SheetWeapon['kind']; rows: Map<SheetSource, SheetWeapon[]> }
   >();
-  for (const sheet of allSheets) {
-    for (const row of bareNames(sheet.weapons)) {
-      const key = `${row.kind}/${looseKey(row.name)}`;
+  for (const { source, rows } of strippedSheets) {
+    for (const row of rows) {
+      let groupNameKey = looseKey(row.name);
+      const aliasEntry = aliasByKey.get(groupNameKey);
+      if (aliasEntry) {
+        const canonicalKey = looseKey(aliasEntry.name);
+        if (presentKeys.has(`${row.kind}/${canonicalKey}`)) {
+          groupNameKey = canonicalKey;
+          aliasedRows.add(row);
+          const sources = usedAliases.get(aliasEntry) ?? new Set<SheetSource>();
+          sources.add(source);
+          usedAliases.set(aliasEntry, sources);
+        }
+      }
+      const key = `${row.kind}/${groupNameKey}`;
       const entry = byName.get(key) ?? { kind: row.kind, rows: new Map() };
       byName.set(key, entry);
-      const list = entry.rows.get(sheet.source);
+      const list = entry.rows.get(source);
       if (list) list.push(row);
-      else entry.rows.set(sheet.source, [row]);
+      else entry.rows.set(source, [row]);
     }
   }
   const NAME_ORDER: SheetSource[] = ['gdc', 'wahapedia', 'kdc', 'faction-pack'];
   const found = sorted(byName.keys()).flatMap((key) => {
     const { kind, rows } = byName.get(key)!;
     return groupsOf(allSheets, rows).map((group) => {
-      const source = NAME_ORDER.find((s) => group.rows[s])!;
+      const canonical = NAME_ORDER.find((s) => group.rows[s] && !aliasedRows.has(group.rows[s]!));
+      const source = canonical ?? NAME_ORDER.find((s) => group.rows[s])!;
       return { kind, group, slug: slugify(group.rows[source]!.name) };
     });
   });
   const nextId = idMaker();
-  return found.map(({ kind, group, slug }) => {
+  const built = found.map(({ kind, group, slug }) => {
     const bothKinds = found.some((o) => o.slug === slug && o.kind !== kind);
     return weapon(
       nextId(bothKinds ? `${slug}-${kind}` : slug),
@@ -271,7 +320,18 @@ export function buildWeapons(sheets: Sheet[], findings: Findings, pack?: PackShe
       allSheets,
       kind,
       findings,
-      pack
+      pack,
+      aliasedRows
     );
   });
+  for (const [entry, sources] of Array.from(usedAliases)) {
+    findings.weaponNamesUsed.add(entry);
+    const where = sorted(Array.from(sources, (s) => WEAPON_SOURCE_NAMES[s])).join(' and ');
+    findings.note(
+      'weapon-name',
+      'weapons',
+      `"${entry.alias}" in ${where} is taken as "${entry.name}": ${entry.reason}`
+    );
+  }
+  return built;
 }

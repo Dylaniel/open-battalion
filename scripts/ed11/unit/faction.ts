@@ -1,6 +1,6 @@
 // The units of each faction built, with their ids, and what the report lists for them.
 
-import type { WargearName } from '../aliases';
+import type { WargearName, WeaponName } from '../aliases';
 import type { FactionPackCard } from '../factionPack';
 import { FACTIONS, FACTION_SLUGS } from '../factions';
 import type { GdcUnit } from '../gdc';
@@ -30,6 +30,7 @@ export interface FactionInput {
   /** Plain text of each faction's official update page. */
   updates: Record<string, string>;
   rulings: Ruling[];
+  weaponNames?: WeaponName[];
   wargearNames?: WargearName[];
 }
 
@@ -74,8 +75,14 @@ export function unitSlugs(official: OfficialUnit[]): Map<string, string> {
 
 export function buildFactions(input: FactionInput, built: string[] = FACTION_SLUGS): Factions {
   const slugs = unitSlugs(input.official);
-  const { wargearNames = [] } = input;
-  const context = { official: input.official, slugs, rulings: input.rulings, wargearNames };
+  const { weaponNames = [], wargearNames = [] } = input;
+  const context = {
+    official: input.official,
+    slugs,
+    rulings: input.rulings,
+    weaponNames,
+    wargearNames,
+  };
   const kdc = new Map(input.kdc.map((u) => [`${u.folder}/${u.id}`, u]));
   const gdc = new Map(input.gdc.map((u) => [`${u.file}:${u.id}`, u]));
   const waha = new Map(input.waha.map((u) => [u.id, u]));
@@ -84,6 +91,7 @@ export function buildFactions(input: FactionInput, built: string[] = FACTION_SLU
   // Where each built unit is filed, by official id.
   const filed = new Map<string, Pick<ReportItem, 'faction' | 'unit' | 'unitName' | 'legends'>>();
   const usedNames = new Set<object>();
+  const usedWeaponNames = new Set<object>();
 
   for (const faction of built) {
     const matched = input.match.units.filter((u) => u.unit.faction === faction);
@@ -130,6 +138,7 @@ export function buildFactions(input: FactionInput, built: string[] = FACTION_SLU
         ...(record.legends && { legends: true as const }),
       });
       findings.namesUsed.forEach((name) => usedNames.add(name));
+      findings.weaponNamesUsed.forEach((name) => usedWeaponNames.add(name));
       for (const ruling of input.rulings) {
         if (ruling.unit === unit.id && findings.ruled.has(ruling.field)) used.add(ruling);
       }
@@ -163,6 +172,12 @@ export function buildFactions(input: FactionInput, built: string[] = FACTION_SLU
       ...filed.get(unit),
       path: field,
     });
+  }
+  for (const entry of weaponNames) {
+    if (!usedWeaponNames.has(entry)) {
+      const detail = `no built unit used the weapon name ${entry.unit} "${entry.alias}"`;
+      out.items.push(factionNote('', 'weapon-name-unused', detail));
+    }
   }
   for (const entry of wargearNames) {
     if (!usedNames.has(entry)) {
