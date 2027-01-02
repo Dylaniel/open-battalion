@@ -22,7 +22,7 @@ State on 2027-01-01: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and a
 **Order of work** *(renumbered 2027-01-01)*
 
 1. ~~**Batch 26 — Pre-11th foundations & shared contracts (`27.00`–`27.40`)**~~: **complete & archived 2027-01-01.** Detail: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md).
-2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (~~`28.00`~~ done, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50` (`28.51`–`28.53`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
+2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (~~`28.00`~~ done, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50` (`28.51`–`28.54`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
 3. **Batch 28 — Finish 10th edition & retire its parser (`29.00`–`29.10`)**: `29.00` (10th enhancements, formerly `21.50`, reuses `28.52`'s picker), then `29.10` (retire 10th parser + surviving-code comments from Batch 7 PL).
 4. **Batch 29 — Two-edition UI polish (`30.00`–`30.10`)**: promotes Batches 4 PL and 5 PL so Battle Mode cards, `InSv` statlines, modals, sticky notices, and focus restoration are polished once across both editions. Detail: [`batch-29-ui-polish.md`](batch-29-ui-polish.md).
 5. **Batch 30 — Reports and the fix pass (`31.00`–`31.30`, formerly Batch 14)**: `31.00`–`31.30` (formerly `17.00`–`17.30`).
@@ -38,11 +38,11 @@ Since Batch 23 the app reads only `src/data/public/`, so any 10th data change sh
 | `open-battalion` | App main checkout of `Dylaniel/open-battalion` *(the folder was `warhammer-army-builder` until 2026-12-31)* (on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
 | `open-battalion-wt-11th-edition` | *(was `openforge-wt-11th-edition` until 2026-12-31)* On hold until Batch 27 (formerly Batch 8): 11th edition work until `23.40`; relink data after merging `main` |
 | `open-battalion-wt2`, `open-battalion-wt3` | *(were `openforge-wt2` and `openforge-wt3` until 2026-12-31)* Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
-| `warhammerEditionData/warhammerEditionData` | Private data repo, on its branch `task-11.56-all-factions` (merge data `main` into it after every data merge). The public export reads this folder unless `--source` says otherwise |
+| `warhammerEditionData/warhammerEditionData` | Private data repo, on `main` (`b4c0eec`; merge data `main` into any open data branch after every data merge). The public export reads this folder unless `--source` says otherwise |
 | `warhammerEditionData-wt10` | Data worktree for 10th parser work — on data `main` or the running task's data branch; agent guard blocks deleting it |
 | `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 27 (formerly Batch 8): 11th edition checker until `23.40` |
 
-**10th edition rules questions already looked up:** data repo `docs/10th-open-questions-lookup.md`, only on branch `task-11.56-all-factions`, so read it in the main data folder above.
+**10th edition rules questions already looked up:** data repo `docs/10th-open-questions-lookup.md`, merged on data `main` (`b4c0eec`).
 
 ## Waiting on the owner
 
@@ -171,6 +171,7 @@ Owner rulings that constrain future work. Do not "fix" anything listed here with
 - **Public CI runs all synthetic persistence/import tests** (Decision 6): only real-data-only tests stay behind `HAS_REAL_DATA`; synthetic unit tests never skip on public CI. *(2026-12-24)*
 - **Handed-off orchestrator sessions count as the orchestrator.** A session started by a hand-off under the 24.01 rule counts as the orchestrator and may merge and push, recorded as an exception in root `AGENTS.md`; it never covers sub-agents started in an OpenBattalion role or given a task brief. *(2026-12-26)*
 - **24.01 works natively in Antigravity and uses `/goal`.** 24.01 must be proven live in Antigravity and use Antigravity's built-in `ConversationService/CreateConversation` API (with the same scope/hop limits and paste-prompt fallback where unavailable) as well as Claude Code; hand-off prompts open with `/goal ` for both tools. *(2026-12-26)*
+- **Autonomous QA without manual approval pauses.** Never pause to ask for manual Chrome remote-debugging approval; run all available automated tests, SSR checks, data checks, and headless verification autonomously and report honestly what was and wasn't verified in live Chrome. *(2027-01-01)*
 
 
 ### Intentional Out-of-Scope Decisions
