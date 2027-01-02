@@ -446,14 +446,10 @@ export const get11thCompositionWarnings = (
       .filter((kw) => kw !== '')
   );
   if (allowedSet.size > 0) {
-    const alliedIds = new Set(
-      (Array.isArray(army.alliedUnits) ? army.alliedUnits : [])
-        .filter((u): u is Unit => Boolean(u) && typeof u === 'object')
-        .map((u) => u.id)
-    );
+    const alliedSet = new Set<Unit>(Array.isArray(army.alliedUnits) ? army.alliedUnits : []);
     for (const unit of getArmyUnits(army)) {
       if (!unit || typeof unit !== 'object' || unit.missingDatasheet === true) continue;
-      if (alliedIds.has(unit.id)) continue;
+      if (alliedSet.has(unit)) continue;
       if (!Array.isArray(unit.factionKeywords) || unit.factionKeywords.length === 0) continue;
       const matches = unit.factionKeywords.some(
         (kw) => typeof kw === 'string' && allowedSet.has(kw.trim().toLowerCase())

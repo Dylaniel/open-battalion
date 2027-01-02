@@ -250,4 +250,26 @@ describe('11th attachment and ally warnings (task 28.53)', () => {
     expect(allyWarnings.some((w) => w.message.includes('cannot be your Warlord'))).toBe(true);
     expect(allyWarnings.some((w) => w.message.includes('cannot take enhancements'))).toBe(true);
   });
+
+  it('skips alliedUnits entries by reference without hiding same-id units in main slots', () => {
+    const alliedCopy = makeUnit('dup-id', {
+      name: 'Foreign Ally',
+      factionKeywords: ['Orks'],
+    });
+    const mainSlotCopy = makeUnit('dup-id', {
+      name: 'Foreign Main',
+      factionKeywords: ['Orks'],
+    });
+    const warnings = get11thCompositionWarnings(
+      makeArmy({
+        alliedUnits: [alliedCopy],
+        otherDatasheets: [mainSlotCopy],
+      }),
+      META,
+      ['Adeptus Astartes']
+    );
+    const kwWarnings = warnings.filter((w) => w.kind === 'faction-keyword');
+    expect(kwWarnings).toHaveLength(1);
+    expect(kwWarnings[0].datasheetName).toBe('Foreign Main');
+  });
 });
