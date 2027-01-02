@@ -1,0 +1,5623 @@
+[
+  {
+    "id": "aleya",
+    "name": "Aleya",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 55,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "somnus",
+        "name": "Somnus",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Anti-Psyker 5+",
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "daughters of the abyss",
+      "Feel No Pain",
+      "Leader",
+      "Scouts",
+      "Tactical Perception",
+      "Tenacious Spirit"
+    ],
+    "modelGroups": {
+      "aleya": {
+        "id": "aleya",
+        "name": "Aleya",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aleya": 1
+        },
+        "points": 55
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "PROSECUTOR SQUAD",
+        "targetId": "prosecutor-squad",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "VIGILATOR SQUAD",
+        "targetId": "vigilator-squad",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "WITCHSEEKER SQUAD",
+        "targetId": "witchseeker-squad",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Anathema Psykana",
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "allarus-custodians",
+    "name": "Allarus Custodians",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 180,
+    "stats": {
+      "movement": 7,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan Axe",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "balistus-grenade-launcher",
+        "name": "Balistus Grenade Launcher",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Blast 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-ranged",
+        "name": "Castellan Axe",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-ranged",
+        "name": "Guardian Spear",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deep Strike",
+      "Slayer of Tyrants",
+      "Vexilla"
+    ],
+    "modelGroups": {
+      "allarus-custodian": {
+        "id": "allarus-custodian",
+        "name": "Allarus Custodian",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 2,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "group-1-allarus-custodians-wgo-mfm-1-default-guardian-spear-allarus-custodians",
+            "name": "Guardian spear",
+            "description": "Replace Guardian spear: Guardian spear",
+            "groupId": "group-1-allarus-custodians-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-allarus-custodians-wgo-mfm-1-castellan-axe-vexilla",
+              "group-1-allarus-custodians-wgo-mfm-1-castellan-axe",
+              "group-1-allarus-custodians-wgo-mfm-1-guardian-spear-allarus-custodians-vexilla"
+            ]
+          },
+          {
+            "id": "group-1-allarus-custodians-wgo-mfm-1-castellan-axe-vexilla",
+            "name": "Castellan axe and Vexilla",
+            "description": "Replace Guardian spear: Castellan axe and Vexilla",
+            "groupId": "group-1-allarus-custodians-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-allarus-custodians-wgo-mfm-1-default-guardian-spear-allarus-custodians",
+              "group-1-allarus-custodians-wgo-mfm-1-castellan-axe",
+              "group-1-allarus-custodians-wgo-mfm-1-guardian-spear-allarus-custodians-vexilla"
+            ]
+          },
+          {
+            "id": "group-1-allarus-custodians-wgo-mfm-1-castellan-axe",
+            "name": "Castellan axe",
+            "description": "Replace Guardian spear: Castellan axe",
+            "groupId": "group-1-allarus-custodians-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-allarus-custodians-wgo-mfm-1-default-guardian-spear-allarus-custodians",
+              "group-1-allarus-custodians-wgo-mfm-1-castellan-axe-vexilla",
+              "group-1-allarus-custodians-wgo-mfm-1-guardian-spear-allarus-custodians-vexilla"
+            ]
+          },
+          {
+            "id": "group-1-allarus-custodians-wgo-mfm-1-guardian-spear-allarus-custodians-vexilla",
+            "name": "Guardian spear and Vexilla",
+            "description": "Replace Guardian spear: Guardian spear and Vexilla",
+            "groupId": "group-1-allarus-custodians-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-allarus-custodians-wgo-mfm-1-default-guardian-spear-allarus-custodians",
+              "group-1-allarus-custodians-wgo-mfm-1-castellan-axe-vexilla",
+              "group-1-allarus-custodians-wgo-mfm-1-castellan-axe"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "balistus-grenade-launcher",
+          "guardian-spear-allarus-custodians"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-allarus-custodians-wgo-mfm-1",
+            "name": "Replace Guardian spear",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-allarus-custodians-wgo-mfm-1-default-guardian-spear-allarus-custodians"
+            ],
+            "replaces": [
+              "guardian-spear-allarus-custodians"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "balistus-grenade-launcher": "Balistus grenade launcher",
+          "guardian-spear-allarus-custodians": "Guardian spear"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "allarus-custodian": 2
+        },
+        "points": 180
+      },
+      {
+        "composition": {
+          "allarus-custodian": 3
+        },
+        "points": 270
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "allarus-custodian": 2
+            },
+            "points": 180
+          },
+          {
+            "composition": {
+              "allarus-custodian": 3
+            },
+            "points": 270
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "allarus-custodian": 2
+            },
+            "points": 210
+          },
+          {
+            "composition": {
+              "allarus-custodian": 3
+            },
+            "points": 300
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "anathema-psykana-rhino",
+    "name": "Anathema Psykana Rhino",
+    "faction": "Adeptus Custodes",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 70,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-tracks",
+        "name": "Armoured Tracks",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hunter-killer-missile",
+        "name": "Hunter-killer Missile",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "One Shot"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "daughters of the abyss",
+      "Deadly Demise",
+      "Firing Deck",
+      {
+        "name": "Assault Vehicle",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Transport"
+    ],
+    "modelGroups": {
+      "anathema-psykana-rhino": {
+        "id": "anathema-psykana-rhino",
+        "name": "Anathema Psykana Rhino",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-anathema-psykana-rhino-wgo-mfm-1-hunter-killer-missile",
+            "name": "Hunter-killer missile",
+            "description": "Hunter-killer missile: Hunter-killer missile",
+            "groupId": "group-1-anathema-psykana-rhino-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "storm-bolter",
+          "armoured-tracks"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-anathema-psykana-rhino-wgo-mfm-1",
+            "name": "Hunter-killer missile",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "storm-bolter": "Storm bolter",
+          "armoured-tracks": "Armoured tracks"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "anathema-psykana-rhino": 1
+        },
+        "points": 70
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "anathema-psykana-rhino": 1
+            },
+            "points": 70
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "anathema-psykana-rhino": 1
+            },
+            "points": 80
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Anathema Psykana",
+      "Dedicated Transport",
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Anathema Psykana"
+    ]
+  },
+  {
+    "id": "aquilon-terminators-with-solarite-power-gauntlets",
+    "name": "Aquilon Terminators with Solarite Power Gauntlets",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 270,
+    "stats": {
+      "movement": 7,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "solarite-power-gauntlet",
+        "name": "Solarite Power Gauntlet",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "adrathic-combi-destructor",
+        "name": "Adrathic Combi-destructor",
+        "range": 12,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deep Strike",
+      "Dread Foe"
+    ],
+    "modelGroups": {
+      "aquilon-terminator": {
+        "id": "aquilon-terminator",
+        "name": "Aquilon Terminator",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "adrathic-combi-destructor",
+          "solerite-power-gauntlet"
+        ],
+        "wargearNames": {
+          "adrathic-combi-destructor": "Adrathic Combi-destructor",
+          "solerite-power-gauntlet": "Solarite Power Gauntlet"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aquilon-terminator": 3
+        },
+        "points": 270
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "aquilon-terminator": 3
+            },
+            "points": 270
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "aquilon-terminator": 3
+            },
+            "points": 300
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "aquilon-terminators-with-solarite-power-talons",
+    "name": "Aquilon Terminators with Solarite Power Talons",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 260,
+    "stats": {
+      "movement": 7,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "solarite-power-talon",
+        "name": "Solarite Power Talon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "infernus-firepike",
+        "name": "Infernus Firepike",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "lastrum-storm-bolter",
+        "name": "Lastrum Storm Bolter",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Reap a Terrible Tally"
+    ],
+    "modelGroups": {
+      "aquilon-terminator": {
+        "id": "aquilon-terminator",
+        "name": "Aquilon Terminator",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1-default-lastrum-storm-bolter",
+            "name": "Lastrum storm bolter",
+            "description": "Replace Lastrum storm bolter: Lastrum storm bolter",
+            "groupId": "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1-infernus-firepike"
+            ]
+          },
+          {
+            "id": "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1-infernus-firepike",
+            "name": "Infernus firepike",
+            "description": "Replace Lastrum storm bolter: Infernus firepike",
+            "groupId": "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1-default-lastrum-storm-bolter"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "lastrum-storm-bolter",
+          "solerite-power-talon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1",
+            "name": "Replace Lastrum storm bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-aquilon-terminators-with-solarite-power-talons-wgo-mfm-1-default-lastrum-storm-bolter"
+            ],
+            "replaces": [
+              "lastrum-storm-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "lastrum-storm-bolter": "Lastrum storm bolter",
+          "solerite-power-talon": "Solarite Power Talon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aquilon-terminator": 3
+        },
+        "points": 260
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "aquilon-terminator": 3
+            },
+            "points": 260
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "aquilon-terminator": 3
+            },
+            "points": 290
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "ares-gunship",
+    "name": "Ares Gunship",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 580,
+    "stats": {
+      "movement": "-",
+      "toughness": 12,
+      "save": 2,
+      "wounds": 22,
+      "leadership": 6,
+      "objectiveControl": "-",
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 9,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arachnus-heavy-blaze-cannon",
+        "name": "Arachnus Heavy Blaze Cannon",
+        "range": 36,
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "arachnus-magna-blaze-cannon",
+        "name": "Arachnus Magna-blaze Cannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 18,
+        "armourPenetration": -3,
+        "damage": "D6+6",
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Deadly Demise",
+      "Damaged",
+      "Infernus Firebombs"
+    ],
+    "modelGroups": {
+      "ares-gunship": {
+        "id": "ares-gunship",
+        "name": "Ares Gunship",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 12,
+          "save": 2,
+          "wounds": 22,
+          "leadership": 6,
+          "objectiveControl": "-",
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "arachnus-magna-blaze-cannon",
+          "arachnus-heavy-blaze-cannon",
+          "armoured-hull-ares-gunship"
+        ],
+        "wargearNames": {
+          "arachnus-magna-blaze-cannon": "Arachnus magna-blaze cannon",
+          "arachnus-heavy-blaze-cannon": "Arachnus heavy blaze cannon",
+          "armoured-hull-ares-gunship": "Armoured hull"
+        },
+        "equippedCounts": {
+          "arachnus-heavy-blaze-cannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ares-gunship": 1
+        },
+        "points": 580
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "ares-gunship": 1
+            },
+            "points": 580
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "ares-gunship": 1
+            },
+            "points": 610
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aircraft",
+      "Fly",
+      "Imperium",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "blade-champion",
+    "name": "Blade Champion",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 165,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 7,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "vaultswords-behemor",
+        "name": "Vaultswords - Behemor",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "Vaultswords",
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-hurricanis",
+        "name": "Vaultswords - Hurricanis",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Cleave 1",
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Vaultswords",
+        "weaponSkill": 2
+      },
+      {
+        "id": "vaultswords-victus",
+        "name": "Vaultswords - Victus",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "profileGroup": "Vaultswords",
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Leader",
+      "Swift Onslaught",
+      "Sword of the Throne"
+    ],
+    "modelGroups": {
+      "blade-champion": {
+        "id": "blade-champion",
+        "name": "Blade Champion",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 7,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "vaultswords-blade-champion"
+        ],
+        "wargearNames": {
+          "vaultswords-blade-champion": "Vaultswords"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blade-champion": 1
+        },
+        "points": 165
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "blade-champion": 1
+            },
+            "points": 165
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "blade-champion": 1
+            },
+            "points": 185
+          }
+        ]
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CUSTODIAN GUARD SODALITY",
+        "targetId": "custodian-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN WARDENS",
+        "targetId": "custodian-wardens",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "SENTINEL GUARD SODALITY",
+        "targetId": "sentinel-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "caladius-annihilator-grav-tank",
+    "name": "Caladius Annihilator Grav-Tank",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 250,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 2,
+      "wounds": 14,
+      "leadership": 5,
+      "objectiveControl": 4,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arachnus-blaze-carronade",
+        "name": "Arachnus Blaze Carronade",
+        "range": 48,
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Lethal Hits: Monster/Vehicle"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-lastrum-bolt-cannon",
+        "name": "Twin Lastrum Bolt Cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-neutronium-cascade-projectors",
+        "name": "Twin Neutronium Cascade Projectors",
+        "range": 12,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast 1",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Deadly Demise",
+      "Damaged",
+      "Advanced Firepower"
+    ],
+    "modelGroups": {
+      "caladius-annihilator-grav-tank": {
+        "id": "caladius-annihilator-grav-tank",
+        "name": "Caladius Annihilator Grav-tank",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 2,
+          "wounds": 14,
+          "leadership": 5,
+          "objectiveControl": 4,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-caladius-annihilator-grav-tank-wgo-mfm-1-default-twin-lastrum-bolt-cannon",
+            "name": "Twin lastrum bolt cannon",
+            "description": "Replace Twin lastrum bolt cannon: Twin lastrum bolt cannon",
+            "groupId": "group-1-caladius-annihilator-grav-tank-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-caladius-annihilator-grav-tank-wgo-mfm-1-twin-neutronium-cascade-projectors"
+            ]
+          },
+          {
+            "id": "group-1-caladius-annihilator-grav-tank-wgo-mfm-1-twin-neutronium-cascade-projectors",
+            "name": "Twin Neutronium Cascade Projectors",
+            "description": "Replace Twin lastrum bolt cannon: Twin Neutronium Cascade Projectors",
+            "groupId": "group-1-caladius-annihilator-grav-tank-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-caladius-annihilator-grav-tank-wgo-mfm-1-default-twin-lastrum-bolt-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "arachnus-blaze-carronade",
+          "armoured-hull",
+          "twin-lastrum-bolt-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-caladius-annihilator-grav-tank-wgo-mfm-1",
+            "name": "Replace Twin lastrum bolt cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-caladius-annihilator-grav-tank-wgo-mfm-1-default-twin-lastrum-bolt-cannon"
+            ],
+            "replaces": [
+              "twin-lastrum-bolt-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "arachnus-blaze-carronade": "Arachnus Blaze Carronade",
+          "armoured-hull": "Armoured hull",
+          "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "caladius-annihilator-grav-tank": 1
+        },
+        "points": 250
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "caladius-annihilator-grav-tank": 1
+            },
+            "points": 250
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "caladius-annihilator-grav-tank": 1
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Caladius",
+      "Fly",
+      "Frame",
+      "Grav-assault",
+      "Imperium",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "caladius-grav-tank",
+    "name": "Caladius Grav-Tank",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 230,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 2,
+      "wounds": 14,
+      "leadership": 5,
+      "objectiveControl": 4,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "iliastus-accelerator-cannon",
+        "name": "Iliastus Accelerator Cannon",
+        "range": 48,
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Rapid Fire 4",
+          "Sustained Hits 1: non-Monster/Vehicle"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-lastrum-bolt-cannon",
+        "name": "Twin Lastrum Bolt Cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-neutronium-cascade-projectors",
+        "name": "Twin Neutronium Cascade Projectors",
+        "range": 12,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast 1",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Deadly Demise",
+      "Deep Strike",
+      "Damaged",
+      "Destructor Optics"
+    ],
+    "modelGroups": {
+      "caladius-grav-tank": {
+        "id": "caladius-grav-tank",
+        "name": "Caladius Grav-tank",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 2,
+          "wounds": 14,
+          "leadership": 5,
+          "objectiveControl": 4,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-caladius-grav-tank-wgo-mfm-1-default-twin-lastrum-bolt-cannon",
+            "name": "Twin lastrum bolt cannon",
+            "description": "Replace Twin lastrum bolt cannon: Twin lastrum bolt cannon",
+            "groupId": "group-1-caladius-grav-tank-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-caladius-grav-tank-wgo-mfm-1-twin-neutronium-cascade-projectors"
+            ]
+          },
+          {
+            "id": "group-1-caladius-grav-tank-wgo-mfm-1-twin-neutronium-cascade-projectors",
+            "name": "Twin Neutronium Cascade Projectors",
+            "description": "Replace Twin lastrum bolt cannon: Twin Neutronium Cascade Projectors",
+            "groupId": "group-1-caladius-grav-tank-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-caladius-grav-tank-wgo-mfm-1-default-twin-lastrum-bolt-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull",
+          "iliastus-accelerator-cannon",
+          "twin-lastrum-bolt-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-caladius-grav-tank-wgo-mfm-1",
+            "name": "Replace Twin lastrum bolt cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-caladius-grav-tank-wgo-mfm-1-default-twin-lastrum-bolt-cannon"
+            ],
+            "replaces": [
+              "twin-lastrum-bolt-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "iliastus-accelerator-cannon": "Iliastus Accelerator Cannon",
+          "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "caladius-grav-tank": 1
+        },
+        "points": 230
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "caladius-grav-tank": 1
+            },
+            "points": 230
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "caladius-grav-tank": 1
+            },
+            "points": 260
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Caladius",
+      "Fly",
+      "Frame",
+      "Grav-assault",
+      "Imperium",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "contemptor-achillus-dreadnought",
+    "name": "Contemptor-Achillus Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 230,
+    "stats": {
+      "movement": 9,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 12,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dreadspear-melee",
+        "name": "Dreadspear",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "adrathic-combi-destructor",
+        "name": "Adrathic Combi-destructor",
+        "range": 12,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "dreadspear-ranged",
+        "name": "Dreadspear",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "lastrum-storm-bolter",
+        "name": "Lastrum Storm Bolter",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-infernus-incinerator",
+        "name": "Twin Infernus Incinerator",
+        "range": 12,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deadly Demise",
+      "Damaged",
+      "Unyielding Ancient"
+    ],
+    "modelGroups": {
+      "contemptor-achillus-dreadnought": {
+        "id": "contemptor-achillus-dreadnought",
+        "name": "Contemptor-Achillus Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 12,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-default-lastrum-storm-bolter-lastrum-storm-bolter",
+            "name": "2x Lastrum storm bolter",
+            "description": "Replace 2x Lastrum storm bolter: 2x Lastrum storm bolter",
+            "groupId": "group-1-contemptor-achillus-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-adrathic-combi-destructor-adrathic-combi-destructor",
+              "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-twin-infernus-incinerator-twin-infernus-incinerator"
+            ]
+          },
+          {
+            "id": "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-adrathic-combi-destructor-adrathic-combi-destructor",
+            "name": "2x Adrathic Combi-destructor",
+            "description": "Replace 2x Lastrum storm bolter: 2x Adrathic Combi-destructor",
+            "groupId": "group-1-contemptor-achillus-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-default-lastrum-storm-bolter-lastrum-storm-bolter",
+              "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-twin-infernus-incinerator-twin-infernus-incinerator"
+            ]
+          },
+          {
+            "id": "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-twin-infernus-incinerator-twin-infernus-incinerator",
+            "name": "2x Twin Infernus Incinerator",
+            "description": "Replace 2x Lastrum storm bolter: 2x Twin Infernus Incinerator",
+            "groupId": "group-1-contemptor-achillus-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-default-lastrum-storm-bolter-lastrum-storm-bolter",
+              "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-adrathic-combi-destructor-adrathic-combi-destructor"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "dreadspear",
+          "lastrum-storm-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-contemptor-achillus-dreadnought-wgo-mfm-1",
+            "name": "Replace 2x Lastrum storm bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-contemptor-achillus-dreadnought-wgo-mfm-1-default-lastrum-storm-bolter-lastrum-storm-bolter"
+            ],
+            "replaces": [
+              "lastrum-storm-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "dreadspear": "Dreadspear",
+          "lastrum-storm-bolter": "Lastrum storm bolter"
+        },
+        "equippedCounts": {
+          "lastrum-storm-bolter": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "contemptor-achillus-dreadnought": 1
+        },
+        "points": 230
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "contemptor-achillus-dreadnought": 1
+            },
+            "points": 230
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "contemptor-achillus-dreadnought": 1
+            },
+            "points": 260
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dreadnought",
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "contemptor-galatus-dreadnought",
+    "name": "Contemptor-Galatus Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 230,
+    "stats": {
+      "movement": 9,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 12,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "warblade-melee",
+        "name": "Warblade",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Cleave 1",
+          "Sustained Hits 1: non-Monster/Vehicle"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "warblade-ranged",
+        "name": "Warblade",
+        "range": 12,
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast 2",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deadly Demise",
+      "Damaged",
+      "Unyielding Ancient"
+    ],
+    "modelGroups": {
+      "contemptor-galatus-dreadnought": {
+        "id": "contemptor-galatus-dreadnought",
+        "name": "Contemptor-Galatus Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 12,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "warblade"
+        ],
+        "wargearNames": {
+          "warblade": "Warblade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "contemptor-galatus-dreadnought": 1
+        },
+        "points": 230
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "contemptor-galatus-dreadnought": 1
+            },
+            "points": 230
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "contemptor-galatus-dreadnought": 1
+            },
+            "points": 260
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dreadnought",
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "coronus-grav-carrier",
+    "name": "Coronus Grav-Carrier",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 210,
+    "stats": {
+      "movement": 12,
+      "toughness": 12,
+      "save": 2,
+      "wounds": 16,
+      "leadership": 5,
+      "objectiveControl": 5,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-arachnus-blaze-cannon",
+        "name": "Twin Arachnus Blaze Cannon",
+        "range": 24,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-lastrum-bolt-cannon",
+        "name": "Twin Lastrum Bolt Cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-neutronium-cascade-projectors",
+        "name": "Twin Neutronium Cascade Projectors",
+        "range": 12,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast 1",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Damaged",
+      "Deep Strike",
+      "Deadly Demise",
+      {
+        "name": "Assault Vehicle",
+        "phase": [
+          "Movement"
+        ]
+      },
+      {
+        "name": "Repulsor Suspensor Technology (Once per phase, per unit)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "TRANSPORT"
+    ],
+    "modelGroups": {
+      "coronus-grav-carrier": {
+        "id": "coronus-grav-carrier",
+        "name": "Coronus Grav-carrier",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 12,
+          "save": 2,
+          "wounds": 16,
+          "leadership": 5,
+          "objectiveControl": 5,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-coronus-grav-carrier-wgo-mfm-1-default-twin-lastrum-bolt-cannon",
+            "name": "Twin lastrum bolt cannon",
+            "description": "Replace Twin lastrum bolt cannon: Twin lastrum bolt cannon",
+            "groupId": "group-1-coronus-grav-carrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-coronus-grav-carrier-wgo-mfm-1-twin-neutronium-cascade-projectors"
+            ]
+          },
+          {
+            "id": "group-1-coronus-grav-carrier-wgo-mfm-1-twin-neutronium-cascade-projectors",
+            "name": "Twin Neutronium Cascade Projectors",
+            "description": "Replace Twin lastrum bolt cannon: Twin Neutronium Cascade Projectors",
+            "groupId": "group-1-coronus-grav-carrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-coronus-grav-carrier-wgo-mfm-1-default-twin-lastrum-bolt-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "twin-lastrum-bolt-cannon",
+          "armoured-hull-coronus-grav-carrier",
+          "twin-arachnus-blaze-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-coronus-grav-carrier-wgo-mfm-1",
+            "name": "Replace Twin lastrum bolt cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-coronus-grav-carrier-wgo-mfm-1-default-twin-lastrum-bolt-cannon"
+            ],
+            "replaces": [
+              "twin-lastrum-bolt-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon",
+          "armoured-hull-coronus-grav-carrier": "Armoured hull",
+          "twin-arachnus-blaze-cannon": "Twin arachnus blaze cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "coronus-grav-carrier": 1
+        },
+        "points": 210
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "coronus-grav-carrier": 1
+            },
+            "points": 210
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "coronus-grav-carrier": 1
+            },
+            "points": 230
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Frame",
+      "Grav-assault",
+      "Imperium",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "custodian-guard-sodality",
+    "name": "Custodian Guard Sodality",
+    "faction": "Adeptus Custodes",
+    "role": "TROOPS",
+    "basePoints": 230,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "guardian-spear-ranged",
+        "name": "Guardian Spear",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Impenetrable Defence",
+      "Vexilla"
+    ],
+    "modelGroups": {
+      "custodian-guard": {
+        "id": "custodian-guard",
+        "name": "Custodian Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "group-1-custodian-guard-sodality-wgo-mfm-1-vexilla",
+            "name": "Vexilla",
+            "description": "Vexilla: Vexilla",
+            "groupId": "group-1-custodian-guard-sodality-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "guardian-spear-custodian-guard-sodality"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-custodian-guard-sodality-wgo-mfm-1",
+            "name": "Vexilla",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 3
+          }
+        ],
+        "wargearNames": {
+          "guardian-spear-custodian-guard-sodality": "Guardian spear"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "custodian-guard": 3
+        },
+        "points": 230
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "custodian-guard": 3
+            },
+            "points": 230
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "custodian-guard": 3
+            },
+            "points": 260
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Imperium",
+      "Infantry",
+      "Trusted Sentinel"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "custodian-guard-sodality-with-adrasite-spears",
+    "name": "Custodian Guard Sodality with Adrasite Spears",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 200,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "adrasite-spear-melee",
+        "name": "Adrasite Spear",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "adrasite-spear-ranged",
+        "name": "Adrasite Spear",
+        "range": 18,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Stand Vigil"
+    ],
+    "modelGroups": {
+      "custodian-guard": {
+        "id": "custodian-guard",
+        "name": "Custodian Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "custodian-guard": 3
+        },
+        "points": 200
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Trusted Sentinel"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "custodian-guard-sodality-with-pyrithite-spears",
+    "name": "Custodian Guard Sodality with Pyrithite Spears",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 215,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "pyrithite-spear-melee",
+        "name": "Pyrithite Spear",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "pyrithite-spear-ranged",
+        "name": "Pyrithite Spear",
+        "range": 12,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "No Foe Shall Stand (Once per battle, per unit)"
+    ],
+    "modelGroups": {
+      "custodian-guard": {
+        "id": "custodian-guard",
+        "name": "Custodian Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "custodian-guard": 3
+        },
+        "points": 215
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Trusted Sentinel"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "custodian-wardens",
+    "name": "Custodian Wardens",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 190,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan Axe",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "castellan-axe-ranged",
+        "name": "Castellan Axe",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-ranged",
+        "name": "Guardian Spear",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Living Fortress",
+      "Vexilla"
+    ],
+    "modelGroups": {
+      "custodian-warden": {
+        "id": "custodian-warden",
+        "name": "Custodian Warden",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 2,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "group-1-custodian-wardens-wgo-mfm-1-default-guardian-spear-custodian-wardens",
+            "name": "Guardian spear",
+            "description": "Replace Guardian spear: Guardian spear",
+            "groupId": "group-1-custodian-wardens-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-custodian-wardens-wgo-mfm-1-castellan-axe"
+            ]
+          },
+          {
+            "id": "group-1-custodian-wardens-wgo-mfm-1-castellan-axe",
+            "name": "Castellan axe",
+            "description": "Replace Guardian spear: Castellan axe",
+            "groupId": "group-1-custodian-wardens-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-custodian-wardens-wgo-mfm-1-default-guardian-spear-custodian-wardens"
+            ]
+          },
+          {
+            "id": "group-2-custodian-wardens-wgo-mfm-2-vexilla",
+            "name": "Vexilla",
+            "description": "Vexilla: Vexilla",
+            "groupId": "group-2-custodian-wardens-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "guardian-spear-custodian-wardens"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-custodian-wardens-wgo-mfm-1",
+            "name": "Replace Guardian spear",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-custodian-wardens-wgo-mfm-1-default-guardian-spear-custodian-wardens"
+            ],
+            "replaces": [
+              "guardian-spear-custodian-wardens"
+            ]
+          },
+          {
+            "id": "group-2-custodian-wardens-wgo-mfm-2",
+            "name": "Vexilla",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "guardian-spear-custodian-wardens": "Guardian spear"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "custodian-warden": 2
+        },
+        "points": 190
+      },
+      {
+        "composition": {
+          "custodian-warden": 3
+        },
+        "points": 285
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "custodian-warden": 2
+            },
+            "points": 190
+          },
+          {
+            "composition": {
+              "custodian-warden": 3
+            },
+            "points": 285
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "custodian-warden": 2
+            },
+            "points": 220
+          },
+          {
+            "composition": {
+              "custodian-warden": 3
+            },
+            "points": 315
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Trusted Sentinel"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "gyrfalcon-jetbike-sodality",
+    "name": "Gyrfalcon Jetbike Sodality",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 250,
+    "stats": {
+      "movement": 12,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 9,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "solarite-power-lance",
+        "name": "Solarite Power Lance",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "adrathic-devastator",
+        "name": "Adrathic Devastator",
+        "range": 18,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "arachnus-volley-cannon",
+        "name": "Arachnus Volley Cannon",
+        "range": 24,
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "lastrum-bolt-cannon",
+        "name": "Lastrum Bolt Cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-corvae-las-pulser",
+        "name": "Twin Corvae Las-pulser",
+        "range": 18,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Death Blow"
+    ],
+    "modelGroups": {
+      "gyrfalcon-jetbiker": {
+        "id": "gyrfalcon-jetbiker",
+        "name": "Gyrfalcon Jetbiker",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 9,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-default-lastrum-bolt-cannon",
+            "name": "Lastrum bolt cannon",
+            "description": "Replace Lastrum bolt cannon: Lastrum bolt cannon",
+            "groupId": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-adrathic-devastator",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-arachnus-volley-cannon",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-twin-corvae-las-pulser"
+            ]
+          },
+          {
+            "id": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-adrathic-devastator",
+            "name": "Adrathic devastator",
+            "description": "Replace Lastrum bolt cannon: Adrathic devastator",
+            "groupId": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-default-lastrum-bolt-cannon",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-arachnus-volley-cannon",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-twin-corvae-las-pulser"
+            ]
+          },
+          {
+            "id": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-arachnus-volley-cannon",
+            "name": "Arachnus Volley Cannon",
+            "description": "Replace Lastrum bolt cannon: Arachnus Volley Cannon",
+            "groupId": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-default-lastrum-bolt-cannon",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-adrathic-devastator",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-twin-corvae-las-pulser"
+            ]
+          },
+          {
+            "id": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-twin-corvae-las-pulser",
+            "name": "Twin Corvae Las-pulser",
+            "description": "Replace Lastrum bolt cannon: Twin Corvae Las-pulser",
+            "groupId": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-default-lastrum-bolt-cannon",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-adrathic-devastator",
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-arachnus-volley-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "lastrum-bolt-cannon",
+          "solarite-power-lance"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1",
+            "name": "Replace Lastrum bolt cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-gyrfalcon-jetbike-sodality-wgo-mfm-1-default-lastrum-bolt-cannon"
+            ],
+            "replaces": [
+              "lastrum-bolt-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "lastrum-bolt-cannon": "Lastrum bolt cannon",
+          "solarite-power-lance": "Solarite Power Lance"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "gyrfalcon-jetbiker": 2
+        },
+        "points": 250
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "gyrfalcon-jetbiker": 2
+            },
+            "points": 250
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "gyrfalcon-jetbiker": 2
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Imperium",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "knight-centura",
+    "name": "Knight-Centura",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 55,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "executioner-greatblade",
+        "name": "Executioner Greatblade",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Psyker 5+",
+          "Cleave 1",
+          "Devastating Wounds: Psyker"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "gun-stock",
+        "name": "Gun Stock",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-boltgun",
+        "name": "Master-crafted Boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Psyker 4+",
+          "Assault",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "master-crafted-flamer",
+        "name": "Master-crafted Flamer",
+        "range": 12,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Psyker 4+",
+          "Assault",
+          "Blast 2",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "daughters of the abyss",
+      "Scouts",
+      "Support",
+      "Seeker’s Instincts",
+      "Corner the Quarry",
+      "Support"
+    ],
+    "modelGroups": {
+      "knight-centura": {
+        "id": "knight-centura",
+        "name": "Knight-Centura",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-centura-wgo-mfm-1-default-executioner-greatblade-knight-centura",
+            "name": "Executioner greatblade",
+            "description": "Replace Executioner greatblade: Executioner greatblade",
+            "groupId": "group-1-knight-centura-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-centura-wgo-mfm-1-gun-stock-knight-centura-master-crafted-flamer",
+              "group-1-knight-centura-wgo-mfm-1-gun-stock-knight-centura-master-crafted-boltgun"
+            ]
+          },
+          {
+            "id": "group-1-knight-centura-wgo-mfm-1-gun-stock-knight-centura-master-crafted-flamer",
+            "name": "Master-crafted Flamer and Gun Stock",
+            "description": "Replace Executioner greatblade: Master-crafted Flamer and Gun Stock",
+            "groupId": "group-1-knight-centura-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-centura-wgo-mfm-1-default-executioner-greatblade-knight-centura",
+              "group-1-knight-centura-wgo-mfm-1-gun-stock-knight-centura-master-crafted-boltgun"
+            ]
+          },
+          {
+            "id": "group-1-knight-centura-wgo-mfm-1-gun-stock-knight-centura-master-crafted-boltgun",
+            "name": "Master-crafted boltgun and Gun Stock",
+            "description": "Replace Executioner greatblade: Master-crafted boltgun and Gun Stock",
+            "groupId": "group-1-knight-centura-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-centura-wgo-mfm-1-default-executioner-greatblade-knight-centura",
+              "group-1-knight-centura-wgo-mfm-1-gun-stock-knight-centura-master-crafted-flamer"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "executioner-greatblade-knight-centura"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-centura-wgo-mfm-1",
+            "name": "Replace Executioner greatblade",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-knight-centura-wgo-mfm-1-default-executioner-greatblade-knight-centura"
+            ],
+            "replaces": [
+              "executioner-greatblade-knight-centura"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "executioner-greatblade-knight-centura": "Executioner greatblade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-centura": 1
+        },
+        "points": 55
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "PROSECUTOR SQUAD",
+        "targetId": "prosecutor-squad",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "VIGILATOR SQUAD",
+        "targetId": "vigilator-squad",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "WITCHSEEKER SQUAD",
+        "targetId": "witchseeker-squad",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "keywords": [
+      "Anathema Psykana",
+      "Character",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Anathema Psykana"
+    ]
+  },
+  {
+    "id": "orion-assault-dropship",
+    "name": "Orion Assault Dropship",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 690,
+    "stats": {
+      "movement": 14,
+      "toughness": 12,
+      "save": 2,
+      "wounds": 22,
+      "leadership": 6,
+      "objectiveControl": 0,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 9,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arachnus-heavy-blaze-cannon",
+        "name": "Arachnus Heavy Blaze Cannon",
+        "range": 36,
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "spiculus-heavy-bolt-launcher",
+        "name": "Spiculus Heavy Bolt Launcher",
+        "range": 36,
+        "attacks": 8,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-lastrum-bolt-cannon",
+        "name": "Twin Lastrum Bolt Cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Damaged",
+      "Deadly Demise",
+      "Hover",
+      {
+        "name": "Assault Dropship",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Transport"
+    ],
+    "modelGroups": {
+      "orion-assault-dropship": {
+        "id": "orion-assault-dropship",
+        "name": "Orion Assault Dropship",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 12,
+          "save": 2,
+          "wounds": 22,
+          "leadership": 6,
+          "objectiveControl": 0,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "armoured-hull-orion-assault-dropship",
+          "spiculus-heavy-bolt-launcher",
+          "arachnus-heavy-blaze-cannon",
+          "twin-lastrum-bolt-cannon"
+        ],
+        "wargearNames": {
+          "armoured-hull-orion-assault-dropship": "Armoured hull",
+          "spiculus-heavy-bolt-launcher": "Spiculus heavy bolt launcher",
+          "arachnus-heavy-blaze-cannon": "Arachnus heavy blaze cannon",
+          "twin-lastrum-bolt-cannon": "Twin lastrum bolt cannon"
+        },
+        "equippedCounts": {
+          "spiculus-heavy-bolt-launcher": 2,
+          "arachnus-heavy-blaze-cannon": 2,
+          "twin-lastrum-bolt-cannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "orion-assault-dropship": 1
+        },
+        "points": 690
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "orion-assault-dropship": 1
+            },
+            "points": 690
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "orion-assault-dropship": 1
+            },
+            "points": 740
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Imperium",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "pallas-grav-attack",
+    "name": "Pallas Grav-Attack",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 125,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-arachnus-blaze-cannon",
+        "name": "Twin Arachnus Blaze Cannon",
+        "range": 24,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-iliastus-accelerator-fusil",
+        "name": "Twin Iliastus Accelerator Fusil",
+        "range": 48,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Rapid Fire 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Deadly Demise",
+      "Mobile Hunter"
+    ],
+    "modelGroups": {
+      "pallas-grav-attack": {
+        "id": "pallas-grav-attack",
+        "name": "Pallas Grav-attack",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-pallas-grav-attack-wgo-mfm-1-default-twin-arachnus-blaze-cannon",
+            "name": "Twin arachnus blaze cannon",
+            "description": "Replace Twin arachnus blaze cannon: Twin arachnus blaze cannon",
+            "groupId": "group-1-pallas-grav-attack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-pallas-grav-attack-wgo-mfm-1-twin-iliastus-accelerator-fusil"
+            ]
+          },
+          {
+            "id": "group-1-pallas-grav-attack-wgo-mfm-1-twin-iliastus-accelerator-fusil",
+            "name": "Twin Iliastus Accelerator Fusil",
+            "description": "Replace Twin arachnus blaze cannon: Twin Iliastus Accelerator Fusil",
+            "groupId": "group-1-pallas-grav-attack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-pallas-grav-attack-wgo-mfm-1-default-twin-arachnus-blaze-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "twin-arachnus-blaze-cannon",
+          "armoured-hull-pallas-grav-attack"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-pallas-grav-attack-wgo-mfm-1",
+            "name": "Replace Twin arachnus blaze cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-pallas-grav-attack-wgo-mfm-1-default-twin-arachnus-blaze-cannon"
+            ],
+            "replaces": [
+              "twin-arachnus-blaze-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "twin-arachnus-blaze-cannon": "Twin arachnus blaze cannon",
+          "armoured-hull-pallas-grav-attack": "Armoured hull"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pallas-grav-attack": 1
+        },
+        "points": 125
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "pallas-grav-attack": 1
+            },
+            "points": 125
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "pallas-grav-attack": 1
+            },
+            "points": 135
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Frame",
+      "Grav-assault",
+      "Imperium",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "prosecutor-squad",
+    "name": "Prosecutor Squad",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 45,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 3,
+      "wounds": 1,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gun-stock",
+        "name": "Gun Stock",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Psyker 4+",
+          "Assault",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "daughters of the abyss",
+      {
+        "name": "Purity of Execution",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "prosecutor": {
+        "id": "prosecutor",
+        "name": "Prosecutor",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 3,
+          "wounds": 1,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 4,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "boltgun",
+          "gun-stock"
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "gun-stock": "Gun Stock"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "prosecutor": 4
+        },
+        "points": 45
+      },
+      {
+        "composition": {
+          "prosecutor": 5
+        },
+        "points": 50
+      },
+      {
+        "composition": {
+          "prosecutor": 9
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "prosecutor": 10
+        },
+        "points": 90
+      }
+    ],
+    "keywords": [
+      "Anathema Psykana",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Anathema Psykana"
+    ]
+  },
+  {
+    "id": "sagittarum-custodians-sodality",
+    "name": "Sagittarum Custodians Sodality",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 185,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "misericordia",
+        "name": "Misericordia",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "adrastus-bolt-caliver",
+        "name": "Adrastus Bolt Caliver",
+        "range": 36,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      {
+        "name": "Disintegration Beams (Once per battle, per unit)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Saturation Volleys"
+    ],
+    "modelGroups": {
+      "sagittarum-custodian": {
+        "id": "sagittarum-custodian",
+        "name": "Sagittarum Custodian",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sagittarum-custodian": 3
+        },
+        "points": 185
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Trusted Sentinel"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "sentinel-guard-sodality",
+    "name": "Sentinel Guard Sodality",
+    "faction": "Adeptus Custodes",
+    "role": "TROOPS",
+    "basePoints": 230,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "sentinel-blade-melee",
+        "name": "Sentinel Blade",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "sentinel-blade-ranged",
+        "name": "Sentinel Blade",
+        "range": 12,
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deep Strike",
+      "Stand Vigil",
+      "Praesidium Shield",
+      "Vexilla"
+    ],
+    "modelGroups": {
+      "sentinel-guard": {
+        "id": "sentinel-guard",
+        "name": "Sentinel Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "group-1-sentinel-guard-sodality-wgo-mfm-1-vexilla",
+            "name": "Vexilla",
+            "description": "Vexilla: Vexilla",
+            "groupId": "group-1-sentinel-guard-sodality-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "praesidium-shield",
+          "sentinel-blade-sentinel-guard-sodality"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sentinel-guard-sodality-wgo-mfm-1",
+            "name": "Vexilla",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "praesidium-shield": "Praesidium Shield",
+          "sentinel-blade-sentinel-guard-sodality": "Sentinel blade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sentinel-guard": 3
+        },
+        "points": 230
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "sentinel-guard": 3
+            },
+            "points": 230
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "sentinel-guard": 3
+            },
+            "points": 260
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Imperium",
+      "Infantry",
+      "Trusted Sentinel"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "shield-captain",
+    "name": "Shield-Captain",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 180,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan Axe",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "eternity-pattern-paragon-blade",
+        "name": "Eternity-pattern Paragon Blade",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "pyrithite-spear-melee",
+        "name": "Pyrithite Spear",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "castellan-axe-ranged",
+        "name": "Castellan Axe",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-ranged",
+        "name": "Guardian Spear",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pyrithite-spear-ranged",
+        "name": "Pyrithite Spear",
+        "range": 12,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Assault",
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aquila Commander",
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Leader",
+      "Deep Strike",
+      {
+        "name": "Vengeful Surge (Once per battle, per unit)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Master of Ka’tahs (Once per battle round, per unit)",
+      "Praesidium Shield"
+    ],
+    "modelGroups": {
+      "shield-captain": {
+        "id": "shield-captain",
+        "name": "Shield-Captain",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-shield-captain-wgo-mfm-1-default-praesidium-shield-pyrithite-spear-shield-captain",
+            "name": "Praesidium Shield and Pyrithite spear",
+            "description": "Replace Praesidium Shield and Pyrithite spear: Praesidium Shield and Pyrithite spear",
+            "groupId": "group-1-shield-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-shield-captain-wgo-mfm-1-castellan-axe-shield-captain",
+              "group-1-shield-captain-wgo-mfm-1-guardian-spear-shield-captain"
+            ]
+          },
+          {
+            "id": "group-1-shield-captain-wgo-mfm-1-castellan-axe-shield-captain",
+            "name": "Castellan axe",
+            "description": "Replace Praesidium Shield and Pyrithite spear: Castellan axe",
+            "groupId": "group-1-shield-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-shield-captain-wgo-mfm-1-default-praesidium-shield-pyrithite-spear-shield-captain",
+              "group-1-shield-captain-wgo-mfm-1-guardian-spear-shield-captain"
+            ]
+          },
+          {
+            "id": "group-1-shield-captain-wgo-mfm-1-guardian-spear-shield-captain",
+            "name": "Guardian spear",
+            "description": "Replace Praesidium Shield and Pyrithite spear: Guardian spear",
+            "groupId": "group-1-shield-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-shield-captain-wgo-mfm-1-default-praesidium-shield-pyrithite-spear-shield-captain",
+              "group-1-shield-captain-wgo-mfm-1-castellan-axe-shield-captain"
+            ]
+          },
+          {
+            "id": "group-2-shield-captain-wgo-mfm-2-eternity-pattern-paragon-blade",
+            "name": "Eternity-pattern Paragon Blade",
+            "description": "Eternity-pattern Paragon Blade: Eternity-pattern Paragon Blade",
+            "groupId": "group-2-shield-captain-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "praesidium-shield",
+          "pyrithite-spear-shield-captain"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-shield-captain-wgo-mfm-1",
+            "name": "Replace Praesidium Shield and Pyrithite spear",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-shield-captain-wgo-mfm-1-default-praesidium-shield-pyrithite-spear-shield-captain"
+            ],
+            "replaces": [
+              "praesidium-shield",
+              "pyrithite-spear-shield-captain"
+            ]
+          },
+          {
+            "id": "group-2-shield-captain-wgo-mfm-2",
+            "name": "Eternity-pattern Paragon Blade",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "praesidium-shield": "Praesidium Shield",
+          "pyrithite-spear-shield-captain": "Pyrithite spear"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shield-captain": 1
+        },
+        "points": 180
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "shield-captain": 1
+            },
+            "points": 180
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "shield-captain": 1
+            },
+            "points": 200
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "praesidium shield": 35
+    },
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CUSTODIAN GUARD SODALITY",
+        "targetId": "custodian-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN GUARD SODALITY WITH ADRASITE SPEARS",
+        "targetId": "custodian-guard-sodality-with-adrasite-spears",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN GUARD SODALITY WITH PYRITHITE SPEARS",
+        "targetId": "custodian-guard-sodality-with-pyrithite-spears",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN WARDENS",
+        "targetId": "custodian-wardens",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "SAGITTARUM CUSTODIANS SODALITY",
+        "targetId": "sagittarum-custodians-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "SENTINEL GUARD SODALITY",
+        "targetId": "sentinel-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Shield-Captain"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "shield-captain-in-allarus-terminator-armour",
+    "name": "Shield-Captain in Allarus Terminator Armour",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 175,
+    "stats": {
+      "movement": 7,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 9,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "castellan-axe-melee",
+        "name": "Castellan Axe",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "guardian-spear-melee",
+        "name": "Guardian Spear",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "balistus-grenade-launcher",
+        "name": "Balistus Grenade Launcher",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Blast 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "castellan-axe-ranged",
+        "name": "Castellan Axe",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "guardian-spear-ranged",
+        "name": "Guardian Spear",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aquila Commander",
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Leader",
+      "Deep Strike",
+      {
+        "name": "Archeotech Teleport-shunter (Once per battle, per unit)",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Master of Ka’tahs (Once per battle round, per unit)"
+    ],
+    "modelGroups": {
+      "shield-captain-in-allarus-terminator-armour": {
+        "id": "shield-captain-in-allarus-terminator-armour",
+        "name": "Shield-Captain in Allarus Terminator Armour",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 9,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1-default-guardian-spear-shield-captain-in-allarus-terminator-armour",
+            "name": "Guardian spear",
+            "description": "Replace Guardian spear: Guardian spear",
+            "groupId": "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1-castellan-axe-shield-captain-in-allarus-terminator-armour"
+            ]
+          },
+          {
+            "id": "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1-castellan-axe-shield-captain-in-allarus-terminator-armour",
+            "name": "Castellan axe",
+            "description": "Replace Guardian spear: Castellan axe",
+            "groupId": "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1-default-guardian-spear-shield-captain-in-allarus-terminator-armour"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "guardian-spear-shield-captain-in-allarus-terminator-armour",
+          "balistus-grenade-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1",
+            "name": "Replace Guardian spear",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-shield-captain-in-allarus-terminator-armour-wgo-mfm-1-default-guardian-spear-shield-captain-in-allarus-terminator-armour"
+            ],
+            "replaces": [
+              "guardian-spear-shield-captain-in-allarus-terminator-armour"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "guardian-spear-shield-captain-in-allarus-terminator-armour": "Guardian spear",
+          "balistus-grenade-launcher": "Balistus grenade launcher"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shield-captain-in-allarus-terminator-armour": 1
+        },
+        "points": 175
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "shield-captain-in-allarus-terminator-armour": 1
+            },
+            "points": 175
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "shield-captain-in-allarus-terminator-armour": 1
+            },
+            "points": 195
+          }
+        ]
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ALLARUS CUSTODIANS",
+        "targetId": "allarus-custodians",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "AQUILON TERMINATORS WITH SOLARITE POWER GAUNTLETS",
+        "targetId": "aquilon-terminators-with-solarite-power-gauntlets",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "AQUILON TERMINATORS WITH SOLARITE POWER TALONS",
+        "targetId": "aquilon-terminators-with-solarite-power-talons",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Shield-Captain",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "shield-captain-on-dawneagle-jetbike",
+    "name": "Shield-Captain on Dawneagle Jetbike",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 205,
+    "stats": {
+      "movement": 12,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "interceptor-lance",
+        "name": "Interceptor Lance",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "hurricane-bolter",
+        "name": "Hurricane Bolter",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "salvo-launcher",
+        "name": "Salvo Launcher",
+        "range": 24,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D3+2",
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aquila Commander",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      "Leader",
+      "Master of Ka’tahs (Once per battle round, per unit)",
+      {
+        "name": "Sweeping Advance (Once per battle, per unit)",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "shield-captain-on-dawneagle-jetbike": {
+        "id": "shield-captain-on-dawneagle-jetbike",
+        "name": "Shield-Captain on Dawneagle Jetbike",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1-default-salvo-launcher",
+            "name": "Salvo launcher",
+            "description": "Replace Salvo launcher: Salvo launcher",
+            "groupId": "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1-hurricane-bolter"
+            ]
+          },
+          {
+            "id": "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1-hurricane-bolter",
+            "name": "Hurricane Bolter",
+            "description": "Replace Salvo launcher: Hurricane Bolter",
+            "groupId": "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1-default-salvo-launcher"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "interceptor-lance",
+          "salvo-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1",
+            "name": "Replace Salvo launcher",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-shield-captain-on-dawneagle-jetbike-wgo-mfm-1-default-salvo-launcher"
+            ],
+            "replaces": [
+              "salvo-launcher"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "interceptor-lance": "Interceptor lance",
+          "salvo-launcher": "Salvo launcher"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shield-captain-on-dawneagle-jetbike": 1
+        },
+        "points": 205
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "shield-captain-on-dawneagle-jetbike": 1
+            },
+            "points": 205
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "shield-captain-on-dawneagle-jetbike": 1
+            },
+            "points": 225
+          }
+        ]
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "GYRFALCON JETBIKE SODALITY",
+        "targetId": "gyrfalcon-jetbike-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "VERTUS PRAETORS",
+        "targetId": "vertus-praetors",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Fly",
+      "Imperium",
+      "Mounted",
+      "Shield-Captain"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "telemon-heavy-dreadnought",
+    "name": "Telemon Heavy Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 290,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 2,
+      "wounds": 14,
+      "leadership": 5,
+      "objectiveControl": 4,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "caestus-fist",
+        "name": "Caestus Fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "dual-caestus-fists",
+        "name": "Dual Caestus Fists",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "adrathic-desolator",
+        "name": "Adrathic Desolator",
+        "range": 24,
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "arachnus-storm-cannon",
+        "name": "Arachnus Storm Cannon",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "iliastus-accelerator-culverin",
+        "name": "Iliastus Accelerator Culverin",
+        "range": 48,
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "spiculus-bolt-launcher",
+        "name": "Spiculus Bolt Launcher",
+        "range": 36,
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-neutronium-cascade-projectors",
+        "name": "Twin Neutronium Cascade Projectors",
+        "range": 12,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast 1",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deadly Demise",
+      "Damaged",
+      "Guardian Eternal"
+    ],
+    "modelGroups": {
+      "telemon-heavy-dreadnought": {
+        "id": "telemon-heavy-dreadnought",
+        "name": "Telemon Heavy Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 2,
+          "wounds": 14,
+          "leadership": 5,
+          "objectiveControl": 4,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-telemon-heavy-dreadnought-wgo-mfm-1-arachnus-storm-cannon-caestus-fist",
+            "name": "Arachnus storm cannon and Caestus Fist",
+            "description": "Wargear Option: Arachnus storm cannon and Caestus Fist",
+            "groupId": "group-1-telemon-heavy-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-telemon-heavy-dreadnought-wgo-mfm-1-caestus-fist-iliastus-accelerator-culverin",
+              "group-1-telemon-heavy-dreadnought-wgo-mfm-1-adrathic-desolator-caestus-fist"
+            ]
+          },
+          {
+            "id": "group-1-telemon-heavy-dreadnought-wgo-mfm-1-caestus-fist-iliastus-accelerator-culverin",
+            "name": "Caestus Fist and Iliastus accelerator culverin",
+            "description": "Wargear Option: Caestus Fist and Iliastus accelerator culverin",
+            "groupId": "group-1-telemon-heavy-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-telemon-heavy-dreadnought-wgo-mfm-1-arachnus-storm-cannon-caestus-fist",
+              "group-1-telemon-heavy-dreadnought-wgo-mfm-1-adrathic-desolator-caestus-fist"
+            ]
+          },
+          {
+            "id": "group-1-telemon-heavy-dreadnought-wgo-mfm-1-adrathic-desolator-caestus-fist",
+            "name": "Adrathic Desolator and Caestus Fist",
+            "description": "Wargear Option: Adrathic Desolator and Caestus Fist",
+            "groupId": "group-1-telemon-heavy-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-telemon-heavy-dreadnought-wgo-mfm-1-arachnus-storm-cannon-caestus-fist",
+              "group-1-telemon-heavy-dreadnought-wgo-mfm-1-caestus-fist-iliastus-accelerator-culverin"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "dual-caestus-fists",
+          "spiculus-bolt-launcher",
+          "twin-neutronium-cascade-projectors"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-telemon-heavy-dreadnought-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "dual-caestus-fists": "Dual Caestus Fists",
+          "spiculus-bolt-launcher": "Spiculus bolt launcher",
+          "twin-neutronium-cascade-projectors": "Twin Neutronium Cascade Projectors"
+        },
+        "equippedCounts": {
+          "twin-neutronium-cascade-projectors": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "telemon-heavy-dreadnought": 1
+        },
+        "points": 290
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "telemon-heavy-dreadnought": 1
+            },
+            "points": 290
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "telemon-heavy-dreadnought": 1
+            },
+            "points": 320
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dreadnought",
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "trajann-valoris",
+    "name": "Trajann Valoris",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 280,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "watchers-axe",
+        "name": "Watcher’s Axe",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "eagles-scream",
+        "name": "Eagle’s Scream",
+        "range": 24,
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aquila Commander",
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deep Strike",
+      "Leader",
+      "Feel No Pain",
+      "Captain-General (Aura)",
+      "Moment Shackle (Once per battle, per army)",
+      "SUPREME COMMANDER"
+    ],
+    "modelGroups": {
+      "trajann-valoris": {
+        "id": "trajann-valoris",
+        "name": "Trajann Valoris",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "watchers-axe",
+          "eagles-scream"
+        ],
+        "wargearNames": {
+          "watchers-axe": "Watcher’s Axe",
+          "eagles-scream": "Eagle’s Scream"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "trajann-valoris": 1
+        },
+        "points": 280
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ALLARUS CUSTODIANS",
+        "targetId": "allarus-custodians",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "AQUILON TERMINATORS WITH SOLARITE POWER GAUNTLETS",
+        "targetId": "aquilon-terminators-with-solarite-power-gauntlets",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "AQUILON TERMINATORS WITH SOLARITE POWER TALONS",
+        "targetId": "aquilon-terminators-with-solarite-power-talons",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN GUARD SODALITY",
+        "targetId": "custodian-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN GUARD SODALITY WITH ADRASITE SPEARS",
+        "targetId": "custodian-guard-sodality-with-adrasite-spears",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN GUARD SODALITY WITH PYRITHITE SPEARS",
+        "targetId": "custodian-guard-sodality-with-pyrithite-spears",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN WARDENS",
+        "targetId": "custodian-wardens",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "SAGITTARUM CUSTODIANS SODALITY",
+        "targetId": "sagittarum-custodians-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "SENTINEL GUARD SODALITY",
+        "targetId": "sentinel-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "valerian",
+    "name": "Valerian",
+    "faction": "Adeptus Custodes",
+    "role": "HQ",
+    "basePoints": 130,
+    "stats": {
+      "movement": 8,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gnosis-melee",
+        "name": "Gnosis",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "gnosis-ranged",
+        "name": "Gnosis",
+        "range": 24,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Aquila Commander",
+      "Martial Ka’tah",
+      "Deep Strike",
+      "Feel No Pain",
+      "Leader",
+      "Golden Laurels",
+      "Hero of Lion's Gate (Once per battle, per unit)"
+    ],
+    "modelGroups": {
+      "valerian": {
+        "id": "valerian",
+        "name": "Valerian",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "valerian": 1
+        },
+        "points": 130
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CUSTODIAN GUARD SODALITY",
+        "targetId": "custodian-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN GUARD SODALITY WITH ADRASITE SPEARS",
+        "targetId": "custodian-guard-sodality-with-adrasite-spears",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN GUARD SODALITY WITH PYRITHITE SPEARS",
+        "targetId": "custodian-guard-sodality-with-pyrithite-spears",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "CUSTODIAN WARDENS",
+        "targetId": "custodian-wardens",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "SAGITTARUM CUSTODIANS SODALITY",
+        "targetId": "sagittarum-custodians-sodality",
+        "targetFaction": "adeptus-custodes"
+      },
+      {
+        "name": "SENTINEL GUARD SODALITY",
+        "targetId": "sentinel-guard-sodality",
+        "targetFaction": "adeptus-custodes"
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Infantry",
+      "Shield-Captain"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "venatari-with-kinetic-destroyers",
+    "name": "Venatari with Kinetic Destroyers",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 230,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "tarsus-buckler",
+        "name": "Tarsus Buckler",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "kinetic-destroyer",
+        "name": "Kinetic Destroyer",
+        "range": 18,
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Close-quarters",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Martial Ka’tah",
+      "Aegis of the Emperor",
+      "Deep Strike",
+      {
+        "name": "Take Wing",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Neutronium Cascade Mine (Once per battle, per unit)",
+      "Strike from the Skies"
+    ],
+    "modelGroups": {
+      "venatari": {
+        "id": "venatari",
+        "name": "Venatari",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "kinetic-destroyer",
+          "tarsus-buckler"
+        ],
+        "wargearNames": {
+          "kinetic-destroyer": "Kinetic destroyer",
+          "tarsus-buckler": "Tarsus Buckler"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venatari": 3
+        },
+        "points": 230
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "venatari": 3
+            },
+            "points": 230
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "venatari": 3
+            },
+            "points": 255
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "venatari-with-verutum-lances",
+    "name": "Venatari with Verutum Lances",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 270,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "verutum-lance-melee",
+        "name": "Verutum Lance",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "verutum-lance-ranged",
+        "name": "Verutum Lance",
+        "range": 18,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deep Strike",
+      {
+        "name": "Take Wing",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Swift Ruin (Once per phase, per army)",
+      "Neutronium Cascade Mine (Once per battle, per unit)"
+    ],
+    "modelGroups": {
+      "venatari": {
+        "id": "venatari",
+        "name": "Venatari",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "verutum-lance"
+        ],
+        "wargearNames": {
+          "verutum-lance": "Verutum Lance"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venatari": 3
+        },
+        "points": 270
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "venatari": 3
+            },
+            "points": 270
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "venatari": 3
+            },
+            "points": 300
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "venerable-contemptor-dreadnought",
+    "name": "Venerable Contemptor Dreadnought",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 220,
+    "stats": {
+      "movement": 9,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 12,
+      "leadership": 5,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "contemptor-fist",
+        "name": "Contemptor Fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "kheres-pattern-assault-cannon",
+        "name": "Kheres-pattern Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Damaged",
+      "Deadly Demise",
+      "Unyielding Ancient (Once per battle, per unit)"
+    ],
+    "modelGroups": {
+      "venerable-contemptor-dreadnought": {
+        "id": "venerable-contemptor-dreadnought",
+        "name": "Venerable Contemptor Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 12,
+          "leadership": 5,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venerable-contemptor-dreadnought": 1
+        },
+        "points": 220
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "venerable-land-raider",
+    "name": "Venerable Land Raider",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 230,
+    "stats": {
+      "movement": 10,
+      "toughness": 12,
+      "save": 2,
+      "wounds": 16,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-tracks",
+        "name": "Armoured Tracks",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "godhammer-lascannon",
+        "name": "Godhammer Lascannon",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "hunter-killer-missile",
+        "name": "Hunter-killer Missile",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "One Shot"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Deadly Demise",
+      "Damaged",
+      {
+        "name": "Assault Ramp",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Transport"
+    ],
+    "modelGroups": {
+      "venerable-land-raider": {
+        "id": "venerable-land-raider",
+        "name": "Venerable Land Raider",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 12,
+          "save": 2,
+          "wounds": 16,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venerable-land-raider": 1
+        },
+        "points": 230
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "vertus-praetors",
+    "name": "Vertus Praetors",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 220,
+    "stats": {
+      "movement": 12,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 7,
+      "leadership": 5,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "interceptor-lance",
+        "name": "Interceptor Lance",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "hurricane-bolter",
+        "name": "Hurricane Bolter",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "salvo-launcher",
+        "name": "Salvo Launcher",
+        "range": 24,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D3+2",
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Aegis of the Emperor",
+      "Martial Ka’tah",
+      "Deep Strike",
+      "Quicksilver Execution"
+    ],
+    "modelGroups": {
+      "vertus-praetor": {
+        "id": "vertus-praetor",
+        "name": "Vertus Praetor",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 7,
+          "leadership": 5,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 2,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "group-1-vertus-praetors-wgo-mfm-1-default-salvo-launcher",
+            "name": "Salvo launcher",
+            "description": "Replace Salvo launcher: Salvo launcher",
+            "groupId": "group-1-vertus-praetors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-vertus-praetors-wgo-mfm-1-hurricane-bolter"
+            ]
+          },
+          {
+            "id": "group-1-vertus-praetors-wgo-mfm-1-hurricane-bolter",
+            "name": "Hurricane Bolter",
+            "description": "Replace Salvo launcher: Hurricane Bolter",
+            "groupId": "group-1-vertus-praetors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-vertus-praetors-wgo-mfm-1-default-salvo-launcher"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "interceptor-lance-vertus-praetors",
+          "salvo-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-vertus-praetors-wgo-mfm-1",
+            "name": "Replace Salvo launcher",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-vertus-praetors-wgo-mfm-1-default-salvo-launcher"
+            ],
+            "replaces": [
+              "salvo-launcher"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "interceptor-lance-vertus-praetors": "Interceptor lance",
+          "salvo-launcher": "Salvo launcher"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "vertus-praetor": 2
+        },
+        "points": 220
+      },
+      {
+        "composition": {
+          "vertus-praetor": 3
+        },
+        "points": 330
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "vertus-praetor": 2
+            },
+            "points": 220
+          },
+          {
+            "composition": {
+              "vertus-praetor": 3
+            },
+            "points": 330
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "vertus-praetor": 2
+            },
+            "points": 240
+          },
+          {
+            "composition": {
+              "vertus-praetor": 3
+            },
+            "points": 350
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Imperium",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Adeptus Custodes"
+    ]
+  },
+  {
+    "id": "vigilator-squad",
+    "name": "Vigilator Squad",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 50,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 3,
+      "wounds": 1,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "executioner-greatblade",
+        "name": "Executioner Greatblade",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Psyker 5+",
+          "Devastating Wounds: Psyker"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "daughters of the abyss",
+      "Deft Parry"
+    ],
+    "modelGroups": {
+      "vigilator": {
+        "id": "vigilator",
+        "name": "Vigilator",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 3,
+          "wounds": 1,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "executioner-greatblade"
+        ],
+        "wargearNames": {
+          "executioner-greatblade": "Executioner greatblade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "vigilator": 4
+        },
+        "points": 50
+      },
+      {
+        "composition": {
+          "vigilator": 5
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "vigilator": 9
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "vigilator": 10
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Anathema Psykana",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Anathema Psykana"
+    ]
+  },
+  {
+    "id": "witchseeker-squad",
+    "name": "Witchseeker Squad",
+    "faction": "Adeptus Custodes",
+    "role": "ELITES",
+    "basePoints": 55,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 3,
+      "wounds": 1,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gun-stock",
+        "name": "Gun Stock",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "flamer",
+        "name": "Flamer",
+        "range": 12,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Psyker 4+",
+          "Assault",
+          "Blast 1",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "daughters of the abyss",
+      "Scouts",
+      {
+        "name": "Sanctified Flames",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "witchseeker": {
+        "id": "witchseeker",
+        "name": "Witchseeker",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 3,
+          "wounds": 1,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "flamer",
+          "gun-stock"
+        ],
+        "wargearNames": {
+          "flamer": "Flamer",
+          "gun-stock": "Gun Stock"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "witchseeker": 4
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "witchseeker": 5
+        },
+        "points": 60
+      },
+      {
+        "composition": {
+          "witchseeker": 9
+        },
+        "points": 100
+      },
+      {
+        "composition": {
+          "witchseeker": 10
+        },
+        "points": 110
+      }
+    ],
+    "keywords": [
+      "Anathema Psykana",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Anathema Psykana"
+    ]
+  }
+]

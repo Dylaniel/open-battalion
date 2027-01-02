@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "chaos-reaver-titan",
+    "name": "Chaos Reaver Titan",
+    "faction": "Chaos Titan Legions",
+    "role": "ELITES",
+    "basePoints": 2200,
+    "stats": {
+      "movement": 12,
+      "toughness": 14,
+      "save": 2,
+      "wounds": 60,
+      "leadership": 6,
+      "objectiveControl": 20,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaver-feet",
+        "name": "Reaver feet",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "reaver-power-fist-strike",
+        "name": "Reaver power fist - strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 20,
+        "armourPenetration": -4,
+        "damage": 14,
+        "abilities": [],
+        "profileGroup": "Reaver power fist",
+        "weaponSkill": 4
+      },
+      {
+        "id": "reaver-power-fist-sweep",
+        "name": "Reaver power fist - sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaver power fist",
+        "weaponSkill": 4
+      },
+      {
+        "id": "reaver-apocalypse-launcher",
+        "name": "Reaver apocalypse launcher",
+        "range": 200,
+        "attacks": "3D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-gatling-blaster",
+        "name": "Reaver gatling blaster",
+        "range": 72,
+        "attacks": 12,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-laser-blaster",
+        "name": "Reaver laser blaster",
+        "range": 72,
+        "attacks": 8,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-melta-cannon",
+        "name": "Reaver melta cannon",
+        "range": 48,
+        "attacks": "D6+2",
+        "strength": 13,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [
+          "Blast",
+          "Melta 4"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-volcano-cannon",
+        "name": "Reaver volcano cannon",
+        "range": 120,
+        "attacks": "D3+1",
+        "strength": 24,
+        "armourPenetration": -5,
+        "damage": 14,
+        "abilities": [
+          "Blast",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Super-heavy Walker",
+      "Striding Colossus",
+      "God-machine",
+      "Damaged: 1-20 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "chaos-reaver-titan": {
+        "id": "chaos-reaver-titan",
+        "name": "Chaos Reaver Titan",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 14,
+          "save": 2,
+          "wounds": 60,
+          "leadership": 6,
+          "objectiveControl": 20,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+            "name": "Reaver gatling blaster and Reaver laser blaster",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver gatling blaster and Reaver laser blaster",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+            "name": "2x Reaver volcano cannon",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: 2x Reaver volcano cannon",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+            "name": "2x Reaver gatling blaster",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: 2x Reaver gatling blaster",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+            "name": "Reaver gatling blaster and Reaver volcano cannon",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver gatling blaster and Reaver volcano cannon",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+            "name": "2x Reaver melta cannon",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: 2x Reaver melta cannon",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+            "name": "2x Reaver laser blaster",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: 2x Reaver laser blaster",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+            "name": "Reaver laser blaster and Reaver melta cannon",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver laser blaster and Reaver melta cannon",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+            "name": "Reaver melta cannon and Reaver volcano cannon",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver melta cannon and Reaver volcano cannon",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+            "name": "Reaver power fist and Reaver volcano cannon",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver power fist and Reaver volcano cannon",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+            "name": "Reaver volcano cannon and Reaver laser blaster",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver volcano cannon and Reaver laser blaster",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+            "name": "Reaver melta cannon and Reaver power fist",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver melta cannon and Reaver power fist",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+            "name": "Reaver gatling blaster and Reaver melta cannon",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver gatling blaster and Reaver melta cannon",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist",
+            "name": "Reaver power fist and Reaver gatling blaster",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver power fist and Reaver gatling blaster",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-power-fist",
+            "name": "Reaver power fist and Reaver laser blaster",
+            "description": "Replace Reaver gatling blaster and Reaver laser blaster: Reaver power fist and Reaver laser blaster",
+            "groupId": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-volcano-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-gatling-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-laser-blaster",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-power-fist-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-laser-blaster-reaver-volcano-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-melta-cannon-reaver-power-fist",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-melta-cannon",
+              "group-1-chaos-reaver-titan-wgo-mfm-1-reaver-gatling-blaster-reaver-power-fist"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "reaver-apocalypse-launcher",
+          "reaver-gatling-blaster",
+          "reaver-laser-blaster",
+          "reaver-feet"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-reaver-titan-wgo-mfm-1",
+            "name": "Replace Reaver gatling blaster and Reaver laser blaster",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-reaver-titan-wgo-mfm-1-default-reaver-gatling-blaster-reaver-laser-blaster"
+            ],
+            "replaces": [
+              "reaver-gatling-blaster",
+              "reaver-laser-blaster"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "reaver-apocalypse-launcher": "Reaver apocalypse launcher",
+          "reaver-gatling-blaster": "Reaver gatling blaster",
+          "reaver-laser-blaster": "Reaver laser blaster",
+          "reaver-feet": "Reaver feet"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-reaver-titan": 1
+        },
+        "points": 2200
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Frame",
+      "Reaver Titan",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Titanicus Traitoris"
+    ]
+  },
+  {
+    "id": "chaos-warbringer-nemesis-titan",
+    "name": "Chaos Warbringer Nemesis Titan",
+    "faction": "Chaos Titan Legions",
+    "role": "ELITES",
+    "basePoints": 2600,
+    "stats": {
+      "movement": 12,
+      "toughness": 14,
+      "save": 2,
+      "wounds": 80,
+      "leadership": 6,
+      "objectiveControl": 20,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "nemesis-feet",
+        "name": "Nemesis feet",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "anvillus-defence-battery",
+        "name": "Anvillus defence battery",
+        "range": 72,
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 4+"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "ardex-defensor-mauler",
+        "name": "Ardex-defensor mauler",
+        "range": 36,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "nemesis-quake-cannon",
+        "name": "Nemesis quake cannon",
+        "range": 480,
+        "attacks": "D6+6",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": 4,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "nemesis-volcano-cannon",
+        "name": "Nemesis volcano cannon",
+        "range": 120,
+        "attacks": "D3+3",
+        "strength": 24,
+        "armourPenetration": -5,
+        "damage": 14,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-gatling-blaster",
+        "name": "Reaver gatling blaster",
+        "range": 72,
+        "attacks": 12,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-laser-blaster",
+        "name": "Reaver laser blaster",
+        "range": 72,
+        "attacks": 8,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-melta-cannon",
+        "name": "Reaver melta cannon",
+        "range": 48,
+        "attacks": "D6+2",
+        "strength": 13,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [
+          "Blast",
+          "Melta 4"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "reaver-volcano-cannon",
+        "name": "Reaver volcano cannon",
+        "range": 120,
+        "attacks": "D3+1",
+        "strength": 24,
+        "armourPenetration": -5,
+        "damage": 14,
+        "abilities": [
+          "Blast",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Super-heavy Walker",
+      "Striding Colossus",
+      {
+        "name": "Titanic Fire Support",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Damaged: 1-26 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "chaos-warbringer-nemesis-titan": {
+        "id": "chaos-warbringer-nemesis-titan",
+        "name": "Chaos Warbringer Nemesis Titan",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 14,
+          "save": 2,
+          "wounds": 80,
+          "leadership": 6,
+          "objectiveControl": 20,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1-default-nemesis-quake-cannon",
+            "name": "Nemesis quake cannon",
+            "description": "Replace Nemesis quake cannon: Nemesis quake cannon",
+            "groupId": "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1-nemesis-volcano-cannon"
+            ]
+          },
+          {
+            "id": "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1-nemesis-volcano-cannon",
+            "name": "Nemesis volcano cannon",
+            "description": "Replace Nemesis quake cannon: Nemesis volcano cannon",
+            "groupId": "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1-default-nemesis-quake-cannon"
+            ]
+          },
+          {
+            "id": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2-reaver-gatling-blaster",
+            "name": "Reaver gatling blaster",
+            "description": "Wargear Option: Reaver gatling blaster",
+            "groupId": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2"
+          },
+          {
+            "id": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2-reaver-laser-blaster",
+            "name": "Reaver laser blaster",
+            "description": "Wargear Option: Reaver laser blaster",
+            "groupId": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2"
+          },
+          {
+            "id": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2-reaver-volcano-cannon",
+            "name": "Reaver volcano cannon",
+            "description": "Wargear Option: Reaver volcano cannon",
+            "groupId": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2"
+          },
+          {
+            "id": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2-reaver-melta-cannon",
+            "name": "Reaver melta cannon",
+            "description": "Wargear Option: Reaver melta cannon",
+            "groupId": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "anvillus-defence-battery",
+          "ardex-defensor-mauler",
+          "nemesis-quake-cannon",
+          "reaver-gatling-blaster",
+          "reaver-laser-blaster",
+          "nemesis-feet"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1",
+            "name": "Replace Nemesis quake cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-warbringer-nemesis-titan-wgo-mfm-1-default-nemesis-quake-cannon"
+            ],
+            "replaces": [
+              "nemesis-quake-cannon"
+            ]
+          },
+          {
+            "id": "group-2-chaos-warbringer-nemesis-titan-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "anvillus-defence-battery": "Anvillus defence battery",
+          "ardex-defensor-mauler": "Ardex-defensor mauler",
+          "nemesis-quake-cannon": "Nemesis quake cannon",
+          "reaver-gatling-blaster": "Reaver gatling blaster",
+          "reaver-laser-blaster": "Reaver laser blaster",
+          "nemesis-feet": "Nemesis feet"
+        },
+        "equippedCounts": {
+          "anvillus-defence-battery": 2,
+          "ardex-defensor-mauler": 3
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-warbringer-nemesis-titan": 1
+        },
+        "points": 2600
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Frame",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker",
+      "Warbringer Nemesis Titan"
+    ],
+    "factionKeywords": [
+      "Titanicus Traitoris"
+    ]
+  },
+  {
+    "id": "chaos-warhound-titan",
+    "name": "Chaos Warhound Titan",
+    "faction": "Chaos Titan Legions",
+    "role": "ELITES",
+    "basePoints": 1100,
+    "stats": {
+      "movement": 14,
+      "toughness": 13,
+      "save": 2,
+      "wounds": 40,
+      "leadership": 6,
+      "objectiveControl": 16,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "warhound-feet",
+        "name": "Warhound feet",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "warhound-inferno-gun",
+        "name": "Warhound inferno gun",
+        "range": 24,
+        "attacks": "3D6",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "warhound-plasma-blastgun-standard",
+        "name": "Warhound plasma blastgun - standard",
+        "range": 72,
+        "attacks": "2D6+3",
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Warhound plasma blastgun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "warhound-plasma-blastgun-supercharge",
+        "name": "Warhound plasma blastgun - supercharge",
+        "range": 72,
+        "attacks": "2D6+3",
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 5,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "profileGroup": "Warhound plasma blastgun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "warhound-turbo-laser-destructor",
+        "name": "Warhound turbo-laser destructor",
+        "range": 72,
+        "attacks": "D3+3",
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": "2D6",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "warhound-vulcan-mega-bolter",
+        "name": "Warhound vulcan mega-bolter",
+        "range": 48,
+        "attacks": 20,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Super-heavy Walker",
+      "Striding Colossus",
+      "Flank Speed",
+      "Damaged: 1-13 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "chaos-warhound-titan": {
+        "id": "chaos-warhound-titan",
+        "name": "Chaos Warhound Titan",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 13,
+          "save": 2,
+          "wounds": 40,
+          "leadership": 6,
+          "objectiveControl": 16,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-warhound-titan-wgo-mfm-1-warhound-turbo-laser-destructor",
+            "name": "Warhound turbo-laser destructor",
+            "description": "Wargear Option: Warhound turbo-laser destructor",
+            "groupId": "group-1-chaos-warhound-titan-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-chaos-warhound-titan-wgo-mfm-1-warhound-plasma-blastgun",
+            "name": "Warhound plasma blastgun",
+            "description": "Wargear Option: Warhound plasma blastgun",
+            "groupId": "group-1-chaos-warhound-titan-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-chaos-warhound-titan-wgo-mfm-1-warhound-vulcan-mega-bolter",
+            "name": "Warhound vulcan mega-bolter",
+            "description": "Wargear Option: Warhound vulcan mega-bolter",
+            "groupId": "group-1-chaos-warhound-titan-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-chaos-warhound-titan-wgo-mfm-1-warhound-inferno-gun",
+            "name": "Warhound inferno gun",
+            "description": "Wargear Option: Warhound inferno gun",
+            "groupId": "group-1-chaos-warhound-titan-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "warhound-plasma-blastgun",
+          "warhound-vulcan-mega-bolter",
+          "warhound-feet"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-warhound-titan-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "warhound-plasma-blastgun": "Warhound plasma blastgun",
+          "warhound-vulcan-mega-bolter": "Warhound vulcan mega-bolter",
+          "warhound-feet": "Warhound feet"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-warhound-titan": 1
+        },
+        "points": 1100
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Frame",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker",
+      "Warhound Titan"
+    ],
+    "factionKeywords": [
+      "Titanicus Traitoris"
+    ]
+  },
+  {
+    "id": "chaos-warlord-titan",
+    "name": "Chaos Warlord Titan",
+    "faction": "Chaos Titan Legions",
+    "role": "ELITES",
+    "basePoints": 3500,
+    "stats": {
+      "movement": 10,
+      "toughness": 16,
+      "save": 2,
+      "wounds": 100,
+      "leadership": 6,
+      "objectiveControl": 30,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "arioch-power-claw-strike",
+        "name": "Arioch power claw - strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 20,
+        "armourPenetration": -4,
+        "damage": 24,
+        "abilities": [],
+        "profileGroup": "Arioch power claw",
+        "weaponSkill": 4
+      },
+      {
+        "id": "arioch-power-claw-sweep",
+        "name": "Arioch power claw - sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Arioch power claw",
+        "weaponSkill": 4
+      },
+      {
+        "id": "warlord-feet",
+        "name": "Warlord feet",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "apocalypse-launcher",
+        "name": "Apocalypse launcher",
+        "range": 200,
+        "attacks": 20,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "ardex-defensor-lascannon",
+        "name": "Ardex-defensor lascannon",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "ardex-defensor-mauler",
+        "name": "Ardex-defensor mauler",
+        "range": 36,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "arioch-power-claw",
+        "name": "Arioch power claw",
+        "range": 48,
+        "attacks": 20,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "belicosa-volcano-cannon",
+        "name": "Belicosa volcano cannon",
+        "range": 120,
+        "attacks": "D3+3",
+        "strength": 32,
+        "armourPenetration": -5,
+        "damage": 18,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "laser-blaster",
+        "name": "Laser blaster",
+        "range": 72,
+        "attacks": 6,
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+3",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "macro-gatling-blaster",
+        "name": "Macro gatling blaster",
+        "range": 100,
+        "attacks": 30,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "mori-quake-cannon",
+        "name": "Mori quake cannon",
+        "range": 280,
+        "attacks": "3D6",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [
+          "Blast",
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "sunfury-plasma-annihilator-standard",
+        "name": "Sunfury plasma annihilator - standard",
+        "range": 72,
+        "attacks": "2D6+6",
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 5,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Sunfury plasma annihilator",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "sunfury-plasma-annihilator-supercharge",
+        "name": "Sunfury plasma annihilator - supercharge",
+        "range": 72,
+        "attacks": "2D6+6",
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "profileGroup": "Sunfury plasma annihilator",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Super-heavy Walker",
+      "Striding Colossus",
+      {
+        "name": "Wrath of the Omnissiah",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Damaged: 1-33 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "chaos-warlord-titan": {
+        "id": "chaos-warlord-titan",
+        "name": "Chaos Warlord Titan",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 16,
+          "save": 2,
+          "wounds": 100,
+          "leadership": 6,
+          "objectiveControl": 30,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-warlord-titan-wgo-mfm-1-default-apocalypse-launcher-apocalypse-launcher",
+            "name": "2x Apocalypse launcher",
+            "description": "Replace 2x Apocalypse launcher: 2x Apocalypse launcher",
+            "groupId": "group-1-chaos-warlord-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-warlord-titan-wgo-mfm-1-laser-blaster-laser-blaster"
+            ]
+          },
+          {
+            "id": "group-1-chaos-warlord-titan-wgo-mfm-1-laser-blaster-laser-blaster",
+            "name": "2x Laser blaster",
+            "description": "Replace 2x Apocalypse launcher: 2x Laser blaster",
+            "groupId": "group-1-chaos-warlord-titan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-warlord-titan-wgo-mfm-1-default-apocalypse-launcher-apocalypse-launcher"
+            ]
+          },
+          {
+            "id": "group-2-chaos-warlord-titan-wgo-mfm-2-sunfury-plasma-annihilator",
+            "name": "Sunfury plasma annihilator",
+            "description": "Wargear Option: Sunfury plasma annihilator",
+            "groupId": "group-2-chaos-warlord-titan-wgo-mfm-2"
+          },
+          {
+            "id": "group-2-chaos-warlord-titan-wgo-mfm-2-arioch-power-claw",
+            "name": "Arioch power claw",
+            "description": "Wargear Option: Arioch power claw",
+            "groupId": "group-2-chaos-warlord-titan-wgo-mfm-2"
+          },
+          {
+            "id": "group-2-chaos-warlord-titan-wgo-mfm-2-macro-gatling-blaster",
+            "name": "Macro gatling blaster",
+            "description": "Wargear Option: Macro gatling blaster",
+            "groupId": "group-2-chaos-warlord-titan-wgo-mfm-2"
+          },
+          {
+            "id": "group-2-chaos-warlord-titan-wgo-mfm-2-mori-quake-cannon",
+            "name": "Mori quake cannon",
+            "description": "Wargear Option: Mori quake cannon",
+            "groupId": "group-2-chaos-warlord-titan-wgo-mfm-2"
+          },
+          {
+            "id": "group-2-chaos-warlord-titan-wgo-mfm-2-belicosa-volcano-cannon",
+            "name": "Belicosa volcano cannon",
+            "description": "Wargear Option: Belicosa volcano cannon",
+            "groupId": "group-2-chaos-warlord-titan-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "apocalypse-launcher",
+          "ardex-defensor-lascannon",
+          "ardex-defensor-mauler",
+          "arioch-power-claw",
+          "macro-gatling-blaster",
+          "warlord-feet"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-warlord-titan-wgo-mfm-1",
+            "name": "Replace 2x Apocalypse launcher",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-warlord-titan-wgo-mfm-1-default-apocalypse-launcher-apocalypse-launcher"
+            ],
+            "replaces": [
+              "apocalypse-launcher"
+            ]
+          },
+          {
+            "id": "group-2-chaos-warlord-titan-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "apocalypse-launcher": "Apocalypse launcher",
+          "ardex-defensor-lascannon": "Ardex-defensor lascannon",
+          "ardex-defensor-mauler": "Ardex-defensor mauler",
+          "arioch-power-claw": "Arioch power claw",
+          "macro-gatling-blaster": "Macro gatling blaster",
+          "warlord-feet": "Warlord feet"
+        },
+        "equippedCounts": {
+          "apocalypse-launcher": 2,
+          "ardex-defensor-lascannon": 2,
+          "ardex-defensor-mauler": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-warlord-titan": 1
+        },
+        "points": 3500
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Frame",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker",
+      "Warlord Titan"
+    ],
+    "factionKeywords": [
+      "Titanicus Traitoris"
+    ]
+  }
+]

@@ -1,0 +1,8035 @@
+[
+  {
+    "id": "aetaosraukeres",
+    "name": "Aetaos’rau’keres",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 315,
+    "stats": {
+      "movement": 12,
+      "toughness": 10,
+      "save": 6,
+      "wounds": 24,
+      "leadership": 6,
+      "objectiveControl": 6,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "staff-of-cataclysm",
+        "name": "Staff of cataclysm",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "warpfire-talons",
+        "name": "Warpfire talons",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-of-tzeentch-focused-witchfire",
+        "name": "Bolt of Tzeentch - focused witchfire",
+        "range": 24,
+        "attacks": 9,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Bolt of Tzeentch",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "bolt-of-tzeentch-witchfire",
+        "name": "Bolt of Tzeentch - witchfire",
+        "range": 24,
+        "attacks": 9,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Psychic"
+        ],
+        "profileGroup": "Bolt of Tzeentch",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Emissary of the Great Mutator (Aura)",
+      {
+        "name": "Master of Magicks (Psychic)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Damaged: 1-8 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "aetaosraukeres": {
+        "id": "aetaosraukeres",
+        "name": "Aetaos'rau'keres",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 10,
+          "save": 6,
+          "wounds": 24,
+          "leadership": 6,
+          "objectiveControl": 6,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aetaosraukeres": 1
+        },
+        "points": 315
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Aetaos'rau'keres",
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Fly",
+      "Monster",
+      "Psyker",
+      "Titanic",
+      "Towering",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "anggrath-the-unbound",
+    "name": "An’ggrath the Unbound",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 415,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 4,
+      "wounds": 24,
+      "leadership": 6,
+      "objectiveControl": 6,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "axe-of-khorne-strike",
+        "name": "Axe of Khorne - strike",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+2",
+        "abilities": [],
+        "profileGroup": "Axe of Khorne",
+        "weaponSkill": 2
+      },
+      {
+        "id": "axe-of-khorne-sweep",
+        "name": "Axe of Khorne - sweep",
+        "range": "Melee",
+        "attacks": 16,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Axe of Khorne",
+        "weaponSkill": 2
+      },
+      {
+        "id": "bloodlash",
+        "name": "Bloodlash",
+        "range": 12,
+        "attacks": 9,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Emissary of the Blood God (Aura)",
+      {
+        "name": "Relentless Carnage",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Damaged: 1-8 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "anggrath-the-unbound": {
+        "id": "anggrath-the-unbound",
+        "name": "An'ggrath the Unbound",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 4,
+          "wounds": 24,
+          "leadership": 6,
+          "objectiveControl": 6,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "anggrath-the-unbound": 1
+        },
+        "points": 415
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "An'ggrath the Unbound",
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Khorne",
+      "Monster",
+      "Titanic",
+      "Towering"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "beasts-of-nurgle",
+    "name": "Beasts of Nurgle",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 9,
+      "save": 6,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "putrid-appendages",
+        "name": "Putrid appendages",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Scouts",
+      "The Shadow of Chaos",
+      "Grotesque Regeneration"
+    ],
+    "modelGroups": {
+      "beasts-of-nurgle": {
+        "id": "beasts-of-nurgle",
+        "name": "Beasts of Nurgle",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 9,
+          "save": 6,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "putrid-appendages"
+        ],
+        "wargearNames": {
+          "putrid-appendages": "Putrid appendages"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "beasts-of-nurgle": 1
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "beasts-of-nurgle": 2
+        },
+        "points": 150
+      }
+    ],
+    "keywords": [
+      "Beast",
+      "Beasts of Nurgle",
+      "Chaos",
+      "Daemon",
+      "Nurgle"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "belakor",
+    "name": "Be’lakor",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 390,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 20,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-blade-of-shadows-strike",
+        "name": "The Blade of Shadows - Strike",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "The Blade of Shadows",
+        "weaponSkill": 2
+      },
+      {
+        "id": "the-blade-of-shadows-sweep",
+        "name": "The Blade of Shadows - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "The Blade of Shadows",
+        "weaponSkill": 2
+      },
+      {
+        "id": "betraying-shades-focused-witchfire",
+        "name": "Betraying Shades - Focused witchfire",
+        "range": 18,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Ignores Cover",
+          "Psychic"
+        ],
+        "profileGroup": "Betraying Shades",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "betraying-shades-witchfire",
+        "name": "Betraying Shades - Witchfire",
+        "range": 18,
+        "attacks": 9,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Ignores Cover",
+          "Psychic"
+        ],
+        "profileGroup": "Betraying Shades",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Stealth",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "The Dark Master (Aura)",
+      "Shadow Form",
+      "Damaged: 1-7 WOUNDS REMAINING",
+      "Shadow Form Abilities",
+      "Supreme Commander",
+      "Wreathed in Shadows (Aura, Psychic)",
+      "Pall of Despair (Aura, Psychic)",
+      "Shadow Lord (Aura, Psychic)"
+    ],
+    "modelGroups": {
+      "belakor": {
+        "id": "belakor",
+        "name": "Be’lakor",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 20,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "betraying-shades",
+          "the-blade-of-shadows"
+        ],
+        "wargearNames": {
+          "betraying-shades": "Betraying Shades",
+          "the-blade-of-shadows": "The Blade of Shadows"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "belakor": 1
+        },
+        "points": 390
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Be’lakor",
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Fly",
+      "Monster",
+      "Psyker"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "bloodcrushers",
+    "name": "Bloodcrushers",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 95,
+    "stats": {
+      "movement": 10,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellblade",
+        "name": "Hellblade",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "juggernauts-bladed-horn",
+        "name": "Juggernaut’s bladed horn",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lance"
+        ],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Brass Stampede",
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "bloodhunter": {
+        "id": "bloodhunter",
+        "name": "Bloodhunter",
+        "category": "leader",
+        "stats": {
+          "movement": 10,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hellblade",
+          "juggernauts-bladed-horn"
+        ],
+        "wargearNames": {
+          "hellblade": "Hellblade",
+          "juggernauts-bladed-horn": "Juggernaut’s bladed horn"
+        }
+      },
+      "bloodcrushers": {
+        "id": "bloodcrushers",
+        "name": "Bloodcrushers",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-bloodcrushers-wgo-mfm-1-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-1-bloodcrushers-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-bloodcrushers-wgo-mfm-2-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-2-bloodcrushers-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "hellblade",
+          "juggernauts-bladed-horn"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-bloodcrushers-wgo-mfm-1",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-bloodcrushers-wgo-mfm-2",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "hellblade": "Hellblade",
+          "juggernauts-bladed-horn": "Juggernaut’s bladed horn"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "bloodhunter": 1,
+          "bloodcrushers": 2
+        },
+        "points": 95
+      },
+      {
+        "composition": {
+          "bloodhunter": 1,
+          "bloodcrushers": 5
+        },
+        "points": 210
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "bloodhunter": 1,
+              "bloodcrushers": 2
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "bloodhunter": 1,
+              "bloodcrushers": 5
+            },
+            "points": 210
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "bloodhunter": 1,
+              "bloodcrushers": 2
+            },
+            "points": 135
+          },
+          {
+            "composition": {
+              "bloodhunter": 1,
+              "bloodcrushers": 5
+            },
+            "points": 250
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Bloodcrushers",
+      "Chaos",
+      "Daemon",
+      "Khorne",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "bloodletters",
+    "name": "Bloodletters",
+    "faction": "Chaos Daemons",
+    "role": "TROOPS",
+    "basePoints": 100,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellblade",
+        "name": "Hellblade",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Bane of Cowards",
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "bloodreaper": {
+        "id": "bloodreaper",
+        "name": "Bloodreaper",
+        "category": "leader",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hellblade"
+        ],
+        "wargearNames": {
+          "hellblade": "Hellblade"
+        }
+      },
+      "bloodletters": {
+        "id": "bloodletters",
+        "name": "Bloodletters",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-bloodletters-wgo-mfm-1-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-1-bloodletters-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-bloodletters-wgo-mfm-2-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-2-bloodletters-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "hellblade"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-bloodletters-wgo-mfm-1",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-bloodletters-wgo-mfm-2",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "hellblade": "Hellblade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "bloodreaper": 1,
+          "bloodletters": 9
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Bloodletters",
+      "Chaos",
+      "Daemon",
+      "Infantry",
+      "Khorne"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "bloodmaster",
+    "name": "Bloodmaster",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 55,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blade-of-blood",
+        "name": "Blade of blood",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Bloodmaster",
+      "A Gory Path"
+    ],
+    "modelGroups": {
+      "bloodmaster": {
+        "id": "bloodmaster",
+        "name": "Bloodmaster",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "blade-of-blood"
+        ],
+        "wargearNames": {
+          "blade-of-blood": "Blade of blood"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "bloodmaster": 1
+        },
+        "points": 55
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BLOODLETTERS",
+        "targetId": "bloodletters",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Bloodmaster",
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Infantry",
+      "Khorne"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "bloodthirster",
+    "name": "Bloodthirster",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 310,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 18,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "axe-of-khorne-strike",
+        "name": "Axe of Khorne - Strike",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D3+1",
+        "abilities": [],
+        "profileGroup": "Axe of Khorne",
+        "weaponSkill": 2
+      },
+      {
+        "id": "axe-of-khorne-sweep",
+        "name": "Axe of Khorne - Sweep",
+        "range": "Melee",
+        "attacks": 16,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Axe of Khorne",
+        "weaponSkill": 2
+      },
+      {
+        "id": "great-axe-of-khorne-strike",
+        "name": "Great axe of Khorne - Strike",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+2",
+        "abilities": [],
+        "profileGroup": "Great axe of Khorne",
+        "weaponSkill": 2
+      },
+      {
+        "id": "great-axe-of-khorne-sweep",
+        "name": "Great axe of Khorne - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Great axe of Khorne",
+        "weaponSkill": 2
+      },
+      {
+        "id": "bloodflail",
+        "name": "Bloodflail",
+        "range": 12,
+        "attacks": 1,
+        "strength": 16,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "hellfire-breath",
+        "name": "Hellfire breath",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "lash-of-khorne",
+        "name": "Lash of Khorne",
+        "range": 12,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Khorne (Aura)",
+      "Daemon Lord of Khorne (Aura)",
+      {
+        "name": "Relentless Carnage",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Damaged: 1-6 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "bloodthirster": {
+        "id": "bloodthirster",
+        "name": "Bloodthirster",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 18,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-bloodthirster-wgo-mfm-1-default-great-axe-of-khorne",
+            "name": "Great axe of Khorne",
+            "description": "Replace Great axe of Khorne: Great axe of Khorne",
+            "groupId": "group-1-bloodthirster-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-bloodthirster-wgo-mfm-1-axe-of-khorne-lash-of-khorne",
+              "group-1-bloodthirster-wgo-mfm-1-axe-of-khorne-bloodflail"
+            ]
+          },
+          {
+            "id": "group-1-bloodthirster-wgo-mfm-1-axe-of-khorne-lash-of-khorne",
+            "name": "Lash of Khorne and Axe of Khorne",
+            "description": "Replace Great axe of Khorne: Lash of Khorne and Axe of Khorne",
+            "groupId": "group-1-bloodthirster-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-bloodthirster-wgo-mfm-1-default-great-axe-of-khorne",
+              "group-1-bloodthirster-wgo-mfm-1-axe-of-khorne-bloodflail"
+            ]
+          },
+          {
+            "id": "group-1-bloodthirster-wgo-mfm-1-axe-of-khorne-bloodflail",
+            "name": "Bloodflail and Axe of Khorne",
+            "description": "Replace Great axe of Khorne: Bloodflail and Axe of Khorne",
+            "groupId": "group-1-bloodthirster-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-bloodthirster-wgo-mfm-1-default-great-axe-of-khorne",
+              "group-1-bloodthirster-wgo-mfm-1-axe-of-khorne-lash-of-khorne"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "hellfire-breath",
+          "great-axe-of-khorne"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-bloodthirster-wgo-mfm-1",
+            "name": "Replace Great axe of Khorne",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-bloodthirster-wgo-mfm-1-default-great-axe-of-khorne"
+            ],
+            "replaces": [
+              "great-axe-of-khorne"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "hellfire-breath": "Hellfire breath",
+          "great-axe-of-khorne": "Great axe of Khorne"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "bloodthirster": 1
+        },
+        "points": 310
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "bloodthirster": 1
+            },
+            "points": 310
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "bloodthirster": 1
+            },
+            "points": 325
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Bloodthirster",
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Fly",
+      "Khorne",
+      "Monster"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "blue-horrors",
+    "name": "Blue Horrors",
+    "faction": "Chaos Daemons",
+    "role": "TROOPS",
+    "basePoints": 115,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 8,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blue-claws",
+        "name": "Blue claws",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 5
+      },
+      {
+        "id": "coruscating-blue-flames",
+        "name": "Coruscating blue flames",
+        "range": 18,
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Psychic"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Infiltrators",
+      "The Shadow of Chaos",
+      "Split",
+      "Sullen Malevolence (Aura)",
+      "Exploding Horrors"
+    ],
+    "modelGroups": {
+      "blue-horrors": {
+        "id": "blue-horrors",
+        "name": "Blue Horrors",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 8,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 10,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "blue-claws",
+          "coruscating-blue-flames"
+        ],
+        "wargearNames": {
+          "blue-claws": "Blue claws",
+          "coruscating-blue-flames": "Coruscating blue flames"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blue-horrors": 10
+        },
+        "points": 115
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Daemon",
+      "Horrors",
+      "Infantry",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "burning-chariot",
+    "name": "Burning Chariot",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 105,
+    "stats": {
+      "movement": 12,
+      "toughness": 8,
+      "save": 7,
+      "wounds": 9,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "flamer-mouths",
+        "name": "Flamer mouths",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "screamer-bites",
+        "name": "Screamer bites",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Monster 4+",
+          "Anti-Vehicle 4+",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "fire-of-tzeentch-blue-fire",
+        "name": "Fire of Tzeentch - Blue fire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Ignores Cover",
+          "Psychic"
+        ],
+        "profileGroup": "Fire of Tzeentch",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "fire-of-tzeentch-pink-fire",
+        "name": "Fire of Tzeentch - Pink fire",
+        "range": 12,
+        "attacks": "2D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Psychic",
+          "Torrent"
+        ],
+        "profileGroup": "Fire of Tzeentch"
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      {
+        "name": "Eldritch Flames (Psychic)",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "burning-chariot": {
+        "id": "burning-chariot",
+        "name": "Burning Chariot",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 8,
+          "save": 7,
+          "wounds": 9,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "fire-of-tzeentch",
+          "screamer-bites",
+          "flamer-mouths"
+        ],
+        "wargearNames": {
+          "fire-of-tzeentch": "Fire of Tzeentch",
+          "screamer-bites": "Screamer bites",
+          "flamer-mouths": "Flamer mouths"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "burning-chariot": 1
+        },
+        "points": 105
+      }
+    ],
+    "keywords": [
+      "Burning Chariot",
+      "Chaos",
+      "Daemon",
+      "Fly",
+      "Mounted",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "changecaster",
+    "name": "Changecaster",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 6,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "herald-combat-weapon",
+        "name": "Herald combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arcane-fireball-focused-witchfire",
+        "name": "Arcane Fireball - Focused witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Arcane Fireball",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "arcane-fireball-witchfire",
+        "name": "Arcane Fireball - Witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "profileGroup": "Arcane Fireball",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Changecaster",
+      {
+        "name": "Storm of Mutating Sorcery (Psychic)",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "changecaster": {
+        "id": "changecaster",
+        "name": "Changecaster",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 6,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "herald-combat-weapon",
+          "arcane-fireball"
+        ],
+        "wargearNames": {
+          "herald-combat-weapon": "Herald combat weapon",
+          "arcane-fireball": "Arcane Fireball"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "changecaster": 1
+        },
+        "points": 60
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BLUE HORRORS",
+        "targetId": "blue-horrors",
+        "targetFaction": "chaos-daemons"
+      },
+      {
+        "name": "PINK HORRORS",
+        "targetId": "pink-horrors",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Changecaster",
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Infantry",
+      "Psyker",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "contorted-epitome",
+    "name": "Contorted Epitome",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 9,
+      "toughness": 6,
+      "save": 5,
+      "wounds": 8,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "coiled-tentacles",
+        "name": "Coiled tentacles",
+        "range": "Melee",
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "ravaging-claws",
+        "name": "Ravaging claws",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Fights First",
+      "Leader",
+      "The Shadow of Chaos",
+      "Swallow Energy (Psychic)",
+      {
+        "name": "Horrible Fascination(Psychic)",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "contorted-epitome": {
+        "id": "contorted-epitome",
+        "name": "Contorted Epitome",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 8,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "ravaging-claws-contorted-epitome",
+          "coiled-tentacles"
+        ],
+        "wargearNames": {
+          "ravaging-claws-contorted-epitome": "Ravaging claws",
+          "coiled-tentacles": "Coiled tentacles"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "contorted-epitome": 1
+        },
+        "points": 100
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "contorted-epitome": 1
+            },
+            "points": 100
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "contorted-epitome": 1
+            },
+            "points": 110
+          }
+        ]
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DAEMONETTES",
+        "targetId": "daemonettes",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Contorted Epitome",
+      "Infantry",
+      "Psyker",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "daemon-prince-of-chaos",
+    "name": "Daemon Prince of Chaos",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 190,
+    "stats": {
+      "movement": 8,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellforged-weapons-strike",
+        "name": "Hellforged weapons - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "hellforged-weapons-sweep",
+        "name": "Hellforged weapons - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "infernal-cannon",
+        "name": "Infernal cannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Daemonic Lord",
+      "Prince of Darkness (Aura)",
+      "Unholy Vigour",
+      "Daemonic Allegiance",
+      "Daemon Prince of Khorne",
+      "Daemon Prince of Tzeentch",
+      "Daemon Prince of Nurgle",
+      "Daemon Prince of Slaanesh"
+    ],
+    "modelGroups": {
+      "daemon-prince-of-chaos": {
+        "id": "daemon-prince-of-chaos",
+        "name": "Daemon Prince of Chaos",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "infernal-cannon",
+          "hellforged-weapons"
+        ],
+        "wargearNames": {
+          "infernal-cannon": "Infernal cannon",
+          "hellforged-weapons": "Hellforged weapons"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "daemon-prince-of-chaos": 1
+        },
+        "points": 190
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Daemon Prince of Chaos",
+      "Monster"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "daemon-prince-of-chaos-with-wings",
+    "name": "Daemon Prince of Chaos with Wings",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 175,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellforged-weapons-strike",
+        "name": "Hellforged weapons - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "hellforged-weapons-sweep",
+        "name": "Hellforged weapons - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "infernal-cannon",
+        "name": "Infernal cannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      {
+        "name": "Malefic Destruction",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Harbinger of Death",
+      "Daemonic Allegiance",
+      "Daemon Prince of Khorne",
+      "Daemon Prince of Tzeentch",
+      "Daemon Prince of Nurgle",
+      "Daemon Prince of Slaanesh"
+    ],
+    "modelGroups": {
+      "daemon-prince-of-chaos-with-wings": {
+        "id": "daemon-prince-of-chaos-with-wings",
+        "name": "Daemon Prince of Chaos with Wings",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hellforged-weapons",
+          "infernal-cannon"
+        ],
+        "wargearNames": {
+          "hellforged-weapons": "Hellforged weapons",
+          "infernal-cannon": "Infernal cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "daemon-prince-of-chaos-with-wings": 1
+        },
+        "points": 175
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Daemon Prince of Chaos with Wings",
+      "Fly",
+      "Monster"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "daemonettes",
+    "name": "Daemonettes",
+    "faction": "Chaos Daemons",
+    "role": "TROOPS",
+    "basePoints": 90,
+    "stats": {
+      "movement": 9,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "slashing-claws",
+        "name": "Slashing claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Fights First",
+      "The Shadow of Chaos",
+      {
+        "name": "Horrifying Beauty",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "alluress": {
+        "id": "alluress",
+        "name": "Alluress",
+        "category": "leader",
+        "stats": {
+          "movement": 9,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "slashing-claws"
+        ],
+        "wargearNames": {
+          "slashing-claws": "Slashing claws"
+        }
+      },
+      "daemonettes": {
+        "id": "daemonettes",
+        "name": "Daemonettes",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-daemonettes-wgo-mfm-1-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-1-daemonettes-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-daemonettes-wgo-mfm-2-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-2-daemonettes-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "slashing-claws"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-daemonettes-wgo-mfm-1",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-daemonettes-wgo-mfm-2",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "slashing-claws": "Slashing claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "alluress": 1,
+          "daemonettes": 9
+        },
+        "points": 90
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Daemon",
+      "Daemonettes",
+      "Infantry",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "epidemius",
+    "name": "Epidemius",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 6,
+      "wounds": 8,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "balesword-and-nurgling-attendants",
+        "name": "Balesword and Nurgling attendants",
+        "range": "Melee",
+        "attacks": "D6+3",
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Blessed by the Plague God",
+      "Tally of Pestilence"
+    ],
+    "modelGroups": {
+      "epidemius": {
+        "id": "epidemius",
+        "name": "Epidemius",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 6,
+          "wounds": 8,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "balesword-and-nurgling-attendants"
+        ],
+        "wargearNames": {
+          "balesword-and-nurgling-attendants": "Balesword and Nurgling attendants"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "epidemius": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "PLAGUEBEARERS",
+        "targetId": "plaguebearers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Epidemius",
+      "Infantry",
+      "Nurgle"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "exalted-flamer",
+    "name": "Exalted Flamer",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 9,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 6,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "flamer-mouths",
+        "name": "Flamer mouths",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "fire-of-tzeentch-blue-fire",
+        "name": "Fire of Tzeentch - Blue fire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Ignores Cover",
+          "Psychic"
+        ],
+        "profileGroup": "Fire of Tzeentch",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "fire-of-tzeentch-pink-fire",
+        "name": "Fire of Tzeentch - Pink fire",
+        "range": 12,
+        "attacks": "2D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Psychic",
+          "Torrent"
+        ],
+        "profileGroup": "Fire of Tzeentch"
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Blazing Warpfire (Psychic)",
+      "Flames of Change (Psychic)",
+      "Manifestation of Destruction"
+    ],
+    "modelGroups": {
+      "exalted-flamer": {
+        "id": "exalted-flamer",
+        "name": "Exalted Flamer",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 6,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "fire-of-tzeentch",
+          "flamer-mouths-exalted-flamer"
+        ],
+        "wargearNames": {
+          "fire-of-tzeentch": "Fire of Tzeentch",
+          "flamer-mouths-exalted-flamer": "Flamer mouths"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "exalted-flamer": 1
+        },
+        "points": 65
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "FLAMERS",
+        "targetId": "flamers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Exalted Flamer",
+      "Fly",
+      "Infantry",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "fateskimmer",
+    "name": "Fateskimmer",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": 6,
+      "wounds": 9,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "herald-combat-weapon",
+        "name": "Herald combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "screamer-bites",
+        "name": "Screamer bites",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Monster 4+",
+          "Anti-Vehicle 4+",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "arcane-fireball-focused-witchfire",
+        "name": "Arcane Fireball - Focused witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Arcane Fireball",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "arcane-fireball-witchfire",
+        "name": "Arcane Fireball - Witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "profileGroup": "Arcane Fireball",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Fateskimmer",
+      "Rider of the Immaterial Winds"
+    ],
+    "modelGroups": {
+      "fateskimmer": {
+        "id": "fateskimmer",
+        "name": "Fateskimmer",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": 6,
+          "wounds": 9,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "arcane-fireball",
+          "herald-combat-weapon",
+          "screamer-bites"
+        ],
+        "wargearNames": {
+          "arcane-fireball": "Arcane Fireball",
+          "herald-combat-weapon": "Herald combat weapon",
+          "screamer-bites": "Screamer bites"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "fateskimmer": 1
+        },
+        "points": 95
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "SCREAMERS",
+        "targetId": "screamers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Fateskimmer",
+      "Fly",
+      "Mounted",
+      "Psyker",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "feculent-gnarlmaw",
+    "name": "Feculent Gnarlmaw",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 100,
+    "stats": {
+      "movement": "-",
+      "toughness": 9,
+      "save": 4,
+      "wounds": 9,
+      "leadership": 7,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [],
+    "abilities": [
+      "The Shadow of Chaos",
+      "Infiltrators",
+      "Shroud of Flies",
+      "Diseased Cover",
+      "Fortification"
+    ],
+    "modelGroups": {
+      "feculent-gnarlmaw": {
+        "id": "feculent-gnarlmaw",
+        "name": "Feculent Gnarlmaw",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 9,
+          "save": 4,
+          "wounds": 9,
+          "leadership": 7,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "feculent-gnarlmaw": 1
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Feculent Gnarlmaw",
+      "Fortification",
+      "Frame",
+      "Nurgle"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "fiends",
+    "name": "Fiends",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 7,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "barbed-tail-and-dissecting-claws",
+        "name": "Barbed tail and dissecting claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Soporific Musk"
+    ],
+    "modelGroups": {
+      "blissbringer": {
+        "id": "blissbringer",
+        "name": "Blissbringer",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "barbed-tail-and-dissecting-claws"
+        ],
+        "wargearNames": {
+          "barbed-tail-and-dissecting-claws": "Barbed tail and dissecting claws"
+        }
+      },
+      "fiends": {
+        "id": "fiends",
+        "name": "Fiends",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "barbed-tail-and-dissecting-claws"
+        ],
+        "wargearNames": {
+          "barbed-tail-and-dissecting-claws": "Barbed tail and dissecting claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blissbringer": 1,
+          "fiends": 2
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "blissbringer": 1,
+          "fiends": 5
+        },
+        "points": 180
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "blissbringer": 1,
+              "fiends": 2
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "blissbringer": 1,
+              "fiends": 5
+            },
+            "points": 180
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "blissbringer": 1,
+              "fiends": 2
+            },
+            "points": 115
+          },
+          {
+            "composition": {
+              "blissbringer": 1,
+              "fiends": 5
+            },
+            "points": 205
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Beast",
+      "Chaos",
+      "Daemon",
+      "Fiends",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "flamers",
+    "name": "Flamers",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 65,
+    "stats": {
+      "movement": 9,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "flamer-mouths",
+        "name": "Flamer mouths",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "flickering-flames",
+        "name": "Flickering flames",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Psychic",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Bounding Leaps"
+    ],
+    "modelGroups": {
+      "pyrocaster": {
+        "id": "pyrocaster",
+        "name": "Pyrocaster",
+        "category": "leader",
+        "stats": {
+          "movement": 9,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "flickering-flames",
+          "flamer-mouths-flamers"
+        ],
+        "wargearNames": {
+          "flickering-flames": "Flickering flames",
+          "flamer-mouths-flamers": "Flamer mouths"
+        }
+      },
+      "flamers": {
+        "id": "flamers",
+        "name": "Flamers",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "flickering-flames",
+          "flamer-mouths-flamers"
+        ],
+        "wargearNames": {
+          "flickering-flames": "Flickering flames",
+          "flamer-mouths-flamers": "Flamer mouths"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pyrocaster": 1,
+          "flamers": 2
+        },
+        "points": 65
+      },
+      {
+        "composition": {
+          "pyrocaster": 1,
+          "flamers": 5
+        },
+        "points": 130
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Flamers",
+      "Fly",
+      "Infantry",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "flesh-hounds",
+    "name": "Flesh Hounds",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gore-drenched-fangs",
+        "name": "Gore-drenched fangs",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "burning-roar",
+        "name": "Burning roar",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Hunters from the Warp",
+      "Collar of Khorne"
+    ],
+    "modelGroups": {
+      "gore-hound": {
+        "id": "gore-hound",
+        "name": "Gore Hound",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "burning-roar",
+          "gore-drenched-fangs",
+          "collar-of-khorne"
+        ],
+        "wargearNames": {
+          "burning-roar": "Burning roar",
+          "gore-drenched-fangs": "Gore-drenched fangs",
+          "collar-of-khorne": "Collar of Khorne"
+        }
+      },
+      "flesh-hounds": {
+        "id": "flesh-hounds",
+        "name": "Flesh Hounds",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "gore-drenched-fangs",
+          "collar-of-khorne"
+        ],
+        "wargearNames": {
+          "gore-drenched-fangs": "Gore-drenched fangs",
+          "collar-of-khorne": "Collar of Khorne"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "gore-hound": 1,
+          "flesh-hounds": 4
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "gore-hound": 1,
+          "flesh-hounds": 9
+        },
+        "points": 150
+      }
+    ],
+    "keywords": [
+      "Beast",
+      "Chaos",
+      "Daemon",
+      "Flesh Hounds",
+      "Khorne"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "fluxmaster",
+    "name": "Fluxmaster",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 6,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "herald-combat-weapon",
+        "name": "Herald combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arcane-fireball-focused-witchfire",
+        "name": "Arcane Fireball - Focused witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Arcane Fireball",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "arcane-fireball-witchfire",
+        "name": "Arcane Fireball - Witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "profileGroup": "Arcane Fireball",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Fluxmaster",
+      "Altered Reality (Psychic)"
+    ],
+    "modelGroups": {
+      "fluxmaster": {
+        "id": "fluxmaster",
+        "name": "Fluxmaster",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "herald-combat-weapon",
+          "arcane-fireball"
+        ],
+        "wargearNames": {
+          "herald-combat-weapon": "Herald combat weapon",
+          "arcane-fireball": "Arcane Fireball"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "fluxmaster": 1
+        },
+        "points": 70
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BLUE HORRORS",
+        "targetId": "blue-horrors",
+        "targetFaction": "chaos-daemons"
+      },
+      {
+        "name": "PINK HORRORS",
+        "targetId": "pink-horrors",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Fluxmaster",
+      "Fly",
+      "Mounted",
+      "Psyker",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "furies",
+    "name": "Furies",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 40,
+    "stats": {
+      "movement": 12,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 8,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "daemonic-claws",
+        "name": "Daemonic claws",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Prey on the Weak",
+      "DAEMONIC ALLEGIANCE"
+    ],
+    "modelGroups": {
+      "furies": {
+        "id": "furies",
+        "name": "Furies",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 8,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "furies": 5
+        },
+        "points": 40
+      },
+      {
+        "composition": {
+          "furies": 10
+        },
+        "points": 80
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Fly",
+      "Furies",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "giant-chaos-spawn",
+    "name": "Giant Chaos Spawn",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 130,
+    "stats": {
+      "movement": 10,
+      "toughness": 8,
+      "save": 4,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "churning-fangs-and-claws",
+        "name": "Churning fangs and claws",
+        "range": "Melee",
+        "attacks": "D6+6",
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Feel No Pain",
+      "The Shadow of Chaos",
+      {
+        "name": "Regenerating Monstrosity",
+        "phase": [
+          "Command"
+        ]
+      },
+      "DAEMONIC ALLEGIANCE",
+      "Creature of Khorne",
+      "Creature of Tzeentch",
+      "Creature of Nurgle",
+      "Creature of Slaanesh"
+    ],
+    "modelGroups": {
+      "giant-chaos-spawn": {
+        "id": "giant-chaos-spawn",
+        "name": "Giant Chaos Spawn",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 8,
+          "save": 4,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "giant-chaos-spawn": 1
+        },
+        "points": 130
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Chaos",
+      "Giant Chaos Spawn",
+      "Monster"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "great-unclean-one",
+    "name": "Great Unclean One",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 255,
+    "stats": {
+      "movement": 7,
+      "toughness": 12,
+      "save": 5,
+      "wounds": 20,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bileblade",
+        "name": "Bileblade",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bilesword-strike",
+        "name": "Bilesword - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D6+1",
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Bilesword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "bilesword-sweep",
+        "name": "Bilesword - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Bilesword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "doomsday-bell",
+        "name": "Doomsday bell",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits",
+          "Reverberating Summons"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "plague-flail",
+        "name": "Plague flail",
+        "range": 6,
+        "attacks": "D6+1",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "putrid-vomit",
+        "name": "Putrid vomit",
+        "range": 12,
+        "attacks": "D6+3",
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Feel No Pain",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Nurgle (Aura)",
+      "Daemon Lord of Nurgle (Aura)",
+      "Nurgle’s Rot (Psychic)",
+      "Damaged: 1-7 WOUNDS REMAINING",
+      "Reverberating Summons"
+    ],
+    "modelGroups": {
+      "great-unclean-one": {
+        "id": "great-unclean-one",
+        "name": "Great Unclean One",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 12,
+          "save": 5,
+          "wounds": 20,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-great-unclean-one-wgo-mfm-1-default-bilesword",
+            "name": "Bilesword",
+            "description": "Replace Bilesword: Bilesword",
+            "groupId": "group-1-great-unclean-one-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-great-unclean-one-wgo-mfm-1-doomsday-bell"
+            ]
+          },
+          {
+            "id": "group-1-great-unclean-one-wgo-mfm-1-doomsday-bell",
+            "name": "Doomsday bell",
+            "description": "Replace Bilesword: Doomsday bell",
+            "groupId": "group-1-great-unclean-one-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-great-unclean-one-wgo-mfm-1-default-bilesword"
+            ]
+          },
+          {
+            "id": "group-2-great-unclean-one-wgo-mfm-2-default-plague-flail",
+            "name": "Plague flail",
+            "description": "Replace Plague flail: Plague flail",
+            "groupId": "group-2-great-unclean-one-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-great-unclean-one-wgo-mfm-2-bileblade"
+            ]
+          },
+          {
+            "id": "group-2-great-unclean-one-wgo-mfm-2-bileblade",
+            "name": "Bileblade",
+            "description": "Replace Plague flail: Bileblade",
+            "groupId": "group-2-great-unclean-one-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-great-unclean-one-wgo-mfm-2-default-plague-flail"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "plague-flail",
+          "bilesword",
+          "putrid-vomit"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-great-unclean-one-wgo-mfm-1",
+            "name": "Replace Bilesword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-great-unclean-one-wgo-mfm-1-default-bilesword"
+            ],
+            "replaces": [
+              "bilesword"
+            ]
+          },
+          {
+            "id": "group-2-great-unclean-one-wgo-mfm-2",
+            "name": "Replace Plague flail",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-great-unclean-one-wgo-mfm-2-default-plague-flail"
+            ],
+            "replaces": [
+              "plague-flail"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "plague-flail": "Plague flail",
+          "bilesword": "Bilesword",
+          "putrid-vomit": "Putrid vomit"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "great-unclean-one": 1
+        },
+        "points": 255
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "great-unclean-one": 1
+            },
+            "points": 255
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "great-unclean-one": 1
+            },
+            "points": 270
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Great Unclean One",
+      "Monster",
+      "Nurgle",
+      "Psyker"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "hellflayers",
+    "name": "Hellflayers",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 14,
+      "toughness": 6,
+      "save": 5,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lashes-of-torment-melee",
+        "name": "Lashes of torment",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "seeker-tongues",
+        "name": "Seeker tongues",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "slashing-claws",
+        "name": "Slashing claws",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "lashes-of-torment-ranged",
+        "name": "Lashes of torment",
+        "range": 12,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Cutting Down the Foe"
+    ],
+    "modelGroups": {
+      "hellflayers": {
+        "id": "hellflayers",
+        "name": "Hellflayers",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lashes-of-torment",
+          "seeker-tongues",
+          "slashing-claws-hellflayers"
+        ],
+        "wargearNames": {
+          "lashes-of-torment": "Lashes of torment",
+          "seeker-tongues": "Seeker tongues",
+          "slashing-claws-hellflayers": "Slashing claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hellflayers": 1
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "hellflayers": 2
+        },
+        "points": 160
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Hellflayers",
+      "Mounted",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "herald-of-slaanesh-on-steed-of-slaanesh",
+    "name": "Herald Of Slaanesh On Steed Of Slaanesh",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 14,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lashing-tongue",
+        "name": "Lashing tongue",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "ravaging-claws",
+        "name": "Ravaging claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "Scouts",
+      "The Shadow of Chaos",
+      "Lethal Caress",
+      "Symphony of Pain (Psychic)"
+    ],
+    "modelGroups": {
+      "herald-of-slaanesh-on-steed-of-slaanesh": {
+        "id": "herald-of-slaanesh-on-steed-of-slaanesh",
+        "name": "Herald of Slaanesh on Steed of Slaanesh",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "herald-of-slaanesh-on-steed-of-slaanesh": 1
+        },
+        "points": 70
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "SEEKERS",
+        "targetId": "seekers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Herald of Slaanesh",
+      "Mounted",
+      "Psyker",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "horticulous-slimux",
+    "name": "Horticulous Slimux",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 120,
+    "stats": {
+      "movement": 6,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "acidic-maw",
+        "name": "Acidic maw",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -4,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "lopping-shears",
+        "name": "Lopping shears",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Beast Handler",
+      "Seed the Garden of Nurgle"
+    ],
+    "modelGroups": {
+      "horticulous-slimux": {
+        "id": "horticulous-slimux",
+        "name": "Horticulous Slimux",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "acidic-maw",
+          "lopping-shears"
+        ],
+        "wargearNames": {
+          "acidic-maw": "Acidic maw",
+          "lopping-shears": "Lopping shears"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "horticulous-slimux": 1
+        },
+        "points": 120
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BEASTS OF NURGLE",
+        "targetId": "beasts-of-nurgle",
+        "targetFaction": "chaos-daemons"
+      },
+      {
+        "name": "PLAGUE TOADS",
+        "targetId": "plague-toads",
+        "targetFaction": "chaos-daemons"
+      },
+      {
+        "name": "POX RIDERS",
+        "targetId": "pox-riders",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Horticulous Slimux",
+      "Mounted",
+      "Nurgle"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "infernal-enrapturess",
+    "name": "Infernal Enrapturess",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 9,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ravaging-claws",
+        "name": "Ravaging claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "heartstring-lyre-cacophonous-melody",
+        "name": "Heartstring lyre - Cacophonous melody",
+        "range": 18,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault"
+        ],
+        "profileGroup": "Heartstring lyre",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heartstring-lyre-euphonic-blast",
+        "name": "Heartstring lyre - Euphonic blast",
+        "range": 24,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Assault"
+        ],
+        "profileGroup": "Heartstring lyre",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Fights First",
+      "Leader",
+      "The Shadow of Chaos",
+      {
+        "name": "Harmonic Alignment",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Discordant Disruption (Aura)"
+    ],
+    "modelGroups": {
+      "infernal-enrapturess": {
+        "id": "infernal-enrapturess",
+        "name": "Infernal Enrapturess",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heartstring-lyre",
+          "ravaging-claws-infernal-enrapturess"
+        ],
+        "wargearNames": {
+          "heartstring-lyre": "Heartstring lyre",
+          "ravaging-claws-infernal-enrapturess": "Ravaging claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "infernal-enrapturess": 1
+        },
+        "points": 60
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DAEMONETTES",
+        "targetId": "daemonettes",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Infantry",
+      "Infernal Enrapturess",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "kairos-fateweaver",
+    "name": "Kairos Fateweaver",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 285,
+    "stats": {
+      "movement": 12,
+      "toughness": 10,
+      "save": 6,
+      "wounds": 20,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "staff-of-tomorrow",
+        "name": "Staff of Tomorrow",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "2D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "infernal-gateway-focused-witchfire",
+        "name": "Infernal Gateway - Focused witchfire",
+        "range": 24,
+        "attacks": "D3+6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Hazardous",
+          "Indirect Fire",
+          "Psychic"
+        ],
+        "profileGroup": "Infernal Gateway",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "infernal-gateway-witchfire",
+        "name": "Infernal Gateway - Witchfire",
+        "range": 24,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Blast",
+          "Indirect Fire",
+          "Psychic"
+        ],
+        "profileGroup": "Infernal Gateway",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Tzeentch (Aura)",
+      "Tactical Leader (Once per battle round, per army)",
+      "One Head Looks Back",
+      "Damaged: 1-7 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "kairos-fateweaver": {
+        "id": "kairos-fateweaver",
+        "name": "Kairos Fateweaver",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 10,
+          "save": 6,
+          "wounds": 20,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "staff-of-tomorrow",
+          "infernal-gateway"
+        ],
+        "wargearNames": {
+          "staff-of-tomorrow": "Staff of Tomorrow",
+          "infernal-gateway": "Infernal Gateway"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kairos-fateweaver": 1
+        },
+        "points": 285
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Fly",
+      "Kairos Fateweaver",
+      "Monster",
+      "Psyker",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "karanak",
+    "name": "Karanak",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "soul-rending-fangs",
+        "name": "Soul-rending fangs",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Character 3+",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "scalding-roar",
+        "name": "Scalding roar",
+        "range": 12,
+        "attacks": "D6+3",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Pack Leader",
+      "Prey of the Blood God",
+      "Brass Collar of Bloody Vengeance"
+    ],
+    "modelGroups": {
+      "karanak": {
+        "id": "karanak",
+        "name": "Karanak",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "scalding-roar",
+          "soul-rending-fangs",
+          "brass-collar-of-bloody-vengeance"
+        ],
+        "wargearNames": {
+          "scalding-roar": "Scalding roar",
+          "soul-rending-fangs": "Soul-rending fangs",
+          "brass-collar-of-bloody-vengeance": "Brass Collar of Bloody Vengeance"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "karanak": 1
+        },
+        "points": 70
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "FLESH HOUNDS",
+        "targetId": "flesh-hounds",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Beast",
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Karanak",
+      "Khorne"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "keeper-of-secrets",
+    "name": "Keeper of Secrets",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 265,
+    "stats": {
+      "movement": 14,
+      "toughness": 10,
+      "save": 5,
+      "wounds": 18,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ritual-knife",
+        "name": "Ritual knife",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "snapping-claws",
+        "name": "Snapping claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "witstealer-sword",
+        "name": "Witstealer sword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "living-whip",
+        "name": "Living whip",
+        "range": 12,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "phantasmagoria-focused-witchfire",
+        "name": "Phantasmagoria - Focused witchfire",
+        "range": 18,
+        "attacks": 9,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Phantasmagoria",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "phantasmagoria-witchfire",
+        "name": "Phantasmagoria - Witchfire",
+        "range": 18,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Psychic"
+        ],
+        "profileGroup": "Phantasmagoria",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Slaanesh (Aura)",
+      "Daemon Lord of Slaanesh (Aura)",
+      "Mesmerising Form",
+      "Shining Aegis",
+      "Damaged: 1-6 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "keeper-of-secrets": {
+        "id": "keeper-of-secrets",
+        "name": "Keeper of Secrets",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 10,
+          "save": 5,
+          "wounds": 18,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1-ritual-knife",
+            "name": "Ritual knife",
+            "description": "Wargear Option: Ritual knife",
+            "groupId": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-keeper-of-secrets-wgo-mfm-1-living-whip",
+              "group-1-keeper-of-secrets-wgo-mfm-1-shining-aegis"
+            ]
+          },
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1-living-whip",
+            "name": "Living whip",
+            "description": "Wargear Option: Living whip",
+            "groupId": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-keeper-of-secrets-wgo-mfm-1-ritual-knife",
+              "group-1-keeper-of-secrets-wgo-mfm-1-shining-aegis"
+            ]
+          },
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1-shining-aegis",
+            "name": "Shining aegis",
+            "description": "Wargear Option: Shining aegis",
+            "groupId": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-keeper-of-secrets-wgo-mfm-1-ritual-knife",
+              "group-1-keeper-of-secrets-wgo-mfm-1-living-whip"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "snapping-claws",
+          "witstealer-sword",
+          "phantasmagoria"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "snapping-claws": "Snapping claws",
+          "witstealer-sword": "Witstealer sword",
+          "phantasmagoria": "Phantasmagoria"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "keeper-of-secrets": 1
+        },
+        "points": 265
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "keeper-of-secrets": 1
+            },
+            "points": 265
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "keeper-of-secrets": 1
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Keeper of Secrets",
+      "Monster",
+      "Psyker",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "lord-of-change",
+    "name": "Lord of Change",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 310,
+    "stats": {
+      "movement": 12,
+      "toughness": 10,
+      "save": 6,
+      "wounds": 18,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "baleful-sword",
+        "name": "Baleful sword",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "staff-of-tzeentch",
+        "name": "Staff of Tzeentch",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-of-change-focused-witchfire",
+        "name": "Bolt of Change - Focused witchfire",
+        "range": 18,
+        "attacks": 9,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Bolt of Change",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "bolt-of-change-witchfire",
+        "name": "Bolt of Change - Witchfire",
+        "range": 18,
+        "attacks": 9,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Psychic"
+        ],
+        "profileGroup": "Bolt of Change",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "rod-of-sorcery",
+        "name": "Rod of sorcery",
+        "range": 18,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Psychic"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Tzeentch (Aura)",
+      "Daemon Lord of Tzeentch (Aura)",
+      {
+        "name": "Master of Magicks (Psychic)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Damaged: 1-7 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "lord-of-change": {
+        "id": "lord-of-change",
+        "name": "Lord of Change",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 10,
+          "save": 6,
+          "wounds": 18,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-lord-of-change-wgo-mfm-1-baleful-sword",
+            "name": "Baleful sword",
+            "description": "Wargear Option: Baleful sword",
+            "groupId": "group-1-lord-of-change-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-lord-of-change-wgo-mfm-1-rod-of-sorcery"
+            ]
+          },
+          {
+            "id": "group-1-lord-of-change-wgo-mfm-1-rod-of-sorcery",
+            "name": "Rod of sorcery",
+            "description": "Wargear Option: Rod of sorcery",
+            "groupId": "group-1-lord-of-change-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-lord-of-change-wgo-mfm-1-baleful-sword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "staff-of-tzeentch",
+          "bolt-of-change"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-lord-of-change-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "staff-of-tzeentch": "Staff of Tzeentch",
+          "bolt-of-change": "Bolt of Change"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lord-of-change": 1
+        },
+        "points": 310
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "lord-of-change": 1
+            },
+            "points": 310
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "lord-of-change": 1
+            },
+            "points": 330
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Fly",
+      "Lord of Change",
+      "Monster",
+      "Psyker",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "nurglings",
+    "name": "Nurglings",
+    "faction": "Chaos Daemons",
+    "role": "TROOPS",
+    "basePoints": 40,
+    "stats": {
+      "movement": 5,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 4,
+      "leadership": 8,
+      "objectiveControl": 0,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "diseased-claws-and-teeth",
+        "name": "Diseased claws and teeth",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 5
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Infiltrators",
+      "The Shadow of Chaos",
+      "Mischief Makers"
+    ],
+    "modelGroups": {
+      "nurgling-swarms": {
+        "id": "nurgling-swarms",
+        "name": "Nurgling Swarms",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 4,
+          "leadership": 8,
+          "objectiveControl": 0,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "diseased-claws-and-teeth"
+        ],
+        "wargearNames": {
+          "diseased-claws-and-teeth": "Diseased claws and teeth"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "nurgling-swarms": 3
+        },
+        "points": 40
+      },
+      {
+        "composition": {
+          "nurgling-swarms": 6
+        },
+        "points": 90
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Daemon",
+      "Nurgle",
+      "Nurglings",
+      "Swarm"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "pink-horrors",
+    "name": "Pink Horrors",
+    "faction": "Chaos Daemons",
+    "role": "TROOPS",
+    "basePoints": 150,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "pink-claws",
+        "name": "Pink claws",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "coruscating-pink-flames",
+        "name": "Coruscating Pink Flames",
+        "range": 18,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Split",
+      "Daemonic Icon",
+      "Instrument of Chaos",
+      "HORRORS ARE PINK. HORRORS ARE BLUE. WHERE ONCE THERE WAS ONE, NOW THERE ARE TWO.",
+      "HORRORS ARE PINK. HORRORS ARE BLUE. WHEREONCE THERE WAS ONE, NOW THERE ARE TWO."
+    ],
+    "modelGroups": {
+      "pink-horrors": {
+        "id": "pink-horrors",
+        "name": "Pink Horrors",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 10,
+        "maxQuantity": 10,
+        "availableOptions": [
+          {
+            "id": "group-1-pink-horrors-wgo-mfm-1-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-1-pink-horrors-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-pink-horrors-wgo-mfm-2-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-2-pink-horrors-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "coruscating-pink-flames",
+          "pink-claws"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-pink-horrors-wgo-mfm-1",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-pink-horrors-wgo-mfm-2",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "coruscating-pink-flames": "Coruscating Pink Flames",
+          "pink-claws": "Pink claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pink-horrors": 10
+        },
+        "points": 150
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Daemon",
+      "Horrors",
+      "Infantry",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "plague-drones",
+    "name": "Plague Drones",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 100,
+    "stats": {
+      "movement": 10,
+      "toughness": 8,
+      "save": 6,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "foul-mouthparts",
+        "name": "Foul mouthparts",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plaguesword",
+        "name": "Plaguesword",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "deaths-heads",
+        "name": "Death’s heads",
+        "range": 12,
+        "attacks": "D3",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Death’s Heads",
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "plaguebringer": {
+        "id": "plaguebringer",
+        "name": "Plaguebringer",
+        "category": "leader",
+        "stats": {
+          "movement": 10,
+          "toughness": 8,
+          "save": 6,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "deaths-heads",
+          "foul-mouthparts",
+          "plaguesword"
+        ],
+        "wargearNames": {
+          "deaths-heads": "Death’s heads",
+          "foul-mouthparts": "Foul mouthparts",
+          "plaguesword": "Plaguesword"
+        }
+      },
+      "plague-drones": {
+        "id": "plague-drones",
+        "name": "Plague Drones",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 8,
+          "save": 6,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-plague-drones-wgo-mfm-1-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-1-plague-drones-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-plague-drones-wgo-mfm-2-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-2-plague-drones-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "deaths-heads",
+          "foul-mouthparts",
+          "plaguesword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-plague-drones-wgo-mfm-1",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-plague-drones-wgo-mfm-2",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "deaths-heads": "Death’s heads",
+          "foul-mouthparts": "Foul mouthparts",
+          "plaguesword": "Plaguesword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "plaguebringer": 1,
+          "plague-drones": 2
+        },
+        "points": 100
+      },
+      {
+        "composition": {
+          "plaguebringer": 1,
+          "plague-drones": 5
+        },
+        "points": 200
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Fly",
+      "Mounted",
+      "Nurgle",
+      "Plague Drones"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "plague-toads",
+    "name": "Plague Toads",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 120,
+    "stats": {
+      "movement": 7,
+      "toughness": 8,
+      "save": 6,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "yawning-maw",
+        "name": "Yawning maw",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "grasping-tongue",
+        "name": "Grasping tongue",
+        "range": 9,
+        "attacks": "D3",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Pouncing Leap",
+      "GRANDFATHER'S BLESSING"
+    ],
+    "modelGroups": {
+      "plague-toads": {
+        "id": "plague-toads",
+        "name": "Plague Toads",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 8,
+          "save": 6,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "plague-toads": 3
+        },
+        "points": 120
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Beast",
+      "Chaos",
+      "Daemon",
+      "Nurgle",
+      "Plague Toads"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "plaguebearers",
+    "name": "Plaguebearers",
+    "faction": "Chaos Daemons",
+    "role": "TROOPS",
+    "basePoints": 105,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 7,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "plaguesword",
+        "name": "Plaguesword",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Infected Outbreak",
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "plagueridden": {
+        "id": "plagueridden",
+        "name": "Plagueridden",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "plaguesword"
+        ],
+        "wargearNames": {
+          "plaguesword": "Plaguesword"
+        }
+      },
+      "plaguebearers": {
+        "id": "plaguebearers",
+        "name": "Plaguebearers",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-plaguebearers-wgo-mfm-1-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-1-plaguebearers-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-plaguebearers-wgo-mfm-2-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-2-plaguebearers-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "plaguesword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-plaguebearers-wgo-mfm-1",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-plaguebearers-wgo-mfm-2",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "plaguesword": "Plaguesword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "plagueridden": 1,
+          "plaguebearers": 9
+        },
+        "points": 105
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Daemon",
+      "Infantry",
+      "Nurgle",
+      "Plaguebearers"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "pox-riders",
+    "name": "Pox Riders",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 160,
+    "stats": {
+      "movement": 7,
+      "toughness": 8,
+      "save": 6,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "pox-rider-plaguesword",
+        "name": "Pox Rider plaguesword",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "yawning-maw",
+        "name": "Yawning maw",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "grasping-tongue",
+        "name": "Grasping tongue",
+        "range": 9,
+        "attacks": "D3",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Bounding Assault",
+      "Daemonic Icon",
+      "Instrument of Chaos",
+      "GRANDFATHER'S BLESSING"
+    ],
+    "modelGroups": {
+      "pox-riders": {
+        "id": "pox-riders",
+        "name": "Pox Riders",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 8,
+          "save": 6,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pox-riders": 3
+        },
+        "points": 160
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Mounted",
+      "Nurgle",
+      "Pox Riders"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "poxbringer",
+    "name": "Poxbringer",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 7,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "foul-balesword",
+        "name": "Foul balesword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Feel No Pain",
+      "Leader",
+      "The Shadow of Chaos",
+      "Poxbringer",
+      "Feculent Despair (Aura, Psychic)"
+    ],
+    "modelGroups": {
+      "poxbringer": {
+        "id": "poxbringer",
+        "name": "Poxbringer",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "foul-balesword"
+        ],
+        "wargearNames": {
+          "foul-balesword": "Foul balesword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "poxbringer": 1
+        },
+        "points": 60
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "poxbringer": 1
+            },
+            "points": 60
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "poxbringer": 1
+            },
+            "points": 70
+          }
+        ]
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "PLAGUEBEARERS",
+        "targetId": "plaguebearers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Infantry",
+      "Nurgle",
+      "Poxbringer",
+      "Psyker"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "rendmaster-on-blood-throne",
+    "name": "Rendmaster on Blood Throne",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 160,
+    "stats": {
+      "movement": 8,
+      "toughness": 9,
+      "save": 4,
+      "wounds": 9,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "attendants-hellblades",
+        "name": "Attendants’ hellblades",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blade-of-blood",
+        "name": "Blade of blood",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      {
+        "name": "Blood Throne",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Champion Slayer"
+    ],
+    "modelGroups": {
+      "rendmaster-on-blood-throne": {
+        "id": "rendmaster-on-blood-throne",
+        "name": "Rendmaster on Blood Throne",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 9,
+          "save": 4,
+          "wounds": 9,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "attendants-hellblades",
+          "blade-of-blood"
+        ],
+        "wargearNames": {
+          "attendants-hellblades": "Attendants’ hellblades",
+          "blade-of-blood": "Blade of blood"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "rendmaster-on-blood-throne": 1
+        },
+        "points": 160
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "rendmaster-on-blood-throne": 1
+            },
+            "points": 160
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "rendmaster-on-blood-throne": 1
+            },
+            "points": 180
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Khorne",
+      "Mounted",
+      "Rendmaster on Blood Throne"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "rotigus",
+    "name": "Rotigus",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 270,
+    "stats": {
+      "movement": 7,
+      "toughness": 12,
+      "save": 5,
+      "wounds": 22,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gnarlrod-strike",
+        "name": "Gnarlrod - Strike",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Lethal Hits",
+          "Psychic"
+        ],
+        "profileGroup": "Gnarlrod",
+        "weaponSkill": 2
+      },
+      {
+        "id": "gnarlrod-sweep",
+        "name": "Gnarlrod - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits",
+          "Psychic"
+        ],
+        "profileGroup": "Gnarlrod",
+        "weaponSkill": 2
+      },
+      {
+        "id": "streams-of-brackish-filth",
+        "name": "Streams of brackish filth",
+        "range": 12,
+        "attacks": "2D6",
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Feel No Pain",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Nurgle (Aura)",
+      {
+        "name": "Virulent Blessing (Psychic)",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Deluge of Nurgle (Aura)",
+      "Damaged: 1-7 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "rotigus": {
+        "id": "rotigus",
+        "name": "Rotigus",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 12,
+          "save": 5,
+          "wounds": 22,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "streams-of-brackish-filth",
+          "gnarlrod"
+        ],
+        "wargearNames": {
+          "streams-of-brackish-filth": "Streams of brackish filth",
+          "gnarlrod": "Gnarlrod"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "rotigus": 1
+        },
+        "points": 270
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Monster",
+      "Nurgle",
+      "Psyker",
+      "Rotigus"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "scabeiathrax-the-bloated",
+    "name": "Scabeiathrax The Bloated",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 275,
+    "stats": {
+      "movement": 7,
+      "toughness": 12,
+      "save": 5,
+      "wounds": 22,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blade-of-decay-strike",
+        "name": "Blade of decay - Strike",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Blade of decay",
+        "weaponSkill": 2
+      },
+      {
+        "id": "blade-of-decay-sweep",
+        "name": "Blade of decay - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Blade of decay",
+        "weaponSkill": 2
+      },
+      {
+        "id": "putrid-vomit",
+        "name": "Putrid vomit",
+        "range": 6,
+        "attacks": "D6+3",
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Feel No Pain",
+      "The Shadow of Chaos",
+      "Emissary of the Plague God (Aura)",
+      "Nurgle’s Rot (Psychic)",
+      "Damaged: 1-7 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "scabeiathrax-the-bloated": {
+        "id": "scabeiathrax-the-bloated",
+        "name": "Scabeiathrax the Bloated",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 12,
+          "save": 5,
+          "wounds": 22,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "scabeiathrax-the-bloated": 1
+        },
+        "points": 275
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Monster",
+      "Nurgle",
+      "Psyker",
+      "Scabeiathrax the Bloated"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "screamers",
+    "name": "Screamers",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 14,
+      "toughness": 4,
+      "save": 6,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lamprey-bite",
+        "name": "Lamprey bite",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Monster 4+",
+          "Anti-Vehicle 4+"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      {
+        "name": "Slashing Dive",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "screamers": {
+        "id": "screamers",
+        "name": "Screamers",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lamprey-bite"
+        ],
+        "wargearNames": {
+          "lamprey-bite": "Lamprey bite"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "screamers": 3
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "screamers": 6
+        },
+        "points": 160
+      }
+    ],
+    "keywords": [
+      "Beast",
+      "Chaos",
+      "Daemon",
+      "Fly",
+      "Screamers",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "seekers",
+    "name": "Seekers",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 14,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lashing-tongue",
+        "name": "Lashing tongue",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "slashing-claws",
+        "name": "Slashing claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Scouts",
+      "The Shadow of Chaos",
+      "Unholy Speed",
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "heartseeker": {
+        "id": "heartseeker",
+        "name": "Heartseeker",
+        "category": "leader",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lashing-tongue",
+          "slashing-claws"
+        ],
+        "wargearNames": {
+          "lashing-tongue": "Lashing tongue",
+          "slashing-claws": "Slashing claws"
+        }
+      },
+      "seekers": {
+        "id": "seekers",
+        "name": "Seekers",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-seekers-wgo-mfm-1-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-1-seekers-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-seekers-wgo-mfm-2-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-2-seekers-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "lashing-tongue",
+          "slashing-claws"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-seekers-wgo-mfm-1",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-seekers-wgo-mfm-2",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "lashing-tongue": "Lashing tongue",
+          "slashing-claws": "Slashing claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "heartseeker": 1,
+          "seekers": 4
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "heartseeker": 1,
+          "seekers": 9
+        },
+        "points": 155
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Mounted",
+      "Seekers",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "shalaxi-helbane",
+    "name": "Shalaxi Helbane",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 315,
+    "stats": {
+      "movement": 14,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 20,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "snapping-claws",
+        "name": "Snapping claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "soulpiercer",
+        "name": "Soulpiercer",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "lash-of-slaanesh",
+        "name": "Lash of Slaanesh",
+        "range": 12,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pavane-of-slaanesh-focused-witchfire",
+        "name": "Pavane of Slaanesh - Focused witchfire",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic",
+          "Sustained Hits 3"
+        ],
+        "profileGroup": "Pavane of Slaanesh",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pavane-of-slaanesh-witchfire",
+        "name": "Pavane of Slaanesh - Witchfire",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Psychic"
+        ],
+        "profileGroup": "Pavane of Slaanesh",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Slaanesh (Aura)",
+      "No Prey Can Evade",
+      "Monarch of the Hunt",
+      "Damaged: 1-7 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "shalaxi-helbane": {
+        "id": "shalaxi-helbane",
+        "name": "Shalaxi Helbane",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 20,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lash-of-slaanesh",
+          "pavane-of-slaanesh",
+          "snapping-claws",
+          "soulpiercer"
+        ],
+        "wargearNames": {
+          "lash-of-slaanesh": "Lash of Slaanesh",
+          "pavane-of-slaanesh": "Pavane of Slaanesh",
+          "snapping-claws": "Snapping claws",
+          "soulpiercer": "Soulpiercer"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shalaxi-helbane": 1
+        },
+        "points": 315
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Monster",
+      "Psyker",
+      "Shalaxi Helbane",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "skarbrand",
+    "name": "Skarbrand",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 330,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 20,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "slaughter-and-carnage-strike",
+        "name": "Slaughter and Carnage - Strike",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Slaughter and Carnage",
+        "weaponSkill": 2
+      },
+      {
+        "id": "slaughter-and-carnage-sweep",
+        "name": "Slaughter and Carnage - Sweep",
+        "range": "Melee",
+        "attacks": 16,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Slaughter and Carnage",
+        "weaponSkill": 2
+      },
+      {
+        "id": "bellow-of-endless-fury",
+        "name": "Bellow of endless fury",
+        "range": 12,
+        "attacks": "2D6",
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Strategic Commander",
+      "Greater Daemon of Khorne (Aura)",
+      "Rage Embodied (Aura)",
+      "Murderlust",
+      "Damaged: 1-7 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "skarbrand": {
+        "id": "skarbrand",
+        "name": "Skarbrand",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 20,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bellow-of-endless-fury",
+          "slaughter-and-carnage"
+        ],
+        "wargearNames": {
+          "bellow-of-endless-fury": "Bellow of endless fury",
+          "slaughter-and-carnage": "Slaughter and Carnage"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skarbrand": 1
+        },
+        "points": 330
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Khorne",
+      "Monster",
+      "Skarbrand"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "skull-altar",
+    "name": "Skull Altar",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 105,
+    "stats": {
+      "movement": "-",
+      "toughness": 12,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [],
+    "abilities": [
+      "The Shadow of Chaos",
+      "Infiltrators",
+      "Shadow of Khorne",
+      "Cover",
+      "Fortification"
+    ],
+    "modelGroups": {
+      "skull-altar": {
+        "id": "skull-altar",
+        "name": "Skull Altar",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 12,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skull-altar": 1
+        },
+        "points": 105
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Fortification",
+      "Frame",
+      "Khorne",
+      "Skull Altar"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "skull-cannon",
+    "name": "Skull Cannon",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 100,
+    "stats": {
+      "movement": 8,
+      "toughness": 9,
+      "save": 4,
+      "wounds": 9,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "attendants-hellblades",
+        "name": "Attendants’ hellblades",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "biting-maw",
+        "name": "Biting maw",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "skull-cannon",
+        "name": "Skull cannon",
+        "range": 48,
+        "attacks": "D6+2",
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      {
+        "name": "Skulls of the Fallen",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "skull-cannon": {
+        "id": "skull-cannon",
+        "name": "Skull Cannon",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 9,
+          "save": 4,
+          "wounds": 9,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "skull-cannon",
+          "biting-maw",
+          "attendants-hellblades"
+        ],
+        "wargearNames": {
+          "skull-cannon": "Skull cannon",
+          "biting-maw": "Biting maw",
+          "attendants-hellblades": "Attendants’ hellblades"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skull-cannon": 1
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Khorne",
+      "Mounted",
+      "Skull Cannon"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "skullmaster",
+    "name": "Skullmaster",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 10,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 6,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blade-of-blood",
+        "name": "Blade of blood",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "juggernauts-bladed-horn",
+        "name": "Juggernaut’s bladed horn",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lance"
+        ],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Skullmaster’s Fury",
+      "Devastating Charge"
+    ],
+    "modelGroups": {
+      "skullmaster": {
+        "id": "skullmaster",
+        "name": "Skullmaster",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 6,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "juggernauts-bladed-horn",
+          "blade-of-blood"
+        ],
+        "wargearNames": {
+          "juggernauts-bladed-horn": "Juggernaut’s bladed horn",
+          "blade-of-blood": "Blade of blood"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skullmaster": 1
+        },
+        "points": 85
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BLOODCRUSHERS",
+        "targetId": "bloodcrushers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Khorne",
+      "Mounted",
+      "Skullmaster"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "skulltaker",
+    "name": "Skulltaker",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-slayer-sword",
+        "name": "The Slayer Sword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Lord of Decapitations",
+      "Skulls for Khorne"
+    ],
+    "modelGroups": {
+      "skulltaker": {
+        "id": "skulltaker",
+        "name": "Skulltaker",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "the-slayer-sword"
+        ],
+        "wargearNames": {
+          "the-slayer-sword": "The Slayer Sword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skulltaker": 1
+        },
+        "points": 85
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BLOODLETTERS",
+        "targetId": "bloodletters",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Infantry",
+      "Khorne",
+      "Skulltaker"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "sloppity-bilepiper",
+    "name": "Sloppity Bilepiper",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 55,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 7,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "marotter",
+        "name": "Marotter",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Jolly Gutpipes",
+      {
+        "name": "Disease of Mirth (Aura)",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "sloppity-bilepiper": {
+        "id": "sloppity-bilepiper",
+        "name": "Sloppity Bilepiper",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "marotter"
+        ],
+        "wargearNames": {
+          "marotter": "Marotter"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sloppity-bilepiper": 1
+        },
+        "points": 55
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "PLAGUEBEARERS",
+        "targetId": "plaguebearers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Infantry",
+      "Nurgle",
+      "Sloppity Bilepiper"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "soul-grinder",
+    "name": "Soul Grinder",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 180,
+    "stats": {
+      "movement": 8,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "iron-claw",
+        "name": "Iron claw",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 16,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "warpclaw",
+        "name": "Warpclaw",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "warpsword",
+        "name": "Warpsword",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "harvester-cannon",
+        "name": "Harvester cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "phlegm-bombardment",
+        "name": "Phlegm bombardment",
+        "range": 36,
+        "attacks": "D6+1",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Indirect Fire",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "scream-of-despair",
+        "name": "Scream of despair",
+        "range": 24,
+        "attacks": 6,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "torrent-of-burning-blood",
+        "name": "Torrent of burning blood",
+        "range": 12,
+        "attacks": "2D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "warp-gaze",
+        "name": "Warp gaze",
+        "range": 48,
+        "attacks": "D3",
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": "D6+2",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Scuttling Walker",
+      "Damaged: 1-5 WOUNDS REMAINING",
+      "Daemonic Allegiance"
+    ],
+    "modelGroups": {
+      "soul-grinder": {
+        "id": "soul-grinder",
+        "name": "Soul Grinder",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-soul-grinder-wgo-mfm-1-torrent-of-burning-blood",
+            "name": "Torrent of burning blood",
+            "description": "Wargear Option: Torrent of burning blood",
+            "groupId": "group-1-soul-grinder-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-soul-grinder-wgo-mfm-1-phlegm-bombardment",
+              "group-1-soul-grinder-wgo-mfm-1-warp-gaze",
+              "group-1-soul-grinder-wgo-mfm-1-scream-of-despair"
+            ]
+          },
+          {
+            "id": "group-1-soul-grinder-wgo-mfm-1-phlegm-bombardment",
+            "name": "Phlegm bombardment",
+            "description": "Wargear Option: Phlegm bombardment",
+            "groupId": "group-1-soul-grinder-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-soul-grinder-wgo-mfm-1-torrent-of-burning-blood",
+              "group-1-soul-grinder-wgo-mfm-1-warp-gaze",
+              "group-1-soul-grinder-wgo-mfm-1-scream-of-despair"
+            ]
+          },
+          {
+            "id": "group-1-soul-grinder-wgo-mfm-1-warp-gaze",
+            "name": "Warp gaze",
+            "description": "Wargear Option: Warp gaze",
+            "groupId": "group-1-soul-grinder-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-soul-grinder-wgo-mfm-1-torrent-of-burning-blood",
+              "group-1-soul-grinder-wgo-mfm-1-phlegm-bombardment",
+              "group-1-soul-grinder-wgo-mfm-1-scream-of-despair"
+            ]
+          },
+          {
+            "id": "group-1-soul-grinder-wgo-mfm-1-scream-of-despair",
+            "name": "Scream of despair",
+            "description": "Wargear Option: Scream of despair",
+            "groupId": "group-1-soul-grinder-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-soul-grinder-wgo-mfm-1-torrent-of-burning-blood",
+              "group-1-soul-grinder-wgo-mfm-1-phlegm-bombardment",
+              "group-1-soul-grinder-wgo-mfm-1-warp-gaze"
+            ]
+          },
+          {
+            "id": "group-2-soul-grinder-wgo-mfm-2-default-warpsword",
+            "name": "Warpsword",
+            "description": "Replace Warpsword: Warpsword",
+            "groupId": "group-2-soul-grinder-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-soul-grinder-wgo-mfm-2-warpclaw"
+            ]
+          },
+          {
+            "id": "group-2-soul-grinder-wgo-mfm-2-warpclaw",
+            "name": "Warpclaw",
+            "description": "Replace Warpsword: Warpclaw",
+            "groupId": "group-2-soul-grinder-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-soul-grinder-wgo-mfm-2-default-warpsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "warpsword",
+          "iron-claw",
+          "harvester-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-soul-grinder-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-soul-grinder-wgo-mfm-2",
+            "name": "Replace Warpsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-soul-grinder-wgo-mfm-2-default-warpsword"
+            ],
+            "replaces": [
+              "warpsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "warpsword": "Warpsword",
+          "iron-claw": "Iron claw",
+          "harvester-cannon": "Harvester cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "soul-grinder": 1
+        },
+        "points": 180
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "soul-grinder": 1
+            },
+            "points": 180
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "soul-grinder": 1
+            },
+            "points": 195
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Soul Grinder",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "spined-chaos-beast",
+    "name": "Spined Chaos Beast",
+    "faction": "Chaos Daemons",
+    "role": "ELITES",
+    "basePoints": 145,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 4,
+      "wounds": 12,
+      "leadership": 7,
+      "objectiveControl": 4,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "jagged-claws-and-tusked-maw",
+        "name": "Jagged claws and tusked maw",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Warp Spines",
+      "Damaged: 1-4 WOUNDS REMAINING",
+      "DAEMONIC ALLEGIANCE",
+      "Creature of Khorne",
+      "Creature of Tzeentch",
+      "Creature of Nurgle",
+      "Creature of Slaanesh"
+    ],
+    "modelGroups": {
+      "spined-chaos-beast": {
+        "id": "spined-chaos-beast",
+        "name": "Spined Chaos Beast",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 4,
+          "wounds": 12,
+          "leadership": 7,
+          "objectiveControl": 4,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "spined-chaos-beast": 1
+        },
+        "points": 145
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Chaos",
+      "Monster",
+      "Spined Chaos Beast"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "spoilpox-scrivener",
+    "name": "Spoilpox Scrivener",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 7,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "plaguesword-and-distended-maw",
+        "name": "Plaguesword and distended maw",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "disgusting-sneezes",
+        "name": "Disgusting sneezes",
+        "range": 6,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Keep Counting!",
+      "Meet Your Quota!"
+    ],
+    "modelGroups": {
+      "spoilpox-scrivener": {
+        "id": "spoilpox-scrivener",
+        "name": "Spoilpox Scrivener",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "disgusting-sneezes",
+          "plaguesword-and-distended-maw"
+        ],
+        "wargearNames": {
+          "disgusting-sneezes": "Disgusting sneezes",
+          "plaguesword-and-distended-maw": "Plaguesword and distended maw"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "spoilpox-scrivener": 1
+        },
+        "points": 60
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "PLAGUEBEARERS",
+        "targetId": "plaguebearers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Infantry",
+      "Nurgle",
+      "Spoilpox Scrivener"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "syllesske",
+    "name": "Syll’Esske",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 120,
+    "stats": {
+      "movement": 9,
+      "toughness": 6,
+      "save": 6,
+      "wounds": 9,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "axe-of-dominion",
+        "name": "Axe of Dominion",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "scourging-whip-melee",
+        "name": "Scourging whip",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "cacophonic-choir-focused-witchfire",
+        "name": "Cacophonic choir - Focused witchfire",
+        "range": 12,
+        "attacks": "2D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Ignores Cover",
+          "Psychic",
+          "Torrent"
+        ],
+        "profileGroup": "Cacophonic choir"
+      },
+      {
+        "id": "cacophonic-choir-witchfire",
+        "name": "Cacophonic choir - Witchfire",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Ignores Cover",
+          "Psychic",
+          "Torrent"
+        ],
+        "profileGroup": "Cacophonic choir"
+      },
+      {
+        "id": "scourging-whip-ranged",
+        "name": "Scourging whip",
+        "range": 9,
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Prince of Slaanesh",
+      "Delightful Agonies"
+    ],
+    "modelGroups": {
+      "syllesske": {
+        "id": "syllesske",
+        "name": "Syll’Esske",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 6,
+          "save": 6,
+          "wounds": 9,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "axe-of-dominion",
+          "scourging-whip",
+          "cacophonic-choir"
+        ],
+        "wargearNames": {
+          "axe-of-dominion": "Axe of Dominion",
+          "scourging-whip": "Scourging whip",
+          "cacophonic-choir": "Cacophonic choir"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "syllesske": 1
+        },
+        "points": 120
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DAEMONETTES",
+        "targetId": "daemonettes",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Monster",
+      "Psyker",
+      "Slaanesh",
+      "Syll’Esske"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "the-blue-scribes",
+    "name": "The Blue Scribes",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 6,
+      "wounds": 6,
+      "leadership": 8,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "sharp-quills",
+        "name": "Sharp quills",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Psyker 2+"
+        ],
+        "weaponSkill": 5
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Lone Operative",
+      "The Shadow of Chaos",
+      "P’tarix’s Sorcerous Syphon (Aura)",
+      {
+        "name": "Xirat’p’s Sorcerous Barrages (Psychic)",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "the-blue-scribes": {
+        "id": "the-blue-scribes",
+        "name": "The Blue Scribes",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 6,
+          "leadership": 8,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "sharp-quills"
+        ],
+        "wargearNames": {
+          "sharp-quills": "Sharp quills"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "the-blue-scribes": 1
+        },
+        "points": 75
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Fly",
+      "Mounted",
+      "The Blue Scribes",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "the-changeling",
+    "name": "The Changeling",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-tricksters-staff",
+        "name": "The Trickster’s Staff",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "infernal-flames-focused-witchfire",
+        "name": "Infernal Flames - Focused witchfire",
+        "range": 12,
+        "attacks": "D6+3",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Hazardous",
+          "Ignores Cover",
+          "Psychic",
+          "Torrent"
+        ],
+        "profileGroup": "Infernal Flames"
+      },
+      {
+        "id": "infernal-flames-witchfire",
+        "name": "Infernal Flames - Witchfire",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Psychic",
+          "Torrent"
+        ],
+        "profileGroup": "Infernal Flames"
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Lone Operative",
+      "Stealth",
+      "The Shadow of Chaos",
+      "Formless Horror",
+      {
+        "name": "Mischief and Confusion",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "the-changeling": {
+        "id": "the-changeling",
+        "name": "The Changeling",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "the-tricksters-staff",
+          "infernal-flames"
+        ],
+        "wargearNames": {
+          "the-tricksters-staff": "The Trickster’s Staff",
+          "infernal-flames": "Infernal Flames"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "the-changeling": 1
+        },
+        "points": 95
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Infantry",
+      "Psyker",
+      "The Changeling",
+      "Tzeentch"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "the-masque-of-slaanesh",
+    "name": "The Masque of Slaanesh",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 9,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "serrated-claws",
+        "name": "Serrated claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Fights First",
+      "Lone Operative",
+      "The Shadow of Chaos",
+      {
+        "name": "The Eternal Dance",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Dazzling Acrobatics"
+    ],
+    "modelGroups": {
+      "the-masque-of-slaanesh": {
+        "id": "the-masque-of-slaanesh",
+        "name": "The Masque of Slaanesh",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "serrated-claws"
+        ],
+        "wargearNames": {
+          "serrated-claws": "Serrated claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "the-masque-of-slaanesh": 1
+        },
+        "points": 85
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Fly",
+      "Infantry",
+      "Slaanesh",
+      "The Masque of Slaanesh"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "tormentbringer",
+    "name": "Tormentbringer",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 135,
+    "stats": {
+      "movement": 14,
+      "toughness": 6,
+      "save": 5,
+      "wounds": 12,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lashes-of-torment-melee",
+        "name": "Lashes of torment",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "seeker-tongues",
+        "name": "Seeker tongues",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "slashing-claws",
+        "name": "Slashing claws",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "lashes-of-torment-ranged",
+        "name": "Lashes of torment",
+        "range": 12,
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "The Shadow of Chaos",
+      "Tormentbringer (Aura)",
+      "Hysterical Frenzy"
+    ],
+    "modelGroups": {
+      "tormentbringer": {
+        "id": "tormentbringer",
+        "name": "Tormentbringer",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 12,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lashes-of-torment-tormentbringer",
+          "seeker-tongues",
+          "slashing-claws-tormentbringer"
+        ],
+        "wargearNames": {
+          "lashes-of-torment-tormentbringer": "Lashes of torment",
+          "seeker-tongues": "Seeker tongues",
+          "slashing-claws-tormentbringer": "Slashing claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tormentbringer": 1
+        },
+        "points": 135
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "HELLFLAYERS",
+        "targetId": "hellflayers",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Mounted",
+      "Psyker",
+      "Slaanesh",
+      "Tormentbringer"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "tranceweaver",
+    "name": "Tranceweaver",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 9,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ravaging-claws",
+        "name": "Ravaging claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Fights First",
+      "Leader",
+      "The Shadow of Chaos",
+      "Tranceweaver",
+      "Symphony of Pain (Psychic)"
+    ],
+    "modelGroups": {
+      "tranceweaver": {
+        "id": "tranceweaver",
+        "name": "Tranceweaver",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "ravaging-claws"
+        ],
+        "wargearNames": {
+          "ravaging-claws": "Ravaging claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tranceweaver": 1
+        },
+        "points": 60
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DAEMONETTES",
+        "targetId": "daemonettes",
+        "targetFaction": "chaos-daemons"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Infantry",
+      "Psyker",
+      "Slaanesh",
+      "Tranceweaver"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  },
+  {
+    "id": "zarakynel",
+    "name": "Zarakynel",
+    "faction": "Chaos Daemons",
+    "role": "HQ",
+    "basePoints": 320,
+    "stats": {
+      "movement": 14,
+      "toughness": 10,
+      "save": 5,
+      "wounds": 20,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "snapping-claws",
+        "name": "Snapping claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "souleater-blade",
+        "name": "Souleater blade",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "phantasmagoria-focused-witchfire",
+        "name": "Phantasmagoria - focused witchfire",
+        "range": 18,
+        "attacks": 9,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Phantasmagoria",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "phantasmagoria-witchfire",
+        "name": "Phantasmagoria - witchfire",
+        "range": 18,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Psychic"
+        ],
+        "profileGroup": "Phantasmagoria",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "The Shadow of Chaos",
+      "Emissary of the Prince of Excess (Aura)",
+      "Mesmerising Form",
+      "Damaged: 1-7 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "zarakynel": {
+        "id": "zarakynel",
+        "name": "Zarakynel",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 10,
+          "save": 5,
+          "wounds": 20,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "zarakynel": 1
+        },
+        "points": 320
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Monster",
+      "Psyker",
+      "Slaanesh",
+      "Zarakynel"
+    ],
+    "factionKeywords": [
+      "Legiones Daemonica"
+    ]
+  }
+]

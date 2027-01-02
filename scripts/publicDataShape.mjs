@@ -11,6 +11,11 @@
 export const PUBLIC_FACTION_PATH = /^src\/data\/public\/factions-v3\/[a-z0-9][a-z0-9-]*\.json$/;
 /** The tracked public chapter overlays, repo-relative. */
 export const PUBLIC_OVERLAY_PATH = 'src/data/public/chapterOverlays.json';
+/** Tracked public 11th-edition faction files, repo-relative with forward slashes. Case-sensitive. */
+export const PUBLIC_11E_FACTION_PATH =
+  /^src\/data\/public\/11th\/factions\/[a-z0-9][a-z0-9-]*\.json$/;
+/** Tracked public 11th-edition rules bundle, repo-relative. */
+export const PUBLIC_11E_RULES_PATH = 'src/data/public/11th/rules.json';
 
 /**
  * The properties of `definitions.unit` in `src/data/unit.schema.json`, in schema order. A test
@@ -45,6 +50,103 @@ export const UNIT_KEYS = [
   'orders',
   'extraProfiles',
 ];
+
+/** Allowed top-level properties on an exported prose-free 11th-edition unit. */
+export const UNIT_11E_KEYS = [
+  'id',
+  'name',
+  'faction',
+  'role',
+  'basePoints',
+  'stats',
+  'options',
+  'weapons',
+  'abilities',
+  'modelGroups',
+  'pointTiers',
+  'copyPointTiers',
+  'wargearPoints',
+  'unitWargearGroups',
+  'unitWargearOptions',
+  'sharedLimits',
+  'transportCapacity',
+  'transportCountsUnits',
+  'orders',
+  'extraProfiles',
+  'isLeader',
+  'isSupport',
+  'leaderTargets',
+  'supportTargets',
+  'isLegends',
+  'isEpicHero',
+  'keywords',
+  'factionKeywords',
+  'alliedPoints',
+  'alliedRule',
+  'cannotBeWarlord',
+  'cannotTakeEnhancements',
+  'unresolvedAbilities',
+  'unresolvedKeywords',
+  'unresolvedFactionKeywords',
+];
+
+const RULES_11E_KEYS = new Set([
+  'factions',
+  'subFactions',
+  'detachments',
+  'detachmentMeta',
+  'coreStratagems',
+  'allyOptions11e',
+]);
+const DETACHMENT_META_11E_KEYS = new Set([
+  'id',
+  'name',
+  'dpCost',
+  'forceDispositions',
+  'uniqueTags',
+  'enhancements',
+  'rules',
+  'stratagems',
+]);
+const ENHANCEMENT_11E_KEYS = new Set([
+  'id',
+  'name',
+  'points',
+  'upgrade',
+  'copies',
+  'eligibleUnitIds',
+  'grantsLeader',
+]);
+const DETACHMENT_RULE_11E_KEYS = new Set(['id', 'name', 'phase']);
+const STRATAGEM_11E_KEYS = new Set(['id', 'name', 'cp', 'turn', 'phase']);
+const ALLY_OPTION_11E_KEYS = new Set([
+  'id',
+  'name',
+  'sourceFactions',
+  'detachments',
+  'units',
+  'keywordLimits',
+  'cannotBeWarlord',
+  'cannotTakeEnhancements',
+  'exclusive',
+  'crossChecked',
+]);
+const ALLY_UNIT_REF_11E_KEYS = new Set(['officialId', 'targetFaction', 'targetId']);
+const ALLY_KEYWORD_LIMIT_11E_KEYS = new Set(['keyword', 'battle_size', 'max_count', 'exemptions']);
+const ALLY_EXEMPTION_11E_KEYS = new Set(['donor_keywords', 'receiver_keywords']);
+const RULES_11E_FORBIDDEN_KEYS = new Set([
+  'text',
+  'when',
+  'target',
+  'effect',
+  'secondaryEffect',
+  'secondaryEffectCost',
+  'restrictions',
+  'description',
+  'invulnerableSaveCondition',
+]);
+const GAME_PHASE_SET = new Set(['Command', 'Movement', 'Shooting', 'Charge', 'Fight']);
+const STRATAGEM_TURN_SET = new Set(['either', 'yours', 'opponent']);
 
 /** Most violations `findProse` returns. */
 export const MAX_VIOLATIONS = 20;
@@ -104,7 +206,7 @@ export function checkAbilityGroup(value) {
 
 /**
  * Finds what the public data must not contain.
- * @param {'faction' | 'overlays'} kind a faction file (an array of units) or the overlays file
+ * @param {'faction' | 'overlays' | 'faction11e' | 'rules11e'} kind file kind to validate
  * @param {unknown} value the parsed JSON
  * @returns {string[]} up to MAX_VIOLATIONS messages, "<path>: <problem>"; [] when clean
  */
@@ -115,8 +217,9 @@ export function findProse(kind, value) {
     if (out.length < MAX_VIOLATIONS) out.push(`${where}: ${problem}`);
   };
 
-  const checkString = (where, text) => {
+  const checkString = (where, text, rejectHtml = false) => {
     if (text.includes('\n')) add(where, 'a string with a line break');
+    else if (rejectHtml && HTML_TAG_RE.test(text)) add(where, 'a string with HTML tags');
     else if (text.length > MAX_PLAIN_STRING && /\s/.test(text)) {
       add(where, `a ${text.length}-character string with spaces (prose)`);
     }
@@ -191,21 +294,35 @@ export function findProse(kind, value) {
    * @param {string} where path of the node
    * @param {string | null} key the property that holds the node (the array's, for an element)
    * @param {boolean} inArray whether the node is an element of an array
+   * @param {boolean} strict11e whether to also reject HTML tags and 11th stratagem prose keys
    */
-  const walk = (node, where, key, inArray) => {
-    if (typeof node === 'string') return checkString(where, node);
+  const walk = (node, where, key, inArray, strict11e = false) => {
+    if (typeof node === 'string') return checkString(where, node, strict11e);
     if (Array.isArray(node)) {
-      node.forEach((item, index) => walk(item, `${where}[${index}]`, inArray ? null : key, true));
+      node.forEach((item, index) =>
+        walk(item, `${where}[${index}]`, inArray ? null : key, true, strict11e)
+      );
       return;
     }
     if (!isObject(node)) return;
     const isOption = inArray && key !== null && OPTION_ARRAYS.has(key);
     const isWeapon = inArray && key === 'weapons';
+    const isLimitModifier = inArray && key === 'limitModifiers';
     for (const [name, child] of Object.entries(node)) {
       const at = `${where}.${name}`;
       if (name === 'invulnerableSaveCondition') add(at, 'an invulnerable save condition is prose');
       else if (PROSE_KEYS.has(name.toLowerCase())) add(at, 'a prose key');
-      else if (name === 'description') {
+      else if (
+        strict11e &&
+        (name === 'target' ||
+          name === 'effect' ||
+          name === 'secondaryEffect' ||
+          name === 'secondaryEffectCost' ||
+          name === 'restrictions' ||
+          (name === 'when' && !isLimitModifier))
+      ) {
+        add(at, 'a prose key');
+      } else if (name === 'description') {
         if (isOption) checkOptionDescription(where, node);
         else add(at, 'description is allowed only on a wargear option');
         continue;
@@ -215,16 +332,17 @@ export function findProse(kind, value) {
       } else if (name === 'detachmentBonuses') {
         checkBonuses(at, child);
       }
-      walk(child, at, name, false);
+      walk(child, at, name, false, strict11e);
     }
   };
 
-  if (kind === 'faction') {
+  if (kind === 'faction' || kind === 'faction11e') {
     if (!Array.isArray(value)) {
       add('$', 'a faction file must be an array of units');
       return out;
     }
-    const known = new Set(UNIT_KEYS);
+    const is11e = kind === 'faction11e';
+    const known = new Set(is11e ? UNIT_11E_KEYS : UNIT_KEYS);
     value.forEach((unit, index) => {
       const at = `[${index}]`;
       if (!isObject(unit)) return add(at, 'a unit must be an object');
@@ -235,7 +353,219 @@ export function findProse(kind, value) {
         if (!known.has(field)) add(`${at}.${field}`, 'not a unit field');
       }
     });
-    walk(value, '$', null, false);
+    walk(value, '$', null, false, is11e);
+    return out;
+  }
+
+  if (kind === 'rules11e') {
+    const checkStringArray = (where, list) => {
+      if (!Array.isArray(list)) {
+        add(where, 'must be an array of strings');
+        return;
+      }
+      list.forEach((item, index) => {
+        if (typeof item !== 'string') add(`${where}[${index}]`, 'must be a string');
+        else checkString(`${where}[${index}]`, item, true);
+      });
+    };
+    const checkPhases = (where, list) => {
+      if (!Array.isArray(list)) return add(where, 'phase must be an array');
+      list.forEach((item, index) => {
+        if (typeof item !== 'string' || !GAME_PHASE_SET.has(item)) {
+          add(`${where}[${index}]`, 'not a valid game phase');
+        }
+      });
+    };
+    const checkStrictKeys = (where, entry, allowed, label) => {
+      for (const key of Object.keys(entry)) {
+        if (RULES_11E_FORBIDDEN_KEYS.has(key)) add(`${where}.${key}`, 'a prose key');
+        else if (!allowed.has(key)) add(`${where}.${key}`, `not allowed on ${label}`);
+      }
+    };
+    const checkStratagem = (where, entry) => {
+      if (!isObject(entry)) return add(where, 'stratagem must be an object');
+      checkStrictKeys(where, entry, STRATAGEM_11E_KEYS, 'a stratagem');
+      if (typeof entry.id !== 'string') add(`${where}.id`, 'must be a string');
+      else checkString(`${where}.id`, entry.id, true);
+      if (typeof entry.name !== 'string') add(`${where}.name`, 'must be a string');
+      else checkString(`${where}.name`, entry.name, true);
+      if (entry.cp !== null && (typeof entry.cp !== 'number' || !Number.isFinite(entry.cp))) {
+        add(`${where}.cp`, 'must be a finite number or null');
+      }
+      if (entry.turn !== undefined && (typeof entry.turn !== 'string' || !STRATAGEM_TURN_SET.has(entry.turn))) {
+        add(`${where}.turn`, 'not a valid stratagem turn');
+      }
+      if (entry.phase !== undefined) checkPhases(`${where}.phase`, entry.phase);
+    };
+    if (!isObject(value)) {
+      add('$', '11th rules must be an object');
+      return out;
+    }
+    checkStrictKeys('$', value, RULES_11E_KEYS, '11th rules');
+    checkStringArray('$.factions', value.factions);
+    if (!isObject(value.subFactions)) add('$.subFactions', 'must be an object');
+    else {
+      for (const [k, v] of Object.entries(value.subFactions)) {
+        checkString(`$.subFactions[${JSON.stringify(k)}]`, k, true);
+        checkStringArray(`$.subFactions[${JSON.stringify(k)}]`, v);
+      }
+    }
+    if (!isObject(value.detachments)) add('$.detachments', 'must be an object');
+    else {
+      for (const [k, v] of Object.entries(value.detachments)) {
+        checkString(`$.detachments[${JSON.stringify(k)}]`, k, true);
+        checkStringArray(`$.detachments[${JSON.stringify(k)}]`, v);
+      }
+    }
+    if (!isObject(value.detachmentMeta)) add('$.detachmentMeta', 'must be an object');
+    else {
+      for (const [k, list] of Object.entries(value.detachmentMeta)) {
+        const atFaction = `$.detachmentMeta[${JSON.stringify(k)}]`;
+        checkString(atFaction, k, true);
+        if (!Array.isArray(list)) {
+          add(atFaction, 'must be an array');
+          continue;
+        }
+        list.forEach((det, dIdx) => {
+          const atDet = `${atFaction}[${dIdx}]`;
+          if (!isObject(det)) return add(atDet, 'detachment must be an object');
+          checkStrictKeys(atDet, det, DETACHMENT_META_11E_KEYS, 'a detachment');
+          if (typeof det.id !== 'string') add(`${atDet}.id`, 'must be a string');
+          else checkString(`${atDet}.id`, det.id, true);
+          if (typeof det.name !== 'string') add(`${atDet}.name`, 'must be a string');
+          else checkString(`${atDet}.name`, det.name, true);
+          if (typeof det.dpCost !== 'number' || !Number.isFinite(det.dpCost)) {
+            add(`${atDet}.dpCost`, 'must be a finite number');
+          }
+          checkStringArray(`${atDet}.forceDispositions`, det.forceDispositions);
+          checkStringArray(`${atDet}.uniqueTags`, det.uniqueTags);
+          if (!Array.isArray(det.enhancements)) add(`${atDet}.enhancements`, 'must be an array');
+          else {
+            det.enhancements.forEach((enh, eIdx) => {
+              const atEnh = `${atDet}.enhancements[${eIdx}]`;
+              if (!isObject(enh)) return add(atEnh, 'enhancement must be an object');
+              checkStrictKeys(atEnh, enh, ENHANCEMENT_11E_KEYS, 'an enhancement');
+              if (typeof enh.id !== 'string') add(`${atEnh}.id`, 'must be a string');
+              else checkString(`${atEnh}.id`, enh.id, true);
+              if (typeof enh.name !== 'string') add(`${atEnh}.name`, 'must be a string');
+              else checkString(`${atEnh}.name`, enh.name, true);
+              if (typeof enh.points !== 'number' || !Number.isFinite(enh.points)) {
+                add(`${atEnh}.points`, 'must be a finite number');
+              }
+              if (enh.upgrade !== undefined && typeof enh.upgrade !== 'boolean') {
+                add(`${atEnh}.upgrade`, 'must be a boolean');
+              }
+              if (enh.copies !== undefined && (typeof enh.copies !== 'number' || !Number.isFinite(enh.copies))) {
+                add(`${atEnh}.copies`, 'must be a finite number');
+              }
+              if (enh.eligibleUnitIds !== undefined) {
+                checkStringArray(`${atEnh}.eligibleUnitIds`, enh.eligibleUnitIds);
+              }
+              if (enh.grantsLeader !== undefined) {
+                checkStringArray(`${atEnh}.grantsLeader`, enh.grantsLeader);
+              }
+            });
+          }
+          if (det.rules !== undefined) {
+            if (!Array.isArray(det.rules)) add(`${atDet}.rules`, 'must be an array');
+            else {
+              det.rules.forEach((rule, rIdx) => {
+                const atRule = `${atDet}.rules[${rIdx}]`;
+                if (!isObject(rule)) return add(atRule, 'detachment rule must be an object');
+                checkStrictKeys(atRule, rule, DETACHMENT_RULE_11E_KEYS, 'a detachment rule');
+                if (typeof rule.id !== 'string') add(`${atRule}.id`, 'must be a string');
+                else checkString(`${atRule}.id`, rule.id, true);
+                if (typeof rule.name !== 'string') add(`${atRule}.name`, 'must be a string');
+                else checkString(`${atRule}.name`, rule.name, true);
+                if (rule.phase !== undefined) checkPhases(`${atRule}.phase`, rule.phase);
+              });
+            }
+          }
+          if (det.stratagems !== undefined) {
+            if (!Array.isArray(det.stratagems)) add(`${atDet}.stratagems`, 'must be an array');
+            else det.stratagems.forEach((s, sIdx) => checkStratagem(`${atDet}.stratagems[${sIdx}]`, s));
+          }
+        });
+      }
+    }
+    if (value.coreStratagems !== undefined) {
+      if (!Array.isArray(value.coreStratagems)) add('$.coreStratagems', 'must be an array');
+      else value.coreStratagems.forEach((s, sIdx) => checkStratagem(`$.coreStratagems[${sIdx}]`, s));
+    }
+    if (value.allyOptions11e !== undefined) {
+      if (!isObject(value.allyOptions11e)) add('$.allyOptions11e', 'must be an object');
+      else {
+        for (const [k, list] of Object.entries(value.allyOptions11e)) {
+          const atFaction = `$.allyOptions11e[${JSON.stringify(k)}]`;
+          checkString(atFaction, k, true);
+          if (!Array.isArray(list)) {
+            add(atFaction, 'must be an array');
+            continue;
+          }
+          list.forEach((opt, oIdx) => {
+            const atOpt = `${atFaction}[${oIdx}]`;
+            if (!isObject(opt)) return add(atOpt, 'ally option must be an object');
+            checkStrictKeys(atOpt, opt, ALLY_OPTION_11E_KEYS, 'an ally option');
+            if (typeof opt.id !== 'string') add(`${atOpt}.id`, 'must be a string');
+            else checkString(`${atOpt}.id`, opt.id, true);
+            if (typeof opt.name !== 'string') add(`${atOpt}.name`, 'must be a string');
+            else checkString(`${atOpt}.name`, opt.name, true);
+            checkStringArray(`${atOpt}.sourceFactions`, opt.sourceFactions);
+            checkStringArray(`${atOpt}.detachments`, opt.detachments);
+            if (!Array.isArray(opt.units)) add(`${atOpt}.units`, 'must be an array');
+            else {
+              opt.units.forEach((u, uIdx) => {
+                const atU = `${atOpt}.units[${uIdx}]`;
+                if (!isObject(u)) return add(atU, 'ally unit ref must be an object');
+                checkStrictKeys(atU, u, ALLY_UNIT_REF_11E_KEYS, 'an ally unit ref');
+                if (u.officialId !== undefined && typeof u.officialId !== 'string') {
+                  add(`${atU}.officialId`, 'must be a string');
+                }
+                if (typeof u.targetFaction !== 'string') add(`${atU}.targetFaction`, 'must be a string');
+                else checkString(`${atU}.targetFaction`, u.targetFaction, true);
+                if (typeof u.targetId !== 'string') add(`${atU}.targetId`, 'must be a string');
+                else checkString(`${atU}.targetId`, u.targetId, true);
+              });
+            }
+            if (opt.keywordLimits !== undefined) {
+              if (!Array.isArray(opt.keywordLimits)) add(`${atOpt}.keywordLimits`, 'must be an array');
+              else {
+                opt.keywordLimits.forEach((lim, lIdx) => {
+                  const atL = `${atOpt}.keywordLimits[${lIdx}]`;
+                  if (!isObject(lim)) return add(atL, 'keyword limit must be an object');
+                  checkStrictKeys(atL, lim, ALLY_KEYWORD_LIMIT_11E_KEYS, 'a keyword limit');
+                  if (typeof lim.keyword !== 'string') add(`${atL}.keyword`, 'must be a string');
+                  else checkString(`${atL}.keyword`, lim.keyword, true);
+                  if (typeof lim.battle_size !== 'string') add(`${atL}.battle_size`, 'must be a string');
+                  else checkString(`${atL}.battle_size`, lim.battle_size, true);
+                  if (typeof lim.max_count !== 'number' || !Number.isFinite(lim.max_count)) {
+                    add(`${atL}.max_count`, 'must be a finite number');
+                  }
+                  if (lim.exemptions !== undefined) {
+                    if (!Array.isArray(lim.exemptions)) add(`${atL}.exemptions`, 'must be an array');
+                    else {
+                      lim.exemptions.forEach((ex, exIdx) => {
+                        const atEx = `${atL}.exemptions[${exIdx}]`;
+                        if (!isObject(ex)) return add(atEx, 'exemption must be an object');
+                        checkStrictKeys(atEx, ex, ALLY_EXEMPTION_11E_KEYS, 'an exemption');
+                        checkStringArray(`${atEx}.donor_keywords`, ex.donor_keywords);
+                        checkStringArray(`${atEx}.receiver_keywords`, ex.receiver_keywords);
+                      });
+                    }
+                  }
+                });
+              }
+            }
+            for (const boolKey of ['cannotBeWarlord', 'cannotTakeEnhancements', 'exclusive']) {
+              if (typeof opt[boolKey] !== 'boolean') add(`${atOpt}.${boolKey}`, 'must be a boolean');
+            }
+            if (opt.crossChecked !== undefined && typeof opt.crossChecked !== 'boolean') {
+              add(`${atOpt}.crossChecked`, 'must be a boolean');
+            }
+          });
+        }
+      }
+    }
     return out;
   }
 

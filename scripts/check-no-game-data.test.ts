@@ -440,6 +440,84 @@ describe('classify', () => {
       expect(msg).toContain('prose-free export');
       expect(msg).toContain('warhammerEditionData');
     });
+
+    it('allows clean canonical 11th public faction and rules files while blocking prose and bad paths', () => {
+      const faction11ePath = 'src/data/public/11th/factions/space-marines.json';
+      const rules11ePath = 'src/data/public/11th/rules.json';
+      const clean11eUnit = {
+        id: 'test-unit',
+        name: 'Test Unit',
+        faction: 'Space Marines',
+        role: 'TROOPS',
+        basePoints: 90,
+        stats: { movement: 6, toughness: 4, save: 3, wounds: 2, leadership: 6, objectiveControl: 2 },
+        options: [],
+        weapons: [],
+        abilities: ['Oath of Moment'],
+      };
+      const clean11eRules = {
+        factions: ['Space Marines'],
+        subFactions: {},
+        detachments: { 'Space Marines': ['Gladius Task Force'] },
+        detachmentMeta: {
+          'Space Marines': [
+            {
+              id: 'gladius',
+              name: 'Gladius Task Force',
+              dpCost: 1,
+              forceDispositions: [],
+              uniqueTags: [],
+              enhancements: [],
+            },
+          ],
+        },
+        coreStratagems: [],
+        allyOptions11e: {},
+      };
+
+      expect(
+        classify(faction11ePath, () => '', () => Buffer.from(canonical([clean11eUnit]), 'utf8'))
+      ).toBeNull();
+      expect(
+        classify(rules11ePath, () => '', () => Buffer.from(canonical(clean11eRules), 'utf8'))
+      ).toBeNull();
+
+      // Prose in 11th faction or rules is blocked.
+      const dirtyUnit = { ...clean11eUnit, abilities: [{ name: 'A', description: 'Prose.' }] };
+      expect(
+        classify(faction11ePath, () => '', () => Buffer.from(canonical([dirtyUnit]), 'utf8'))
+      ).toMatch(/public data has prose/);
+
+      const dirtyRules = {
+        ...clean11eRules,
+        detachmentMeta: {
+          'Space Marines': [
+            {
+              ...clean11eRules.detachmentMeta['Space Marines'][0],
+              stratagems: [{ id: 's', name: 'S', cp: 1, effect: 'Prose.' }],
+            },
+          ],
+        },
+      };
+      expect(
+        classify(rules11ePath, () => '', () => Buffer.from(canonical(dirtyRules), 'utf8'))
+      ).toMatch(/public data has prose/);
+
+      // Non-canonical JSON is blocked.
+      expect(
+        classify(faction11ePath, () => '', () => Buffer.from(JSON.stringify([clean11eUnit]), 'utf8'))
+      ).toMatch(/public data is not canonical UTF-8 JSON/);
+
+      // Wrong 11th/ paths stay blocked.
+      for (const badPath of [
+        '11th/factions/space-marines.json',
+        'src/data/11th/rules.json',
+        'src/data/public/11th/other.json',
+        'src/data/public/11th/factions/Space-Marines.json',
+      ]) {
+        expect(classify(badPath, () => canonical([clean11eUnit]))).not.toBeNull();
+      }
+    });
   });
 });
 

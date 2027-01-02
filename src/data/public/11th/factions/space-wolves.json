@@ -1,0 +1,7236 @@
+[
+  {
+    "id": "arjac-rockfist",
+    "name": "Arjac Rockfist",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 105,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "foehammer-melee",
+        "name": "Foehammer",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster/Vehicle 3+",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "foehammer-ranged",
+        "name": "Foehammer",
+        "range": 9,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster/Vehicle 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Leader",
+      {
+        "name": "Anvil of Endurance",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Champion of the Kingsguard"
+    ],
+    "modelGroups": {
+      "arjac-rockfist": {
+        "id": "arjac-rockfist",
+        "name": "Arjac Rockfist",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "foehammer"
+        ],
+        "wargearNames": {
+          "foehammer": "Foehammer"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "arjac-rockfist": 1
+        },
+        "points": 105
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "TERMINATOR ASSAULT SQUAD",
+        "targetId": "terminator-assault-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "TERMINATOR SQUAD",
+        "targetId": "terminator-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "WOLF GUARD TERMINATORS",
+        "targetId": "wolf-guard-terminators",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "bjorn-the-fell-handed",
+    "name": "Bjorn the Fell-handed",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 160,
+    "stats": {
+      "movement": 9,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "trueclaw",
+        "name": "Trueclaw",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "helfrost-cannon-dispersed",
+        "name": "Helfrost Cannon - Dispersed",
+        "range": 12,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Torrent"
+        ],
+        "profileGroup": "Helfrost Cannon"
+      },
+      {
+        "id": "helfrost-cannon-focused",
+        "name": "Helfrost Cannon - Focused",
+        "range": 36,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 5,
+        "abilities": [],
+        "profileGroup": "Helfrost Cannon",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Feel No Pain",
+      "Legendary Tenacity",
+      "Ancient Tactician (Once per turn, per army)"
+    ],
+    "modelGroups": {
+      "bjorn-the-fell-handed": {
+        "id": "bjorn-the-fell-handed",
+        "name": "Bjorn the Fell-handed",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-bjorn-the-fell-handed-wgo-mfm-1-default-assault-cannon-bjorn-the-fell-handed",
+            "name": "Assault cannon",
+            "description": "Replace Assault cannon: Assault cannon",
+            "groupId": "group-1-bjorn-the-fell-handed-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-bjorn-the-fell-handed-wgo-mfm-1-helfrost-cannon",
+              "group-1-bjorn-the-fell-handed-wgo-mfm-1-multi-melta-bjorn-the-fell-handed"
+            ]
+          },
+          {
+            "id": "group-1-bjorn-the-fell-handed-wgo-mfm-1-helfrost-cannon",
+            "name": "Helfrost cannon",
+            "description": "Replace Assault cannon: Helfrost cannon",
+            "groupId": "group-1-bjorn-the-fell-handed-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-bjorn-the-fell-handed-wgo-mfm-1-default-assault-cannon-bjorn-the-fell-handed",
+              "group-1-bjorn-the-fell-handed-wgo-mfm-1-multi-melta-bjorn-the-fell-handed"
+            ]
+          },
+          {
+            "id": "group-1-bjorn-the-fell-handed-wgo-mfm-1-multi-melta-bjorn-the-fell-handed",
+            "name": "Multi-melta",
+            "description": "Replace Assault cannon: Multi-melta",
+            "groupId": "group-1-bjorn-the-fell-handed-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-bjorn-the-fell-handed-wgo-mfm-1-default-assault-cannon-bjorn-the-fell-handed",
+              "group-1-bjorn-the-fell-handed-wgo-mfm-1-helfrost-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-flamer-bjorn-the-fell-handed",
+          "trueclaw",
+          "assault-cannon-bjorn-the-fell-handed"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-bjorn-the-fell-handed-wgo-mfm-1",
+            "name": "Replace Assault cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-bjorn-the-fell-handed-wgo-mfm-1-default-assault-cannon-bjorn-the-fell-handed"
+            ],
+            "replaces": [
+              "assault-cannon-bjorn-the-fell-handed"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-flamer-bjorn-the-fell-handed": "Heavy flamer",
+          "trueclaw": "Trueclaw",
+          "assault-cannon-bjorn-the-fell-handed": "Assault cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "bjorn-the-fell-handed": 1
+        },
+        "points": 160
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Dreadnought",
+      "Epic Hero",
+      "Imperium",
+      "Smoke",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "blood-claws",
+    "name": "Blood Claws",
+    "faction": "Space Wolves",
+    "role": "TROOPS",
+    "basePoints": 150,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Berserk Charge"
+    ],
+    "modelGroups": {
+      "blood-claw-pack-leader": {
+        "id": "blood-claw-pack-leader",
+        "name": "Blood Claw Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-blood-claws-wgo-mfm-1-default-chainsword",
+            "name": "Chainsword",
+            "description": "Replace Chainsword: Chainsword",
+            "groupId": "group-1-blood-claws-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-blood-claws-wgo-mfm-1-power-weapon"
+            ]
+          },
+          {
+            "id": "group-1-blood-claws-wgo-mfm-1-power-weapon",
+            "name": "Power weapon",
+            "description": "Replace Chainsword: Power weapon",
+            "groupId": "group-1-blood-claws-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-blood-claws-wgo-mfm-1-default-chainsword"
+            ]
+          },
+          {
+            "id": "group-2-blood-claws-wgo-mfm-2-default-bolt-pistol",
+            "name": "Bolt pistol",
+            "description": "Replace Bolt pistol: Bolt pistol",
+            "groupId": "group-2-blood-claws-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-blood-claws-wgo-mfm-2-plasma-pistol-blood-claws"
+            ]
+          },
+          {
+            "id": "group-2-blood-claws-wgo-mfm-2-plasma-pistol-blood-claws",
+            "name": "Plasma pistol",
+            "description": "Replace Bolt pistol: Plasma pistol",
+            "groupId": "group-2-blood-claws-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-blood-claws-wgo-mfm-2-default-bolt-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-blood-claws-wgo-mfm-1",
+            "name": "Replace Chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-blood-claws-wgo-mfm-1-default-chainsword"
+            ],
+            "replaces": [
+              "chainsword"
+            ]
+          },
+          {
+            "id": "group-2-blood-claws-wgo-mfm-2",
+            "name": "Replace Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-blood-claws-wgo-mfm-2-default-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "chainsword": "Chainsword"
+        }
+      },
+      "blood-claw": {
+        "id": "blood-claw",
+        "name": "Blood Claw",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 9,
+        "maxQuantity": 19,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "chainsword"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "chainsword": "Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blood-claw-pack-leader": 1,
+          "blood-claw": 9
+        },
+        "points": 150
+      },
+      {
+        "composition": {
+          "blood-claw-pack-leader": 1,
+          "blood-claw": 19
+        },
+        "points": 290
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "canis-wolfborn",
+    "name": "CANIS WOLFBORN",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 10,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "crushing-teeth-and-claws",
+        "name": "Crushing teeth and claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "wolf-claws",
+        "name": "Wolf claws",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Born of Wolves",
+      "Alpha Predator"
+    ],
+    "modelGroups": {
+      "canis-wolfborn": {
+        "id": "canis-wolfborn",
+        "name": "Canis Wolfborn",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "canis-wolfborn": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Canis Wolfborn",
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "cyberwolf",
+    "name": "CYBERWOLF",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 20,
+    "stats": {
+      "movement": 10,
+      "toughness": 4,
+      "save": 6,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 0,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "teeth-and-claws",
+        "name": "Teeth and claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Support",
+      "Oath of Moment",
+      "Alpha Hunter",
+      "Close In for the Kill"
+    ],
+    "modelGroups": {
+      "cyberwolf": {
+        "id": "cyberwolf",
+        "name": "Cyberwolf",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 0,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cyberwolf": 1
+        },
+        "points": 20
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Beast",
+      "Character",
+      "Cyberwolf",
+      "Imperium"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "fenrisian-wolves",
+    "name": "Fenrisian Wolves",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 45,
+    "stats": {
+      "movement": 10,
+      "toughness": 4,
+      "save": 6,
+      "wounds": 1,
+      "leadership": 8,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "teeth-and-claws",
+        "name": "Teeth and Claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      {
+        "name": "Predatory Instinct (Once per battle round, per unit)",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Hunting Hounds"
+    ],
+    "modelGroups": {
+      "fenrisian-wolf": {
+        "id": "fenrisian-wolf",
+        "name": "Fenrisian Wolf",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 1,
+          "leadership": 8,
+          "objectiveControl": 0
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "teeth-and-claws-fenrisian-wolves"
+        ],
+        "wargearNames": {
+          "teeth-and-claws-fenrisian-wolves": "Teeth and claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "fenrisian-wolf": 5
+        },
+        "points": 45
+      },
+      {
+        "composition": {
+          "fenrisian-wolf": 10
+        },
+        "points": 75
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "fenrisian-wolf": 5
+            },
+            "points": 45
+          },
+          {
+            "composition": {
+              "fenrisian-wolf": 10
+            },
+            "points": 75
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "fenrisian-wolf": 5
+            },
+            "points": 50
+          },
+          {
+            "composition": {
+              "fenrisian-wolf": 10
+            },
+            "points": 80
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Beasts",
+      "Imperium"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "grey-hunters",
+    "name": "Grey Hunters",
+    "faction": "Space Wolves",
+    "role": "TROOPS",
+    "basePoints": 180,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-carbine",
+        "name": "Bolt Carbine",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      {
+        "name": "Cunning Hunters",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Old Greymanes"
+    ],
+    "modelGroups": {
+      "grey-hunter-pack-leader": {
+        "id": "grey-hunter-pack-leader",
+        "name": "Grey Hunter Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-grey-hunters-wgo-mfm-1-default-bolt-pistol",
+            "name": "Bolt pistol",
+            "description": "Replace Bolt pistol: Bolt pistol",
+            "groupId": "group-1-grey-hunters-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-grey-hunters-wgo-mfm-1-plasma-pistol-grey-hunters"
+            ]
+          },
+          {
+            "id": "group-1-grey-hunters-wgo-mfm-1-plasma-pistol-grey-hunters",
+            "name": "Plasma pistol",
+            "description": "Replace Bolt pistol: Plasma pistol",
+            "groupId": "group-1-grey-hunters-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-grey-hunters-wgo-mfm-1-default-bolt-pistol"
+            ]
+          },
+          {
+            "id": "group-2-grey-hunters-wgo-mfm-2-default-chainsword",
+            "name": "Chainsword",
+            "description": "Replace Chainsword: Chainsword",
+            "groupId": "group-2-grey-hunters-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-grey-hunters-wgo-mfm-2-power-fist",
+              "group-2-grey-hunters-wgo-mfm-2-power-weapon"
+            ]
+          },
+          {
+            "id": "group-2-grey-hunters-wgo-mfm-2-power-fist",
+            "name": "Power fist",
+            "description": "Replace Chainsword: Power fist",
+            "groupId": "group-2-grey-hunters-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-grey-hunters-wgo-mfm-2-default-chainsword",
+              "group-2-grey-hunters-wgo-mfm-2-power-weapon"
+            ]
+          },
+          {
+            "id": "group-2-grey-hunters-wgo-mfm-2-power-weapon",
+            "name": "Power weapon",
+            "description": "Replace Chainsword: Power weapon",
+            "groupId": "group-2-grey-hunters-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-grey-hunters-wgo-mfm-2-default-chainsword",
+              "group-2-grey-hunters-wgo-mfm-2-power-fist"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "bolt-carbine-grey-hunters",
+          "chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-grey-hunters-wgo-mfm-1",
+            "name": "Replace Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-grey-hunters-wgo-mfm-1-default-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ]
+          },
+          {
+            "id": "group-2-grey-hunters-wgo-mfm-2",
+            "name": "Replace Chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-grey-hunters-wgo-mfm-2-default-chainsword"
+            ],
+            "replaces": [
+              "chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "bolt-carbine-grey-hunters": "Bolt carbine",
+          "chainsword": "Chainsword"
+        }
+      },
+      "grey-hunter": {
+        "id": "grey-hunter",
+        "name": "Grey Hunter",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "bolt-carbine-grey-hunters",
+          "chainsword"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "bolt-carbine-grey-hunters": "Bolt carbine",
+          "chainsword": "Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "grey-hunter-pack-leader": 1,
+          "grey-hunter": 9
+        },
+        "points": 180
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "harald-deathwolf",
+    "name": "HARALD DEATHWOLF",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 10,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 7,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "crushing-teeth-and-claws",
+        "name": "Crushing teeth and claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "glacius",
+        "name": "Glacius",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Lord of the Wolfkin",
+      "Mantle of the Troll King"
+    ],
+    "modelGroups": {
+      "harald-deathwolf": {
+        "id": "harald-deathwolf",
+        "name": "Harald Deathwolf",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 7,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "harald-deathwolf": 1
+        },
+        "points": 85
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Epic Hero",
+      "Grenades",
+      "Harald Deathwolf",
+      "Imperium",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "hounds-of-morkai",
+    "name": "HOUNDS OF MORKAI",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 95,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "morkai-combat-knife",
+        "name": "Morkai combat knife",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Psyker 4+",
+          "Devastating Wounds",
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "morkai-bolt-pistol",
+        "name": "Morkai bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Psyker 4+",
+          "Devastating Wounds",
+          "Pistol",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Scouts",
+      "Oath of Moment",
+      "Morkai’s Howl"
+    ],
+    "modelGroups": {
+      "hound-of-morkai-pack-leader": {
+        "id": "hound-of-morkai-pack-leader",
+        "name": "Hound of Morkai Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "hound-of-morkai": {
+        "id": "hound-of-morkai",
+        "name": "Hound of Morkai",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hound-of-morkai-pack-leader": 1,
+          "hound-of-morkai": 4
+        },
+        "points": 95
+      },
+      {
+        "composition": {
+          "hound-of-morkai-pack-leader": 1,
+          "hound-of-morkai": 9
+        },
+        "points": 190
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Grenades",
+      "Hounds of Morkai",
+      "Imperium",
+      "Infantry",
+      "Phobos",
+      "Smoke"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "iron-priest",
+    "name": "Iron Priest",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "tempest-hammer-and-servo-arm",
+        "name": "Tempest Hammer and Servo-arm",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "helfrost-pistol-dispersed",
+        "name": "Helfrost Pistol - Dispersed",
+        "range": 12,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters",
+          "Torrent"
+        ],
+        "profileGroup": "Helfrost Pistol"
+      },
+      {
+        "id": "helfrost-pistol-focused",
+        "name": "Helfrost Pistol - Focused",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Helfrost Pistol",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      "Gift of the Iron Wolf",
+      "Iron Priest",
+      "Judgement of the Omnissiah"
+    ],
+    "modelGroups": {
+      "iron-priest": {
+        "id": "iron-priest",
+        "name": "Iron Priest",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "tempest-hammer-and-servo-arm",
+          "helfrost-pistol"
+        ],
+        "wargearNames": {
+          "tempest-hammer-and-servo-arm": "Tempest hammer and servo-arm",
+          "helfrost-pistol": "Helfrost pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "iron-priest": 1
+        },
+        "points": 60
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLOOD CLAWS",
+        "targetId": "blood-claws",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "GREY HUNTERS",
+        "targetId": "grey-hunters",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "WOLF GUARD HEADTAKERS",
+        "targetId": "wolf-guard-headtakers",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Techmarine"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "krom-dragongaze",
+    "name": "KROM DRAGONGAZE",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "wyrmclaw",
+        "name": "Wyrmclaw",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Refuse to Accept Defeat",
+      {
+        "name": "The Fierce Eye",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "krom-dragongaze": {
+        "id": "krom-dragongaze",
+        "name": "Krom Dragongaze",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "krom-dragongaze": 1
+        },
+        "points": 65
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "WOLF GUARD",
+        "targetId": "wolf-guard",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Epic Hero",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Krom Dragongaze"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "logan-grimnar",
+    "name": "Logan Grimnar",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 170,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "axe-morkai-strike",
+        "name": "Axe Morkai - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Axe Morkai",
+        "weaponSkill": 2
+      },
+      {
+        "id": "axe-morkai-sweep",
+        "name": "Axe Morkai - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "profileGroup": "Axe Morkai",
+        "weaponSkill": 2
+      },
+      {
+        "id": "tyrnak-and-fenrir",
+        "name": "Tyrnak and Fenrir",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Deep Strike",
+      "Leader",
+      "Guile of the Wolf",
+      "High King of Fenris (Once per battle round, per unit)"
+    ],
+    "modelGroups": {
+      "logan-grimnar": {
+        "id": "logan-grimnar",
+        "name": "Logan Grimnar",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "storm-bolter-logan-grimnar",
+          "axe-morkai",
+          "tyrnak-and-fenrir"
+        ],
+        "wargearNames": {
+          "storm-bolter-logan-grimnar": "Storm bolter",
+          "axe-morkai": "Axe Morkai",
+          "tyrnak-and-fenrir": "Tyrnak and Fenrir"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "logan-grimnar": 1
+        },
+        "points": 170
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "TERMINATOR ASSAULT SQUAD",
+        "targetId": "terminator-assault-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "TERMINATOR SQUAD",
+        "targetId": "terminator-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "WOLF GUARD TERMINATORS",
+        "targetId": "wolf-guard-terminators",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chapter Master",
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "logan-grimnar-on-stormrider",
+    "name": "LOGAN GRIMNAR ON STORMRIDER",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 180,
+    "stats": {
+      "movement": 10,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 12,
+      "leadership": 6,
+      "objectiveControl": 4,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "flurry-of-teeth-and-claws",
+        "name": "Flurry of teeth and claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "the-axe-morkai-one-handed",
+        "name": "The Axe Morkai - one-handed",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "The Axe Morkai",
+        "weaponSkill": 2
+      },
+      {
+        "id": "the-axe-morkai-two-handed",
+        "name": "The Axe Morkai - two-handed",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "The Axe Morkai",
+        "weaponSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Leader",
+      "Oath of Moment",
+      "High King of Fenris",
+      "The Great Wolf"
+    ],
+    "modelGroups": {
+      "logan-grimnar-on-stormrider": {
+        "id": "logan-grimnar-on-stormrider",
+        "name": "Logan Grimnar on Stormrider",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 12,
+          "leadership": 6,
+          "objectiveControl": 4,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "logan-grimnar-on-stormrider": 1
+        },
+        "points": 180
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Chapter Master",
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Logan Grimnar on Stormrider",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "long-fangs",
+    "name": "LONG FANGS",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 120,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "grav-cannon",
+        "name": "Grav-cannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-Vehicle 2+",
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "lascannon",
+        "name": "Lascannon",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "missile-launcher-frag",
+        "name": "Missile launcher - frag",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Heavy"
+        ],
+        "profileGroup": "Missile launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "missile-launcher-krak",
+        "name": "Missile launcher - krak",
+        "range": 48,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Heavy"
+        ],
+        "profileGroup": "Missile launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Heavy",
+          "Melta 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "plasma-cannon-standard",
+        "name": "Plasma cannon - standard",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Heavy"
+        ],
+        "profileGroup": "Plasma cannon",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "plasma-cannon-supercharge",
+        "name": "Plasma cannon - supercharge",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Hazardous",
+          "Heavy"
+        ],
+        "profileGroup": "Plasma cannon",
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Oath of Moment",
+      "Fire Discipline",
+      "Armorium Cherub"
+    ],
+    "modelGroups": {
+      "long-fang-pack-leader": {
+        "id": "long-fang-pack-leader",
+        "name": "Long Fang Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "long-fangs": {
+        "id": "long-fangs",
+        "name": "Long Fangs",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "long-fang-pack-leader": 1,
+          "long-fangs": 4
+        },
+        "points": 120
+      },
+      {
+        "composition": {
+          "long-fang-pack-leader": 1,
+          "long-fangs": 5
+        },
+        "points": 145
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Long Fangs"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "lukas-the-trickster",
+    "name": "LUKAS THE TRICKSTER",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "claw-of-the-jackalwolf",
+        "name": "Claw of the Jackalwolf",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Pelt of the Doppegangrel",
+      "Last Laugh"
+    ],
+    "modelGroups": {
+      "lukas-the-trickster": {
+        "id": "lukas-the-trickster",
+        "name": "Lukas the Trickster",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lukas-the-trickster": 1
+        },
+        "points": 50
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Lukas the Trickster"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "murderfang",
+    "name": "Murderfang",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 150,
+    "stats": {
+      "movement": 9,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "murderclaws",
+        "name": "Murderclaws",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 14,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Curse of the Wulfen",
+      "Deadly Demise",
+      "Feel No Pain",
+      {
+        "name": "Murder-maker",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Bestial Fury",
+      "Force of Untamed Destruction"
+    ],
+    "modelGroups": {
+      "murderfang": {
+        "id": "murderfang",
+        "name": "Murderfang",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "storm-bolter-murderfang",
+          "heavy-flamer-murderfang",
+          "murderclaws"
+        ],
+        "wargearNames": {
+          "storm-bolter-murderfang": "Storm Bolters",
+          "heavy-flamer-murderfang": "Heavy flamer",
+          "murderclaws": "Murderclaws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "murderfang": 1
+        },
+        "points": 150
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Dreadnought",
+      "Epic Hero",
+      "Imperium",
+      "Vehicle",
+      "Walker",
+      "Wulfen"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "njal-stormcaller",
+    "name": "Njal Stormcaller",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "staff-of-the-stormcaller",
+        "name": "Staff of the Stormcaller",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Psychic",
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "living-lightning-focused-witchfire",
+        "name": "Living Lightning - Focused Witchfire",
+        "range": 24,
+        "attacks": "D6+6",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Hazardous",
+          "Psychic",
+          "Sustained Hits 2"
+        ],
+        "profileGroup": "Living Lightning",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "living-lightning-witchfire",
+        "name": "Living Lightning - Witchfire",
+        "range": 24,
+        "attacks": "D3+3",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Psychic",
+          "Sustained Hits 2"
+        ],
+        "profileGroup": "Living Lightning",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      "Wind Walker",
+      "High Rune Priest (psyker level 3)",
+      "Murderous Hurricane (psychic level 1)",
+      "Storm Caller (psychic level 1)",
+      "Tempest's Wrath (psychic level 1)"
+    ],
+    "modelGroups": {
+      "njal-stormcaller": {
+        "id": "njal-stormcaller",
+        "name": "Njal Stormcaller",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "staff-of-the-stormcaller",
+          "living-lightning"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "staff-of-the-stormcaller": "Staff of the Stormcaller",
+          "living-lightning": "Living Lightning"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "njal-stormcaller": 1
+        },
+        "points": 100
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLOOD CLAWS",
+        "targetId": "blood-claws",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "GREY HUNTERS",
+        "targetId": "grey-hunters",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "WOLF GUARD HEADTAKERS",
+        "targetId": "wolf-guard-headtakers",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Infantry",
+      "Psyker",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "ragnar-blackmane",
+    "name": "Ragnar Blackmane",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "frostfang",
+        "name": "Frostfang",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      "War Howl",
+      "Battle-lust"
+    ],
+    "modelGroups": {
+      "ragnar-blackmane": {
+        "id": "ragnar-blackmane",
+        "name": "Ragnar Blackmane",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol-ragnar-blackmane",
+          "frostfang"
+        ],
+        "wargearNames": {
+          "bolt-pistol-ragnar-blackmane": "Bolt Pistol",
+          "frostfang": "Frostfang"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ragnar-blackmane": 1
+        },
+        "points": 100
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BLOOD CLAWS",
+        "targetId": "blood-claws",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "WOLF GUARD HEADTAKERS",
+        "targetId": "wolf-guard-headtakers",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "skyclaws",
+    "name": "SKYCLAWS",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "flamer",
+        "name": "Flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "grav-gun",
+        "name": "Grav-gun",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 2+"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-gun-standard",
+        "name": "Plasma gun - standard",
+        "range": 24,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma gun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-gun-supercharge",
+        "name": "Plasma gun - supercharge",
+        "range": 24,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma gun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Oath of Moment",
+      "Headstrong"
+    ],
+    "modelGroups": {
+      "skyclaw-pack-leader": {
+        "id": "skyclaw-pack-leader",
+        "name": "Skyclaw Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "skyclaws": {
+        "id": "skyclaws",
+        "name": "Skyclaws",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 14,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skyclaw-pack-leader": 1,
+          "skyclaws": 4
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "skyclaw-pack-leader": 1,
+          "skyclaws": 9
+        },
+        "points": 165
+      },
+      {
+        "composition": {
+          "skyclaw-pack-leader": 1,
+          "skyclaws": 14
+        },
+        "points": 240
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Fly",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Skyclaws"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "stormfang-gunship",
+    "name": "STORMFANG GUNSHIP",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 300,
+    "stats": {
+      "movement": 14,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 6,
+      "objectiveControl": "-"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Hover",
+      "Oath of Moment",
+      "Frozen Prey",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "stormfang-gunship": {
+        "id": "stormfang-gunship",
+        "name": "Stormfang Gunship",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 6,
+          "objectiveControl": "-"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "stormfang-gunship": 1
+        },
+        "points": 300
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aircraft",
+      "Fly",
+      "Imperium",
+      "Stormfang Gunship",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "stormwolf",
+    "name": "STORMWOLF",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 250,
+    "stats": {
+      "movement": 14,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 6,
+      "objectiveControl": "-"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "skyhammer-missile-launcher",
+        "name": "Skyhammer missile launcher",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Fly 2+"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin heavy bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-helfrost-cannon-dispersed",
+        "name": "Twin helfrost cannon - dispersed",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Torrent",
+          "Twin-linked"
+        ],
+        "profileGroup": "Twin helfrost cannon"
+      },
+      {
+        "id": "twin-helfrost-cannon-focused",
+        "name": "Twin helfrost cannon - focused",
+        "range": 36,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 5,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "profileGroup": "Twin helfrost cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-lascannon",
+        "name": "Twin lascannon",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-multi-melta",
+        "name": "Twin multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Hover",
+      "Oath of Moment",
+      "Into the Foe",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "stormwolf": {
+        "id": "stormwolf",
+        "name": "Stormwolf",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 6,
+          "objectiveControl": "-"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "stormwolf": 1
+        },
+        "points": 250
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aircraft",
+      "Fly",
+      "Imperium",
+      "Stormwolf",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "thunderwolf-cavalry",
+    "name": "Thunderwolf Cavalry",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 115,
+    "stats": {
+      "movement": 12,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "teeth-and-claws",
+        "name": "Teeth and Claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "wolf-guard-weapon",
+        "name": "Wolf Guard Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Thunderous Charge",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "thunderwolf-cavalry-pack-leader": {
+        "id": "thunderwolf-cavalry-pack-leader",
+        "name": "Thunderwolf Cavalry Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-1-default-bolt-pistol",
+            "name": "Bolt pistol",
+            "description": "Replace Bolt pistol: Bolt pistol",
+            "groupId": "group-1-thunderwolf-cavalry-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-1-boltgun-storm-shield",
+              "group-1-thunderwolf-cavalry-wgo-mfm-1-plasma-pistol-thunderwolf-cavalry"
+            ]
+          },
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-1-boltgun-storm-shield",
+            "name": "Boltgun and storm shield",
+            "description": "Replace Bolt pistol: Boltgun and storm shield",
+            "groupId": "group-1-thunderwolf-cavalry-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-1-default-bolt-pistol",
+              "group-1-thunderwolf-cavalry-wgo-mfm-1-plasma-pistol-thunderwolf-cavalry"
+            ]
+          },
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-1-plasma-pistol-thunderwolf-cavalry",
+            "name": "Plasma pistol",
+            "description": "Replace Bolt pistol: Plasma pistol",
+            "groupId": "group-1-thunderwolf-cavalry-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-1-default-bolt-pistol",
+              "group-1-thunderwolf-cavalry-wgo-mfm-1-boltgun-storm-shield"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "teeth-and-claws",
+          "wolf-guard-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-1",
+            "name": "Replace Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-1-default-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "teeth-and-claws": "Teeth and Claws",
+          "wolf-guard-weapon": "Wolf Guard weapon"
+        }
+      },
+      "thunderwolf-cavalry": {
+        "id": "thunderwolf-cavalry",
+        "name": "Thunderwolf Cavalry",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-2-default-bolt-pistol",
+            "name": "Bolt pistol",
+            "description": "Replace Bolt pistol: Bolt pistol",
+            "groupId": "group-1-thunderwolf-cavalry-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-2-plasma-pistol-thunderwolf-cavalry",
+              "group-1-thunderwolf-cavalry-wgo-mfm-2-boltgun-storm-shield"
+            ]
+          },
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-2-plasma-pistol-thunderwolf-cavalry",
+            "name": "Plasma pistol",
+            "description": "Replace Bolt pistol: Plasma pistol",
+            "groupId": "group-1-thunderwolf-cavalry-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-2-default-bolt-pistol",
+              "group-1-thunderwolf-cavalry-wgo-mfm-2-boltgun-storm-shield"
+            ]
+          },
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-2-boltgun-storm-shield",
+            "name": "storm shield and Boltgun",
+            "description": "Replace Bolt pistol: storm shield and Boltgun",
+            "groupId": "group-1-thunderwolf-cavalry-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-2-default-bolt-pistol",
+              "group-1-thunderwolf-cavalry-wgo-mfm-2-plasma-pistol-thunderwolf-cavalry"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "teeth-and-claws",
+          "wolf-guard-weapon",
+          "bolt-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-thunderwolf-cavalry-wgo-mfm-2",
+            "name": "Replace Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-thunderwolf-cavalry-wgo-mfm-2-default-bolt-pistol"
+            ],
+            "replaces": [
+              "bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "teeth-and-claws": "Teeth and Claws",
+          "wolf-guard-weapon": "Wolf Guard weapon",
+          "bolt-pistol": "Bolt pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "thunderwolf-cavalry-pack-leader": 1,
+          "thunderwolf-cavalry": 2
+        },
+        "points": 115
+      },
+      {
+        "composition": {
+          "thunderwolf-cavalry-pack-leader": 1,
+          "thunderwolf-cavalry": 5
+        },
+        "points": 240
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "thunderwolf-cavalry-pack-leader": 1,
+              "thunderwolf-cavalry": 2
+            },
+            "points": 115
+          },
+          {
+            "composition": {
+              "thunderwolf-cavalry-pack-leader": 1,
+              "thunderwolf-cavalry": 5
+            },
+            "points": 240
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "thunderwolf-cavalry-pack-leader": 1,
+              "thunderwolf-cavalry": 2
+            },
+            "points": 145
+          },
+          {
+            "composition": {
+              "thunderwolf-cavalry-pack-leader": 1,
+              "thunderwolf-cavalry": 5
+            },
+            "points": 270
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "storm shield": 10
+    },
+    "keywords": [
+      "Explosives",
+      "Imperium",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "ulrik-the-slayer",
+    "name": "Ulrik the Slayer",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 5,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "artificer-crozius-arcanum",
+        "name": "Artificer Crozius Arcanum",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Monster/Vehicle 4+"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Feel No Pain",
+      "Leader",
+      "Slayer's Oath",
+      "Oathbound"
+    ],
+    "modelGroups": {
+      "ulrik-the-slayer": {
+        "id": "ulrik-the-slayer",
+        "name": "Ulrik the Slayer",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 5,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "plasma-pistol",
+          "artificer-crozius-arcanum"
+        ],
+        "wargearNames": {
+          "plasma-pistol": "Plasma pistol",
+          "artificer-crozius-arcanum": "Artificer crozius arcanum"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ulrik-the-slayer": 1
+        },
+        "points": 90
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLOOD CLAWS",
+        "targetId": "blood-claws",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "GREY HUNTERS",
+        "targetId": "grey-hunters",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "WOLF GUARD HEADTAKERS",
+        "targetId": "wolf-guard-headtakers",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Wolf Priest"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "venerable-dreadnought",
+    "name": "Venerable Dreadnought",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 140,
+    "stats": {
+      "movement": 8,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dreadnought-combat-weapon",
+        "name": "Dreadnought Combat Weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "fenrisian-great-axe-strike",
+        "name": "Fenrisian Great Axe - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D3+3",
+        "abilities": [],
+        "profileGroup": "Fenrisian Great Axe",
+        "weaponSkill": 3
+      },
+      {
+        "id": "fenrisian-great-axe-sweep",
+        "name": "Fenrisian Great Axe - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Fenrisian Great Axe",
+        "weaponSkill": 3
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "helfrost-cannon-dispersed",
+        "name": "Helfrost Cannon - Dispersed",
+        "range": 12,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Torrent"
+        ],
+        "profileGroup": "Helfrost Cannon"
+      },
+      {
+        "id": "helfrost-cannon-focused",
+        "name": "Helfrost Cannon - Focused",
+        "range": 36,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 5,
+        "abilities": [],
+        "profileGroup": "Helfrost Cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Fervour of the Ancients",
+      "Blizzard Shield"
+    ],
+    "modelGroups": {
+      "venerable-dreadnought": {
+        "id": "venerable-dreadnought",
+        "name": "Venerable Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-venerable-dreadnought-wgo-mfm-1-default-assault-cannon-dreadnought-combat-weapon",
+            "name": "Assault Cannon and Dreadnought combat weapon",
+            "description": "Replace Assault Cannon and Dreadnought combat weapon: Assault Cannon and Dreadnought combat weapon",
+            "groupId": "group-1-venerable-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-venerable-dreadnought-wgo-mfm-1-blizzard-shield-fenrisian-great-axe"
+            ]
+          },
+          {
+            "id": "group-1-venerable-dreadnought-wgo-mfm-1-blizzard-shield-fenrisian-great-axe",
+            "name": "blizzard shield and Fenrisian great axe",
+            "description": "Replace Assault Cannon and Dreadnought combat weapon: blizzard shield and Fenrisian great axe",
+            "groupId": "group-1-venerable-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-venerable-dreadnought-wgo-mfm-1-default-assault-cannon-dreadnought-combat-weapon"
+            ]
+          },
+          {
+            "id": "group-2-venerable-dreadnought-wgo-mfm-2-helfrost-cannon-venerable-dreadnought",
+            "name": "Helfrost cannon",
+            "description": "Wargear Option: Helfrost cannon",
+            "groupId": "group-2-venerable-dreadnought-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-venerable-dreadnought-wgo-mfm-2-multi-melta"
+            ]
+          },
+          {
+            "id": "group-2-venerable-dreadnought-wgo-mfm-2-multi-melta",
+            "name": "Multi-melta",
+            "description": "Wargear Option: Multi-melta",
+            "groupId": "group-2-venerable-dreadnought-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-venerable-dreadnought-wgo-mfm-2-helfrost-cannon-venerable-dreadnought"
+            ]
+          },
+          {
+            "id": "group-3-venerable-dreadnought-wgo-mfm-3-default-storm-bolter",
+            "name": "Storm Bolters",
+            "description": "Replace Storm Bolters: Storm Bolters",
+            "groupId": "group-3-venerable-dreadnought-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-venerable-dreadnought-wgo-mfm-3-heavy-flamer-venerable-dreadnought"
+            ]
+          },
+          {
+            "id": "group-3-venerable-dreadnought-wgo-mfm-3-heavy-flamer-venerable-dreadnought",
+            "name": "Heavy flamer",
+            "description": "Replace Storm Bolters: Heavy flamer",
+            "groupId": "group-3-venerable-dreadnought-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-venerable-dreadnought-wgo-mfm-3-default-storm-bolter"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "assault-cannon",
+          "dreadnought-combat-weapon",
+          "storm-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-venerable-dreadnought-wgo-mfm-1",
+            "name": "Replace Assault Cannon and Dreadnought combat weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-venerable-dreadnought-wgo-mfm-1-default-assault-cannon-dreadnought-combat-weapon"
+            ],
+            "replaces": [
+              "assault-cannon",
+              "dreadnought-combat-weapon"
+            ]
+          },
+          {
+            "id": "group-2-venerable-dreadnought-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-venerable-dreadnought-wgo-mfm-3",
+            "name": "Replace Storm Bolters",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-venerable-dreadnought-wgo-mfm-3-default-storm-bolter"
+            ],
+            "replaces": [
+              "storm-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "assault-cannon": "Assault Cannon",
+          "dreadnought-combat-weapon": "Dreadnought combat weapon",
+          "storm-bolter": "Storm Bolters"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venerable-dreadnought": 1
+        },
+        "points": 140
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "venerable-dreadnought": 1
+            },
+            "points": 140
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "venerable-dreadnought": 1
+            },
+            "points": 150
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dreadnought",
+      "Imperium",
+      "Smoke",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard",
+    "name": "WOLF GUARD",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 5,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "heirloom-weapon",
+        "name": "Heirloom weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Oath of Moment",
+      "Chosen Companions",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-pack-leader": {
+        "id": "wolf-guard-pack-leader",
+        "name": "Wolf Guard Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 5,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "wolf-guard": {
+        "id": "wolf-guard",
+        "name": "Wolf Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 5,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-pack-leader": 1,
+          "wolf-guard": 4
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "wolf-guard-pack-leader": 1,
+          "wolf-guard": 9
+        },
+        "points": 170
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Wolf Guard"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-battle-leader",
+    "name": "Wolf Guard Battle Leader",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      "Tempered Ferocity",
+      "Heroic Last Stand",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-battle-leader": {
+        "id": "wolf-guard-battle-leader",
+        "name": "Wolf Guard Battle Leader",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-wolf-guard-battle-leader-wgo-mfm-1-default-master-crafted-power-weapon-wolf-guard-battle-leader",
+            "name": "Master-crafted power weapon",
+            "description": "Replace Master-crafted power weapon: Master-crafted power weapon",
+            "groupId": "group-1-wolf-guard-battle-leader-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wolf-guard-battle-leader-wgo-mfm-1-thunder-hammer-wolf-guard-battle-leader"
+            ]
+          },
+          {
+            "id": "group-1-wolf-guard-battle-leader-wgo-mfm-1-thunder-hammer-wolf-guard-battle-leader",
+            "name": "Thunder hammer",
+            "description": "Replace Master-crafted power weapon: Thunder hammer",
+            "groupId": "group-1-wolf-guard-battle-leader-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wolf-guard-battle-leader-wgo-mfm-1-default-master-crafted-power-weapon-wolf-guard-battle-leader"
+            ]
+          },
+          {
+            "id": "group-2-wolf-guard-battle-leader-wgo-mfm-2-default-plasma-pistol-wolf-guard-battle-leader",
+            "name": "Plasma pistol",
+            "description": "Replace Plasma pistol: Plasma pistol",
+            "groupId": "group-2-wolf-guard-battle-leader-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-wolf-guard-battle-leader-wgo-mfm-2-storm-shield"
+            ]
+          },
+          {
+            "id": "group-2-wolf-guard-battle-leader-wgo-mfm-2-storm-shield",
+            "name": "storm shield",
+            "description": "Replace Plasma pistol: storm shield",
+            "groupId": "group-2-wolf-guard-battle-leader-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-wolf-guard-battle-leader-wgo-mfm-2-default-plasma-pistol-wolf-guard-battle-leader"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "master-crafted-power-weapon-wolf-guard-battle-leader",
+          "plasma-pistol-wolf-guard-battle-leader"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wolf-guard-battle-leader-wgo-mfm-1",
+            "name": "Replace Master-crafted power weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wolf-guard-battle-leader-wgo-mfm-1-default-master-crafted-power-weapon-wolf-guard-battle-leader"
+            ],
+            "replaces": [
+              "master-crafted-power-weapon-wolf-guard-battle-leader"
+            ]
+          },
+          {
+            "id": "group-2-wolf-guard-battle-leader-wgo-mfm-2",
+            "name": "Replace Plasma pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-wolf-guard-battle-leader-wgo-mfm-2-default-plasma-pistol-wolf-guard-battle-leader"
+            ],
+            "replaces": [
+              "plasma-pistol-wolf-guard-battle-leader"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "master-crafted-power-weapon-wolf-guard-battle-leader": "Master-crafted power weapon",
+          "plasma-pistol-wolf-guard-battle-leader": "Plasma pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-battle-leader": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLOOD CLAWS",
+        "targetId": "blood-claws",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "GREY HUNTERS",
+        "targetId": "grey-hunters",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "WOLF GUARD HEADTAKERS",
+        "targetId": "wolf-guard-headtakers",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-battle-leader-in-terminator-armour",
+    "name": "WOLF GUARD BATTLE LEADER IN TERMINATOR ARMOUR",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "Oath of Moment",
+      "Tactical Precision",
+      "Huskarl to the Jarl",
+      "Relic Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-battle-leader-in-terminator-armour": {
+        "id": "wolf-guard-battle-leader-in-terminator-armour",
+        "name": "Wolf Guard Battle Leader in Terminator Armour",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-battle-leader-in-terminator-armour": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Terminator",
+      "Wolf Guard Battle Leader in Terminator Armour"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-battle-leader-on-thunderwolf",
+    "name": "WOLF GUARD BATTLE LEADER ON THUNDERWOLF",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 10,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "crushing-teeth-and-claws",
+        "name": "Crushing teeth and claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "relic-weapon",
+        "name": "Relic weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "master-crafted-boltgun",
+        "name": "Master-crafted boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Tactical Precision",
+      {
+        "name": "Aggressive Hunter",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-battle-leader-on-thunderworlf": {
+        "id": "wolf-guard-battle-leader-on-thunderworlf",
+        "name": "Wolf Guard Battle Leader on Thunderworlf",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-battle-leader-on-thunderworlf": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Grenades",
+      "Imperium",
+      "Mounted",
+      "Wolf Guard Battle Leader on Thunderwolf"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-headtakers",
+    "name": "Wolf Guard Headtakers",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "paired-master-crafted-power-weapons",
+        "name": "Paired Master-crafted Power Weapons",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "teeth-and-claws",
+        "name": "Teeth and Claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Let Loose the Wolves",
+      "Hunting Hounds",
+      "Headhunters",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-headtaker": {
+        "id": "wolf-guard-headtaker",
+        "name": "Wolf Guard Headtaker",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [
+          {
+            "id": "group-1-wolf-guard-headtakers-wgo-mfm-1-default-paired-master-crafted-power-weapons",
+            "name": "Paired master-crafted power weapons",
+            "description": "Replace Paired master-crafted power weapons: Paired master-crafted power weapons",
+            "groupId": "group-1-wolf-guard-headtakers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wolf-guard-headtakers-wgo-mfm-1-master-crafted-power-weapon-wolf-guard-headtakers-storm-shield"
+            ]
+          },
+          {
+            "id": "group-1-wolf-guard-headtakers-wgo-mfm-1-master-crafted-power-weapon-wolf-guard-headtakers-storm-shield",
+            "name": "Master-crafted power weapon and storm shield",
+            "description": "Replace Paired master-crafted power weapons: Master-crafted power weapon and storm shield",
+            "groupId": "group-1-wolf-guard-headtakers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wolf-guard-headtakers-wgo-mfm-1-default-paired-master-crafted-power-weapons"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "paired-master-crafted-power-weapons"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wolf-guard-headtakers-wgo-mfm-1",
+            "name": "Replace Paired master-crafted power weapons",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wolf-guard-headtakers-wgo-mfm-1-default-paired-master-crafted-power-weapons"
+            ],
+            "replaces": [
+              "paired-master-crafted-power-weapons"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy bolt pistol",
+          "paired-master-crafted-power-weapons": "Paired master-crafted power weapons"
+        }
+      },
+      "hunting-wolf": {
+        "id": "hunting-wolf",
+        "name": "Hunting Wolf",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 1,
+          "leadership": 8,
+          "objectiveControl": 0
+        },
+        "minQuantity": 0,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "teeth-and-claws-wolf-guard-headtakers"
+        ],
+        "wargearNames": {
+          "teeth-and-claws-wolf-guard-headtakers": "Teeth and claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-headtaker": 3
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "wolf-guard-headtaker": 3,
+          "hunting-wolf": 3
+        },
+        "points": 115
+      },
+      {
+        "composition": {
+          "wolf-guard-headtaker": 6
+        },
+        "points": 170
+      },
+      {
+        "composition": {
+          "wolf-guard-headtaker": 6,
+          "hunting-wolf": 6
+        },
+        "points": 230
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "wolf-guard-headtaker": 3
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "wolf-guard-headtaker": 3,
+              "hunting-wolf": 3
+            },
+            "points": 115
+          },
+          {
+            "composition": {
+              "wolf-guard-headtaker": 6
+            },
+            "points": 170
+          },
+          {
+            "composition": {
+              "wolf-guard-headtaker": 6,
+              "hunting-wolf": 6
+            },
+            "points": 230
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "wolf-guard-headtaker": 3
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "wolf-guard-headtaker": 3,
+              "hunting-wolf": 3
+            },
+            "points": 125
+          },
+          {
+            "composition": {
+              "wolf-guard-headtaker": 6
+            },
+            "points": 180
+          },
+          {
+            "composition": {
+              "wolf-guard-headtaker": 6,
+              "hunting-wolf": 6
+            },
+            "points": 240
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Beasts",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-pack-leader",
+    "name": "WOLF GUARD PACK LEADER",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 30,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Support",
+      "Oath of Moment",
+      "Inspiring Leader",
+      "Pack Leader",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-pack-leader": {
+        "id": "wolf-guard-pack-leader",
+        "name": "Wolf Guard Pack Leader",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-pack-leader": 1
+        },
+        "points": 30
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "LONG FANGS",
+        "targetId": "long-fangs",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Pack Leader",
+      "Wolf Guard Pack Leader"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-pack-leader-in-terminator-armour",
+    "name": "WOLF GUARD PACK LEADER IN TERMINATOR ARMOUR",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 40,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-frag",
+        "name": "Cyclone missile launcher - frag",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Cyclone missile launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-krak",
+        "name": "Cyclone missile launcher - krak",
+        "range": 36,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "profileGroup": "Cyclone missile launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      "Oath of Moment",
+      "Inspiring Leader",
+      "Pack Leader",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-pack-leader-in-terminator-armour": {
+        "id": "wolf-guard-pack-leader-in-terminator-armour",
+        "name": "Wolf Guard Pack Leader in Terminator Armour",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-pack-leader-in-terminator-armour": 1
+        },
+        "points": 40
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "LONG FANGS",
+        "targetId": "long-fangs",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Pack Leader",
+      "Terminator",
+      "Wolf Guard Pack Leader in Terminator Armour"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-pack-leader-with-jump-pack",
+    "name": "WOLF GUARD PACK LEADER WITH JUMP PACK",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 35,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      "Oath of Moment",
+      "Inspiring Leader",
+      "Pack Leader",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-pack-leader-with-jump-pack": {
+        "id": "wolf-guard-pack-leader-with-jump-pack",
+        "name": "Wolf Guard Pack Leader with Jump Pack",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-pack-leader-with-jump-pack": 1
+        },
+        "points": 35
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "SKYCLAWS",
+        "targetId": "skyclaws",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Fly",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Pack Leader",
+      "Wolf Guard Pack Leader with Jump Pack"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-guard-terminators",
+    "name": "Wolf Guard Terminators",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 180,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "relic-greataxe",
+        "name": "Relic Greataxe",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin Lightning Claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Rugged Resilience",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "wolf-guard-terminator-pack-leader": {
+        "id": "wolf-guard-terminator-pack-leader",
+        "name": "Wolf Guard Terminator Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-wolf-guard-terminators-wgo-mfm-1-default-master-crafted-power-weapon-wolf-guard-terminators-storm-bolter-wolf-guard-terminators",
+            "name": "Storm bolter and Master-crafted power weapon",
+            "description": "Replace Storm bolter and Master-crafted power weapon: Storm bolter and Master-crafted power weapon",
+            "groupId": "group-1-wolf-guard-terminators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wolf-guard-terminators-wgo-mfm-1-relic-greataxe",
+              "group-1-wolf-guard-terminators-wgo-mfm-1-twin-lightning-claws-wolf-guard-terminators"
+            ]
+          },
+          {
+            "id": "group-1-wolf-guard-terminators-wgo-mfm-1-relic-greataxe",
+            "name": "Relic greataxe",
+            "description": "Replace Storm bolter and Master-crafted power weapon: Relic greataxe",
+            "groupId": "group-1-wolf-guard-terminators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wolf-guard-terminators-wgo-mfm-1-default-master-crafted-power-weapon-wolf-guard-terminators-storm-bolter-wolf-guard-terminators",
+              "group-1-wolf-guard-terminators-wgo-mfm-1-twin-lightning-claws-wolf-guard-terminators"
+            ]
+          },
+          {
+            "id": "group-1-wolf-guard-terminators-wgo-mfm-1-twin-lightning-claws-wolf-guard-terminators",
+            "name": "Twin lightning claws",
+            "description": "Replace Storm bolter and Master-crafted power weapon: Twin lightning claws",
+            "groupId": "group-1-wolf-guard-terminators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wolf-guard-terminators-wgo-mfm-1-default-master-crafted-power-weapon-wolf-guard-terminators-storm-bolter-wolf-guard-terminators",
+              "group-1-wolf-guard-terminators-wgo-mfm-1-relic-greataxe"
+            ]
+          },
+          {
+            "id": "group-2-wolf-guard-terminators-wgo-mfm-2-storm-shield",
+            "name": "storm shield",
+            "description": "storm shield: storm shield",
+            "groupId": "group-2-wolf-guard-terminators-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "storm-bolter-wolf-guard-terminators",
+          "master-crafted-power-weapon-wolf-guard-terminators"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wolf-guard-terminators-wgo-mfm-1",
+            "name": "Replace Storm bolter and Master-crafted power weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wolf-guard-terminators-wgo-mfm-1-default-master-crafted-power-weapon-wolf-guard-terminators-storm-bolter-wolf-guard-terminators"
+            ],
+            "replaces": [
+              "storm-bolter-wolf-guard-terminators",
+              "master-crafted-power-weapon-wolf-guard-terminators"
+            ]
+          },
+          {
+            "id": "group-2-wolf-guard-terminators-wgo-mfm-2",
+            "name": "storm shield",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "storm-bolter-wolf-guard-terminators": "Storm bolter",
+          "master-crafted-power-weapon-wolf-guard-terminators": "Master-crafted power weapon"
+        }
+      },
+      "wolf-guard-terminator": {
+        "id": "wolf-guard-terminator",
+        "name": "Wolf Guard Terminator",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-wolf-guard-terminators-wgo-mfm-3-default-storm-bolter-wolf-guard-terminators",
+            "name": "Storm bolter",
+            "description": "Replace Storm bolter: Storm bolter",
+            "groupId": "group-1-wolf-guard-terminators-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-wolf-guard-terminators-wgo-mfm-3-storm-shield"
+            ]
+          },
+          {
+            "id": "group-1-wolf-guard-terminators-wgo-mfm-3-storm-shield",
+            "name": "storm shield",
+            "description": "Replace Storm bolter: storm shield",
+            "groupId": "group-1-wolf-guard-terminators-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-wolf-guard-terminators-wgo-mfm-3-default-storm-bolter-wolf-guard-terminators"
+            ]
+          },
+          {
+            "id": "group-2-wolf-guard-terminators-wgo-mfm-4-assault-cannon-wolf-guard-terminators-power-fist",
+            "name": "Assault cannon and Power fist",
+            "description": "Assault cannon and Power fist: Assault cannon and Power fist",
+            "groupId": "group-2-wolf-guard-terminators-wgo-mfm-4"
+          }
+        ],
+        "equippedWargear": [
+          "master-crafted-power-weapon-wolf-guard-terminators",
+          "storm-bolter-wolf-guard-terminators"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wolf-guard-terminators-wgo-mfm-3",
+            "name": "Replace Storm bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wolf-guard-terminators-wgo-mfm-3-default-storm-bolter-wolf-guard-terminators"
+            ],
+            "replaces": [
+              "storm-bolter-wolf-guard-terminators"
+            ]
+          },
+          {
+            "id": "group-2-wolf-guard-terminators-wgo-mfm-4",
+            "name": "Assault cannon and Power fist",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          }
+        ],
+        "wargearNames": {
+          "master-crafted-power-weapon-wolf-guard-terminators": "Master-crafted power weapon",
+          "storm-bolter-wolf-guard-terminators": "Storm bolter"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-guard-terminator-pack-leader": 1,
+          "wolf-guard-terminator": 4
+        },
+        "points": 180
+      },
+      {
+        "composition": {
+          "wolf-guard-terminator-pack-leader": 1,
+          "wolf-guard-terminator": 9
+        },
+        "points": 385
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "wolf-guard-terminator-pack-leader": 1,
+              "wolf-guard-terminator": 4
+            },
+            "points": 180
+          },
+          {
+            "composition": {
+              "wolf-guard-terminator-pack-leader": 1,
+              "wolf-guard-terminator": 9
+            },
+            "points": 385
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "wolf-guard-terminator-pack-leader": 1,
+              "wolf-guard-terminator": 4
+            },
+            "points": 220
+          },
+          {
+            "composition": {
+              "wolf-guard-terminator-pack-leader": 1,
+              "wolf-guard-terminator": 9
+            },
+            "points": 425
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "storm shield": 10
+    },
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-lord-on-thunderwolf",
+    "name": "WOLF LORD ON THUNDERWOLF",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 10,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "crushing-teeth-and-claws",
+        "name": "Crushing teeth and claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "relic-weapon",
+        "name": "Relic weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "master-crafted-boltgun",
+        "name": "Master-crafted boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Rites of Battle",
+      "Speed of the Hunter",
+      "Relic Shield"
+    ],
+    "modelGroups": {
+      "wolf-lord-on-thunderwolf": {
+        "id": "wolf-lord-on-thunderwolf",
+        "name": "Wolf Lord on Thunderwolf",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-lord-on-thunderwolf": 1
+        },
+        "points": 100
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Grenades",
+      "Imperium",
+      "Mounted",
+      "Wolf Lord on Thunderwolf"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-priest",
+    "name": "Wolf Priest",
+    "faction": "Space Wolves",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "crozius-arcanum",
+        "name": "Crozius Arcanum",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "absolvor-bolt-pistol",
+        "name": "Absolvor Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      "Litany of Hate",
+      {
+        "name": "Healing Balms",
+        "phase": [
+          "Command"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "wolf-priest": {
+        "id": "wolf-priest",
+        "name": "Wolf Priest",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "absolvor-bolt-pistol",
+          "crozius-arcanum"
+        ],
+        "wargearNames": {
+          "absolvor-bolt-pistol": "Absolvor bolt pistol",
+          "crozius-arcanum": "Crozius arcanum"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-priest": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLOOD CLAWS",
+        "targetId": "blood-claws",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "GREY HUNTERS",
+        "targetId": "grey-hunters",
+        "targetFaction": "space-wolves"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "WOLF GUARD HEADTAKERS",
+        "targetId": "wolf-guard-headtakers",
+        "targetFaction": "space-wolves"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wolf-scouts",
+    "name": "Wolf Scouts",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 95,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "combat-knife",
+        "name": "Combat Knife",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "runic-stave",
+        "name": "Runic Stave",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "teeth-and-claws",
+        "name": "Teeth and Claws",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "instigator-bolt-carbine",
+        "name": "Instigator Bolt Carbine",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits: non-Monster/Vehicle",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-gun-standard",
+        "name": "Plasma Gun - Standard",
+        "range": 24,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma Gun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-gun-supercharge",
+        "name": "Plasma Gun - Supercharge",
+        "range": 24,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma Gun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "thunderclap",
+        "name": "Thunderclap",
+        "range": 12,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast 1",
+          "Psychic"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Infiltrators",
+      "Scouts",
+      "Hunting Hounds",
+      "Deadly Stalkers",
+      {
+        "name": "Haywire Mine (Once per battle, per unit)",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "wolf-scout-pack-leader": {
+        "id": "wolf-scout-pack-leader",
+        "name": "Wolf Scout Pack Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-1-haywire-mine-once-per-battle-per-unit",
+            "name": "Haywire Mine (Once per battle, per unit)",
+            "description": "Haywire Mine (Once per battle, per unit): Haywire Mine (Once per battle, per unit)",
+            "groupId": "group-1-wolf-scouts-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "power-weapon",
+          "plasma-pistol-wolf-scouts"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-1",
+            "name": "Haywire Mine (Once per battle, per unit)",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "power-weapon": "Power weapon",
+          "plasma-pistol-wolf-scouts": "Plasma pistol"
+        }
+      },
+      "wolf-scout": {
+        "id": "wolf-scout",
+        "name": "Wolf Scout",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-2-default-combat-knife-wolf-scouts-plasma-pistol-wolf-scouts",
+            "name": "Plasma pistol and Combat knife",
+            "description": "Replace Plasma pistol and Combat knife: Plasma pistol and Combat knife",
+            "groupId": "group-1-wolf-scouts-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-plasma-gun",
+              "group-1-wolf-scouts-wgo-mfm-2-bolt-pistol-runic-stave-thunderclap",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-instigator-bolt-carbine-wolf-scouts",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-haywire-mine-once-per-battle-per-unit-plasma-pistol-wolf-scouts"
+            ]
+          },
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-plasma-gun",
+            "name": "Combat knife and Plasma gun",
+            "description": "Replace Plasma pistol and Combat knife: Combat knife and Plasma gun",
+            "groupId": "group-1-wolf-scouts-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wolf-scouts-wgo-mfm-2-default-combat-knife-wolf-scouts-plasma-pistol-wolf-scouts",
+              "group-1-wolf-scouts-wgo-mfm-2-bolt-pistol-runic-stave-thunderclap",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-instigator-bolt-carbine-wolf-scouts",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-haywire-mine-once-per-battle-per-unit-plasma-pistol-wolf-scouts"
+            ]
+          },
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-2-bolt-pistol-runic-stave-thunderclap",
+            "name": "Bolt pistol, Runic stave and Thunderclap",
+            "description": "Replace Plasma pistol and Combat knife: Bolt pistol, Runic stave and Thunderclap",
+            "groupId": "group-1-wolf-scouts-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wolf-scouts-wgo-mfm-2-default-combat-knife-wolf-scouts-plasma-pistol-wolf-scouts",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-plasma-gun",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-instigator-bolt-carbine-wolf-scouts",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-haywire-mine-once-per-battle-per-unit-plasma-pistol-wolf-scouts"
+            ]
+          },
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-instigator-bolt-carbine-wolf-scouts",
+            "name": "Combat knife and Instigator bolt carbine",
+            "description": "Replace Plasma pistol and Combat knife: Combat knife and Instigator bolt carbine",
+            "groupId": "group-1-wolf-scouts-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wolf-scouts-wgo-mfm-2-default-combat-knife-wolf-scouts-plasma-pistol-wolf-scouts",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-plasma-gun",
+              "group-1-wolf-scouts-wgo-mfm-2-bolt-pistol-runic-stave-thunderclap",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-haywire-mine-once-per-battle-per-unit-plasma-pistol-wolf-scouts"
+            ]
+          },
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-haywire-mine-once-per-battle-per-unit-plasma-pistol-wolf-scouts",
+            "name": "Plasma pistol, Combat knife and Haywire Mine (Once per battle, per unit)",
+            "description": "Replace Plasma pistol and Combat knife: Plasma pistol, Combat knife and Haywire Mine (Once per battle, per unit)",
+            "groupId": "group-1-wolf-scouts-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wolf-scouts-wgo-mfm-2-default-combat-knife-wolf-scouts-plasma-pistol-wolf-scouts",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-plasma-gun",
+              "group-1-wolf-scouts-wgo-mfm-2-bolt-pistol-runic-stave-thunderclap",
+              "group-1-wolf-scouts-wgo-mfm-2-combat-knife-wolf-scouts-instigator-bolt-carbine-wolf-scouts"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "plasma-pistol-wolf-scouts",
+          "combat-knife-wolf-scouts"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wolf-scouts-wgo-mfm-2",
+            "name": "Replace Plasma pistol and Combat knife",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wolf-scouts-wgo-mfm-2-default-combat-knife-wolf-scouts-plasma-pistol-wolf-scouts"
+            ],
+            "replaces": [
+              "plasma-pistol-wolf-scouts",
+              "combat-knife-wolf-scouts"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "plasma-pistol-wolf-scouts": "Plasma pistol",
+          "combat-knife-wolf-scouts": "Combat knife"
+        }
+      },
+      "hunting-wolf": {
+        "id": "hunting-wolf",
+        "name": "Hunting Wolf",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 1,
+          "leadership": 8,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "teeth-and-claws-wolf-scouts"
+        ],
+        "wargearNames": {
+          "teeth-and-claws-wolf-scouts": "Teeth and claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wolf-scout-pack-leader": 1,
+          "wolf-scout": 4,
+          "hunting-wolf": 1
+        },
+        "points": 95
+      },
+      {
+        "composition": {
+          "wolf-scout-pack-leader": 1,
+          "wolf-scout": 9,
+          "hunting-wolf": 2
+        },
+        "points": 190
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "wolf-scout-pack-leader": 1,
+              "wolf-scout": 4,
+              "hunting-wolf": 1
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "wolf-scout-pack-leader": 1,
+              "wolf-scout": 9,
+              "hunting-wolf": 2
+            },
+            "points": 190
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "wolf-scout-pack-leader": 1,
+              "wolf-scout": 4,
+              "hunting-wolf": 1
+            },
+            "points": 105
+          },
+          {
+            "composition": {
+              "wolf-scout-pack-leader": 1,
+              "wolf-scout": 9,
+              "hunting-wolf": 2
+            },
+            "points": 200
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Phobos",
+      "Smoke"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wulfen",
+    "name": "Wulfen",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 9,
+      "toughness": 6,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "wulfen-weapons",
+        "name": "Wulfen Weapons",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "stormfrag-auto-launcher",
+        "name": "Stormfrag Auto-launcher",
+        "range": 12,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Blast 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Curse of the Wulfen",
+      "Savage Frenzy",
+      "Death Totem"
+    ],
+    "modelGroups": {
+      "wulfen": {
+        "id": "wulfen",
+        "name": "Wulfen",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 6,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 0
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [
+          {
+            "id": "group-1-wulfen-wgo-mfm-1-default-death-totem",
+            "name": "death totem",
+            "description": "Replace death totem: death totem",
+            "groupId": "group-1-wulfen-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wulfen-wgo-mfm-1-stormfrag-auto-launcher"
+            ]
+          },
+          {
+            "id": "group-1-wulfen-wgo-mfm-1-stormfrag-auto-launcher",
+            "name": "Stormfrag auto-launcher",
+            "description": "Replace death totem: Stormfrag auto-launcher",
+            "groupId": "group-1-wulfen-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wulfen-wgo-mfm-1-default-death-totem"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "wulfen-weapons",
+          "death-totem"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wulfen-wgo-mfm-1",
+            "name": "Replace death totem",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wulfen-wgo-mfm-1-default-death-totem"
+            ],
+            "replaces": [
+              "death-totem"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "wulfen-weapons": "Wulfen weapons",
+          "death-totem": "death totem"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wulfen": 5
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "wulfen": 10
+        },
+        "points": 180
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "wulfen": 5
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "wulfen": 10
+            },
+            "points": 180
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "wulfen": 5
+            },
+            "points": 105
+          },
+          {
+            "composition": {
+              "wulfen": 10
+            },
+            "points": 195
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Wulfen"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wulfen-dreadnought",
+    "name": "Wulfen Dreadnought",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 140,
+    "stats": {
+      "movement": 9,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "fenrisian-great-axe-strike",
+        "name": "Fenrisian Great Axe - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D3+3",
+        "abilities": [],
+        "profileGroup": "Fenrisian Great Axe",
+        "weaponSkill": 3
+      },
+      {
+        "id": "fenrisian-great-axe-sweep",
+        "name": "Fenrisian Great Axe - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Fenrisian Great Axe",
+        "weaponSkill": 3
+      },
+      {
+        "id": "great-wolf-claw",
+        "name": "Great Wolf Claw",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Curse of the Wulfen",
+      "Deadly Demise",
+      "Feel No Pain",
+      {
+        "name": "Bestial Rage",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Violent Fury",
+      "Blizzard Shield"
+    ],
+    "modelGroups": {
+      "wulfen-dreadnought": {
+        "id": "wulfen-dreadnought",
+        "name": "Wulfen Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-wulfen-dreadnought-wgo-mfm-1-default-storm-bolter-wulfen-dreadnought",
+            "name": "Storm Bolters",
+            "description": "Replace Storm Bolters: Storm Bolters",
+            "groupId": "group-1-wulfen-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wulfen-dreadnought-wgo-mfm-1-heavy-flamer-wulfen-dreadnought"
+            ]
+          },
+          {
+            "id": "group-1-wulfen-dreadnought-wgo-mfm-1-heavy-flamer-wulfen-dreadnought",
+            "name": "Heavy flamer",
+            "description": "Replace Storm Bolters: Heavy flamer",
+            "groupId": "group-1-wulfen-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wulfen-dreadnought-wgo-mfm-1-default-storm-bolter-wulfen-dreadnought"
+            ]
+          },
+          {
+            "id": "group-2-wulfen-dreadnought-wgo-mfm-2-default-fenrisian-great-axe",
+            "name": "Fenrisian great axe",
+            "description": "Replace Fenrisian great axe: Fenrisian great axe",
+            "groupId": "group-2-wulfen-dreadnought-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-wulfen-dreadnought-wgo-mfm-2-blizzard-shield"
+            ]
+          },
+          {
+            "id": "group-2-wulfen-dreadnought-wgo-mfm-2-blizzard-shield",
+            "name": "blizzard shield",
+            "description": "Replace Fenrisian great axe: blizzard shield",
+            "groupId": "group-2-wulfen-dreadnought-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-wulfen-dreadnought-wgo-mfm-2-default-fenrisian-great-axe"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "fenrisian-great-axe",
+          "storm-bolter-wulfen-dreadnought",
+          "great-wolf-claw"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wulfen-dreadnought-wgo-mfm-1",
+            "name": "Replace Storm Bolters",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wulfen-dreadnought-wgo-mfm-1-default-storm-bolter-wulfen-dreadnought"
+            ],
+            "replaces": [
+              "storm-bolter-wulfen-dreadnought"
+            ]
+          },
+          {
+            "id": "group-2-wulfen-dreadnought-wgo-mfm-2",
+            "name": "Replace Fenrisian great axe",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-wulfen-dreadnought-wgo-mfm-2-default-fenrisian-great-axe"
+            ],
+            "replaces": [
+              "fenrisian-great-axe"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "fenrisian-great-axe": "Fenrisian great axe",
+          "storm-bolter-wulfen-dreadnought": "Storm Bolters",
+          "great-wolf-claw": "Great wolf claw"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wulfen-dreadnought": 1
+        },
+        "points": 140
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "wulfen-dreadnought": 1
+            },
+            "points": 140
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "wulfen-dreadnought": 1
+            },
+            "points": 150
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dreadnought",
+      "Imperium",
+      "Vehicle",
+      "Walker",
+      "Wulfen"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  },
+  {
+    "id": "wulfen-with-storm-shields",
+    "name": "Wulfen with Storm Shields",
+    "faction": "Space Wolves",
+    "role": "ELITES",
+    "basePoints": 130,
+    "stats": {
+      "movement": 9,
+      "toughness": 6,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 0,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer-hunter",
+        "name": "Thunder Hammer - Hunter",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "Thunder Hammer",
+        "weaponSkill": 3
+      },
+      {
+        "id": "stormfrag-auto-launcher",
+        "name": "Stormfrag Auto-launcher",
+        "range": 12,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Blast 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Curse of the Wulfen",
+      "Hammer Blow",
+      "Death Totem"
+    ],
+    "modelGroups": {
+      "wulfen-with-storm-shield": {
+        "id": "wulfen-with-storm-shield",
+        "name": "Wulfen with Storm Shield",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 6,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 0,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [
+          {
+            "id": "group-1-wulfen-with-storm-shields-wgo-mfm-1-default-stormfrag-auto-launcher",
+            "name": "Stormfrag auto-launcher",
+            "description": "Replace Stormfrag auto-launcher: Stormfrag auto-launcher",
+            "groupId": "group-1-wulfen-with-storm-shields-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wulfen-with-storm-shields-wgo-mfm-1-death-totem"
+            ]
+          },
+          {
+            "id": "group-1-wulfen-with-storm-shields-wgo-mfm-1-death-totem",
+            "name": "death totem",
+            "description": "Replace Stormfrag auto-launcher: death totem",
+            "groupId": "group-1-wulfen-with-storm-shields-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wulfen-with-storm-shields-wgo-mfm-1-default-stormfrag-auto-launcher"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "thunder-hammer-wulfen-with-storm-shields",
+          "stormfrag-auto-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wulfen-with-storm-shields-wgo-mfm-1",
+            "name": "Replace Stormfrag auto-launcher",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wulfen-with-storm-shields-wgo-mfm-1-default-stormfrag-auto-launcher"
+            ],
+            "replaces": [
+              "stormfrag-auto-launcher"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "thunder-hammer-wulfen-with-storm-shields": "Thunder hammer",
+          "stormfrag-auto-launcher": "Stormfrag auto-launcher"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "wulfen-with-storm-shield": 5
+        },
+        "points": 130
+      },
+      {
+        "composition": {
+          "wulfen-with-storm-shield": 10
+        },
+        "points": 275
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "wulfen-with-storm-shield": 5
+            },
+            "points": 130
+          },
+          {
+            "composition": {
+              "wulfen-with-storm-shield": 10
+            },
+            "points": 275
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "wulfen-with-storm-shield": 5
+            },
+            "points": 160
+          },
+          {
+            "composition": {
+              "wulfen-with-storm-shield": 10
+            },
+            "points": 305
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Wulfen"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Space Wolves"
+    ]
+  }
+]

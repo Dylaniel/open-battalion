@@ -1,0 +1,3445 @@
+[
+  {
+    "id": "castellan",
+    "name": "Castellan",
+    "faction": "Black Templars",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "combi-weapon-damnatus",
+        "name": "Combi-weapon - Damnatus",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 2"
+        ],
+        "profileGroup": "Combi-weapon",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon-infernus",
+        "name": "Combi-weapon - Infernus",
+        "range": 12,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast 1",
+          "Torrent"
+        ],
+        "profileGroup": "Combi-weapon"
+      },
+      {
+        "id": "combi-weapon-purgatus",
+        "name": "Combi-weapon - Purgatus",
+        "range": 24,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Combi-weapon",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Support",
+      {
+        "name": "Vehement Aggression",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Support"
+    ],
+    "modelGroups": {
+      "castellan": {
+        "id": "castellan",
+        "name": "Castellan",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-castellan-wgo-mfm-1-default-master-crafted-power-weapon-castellan",
+            "name": "Master-crafted power weapon",
+            "description": "Replace Master-crafted power weapon: Master-crafted power weapon",
+            "groupId": "group-1-castellan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-castellan-wgo-mfm-1-chainsword-castellan"
+            ]
+          },
+          {
+            "id": "group-1-castellan-wgo-mfm-1-chainsword-castellan",
+            "name": "Chainsword",
+            "description": "Replace Master-crafted power weapon: Chainsword",
+            "groupId": "group-1-castellan-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-castellan-wgo-mfm-1-default-master-crafted-power-weapon-castellan"
+            ]
+          },
+          {
+            "id": "group-2-castellan-wgo-mfm-2-default-combi-weapon",
+            "name": "Combi-weapon",
+            "description": "Replace Combi-weapon: Combi-weapon",
+            "groupId": "group-2-castellan-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-castellan-wgo-mfm-2-heavy-bolt-pistol-castellan"
+            ]
+          },
+          {
+            "id": "group-2-castellan-wgo-mfm-2-heavy-bolt-pistol-castellan",
+            "name": "Heavy Bolt Pistol",
+            "description": "Replace Combi-weapon: Heavy Bolt Pistol",
+            "groupId": "group-2-castellan-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-castellan-wgo-mfm-2-default-combi-weapon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "master-crafted-power-weapon-castellan",
+          "combi-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-castellan-wgo-mfm-1",
+            "name": "Replace Master-crafted power weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-castellan-wgo-mfm-1-default-master-crafted-power-weapon-castellan"
+            ],
+            "replaces": [
+              "master-crafted-power-weapon-castellan"
+            ]
+          },
+          {
+            "id": "group-2-castellan-wgo-mfm-2",
+            "name": "Replace Combi-weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-castellan-wgo-mfm-2-default-combi-weapon"
+            ],
+            "replaces": [
+              "combi-weapon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "master-crafted-power-weapon-castellan": "Master-crafted power weapon",
+          "combi-weapon": "Combi-weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "castellan": 1
+        },
+        "points": 65
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "COMPANY HEROES",
+        "targetId": "company-heroes",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "CRUSADER SQUAD",
+        "targetId": "crusader-squad",
+        "targetFaction": "black-templars"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "SWORD BRETHREN SQUAD",
+        "targetId": "sword-brethren-squad",
+        "targetFaction": "black-templars"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Lieutenant",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "chaplain-grimaldus",
+    "name": "Chaplain Grimaldus",
+    "faction": "Black Templars",
+    "role": "HQ",
+    "basePoints": 110,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "artificer-crozius",
+        "name": "Artificer crozius",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Feel No Pain",
+      "Leader",
+      "Temple Relics",
+      "Litanies of the Devout",
+      "Faithful Cenobytes",
+      "Banner of the Emperor Victorious",
+      "Column from the Major Altar",
+      "Water from the Stoup of Elucidation"
+    ],
+    "modelGroups": {
+      "chaplain-grimaldus": {
+        "id": "chaplain-grimaldus",
+        "name": "Chaplain Grimaldus",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "artificer-crozius",
+          "plasma-pistol"
+        ],
+        "wargearNames": {
+          "artificer-crozius": "Artificer crozius",
+          "plasma-pistol": "Plasma pistol"
+        }
+      },
+      "cenobyte-servitor": {
+        "id": "cenobyte-servitor",
+        "name": "Cenobyte Servitor",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 1,
+          "leadership": 8,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon-chaplain-grimaldus"
+        ],
+        "wargearNames": {
+          "close-combat-weapon-chaplain-grimaldus": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaplain-grimaldus": 1,
+          "cenobyte-servitor": 3
+        },
+        "points": 110
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "CRUSADER SQUAD",
+        "targetId": "crusader-squad",
+        "targetFaction": "black-templars"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "SWORD BRETHREN SQUAD",
+        "targetId": "sword-brethren-squad",
+        "targetFaction": "black-templars"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaplain",
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "crusade-ancient",
+    "name": "Crusade Ancient",
+    "faction": "Black Templars",
+    "role": "HQ",
+    "basePoints": 45,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Support",
+      "Vengeful Exhortation",
+      "Martial Honour (Once per battle, per unit)",
+      "Support"
+    ],
+    "modelGroups": {
+      "crusade-ancient": {
+        "id": "crusade-ancient",
+        "name": "Crusade Ancient",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol",
+          "master-crafted-power-weapon-crusade-ancient"
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "master-crafted-power-weapon-crusade-ancient": "Master-crafted power weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "crusade-ancient": 1
+        },
+        "points": 45
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "CRUSADER SQUAD",
+        "targetId": "crusader-squad",
+        "targetFaction": "black-templars"
+      },
+      {
+        "name": "SWORD BRETHREN SQUAD",
+        "targetId": "sword-brethren-squad",
+        "targetFaction": "black-templars"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "crusader-squad",
+    "name": "Crusader Squad",
+    "faction": "Black Templars",
+    "role": "TROOPS",
+    "basePoints": 160,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "combat-knife",
+        "name": "Combat Knife",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "initiate-chainsword",
+        "name": "Initiate Chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "knives-and-fists",
+        "name": "Knives and Fists",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "neophyte-chainsword",
+        "name": "Neophyte Chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-rifle-focused-fire",
+        "name": "Bolt Rifle - Focused Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Bolt Rifle",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-rifle-saturation",
+        "name": "Bolt Rifle - Saturation",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Bolt Rifle",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand Flamer",
+        "range": 9,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "pyreblaster",
+        "name": "Pyreblaster",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 1",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "shotgun",
+        "name": "Shotgun",
+        "range": 18,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Blast 1"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      {
+        "name": "Righteous Zeal",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "sword-brother": {
+        "id": "sword-brother",
+        "name": "Sword Brother",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-1-default-heavy-bolt-pistol",
+            "name": "Heavy bolt pistol",
+            "description": "Replace Heavy bolt pistol: Heavy bolt pistol",
+            "groupId": "group-1-crusader-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-1-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-1-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Replace Heavy bolt pistol: Hand flamer",
+            "groupId": "group-1-crusader-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-1-default-heavy-bolt-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "master-crafted-power-weapon-crusader-squad"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-1",
+            "name": "Replace Heavy bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-crusader-squad-wgo-mfm-1-default-heavy-bolt-pistol"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy bolt pistol",
+          "master-crafted-power-weapon-crusader-squad": "Master-crafted power weapon"
+        }
+      },
+      "initiate": {
+        "id": "initiate",
+        "name": "Initiate",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 5,
+        "maxQuantity": 11,
+        "availableOptions": [
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-2-default-bolt-rifle",
+            "name": "Bolt Rifles",
+            "description": "Replace Bolt Rifles: Bolt Rifles",
+            "groupId": "group-1-crusader-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-2-pyreblaster",
+              "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-power-fist",
+              "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-initiate-chainsword"
+            ]
+          },
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-2-pyreblaster",
+            "name": "Pyreblaster",
+            "description": "Replace Bolt Rifles: Pyreblaster",
+            "groupId": "group-1-crusader-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-2-default-bolt-rifle",
+              "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-power-fist",
+              "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-initiate-chainsword"
+            ]
+          },
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-power-fist",
+            "name": "Heavy bolt pistol and Power fist",
+            "description": "Replace Bolt Rifles: Heavy bolt pistol and Power fist",
+            "groupId": "group-1-crusader-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-2-default-bolt-rifle",
+              "group-1-crusader-squad-wgo-mfm-2-pyreblaster",
+              "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-initiate-chainsword"
+            ]
+          },
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-initiate-chainsword",
+            "name": "Heavy bolt pistol and Initiate Chainsword",
+            "description": "Replace Bolt Rifles: Heavy bolt pistol and Initiate Chainsword",
+            "groupId": "group-1-crusader-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-2-default-bolt-rifle",
+              "group-1-crusader-squad-wgo-mfm-2-pyreblaster",
+              "group-1-crusader-squad-wgo-mfm-2-heavy-bolt-pistol-power-fist"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "bolt-rifle",
+          "knives-and-fists"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-2",
+            "name": "Replace Bolt Rifles",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-crusader-squad-wgo-mfm-2-default-bolt-rifle"
+            ],
+            "replaces": [
+              "bolt-rifle"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "bolt-rifle": "Bolt Rifles",
+          "knives-and-fists": "Knives and Fists"
+        }
+      },
+      "neophyte": {
+        "id": "neophyte",
+        "name": "Neophyte",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 4,
+        "maxQuantity": 8,
+        "availableOptions": [
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-3-default-bolt-pistol-neophyte-chainsword",
+            "name": "Bolt pistol and Neophyte Chainsword",
+            "description": "Replace Bolt pistol and Neophyte Chainsword: Bolt pistol and Neophyte Chainsword",
+            "groupId": "group-1-crusader-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-3-combat-knife-shotgun"
+            ]
+          },
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-3-combat-knife-shotgun",
+            "name": "Shotgun and Combat knife",
+            "description": "Replace Bolt pistol and Neophyte Chainsword: Shotgun and Combat knife",
+            "groupId": "group-1-crusader-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-crusader-squad-wgo-mfm-3-default-bolt-pistol-neophyte-chainsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "neophyte-chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-crusader-squad-wgo-mfm-3",
+            "name": "Replace Bolt pistol and Neophyte Chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-crusader-squad-wgo-mfm-3-default-bolt-pistol-neophyte-chainsword"
+            ],
+            "replaces": [
+              "bolt-pistol",
+              "neophyte-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "neophyte-chainsword": "Neophyte Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sword-brother": 1,
+          "neophyte": 4,
+          "initiate": 5
+        },
+        "points": 160
+      },
+      {
+        "composition": {
+          "sword-brother": 1,
+          "neophyte": 8,
+          "initiate": 11
+        },
+        "points": 305
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "emperors-champion",
+    "name": "Emperor's Champion",
+    "faction": "Black Templars",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 8,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "black-sword-strike",
+        "name": "Black Sword - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Anti-Character 5+",
+          "Devastating Wounds",
+          "Precision"
+        ],
+        "profileGroup": "Black Sword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "black-sword-sweep",
+        "name": "Black Sword - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Black Sword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Lone Operative",
+      "Leader",
+      "Chosen of the Emperor",
+      "Armour of Faith",
+      "Sigismund's Heir"
+    ],
+    "modelGroups": {
+      "emperors-champion": {
+        "id": "emperors-champion",
+        "name": "Emperor's Champion",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "black-sword",
+          "bolt-pistol-emperors-champion"
+        ],
+        "wargearNames": {
+          "black-sword": "Black Sword",
+          "bolt-pistol-emperors-champion": "Bolt Pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "emperors-champion": 1
+        },
+        "points": 100
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "CRUSADER SQUAD",
+        "targetId": "crusader-squad",
+        "targetFaction": "black-templars"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "SWORD BRETHREN SQUAD",
+        "targetId": "sword-brethren-squad",
+        "targetFaction": "black-templars"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "execrator",
+    "name": "Execrator",
+    "faction": "Black Templars",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 5,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "crozius-arcanum",
+        "name": "Crozius Arcanum",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "absolvor-bolt-pistol",
+        "name": "Absolvor Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand Flamer",
+        "range": 9,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      {
+        "name": "Remorseless Persecution",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Condemnatory Annihilation"
+    ],
+    "modelGroups": {
+      "execrator": {
+        "id": "execrator",
+        "name": "Execrator",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 5,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-execrator-wgo-mfm-1-default-absolvor-bolt-pistol",
+            "name": "Absolvor bolt pistol",
+            "description": "Replace Absolvor bolt pistol: Absolvor bolt pistol",
+            "groupId": "group-1-execrator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-execrator-wgo-mfm-1-absolvor-bolt-pistol-master-crafted-power-weapon-execrator",
+              "group-1-execrator-wgo-mfm-1-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-1-execrator-wgo-mfm-1-absolvor-bolt-pistol-master-crafted-power-weapon-execrator",
+            "name": "Master-crafted power weapon and Absolvor bolt pistol",
+            "description": "Replace Absolvor bolt pistol: Master-crafted power weapon and Absolvor bolt pistol",
+            "groupId": "group-1-execrator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-execrator-wgo-mfm-1-default-absolvor-bolt-pistol",
+              "group-1-execrator-wgo-mfm-1-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-1-execrator-wgo-mfm-1-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Replace Absolvor bolt pistol: Hand flamer",
+            "groupId": "group-1-execrator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-execrator-wgo-mfm-1-default-absolvor-bolt-pistol",
+              "group-1-execrator-wgo-mfm-1-absolvor-bolt-pistol-master-crafted-power-weapon-execrator"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "absolvor-bolt-pistol",
+          "crozius-arcanum-execrator"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-execrator-wgo-mfm-1",
+            "name": "Replace Absolvor bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-execrator-wgo-mfm-1-default-absolvor-bolt-pistol"
+            ],
+            "replaces": [
+              "absolvor-bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "absolvor-bolt-pistol": "Absolvor bolt pistol",
+          "crozius-arcanum-execrator": "Crozius arcanum"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "execrator": 1
+        },
+        "points": 65
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CRUSADER SQUAD",
+        "targetId": "crusader-squad",
+        "targetFaction": "black-templars"
+      },
+      {
+        "name": "SWORD BRETHREN SQUAD",
+        "targetId": "sword-brethren-squad",
+        "targetFaction": "black-templars"
+      }
+    ],
+    "keywords": [
+      "Chaplain",
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "gladiator-lancer",
+    "name": "Gladiator Lancer",
+    "faction": "Black Templars",
+    "role": "ELITES",
+    "basePoints": 165,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 12,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "defensive-array",
+        "name": "Defensive Array",
+        "range": 24,
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 6"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "laser-destroyer",
+        "name": "Laser Destroyer",
+        "range": 72,
+        "attacks": 2,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D6+3",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Damaged",
+      "Aquilon Optics"
+    ],
+    "modelGroups": {
+      "gladiator-lancer": {
+        "id": "gladiator-lancer",
+        "name": "Gladiator Lancer",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 12,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-gladiator-lancer-black-templars-wgo-mfm-1-multi-melta",
+            "name": "Multi-melta",
+            "description": "Multi-melta: Multi-melta",
+            "groupId": "group-1-gladiator-lancer-black-templars-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull-gladiator-lancer",
+          "defensive-array-gladiator-lancer",
+          "laser-destroyer"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-gladiator-lancer-black-templars-wgo-mfm-1",
+            "name": "Multi-melta",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull-gladiator-lancer": "Armoured Hull",
+          "defensive-array-gladiator-lancer": "Defensive Array",
+          "laser-destroyer": "Laser Destroyer"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "gladiator-lancer": 1
+        },
+        "points": 165
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "gladiator-lancer": 1
+            },
+            "points": 165
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "gladiator-lancer": 1
+            },
+            "points": 185
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "multi melta": 10
+    },
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "gladiator-reaper",
+    "name": "Gladiator Reaper",
+    "faction": "Black Templars",
+    "role": "ELITES",
+    "basePoints": 165,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 12,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "defensive-array",
+        "name": "Defensive Array",
+        "range": 24,
+        "attacks": 12,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 12"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-onslaught-gatling-cannon",
+        "name": "Twin Heavy Onslaught Gatling Cannon",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds: non-Monster/Vehicle",
+          "Sustained Hits 2: non-Monster/Vehicle",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Damaged",
+      "Reaping Tally"
+    ],
+    "modelGroups": {
+      "gladiator-reaper": {
+        "id": "gladiator-reaper",
+        "name": "Gladiator Reaper",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 12,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-gladiator-reaper-black-templars-wgo-mfm-1-multi-melta",
+            "name": "Multi-melta",
+            "description": "Multi-melta: Multi-melta",
+            "groupId": "group-1-gladiator-reaper-black-templars-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull-gladiator-reaper",
+          "defensive-array-gladiator-reaper",
+          "twin-heavy-onslaught-gatling-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-gladiator-reaper-black-templars-wgo-mfm-1",
+            "name": "Multi-melta",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull-gladiator-reaper": "Armoured Hull",
+          "defensive-array-gladiator-reaper": "Defensive Array",
+          "twin-heavy-onslaught-gatling-cannon": "Twin heavy onslaught gatling cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "gladiator-reaper": 1
+        },
+        "points": 165
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "gladiator-reaper": 1
+            },
+            "points": 165
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "gladiator-reaper": 1
+            },
+            "points": 185
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "multi melta": 10
+    },
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "gladiator-valiant",
+    "name": "Gladiator Valiant",
+    "faction": "Black Templars",
+    "role": "ELITES",
+    "basePoints": 145,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 12,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "defensive-array",
+        "name": "Defensive Array",
+        "range": 24,
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 6"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-las-talon",
+        "name": "Twin Las-talon",
+        "range": 36,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Damaged",
+      "Deadly Demise",
+      "Priority Target Acquisition"
+    ],
+    "modelGroups": {
+      "gladiator-valiant": {
+        "id": "gladiator-valiant",
+        "name": "Gladiator Valiant",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 12,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-gladiator-valiant-black-templars-wgo-mfm-1-multi-melta-gladiator-valiant",
+            "name": "Multi-melta",
+            "description": "Multi-melta: Multi-melta",
+            "groupId": "group-1-gladiator-valiant-black-templars-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull-gladiator-valiant",
+          "defensive-array-gladiator-valiant",
+          "multi-melta-gladiator-valiant",
+          "twin-las-talon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-gladiator-valiant-black-templars-wgo-mfm-1",
+            "name": "Multi-melta",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull-gladiator-valiant": "Armoured Hull",
+          "defensive-array-gladiator-valiant": "Defensive Array",
+          "multi-melta-gladiator-valiant": "Multi-melta",
+          "twin-las-talon": "Twin las-talon"
+        },
+        "equippedCounts": {
+          "multi-melta-gladiator-valiant": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "gladiator-valiant": 1
+        },
+        "points": 145
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "gladiator-valiant": 1
+            },
+            "points": 145
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "gladiator-valiant": 1
+            },
+            "points": 165
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "multi melta": 10
+    },
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "high-marshal-helbrecht",
+    "name": "High Marshal Helbrecht",
+    "faction": "Black Templars",
+    "role": "HQ",
+    "basePoints": 115,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "sword-of-the-high-marshals-strike",
+        "name": "Sword of the High Marshals - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Sword of the High Marshals",
+        "weaponSkill": 2
+      },
+      {
+        "id": "sword-of-the-high-marshals-sweep",
+        "name": "Sword of the High Marshals - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Sword of the High Marshals",
+        "weaponSkill": 2
+      },
+      {
+        "id": "ferocity",
+        "name": "Ferocity",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      {
+        "name": "High Marshal",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Crusade of Wrath"
+    ],
+    "modelGroups": {
+      "high-marshal-helbrecht": {
+        "id": "high-marshal-helbrecht",
+        "name": "High Marshal Helbrecht",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "sword-of-the-high-marshals",
+          "ferocity"
+        ],
+        "wargearNames": {
+          "sword-of-the-high-marshals": "Sword of the High Marshals",
+          "ferocity": "Ferocity"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "high-marshal-helbrecht": 1
+        },
+        "points": 115
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "COMPANY HEROES",
+        "targetId": "company-heroes",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "CRUSADER SQUAD",
+        "targetId": "crusader-squad",
+        "targetFaction": "black-templars"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "SWORD BRETHREN SQUAD",
+        "targetId": "sword-brethren-squad",
+        "targetFaction": "black-templars"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chapter Master",
+      "Character",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "impulsor",
+    "name": "Impulsor",
+    "faction": "Black Templars",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 90,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 11,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "bellicatus-missile-array-frag",
+        "name": "Bellicatus Missile Array - Frag",
+        "range": 48,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 1"
+        ],
+        "profileGroup": "Bellicatus Missile Array",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bellicatus-missile-array-icarus",
+        "name": "Bellicatus Missile Array - Icarus",
+        "range": 48,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+"
+        ],
+        "profileGroup": "Bellicatus Missile Array",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bellicatus-missile-array-krak",
+        "name": "Bellicatus Missile Array - Krak",
+        "range": 48,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D3+3",
+        "abilities": [],
+        "profileGroup": "Bellicatus Missile Array",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "fragstorm-grenade-launchers",
+        "name": "Fragstorm Grenade Launchers",
+        "range": 18,
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "ironhail-heavy-stubber",
+        "name": "Ironhail Heavy Stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolters",
+        "name": "Storm Bolters",
+        "range": 24,
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 4"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Firing Deck",
+      {
+        "name": "Rapid Disembarkation",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Orbital Comms Array",
+      "Shield Dome",
+      "TRANSPORT"
+    ],
+    "modelGroups": {
+      "impulsor": {
+        "id": "impulsor",
+        "name": "Impulsor",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 11,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-impulsor-black-templars-wgo-mfm-1-ironhail-heavy-stubber-impulsor",
+            "name": "Ironhail Heavy Stubber",
+            "description": "Wargear Option: Ironhail Heavy Stubber",
+            "groupId": "group-1-impulsor-black-templars-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-impulsor-black-templars-wgo-mfm-1-multi-melta"
+            ]
+          },
+          {
+            "id": "group-1-impulsor-black-templars-wgo-mfm-1-multi-melta",
+            "name": "Multi-melta",
+            "description": "Wargear Option: Multi-melta",
+            "groupId": "group-1-impulsor-black-templars-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-impulsor-black-templars-wgo-mfm-1-ironhail-heavy-stubber-impulsor"
+            ]
+          },
+          {
+            "id": "group-2-impulsor-black-templars-wgo-mfm-2-default-storm-bolter-impulsor",
+            "name": "Storm Bolters",
+            "description": "Replace Storm Bolters: Storm Bolters",
+            "groupId": "group-2-impulsor-black-templars-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-impulsor-black-templars-wgo-mfm-2-fragstorm-grenade-launcher-impulsor"
+            ]
+          },
+          {
+            "id": "group-2-impulsor-black-templars-wgo-mfm-2-fragstorm-grenade-launcher-impulsor",
+            "name": "Fragstorm Grenade Launchers",
+            "description": "Replace Storm Bolters: Fragstorm Grenade Launchers",
+            "groupId": "group-2-impulsor-black-templars-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-impulsor-black-templars-wgo-mfm-2-default-storm-bolter-impulsor"
+            ]
+          },
+          {
+            "id": "group-3-impulsor-black-templars-wgo-mfm-3-orbital-comms-array",
+            "name": "Orbital Comms Array",
+            "description": "Wargear Option: Orbital Comms Array",
+            "groupId": "group-3-impulsor-black-templars-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-impulsor-black-templars-wgo-mfm-3-bellicatus-missile-array",
+              "group-3-impulsor-black-templars-wgo-mfm-3-shield-dome"
+            ]
+          },
+          {
+            "id": "group-3-impulsor-black-templars-wgo-mfm-3-bellicatus-missile-array",
+            "name": "Bellicatus missile array",
+            "description": "Wargear Option: Bellicatus missile array",
+            "groupId": "group-3-impulsor-black-templars-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-impulsor-black-templars-wgo-mfm-3-orbital-comms-array",
+              "group-3-impulsor-black-templars-wgo-mfm-3-shield-dome"
+            ]
+          },
+          {
+            "id": "group-3-impulsor-black-templars-wgo-mfm-3-shield-dome",
+            "name": "shield dome",
+            "description": "Wargear Option: shield dome",
+            "groupId": "group-3-impulsor-black-templars-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-impulsor-black-templars-wgo-mfm-3-orbital-comms-array",
+              "group-3-impulsor-black-templars-wgo-mfm-3-bellicatus-missile-array"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull-impulsor",
+          "storm-bolter-impulsor"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-impulsor-black-templars-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-impulsor-black-templars-wgo-mfm-2",
+            "name": "Replace Storm Bolters",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-impulsor-black-templars-wgo-mfm-2-default-storm-bolter-impulsor"
+            ],
+            "replaces": [
+              "storm-bolter-impulsor"
+            ]
+          },
+          {
+            "id": "group-3-impulsor-black-templars-wgo-mfm-3",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull-impulsor": "Armoured Hull",
+          "storm-bolter-impulsor": "Storm Bolters"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "impulsor": 1
+        },
+        "points": 90
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "impulsor": 1
+            },
+            "points": 90
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "impulsor": 1
+            },
+            "points": 100
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "bellicatus missile array": 5,
+      "multi melta": 10,
+      "orbital comms array": 10
+    },
+    "keywords": [
+      "Dedicated Transport",
+      "Frame",
+      "Imperium",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "marshal",
+    "name": "Marshal",
+    "faction": "Black Templars",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "combi-weapon-damnatus",
+        "name": "Combi-weapon - Damnatus",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 2"
+        ],
+        "profileGroup": "Combi-weapon",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "combi-weapon-infernus",
+        "name": "Combi-weapon - Infernus",
+        "range": 12,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast 1",
+          "Torrent"
+        ],
+        "profileGroup": "Combi-weapon"
+      },
+      {
+        "id": "combi-weapon-purgatus",
+        "name": "Combi-weapon - Purgatus",
+        "range": 24,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Combi-weapon",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      "Inspirational Exemplar",
+      "Pious Fervour"
+    ],
+    "modelGroups": {
+      "marshal": {
+        "id": "marshal",
+        "name": "Marshal",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-marshal-wgo-mfm-1-default-plasma-pistol",
+            "name": "Plasma pistol",
+            "description": "Replace Plasma pistol: Plasma pistol",
+            "groupId": "group-1-marshal-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-marshal-wgo-mfm-1-combi-weapon"
+            ]
+          },
+          {
+            "id": "group-1-marshal-wgo-mfm-1-combi-weapon",
+            "name": "Combi-weapon",
+            "description": "Replace Plasma pistol: Combi-weapon",
+            "groupId": "group-1-marshal-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-marshal-wgo-mfm-1-default-plasma-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "plasma-pistol",
+          "master-crafted-power-weapon-marshal"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-marshal-wgo-mfm-1",
+            "name": "Replace Plasma pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-marshal-wgo-mfm-1-default-plasma-pistol"
+            ],
+            "replaces": [
+              "plasma-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "plasma-pistol": "Plasma pistol",
+          "master-crafted-power-weapon-marshal": "Master-crafted power weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "marshal": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "CRUSADER SQUAD",
+        "targetId": "crusader-squad",
+        "targetFaction": "black-templars"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "SWORD BRETHREN SQUAD",
+        "targetId": "sword-brethren-squad",
+        "targetFaction": "black-templars"
+      }
+    ],
+    "keywords": [
+      "Captain",
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "repulsor",
+    "name": "Repulsor",
+    "faction": "Black Templars",
+    "role": "ELITES",
+    "basePoints": 200,
+    "stats": {
+      "movement": 10,
+      "toughness": 12,
+      "save": 3,
+      "wounds": 16,
+      "leadership": 6,
+      "objectiveControl": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "defensive-array",
+        "name": "Defensive Array",
+        "range": 24,
+        "attacks": 18,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-onslaught-gatling-cannon",
+        "name": "Heavy Onslaught Gatling Cannon",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds: non-Monster/Vehicle",
+          "Sustained Hits 2: non-Monster/Vehicle"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hunter-slayer-missile",
+        "name": "Hunter-slayer Missile",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Indirect Fire",
+          "One Shot"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "las-talon",
+        "name": "Las-talon",
+        "range": 36,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-lascannon",
+        "name": "Twin Lascannon",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Damaged",
+      "Deadly Demise",
+      {
+        "name": "Combat Embarkation",
+        "phase": [
+          "Charge"
+        ]
+      },
+      "TRANSPORT"
+    ],
+    "modelGroups": {
+      "repulsor": {
+        "id": "repulsor",
+        "name": "Repulsor",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 12,
+          "save": 3,
+          "wounds": 16,
+          "leadership": 6,
+          "objectiveControl": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-repulsor-black-templars-wgo-mfm-1-default-twin-heavy-bolter-repulsor",
+            "name": "Twin Heavy Bolter",
+            "description": "Replace Twin Heavy Bolter: Twin Heavy Bolter",
+            "groupId": "group-1-repulsor-black-templars-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-repulsor-black-templars-wgo-mfm-1-twin-lascannon-repulsor"
+            ]
+          },
+          {
+            "id": "group-1-repulsor-black-templars-wgo-mfm-1-twin-lascannon-repulsor",
+            "name": "Twin lascannon",
+            "description": "Replace Twin Heavy Bolter: Twin lascannon",
+            "groupId": "group-1-repulsor-black-templars-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-repulsor-black-templars-wgo-mfm-1-default-twin-heavy-bolter-repulsor"
+            ]
+          },
+          {
+            "id": "group-2-repulsor-black-templars-wgo-mfm-2-multi-melta",
+            "name": "Multi-melta",
+            "description": "Multi-melta: Multi-melta",
+            "groupId": "group-2-repulsor-black-templars-wgo-mfm-2"
+          },
+          {
+            "id": "group-3-repulsor-black-templars-wgo-mfm-3-default-heavy-onslaught-gatling-cannon-repulsor",
+            "name": "Heavy onslaught gatling cannon",
+            "description": "Replace Heavy onslaught gatling cannon: Heavy onslaught gatling cannon",
+            "groupId": "group-3-repulsor-black-templars-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-repulsor-black-templars-wgo-mfm-3-las-talon-repulsor"
+            ]
+          },
+          {
+            "id": "group-3-repulsor-black-templars-wgo-mfm-3-las-talon-repulsor",
+            "name": "Las-talon",
+            "description": "Replace Heavy onslaught gatling cannon: Las-talon",
+            "groupId": "group-3-repulsor-black-templars-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-repulsor-black-templars-wgo-mfm-3-default-heavy-onslaught-gatling-cannon-repulsor"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull-repulsor",
+          "defensive-array",
+          "heavy-onslaught-gatling-cannon-repulsor",
+          "hunter-slayer-missile",
+          "twin-heavy-bolter-repulsor"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-repulsor-black-templars-wgo-mfm-1",
+            "name": "Replace Twin Heavy Bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-repulsor-black-templars-wgo-mfm-1-default-twin-heavy-bolter-repulsor"
+            ],
+            "replaces": [
+              "twin-heavy-bolter-repulsor"
+            ]
+          },
+          {
+            "id": "group-2-repulsor-black-templars-wgo-mfm-2",
+            "name": "Multi-melta",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-repulsor-black-templars-wgo-mfm-3",
+            "name": "Replace Heavy onslaught gatling cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-repulsor-black-templars-wgo-mfm-3-default-heavy-onslaught-gatling-cannon-repulsor"
+            ],
+            "replaces": [
+              "heavy-onslaught-gatling-cannon-repulsor"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull-repulsor": "Armoured hull",
+          "defensive-array": "Defensive Array",
+          "heavy-onslaught-gatling-cannon-repulsor": "Heavy onslaught gatling cannon",
+          "hunter-slayer-missile": "Hunter-slayer missile",
+          "twin-heavy-bolter-repulsor": "Twin Heavy Bolter"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "repulsor": 1
+        },
+        "points": 200
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "repulsor": 1
+            },
+            "points": 200
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "repulsor": 1
+            },
+            "points": 220
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "multi melta": 10
+    },
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "repulsor-executioner",
+    "name": "Repulsor Executioner",
+    "faction": "Black Templars",
+    "role": "ELITES",
+    "basePoints": 270,
+    "stats": {
+      "movement": 10,
+      "toughness": 12,
+      "save": 3,
+      "wounds": 16,
+      "leadership": 6,
+      "objectiveControl": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "defensive-array",
+        "name": "Defensive Array",
+        "range": 24,
+        "attacks": 18,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-laser-destroyer",
+        "name": "Heavy Laser Destroyer",
+        "range": 72,
+        "attacks": 2,
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+4",
+        "abilities": [
+          "Devastating Wounds",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-onslaught-gatling-cannon",
+        "name": "Heavy Onslaught Gatling Cannon",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds: non-Monster/Vehicle",
+          "Sustained Hits 2: non-Monster/Vehicle"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "macro-plasma-incinerator-standard",
+        "name": "Macro Plasma Incinerator - Standard",
+        "range": 36,
+        "attacks": "D3+3",
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Blast 1"
+        ],
+        "profileGroup": "Macro Plasma Incinerator",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "macro-plasma-incinerator-supercharge",
+        "name": "Macro Plasma Incinerator - Supercharge",
+        "range": 36,
+        "attacks": "D3+3",
+        "strength": 10,
+        "armourPenetration": -4,
+        "damage": 3,
+        "abilities": [
+          "Blast 1",
+          "Hazardous"
+        ],
+        "profileGroup": "Macro Plasma Incinerator",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "multi-melta",
+        "name": "Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Damaged",
+      "Deadly Demise",
+      "Executioner",
+      "TRANSPORT"
+    ],
+    "modelGroups": {
+      "repulsor-executioner": {
+        "id": "repulsor-executioner",
+        "name": "Repulsor Executioner",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 12,
+          "save": 3,
+          "wounds": 16,
+          "leadership": 6,
+          "objectiveControl": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-repulsor-executioner-black-templars-wgo-mfm-1-multi-melta",
+            "name": "Multi-melta",
+            "description": "Multi-melta: Multi-melta",
+            "groupId": "group-1-repulsor-executioner-black-templars-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-repulsor-executioner-black-templars-wgo-mfm-2-default-heavy-laser-destroyer",
+            "name": "Heavy laser destroyer",
+            "description": "Replace Heavy laser destroyer: Heavy laser destroyer",
+            "groupId": "group-2-repulsor-executioner-black-templars-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-repulsor-executioner-black-templars-wgo-mfm-2-macro-plasma-incinerator"
+            ]
+          },
+          {
+            "id": "group-2-repulsor-executioner-black-templars-wgo-mfm-2-macro-plasma-incinerator",
+            "name": "Macro plasma incinerator",
+            "description": "Replace Heavy laser destroyer: Macro plasma incinerator",
+            "groupId": "group-2-repulsor-executioner-black-templars-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-repulsor-executioner-black-templars-wgo-mfm-2-default-heavy-laser-destroyer"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull-repulsor-executioner",
+          "defensive-array",
+          "heavy-laser-destroyer",
+          "heavy-onslaught-gatling-cannon",
+          "twin-heavy-bolter-repulsor-executioner"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-repulsor-executioner-black-templars-wgo-mfm-1",
+            "name": "Multi-melta",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-repulsor-executioner-black-templars-wgo-mfm-2",
+            "name": "Replace Heavy laser destroyer",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-repulsor-executioner-black-templars-wgo-mfm-2-default-heavy-laser-destroyer"
+            ],
+            "replaces": [
+              "heavy-laser-destroyer"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull-repulsor-executioner": "Armoured hull",
+          "defensive-array": "Defensive Array",
+          "heavy-laser-destroyer": "Heavy laser destroyer",
+          "heavy-onslaught-gatling-cannon": "Heavy onslaught gatling cannon",
+          "twin-heavy-bolter-repulsor-executioner": "Twin Heavy Bolter"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "repulsor-executioner": 1
+        },
+        "points": 270
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "repulsor-executioner": 1
+            },
+            "points": 270
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "repulsor-executioner": 1
+            },
+            "points": 290
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "multi melta": 10,
+      "heavy laser destroyer": 10
+    },
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  },
+  {
+    "id": "sword-brethren-squad",
+    "name": "Sword Brethren Squad",
+    "faction": "Black Templars",
+    "role": "ELITES",
+    "basePoints": 105,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin Lightning Claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand Flamer",
+        "range": 9,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      {
+        "name": "Exploit their Cowardice",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "sword-brother": {
+        "id": "sword-brother",
+        "name": "Sword Brother",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 10,
+        "availableOptions": [
+          {
+            "id": "group-1-sword-brethren-squad-wgo-mfm-1-default-heavy-bolt-pistol",
+            "name": "Heavy bolt pistol",
+            "description": "Replace Heavy bolt pistol: Heavy bolt pistol",
+            "groupId": "group-1-sword-brethren-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sword-brethren-squad-wgo-mfm-1-plasma-pistol-sword-brethren-squad",
+              "group-1-sword-brethren-squad-wgo-mfm-1-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-1-sword-brethren-squad-wgo-mfm-1-plasma-pistol-sword-brethren-squad",
+            "name": "Plasma pistol",
+            "description": "Replace Heavy bolt pistol: Plasma pistol",
+            "groupId": "group-1-sword-brethren-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sword-brethren-squad-wgo-mfm-1-default-heavy-bolt-pistol",
+              "group-1-sword-brethren-squad-wgo-mfm-1-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-1-sword-brethren-squad-wgo-mfm-1-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Replace Heavy bolt pistol: Hand flamer",
+            "groupId": "group-1-sword-brethren-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sword-brethren-squad-wgo-mfm-1-default-heavy-bolt-pistol",
+              "group-1-sword-brethren-squad-wgo-mfm-1-plasma-pistol-sword-brethren-squad"
+            ]
+          },
+          {
+            "id": "group-2-sword-brethren-squad-wgo-mfm-2-master-crafted-power-weapon-sword-brethren-squad-plasma-pistol-sword-brethren-squad",
+            "name": "Master-crafted power weapon and Plasma pistol",
+            "description": "Wargear Option: Master-crafted power weapon and Plasma pistol",
+            "groupId": "group-2-sword-brethren-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-sword-brethren-squad-wgo-mfm-2-plasma-pistol-sword-brethren-squad-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-twin-lightning-claws",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-master-crafted-power-weapon-sword-brethren-squad"
+            ]
+          },
+          {
+            "id": "group-2-sword-brethren-squad-wgo-mfm-2-plasma-pistol-sword-brethren-squad-thunder-hammer-sword-brethren-squad",
+            "name": "Thunder hammer and Plasma pistol",
+            "description": "Wargear Option: Thunder hammer and Plasma pistol",
+            "groupId": "group-2-sword-brethren-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-sword-brethren-squad-wgo-mfm-2-master-crafted-power-weapon-sword-brethren-squad-plasma-pistol-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-twin-lightning-claws",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-master-crafted-power-weapon-sword-brethren-squad"
+            ]
+          },
+          {
+            "id": "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-thunder-hammer-sword-brethren-squad",
+            "name": "Hand flamer and Thunder hammer",
+            "description": "Wargear Option: Hand flamer and Thunder hammer",
+            "groupId": "group-2-sword-brethren-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-sword-brethren-squad-wgo-mfm-2-master-crafted-power-weapon-sword-brethren-squad-plasma-pistol-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-plasma-pistol-sword-brethren-squad-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-twin-lightning-claws",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-master-crafted-power-weapon-sword-brethren-squad"
+            ]
+          },
+          {
+            "id": "group-2-sword-brethren-squad-wgo-mfm-2-twin-lightning-claws",
+            "name": "Twin lightning claws",
+            "description": "Wargear Option: Twin lightning claws",
+            "groupId": "group-2-sword-brethren-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-sword-brethren-squad-wgo-mfm-2-master-crafted-power-weapon-sword-brethren-squad-plasma-pistol-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-plasma-pistol-sword-brethren-squad-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-master-crafted-power-weapon-sword-brethren-squad"
+            ]
+          },
+          {
+            "id": "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-master-crafted-power-weapon-sword-brethren-squad",
+            "name": "Hand flamer and Master-crafted power weapon",
+            "description": "Wargear Option: Hand flamer and Master-crafted power weapon",
+            "groupId": "group-2-sword-brethren-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-sword-brethren-squad-wgo-mfm-2-master-crafted-power-weapon-sword-brethren-squad-plasma-pistol-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-plasma-pistol-sword-brethren-squad-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-hand-flamer-thunder-hammer-sword-brethren-squad",
+              "group-2-sword-brethren-squad-wgo-mfm-2-twin-lightning-claws"
+            ]
+          },
+          {
+            "id": "group-3-sword-brethren-squad-wgo-mfm-3-default-chainsword-sword-brethren-squad",
+            "name": "Chainsword",
+            "description": "Replace Chainsword: Chainsword",
+            "groupId": "group-3-sword-brethren-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-sword-brethren-squad-wgo-mfm-3-master-crafted-power-weapon-sword-brethren-squad",
+              "group-3-sword-brethren-squad-wgo-mfm-3-thunder-hammer-sword-brethren-squad"
+            ]
+          },
+          {
+            "id": "group-3-sword-brethren-squad-wgo-mfm-3-master-crafted-power-weapon-sword-brethren-squad",
+            "name": "Master-crafted power weapon",
+            "description": "Replace Chainsword: Master-crafted power weapon",
+            "groupId": "group-3-sword-brethren-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-sword-brethren-squad-wgo-mfm-3-default-chainsword-sword-brethren-squad",
+              "group-3-sword-brethren-squad-wgo-mfm-3-thunder-hammer-sword-brethren-squad"
+            ]
+          },
+          {
+            "id": "group-3-sword-brethren-squad-wgo-mfm-3-thunder-hammer-sword-brethren-squad",
+            "name": "Thunder hammer",
+            "description": "Replace Chainsword: Thunder hammer",
+            "groupId": "group-3-sword-brethren-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-sword-brethren-squad-wgo-mfm-3-default-chainsword-sword-brethren-squad",
+              "group-3-sword-brethren-squad-wgo-mfm-3-master-crafted-power-weapon-sword-brethren-squad"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "chainsword-sword-brethren-squad"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sword-brethren-squad-wgo-mfm-1",
+            "name": "Replace Heavy bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sword-brethren-squad-wgo-mfm-1-default-heavy-bolt-pistol"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol"
+            ]
+          },
+          {
+            "id": "group-2-sword-brethren-squad-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-sword-brethren-squad-wgo-mfm-3",
+            "name": "Replace Chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-sword-brethren-squad-wgo-mfm-3-default-chainsword-sword-brethren-squad"
+            ],
+            "replaces": [
+              "chainsword-sword-brethren-squad"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy bolt pistol",
+          "chainsword-sword-brethren-squad": "Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sword-brother": 4
+        },
+        "points": 105
+      },
+      {
+        "composition": {
+          "sword-brother": 5
+        },
+        "points": 130
+      },
+      {
+        "composition": {
+          "sword-brother": 9
+        },
+        "points": 235
+      },
+      {
+        "composition": {
+          "sword-brother": 10
+        },
+        "points": 260
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "sword-brother": 4
+            },
+            "points": 105
+          },
+          {
+            "composition": {
+              "sword-brother": 5
+            },
+            "points": 130
+          },
+          {
+            "composition": {
+              "sword-brother": 9
+            },
+            "points": 235
+          },
+          {
+            "composition": {
+              "sword-brother": 10
+            },
+            "points": 260
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "sword-brother": 4
+            },
+            "points": 125
+          },
+          {
+            "composition": {
+              "sword-brother": 5
+            },
+            "points": 150
+          },
+          {
+            "composition": {
+              "sword-brother": 9
+            },
+            "points": 255
+          },
+          {
+            "composition": {
+              "sword-brother": 10
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Black Templars"
+    ]
+  }
+]

@@ -1,0 +1,4289 @@
+[
+  {
+    "id": "aberrants",
+    "name": "Aberrants",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 150,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "aberrant-weapons",
+        "name": "Aberrant weapons",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Cult Ambush",
+      "Deep Strike",
+      "Feel No Pain",
+      "Hulking Bodyguards"
+    ],
+    "modelGroups": {
+      "aberrant-hypermorph": {
+        "id": "aberrant-hypermorph",
+        "name": "Aberrant Hypermorph",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "aberrant-weapons"
+        ],
+        "wargearNames": {
+          "aberrant-weapons": "Aberrant weapons"
+        }
+      },
+      "aberrants": {
+        "id": "aberrants",
+        "name": "Aberrants",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "aberrant-weapons"
+        ],
+        "wargearNames": {
+          "aberrant-weapons": "Aberrant weapons"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "aberrant-hypermorph": 1,
+          "aberrants": 4
+        },
+        "points": 150
+      },
+      {
+        "composition": {
+          "aberrant-hypermorph": 1,
+          "aberrants": 9
+        },
+        "points": 300
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "aberrant-hypermorph": 1,
+              "aberrants": 4
+            },
+            "points": 150
+          },
+          {
+            "composition": {
+              "aberrant-hypermorph": 1,
+              "aberrants": 9
+            },
+            "points": 300
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "aberrant-hypermorph": 1,
+              "aberrants": 4
+            },
+            "points": 160
+          },
+          {
+            "composition": {
+              "aberrant-hypermorph": 1,
+              "aberrants": 9
+            },
+            "points": 310
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aberrants",
+      "Great Devourer",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "abominant",
+    "name": "Abominant",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 5,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "power-sledgehammer",
+        "name": "Power sledgehammer",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": "D3+3",
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Feel No Pain",
+      "Leader",
+      "The Chosen One",
+      "Regenerating Gene-mass"
+    ],
+    "modelGroups": {
+      "abominant": {
+        "id": "abominant",
+        "name": "Abominant",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "power-sledgehammer"
+        ],
+        "wargearNames": {
+          "power-sledgehammer": "Power sledgehammer"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "abominant": 1
+        },
+        "points": 95
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "abominant": 1
+            },
+            "points": 95
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "abominant": 1
+            },
+            "points": 105
+          }
+        ]
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ABERRANTS",
+        "targetId": "aberrants",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Abominant",
+      "Character",
+      "Great Devourer",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "achilles-ridgerunners",
+    "name": "Achilles Ridgerunners",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 95,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 8,
+      "leadership": 7,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "achilles-missile-launcher",
+        "name": "Achilles missile launcher",
+        "range": 36,
+        "attacks": 3,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-mining-laser",
+        "name": "Heavy mining laser",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-mortar",
+        "name": "Heavy mortar",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-heavy-stubber",
+        "name": "Twin heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Scouts",
+      "Crossfire",
+      "Flare launcher",
+      {
+        "name": "Survey Augur",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Spotter"
+    ],
+    "modelGroups": {
+      "achilles-ridgerunners": {
+        "id": "achilles-ridgerunners",
+        "name": "Achilles Ridgerunners",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 8,
+          "leadership": 7,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "group-1-achilles-ridgerunners-wgo-mfm-1-default-flare-launcher",
+            "name": "flare launcher",
+            "description": "Replace flare launcher: flare launcher",
+            "groupId": "group-1-achilles-ridgerunners-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-achilles-ridgerunners-wgo-mfm-1-spotter",
+              "group-1-achilles-ridgerunners-wgo-mfm-1-survey-augur"
+            ]
+          },
+          {
+            "id": "group-1-achilles-ridgerunners-wgo-mfm-1-spotter",
+            "name": "spotter",
+            "description": "Replace flare launcher: spotter",
+            "groupId": "group-1-achilles-ridgerunners-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-achilles-ridgerunners-wgo-mfm-1-default-flare-launcher",
+              "group-1-achilles-ridgerunners-wgo-mfm-1-survey-augur"
+            ]
+          },
+          {
+            "id": "group-1-achilles-ridgerunners-wgo-mfm-1-survey-augur",
+            "name": "survey augur",
+            "description": "Replace flare launcher: survey augur",
+            "groupId": "group-1-achilles-ridgerunners-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-achilles-ridgerunners-wgo-mfm-1-default-flare-launcher",
+              "group-1-achilles-ridgerunners-wgo-mfm-1-spotter"
+            ]
+          },
+          {
+            "id": "group-2-achilles-ridgerunners-wgo-mfm-2-default-heavy-mining-laser",
+            "name": "Heavy mining laser",
+            "description": "Replace Heavy mining laser: Heavy mining laser",
+            "groupId": "group-2-achilles-ridgerunners-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-achilles-ridgerunners-wgo-mfm-2-achilles-missile-launcher",
+              "group-2-achilles-ridgerunners-wgo-mfm-2-heavy-mortar"
+            ]
+          },
+          {
+            "id": "group-2-achilles-ridgerunners-wgo-mfm-2-achilles-missile-launcher",
+            "name": "Achilles missile launcher",
+            "description": "Replace Heavy mining laser: Achilles missile launcher",
+            "groupId": "group-2-achilles-ridgerunners-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-achilles-ridgerunners-wgo-mfm-2-default-heavy-mining-laser",
+              "group-2-achilles-ridgerunners-wgo-mfm-2-heavy-mortar"
+            ]
+          },
+          {
+            "id": "group-2-achilles-ridgerunners-wgo-mfm-2-heavy-mortar",
+            "name": "Heavy mortar",
+            "description": "Replace Heavy mining laser: Heavy mortar",
+            "groupId": "group-2-achilles-ridgerunners-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-achilles-ridgerunners-wgo-mfm-2-default-heavy-mining-laser",
+              "group-2-achilles-ridgerunners-wgo-mfm-2-achilles-missile-launcher"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-mining-laser",
+          "twin-heavy-stubber",
+          "armoured-hull-achilles-ridgerunners",
+          "flare-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-achilles-ridgerunners-wgo-mfm-1",
+            "name": "Replace flare launcher",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-achilles-ridgerunners-wgo-mfm-1-default-flare-launcher"
+            ],
+            "replaces": [
+              "flare-launcher"
+            ]
+          },
+          {
+            "id": "group-2-achilles-ridgerunners-wgo-mfm-2",
+            "name": "Replace Heavy mining laser",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-achilles-ridgerunners-wgo-mfm-2-default-heavy-mining-laser"
+            ],
+            "replaces": [
+              "heavy-mining-laser"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-mining-laser": "Heavy mining laser",
+          "twin-heavy-stubber": "Twin heavy stubber",
+          "armoured-hull-achilles-ridgerunners": "Armoured hull",
+          "flare-launcher": "flare launcher"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "achilles-ridgerunners": 1
+        },
+        "points": 95
+      },
+      {
+        "composition": {
+          "achilles-ridgerunners": 2
+        },
+        "points": 160
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "achilles-ridgerunners": 1
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "achilles-ridgerunners": 2
+            },
+            "points": 160
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "achilles-ridgerunners": 1
+            },
+            "points": 105
+          },
+          {
+            "composition": {
+              "achilles-ridgerunners": 2
+            },
+            "points": 170
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "heavy mining laser": 10
+    },
+    "keywords": [
+      "Achilles Ridgerunners",
+      "Great Devourer",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "acolyte-hybrids-with-autopistols",
+    "name": "Acolyte Hybrids with Autopistols",
+    "faction": "Genestealer Cults",
+    "role": "TROOPS",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cult-claws-and-knife",
+        "name": "Cult claws and knife",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "heavy-mining-tool",
+        "name": "Heavy mining tool",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster/Vehicle 4+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "leaders-bio-weapons",
+        "name": "Leader’s bio-weapons",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Monster/Vehicle 4+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Cult Ambush",
+      "Deep Strike",
+      "Claimed for the Cult",
+      {
+        "name": "Cult Icon",
+        "phase": [
+          "Command"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "acolyte-leader": {
+        "id": "acolyte-leader",
+        "name": "Acolyte Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1-default-cult-claws-and-knife",
+            "name": "Cult claws and knife",
+            "description": "Replace Cult claws and knife: Cult claws and knife",
+            "groupId": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1-leaders-cult-weapons"
+            ]
+          },
+          {
+            "id": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1-leaders-cult-weapons",
+            "name": "Leader’s cult weapons",
+            "description": "Replace Cult claws and knife: Leader’s cult weapons",
+            "groupId": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1-default-cult-claws-and-knife"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "cult-claws-and-knife",
+          "autopistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1",
+            "name": "Replace Cult claws and knife",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-1-default-cult-claws-and-knife"
+            ],
+            "replaces": [
+              "cult-claws-and-knife"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "cult-claws-and-knife": "Cult claws and knife",
+          "autopistol": "Autopistol"
+        }
+      },
+      "acolyte-hybrids": {
+        "id": "acolyte-hybrids",
+        "name": "Acolyte Hybrids",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2-default-autopistol-cult-claws-and-knife",
+            "name": "Autopistol and Cult claws and knife",
+            "description": "Replace Autopistol and Cult claws and knife: Autopistol and Cult claws and knife",
+            "groupId": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2-heavy-mining-tool"
+            ]
+          },
+          {
+            "id": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2-heavy-mining-tool",
+            "name": "Heavy mining tool",
+            "description": "Replace Autopistol and Cult claws and knife: Heavy mining tool",
+            "groupId": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2-default-autopistol-cult-claws-and-knife"
+            ]
+          },
+          {
+            "id": "group-2-acolyte-hybrids-with-autopistols-wgo-mfm-3-cult-icon",
+            "name": "cult icon",
+            "description": "cult icon: cult icon",
+            "groupId": "group-2-acolyte-hybrids-with-autopistols-wgo-mfm-3",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "autopistol",
+          "cult-claws-and-knife"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2",
+            "name": "Replace Autopistol and Cult claws and knife",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-acolyte-hybrids-with-autopistols-wgo-mfm-2-default-autopistol-cult-claws-and-knife"
+            ],
+            "replaces": [
+              "autopistol",
+              "cult-claws-and-knife"
+            ]
+          },
+          {
+            "id": "group-2-acolyte-hybrids-with-autopistols-wgo-mfm-3",
+            "name": "cult icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "autopistol": "Autopistol",
+          "cult-claws-and-knife": "Cult claws and knife"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "acolyte-leader": 1,
+          "acolyte-hybrids": 4
+        },
+        "points": 65
+      },
+      {
+        "composition": {
+          "acolyte-leader": 1,
+          "acolyte-hybrids": 9
+        },
+        "points": 120
+      }
+    ],
+    "keywords": [
+      "Acolyte Hybrids",
+      "Acolyte Hybrids with Autopistols",
+      "Battleline",
+      "Great Devourer",
+      "Grenades",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "acolyte-hybrids-with-hand-flamers",
+    "name": "Acolyte Hybrids with Hand Flamers",
+    "faction": "Genestealer Cults",
+    "role": "TROOPS",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cult-claws-and-knife",
+        "name": "Cult claws and knife",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "leaders-cult-weapons",
+        "name": "Leader’s cult weapons",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "demolition-charges",
+        "name": "Demolition charges",
+        "range": 8,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Blast",
+          "Hazardous",
+          "One Shot"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Cult Ambush",
+      "Deep Strike",
+      "Industrialised Destruction",
+      {
+        "name": "Cult Icon",
+        "phase": [
+          "Command"
+        ]
+      },
+      "One Shot"
+    ],
+    "modelGroups": {
+      "acolyte-leader": {
+        "id": "acolyte-leader",
+        "name": "Acolyte Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3-default-cult-claws-and-knife",
+            "name": "Cult claws and knife",
+            "description": "Replace Cult claws and knife: Cult claws and knife",
+            "groupId": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3-leaders-cult-weapons"
+            ]
+          },
+          {
+            "id": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3-leaders-cult-weapons",
+            "name": "Leader’s cult weapons",
+            "description": "Replace Cult claws and knife: Leader’s cult weapons",
+            "groupId": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3-default-cult-claws-and-knife"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "hand-flamer",
+          "cult-claws-and-knife"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3",
+            "name": "Replace Cult claws and knife",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-3-default-cult-claws-and-knife"
+            ],
+            "replaces": [
+              "cult-claws-and-knife"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "hand-flamer": "Hand flamer",
+          "cult-claws-and-knife": "Cult claws and knife"
+        }
+      },
+      "acolyte-hybrids": {
+        "id": "acolyte-hybrids",
+        "name": "Acolyte Hybrids",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1-default-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Replace Hand flamer: Hand flamer",
+            "groupId": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1-demolition-charges-acolyte-hybrids-with-hand-flamers"
+            ]
+          },
+          {
+            "id": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1-demolition-charges-acolyte-hybrids-with-hand-flamers",
+            "name": "Demolition charges",
+            "description": "Replace Hand flamer: Demolition charges",
+            "groupId": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1-default-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-2-acolyte-hybrids-with-hand-flamers-wgo-mfm-2-cult-icon",
+            "name": "cult icon",
+            "description": "cult icon: cult icon",
+            "groupId": "group-2-acolyte-hybrids-with-hand-flamers-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "hand-flamer",
+          "cult-claws-and-knife"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1",
+            "name": "Replace Hand flamer",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-acolyte-hybrids-with-hand-flamers-wgo-mfm-1-default-hand-flamer"
+            ],
+            "replaces": [
+              "hand-flamer"
+            ]
+          },
+          {
+            "id": "group-2-acolyte-hybrids-with-hand-flamers-wgo-mfm-2",
+            "name": "cult icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "hand-flamer": "Hand flamer",
+          "cult-claws-and-knife": "Cult claws and knife"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "acolyte-leader": 1,
+          "acolyte-hybrids": 4
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "acolyte-leader": 1,
+          "acolyte-hybrids": 9
+        },
+        "points": 140
+      }
+    ],
+    "keywords": [
+      "Acolyte Hybrids",
+      "Acolyte Hybrids with Hand Flamers",
+      "Battleline",
+      "Great Devourer",
+      "Grenades",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "acolyte-iconward",
+    "name": "Acolyte Iconward",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cult-claws",
+        "name": "Cult claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "Scouts",
+      "Nexus of Devotion",
+      "Summon the Cult"
+    ],
+    "modelGroups": {
+      "acolyte-iconward": {
+        "id": "acolyte-iconward",
+        "name": "Acolyte Iconward",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "cult-claws",
+          "autopistol-acolyte-iconward"
+        ],
+        "wargearNames": {
+          "cult-claws": "Cult claws",
+          "autopistol-acolyte-iconward": "Autopistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "acolyte-iconward": 1
+        },
+        "points": 50
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Acolyte Iconward",
+      "Character",
+      "Great Devourer",
+      "Grenades",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "atalan-jackals",
+    "name": "Atalan Jackals",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "atalan-power-weapon",
+        "name": "Atalan power weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "atalan-incinerator",
+        "name": "Atalan incinerator",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "atalan-small-arms",
+        "name": "Atalan small arms",
+        "range": 12,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "grenade-launcher-frag",
+        "name": "Grenade launcher - Frag",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Grenade launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "grenade-launcher-krak",
+        "name": "Grenade launcher - Krak",
+        "range": 24,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [],
+        "profileGroup": "Grenade launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-stubber",
+        "name": "Heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "mining-laser",
+        "name": "Mining laser",
+        "range": 24,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Cult Ambush",
+      "Scouts",
+      "Stealth",
+      "Outrider Gangs",
+      {
+        "name": "Demolition Run",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "atalan-jackals": {
+        "id": "atalan-jackals",
+        "name": "Atalan Jackals",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 8,
+        "availableOptions": [
+          {
+            "id": "group-1-atalan-jackals-wgo-mfm-1-default-close-combat-weapon",
+            "name": "Close combat weapon",
+            "description": "Replace Close combat weapon: Close combat weapon",
+            "groupId": "group-1-atalan-jackals-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-atalan-jackals-wgo-mfm-1-atalan-power-weapon"
+            ]
+          },
+          {
+            "id": "group-1-atalan-jackals-wgo-mfm-1-atalan-power-weapon",
+            "name": "Atalan power weapon",
+            "description": "Replace Close combat weapon: Atalan power weapon",
+            "groupId": "group-1-atalan-jackals-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-atalan-jackals-wgo-mfm-1-default-close-combat-weapon"
+            ]
+          },
+          {
+            "id": "group-2-atalan-jackals-wgo-mfm-2-default-atalan-small-arms",
+            "name": "Atalan small arms",
+            "description": "Replace Atalan small arms: Atalan small arms",
+            "groupId": "group-2-atalan-jackals-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-atalan-jackals-wgo-mfm-2-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-2-atalan-jackals-wgo-mfm-2-grenade-launcher",
+            "name": "Grenade launcher",
+            "description": "Replace Atalan small arms: Grenade launcher",
+            "groupId": "group-2-atalan-jackals-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-atalan-jackals-wgo-mfm-2-default-atalan-small-arms"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "atalan-small-arms",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-atalan-jackals-wgo-mfm-1",
+            "name": "Replace Close combat weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-atalan-jackals-wgo-mfm-1-default-close-combat-weapon"
+            ],
+            "replaces": [
+              "close-combat-weapon"
+            ]
+          },
+          {
+            "id": "group-2-atalan-jackals-wgo-mfm-2",
+            "name": "Replace Atalan small arms",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-atalan-jackals-wgo-mfm-2-default-atalan-small-arms"
+            ],
+            "replaces": [
+              "atalan-small-arms"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "atalan-small-arms": "Atalan small arms",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      },
+      "atalan-wolfquads": {
+        "id": "atalan-wolfquads",
+        "name": "Atalan Wolfquads",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "group-1-atalan-jackals-wgo-mfm-3-default-heavy-stubber",
+            "name": "Heavy stubber",
+            "description": "Replace Heavy stubber: Heavy stubber",
+            "groupId": "group-1-atalan-jackals-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-atalan-jackals-wgo-mfm-3-mining-laser",
+              "group-1-atalan-jackals-wgo-mfm-3-atalan-incinerator"
+            ]
+          },
+          {
+            "id": "group-1-atalan-jackals-wgo-mfm-3-mining-laser",
+            "name": "Mining laser",
+            "description": "Replace Heavy stubber: Mining laser",
+            "groupId": "group-1-atalan-jackals-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-atalan-jackals-wgo-mfm-3-default-heavy-stubber",
+              "group-1-atalan-jackals-wgo-mfm-3-atalan-incinerator"
+            ]
+          },
+          {
+            "id": "group-1-atalan-jackals-wgo-mfm-3-atalan-incinerator",
+            "name": "Atalan incinerator",
+            "description": "Replace Heavy stubber: Atalan incinerator",
+            "groupId": "group-1-atalan-jackals-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-atalan-jackals-wgo-mfm-3-default-heavy-stubber",
+              "group-1-atalan-jackals-wgo-mfm-3-mining-laser"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "atalan-small-arms",
+          "heavy-stubber",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-atalan-jackals-wgo-mfm-3",
+            "name": "Replace Heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-atalan-jackals-wgo-mfm-3-default-heavy-stubber"
+            ],
+            "replaces": [
+              "heavy-stubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "atalan-small-arms": "Atalan small arms",
+          "heavy-stubber": "Heavy stubber",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "atalan-jackals": 4,
+          "atalan-wolfquads": 1
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "atalan-jackals": 8,
+          "atalan-wolfquads": 2
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "atalan-jackals": 4,
+              "atalan-wolfquads": 1
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "atalan-jackals": 8,
+              "atalan-wolfquads": 2
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "atalan-jackals": 4,
+              "atalan-wolfquads": 1
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "atalan-jackals": 8,
+              "atalan-wolfquads": 2
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Atalan Jackals",
+      "Great Devourer",
+      "Grenades",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "benefictus",
+    "name": "Benefictus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "psionic-cascade-focused-witchfire",
+        "name": "Psionic Cascade - Focused witchfire",
+        "range": 18,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Hazardous",
+          "Ignores Cover",
+          "Psychic"
+        ],
+        "profileGroup": "Psionic Cascade",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "psionic-cascade-witchfire",
+        "name": "Psionic Cascade - Witchfire",
+        "range": 18,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Ignores Cover",
+          "Psychic"
+        ],
+        "profileGroup": "Psionic Cascade",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      "Bio-horror Disruption",
+      "Psionic Shield",
+      "Support"
+    ],
+    "modelGroups": {
+      "benefictus": {
+        "id": "benefictus",
+        "name": "Benefictus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "psionic-cascade",
+          "close-combat-weapon-benefictus"
+        ],
+        "wargearNames": {
+          "psionic-cascade": "Psionic Cascade",
+          "close-combat-weapon-benefictus": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "benefictus": 1
+        },
+        "points": 75
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Benefictus",
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Psyker"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "biophagus",
+    "name": "Biophagus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "injector-goad",
+        "name": "Injector goad",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Infantry 2+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "chemical-vials",
+        "name": "Chemical vials",
+        "range": 6,
+        "attacks": 1,
+        "strength": 1,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 2+"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      "Twisted Science",
+      "Biological Warfare",
+      "Alchemicus Familiar",
+      "Support"
+    ],
+    "modelGroups": {
+      "biophagus": {
+        "id": "biophagus",
+        "name": "Biophagus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "autopistol-biophagus",
+          "chemical-vials",
+          "injector-goad",
+          "alchemicus-familiar"
+        ],
+        "wargearNames": {
+          "autopistol-biophagus": "Autopistol",
+          "chemical-vials": "Chemical vials",
+          "injector-goad": "Injector goad",
+          "alchemicus-familiar": "Alchemicus Familiar"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "biophagus": 1
+        },
+        "points": 50
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "ABERRANTS",
+        "targetId": "aberrants",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Biophagus",
+      "Character",
+      "Great Devourer",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "clamavus",
+    "name": "Clamavus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      {
+        "name": "Voice of New Truths",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Scrambler Array",
+      "Support"
+    ],
+    "modelGroups": {
+      "clamavus": {
+        "id": "clamavus",
+        "name": "Clamavus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon-clamavus",
+          "autopistol-clamavus"
+        ],
+        "wargearNames": {
+          "close-combat-weapon-clamavus": "Close combat weapon",
+          "autopistol-clamavus": "Autopistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "clamavus": 1
+        },
+        "points": 50
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Clamavus",
+      "Great Devourer",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "goliath-rockgrinder",
+    "name": "Goliath Rockgrinder",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 110,
+    "stats": {
+      "movement": 12,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "drilldozer-blade",
+        "name": "Drilldozer blade",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "clearance-incinerator",
+        "name": "Clearance incinerator",
+        "range": 12,
+        "attacks": "2D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "demolition-charge-cache",
+        "name": "Demolition charge cache",
+        "range": 8,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Blast",
+          "Hazardous"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "heavy-mining-laser",
+        "name": "Heavy mining laser",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-seismic-cannon",
+        "name": "Heavy seismic cannon",
+        "range": 24,
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-stubber",
+        "name": "Heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Firing Deck",
+      "Grinding Line-breaker (Once per phase, per unit)",
+      "Damaged: 1-3 WOUNDS REMAINING",
+      "Transport"
+    ],
+    "modelGroups": {
+      "goliath-rockgrinder": {
+        "id": "goliath-rockgrinder",
+        "name": "Goliath Rockgrinder",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-goliath-rockgrinder-wgo-mfm-1-default-heavy-mining-laser",
+            "name": "Heavy mining laser",
+            "description": "Replace Heavy mining laser: Heavy mining laser",
+            "groupId": "group-1-goliath-rockgrinder-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-goliath-rockgrinder-wgo-mfm-1-heavy-seismic-cannon",
+              "group-1-goliath-rockgrinder-wgo-mfm-1-clearance-incinerator"
+            ]
+          },
+          {
+            "id": "group-1-goliath-rockgrinder-wgo-mfm-1-heavy-seismic-cannon",
+            "name": "Heavy seismic cannon",
+            "description": "Replace Heavy mining laser: Heavy seismic cannon",
+            "groupId": "group-1-goliath-rockgrinder-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-goliath-rockgrinder-wgo-mfm-1-default-heavy-mining-laser",
+              "group-1-goliath-rockgrinder-wgo-mfm-1-clearance-incinerator"
+            ]
+          },
+          {
+            "id": "group-1-goliath-rockgrinder-wgo-mfm-1-clearance-incinerator",
+            "name": "Clearance incinerator",
+            "description": "Replace Heavy mining laser: Clearance incinerator",
+            "groupId": "group-1-goliath-rockgrinder-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-goliath-rockgrinder-wgo-mfm-1-default-heavy-mining-laser",
+              "group-1-goliath-rockgrinder-wgo-mfm-1-heavy-seismic-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-mining-laser",
+          "demolition-charge-cache",
+          "drilldozer-blade",
+          "heavy-stubber-goliath-rockgrinder"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-goliath-rockgrinder-wgo-mfm-1",
+            "name": "Replace Heavy mining laser",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-goliath-rockgrinder-wgo-mfm-1-default-heavy-mining-laser"
+            ],
+            "replaces": [
+              "heavy-mining-laser"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-mining-laser": "Heavy mining laser",
+          "demolition-charge-cache": "Demolition charge cache",
+          "drilldozer-blade": "Drilldozer blade",
+          "heavy-stubber-goliath-rockgrinder": "Heavy stubber"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "goliath-rockgrinder": 1
+        },
+        "points": 110
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "goliath-rockgrinder": 1
+            },
+            "points": 110
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "goliath-rockgrinder": 1
+            },
+            "points": 120
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Frame",
+      "Goliath Rockgrinder",
+      "Great Devourer",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "goliath-truck",
+    "name": "Goliath Truck",
+    "faction": "Genestealer Cults",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "demolition-charge-cache",
+        "name": "Demolition charge cache",
+        "range": 8,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Blast",
+          "Hazardous"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "heavy-stubber",
+        "name": "Heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-autocannon",
+        "name": "Twin autocannon",
+        "range": 48,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Firing Deck",
+      {
+        "name": "Fire Support",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Transport"
+    ],
+    "modelGroups": {
+      "goliath-truck": {
+        "id": "goliath-truck",
+        "name": "Goliath Truck",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "demolition-charge-cache",
+          "heavy-stubber-goliath-truck",
+          "armoured-hull",
+          "twin-autocannon"
+        ],
+        "wargearNames": {
+          "demolition-charge-cache": "Demolition charge cache",
+          "heavy-stubber-goliath-truck": "Heavy stubber",
+          "armoured-hull": "Armoured hull",
+          "twin-autocannon": "Twin autocannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "goliath-truck": 1
+        },
+        "points": 75
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "goliath-truck": 1
+            },
+            "points": 75
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "goliath-truck": 1
+            },
+            "points": 85
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dedicated Transport",
+      "Frame",
+      "Goliath Truck",
+      "Great Devourer",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "hybrid-metamorphs",
+    "name": "Hybrid Metamorphs",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "leaders-cult-weapons",
+        "name": "Leader’s cult weapons",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "metamorph-mutations-strike",
+        "name": "Metamorph mutations - Strike",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Metamorph mutations",
+        "weaponSkill": 3
+      },
+      {
+        "id": "metamorph-mutations-sweep",
+        "name": "Metamorph mutations - Sweep",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Metamorph mutations",
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Cult Ambush",
+      "Deep Strike",
+      "Feel No Pain",
+      "Scouts",
+      {
+        "name": "Brood Surge",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Cult Icon",
+        "phase": [
+          "Command"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "metamorph-leader": {
+        "id": "metamorph-leader",
+        "name": "Metamorph Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-hybrid-metamorphs-wgo-mfm-3-default-autopistol",
+            "name": "Autopistol",
+            "description": "Replace Autopistol: Autopistol",
+            "groupId": "group-1-hybrid-metamorphs-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-hybrid-metamorphs-wgo-mfm-3-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-1-hybrid-metamorphs-wgo-mfm-3-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Replace Autopistol: Hand flamer",
+            "groupId": "group-1-hybrid-metamorphs-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-hybrid-metamorphs-wgo-mfm-3-default-autopistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "autopistol",
+          "leaders-cult-weapons-hybrid-metamorphs"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hybrid-metamorphs-wgo-mfm-3",
+            "name": "Replace Autopistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hybrid-metamorphs-wgo-mfm-3-default-autopistol"
+            ],
+            "replaces": [
+              "autopistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "autopistol": "Autopistol",
+          "leaders-cult-weapons-hybrid-metamorphs": "Leader’s cult weapons"
+        }
+      },
+      "hybrid-metamorphs": {
+        "id": "hybrid-metamorphs",
+        "name": "Hybrid Metamorphs",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-hybrid-metamorphs-wgo-mfm-1-default-autopistol",
+            "name": "Autopistol",
+            "description": "Replace Autopistol: Autopistol",
+            "groupId": "group-1-hybrid-metamorphs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hybrid-metamorphs-wgo-mfm-1-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-1-hybrid-metamorphs-wgo-mfm-1-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Replace Autopistol: Hand flamer",
+            "groupId": "group-1-hybrid-metamorphs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hybrid-metamorphs-wgo-mfm-1-default-autopistol"
+            ]
+          },
+          {
+            "id": "group-2-hybrid-metamorphs-wgo-mfm-2-cult-icon",
+            "name": "cult icon",
+            "description": "cult icon: cult icon",
+            "groupId": "group-2-hybrid-metamorphs-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "autopistol",
+          "metamorph-mutations"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hybrid-metamorphs-wgo-mfm-1",
+            "name": "Replace Autopistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hybrid-metamorphs-wgo-mfm-1-default-autopistol"
+            ],
+            "replaces": [
+              "autopistol"
+            ]
+          },
+          {
+            "id": "group-2-hybrid-metamorphs-wgo-mfm-2",
+            "name": "cult icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "autopistol": "Autopistol",
+          "metamorph-mutations": "Metamorph mutations"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "metamorph-leader": 1,
+          "hybrid-metamorphs": 4
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "metamorph-leader": 1,
+          "hybrid-metamorphs": 9
+        },
+        "points": 140
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "metamorph-leader": 1,
+              "hybrid-metamorphs": 4
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "metamorph-leader": 1,
+              "hybrid-metamorphs": 9
+            },
+            "points": 140
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "metamorph-leader": 1,
+              "hybrid-metamorphs": 4
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "metamorph-leader": 1,
+              "hybrid-metamorphs": 9
+            },
+            "points": 150
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Great Devourer",
+      "Grenades",
+      "Hybrid Metamorphs",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "jackal-alphus",
+    "name": "Jackal Alphus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 55,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cult-sniper-rifle",
+        "name": "Cult sniper rifle",
+        "range": 36,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Scouts",
+      "Stealth",
+      {
+        "name": "Priority Target",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Master Outrider"
+    ],
+    "modelGroups": {
+      "jackal-alphus": {
+        "id": "jackal-alphus",
+        "name": "Jackal Alphus",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "cult-sniper-rifle-jackal-alphus",
+          "autopistol-jackal-alphus",
+          "close-combat-weapon-jackal-alphus"
+        ],
+        "wargearNames": {
+          "cult-sniper-rifle-jackal-alphus": "Cult sniper rifle",
+          "autopistol-jackal-alphus": "Autopistol",
+          "close-combat-weapon-jackal-alphus": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "jackal-alphus": 1
+        },
+        "points": 55
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ATALAN JACKALS",
+        "targetId": "atalan-jackals",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Grenades",
+      "Jackal Alphus",
+      "Mounted"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "kelermorph",
+    "name": "Kelermorph",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "liberator-autostubs",
+        "name": "Liberator autostubs",
+        "range": 12,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Lone Operative",
+      "Heroic Fusillade",
+      {
+        "name": "Hypersensory Abilities",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "kelermorph": {
+        "id": "kelermorph",
+        "name": "Kelermorph",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon-kelermorph",
+          "liberator-autostubs"
+        ],
+        "wargearNames": {
+          "close-combat-weapon-kelermorph": "Close combat weapon",
+          "liberator-autostubs": "Liberator autostubs"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kelermorph": 1
+        },
+        "points": 60
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Kelermorph"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "locus",
+    "name": "Locus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 35,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "locus-blades",
+        "name": "Locus blades",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Fights First",
+      "Support",
+      "Sudden Assault",
+      "Bodyguard",
+      "Support"
+    ],
+    "modelGroups": {
+      "locus": {
+        "id": "locus",
+        "name": "Locus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "locus-blades"
+        ],
+        "wargearNames": {
+          "locus-blades": "Locus blades"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "locus": 1
+        },
+        "points": 35
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Locus"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "magus",
+    "name": "Magus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "force-stave",
+        "name": "Force stave",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Leader",
+      "Spiritual Leader",
+      "Mind Control",
+      {
+        "name": "Psychic Familiar",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "magus": {
+        "id": "magus",
+        "name": "Magus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "force-stave",
+          "autopistol-magus"
+        ],
+        "wargearNames": {
+          "force-stave": "Force stave",
+          "autopistol-magus": "Autopistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "magus": 1
+        },
+        "points": 50
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Magus",
+      "Psyker"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "neophyte-hybrids",
+    "name": "Neophyte Hybrids",
+    "faction": "Genestealer Cults",
+    "role": "TROOPS",
+    "basePoints": 70,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "anointed-pistol",
+        "name": "Anointed pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "flamer",
+        "name": "Flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "grenade-launcher-frag",
+        "name": "Grenade launcher - Frag",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Grenade launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "grenade-launcher-krak",
+        "name": "Grenade launcher - Krak",
+        "range": 24,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [],
+        "profileGroup": "Grenade launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-stubber",
+        "name": "Heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "hybrid-firearm",
+        "name": "Hybrid firearm",
+        "range": 24,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "mining-laser",
+        "name": "Mining laser",
+        "range": 24,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "seismic-cannon",
+        "name": "Seismic cannon",
+        "range": 24,
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Heavy",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "webber",
+        "name": "Webber",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Cult Ambush",
+      "Deep Strike",
+      "A Plan Generations in the Making",
+      {
+        "name": "Cult Icon",
+        "phase": [
+          "Command"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "neophyte-leader": {
+        "id": "neophyte-leader",
+        "name": "Neophyte Leader",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-neophyte-hybrids-wgo-mfm-3-default-close-combat-weapon-neophyte-hybrids-hybrid-firearm",
+            "name": "Hybrid firearm and Close combat weapon",
+            "description": "Replace Hybrid firearm and Close combat weapon: Hybrid firearm and Close combat weapon",
+            "groupId": "group-1-neophyte-hybrids-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-neophyte-hybrids-wgo-mfm-3-anointed-pistol-power-weapon",
+              "group-1-neophyte-hybrids-wgo-mfm-3-anointed-pistol-chainsword"
+            ]
+          },
+          {
+            "id": "group-1-neophyte-hybrids-wgo-mfm-3-anointed-pistol-power-weapon",
+            "name": "Power weapon and Anointed pistol",
+            "description": "Replace Hybrid firearm and Close combat weapon: Power weapon and Anointed pistol",
+            "groupId": "group-1-neophyte-hybrids-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-neophyte-hybrids-wgo-mfm-3-default-close-combat-weapon-neophyte-hybrids-hybrid-firearm",
+              "group-1-neophyte-hybrids-wgo-mfm-3-anointed-pistol-chainsword"
+            ]
+          },
+          {
+            "id": "group-1-neophyte-hybrids-wgo-mfm-3-anointed-pistol-chainsword",
+            "name": "Chainsword and Anointed pistol",
+            "description": "Replace Hybrid firearm and Close combat weapon: Chainsword and Anointed pistol",
+            "groupId": "group-1-neophyte-hybrids-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-neophyte-hybrids-wgo-mfm-3-default-close-combat-weapon-neophyte-hybrids-hybrid-firearm",
+              "group-1-neophyte-hybrids-wgo-mfm-3-anointed-pistol-power-weapon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "autopistol",
+          "hybrid-firearm",
+          "close-combat-weapon-neophyte-hybrids"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-neophyte-hybrids-wgo-mfm-3",
+            "name": "Replace Hybrid firearm and Close combat weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-neophyte-hybrids-wgo-mfm-3-default-close-combat-weapon-neophyte-hybrids-hybrid-firearm"
+            ],
+            "replaces": [
+              "hybrid-firearm",
+              "close-combat-weapon-neophyte-hybrids"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "autopistol": "Autopistol",
+          "hybrid-firearm": "Hybrid firearm",
+          "close-combat-weapon-neophyte-hybrids": "Close combat weapon"
+        }
+      },
+      "neophyte-hybrids": {
+        "id": "neophyte-hybrids",
+        "name": "Neophyte Hybrids",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 9,
+        "maxQuantity": 19,
+        "availableOptions": [
+          {
+            "id": "group-1-neophyte-hybrids-wgo-mfm-1-default-hybrid-firearm",
+            "name": "Hybrid firearm",
+            "description": "Replace Hybrid firearm: Hybrid firearm",
+            "groupId": "group-1-neophyte-hybrids-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-neophyte-hybrids-wgo-mfm-1-cult-icon-hybrid-firearm"
+            ]
+          },
+          {
+            "id": "group-1-neophyte-hybrids-wgo-mfm-1-cult-icon-hybrid-firearm",
+            "name": "Hybrid firearm and cult icon",
+            "description": "Replace Hybrid firearm: Hybrid firearm and cult icon",
+            "groupId": "group-1-neophyte-hybrids-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-neophyte-hybrids-wgo-mfm-1-default-hybrid-firearm"
+            ]
+          },
+          {
+            "id": "group-2-neophyte-hybrids-wgo-mfm-2-seismic-cannon",
+            "name": "Seismic cannon",
+            "description": "Wargear Option: Seismic cannon",
+            "groupId": "group-2-neophyte-hybrids-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-neophyte-hybrids-wgo-mfm-2-mining-laser-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-heavy-stubber-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-grenade-launcher",
+              "group-2-neophyte-hybrids-wgo-mfm-2-flamer",
+              "group-2-neophyte-hybrids-wgo-mfm-2-webber"
+            ]
+          },
+          {
+            "id": "group-2-neophyte-hybrids-wgo-mfm-2-mining-laser-neophyte-hybrids",
+            "name": "Mining laser",
+            "description": "Wargear Option: Mining laser",
+            "groupId": "group-2-neophyte-hybrids-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-neophyte-hybrids-wgo-mfm-2-seismic-cannon",
+              "group-2-neophyte-hybrids-wgo-mfm-2-heavy-stubber-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-grenade-launcher",
+              "group-2-neophyte-hybrids-wgo-mfm-2-flamer",
+              "group-2-neophyte-hybrids-wgo-mfm-2-webber"
+            ]
+          },
+          {
+            "id": "group-2-neophyte-hybrids-wgo-mfm-2-heavy-stubber-neophyte-hybrids",
+            "name": "Heavy stubber",
+            "description": "Wargear Option: Heavy stubber",
+            "groupId": "group-2-neophyte-hybrids-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-neophyte-hybrids-wgo-mfm-2-seismic-cannon",
+              "group-2-neophyte-hybrids-wgo-mfm-2-mining-laser-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-grenade-launcher",
+              "group-2-neophyte-hybrids-wgo-mfm-2-flamer",
+              "group-2-neophyte-hybrids-wgo-mfm-2-webber"
+            ]
+          },
+          {
+            "id": "group-2-neophyte-hybrids-wgo-mfm-2-grenade-launcher",
+            "name": "Grenade launcher",
+            "description": "Wargear Option: Grenade launcher",
+            "groupId": "group-2-neophyte-hybrids-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-neophyte-hybrids-wgo-mfm-2-seismic-cannon",
+              "group-2-neophyte-hybrids-wgo-mfm-2-mining-laser-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-heavy-stubber-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-flamer",
+              "group-2-neophyte-hybrids-wgo-mfm-2-webber"
+            ]
+          },
+          {
+            "id": "group-2-neophyte-hybrids-wgo-mfm-2-flamer",
+            "name": "Flamer",
+            "description": "Wargear Option: Flamer",
+            "groupId": "group-2-neophyte-hybrids-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-neophyte-hybrids-wgo-mfm-2-seismic-cannon",
+              "group-2-neophyte-hybrids-wgo-mfm-2-mining-laser-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-heavy-stubber-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-grenade-launcher",
+              "group-2-neophyte-hybrids-wgo-mfm-2-webber"
+            ]
+          },
+          {
+            "id": "group-2-neophyte-hybrids-wgo-mfm-2-webber",
+            "name": "Webber",
+            "description": "Wargear Option: Webber",
+            "groupId": "group-2-neophyte-hybrids-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-neophyte-hybrids-wgo-mfm-2-seismic-cannon",
+              "group-2-neophyte-hybrids-wgo-mfm-2-mining-laser-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-heavy-stubber-neophyte-hybrids",
+              "group-2-neophyte-hybrids-wgo-mfm-2-grenade-launcher",
+              "group-2-neophyte-hybrids-wgo-mfm-2-flamer"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "hybrid-firearm",
+          "close-combat-weapon-neophyte-hybrids",
+          "autopistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-neophyte-hybrids-wgo-mfm-1",
+            "name": "Replace Hybrid firearm",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-neophyte-hybrids-wgo-mfm-1-default-hybrid-firearm"
+            ],
+            "replaces": [
+              "hybrid-firearm"
+            ]
+          },
+          {
+            "id": "group-2-neophyte-hybrids-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "hybrid-firearm": "Hybrid firearm",
+          "close-combat-weapon-neophyte-hybrids": "Close combat weapon",
+          "autopistol": "Autopistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "neophyte-leader": 1,
+          "neophyte-hybrids": 9
+        },
+        "points": 70
+      },
+      {
+        "composition": {
+          "neophyte-leader": 1,
+          "neophyte-hybrids": 19
+        },
+        "points": 135
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Great Devourer",
+      "Grenades",
+      "Infantry",
+      "Neophyte Hybrids"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "nexos",
+    "name": "Nexos",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      "Tactical Leader (Once per battle round, per army)",
+      {
+        "name": "Cult Infiltration",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Support"
+    ],
+    "modelGroups": {
+      "nexos": {
+        "id": "nexos",
+        "name": "Nexos",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon-nexos",
+          "autopistol-nexos"
+        ],
+        "wargearNames": {
+          "close-combat-weapon-nexos": "Close combat weapon",
+          "autopistol-nexos": "Autopistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "nexos": 1
+        },
+        "points": 50
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Nexos"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "patriarch",
+    "name": "Patriarch",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 8,
+      "toughness": 5,
+      "save": 4,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "patriarchs-claws",
+        "name": "Patriarch’s claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Strategic Commander",
+      "Deep Strike",
+      "Infiltrators",
+      "Leader",
+      "Might From Beyond",
+      {
+        "name": "Cosmic Horror",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Psychic Familiar",
+      "Supreme Commander"
+    ],
+    "modelGroups": {
+      "patriarch": {
+        "id": "patriarch",
+        "name": "Patriarch",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "patriarchs-claws"
+        ],
+        "wargearNames": {
+          "patriarchs-claws": "Patriarch’s claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "patriarch": 1
+        },
+        "points": 85
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "PURESTRAIN GENESTEALERS",
+        "targetId": "purestrain-genestealers",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Patriarch",
+      "Psyker"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "primus",
+    "name": "Primus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cult-bonesword",
+        "name": "Cult bonesword",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "toxin-injector-claw",
+        "name": "Toxin injector claw",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "scoped-needle-pistol",
+        "name": "Scoped needle pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 1,
+        "armourPenetration": 0,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Strategic Commander",
+      "Deep Strike",
+      "Leader",
+      "Cult Demagogue",
+      "Decoys and Misdirection"
+    ],
+    "modelGroups": {
+      "primus": {
+        "id": "primus",
+        "name": "Primus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "scoped-needle-pistol",
+          "cult-bonesword",
+          "toxin-injector-claw"
+        ],
+        "wargearNames": {
+          "scoped-needle-pistol": "Scoped needle pistol",
+          "cult-bonesword": "Cult bonesword",
+          "toxin-injector-claw": "Toxin injector claw"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "primus": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "targetId": "acolyte-hybrids-with-autopistols",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "targetId": "acolyte-hybrids-with-hand-flamers",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "HYBRID METAMORPHS",
+        "targetId": "hybrid-metamorphs",
+        "targetFaction": "genestealer-cults"
+      },
+      {
+        "name": "NEOPHYTE HYBRIDS",
+        "targetId": "neophyte-hybrids",
+        "targetFaction": "genestealer-cults"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Primus"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "purestrain-genestealers",
+    "name": "Purestrain Genestealers",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cult-claws-and-talons",
+        "name": "Cult claws and talons",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Cult Ambush",
+      "Deep Strike",
+      "Infiltrators",
+      "Swift and Deadly"
+    ],
+    "modelGroups": {
+      "purestrain-genestealers": {
+        "id": "purestrain-genestealers",
+        "name": "Purestrain Genestealers",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "cult-claws-and-talons"
+        ],
+        "wargearNames": {
+          "cult-claws-and-talons": "Cult claws and talons"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "purestrain-genestealers": 5
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "purestrain-genestealers": 10
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "purestrain-genestealers": 5
+            },
+            "points": 80
+          },
+          {
+            "composition": {
+              "purestrain-genestealers": 10
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "purestrain-genestealers": 5
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "purestrain-genestealers": 10
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Great Devourer",
+      "Infantry",
+      "Purestrain Genestealers"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "reductus-saboteur",
+    "name": "Reductus Saboteur",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autopistol",
+        "name": "Autopistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "demolition-charges",
+        "name": "Demolition charges",
+        "range": 8,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Blast",
+          "One Shot"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "remote-explosives",
+        "name": "Remote explosives",
+        "range": 24,
+        "attacks": "D6+3",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Infiltrators",
+      "Lone Operative",
+      "Stealth",
+      {
+        "name": "Primed and Ready",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Planted Explosives",
+      "One Shot"
+    ],
+    "modelGroups": {
+      "reductus-saboteur": {
+        "id": "reductus-saboteur",
+        "name": "Reductus Saboteur",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon-reductus-saboteur",
+          "demolition-charges",
+          "remote-explosives",
+          "autopistol-reductus-saboteur"
+        ],
+        "wargearNames": {
+          "close-combat-weapon-reductus-saboteur": "Close combat weapon",
+          "demolition-charges": "Demolition charges",
+          "remote-explosives": "Remote explosives",
+          "autopistol-reductus-saboteur": "Autopistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "reductus-saboteur": 1
+        },
+        "points": 70
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "reductus-saboteur": 1
+            },
+            "points": 70
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "reductus-saboteur": 1
+            },
+            "points": 80
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Grenades",
+      "Infantry",
+      "Reductus Saboteur"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "sanctus",
+    "name": "Sanctus",
+    "faction": "Genestealer Cults",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "sanctus-bio-dagger",
+        "name": "Sanctus bio-dagger",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "cult-sniper-rifle",
+        "name": "Cult sniper rifle",
+        "range": 36,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Psyker 2+",
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Infiltrators",
+      "Lone Operative",
+      "Stealth",
+      {
+        "name": "Creeping Shadow",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Cloaked Assassin",
+      "Psychic Spoor"
+    ],
+    "modelGroups": {
+      "sanctus": {
+        "id": "sanctus",
+        "name": "Sanctus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-sanctus-wgo-mfm-1-default-sanctus-bio-dagger",
+            "name": "Sanctus bio-dagger",
+            "description": "Replace Sanctus bio-dagger: Sanctus bio-dagger",
+            "groupId": "group-1-sanctus-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sanctus-wgo-mfm-1-close-combat-weapon-sanctus-cult-sniper-rifle"
+            ]
+          },
+          {
+            "id": "group-1-sanctus-wgo-mfm-1-close-combat-weapon-sanctus-cult-sniper-rifle",
+            "name": "Close combat weapon and Cult sniper rifle",
+            "description": "Replace Sanctus bio-dagger: Close combat weapon and Cult sniper rifle",
+            "groupId": "group-1-sanctus-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sanctus-wgo-mfm-1-default-sanctus-bio-dagger"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "sanctus-bio-dagger"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sanctus-wgo-mfm-1",
+            "name": "Replace Sanctus bio-dagger",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sanctus-wgo-mfm-1-default-sanctus-bio-dagger"
+            ],
+            "replaces": [
+              "sanctus-bio-dagger"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "sanctus-bio-dagger": "Sanctus bio-dagger"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sanctus": 1
+        },
+        "points": 60
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Great Devourer",
+      "Infantry",
+      "Sanctus"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  },
+  {
+    "id": "tectonic-fragdrill",
+    "name": "Tectonic Fragdrill",
+    "faction": "Genestealer Cults",
+    "role": "ELITES",
+    "basePoints": 125,
+    "stats": {
+      "movement": "-",
+      "toughness": 11,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "fragdrill",
+        "name": "Fragdrill",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "weaponSkill": 6
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Tectonic Fragdrill",
+      "Underground Egress",
+      "Manufactorum Cover",
+      "FORTIFICATION"
+    ],
+    "modelGroups": {
+      "tectonic-fragdrill": {
+        "id": "tectonic-fragdrill",
+        "name": "Tectonic Fragdrill",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 11,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tectonic-fragdrill": 1
+        },
+        "points": 125
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Fortification",
+      "Frame",
+      "Tectonic Fragdrill",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Genestealer Cults"
+    ]
+  }
+]

@@ -1,0 +1,4093 @@
+[
+  {
+    "id": "chaos-acastus-knight-asterius",
+    "name": "Chaos Acastus Knight Asterius",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 785,
+    "stats": {
+      "movement": 8,
+      "toughness": 13,
+      "save": 2,
+      "wounds": 30,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "asterius-volkite-culverin",
+        "name": "Asterius volkite culverin",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "karacnos-mortar-battery",
+        "name": "Karacnos mortar battery",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Blast",
+          "Ignores Cover",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-conversion-beam-cannon",
+        "name": "Twin conversion beam cannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 16,
+        "armourPenetration": -2,
+        "damage": 6,
+        "abilities": [
+          "Conversion",
+          "Sustained Hits D3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Sunderer of Fortresses",
+      "A Class of Their Own",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander",
+      "Conversion"
+    ],
+    "modelGroups": {
+      "chaos-acastus-knight-asterius": {
+        "id": "chaos-acastus-knight-asterius",
+        "name": "Chaos Acastus Knight Asterius",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 13,
+          "save": 2,
+          "wounds": 30,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "karacnos-mortar-battery",
+          "twin-conversion-beam-cannon",
+          "titanic-feet-chaos-acastus-knight-asterius",
+          "asterius-volkite-culverin"
+        ],
+        "wargearNames": {
+          "karacnos-mortar-battery": "Karacnos mortar battery",
+          "twin-conversion-beam-cannon": "Twin conversion beam cannon",
+          "titanic-feet-chaos-acastus-knight-asterius": "Titanic feet",
+          "asterius-volkite-culverin": "Asterius volkite culverin"
+        },
+        "equippedCounts": {
+          "twin-conversion-beam-cannon": 2,
+          "asterius-volkite-culverin": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-acastus-knight-asterius": 1
+        },
+        "points": 785
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-acastus-knight-asterius": 1
+            },
+            "points": 785
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-acastus-knight-asterius": 1
+            },
+            "points": 860
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Acastus",
+      "Chaos",
+      "Character",
+      "Frame",
+      "Knight Asterius",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "chaos-acastus-knight-porphyrion",
+    "name": "Chaos Acastus Knight Porphyrion",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 725,
+    "stats": {
+      "movement": 8,
+      "toughness": 13,
+      "save": 2,
+      "wounds": 30,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "acastus-autocannon",
+        "name": "Acastus autocannon",
+        "range": 48,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "acastus-ironstorm-missile-pod",
+        "name": "Acastus ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Heavy",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "helios-defence-missiles",
+        "name": "Helios defence missiles",
+        "range": 48,
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Anti-Fly 2+",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "lascannon",
+        "name": "Lascannon",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-magna-lascannon",
+        "name": "Twin magna lascannon",
+        "range": 72,
+        "attacks": "D6",
+        "strength": 18,
+        "armourPenetration": -4,
+        "damage": "D6+6",
+        "abilities": [
+          "Blast",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Bastion of Firepower",
+      "A Class of Their Own",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "chaos-acastus-knight-porphyrion": {
+        "id": "chaos-acastus-knight-porphyrion",
+        "name": "Chaos Acastus Knight Porphyrion",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 13,
+          "save": 2,
+          "wounds": 30,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1-default-acastus-ironstorm-missile-pod",
+            "name": "Acastus ironstorm missile pod",
+            "description": "Replace Acastus ironstorm missile pod: Acastus ironstorm missile pod",
+            "groupId": "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1-helios-defence-missiles"
+            ]
+          },
+          {
+            "id": "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1-helios-defence-missiles",
+            "name": "Helios defence missiles",
+            "description": "Replace Acastus ironstorm missile pod: Helios defence missiles",
+            "groupId": "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1-default-acastus-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-2-chaos-acastus-knight-porphyrion-wgo-mfm-2-lascannon",
+            "name": "Lascannon",
+            "description": "Lascannon: Lascannon",
+            "groupId": "group-2-chaos-acastus-knight-porphyrion-wgo-mfm-2"
+          },
+          {
+            "id": "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3-default-acastus-autocannon-acastus-autocannon",
+            "name": "2x Acastus autocannon",
+            "description": "Replace 2x Acastus autocannon: 2x Acastus autocannon",
+            "groupId": "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3-lascannon-lascannon"
+            ]
+          },
+          {
+            "id": "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3-lascannon-lascannon",
+            "name": "2x Lascannon",
+            "description": "Replace 2x Acastus autocannon: 2x Lascannon",
+            "groupId": "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3-default-acastus-autocannon-acastus-autocannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "titanic-feet-chaos-acastus-knight-porphyrion",
+          "twin-magna-lascannon",
+          "acastus-autocannon",
+          "acastus-ironstorm-missile-pod"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1",
+            "name": "Replace Acastus ironstorm missile pod",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-acastus-knight-porphyrion-wgo-mfm-1-default-acastus-ironstorm-missile-pod"
+            ],
+            "replaces": [
+              "acastus-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-2-chaos-acastus-knight-porphyrion-wgo-mfm-2",
+            "name": "Lascannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3",
+            "name": "Replace 2x Acastus autocannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-chaos-acastus-knight-porphyrion-wgo-mfm-3-default-acastus-autocannon-acastus-autocannon"
+            ],
+            "replaces": [
+              "acastus-autocannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "titanic-feet-chaos-acastus-knight-porphyrion": "Titanic feet",
+          "twin-magna-lascannon": "Twin magna lascannon",
+          "acastus-autocannon": "Acastus autocannon",
+          "acastus-ironstorm-missile-pod": "Acastus ironstorm missile pod"
+        },
+        "equippedCounts": {
+          "twin-magna-lascannon": 2,
+          "acastus-autocannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-acastus-knight-porphyrion": 1
+        },
+        "points": 725
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-acastus-knight-porphyrion": 1
+            },
+            "points": 725
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-acastus-knight-porphyrion": 1
+            },
+            "points": 800
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Acastus",
+      "Chaos",
+      "Character",
+      "Frame",
+      "Knight Porphyrion",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "chaos-cerastus-knight-acheron",
+    "name": "Chaos Cerastus Knight Acheron",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 370,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainfist-strike",
+        "name": "Reaper chainfist - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainfist",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainfist-sweep",
+        "name": "Reaper chainfist - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainfist",
+        "weaponSkill": 3
+      },
+      {
+        "id": "acheron-flame-cannon",
+        "name": "Acheron flame cannon",
+        "range": 18,
+        "attacks": "D6+6",
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Torrent"
+        ]
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin heavy bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      {
+        "name": "Searing Flames",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Unrestrained Terror (Aura)",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "chaos-cerastus-knight-acheron": {
+        "id": "chaos-cerastus-knight-acheron",
+        "name": "Chaos Cerastus Knight Acheron",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "twin-heavy-bolter",
+          "acheron-flame-cannon",
+          "reaper-chainfist"
+        ],
+        "wargearNames": {
+          "twin-heavy-bolter": "Twin heavy bolter",
+          "acheron-flame-cannon": "Acheron flame cannon",
+          "reaper-chainfist": "Reaper chainfist"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-cerastus-knight-acheron": 1
+        },
+        "points": 370
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-acheron": 1
+            },
+            "points": 370
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-acheron": 1
+            },
+            "points": 385
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Chaos",
+      "Character",
+      "Knight Acheron",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "chaos-cerastus-knight-atrapos",
+    "name": "Chaos Cerastus Knight Atrapos",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 385,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "atrapos-lascutter-high-intensity-melee",
+        "name": "Atrapos lascutter - High intensity",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "weaponSkill": 3
+      },
+      {
+        "id": "atrapos-lascutter-low-intensity-melee",
+        "name": "Atrapos lascutter - Low intensity",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "weaponSkill": 3
+      },
+      {
+        "id": "atrapos-lascutter-high-intensity-ranged",
+        "name": "Atrapos lascutter - High intensity",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "atrapos-lascutter-low-intensity-ranged",
+        "name": "Atrapos lascutter - Low intensity",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "graviton-singularity-cannon-contained",
+        "name": "Graviton singularity cannon - Contained",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Graviton singularity cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "graviton-singularity-cannon-singularity",
+        "name": "Graviton singularity cannon - Singularity",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Blast",
+          "Devastating Wounds",
+          "Hazardous"
+        ],
+        "profileGroup": "Graviton singularity cannon",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Macro-extinction Protocols",
+      "Consumed with Hunger (Aura)",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "chaos-cerastus-knight-atrapos": {
+        "id": "chaos-cerastus-knight-atrapos",
+        "name": "Chaos Cerastus Knight Atrapos",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "atrapos-lascutter",
+          "graviton-singularity-cannon"
+        ],
+        "wargearNames": {
+          "atrapos-lascutter": "Atrapos lascutter",
+          "graviton-singularity-cannon": "Graviton singularity cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-cerastus-knight-atrapos": 1
+        },
+        "points": 385
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-atrapos": 1
+            },
+            "points": 385
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-atrapos": 1
+            },
+            "points": 415
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Chaos",
+      "Character",
+      "Knight Atrapos",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "chaos-cerastus-knight-castigator",
+    "name": "Chaos Cerastus Knight Castigator",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 370,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "tempest-warblade-strike",
+        "name": "Tempest warblade - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Tempest warblade",
+        "weaponSkill": 3
+      },
+      {
+        "id": "tempest-warblade-sweep",
+        "name": "Tempest warblade - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Tempest warblade",
+        "weaponSkill": 3
+      },
+      {
+        "id": "castigator-bolt-cannon",
+        "name": "Castigator bolt cannon",
+        "range": 36,
+        "attacks": 18,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Storm of Bolts",
+      "Offerings for the Dark Gods (Aura)",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "chaos-cerastus-knight-castigator": {
+        "id": "chaos-cerastus-knight-castigator",
+        "name": "Chaos Cerastus Knight Castigator",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "castigator-bolt-cannon",
+          "tempest-warblade"
+        ],
+        "wargearNames": {
+          "castigator-bolt-cannon": "Castigator bolt cannon",
+          "tempest-warblade": "Tempest warblade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-cerastus-knight-castigator": 1
+        },
+        "points": 370
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-castigator": 1
+            },
+            "points": 370
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-castigator": 1
+            },
+            "points": 385
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Chaos",
+      "Character",
+      "Knight Castigator",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "chaos-cerastus-knight-lancer",
+    "name": "Chaos Cerastus Knight Lancer",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 385,
+    "stats": {
+      "movement": 14,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cerastus-shock-lance-strike",
+        "name": "Cerastus shock lance - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [
+          "Lance"
+        ],
+        "profileGroup": "Cerastus shock lance",
+        "weaponSkill": 2
+      },
+      {
+        "id": "cerastus-shock-lance-sweep",
+        "name": "Cerastus shock lance - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Cerastus shock lance",
+        "weaponSkill": 2
+      },
+      {
+        "id": "cerastus-shock-lance",
+        "name": "Cerastus shock lance",
+        "range": 12,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Shock Charge",
+      "Dark Fervour (Aura)",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "chaos-cerastus-knight-lancer": {
+        "id": "chaos-cerastus-knight-lancer",
+        "name": "Chaos Cerastus Knight Lancer",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "cerastus-shock-lance"
+        ],
+        "wargearNames": {
+          "cerastus-shock-lance": "Cerastus shock lance"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-cerastus-knight-lancer": 1
+        },
+        "points": 385
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-lancer": 1
+            },
+            "points": 385
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-cerastus-knight-lancer": 1
+            },
+            "points": 415
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Chaos",
+      "Character",
+      "Knight Lancer",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "chaos-questoris-knight-magaera",
+    "name": "Chaos Questoris Knight Magaera",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 375,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hekaton-siege-claw-strike",
+        "name": "Hekaton siege claw - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "hekaton-siege-claw-sweep",
+        "name": "Hekaton siege claw - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "lightning-cannon",
+        "name": "Lightning cannon",
+        "range": 48,
+        "attacks": 12,
+        "strength": 9,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "phased-plasma-fusil",
+        "name": "Phased plasma-fusil",
+        "range": 24,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-rad-cleanser",
+        "name": "Twin rad cleanser",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Huntmaster (Aura)",
+      {
+        "name": "Repair Auto-simulacra",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Damaged: 1-9 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "chaos-questoris-knight-magaera": {
+        "id": "chaos-questoris-knight-magaera",
+        "name": "Chaos Questoris Knight Magaera",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-questoris-knight-magaera-wgo-mfm-1-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-1-chaos-questoris-knight-magaera-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-questoris-knight-magaera-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser"
+            ]
+          },
+          {
+            "id": "group-1-chaos-questoris-knight-magaera-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser",
+            "name": "Twin rad cleanser and Hekaton siege claw",
+            "description": "Replace Reaper chainsword: Twin rad cleanser and Hekaton siege claw",
+            "groupId": "group-1-chaos-questoris-knight-magaera-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-questoris-knight-magaera-wgo-mfm-1-default-reaper-chainsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "phased-plasma-fusil",
+          "reaper-chainsword",
+          "lightning-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-questoris-knight-magaera-wgo-mfm-1",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-questoris-knight-magaera-wgo-mfm-1-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "phased-plasma-fusil": "Phased plasma-fusil",
+          "reaper-chainsword": "Reaper chainsword",
+          "lightning-cannon": "Lightning cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-questoris-knight-magaera": 1
+        },
+        "points": 375
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-questoris-knight-magaera": 1
+            },
+            "points": 375
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-questoris-knight-magaera": 1
+            },
+            "points": 390
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Abhorrent",
+      "Chaos",
+      "Character",
+      "Knight Magaera",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "chaos-questoris-knight-styrix",
+    "name": "Chaos Questoris Knight Styrix",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 365,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hekaton-siege-claw-strike",
+        "name": "Hekaton siege claw - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "hekaton-siege-claw-sweep",
+        "name": "Hekaton siege claw - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "graviton-crusher",
+        "name": "Graviton crusher",
+        "range": 18,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 2+",
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-rad-cleanser",
+        "name": "Twin rad cleanser",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      },
+      {
+        "id": "volkite-chierovile",
+        "name": "Volkite chierovile",
+        "range": 30,
+        "attacks": 12,
+        "strength": 12,
+        "armourPenetration": 0,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Preysight (Aura)",
+      "Grav-pinned",
+      "Damaged: 1-9 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "chaos-questoris-knight-styrix": {
+        "id": "chaos-questoris-knight-styrix",
+        "name": "Chaos Questoris Knight Styrix",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-questoris-knight-styrix-wgo-mfm-1-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-1-chaos-questoris-knight-styrix-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-questoris-knight-styrix-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser"
+            ]
+          },
+          {
+            "id": "group-1-chaos-questoris-knight-styrix-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser",
+            "name": "Hekaton siege claw and Twin rad cleanser",
+            "description": "Replace Reaper chainsword: Hekaton siege claw and Twin rad cleanser",
+            "groupId": "group-1-chaos-questoris-knight-styrix-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-questoris-knight-styrix-wgo-mfm-1-default-reaper-chainsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "volkite-chierovile",
+          "reaper-chainsword",
+          "graviton-crusher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-questoris-knight-styrix-wgo-mfm-1",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-questoris-knight-styrix-wgo-mfm-1-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "volkite-chierovile": "Volkite chierovile",
+          "reaper-chainsword": "Reaper chainsword",
+          "graviton-crusher": "Graviton crusher"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-questoris-knight-styrix": 1
+        },
+        "points": 365
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-questoris-knight-styrix": 1
+            },
+            "points": 365
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-questoris-knight-styrix": 1
+            },
+            "points": 380
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Abhorrent",
+      "Chaos",
+      "Character",
+      "Knight Styrix",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "knight-abominant",
+    "name": "Knight Abominant",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 350,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "balemace",
+        "name": "Balemace",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "electroscourge",
+        "name": "Electroscourge",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "volkite-combustor",
+        "name": "Volkite combustor",
+        "range": 30,
+        "attacks": 12,
+        "strength": 12,
+        "armourPenetration": 0,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      {
+        "name": "Vortex Terrors",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Warp Storms",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-abominant": {
+        "id": "knight-abominant",
+        "name": "Knight Abominant",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "volkite-combustor",
+          "diabolus-heavy-stubber",
+          "balemace",
+          "electroscourge"
+        ],
+        "wargearNames": {
+          "volkite-combustor": "Volkite combustor",
+          "diabolus-heavy-stubber": "Diabolus heavy stubber",
+          "balemace": "Balemace",
+          "electroscourge": "Electroscourge"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-abominant": 1
+        },
+        "points": 350
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-abominant": 1
+            },
+            "points": 350
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-abominant": 1
+            },
+            "points": 370
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Abhorrent",
+      "Chaos",
+      "Character",
+      "Knight Abominant",
+      "Psyker",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "knight-desecrator",
+    "name": "Knight Desecrator",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 350,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "warpstrike-claw-strike",
+        "name": "Warpstrike claw - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Warpstrike claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "warpstrike-claw-sweep",
+        "name": "Warpstrike claw - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Warpstrike claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "desecrator-laser-destructor",
+        "name": "Desecrator laser destructor",
+        "range": 72,
+        "attacks": 3,
+        "strength": 18,
+        "armourPenetration": -4,
+        "damage": "D6+3",
+        "abilities": [
+          "Devastating Wounds: Monster/Vehicle"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Obsessive Ruthlessness",
+      "Taskmaster",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-desecrator": {
+        "id": "knight-desecrator",
+        "name": "Knight Desecrator",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-desecrator-wgo-mfm-1-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-1-knight-desecrator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-desecrator-wgo-mfm-1-warpstrike-claw"
+            ]
+          },
+          {
+            "id": "group-1-knight-desecrator-wgo-mfm-1-warpstrike-claw",
+            "name": "Warpstrike claw",
+            "description": "Replace Reaper chainsword: Warpstrike claw",
+            "groupId": "group-1-knight-desecrator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-desecrator-wgo-mfm-1-default-reaper-chainsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "desecrator-laser-destructor",
+          "diabolus-heavy-stubber-knight-desecrator",
+          "reaper-chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-desecrator-wgo-mfm-1",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-knight-desecrator-wgo-mfm-1-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "desecrator-laser-destructor": "Desecrator laser destructor",
+          "diabolus-heavy-stubber-knight-desecrator": "Diabolus heavy stubber",
+          "reaper-chainsword": "Reaper chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-desecrator": 1
+        },
+        "points": 350
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-desecrator": 1
+            },
+            "points": 350
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-desecrator": 1
+            },
+            "points": 370
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Abhorrent",
+      "Chaos",
+      "Character",
+      "Knight Desecrator",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "knight-despoiler",
+    "name": "Knight Despoiler",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 360,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "warpstrike-claw-strike",
+        "name": "Warpstrike claw - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Warpstrike claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "warpstrike-claw-sweep",
+        "name": "Warpstrike claw - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Warpstrike claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "daemonbreath-meltagun",
+        "name": "Daemonbreath meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "daemonbreath-thermal-cannon",
+        "name": "Daemonbreath thermal cannon",
+        "range": 24,
+        "attacks": "2D3",
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Blast",
+          "Melta 6"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "despoiler-battle-cannon",
+        "name": "Despoiler battle cannon",
+        "range": 72,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Rapid Fire D6+3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "despoiler-gatling-cannon",
+        "name": "Despoiler gatling cannon",
+        "range": 36,
+        "attacks": 18,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "havoc-missile-pod",
+        "name": "Havoc missile pod",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-darkflamer",
+        "name": "Heavy darkflamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "hellstorm-autocannons",
+        "name": "Hellstorm autocannons",
+        "range": 48,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "ruinspear-rocket-pod",
+        "name": "Ruinspear rocket pod",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Dread Dominion",
+      "Seething Hatred",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-despoiler": {
+        "id": "knight-despoiler",
+        "name": "Knight Despoiler",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-despoiler-wgo-mfm-1-havoc-missile-pod",
+            "name": "Havoc missile pod",
+            "description": "Wargear Option: Havoc missile pod",
+            "groupId": "group-1-knight-despoiler-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-despoiler-wgo-mfm-1-hellstorm-autocannons",
+              "group-1-knight-despoiler-wgo-mfm-1-ruinspear-rocket-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-despoiler-wgo-mfm-1-hellstorm-autocannons",
+            "name": "Hellstorm autocannons",
+            "description": "Wargear Option: Hellstorm autocannons",
+            "groupId": "group-1-knight-despoiler-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-despoiler-wgo-mfm-1-havoc-missile-pod",
+              "group-1-knight-despoiler-wgo-mfm-1-ruinspear-rocket-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-despoiler-wgo-mfm-1-ruinspear-rocket-pod",
+            "name": "Ruinspear rocket pod",
+            "description": "Wargear Option: Ruinspear rocket pod",
+            "groupId": "group-1-knight-despoiler-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-despoiler-wgo-mfm-1-havoc-missile-pod",
+              "group-1-knight-despoiler-wgo-mfm-1-hellstorm-autocannons"
+            ]
+          },
+          {
+            "id": "group-2-knight-despoiler-wgo-mfm-2-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-2-knight-despoiler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-despoiler-wgo-mfm-2-daemonbreath-thermal-cannon",
+              "group-2-knight-despoiler-wgo-mfm-2-despoiler-battle-cannon-diabolus-heavy-stubber",
+              "group-2-knight-despoiler-wgo-mfm-2-despoiler-gatling-cannon-heavy-darkflamer"
+            ]
+          },
+          {
+            "id": "group-2-knight-despoiler-wgo-mfm-2-daemonbreath-thermal-cannon",
+            "name": "Daemonbreath thermal cannon",
+            "description": "Replace Reaper chainsword: Daemonbreath thermal cannon",
+            "groupId": "group-2-knight-despoiler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-despoiler-wgo-mfm-2-default-reaper-chainsword",
+              "group-2-knight-despoiler-wgo-mfm-2-despoiler-battle-cannon-diabolus-heavy-stubber",
+              "group-2-knight-despoiler-wgo-mfm-2-despoiler-gatling-cannon-heavy-darkflamer"
+            ]
+          },
+          {
+            "id": "group-2-knight-despoiler-wgo-mfm-2-despoiler-battle-cannon-diabolus-heavy-stubber",
+            "name": "Diabolus heavy stubber and Despoiler battle cannon",
+            "description": "Replace Reaper chainsword: Diabolus heavy stubber and Despoiler battle cannon",
+            "groupId": "group-2-knight-despoiler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-despoiler-wgo-mfm-2-default-reaper-chainsword",
+              "group-2-knight-despoiler-wgo-mfm-2-daemonbreath-thermal-cannon",
+              "group-2-knight-despoiler-wgo-mfm-2-despoiler-gatling-cannon-heavy-darkflamer"
+            ]
+          },
+          {
+            "id": "group-2-knight-despoiler-wgo-mfm-2-despoiler-gatling-cannon-heavy-darkflamer",
+            "name": "Heavy darkflamer and Despoiler gatling cannon",
+            "description": "Replace Reaper chainsword: Heavy darkflamer and Despoiler gatling cannon",
+            "groupId": "group-2-knight-despoiler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-despoiler-wgo-mfm-2-default-reaper-chainsword",
+              "group-2-knight-despoiler-wgo-mfm-2-daemonbreath-thermal-cannon",
+              "group-2-knight-despoiler-wgo-mfm-2-despoiler-battle-cannon-diabolus-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-3-knight-despoiler-wgo-mfm-3-default-warpstrike-claw",
+            "name": "Warpstrike claw",
+            "description": "Replace Warpstrike claw: Warpstrike claw",
+            "groupId": "group-3-knight-despoiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-despoiler-wgo-mfm-3-despoiler-battle-cannon-diabolus-heavy-stubber",
+              "group-3-knight-despoiler-wgo-mfm-3-daemonbreath-thermal-cannon",
+              "group-3-knight-despoiler-wgo-mfm-3-despoiler-gatling-cannon-heavy-darkflamer"
+            ]
+          },
+          {
+            "id": "group-3-knight-despoiler-wgo-mfm-3-despoiler-battle-cannon-diabolus-heavy-stubber",
+            "name": "Despoiler battle cannon and Diabolus heavy stubber",
+            "description": "Replace Warpstrike claw: Despoiler battle cannon and Diabolus heavy stubber",
+            "groupId": "group-3-knight-despoiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-despoiler-wgo-mfm-3-default-warpstrike-claw",
+              "group-3-knight-despoiler-wgo-mfm-3-daemonbreath-thermal-cannon",
+              "group-3-knight-despoiler-wgo-mfm-3-despoiler-gatling-cannon-heavy-darkflamer"
+            ]
+          },
+          {
+            "id": "group-3-knight-despoiler-wgo-mfm-3-daemonbreath-thermal-cannon",
+            "name": "Daemonbreath thermal cannon",
+            "description": "Replace Warpstrike claw: Daemonbreath thermal cannon",
+            "groupId": "group-3-knight-despoiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-despoiler-wgo-mfm-3-default-warpstrike-claw",
+              "group-3-knight-despoiler-wgo-mfm-3-despoiler-battle-cannon-diabolus-heavy-stubber",
+              "group-3-knight-despoiler-wgo-mfm-3-despoiler-gatling-cannon-heavy-darkflamer"
+            ]
+          },
+          {
+            "id": "group-3-knight-despoiler-wgo-mfm-3-despoiler-gatling-cannon-heavy-darkflamer",
+            "name": "Heavy darkflamer and Despoiler gatling cannon",
+            "description": "Replace Warpstrike claw: Heavy darkflamer and Despoiler gatling cannon",
+            "groupId": "group-3-knight-despoiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-despoiler-wgo-mfm-3-default-warpstrike-claw",
+              "group-3-knight-despoiler-wgo-mfm-3-despoiler-battle-cannon-diabolus-heavy-stubber",
+              "group-3-knight-despoiler-wgo-mfm-3-daemonbreath-thermal-cannon"
+            ]
+          },
+          {
+            "id": "group-4-knight-despoiler-wgo-mfm-4-default-daemonbreath-meltagun",
+            "name": "Daemonbreath meltagun",
+            "description": "Replace Daemonbreath meltagun: Daemonbreath meltagun",
+            "groupId": "group-4-knight-despoiler-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-knight-despoiler-wgo-mfm-4-diabolus-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-4-knight-despoiler-wgo-mfm-4-diabolus-heavy-stubber",
+            "name": "Diabolus heavy stubber",
+            "description": "Replace Daemonbreath meltagun: Diabolus heavy stubber",
+            "groupId": "group-4-knight-despoiler-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-knight-despoiler-wgo-mfm-4-default-daemonbreath-meltagun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "warpstrike-claw",
+          "daemonbreath-meltagun",
+          "reaper-chainsword",
+          "titanic-feet"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-despoiler-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-knight-despoiler-wgo-mfm-2",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-despoiler-wgo-mfm-2-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          },
+          {
+            "id": "group-3-knight-despoiler-wgo-mfm-3",
+            "name": "Replace Warpstrike claw",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-knight-despoiler-wgo-mfm-3-default-warpstrike-claw"
+            ],
+            "replaces": [
+              "warpstrike-claw"
+            ]
+          },
+          {
+            "id": "group-4-knight-despoiler-wgo-mfm-4",
+            "name": "Replace Daemonbreath meltagun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-4-knight-despoiler-wgo-mfm-4-default-daemonbreath-meltagun"
+            ],
+            "replaces": [
+              "daemonbreath-meltagun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "warpstrike-claw": "Warpstrike claw",
+          "daemonbreath-meltagun": "Daemonbreath meltagun",
+          "reaper-chainsword": "Reaper chainsword",
+          "titanic-feet": "Titanic feet"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-despoiler": 1
+        },
+        "points": 360
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-despoiler": 1
+            },
+            "points": 360
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-despoiler": 1
+            },
+            "points": 390
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "despoiler gatling cannon": 25,
+      "despoiler battle cannon": 10
+    },
+    "keywords": [
+      "Abhorrent",
+      "Chaos",
+      "Character",
+      "Knight Despoiler",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "knight-rampager",
+    "name": "Knight Rampager",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 350,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 18,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "warpstrike-claw-strike",
+        "name": "Warpstrike claw - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Warpstrike claw",
+        "weaponSkill": 2
+      },
+      {
+        "id": "warpstrike-claw-sweep",
+        "name": "Warpstrike claw - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Warpstrike claw",
+        "weaponSkill": 2
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Bloodlust",
+      "Frenzied Rampage",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-rampager": {
+        "id": "knight-rampager",
+        "name": "Knight Rampager",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "reaper-chainsword-knight-rampager",
+          "diabolus-heavy-stubber",
+          "warpstrike-claw-knight-rampager"
+        ],
+        "wargearNames": {
+          "reaper-chainsword-knight-rampager": "Reaper chainsword",
+          "diabolus-heavy-stubber": "Diabolus heavy stubber",
+          "warpstrike-claw-knight-rampager": "Warpstrike claw"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-rampager": 1
+        },
+        "points": 350
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-rampager": 1
+            },
+            "points": 350
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-rampager": 1
+            },
+            "points": 370
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Abhorrent",
+      "Chaos",
+      "Character",
+      "Knight Rampager",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "knight-ruinator",
+    "name": "Knight Ruinator",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 325,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "fellbore-strike",
+        "name": "Fellbore - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 6,
+        "abilities": [
+          "Anti-Monster 2+",
+          "Anti-Vehicle 2+"
+        ],
+        "profileGroup": "Fellbore",
+        "weaponSkill": 3
+      },
+      {
+        "id": "fellbore-sweep",
+        "name": "Fellbore - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Fellbore",
+        "weaponSkill": 3
+      },
+      {
+        "id": "darkflame-lance",
+        "name": "Darkflame lance",
+        "range": 18,
+        "attacks": "D6+6",
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Torrent"
+        ]
+      },
+      {
+        "id": "terrorpulse-missiles",
+        "name": "Terrorpulse missiles",
+        "range": 18,
+        "attacks": "D6+6",
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Methodical Destruction",
+      "Close-range Killers",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-ruinator": {
+        "id": "knight-ruinator",
+        "name": "Knight Ruinator",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "fellbore",
+          "darkflame-lance",
+          "terrorpulse-missiles"
+        ],
+        "wargearNames": {
+          "fellbore": "Fellbore",
+          "darkflame-lance": "Darkflame lance",
+          "terrorpulse-missiles": "Terrorpulse missiles"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-ruinator": 1
+        },
+        "points": 325
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-ruinator": 1
+            },
+            "points": 325
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-ruinator": 1
+            },
+            "points": 345
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Abhorrent",
+      "Chaos",
+      "Character",
+      "Knight Ruinator",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "knight-tyrant",
+    "name": "Knight Tyrant",
+    "faction": "Chaos Knights",
+    "role": "HQ",
+    "basePoints": 400,
+    "stats": {
+      "movement": 8,
+      "toughness": 12,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "brimstone-volcano-lance",
+        "name": "Brimstone volcano lance",
+        "range": 60,
+        "attacks": "D3",
+        "strength": 20,
+        "armourPenetration": -5,
+        "damage": "D6+8",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "darkflame-cannon",
+        "name": "Darkflame cannon",
+        "range": 18,
+        "attacks": "D6+6",
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Torrent"
+        ]
+      },
+      {
+        "id": "ectoplasma-decimator-standard",
+        "name": "Ectoplasma decimator - Standard",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Ectoplasma decimator",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "ectoplasma-decimator-supercharge",
+        "name": "Ectoplasma decimator - Supercharge",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -4,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "profileGroup": "Ectoplasma decimator",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "gheiststrike-missile-launcher",
+        "name": "Gheiststrike missile launcher",
+        "range": 72,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -6,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-Titanic 4+",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-daemonbreath-meltagun",
+        "name": "Twin daemonbreath meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-desecrator-cannon",
+        "name": "Twin Desecrator cannon",
+        "range": 36,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "warpshock-harpoon",
+        "name": "Warpshock harpoon",
+        "range": 12,
+        "attacks": "D3",
+        "strength": 24,
+        "armourPenetration": -6,
+        "damage": 12,
+        "abilities": [
+          "Blast",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Infernal Aegis",
+      "Bastion of Corruption",
+      "Damaged: 1-10 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-tyrant": {
+        "id": "knight-tyrant",
+        "name": "Knight Tyrant",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 12,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-tyrant-wgo-mfm-1-twin-desecrator-cannon",
+            "name": "Twin Desecrator cannon",
+            "description": "Twin Desecrator cannon: Twin Desecrator cannon",
+            "groupId": "group-1-knight-tyrant-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-knight-tyrant-wgo-mfm-2-default-brimstone-volcano-lance-ectoplasma-decimator",
+            "name": "Brimstone volcano lance and Ectoplasma decimator",
+            "description": "Replace Brimstone volcano lance and Ectoplasma decimator: Brimstone volcano lance and Ectoplasma decimator",
+            "groupId": "group-2-knight-tyrant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-tyrant-wgo-mfm-2-darkflame-cannon-warpshock-harpoon"
+            ]
+          },
+          {
+            "id": "group-2-knight-tyrant-wgo-mfm-2-darkflame-cannon-warpshock-harpoon",
+            "name": "Warpshock harpoon and Darkflame cannon",
+            "description": "Replace Brimstone volcano lance and Ectoplasma decimator: Warpshock harpoon and Darkflame cannon",
+            "groupId": "group-2-knight-tyrant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-tyrant-wgo-mfm-2-default-brimstone-volcano-lance-ectoplasma-decimator"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "twin-daemonbreath-meltagun",
+          "twin-desecrator-cannon",
+          "gheiststrike-missile-launcher",
+          "ectoplasma-decimator",
+          "titanic-feet",
+          "brimstone-volcano-lance"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-tyrant-wgo-mfm-1",
+            "name": "Twin Desecrator cannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-knight-tyrant-wgo-mfm-2",
+            "name": "Replace Brimstone volcano lance and Ectoplasma decimator",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-tyrant-wgo-mfm-2-default-brimstone-volcano-lance-ectoplasma-decimator"
+            ],
+            "replaces": [
+              "brimstone-volcano-lance",
+              "ectoplasma-decimator"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "twin-daemonbreath-meltagun": "Twin daemonbreath meltagun",
+          "twin-desecrator-cannon": "Twin Desecrator cannon",
+          "gheiststrike-missile-launcher": "Gheiststrike missile launcher",
+          "ectoplasma-decimator": "Ectoplasma decimator",
+          "titanic-feet": "Titanic feet",
+          "brimstone-volcano-lance": "Brimstone volcano lance"
+        },
+        "equippedCounts": {
+          "twin-daemonbreath-meltagun": 2,
+          "gheiststrike-missile-launcher": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-tyrant": 1
+        },
+        "points": 400
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-tyrant": 1
+            },
+            "points": 400
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-tyrant": 1
+            },
+            "points": 420
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Knight Tyrant",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "war-dog-brigand",
+    "name": "War Dog Brigand",
+    "faction": "Chaos Knights",
+    "role": "ELITES",
+    "basePoints": 135,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-feet",
+        "name": "Armoured feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "avenger-chaincannon",
+        "name": "Avenger chaincannon",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "daemonbreath-spear",
+        "name": "Daemonbreath spear",
+        "range": 18,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 4"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "havoc-multi-launcher",
+        "name": "Havoc multi-launcher",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Deadly Demise",
+      "Brigand",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "war-dog-brigand": {
+        "id": "war-dog-brigand",
+        "name": "War Dog Brigand",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-war-dog-brigand-wgo-mfm-1-default-diabolus-heavy-stubber",
+            "name": "Diabolus heavy stubber",
+            "description": "Replace Diabolus heavy stubber: Diabolus heavy stubber",
+            "groupId": "group-1-war-dog-brigand-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-brigand-wgo-mfm-1-havoc-multi-launcher"
+            ]
+          },
+          {
+            "id": "group-1-war-dog-brigand-wgo-mfm-1-havoc-multi-launcher",
+            "name": "Havoc multi-launcher",
+            "description": "Replace Diabolus heavy stubber: Havoc multi-launcher",
+            "groupId": "group-1-war-dog-brigand-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-brigand-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "avenger-chaincannon",
+          "armoured-feet",
+          "daemonbreath-spear",
+          "diabolus-heavy-stubber"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-war-dog-brigand-wgo-mfm-1",
+            "name": "Replace Diabolus heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-war-dog-brigand-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ],
+            "replaces": [
+              "diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "avenger-chaincannon": "Avenger chaincannon",
+          "armoured-feet": "Armoured feet",
+          "daemonbreath-spear": "Daemonbreath spear",
+          "diabolus-heavy-stubber": "Diabolus heavy stubber"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "war-dog-brigand": 1
+        },
+        "points": 135
+      }
+    ],
+    "keywords": [
+      "Brigand",
+      "Chaos",
+      "Vehicle",
+      "Walker",
+      "War Dog"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "war-dog-executioner",
+    "name": "War Dog Executioner",
+    "faction": "Chaos Knights",
+    "role": "ELITES",
+    "basePoints": 130,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-feet",
+        "name": "Armoured feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "daemonbreath-meltagun",
+        "name": "Daemonbreath meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "war-dog-autocannon",
+        "name": "War Dog autocannon",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Deadly Demise",
+      "Executioner",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "war-dog-executioner": {
+        "id": "war-dog-executioner",
+        "name": "War Dog Executioner",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-war-dog-executioner-wgo-mfm-1-default-diabolus-heavy-stubber",
+            "name": "Diabolus heavy stubber",
+            "description": "Replace Diabolus heavy stubber: Diabolus heavy stubber",
+            "groupId": "group-1-war-dog-executioner-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-executioner-wgo-mfm-1-daemonbreath-meltagun"
+            ]
+          },
+          {
+            "id": "group-1-war-dog-executioner-wgo-mfm-1-daemonbreath-meltagun",
+            "name": "Daemonbreath meltagun",
+            "description": "Replace Diabolus heavy stubber: Daemonbreath meltagun",
+            "groupId": "group-1-war-dog-executioner-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-executioner-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "war-dog-autocannon",
+          "armoured-feet",
+          "diabolus-heavy-stubber"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-war-dog-executioner-wgo-mfm-1",
+            "name": "Replace Diabolus heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-war-dog-executioner-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ],
+            "replaces": [
+              "diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "war-dog-autocannon": "War Dog autocannon",
+          "armoured-feet": "Armoured feet",
+          "diabolus-heavy-stubber": "Diabolus heavy stubber"
+        },
+        "equippedCounts": {
+          "war-dog-autocannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "war-dog-executioner": 1
+        },
+        "points": 130
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Executioner",
+      "Vehicle",
+      "Walker",
+      "War Dog"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "war-dog-huntsman",
+    "name": "War Dog Huntsman",
+    "faction": "Chaos Knights",
+    "role": "ELITES",
+    "basePoints": 135,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chaintalon-strike",
+        "name": "Reaper chaintalon - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Reaper chaintalon",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chaintalon-sweep",
+        "name": "Reaper chaintalon - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Reaper chaintalon",
+        "weaponSkill": 3
+      },
+      {
+        "id": "daemonbreath-meltagun",
+        "name": "Daemonbreath meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "daemonbreath-spear",
+        "name": "Daemonbreath spear",
+        "range": 18,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 4"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Deadly Demise",
+      "Huntsman",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "war-dog-huntsman": {
+        "id": "war-dog-huntsman",
+        "name": "War Dog Huntsman",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-war-dog-huntsman-wgo-mfm-1-default-diabolus-heavy-stubber",
+            "name": "Diabolus heavy stubber",
+            "description": "Replace Diabolus heavy stubber: Diabolus heavy stubber",
+            "groupId": "group-1-war-dog-huntsman-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-huntsman-wgo-mfm-1-daemonbreath-meltagun"
+            ]
+          },
+          {
+            "id": "group-1-war-dog-huntsman-wgo-mfm-1-daemonbreath-meltagun",
+            "name": "Daemonbreath meltagun",
+            "description": "Replace Diabolus heavy stubber: Daemonbreath meltagun",
+            "groupId": "group-1-war-dog-huntsman-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-huntsman-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "diabolus-heavy-stubber",
+          "daemonbreath-spear",
+          "reaper-chaintalon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-war-dog-huntsman-wgo-mfm-1",
+            "name": "Replace Diabolus heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-war-dog-huntsman-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ],
+            "replaces": [
+              "diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "diabolus-heavy-stubber": "Diabolus heavy stubber",
+          "daemonbreath-spear": "Daemonbreath spear",
+          "reaper-chaintalon": "Reaper chaintalon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "war-dog-huntsman": 1
+        },
+        "points": 135
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Huntsman",
+      "Vehicle",
+      "Walker",
+      "War Dog"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "war-dog-karnivore",
+    "name": "War Dog Karnivore",
+    "faction": "Chaos Knights",
+    "role": "ELITES",
+    "basePoints": 145,
+    "stats": {
+      "movement": 14,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chaintalon",
+        "name": "Reaper chaintalon",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "slaughterclaw",
+        "name": "Slaughterclaw",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "havoc-multi-launcher",
+        "name": "Havoc multi-launcher",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Deadly Demise",
+      "Karnivore",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "war-dog-karnivore": {
+        "id": "war-dog-karnivore",
+        "name": "War Dog Karnivore",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-war-dog-karnivore-wgo-mfm-1-default-diabolus-heavy-stubber",
+            "name": "Diabolus heavy stubber",
+            "description": "Replace Diabolus heavy stubber: Diabolus heavy stubber",
+            "groupId": "group-1-war-dog-karnivore-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-karnivore-wgo-mfm-1-havoc-multi-launcher"
+            ]
+          },
+          {
+            "id": "group-1-war-dog-karnivore-wgo-mfm-1-havoc-multi-launcher",
+            "name": "Havoc multi-launcher",
+            "description": "Replace Diabolus heavy stubber: Havoc multi-launcher",
+            "groupId": "group-1-war-dog-karnivore-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-karnivore-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "reaper-chaintalon-war-dog-karnivore",
+          "diabolus-heavy-stubber",
+          "slaughterclaw-war-dog-karnivore"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-war-dog-karnivore-wgo-mfm-1",
+            "name": "Replace Diabolus heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-war-dog-karnivore-wgo-mfm-1-default-diabolus-heavy-stubber"
+            ],
+            "replaces": [
+              "diabolus-heavy-stubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "reaper-chaintalon-war-dog-karnivore": "Reaper chaintalon",
+          "diabolus-heavy-stubber": "Diabolus heavy stubber",
+          "slaughterclaw-war-dog-karnivore": "Slaughterclaw"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "war-dog-karnivore": 1
+        },
+        "points": 145
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Karnivore",
+      "Vehicle",
+      "Walker",
+      "War Dog"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "war-dog-moirax",
+    "name": "War Dog Moirax",
+    "faction": "Chaos Knights",
+    "role": "ELITES",
+    "basePoints": 150,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-feet",
+        "name": "Armoured feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "siege-claw",
+        "name": "Siege claw",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "conversion-beam-cannon",
+        "name": "Conversion beam cannon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Conversion",
+          "Sustained Hits D3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "graviton-pulsar",
+        "name": "Graviton pulsar",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 2+",
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "lightning-lock",
+        "name": "Lightning lock",
+        "range": 36,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "rad-cleanser",
+        "name": "Rad cleanser",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "volkite-veuglaire",
+        "name": "Volkite veuglaire",
+        "range": 36,
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Harbingers of Dread",
+      "Protection Protocols",
+      "Damaged: 1-5 WOUNDS REMAINING",
+      "Conversion"
+    ],
+    "modelGroups": {
+      "war-dog-moirax": {
+        "id": "war-dog-moirax",
+        "name": "War Dog Moirax",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-war-dog-moirax-wgo-mfm-1-rad-cleanser-siege-claw",
+            "name": "Siege claw and Rad cleanser",
+            "description": "Wargear Option: Siege claw and Rad cleanser",
+            "groupId": "group-1-war-dog-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-war-dog-moirax-wgo-mfm-1-volkite-veuglaire",
+            "name": "Volkite veuglaire",
+            "description": "Wargear Option: Volkite veuglaire",
+            "groupId": "group-1-war-dog-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-war-dog-moirax-wgo-mfm-1-lightning-lock",
+            "name": "Lightning lock",
+            "description": "Wargear Option: Lightning lock",
+            "groupId": "group-1-war-dog-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-war-dog-moirax-wgo-mfm-1-conversion-beam-cannon",
+            "name": "Conversion beam cannon",
+            "description": "Wargear Option: Conversion beam cannon",
+            "groupId": "group-1-war-dog-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-war-dog-moirax-wgo-mfm-1-graviton-pulsar",
+            "name": "Graviton pulsar",
+            "description": "Wargear Option: Graviton pulsar",
+            "groupId": "group-1-war-dog-moirax-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-feet",
+          "volkite-veuglaire",
+          "graviton-pulsar"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-war-dog-moirax-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-feet": "Armoured feet",
+          "volkite-veuglaire": "Volkite veuglaire",
+          "graviton-pulsar": "Graviton pulsar"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "war-dog-moirax": 1
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "war-dog-moirax": 1
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "war-dog-moirax": 1
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Moirax",
+      "Vehicle",
+      "Walker",
+      "War Dog"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  },
+  {
+    "id": "war-dog-stalker",
+    "name": "War Dog Stalker",
+    "faction": "Chaos Knights",
+    "role": "ELITES",
+    "basePoints": 135,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chaintalon-strike",
+        "name": "Reaper chaintalon - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Reaper chaintalon",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chaintalon-sweep",
+        "name": "Reaper chaintalon - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Reaper chaintalon",
+        "weaponSkill": 3
+      },
+      {
+        "id": "slaughterclaw",
+        "name": "Slaughterclaw",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "avenger-chaincannon",
+        "name": "Avenger chaincannon",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "daemonbreath-spear",
+        "name": "Daemonbreath spear",
+        "range": 18,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 4"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "diabolus-heavy-stubber",
+        "name": "Diabolus heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "havoc-multi-launcher",
+        "name": "Havoc multi-launcher",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Harbingers of Dread",
+      "Deadly Demise",
+      "Scouts",
+      "Stalker",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "war-dog-stalker": {
+        "id": "war-dog-stalker",
+        "name": "War Dog Stalker",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-war-dog-stalker-wgo-mfm-1-default-slaughterclaw",
+            "name": "Slaughterclaw",
+            "description": "Replace Slaughterclaw: Slaughterclaw",
+            "groupId": "group-1-war-dog-stalker-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-stalker-wgo-mfm-1-reaper-chaintalon"
+            ]
+          },
+          {
+            "id": "group-1-war-dog-stalker-wgo-mfm-1-reaper-chaintalon",
+            "name": "Reaper chaintalon",
+            "description": "Replace Slaughterclaw: Reaper chaintalon",
+            "groupId": "group-1-war-dog-stalker-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-war-dog-stalker-wgo-mfm-1-default-slaughterclaw"
+            ]
+          },
+          {
+            "id": "group-2-war-dog-stalker-wgo-mfm-2-default-diabolus-heavy-stubber",
+            "name": "Diabolus heavy stubber",
+            "description": "Replace Diabolus heavy stubber: Diabolus heavy stubber",
+            "groupId": "group-2-war-dog-stalker-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-war-dog-stalker-wgo-mfm-2-havoc-multi-launcher"
+            ]
+          },
+          {
+            "id": "group-2-war-dog-stalker-wgo-mfm-2-havoc-multi-launcher",
+            "name": "Havoc multi-launcher",
+            "description": "Replace Diabolus heavy stubber: Havoc multi-launcher",
+            "groupId": "group-2-war-dog-stalker-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-war-dog-stalker-wgo-mfm-2-default-diabolus-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-3-war-dog-stalker-wgo-mfm-3-default-avenger-chaincannon",
+            "name": "Avenger chaincannon",
+            "description": "Replace Avenger chaincannon: Avenger chaincannon",
+            "groupId": "group-3-war-dog-stalker-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-war-dog-stalker-wgo-mfm-3-daemonbreath-spear"
+            ]
+          },
+          {
+            "id": "group-3-war-dog-stalker-wgo-mfm-3-daemonbreath-spear",
+            "name": "Daemonbreath spear",
+            "description": "Replace Avenger chaincannon: Daemonbreath spear",
+            "groupId": "group-3-war-dog-stalker-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-war-dog-stalker-wgo-mfm-3-default-avenger-chaincannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "slaughterclaw",
+          "avenger-chaincannon",
+          "diabolus-heavy-stubber"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-war-dog-stalker-wgo-mfm-1",
+            "name": "Replace Slaughterclaw",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-war-dog-stalker-wgo-mfm-1-default-slaughterclaw"
+            ],
+            "replaces": [
+              "slaughterclaw"
+            ]
+          },
+          {
+            "id": "group-2-war-dog-stalker-wgo-mfm-2",
+            "name": "Replace Diabolus heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-war-dog-stalker-wgo-mfm-2-default-diabolus-heavy-stubber"
+            ],
+            "replaces": [
+              "diabolus-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-3-war-dog-stalker-wgo-mfm-3",
+            "name": "Replace Avenger chaincannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-war-dog-stalker-wgo-mfm-3-default-avenger-chaincannon"
+            ],
+            "replaces": [
+              "avenger-chaincannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "slaughterclaw": "Slaughterclaw",
+          "avenger-chaincannon": "Avenger chaincannon",
+          "diabolus-heavy-stubber": "Diabolus heavy stubber"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "war-dog-stalker": 1
+        },
+        "points": 135
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Stalker",
+      "Vehicle",
+      "Walker",
+      "War Dog"
+    ],
+    "factionKeywords": [
+      "Chaos Knights"
+    ]
+  }
+]
