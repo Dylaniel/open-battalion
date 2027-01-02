@@ -41,12 +41,8 @@ Order: the data first (`28.00`, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50
 
 - [x] **28.00 Unit files for all 30 factions** *(archived 2027-01-01; app `a5aebf8`, data `b4c0eec`; formerly `11.56`)*
 - [x] **28.10 Legends units** *(archived 2027-01-02; app `9342a5f`, data `d5535a8`; formerly `11.58`)*
-- [/] **28.20 Detachments, enhancements, stratagems, army rules, allies** *(in progress — moved to `tasks/tasks.md`)*
-- [ ] **28.30 Final 11th data audit** *(formerly `11.59`; High tier)*
-  - 68 `weapon-missing` items (29 units): at least two are one weapon under two names (Defiler, Acolyte Hybrids). Needs hand-confirmed weapon names, like `wargearNames`, before `28.60`.
-  - 170 `wargear-option` items: some differ only in what a source calls the model (Paladin Squad's banner), and about 17 are printed swaps chained together, so "(no row)" doesn't mean "not allowed". Check them against the packs.
-  - From `28.10`'s review, low: `check-11e-report.mjs:244` uses truthy `i.legends ?` instead of `i.legends === true ?` (safe because `check-11e.mjs` rejects non-`true` values); tighten for symmetry alongside `check-11e-packs.mjs:712` (`4+ spaces` JSDoc).
-  - From the parser's last review, low: several `uniform` rules for one pick read as a contradiction (Wraithblades); no test covers what the text sources say on a `uniform` item (`compareWargear.ts:553`).
+- [x] **28.20 Detachments, enhancements, stratagems, army rules, allies** *(archived 2027-01-02; app `f410cf3`, data `0704758`; formerly `11.57`)*
+- [/] **28.30 Final 11th data audit** *(in progress — moved to `tasks/tasks.md`)*
 - [ ] **28.40 Army-context scaling duplicate-unit pricing & ceiling checks** *(formerly `11.30`, from `10.10` & `10.20`; High tier — points maths & hydration; review + QA)*
   - Add pure `src/utils/armyPricing.ts` (`repriceArmyUnits`, `getNextCopyBracket`, `getArmyPickerPrice`) supporting all 3 MFM copy-bracket patterns (`1st/2nd+`, `1st-2nd/3rd+`, `1st-3rd/4th+`) in roster order plus paid wargear and enhancement costs; wire into `EditionDefinition.calculateArmyPoints`, `ArmyDetailTab` add/duplicate/delete/edit before `keepWithinCeiling`, `hydrateArmyWithRosters` before `importArmy` ceiling checks, `AvailableUnitRow` ("next copy" price), and `ArmyUnitRow` (`Copy #N` badge).
   - Acceptance criteria: adding/duplicating/deleting copies reprices remaining copies live and checks true army delta against 4,000 pts; 10th armies keep existing prices bit-for-bit; tests in `armyPricing.test.ts`, `armyImport.test.ts`, and `storedArmies.test.ts`. Design: `tasks/taskImplDesign/10.10-11th-army-construction.md`, `10.20-11th-datasheets-wargear.md`.
