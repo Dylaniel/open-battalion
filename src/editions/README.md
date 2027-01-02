@@ -6,7 +6,7 @@ What differs between Warhammer 40,000 10th and 11th edition. `getEdition(edition
 
 | File | Owns |
 |---|---|
-| `types.ts` | `EditionDefinition` (incl. optional `detachmentMeta`, `explicitSubFactionDetachments`) and `FileImporter` |
+| `types.ts` | `EditionDefinition` (incl. optional `detachmentMeta`, `explicitSubFactionDetachments`, `allyOptions11e`) and `FileImporter` |
 | `registry.ts` | `getEdition`, `EDITIONS` (in chooser order), `isArmyEdition`, `DEFAULT_LEGACY_EDITION` (what a missing edition means; never changes, and is used only where a stored or imported `edition` is read) and `DEFAULT_NEW_ARMY_EDITION` |
 | `tenth.ts` | The 10th definition, including the faction file importer and `getGenericUnits` (which excludes `src/data/units.json` when `NODE_ENV === 'production'`). Its tables are the `src/data/` objects themselves, not copies |
 | `tenthCopyLimits.ts` | 10th's `copyLimits`: the numbers, the names that count as one datasheet (each a print or same-character pair), the datasheets a Warlord makes Battleline (`warlordBattleline`) and `selfBattleline` (Belisarius Cawl). A module of its own so the composition warnings can read it without a cycle |

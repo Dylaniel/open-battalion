@@ -446,7 +446,7 @@ describe('importArmy: refusals never reach the loader', () => {
     ['empty text', '   ', 'Paste an exported army JSON string'],
     [
       'a newer version',
-      JSON.stringify({ format: 'openbattalion-army', schemaVersion: 10, armyName: 'x' }),
+      JSON.stringify({ format: 'openbattalion-army', schemaVersion: 11, armyName: 'x' }),
       'made by a newer version of OpenBattalion',
     ],
     [
@@ -998,10 +998,10 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     };
   };
 
-  it('exports schemaVersion 9, and export, import, export is identical with the wargear kept', async () => {
+  it('exports schemaVersion 10, and export, import, export is identical with the wargear kept', async () => {
     const army = await armyWithPicks();
     const first = serializeArmy(army);
-    expect(JSON.parse(first).schemaVersion).toBe(9);
+    expect(JSON.parse(first).schemaVersion).toBe(10);
     expect(JSON.parse(first).otherDatasheets[0].wargear).toEqual(army.otherDatasheets[0].wargear);
     const result = await importArmy(first, load);
     const imported = expectOk(result);
@@ -1028,10 +1028,10 @@ describe.runIf(HAS_REAL_DATA)('importArmy: wargear choices (task 6.9b)', () => {
     expect(imported.otherDatasheets[0].wargear).toBeDefined();
   });
 
-  it('refuses a version 10 file as made by a newer version', async () => {
+  it('refuses a version 11 file as made by a newer version', async () => {
     const text = JSON.stringify({
       ...JSON.parse(serializeArmy(await armyWithPicks())),
-      schemaVersion: 10,
+      schemaVersion: 11,
     });
     const result = await importArmy(text, load);
     expect(result.ok).toBe(false);

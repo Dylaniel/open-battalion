@@ -356,3 +356,32 @@ describe('inPlayOnly duplicate blocking (task 27.10)', () => {
     expect(result.army.otherDatasheets).toHaveLength(2);
   });
 });
+
+describe('deleteUnit orphan attachment cleanup (task 28.53)', () => {
+  it('clears attachedToUnitId on attached Leaders and Supports when their Bodyguard is deleted', () => {
+    const bodyguard: Unit = { ...anyUnit('Intercessors'), id: 'bg-1', role: 'TROOPS' };
+    const leader: Unit = {
+      ...anyUnit('Captain'),
+      id: 'ldr-1',
+      role: 'HQ',
+      isLeader: true,
+      attachedToUnitId: 'bg-1',
+    };
+    const support: Unit = {
+      ...anyUnit('Apothecary'),
+      id: 'sup-1',
+      role: 'HQ',
+      isSupport: true,
+      attachedToUnitId: 'bg-1',
+    };
+    const before: Army = {
+      ...army('Space Marines', { characters: [leader, support], battleline: [bodyguard] }),
+      edition: '11th',
+    };
+    const deleted = deleteUnit(before, 'bg-1');
+    expect(deleted.error).toBeNull();
+    expect(deleted.army.battleline).toHaveLength(0);
+    expect(deleted.army.characters[0].attachedToUnitId).toBeUndefined();
+    expect(deleted.army.characters[1].attachedToUnitId).toBeUndefined();
+  });
+});

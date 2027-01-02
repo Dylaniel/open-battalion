@@ -12,6 +12,7 @@ import {
 import { getUnitCopyOrdinals, repriceArmyUnits } from '../utils/armyPricing';
 import { assignEnhancement } from '../utils/enhancements';
 import type { AvailableEnhancement } from '../utils/enhancements';
+import { attachUnit } from '../utils/unitAttachment';
 import { getEdition } from '../editions/registry';
 import { getForeignUnitWarnings } from '../utils/factionChange';
 import { applyRosterEdit } from '../utils/rosterConversion';
@@ -20,6 +21,7 @@ import { getUnitsForCategory, isOfferedUnder } from '../utils/armyCategories';
 import { CATEGORIES, getArmyUnits } from '../utils/armyDefinitions';
 import { useFactionUnits } from '../hooks/useFactionUnits';
 import { unitMatchesArmy } from '../utils/subFactions';
+import AttachUnitDialog from './AttachUnitDialog';
 import EditArmyModal from './EditArmyModal';
 import UnitDetailTab from './UnitDetailTab';
 import BattleModeTab from './BattleModeTab';
@@ -64,6 +66,7 @@ export default function ArmyDetailTab({
 }: ArmyDetailTabProps) {
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [attachingUnitId, setAttachingUnitId] = useState<string | null>(null);
   const [isBattleModeOpen, setIsBattleModeOpen] = useState(false);
   // Store only the id of the open unit, not the Unit object itself. The
   // displayed unit is derived below from the latest `army` prop on every
@@ -85,6 +88,16 @@ export default function ArmyDetailTab({
   const allArmyUnits = getArmyUnits(army);
   const currentPoints = getArmyTotalPoints(army);
   const copyOrdinals = useMemo(() => getUnitCopyOrdinals(army), [army]);
+  const unitNamesById = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const unit of getArmyUnits(army)) {
+      if (unit && unit.missingDatasheet !== true) names.set(unit.id, unit.name);
+    }
+    return names;
+  }, [army]);
+  const attachingUnit = attachingUnitId
+    ? (allArmyUnits.find((u) => u.id === attachingUnitId) ?? null)
+    : null;
   const isOverPoints = currentPoints > army.points;
   const compositionWarnings = [
     ...getEdition(army.edition).getCompositionWarnings(army),
@@ -210,6 +223,15 @@ export default function ArmyDetailTab({
     }
   };
 
+  const handleAttachUnit = (unitId: string, bodyguardId: string | null): void => {
+    const result = attachUnit(army, unitId, bodyguardId);
+    setCeilingError(result.error);
+    if (result.error === null) {
+      onArmyUpdate((prevArmy) => attachUnit(prevArmy, unitId, bodyguardId).army);
+      setAttachingUnitId(null);
+    }
+  };
+
   if (selectedUnit) {
     return (
       <UnitDetailTab
@@ -256,6 +278,7 @@ export default function ArmyDetailTab({
               key={category}
               army={army}
               copyIndexById={copyOrdinals.copyIndexById}
+              unitNamesById={unitNamesById}
               category={category}
               categoryUnits={getUnitsForCategory(army, category)}
               availableUnits={getAvailableUnits(category)}
@@ -270,6 +293,14 @@ export default function ArmyDetailTab({
               }}
               onToggleMenu={(unitId) => setOpenMenuId(openMenuId === unitId ? null : unitId)}
               onCloseMenu={() => setOpenMenuId(null)}
+              onOpenAttach={(unitId) => {
+                setOpenMenuId(null);
+                setAttachingUnitId(unitId);
+              }}
+              onDetach={(unitId) => {
+                setOpenMenuId(null);
+                handleAttachUnit(unitId, null);
+              }}
               onDuplicate={(unit) => handleDuplicateUnit(unit, category)}
               onMakeWarlord={(unitId) => handleMakeWarlord(unitId, category)}
               onDelete={handleDeleteUnit}
@@ -278,6 +309,14 @@ export default function ArmyDetailTab({
           ))}
         </div>
       </div>
+      {attachingUnit && (
+        <AttachUnitDialog
+          unit={attachingUnit}
+          army={army}
+          onAttach={(bodyguardId) => handleAttachUnit(attachingUnit.id, bodyguardId)}
+          onCancel={() => setAttachingUnitId(null)}
+        />
+      )}
       {isEditing && (
         <EditArmyModal
           key={army.id}

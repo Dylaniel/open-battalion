@@ -23,9 +23,12 @@ import type { ArmyEdition, BattleSize, StoredEnhancement } from './army';
  * army with a non-empty `detachment` and no `detachments` derives `[detachment]`), and an older
  * build refuses 8 instead of dropping extra detachments; 9 (task 28.52) adds a unit's optional
  * `enhancement` (`{ detachment, id, name }`, no price or prose). Versions 1–8 read as they are,
- * and an older build refuses 9 instead of dropping assigned enhancements.
+ * and an older build refuses 9 instead of dropping assigned enhancements; 10 (task 28.53) adds a
+ * unit's optional `attachedToUnitId` (target instance id string only, never datasheet attachment
+ * fields). Versions 1–9 read as they are, and an older build refuses 10 instead of dropping
+ * attachments.
  */
-export const ARMIES_SCHEMA_VERSION = 9;
+export const ARMIES_SCHEMA_VERSION = 10;
 
 /** The `localStorage` key of the saved armies, in the reference format. */
 export const ARMIES_V2_KEY = 'armies-v2';
@@ -70,6 +73,8 @@ export interface StoredUnit {
   isWarlord?: true;
   /** Since version 9 (11th edition): assigned enhancement reference (no price or prose). */
   enhancement?: StoredEnhancement;
+  /** Since version 10 (11th edition): instance id of the Bodyguard unit attached to. */
+  attachedToUnitId?: string;
 }
 
 export interface StoredArmy {

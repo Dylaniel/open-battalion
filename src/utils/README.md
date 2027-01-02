@@ -28,16 +28,18 @@ Business logic lives here, not in components. Components render and call these f
 | `rosterConversion.ts` | After that change every unit takes the new roster's datasheet, with the same models: picks kept by id, or by item name where there is room, the rest named in a notice; standard gear the new version only offers becomes a pick; refused if a unit can't keep its models or weapons (judged on findings) or an army limit breaks. Also the army list's notice (`shownListNotice`) |
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
-| `armyCategories.ts` | Category name to unit roles and army arrays, `isOfferedUnder` (allied units by `allyGroup` under Allied Units only), and the inverse: `moveUnitsToRoleSections` moves a saved or imported unit to its datasheet's section, with the message for it |
+| `armyCategories.ts` | Category/role mapping, `isOfferedUnder` (10th `allyGroup`, 11th `alliedRule`/`alliedPoints` under Allied Units only), `moveUnitsToRoleSections` |
 | `armyLimits.ts` | 4,000-pt ceiling, 10-army limit, `getArmyTotalPoints`, add/edit refusals ([Crucible], 10th/11th copies, exclusions, allies, `armyMax`, ceiling) |
-| `allyLimits.ts` | Allied unit limits (`Unit.allyGroup`, `AllyRules.factionAllyCaps`): Unaligned and faction-specific allied points caps by army points limit, Titan count, and no Titan beside an Unaligned unit. Refusals (`getAllyGrowthError`) and warnings (`getAllyBreaches`) share the same rules from the edition's `allyRules` |
-| `armyActions.ts` | What add, Duplicate (refusing `inPlayOnly`), Make Warlord and delete do to an army: the new army, why it was refused, and what else changed (the Warlord mark moved) |
+| `allyLimits.ts` | 10th allied caps (`Unit.allyGroup`, `AllyRules.factionAllyCaps`): Unaligned, Titan count, Titan vs Unaligned. Refusals & warnings share `allyRules` |
+| `alliedUnits.ts` | 11th MFM allies (`alliedRule`, `alliedPoints`, `cannotBeWarlord`, `cannotTakeEnhancements`): price, allowed, Warlord/enh checks |
+| `unitAttachment.ts` | 11th `Leader`/`Support` attachments (`attachedToUnitId`): eligibility, role/enh limits, `attachUnit`, `detachOrphansOnDelete` |
+| `armyActions.ts` | Add, Duplicate (no `inPlayOnly`), Make Warlord, delete (`detachOrphansOnDelete`): new army, refusal, notice |
 | `armyRules.ts` | Which units must be the Warlord, can't be (allied units always barred), or can't be in an army together: refusals, breaches and the automatic mark. Names come from the edition's `armyRules` |
 | `unitCopyLimits.ts` | Copies of a datasheet (3, 6, or 1 for a unique one): which names count together, which datasheets the army's Warlord makes Battleline, the counts and the refusal line. Numbers and names come from the edition's `copyLimits` |
 | `armyForm.ts` | Army form checks (11th multi-detachment), `buildNewArmy`, `applyArmyEdit` (keeps id/edition), `parsePointsText` |
 | `armyCompositionWarnings.ts` | Non-blocking 10th warnings (optional `allyRules`/`copyLimits`/`armyRules`): Warlord, Battleline, copies, allies, [Crucible], `armyMax` |
-| `armyCompositionWarnings11e.ts` | Leaf 11th module: enhancement predicates, `(Upgrade)` cap counter, Battle Size copy caps/refusals, `get11thCompositionWarnings` (no `no-battleline`) |
-| `enhancements.ts` | 11th enhancement listing, `canAssignEnhancement`, `assignEnhancement` (reprices, enforces 4,000-pt ceiling) |
+| `armyCompositionWarnings11e.ts` | Leaf 11th module: enhancement/copy caps, attachment (`Support`/illegal/group enh) & ally warnings, `get11thCompositionWarnings` |
+| `enhancements.ts` | 11th enhancements, `canAssignEnhancement` (incl. `cannotTakeEnhancements`, 1-enh/attached group), `assignEnhancement` |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |
 | `invulnerableSave.ts` | How the invulnerable save is shown, built from the statline fields: the starred value, the lines under a statline, the picker's lines where models differ or only an extra statline has one, Battle Mode's cards, and which ability lines the number replaces. Why: `designs/21.30-names-and-numbers-shown.md` |
 | `abilityDisplay.ts` | `abilityParts`, `groupAbilitiesByChoice`, `crucibleOptionAbilityLine` (blank-text and Crucible label de-dupe) |
@@ -71,7 +73,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `storedArmies.ts` | Every read and write of saved armies: load, save, back up |
 | `types/storedArmy.ts` | The stored types, `ARMIES_V2_KEY`, `ARMIES_SCHEMA_VERSION` |
 | `storedArmyShape.ts` | The one sanitizer for the stored format, shared by storage and import |
-| `storedArmyHydration.ts` | Stored to in-memory and back (`toStoredArmy`, `hydrateArmies`), stubs, `compareArmyChoices` |
+| `storedArmyHydration.ts` | Stored <-> in-memory (`toStoredArmy`, `hydrateArmies`), stubs, dangling non-stub attachment cleanup, `compareArmyChoices` |
 | `armyId.ts`, `armyUnitIds.ts` | New army ids; unique unit ids inside an army |
 | `saveOutcome.ts` | Decides one run of the save effect: saved, skipped, or refused and undone |
 | `readOnlyList.ts` | What is allowed while the list is read-only or saving is blocked |

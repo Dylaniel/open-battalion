@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
-import { Unit } from '../types/army';
+import { ArmyEdition, Unit } from '../types/army';
+import { getAttachmentRole } from '../utils/unitAttachment';
 import { isUnitChanged } from '../utils/unitChanges';
 import ConfirmDialog from './ConfirmDialog';
 
 interface UnitMenuProps {
   unit: Unit;
   category: string;
+  edition?: ArmyEdition;
+  attachedToName?: string;
+  onOpenAttach?: () => void;
+  onDetach?: () => void;
   onDuplicate: () => void;
   onMakeWarlord: () => void;
   onDelete: () => void;
@@ -24,12 +29,18 @@ const DISABLED_CLS = 'cursor-not-allowed text-of-disabled-ink dark:text-of-disab
 export default function UnitMenu({
   unit,
   category,
+  edition,
+  attachedToName,
+  onOpenAttach,
+  onDetach,
   onDuplicate,
   onMakeWarlord,
   onDelete,
   onCloseMenu,
 }: UnitMenuProps) {
   const [asking, setAsking] = useState(false);
+  const canAttach =
+    edition === '11th' && unit.missingDatasheet !== true && getAttachmentRole(unit) !== null;
 
   if (asking) {
     return (
@@ -65,6 +76,22 @@ export default function UnitMenu({
             <span className="block text-xs font-normal">No longer offered</span>
           )}
         </button>
+        {canAttach && onOpenAttach !== undefined && (
+          <button
+            type="button"
+            onClick={() => onOpenAttach()}
+            className={`${ITEM_CLS} ${PLAIN_CLS}`}
+          >
+            Attach to...
+          </button>
+        )}
+        {canAttach &&
+          (attachedToName !== undefined || unit.attachedToUnitId !== undefined) &&
+          onDetach !== undefined && (
+            <button type="button" onClick={() => onDetach()} className={`${ITEM_CLS} ${PLAIN_CLS}`}>
+              Detach
+            </button>
+          )}
         {category === 'Characters' && (
           <button
             type="button"

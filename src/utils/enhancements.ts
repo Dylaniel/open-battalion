@@ -12,6 +12,7 @@ import { getArmyTotalPoints, getCeilingGrowthError } from './armyLimits';
 import { calculateUnitPointsForCopy, getUnitCopyOrdinals, repriceArmyUnits } from './armyPricing';
 import { resolveBattleSizeRules } from './battleSize';
 import { getDetachmentMetaList } from './subFactions';
+import { getAttachedGroupEnhancements } from './unitAttachment';
 
 export type { AvailableEnhancement };
 export { countEnhancementsForCap, isCharacterUnit, isEpicHeroUnit };
@@ -82,8 +83,20 @@ export const canAssignEnhancement = (
   if (isEpicHeroUnit(unit)) {
     return { allowed: false, reason: 'Epic Heroes cannot take enhancements.' };
   }
+  if (unit.cannotTakeEnhancements === true) {
+    return { allowed: false, reason: `${unit.name} cannot take enhancements.` };
+  }
   if (candidate.upgrade !== true && !isCharacterUnit(unit, army)) {
     return { allowed: false, reason: 'Only Characters can take this enhancement.' };
+  }
+  const otherGroupEnhancement = getAttachedGroupEnhancements(army, unit.id).find(
+    (member) => member.id !== unit.id
+  );
+  if (otherGroupEnhancement !== undefined) {
+    return {
+      allowed: false,
+      reason: `Attached units can have at most 1 enhancement (${otherGroupEnhancement.name} already has ${otherGroupEnhancement.enhancement?.name}).`,
+    };
   }
   if (Array.isArray(candidate.eligibleUnitIds) && candidate.eligibleUnitIds.length > 0) {
     const unitKey = unit.datasheetId ?? unit.id;

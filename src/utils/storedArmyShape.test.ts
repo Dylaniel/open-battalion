@@ -83,7 +83,7 @@ describe('real-shaped stored data is not lossy on read (task 6.19e quantity rule
 describe('constants', () => {
   it('names the v2 key and version', () => {
     expect(ARMIES_V2_KEY).toBe('armies-v2');
-    expect(ARMIES_SCHEMA_VERSION).toBe(9);
+    expect(ARMIES_SCHEMA_VERSION).toBe(10);
   });
 });
 
@@ -371,7 +371,7 @@ describe('parseStoredEnvelope', () => {
   });
 
   it('reports a newer version without parsing anything', () => {
-    for (const version of [10, 99, 1_000_000]) {
+    for (const version of [11, 99, 1_000_000]) {
       expect(parseStoredEnvelope(envelope([army()], version))).toEqual({
         status: 'newer',
         schemaVersion: version,
@@ -585,10 +585,10 @@ describe('stored wargear (task 6.9b)', () => {
     expect(v3[0].battleline[0].wargear).toEqual({ g: { a: 1 } });
   });
 
-  it('refuses version 10 as newer, so an older build never drops the choices', () => {
-    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
+  it('refuses version 11 as newer, so an older build never drops the choices', () => {
+    expect(parseStoredEnvelope(envelope([army()], 11))).toEqual({
       status: 'newer',
-      schemaVersion: 10,
+      schemaVersion: 11,
     });
   });
 });
@@ -644,9 +644,9 @@ describe('army note (task 9.01)', () => {
       expect(v4.armies[0].note).toBe('Grand Tournament');
     }
 
-    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 11))).toEqual({
       status: 'newer',
-      schemaVersion: 10,
+      schemaVersion: 11,
     });
   });
 
@@ -754,15 +754,15 @@ describe('stored unitWargear (schema version 7, task 21.22)', () => {
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 
-  it('reads v1-v8 envelopes cleanly with unitWargear undefined and refuses schemaVersion 10', () => {
+  it('reads v1-v9 envelopes cleanly with unitWargear undefined and refuses schemaVersion 11', () => {
     for (const v of [1, 2, 3, 4, 5, 6, 7, 8]) {
       const res = parseStoredEnvelope(envelope([army()], v));
       expect(res.status).toBe('ok');
       if (res.status === 'ok') expect(res.armies[0].battleline[0].unitWargear).toBeUndefined();
     }
-    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 11))).toEqual({
       status: 'newer',
-      schemaVersion: 10,
+      schemaVersion: 11,
     });
   });
 
@@ -881,15 +881,34 @@ describe('enhancement sanitization (task 28.52, schemaVersion 9)', () => {
     }
   });
 
-  it('reads v1-v8 envelopes losslessly and refuses schemaVersion 10 as newer', () => {
-    for (const v of [1, 2, 3, 4, 5, 6, 7, 8]) {
+  it('reads v1-v9 envelopes losslessly and refuses schemaVersion 11 as newer', () => {
+    for (const v of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
       const res = parseStoredEnvelope(envelope([army()], v));
       expect(res.status).toBe('ok');
-      if (res.status === 'ok') expect(res.armies[0].battleline[0].enhancement).toBeUndefined();
+      if (res.status === 'ok') {
+        expect(res.armies[0].battleline[0].enhancement).toBeUndefined();
+        expect(res.armies[0].battleline[0].attachedToUnitId).toBeUndefined();
+      }
     }
-    expect(parseStoredEnvelope(envelope([army()], 10))).toEqual({
+    expect(parseStoredEnvelope(envelope([army()], 11))).toEqual({
       status: 'newer',
-      schemaVersion: 10,
+      schemaVersion: 11,
     });
+  });
+});
+
+describe('attachedToUnitId sanitization (task 28.53, schemaVersion 10)', () => {
+  it('accepts non-blank strings and flags blank/non-string values as lossy', () => {
+    const validCtx = newShapeContext();
+    const ok = sanitizeStoredUnit(unit({ attachedToUnitId: 'bg-1' }), validCtx);
+    expect(ok?.attachedToUnitId).toBe('bg-1');
+    expect(validCtx.lossy).toBe(0);
+
+    for (const bad of ['', '   ', 123, null, {}, []]) {
+      const ctx = newShapeContext();
+      const out = sanitizeStoredUnit(unit({ attachedToUnitId: bad }), ctx);
+      expect(out?.attachedToUnitId).toBeUndefined();
+      expect(ctx.lossy).toBe(1);
+    }
   });
 });

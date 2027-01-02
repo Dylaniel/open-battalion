@@ -150,6 +150,7 @@ const STORED_UNIT_FIELDS: readonly string[] = [
   'quantity',
   'isWarlord',
   'enhancement',
+  'attachedToUnitId',
 ];
 
 /** The army fields the sanitizer checks itself; every other field of an army record survives. */
@@ -333,6 +334,11 @@ export const sanitizeStoredUnit = (value: unknown, ctx: ShapeContext): StoredUni
     else if (readEnh.enhancement !== undefined) unit.enhancement = readEnh.enhancement;
   }
 
+  if (value.attachedToUnitId !== undefined) {
+    if (isUsableId(value.attachedToUnitId)) unit.attachedToUnitId = value.attachedToUnitId;
+    else noteLoss(ctx, `${label}: invalid attachedToUnitId dropped.`);
+  }
+
   const unknown: string[] = Object.keys(value).filter(
     (field: string) => !STORED_UNIT_FIELDS.includes(field)
   );
@@ -505,10 +511,10 @@ export const readStoredEnvelope = (
 
 /**
  * Parses envelope text into a result. Never throws. There are no per-version steps for lower
- * versions: what 3, 4, 7, 8 and 9 added (`wargear`, `note`, `unitWargear`, `detachments`,
- * `battleSize`, `enhancement`) is optional, what 5 leaves out (`roster`, empty `selectedOptions`)
- * is still read when an earlier version wrote it, and a missing `edition` (added by 6) is read by
- * `readArmyEdition`.
+ * versions: what 3, 4, 7, 8, 9 and 10 added (`wargear`, `note`, `unitWargear`, `detachments`,
+ * `battleSize`, `enhancement`, `attachedToUnitId`) is optional, what 5 leaves out (`roster`,
+ * empty `selectedOptions`) is still read when an earlier version wrote it, and a missing `edition`
+ * (added by 6) is read by `readArmyEdition`.
  */
 export const parseStoredEnvelope = (raw: string, assignIds?: AssignIds): StoredEnvelopeResult => {
   let parsed: unknown;

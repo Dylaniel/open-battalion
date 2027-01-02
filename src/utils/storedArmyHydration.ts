@@ -126,6 +126,9 @@ const buildStoredUnit = (
   if (unit.isWarlord === true) stored.isWarlord = true;
   const enhancement = toStoredEnhancement(unit.enhancement);
   if (enhancement !== undefined) stored.enhancement = enhancement;
+  if (typeof unit.attachedToUnitId === 'string' && unit.attachedToUnitId.trim() !== '') {
+    stored.attachedToUnitId = unit.attachedToUnitId;
+  }
   return stored;
 };
 
@@ -295,6 +298,7 @@ const buildStub = (stored: RosteredUnit, category: UnitCategory): Unit => {
   if (stored.enhancement !== undefined) {
     stub.enhancement = { ...stored.enhancement, points: 0 };
   }
+  if (stored.attachedToUnitId !== undefined) stub.attachedToUnitId = stored.attachedToUnitId;
   return stub;
 };
 
@@ -352,6 +356,7 @@ const applyStoredState = (
   delete unit.isWarlord;
   delete unit.missingDatasheet;
   delete unit.enhancement;
+  delete unit.attachedToUnitId;
   unit.id = stored.instanceId;
   unit.datasheetId = sheet.id;
   unit.roster = stored.roster;
@@ -397,6 +402,7 @@ const applyStoredState = (
   if (stored.isWarlord === true) unit.isWarlord = true;
   const resolvedEnhancement = resolveStoredEnhancement(stored.enhancement, enhancementContext);
   if (resolvedEnhancement !== undefined) unit.enhancement = resolvedEnhancement;
+  if (stored.attachedToUnitId !== undefined) unit.attachedToUnitId = stored.attachedToUnitId;
   const normalized = normalizeStoredUnit(unit);
   const shrunk = findCompositionShrink(
     beforeComposition,
@@ -548,7 +554,48 @@ export const hydrateArmyWithRosters = (
   if (stored.battleSize !== undefined) army.battleSize = stored.battleSize;
   if (stored.note !== undefined) army.note = stored.note;
   // Stored instance ids are unique; this repairs a hand-edited duplicate (silent, like load).
-  return { army: repriceArmyUnits(ensureUniqueUnitIds(army)), missing, relinked, shrunk };
+  const uniqueArmy = ensureUniqueUnitIds(army);
+  return {
+    army: repriceArmyUnits(clearDanglingAttachments(uniqueArmy)),
+    missing,
+    relinked,
+    shrunk,
+  };
+};
+
+/**
+ * Clears dangling `attachedToUnitId` references on non-stub units only. Stubs keep their exact
+ * saved record so a transient roster load failure never loses user data.
+ */
+const clearDanglingAttachments = (army: Army): Army => {
+  const presentIds = new Set<string>();
+  for (const category of CATEGORIES) {
+    for (const unit of army[category]) presentIds.add(unit.id);
+  }
+  let nextArmy: Army | null = null;
+  for (const category of CATEGORIES) {
+    const list = army[category];
+    let nextList: Unit[] | null = null;
+    for (let i = 0; i < list.length; i += 1) {
+      const unit = list[i];
+      if (
+        unit.missingDatasheet === true ||
+        unit.attachedToUnitId === undefined ||
+        presentIds.has(unit.attachedToUnitId)
+      ) {
+        continue;
+      }
+      const cleaned: Unit = { ...unit };
+      delete cleaned.attachedToUnitId;
+      if (nextList === null) nextList = list.slice();
+      nextList[i] = cleaned;
+    }
+    if (nextList !== null) {
+      if (nextArmy === null) nextArmy = { ...army };
+      nextArmy[category] = nextList;
+    }
+  }
+  return nextArmy ?? army;
 };
 
 export interface HydrationResult {

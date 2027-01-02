@@ -266,6 +266,51 @@ describe('canAssignEnhancement and assignEnhancement', () => {
     expect(removed.army.characters[0].enhancement).toBeUndefined();
     expect(removed.army.characters[0].totalPoints).toBe(3980);
   });
+
+  it('refuses cannotTakeEnhancements allies and >1 enhancement in the same attached group', () => {
+    const ally = makeUnit('ally-1', { role: 'HQ', cannotTakeEnhancements: true });
+    const bg = makeUnit('bg-1', {
+      role: 'TROOPS',
+      enhancement: { ...ENH_UPGRADE },
+    });
+    const leader = makeUnit('ldr-1', {
+      role: 'HQ',
+      isLeader: true,
+      attachedToUnitId: 'bg-1',
+    });
+    const support = makeUnit('sup-1', {
+      role: 'HQ',
+      isSupport: true,
+    });
+    const leaderWithEnh = makeUnit('ldr-2', {
+      role: 'HQ',
+      isLeader: true,
+      enhancement: { ...ENH_A },
+    });
+    const bg2 = makeUnit('bg-2', { role: 'TROOPS' });
+    const attachedSupport = { ...support, attachedToUnitId: 'bg-2' };
+
+    const army = makeArmy({
+      characters: [ally, leader, leaderWithEnh, attachedSupport],
+      battleline: [bg, bg2],
+    });
+
+    const allyRefused = canAssignEnhancement(army, ally, ENH_A);
+    expect(allyRefused.allowed).toBe(false);
+    expect(allyRefused.reason).toContain('cannot take enhancements');
+
+    const leaderRefused = canAssignEnhancement(army, leader, ENH_A);
+    expect(leaderRefused.allowed).toBe(false);
+    expect(leaderRefused.reason).toContain('at most 1 enhancement');
+
+    const bgRefused = canAssignEnhancement(
+      { ...army, characters: [{ ...leaderWithEnh, attachedToUnitId: 'bg-2' }] },
+      bg2,
+      ENH_UPGRADE
+    );
+    expect(bgRefused.allowed).toBe(false);
+    expect(bgRefused.reason).toContain('at most 1 enhancement');
+  });
 });
 
 describe('11th Battle Size copy limits in armyLimits', () => {

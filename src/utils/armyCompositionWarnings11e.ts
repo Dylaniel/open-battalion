@@ -9,6 +9,13 @@ import {
   isIncursionSingle3Dp,
   resolveBattleSizeRules,
 } from './battleSize';
+import {
+  getAttachedGroupEnhancements,
+  getAttachedUnits,
+  getAttachmentRole,
+  isEligibleBodyguard,
+  isSupportUnit,
+} from './unitAttachment';
 import { getWarlordStatus } from './unitUtils';
 
 /**
@@ -288,6 +295,110 @@ const addEnhancementWarnings = (army: Army, warnings: ArmyCompositionWarning[]):
   }
 };
 
+const addAttachmentWarnings = (army: Army, warnings: ArmyCompositionWarning[]): void => {
+  const units = getArmyUnits(army).filter(
+    (unit): unit is Unit => Boolean(unit) && typeof unit === 'object'
+  );
+  const byId = new Map<string, Unit>();
+  for (const unit of units) byId.set(unit.id, unit);
+  const reportedEnhGroups = new Set<string>();
+
+  for (const unit of units) {
+    if (unit.missingDatasheet === true) continue;
+    const role = getAttachmentRole(unit);
+    if (isSupportUnit(unit) && unit.attachedToUnitId === undefined) {
+      warnings.push({
+        kind: 'attachment-rule',
+        datasheetName: unit.name,
+        message: `${unit.name} is a Support unit and must be attached to a Bodyguard unit.`,
+      });
+    }
+    if (unit.attachedToUnitId !== undefined) {
+      const target = byId.get(unit.attachedToUnitId);
+      if (target === undefined || target.missingDatasheet === true) {
+        warnings.push({
+          kind: 'attachment-rule',
+          datasheetName: unit.name,
+          message: `${unit.name} is attached to a unit that is no longer available.`,
+        });
+      } else if (role === null) {
+        warnings.push({
+          kind: 'attachment-rule',
+          datasheetName: unit.name,
+          message: `${unit.name} is not a Leader or Support unit and cannot attach to ${target.name}.`,
+        });
+      } else if (!isEligibleBodyguard(unit, target)) {
+        warnings.push({
+          kind: 'attachment-rule',
+          datasheetName: unit.name,
+          message: `${unit.name} cannot attach to ${target.name}.`,
+        });
+      }
+    }
+
+    const attached = getAttachedUnits(army, unit.id);
+    const leaders = attached.all.filter((u) => getAttachmentRole(u) === 'leader');
+    const supports = attached.all.filter((u) => getAttachmentRole(u) === 'support');
+    if (leaders.length > 1) {
+      warnings.push({
+        kind: 'attachment-rule',
+        datasheetName: unit.name,
+        count: leaders.length,
+        limit: 1,
+        message: `${unit.name} has ${leaders.length} Leaders attached (limit is 1).`,
+      });
+    }
+    if (supports.length > 1) {
+      warnings.push({
+        kind: 'attachment-rule',
+        datasheetName: unit.name,
+        count: supports.length,
+        limit: 1,
+        message: `${unit.name} has ${supports.length} Support units attached (limit is 1).`,
+      });
+    }
+
+    const groupRootId =
+      unit.attachedToUnitId !== undefined && byId.has(unit.attachedToUnitId)
+        ? unit.attachedToUnitId
+        : unit.id;
+    if (!reportedEnhGroups.has(groupRootId)) {
+      reportedEnhGroups.add(groupRootId);
+      const groupEnhancements = getAttachedGroupEnhancements(army, groupRootId);
+      if (groupEnhancements.length > 1) {
+        const rootName = byId.get(groupRootId)?.name ?? unit.name;
+        warnings.push({
+          kind: 'attachment-rule',
+          datasheetName: rootName,
+          count: groupEnhancements.length,
+          limit: 1,
+          message: `${rootName}'s attached unit has ${groupEnhancements.length} enhancements (limit is 1).`,
+        });
+      }
+    }
+  }
+};
+
+const addAllyWarnings = (army: Army, warnings: ArmyCompositionWarning[]): void => {
+  for (const unit of getArmyUnits(army)) {
+    if (!unit || typeof unit !== 'object' || unit.missingDatasheet === true) continue;
+    if (unit.isWarlord === true && unit.cannotBeWarlord === true) {
+      warnings.push({
+        kind: 'ally-rule',
+        datasheetName: unit.name,
+        message: `${unit.name} cannot be your Warlord.`,
+      });
+    }
+    if (unit.enhancement !== undefined && unit.cannotTakeEnhancements === true) {
+      warnings.push({
+        kind: 'ally-rule',
+        datasheetName: unit.name,
+        message: `${unit.name} cannot take enhancements.`,
+      });
+    }
+  }
+};
+
 /**
  * Pure, non-blocking 11th-edition composition warnings:
  * - Warlord presence (`no-characters`, `no-warlord-designated`)
@@ -296,6 +407,9 @@ const addEnhancementWarnings = (army: Army, warnings: ArmyCompositionWarning[]):
  * - Battle Size datasheet copy caps (`2/4/1` Incursion, `3/6/1` Strike Force, none Custom `> 2,000`)
  * - Enhancement caps (`2` Incursion, `4` Strike Force, none Custom `> 2,000`) with 2nd/3rd
  *   `(Upgrade)` exemption, plus duplicate / >3 / Epic Hero / non-Character violations
+ * - Attachment rules (unattached Support, dangling/ineligible target, >1 Leader/Support, >1
+ *   enhancement per attached unit group)
+ * - Allied rules (`cannotBeWarlord`, `cannotTakeEnhancements`)
  * Omits 10th edition's `no-battleline` warning completely.
  */
 export const get11thCompositionWarnings = (
@@ -357,6 +471,8 @@ export const get11thCompositionWarnings = (
   }
 
   addEnhancementWarnings(army, warnings);
+  addAttachmentWarnings(army, warnings);
+  addAllyWarnings(army, warnings);
 
   return warnings;
 };

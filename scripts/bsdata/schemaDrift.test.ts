@@ -53,13 +53,20 @@ type Fields<T> = { [K in AllKeys<T>]: Presence<T, K> };
 type TenthUnit = Omit<
   Unit,
   | 'copyPointTiers'
+  | 'isLeader'
+  | 'isSupport'
   | 'leaderTargets'
   | 'supportTargets'
+  | 'alliedPoints'
+  | 'alliedRule'
+  | 'cannotBeWarlord'
+  | 'cannotTakeEnhancements'
   | 'isLegends'
   | 'isEpicHero'
   | 'keywords'
   | 'factionKeywords'
   | 'enhancement'
+  | 'attachedToUnitId'
 >;
 type TenthWeapon = Omit<Weapon, 'profileGroup'> & Required<Pick<Weapon, 'type'>>;
 
