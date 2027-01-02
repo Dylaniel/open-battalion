@@ -254,10 +254,11 @@ export function buildWeapons(sheets: Sheet[], findings: Findings, pack?: PackShe
       else entry.rows.set(sheet.source, [row]);
     }
   }
+  const NAME_ORDER: SheetSource[] = ['gdc', 'wahapedia', 'kdc', 'faction-pack'];
   const found = sorted(byName.keys()).flatMap((key) => {
     const { kind, rows } = byName.get(key)!;
     return groupsOf(allSheets, rows).map((group) => {
-      const source = allSheets.map((s) => s.source).find((s) => group.rows[s])!;
+      const source = NAME_ORDER.find((s) => group.rows[s])!;
       return { kind, group, slug: slugify(group.rows[source]!.name) };
     });
   });

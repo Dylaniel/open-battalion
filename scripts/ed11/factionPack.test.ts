@@ -516,7 +516,7 @@ describe('faction pack precedence in buildUnit', () => {
     expect(card.issues).toEqual([]);
   });
 
-  it('Round 9: keeps valid 6-token stat rows alongside a 5-token row, parses front-left DAMAGED:, normalizes U+2011, allows For the Dark Gods, fixes glued bullet digit, and avoids mid-word gutter snap', () => {
+  it('Round 9: keeps valid 6-token stat rows alongside a 5-token row, parses front-left DAMAGED:, keeps U+2011 verbatim, allows For the Dark Gods, fixes glued bullet digit, and avoids mid-word gutter snap', () => {
     const doc = [
       'ROUND NINE',
       'M  T  SV  W  LD  OC',
@@ -549,7 +549,7 @@ describe('faction pack precedence in buildUnit', () => {
     ]);
     expect(card.sheet.abilities.find((a) => a.name === 'For the Dark Gods')).toMatchObject({
       type: 'datasheet',
-      text: 'Battle-shocked test.',
+      text: 'Battle\u2011shocked test.',
     });
     expect(card.sheet.abilities.find((a) => a.type === 'damaged')).toMatchObject({
       name: 'Damaged: 1-3 WOUNDS REMAINING',
@@ -743,6 +743,52 @@ describe('faction pack precedence in buildUnit', () => {
     });
     expect(card.sheet.loadout).toEqual([
       'This model is equipped with: pistol; close combat weapon.',
+    ]);
+  });
+
+  it('Round 15: keeps U+2011 verbatim, stops at CONTINUED ON NEXT PAGE / Before selecting, keeps lowercase invulnerable save prose, stops UNIT COMPOSITION at ATTACHÉS/ALL-CAPS-with-dots, scans past One Shot with trailing stats, and splits 2-sub-column WARGEAR OPTIONS', () => {
+    const doc = [
+      'ROUND FIFTEEN',
+      'M  T  SV  W  LD  OC',
+      '- 12 3+ 22 7+ 0',
+      '',
+      'RANGED WEAPONS                       RANGE A   BS S AP D    ABILITIES',
+      'Hunter-killer [ONE SHOT]             48"   1   2+ 14 -3 D6  Phase Shift: Models in that unit have a',
+      'One Shot: Shoot once per battle.     3+ 9 -4 D6             5+ invulnerable save against ranged attacks.',
+      'Multi-melta [MELTA 2]                18"   2   3+ 6 0 1     Battle\u2011shocked test.',
+      'Twin bolter',
+      '                                                            ABILITIES CONTINUED ON NEXT PAGE…',
+      'Before selecting targets for this weapon, select one.',
+      '\f',
+      'ROUND FIFTEEN',
+      '',
+      'WARGEAR OPTIONS                                             UNIT COMPOSITION',
+      '■ Left option one.                  ■ Right option one.     ■ 1 Master A, 1 Officer B and',
+      '  ◦ 1 blade                           ◦ 1 shield              1 Astropath C.',
+      '                                    * The profile for this',
+      '                                      weapon is on card X.',
+      '■ Left option two.                  ■ Right option two.     ATTACHÉS',
+      '                                                            Must join a squad.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.abilities.find((a) => a.name === 'Phase Shift')?.text).toBe(
+      'Models in that unit have a 5+ invulnerable save against ranged attacks. Battle\u2011shocked test.'
+    );
+    expect(card.issues.filter((i) => i.path === 'weapons')).toEqual([
+      { path: 'weapons', detail: 'test.txt:1: ranged count mismatch: 3 names vs 2 stat rows' },
+    ]);
+    expect(card.sheet.models.map((m) => [m.name, m.min, m.max])).toEqual([
+      ['Master A', 1, 1],
+      ['Officer B', 1, 1],
+      ['Astropath C', 1, 1],
+    ]);
+    expect(card.issues.filter((i) => i.path === 'models')).toEqual([]);
+    expect(card.sheet.options).toEqual([
+      'Left option one. ◦ 1 blade',
+      'Left option two.',
+      'Right option one. ◦ 1 shield',
+      'Right option two.',
     ]);
   });
 });

@@ -1213,4 +1213,13 @@ describe('28.00 summed printed limits and printed limit precedence', () => {
     const uniform = findings.list.find((f) => f.kind === 'wargear-limit');
     expect(Object.keys(uniform!.values!)).toEqual(['factionPack', 'kdc', 'gdc', 'wahapedia']);
   });
+
+  it('emits printed-option-not-compared only for unread sub-bullets when a wrapper has readable swaps', () => {
+    const wrapper =
+      'You can select one of the following options: \u25e6 Up to one Keeper can replace their Rake with 1 Hoe. \u25e6 Something too complex to read.';
+    const { notes } = compare([option(['rake'], ['hoe'])], [gdc([wrapper])]);
+    expect(notes.filter((n) => n.kind === 'printed-option-not-compared').map((n) => n.detail)).toEqual([
+      'check by hand against the structured options: "Something too complex to read."',
+    ]);
+  });
 });

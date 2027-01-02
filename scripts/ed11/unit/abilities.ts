@@ -15,7 +15,7 @@ import {
   wordingKey,
 } from './notation';
 import type { PackSheet, Sheet, SheetAbility } from './sheet';
-import type { Statements } from './vote';
+import type { ReportStatements, Statements } from './vote';
 
 export interface Ability {
   id: string;
@@ -104,11 +104,16 @@ export function buildAbilities(
     // game-datacards repeats a Support list as an ability; the official list is in `support`.
     const attachList =
       main.type === 'special' && /^this model can be attached/i.test(main.text ?? '');
-    if (!pair.pack && gdc && waha && (!pair.gdc || !pair.waha) && !attachList) {
-      findings.differ('ability-presence', path, {
-        gdc: pair.gdc ? pair.gdc.name : NO_ROW,
-        wahapedia: pair.waha ? pair.waha.name : NO_ROW,
-      });
+    const packSpeaks = packAbilities.length > 0;
+    const speakingCount = (packSpeaks ? 1 : 0) + (gdc ? 1 : 0) + (waha ? 1 : 0);
+    const presentCount = (pair.pack ? 1 : 0) + (pair.gdc ? 1 : 0) + (pair.waha ? 1 : 0);
+    if (speakingCount >= 2 && presentCount < speakingCount && !attachList) {
+      const values: ReportStatements = {
+        ...(packSpeaks && { factionPack: pair.pack ? pair.pack.name : NO_ROW }),
+        ...(gdc && { gdc: pair.gdc ? pair.gdc.name : NO_ROW }),
+        ...(waha && { wahapedia: pair.waha ? pair.waha.name : NO_ROW }),
+      };
+      findings.differ('ability-presence', path, values);
     }
     const ruled = findings.ruling(`${path}.text`);
     const sourced: Ability['textSource'] = pair.pack?.text

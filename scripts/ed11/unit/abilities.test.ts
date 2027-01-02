@@ -376,4 +376,42 @@ describe('28.00 no-abilities gap', () => {
       wahapedia: 'One two blue.',
     });
   });
+
+  it('emits ability-presence when factionPack has an ability missing from gdc or wahapedia', () => {
+    const findings = new Findings();
+    buildAbilities(
+      [sheet('gdc', [ability('Other')]), sheet('wahapedia', [ability('Other')])],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Shadow Form', { text: 'Pack only.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(findings.list.find((f) => f.kind === 'ability-presence')?.values).toEqual({
+      factionPack: 'Shadow Form',
+      gdc: '(no row)',
+      wahapedia: '(no row)',
+    });
+  });
 });

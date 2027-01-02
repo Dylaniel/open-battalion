@@ -270,4 +270,38 @@ describe('bareNames and name keys', () => {
     expect(names('Glow Fist: Close')[0]).toBe('Glow-Fist - Ranged');
     expect(names('Glow Fist - ranged')[0]).toBe('Glow-Fist');
   });
+
+  it('derives weapon id from resolved display name precedence (gdc -> wahapedia -> kdc -> faction-pack)', () => {
+    const findings = new Findings();
+    const out = buildWeapons(
+      [sheet('gdc', [row('Negotiator pistol')])],
+      findings,
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [row('Negotiator pistols')],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: true,
+        rangedWeaponsClean: true,
+        meleeWeaponsClean: true,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: false,
+        modelsClean: false,
+      }
+    );
+    expect(out.map((w) => [w.id, w.name])).toEqual([['negotiator-pistol', 'Negotiator pistol']]);
+  });
 });

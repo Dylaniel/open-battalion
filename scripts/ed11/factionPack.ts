@@ -84,8 +84,9 @@ const fixKerning = (text: string): string =>
 const cleanBadge = (line: string): string =>
   line.replace(BADGE_TAIL, '').replace(/\s{3,}.*$/, '').trim();
 
+// Uppercase card labels only — never lowercase prose like "5+ invulnerable save against ranged attacks."
 const isStandaloneInvLine = (line: string): boolean =>
-  /^\s*(?:\d+\+\s*\*?\s*)?(?:INVULNERABLE SAVE|INSV)\b/i.test(line);
+  /^\s*(?:\d+\+\s*\*?\s*)?(?:INVULNERABLE SAVE|INSV)\b/.test(line);
 
 function colOf(lines: string[], pattern: RegExp, minCol = 20): number | null {
   for (const line of lines) {
@@ -115,8 +116,8 @@ function splitAt(lines: string[], col: number): { left: string[]; right: string[
  * actual whitespace gutter shared across the body lines (so wrapped right-column lines that
  * begin 1-2 spaces left of the heading do not leak stray letters into the left column).
  */
-function snapToGutter(lines: string[], headingCol: number): number {
-  const min = Math.max(15, headingCol - 2);
+function snapToGutter(lines: string[], headingCol: number, maxLeft = 2): number {
+  const min = Math.max(15, headingCol - maxLeft);
   let bestCol = headingCol;
   let bestHits = -1;
   for (let c = headingCol; c >= min; c -= 1) {
@@ -557,7 +558,8 @@ function parseWeapons(
       break;
     }
     if (/^(?:One Shot\s*:|\[[A-Z0-9\-\s]+\]\s*:)/i.test(trimmed)) {
-      inFootnote = !/\.\s*$/.test(trimmed);
+      const noteText = trimmed.replace(/\s{2,}(?:\d+\+|N[\\/]A|-)\s.*$/i, '');
+      inFootnote = !/\.\s*$/.test(noteText);
       continue;
     }
     if (inFootnote) {
@@ -733,7 +735,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
 
   const commit = (): void => {
     if (!current) return;
-    current.text = current.text ? joined(current.text).replace(/\u2011/g, '-') : null;
+    current.text = current.text ? joined(current.text) : null;
     abilities.push(current);
     current = null;
   };
@@ -751,7 +753,11 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
       mode = 'wargear';
       continue;
     }
-    if (/^(?:ATTACHED UNIT|LEADER|SUPPORT|UNIT COMPOSITION|TRANSPORT|ORDERS)\b$/i.test(line)) {
+    if (
+      /^(?:ATTACHED UNIT|LEADER|SUPPORT|UNIT COMPOSITION|TRANSPORT|ORDERS)\b$/i.test(line) ||
+      /^ABILITIES\s+CONTINUED\s+ON\s+NEXT\s+PAGE/i.test(line) ||
+      FOOTER_NOTE.test(line)
+    ) {
       commit();
       break;
     }
@@ -847,12 +853,18 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
 const ALL_CAPS_RULE_HEADING =
   /^(?!WARGEAR(?:\s+OPTIONS)?$|OR$|AND$|NONE\.?$)[A-Z][A-Z0-9'’\- ]{2,}$/;
 
-/** Joins wrapped bullet lines (`■ ...` and nested `◦ ...`) from `WARGEAR OPTIONS` or `WARGEAR`. */
-function parseOptions(lines: string[]): string[] {
+const OPTION_PROFILE_NOTE = /^\*\s*The profile for\b/i;
+
+/** Parses one single-column list of `WARGEAR OPTIONS` bullets. */
+function parseOptionsColumn(lines: string[]): string[] {
   const bullets: string[] = [];
+  let inProfileNote = false;
   for (const raw of lines) {
     const line = raw.trim();
-    if (!line) continue;
+    if (!line) {
+      inProfileNote = false;
+      continue;
+    }
     if (
       KW_LABEL_LINE.test(line) ||
       /^(?:WARGEAR OPTIONS|WARGEAR|ATTACHED UNIT|UNIT COMPOSITION|WARGEAR ABILITIES|ABILITIES\s*\(CONTINUED\)|DEPLOYMENT|TRANSPORT|LEADER|SUPPORT)$/i.test(
@@ -861,6 +873,14 @@ function parseOptions(lines: string[]): string[] {
       ALL_CAPS_RULE_HEADING.test(line)
     ) {
       if (!/^(?:WARGEAR OPTIONS|WARGEAR)$/i.test(line)) break;
+      continue;
+    }
+    if (OPTION_PROFILE_NOTE.test(line)) {
+      inProfileNote = !/\.\s*$/.test(line);
+      continue;
+    }
+    if (inProfileNote) {
+      if (/\.\s*$/.test(line)) inProfileNote = false;
       continue;
     }
     if (/^[\u25a0\u2022●]/.test(line) || (bullets.length === 0 && /^▪/.test(line))) {
@@ -874,8 +894,29 @@ function parseOptions(lines: string[]): string[] {
   return Array.from(new Set(bullets.map(joined).filter(isOption)));
 }
 
+/**
+ * Joins wrapped bullet lines (`■ ...` and nested `◦ ...`) from `WARGEAR OPTIONS` or `WARGEAR`.
+ * Splits 2-sub-column option layouts (e.g. Fortis Kill Team) vertically when lines carry a second
+ * top-level `■` bullet separated by 4+ spaces, reading left then right top-to-bottom.
+ */
+function parseOptions(lines: string[]): string[] {
+  const secondCols: number[] = [];
+  for (const raw of lines) {
+    const m = /\S\s{4,}([\u25a0\u2022●])\s/.exec(raw);
+    if (m) secondCols.push(m.index + m[0].indexOf(m[1]));
+  }
+  if (secondCols.length > 0) {
+    const rawSubCol = Math.min(...secondCols);
+    // Snap left by at most 2 chars only for a clean gutter without cutting words.
+    const subCol = snapToGutter(lines, rawSubCol);
+    const { left, right } = splitAt(lines, subCol);
+    return Array.from(new Set([...parseOptionsColumn(left), ...parseOptionsColumn(right)]));
+  }
+  return parseOptionsColumn(lines);
+}
+
 const COMP_STOP =
-  /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR ABILITIES|FACTION KEYWORDS:|TRANSPORT|[A-Z][A-Z0-9'’\- ]{2,})$/;
+  /^(?:ATTACHED UNIT|ATTACH[EÉ]S|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR ABILITIES|FACTION KEYWORDS:|TRANSPORT|ORDERS|[A-Z\u00c0-\u00de][A-Z\u00c0-\u00de0-9'’\-. ]{2,})$/;
 
 /** Joins wrapped lines from `UNIT COMPOSITION` into model bullets and `is equipped with:` sentences. */
 function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutLines: string[] } {
@@ -1098,7 +1139,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
           ].filter((c): c is number => c !== null)
         : [];
       const rawBackCol = rightCols.length ? Math.min(...rightCols) : null;
-      const backCol = rawBackCol !== null ? snapToGutter(kwExtracted.body, rawBackCol) : null;
+      const backCol = rawBackCol !== null ? snapToGutter(kwExtracted.body, rawBackCol, 4) : null;
       const { left: backLeft, right: backRight } = back
         ? backCol !== null
           ? splitAt(kwExtracted.body, backCol)

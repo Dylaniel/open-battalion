@@ -331,14 +331,28 @@ function readTexts(
               read.unread.push(bullet);
             }
           }
-          if (!anyRead) read.unread.push(sentence);
-          if (!noted.has(wordingKey(sentence))) {
-            noted.add(wordingKey(sentence));
-            findings.note(
-              'printed-option-not-compared',
-              path,
-              `check by hand against the structured options${wording}: "${sentence}"`
-            );
+          if (!anyRead) {
+            read.unread.push(sentence);
+            if (!noted.has(wordingKey(sentence))) {
+              noted.add(wordingKey(sentence));
+              findings.note(
+                'printed-option-not-compared',
+                path,
+                `check by hand against the structured options${wording}: "${sentence}"`
+              );
+            }
+          } else {
+            for (const bullet of read.unread) {
+              if (!subBullets.includes(bullet)) continue;
+              if (!noted.has(wordingKey(bullet))) {
+                noted.add(wordingKey(bullet));
+                findings.note(
+                  'printed-option-not-compared',
+                  path,
+                  `check by hand against the structured options${wording}: "${bullet}"`
+                );
+              }
+            }
           }
           return;
         }
