@@ -14,12 +14,14 @@ import type {
   GamePhase,
   Unit,
 } from '../types/army';
+import type { DataPack } from '../types/dataPack';
 import type { StratagemEntry, StratagemTurn } from '../types/reference';
 import { abilityGroup, abilityParts } from './abilityDisplay';
 import { getArmyUnits } from './armyDefinitions';
 import { getEnhancementPoints } from './armyPricing';
 import { findDetachmentMeta } from './battleSize';
 import { shownAbilities } from './chapterRule';
+import { applyDataPackToDetachmentMeta, applyDataPackToUnit } from './dataPackImport';
 import { invulnerableSaveRuleNames } from './invulnerableSave';
 import { drawItemEffects, itemSaveRuleNames } from './itemEffects';
 import { getReferenceGuide } from './referenceData';
@@ -245,12 +247,13 @@ const unitRules = (
   army: Army,
   selectedMetas: readonly DetachmentMeta[],
   offeredMetas: readonly DetachmentMeta[],
-  bodyguardNamesById: ReadonlyMap<string, string>
+  bodyguardNamesById: ReadonlyMap<string, string>,
+  dataPack?: DataPack | null
 ): BattleModeRule[] => {
   // A stand-in for a datasheet that wasn't found has no rules to show.
   if (stored.missingDatasheet) return [];
   // A [Crucible] character's abilities and weapons are the ones its picks give it.
-  const unit = resolveUnit(stored);
+  const unit = applyDataPackToUnit(resolveUnit(stored), dataPack);
   const isEleventh = army.edition === '11th';
   const attachmentBadges = isEleventh ? getEleventhAttachmentBadges(unit, bodyguardNamesById) : [];
   const unitBadges = [...attachmentBadges];
@@ -378,10 +381,14 @@ const stratagemsFromMeta = (
 export const detachmentStratagems = (
   army: Army,
   phase: GamePhase | 'All',
-  detachment?: string | readonly string[]
+  detachment?: string | readonly string[],
+  dataPack?: DataPack | null
 ): StratagemEntry[] => {
   const keys = resolveDetachmentKeys(army, detachment);
-  const offered = getDetachmentMetaList(army.faction, army.subFaction, army.edition);
+  const rawOffered = getDetachmentMetaList(army.faction, army.subFaction, army.edition);
+  const offered = dataPack
+    ? rawOffered.map((meta) => applyDataPackToDetachmentMeta(meta, dataPack))
+    : rawOffered;
   return stratagemsFromMeta(selectedDetachmentMeta(offered, keys), phase);
 };
 
@@ -397,10 +404,14 @@ const coreStratagems = (army: Army, phase: GamePhase | 'All'): StratagemEntry[] 
 export const getBattleModeRules = (
   army: Army,
   phase: GamePhase | 'All',
-  detachment?: string | readonly string[]
+  detachment?: string | readonly string[],
+  dataPack?: DataPack | null
 ): BattleModeRules => {
   const keys = resolveDetachmentKeys(army, detachment);
-  const offeredMetas = getDetachmentMetaList(army.faction, army.subFaction, army.edition);
+  const rawOfferedMetas = getDetachmentMetaList(army.faction, army.subFaction, army.edition);
+  const offeredMetas = dataPack
+    ? rawOfferedMetas.map((meta) => applyDataPackToDetachmentMeta(meta, dataPack))
+    : rawOfferedMetas;
   const selectedMetas = selectedDetachmentMeta(offeredMetas, keys);
   const units = getArmyUnits(army);
   const bodyguardNamesById = new Map<string, string>();
@@ -412,7 +423,7 @@ export const getBattleModeRules = (
   const rules = [
     ...detachmentRuleEntries(selectedMetas),
     ...units.flatMap((unit) =>
-      unitRules(unit, keys, army, selectedMetas, offeredMetas, bodyguardNamesById)
+      unitRules(unit, keys, army, selectedMetas, offeredMetas, bodyguardNamesById, dataPack)
     ),
   ];
   const stratagems = coreStratagems(army, phase);

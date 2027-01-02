@@ -19,6 +19,7 @@ import {
   type OnPicksRemoved,
 } from '../utils/unitTypeWargear';
 import { describePickChanges, resolveUnit } from '../utils/resolveUnit';
+import { applyLoadedDataPack } from '../utils/dataPackStore';
 import type { AvailableEnhancement } from '../utils/enhancements';
 import type { WargearAction } from '../utils/wargearSelection';
 import ActionButton from './ActionButton';
@@ -65,11 +66,11 @@ export default function UnitDetailTab({
   const typeWarnings = useMemo(() => getUnitTypeWarnings(unit), [unit]);
   const typeReasons = useMemo(() => getHeaderReasons(unit, typeViews), [unit, typeViews]);
   const pickChanges = useMemo(() => describePickChanges(unit), [unit]);
-  const drawn = useMemo(() => resolveUnit(unit), [unit]);
+  const resolved = useMemo(() => resolveUnit(unit), [unit]);
+  const drawn = applyLoadedDataPack(resolved, army.edition);
   const [removed, setRemoved] = useRemovedPicks(listVersion);
-  if (unit.missingDatasheet === true) {
+  if (unit.missingDatasheet === true)
     return <MissingDatasheetView name={unit.name} onBack={onBack} />;
-  }
   const modelGroups =
     drawn.modelGroups && Object.keys(drawn.modelGroups).length > 0 ? drawn.modelGroups : null;
   const change = (apply: (from: Unit, onRemoved?: OnPicksRemoved) => Unit) => {

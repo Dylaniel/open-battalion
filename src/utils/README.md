@@ -32,10 +32,10 @@ Business logic lives here, not in components. Components render and call these f
 | `armyLimits.ts` | 4,000-pt ceiling, 10-army limit, `getArmyTotalPoints`, add/edit refusals ([Crucible], 10th/11th copies, exclusions, allies, `armyMax`, ceiling) |
 | `allyLimits.ts` | 10th allied caps (`Unit.allyGroup`, `AllyRules.factionAllyCaps`): Unaligned, Titan count, Titan vs Unaligned. Refusals & warnings share `allyRules` |
 | `alliedUnits.ts` | 11th MFM allies (`alliedRule`, `alliedPoints`, `cannotBeWarlord`, `cannotTakeEnhancements`): price, allowed, Warlord/enh checks |
-| `unitAttachment.ts` | 11th `Leader`/`Support` attachments (`attachedToUnitId`): eligibility, role/enh limits, `attachUnit`, `detachOrphansOnDelete` |
-| `armyActions.ts` | Add, Duplicate (no `inPlayOnly`), Make Warlord, delete (`detachOrphansOnDelete`): new army, refusal, notice |
-| `armyRules.ts` | Which units must be the Warlord, can't be (allied units always barred), or can't be in an army together: refusals, breaches and the automatic mark. Names come from the edition's `armyRules` |
-| `unitCopyLimits.ts` | Copies of a datasheet (3, 6, or 1 for a unique one): which names count together, which datasheets the army's Warlord makes Battleline, the counts and the refusal line. Numbers and names come from the edition's `copyLimits` |
+| `unitAttachment.ts` | 11th `Leader`/`Support` attachments (`attachedToUnitId`): limits, `attachUnit`, `detachOrphansOnDelete` |
+| `armyActions.ts` | Add, Duplicate (no `inPlayOnly`), Make Warlord, delete: new army, refusal, notice |
+| `armyRules.ts` | Warlord required/barred (allies barred) and exclusions, from edition `armyRules` |
+| `unitCopyLimits.ts` | Datasheet copy caps (3, 6, 1 unique) and Battleline-by-Warlord, from `copyLimits` |
 | `armyForm.ts` | Army form checks (11th multi-detachment), `buildNewArmy`, `applyArmyEdit` (keeps id/edition), `parsePointsText` |
 | `armyCompositionWarnings.ts` | Non-blocking 10th warnings (optional `allyRules`/`copyLimits`/`armyRules`): Warlord, Battleline, copies, allies, [Crucible], `armyMax` |
 | `armyCompositionWarnings11e.ts` | Leaf 11th module: enhancement/copy caps, attachment (`Support`/illegal/group enh) & ally warnings, `get11thCompositionWarnings` |
@@ -44,8 +44,8 @@ Business logic lives here, not in components. Components render and call these f
 | `invulnerableSave.ts` | How the invulnerable save is shown, built from the statline fields: the starred value, the lines under a statline, the picker's lines where models differ or only an extra statline has one, Battle Mode's cards, and which ability lines the number replaces. Why: `designs/21.30-names-and-numbers-shown.md` |
 | `abilityDisplay.ts` | `abilityParts`, `groupAbilitiesByChoice`, `crucibleOptionAbilityLine` (blank-text and Crucible label de-dupe) |
 | `chapterRule.ts` | `shownAbilities`: the abilities to list for a unit in an army. Of Oath of Moment and Templar Vows only the chapter's one is shown, also where a datasheet lists just the other. Every view that lists abilities goes through it, so it also leaves out the Transport and Orders lines whose number is shown and, in 10th, the invulnerable save line |
-| `unitNumbers.ts` | The line under the statlines, "Transport capacity" (of the current picks) and "Orders", and the ability lines it replaces |
-| `battleModeRules.ts`, `rulePhases.ts` | Battle Mode phase rules (10th/11th unit, detachment, enhancement, badges, stratagems); text phase reading |
+| `unitNumbers.ts` | "Transport capacity" & "Orders" line and replaced ability lines |
+| `battleModeRules.ts`, `rulePhases.ts` | Battle Mode phase rules & stratagems (optional Data Pack overlay); text phase reading |
 | `editionView.ts` | The edition toggle: which armies show and can be opened, what an import does to it, the Reference tab's own choice, the header pill, the hidden-armies line |
 | `referenceData.ts` | `getReferenceGuide(edition)` (guides in `../data/editions/`), the search inside its cards, and the note shown above either guide |
 
@@ -78,7 +78,8 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `saveOutcome.ts` | Decides one run of the save effect: saved, skipped, or refused and undone |
 | `readOnlyList.ts` | What is allowed while the list is read-only or saving is blocked |
 | `latestRequest.ts` | Keeps an older, slower load from replacing a newer one |
-| `browserStorage.ts`, `storageUsage.ts`, `persistentStorage.ts` | Safe `localStorage`, space estimate, `navigator.storage.persist()` check/request |
+| `browserStorage.ts`, `storageUsage.ts`, `persistentStorage.ts` | Safe `localStorage`, space estimate, `navigator.storage.persist()` check |
+| `dataPackStore.ts`, `dataPackImport.ts`, `types/dataPack.ts` | Optional browser-local IndexedDB Data Packs (`openbattalion-datapacks`, separate from `armies-v2`), untrusted JSON parser, non-mutating display overlays, in-memory overlay registry |
 | `backupDisplay.ts`, `emergencyBackup.ts` | Backup labels; crash-safe raw or v2 army export (`ARMIES_V2_KEY`) |
 | `serviceWorker.ts`, `appLinks.ts` | Production SW registration/single-reload guard; `ISSUE_REPORT_URL` |
 
@@ -92,7 +93,8 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `armyFileName.ts` | Safe download file names |
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load (and whether it failed), and whether the loaded units are current. The whole roster comes beside the list (`rosterUnits`) |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
-| `hooks/useRemovedPicks.ts` | The unit screen's "Removed" line: cleared when the stored list is put back or replaced |
+| `hooks/useRemovedPicks.ts` | Unit screen's "Removed" line; clears on restore/replace |
+| `hooks/useDataPacks.ts` | Loads installed 10th/11th Data Packs from IndexedDB into the overlay registry |
 | `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testWargearFindings.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts`, `eleventhHydration.test.ts` | Tests only: fake `Storage`; `HAS_REAL_DATA` (`src/data/public/`) / `HAS_PRIVATE_DATA`; 11th registry & findings helpers; unit builders (`testCrucibleUnit.ts`, `testItemUnit.ts`); removal sweep oracle; 30-faction 11th audit |
 
 ## Data flow
