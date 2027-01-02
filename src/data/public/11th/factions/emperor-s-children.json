@@ -1,0 +1,4796 @@
+[
+  {
+    "id": "chaos-land-raider",
+    "name": "Chaos Land Raider",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 210,
+    "stats": {
+      "movement": 10,
+      "toughness": 12,
+      "save": 2,
+      "wounds": 16,
+      "leadership": 6,
+      "objectiveControl": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-tracks",
+        "name": "Armoured tracks",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "havoc-launcher",
+        "name": "Havoc launcher",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "soulshatter-lascannon",
+        "name": "Soulshatter lascannon",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin heavy bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Deadly Demise",
+      "Assault Ramp",
+      "Damaged: 1-5 WOUNDS REMAINING",
+      "Transport"
+    ],
+    "modelGroups": {
+      "chaos-land-raider": {
+        "id": "chaos-land-raider",
+        "name": "Chaos Land Raider",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 12,
+          "save": 2,
+          "wounds": 16,
+          "leadership": 6,
+          "objectiveControl": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-land-raider-wgo-mfm-1-havoc-launcher",
+            "name": "Havoc launcher",
+            "description": "Havoc launcher: Havoc launcher",
+            "groupId": "group-1-chaos-land-raider-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-chaos-land-raider-wgo-mfm-2-combi-bolter",
+            "name": "Combi-bolter",
+            "description": "Wargear Option: Combi-bolter",
+            "groupId": "group-2-chaos-land-raider-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-chaos-land-raider-wgo-mfm-2-combi-weapon"
+            ]
+          },
+          {
+            "id": "group-2-chaos-land-raider-wgo-mfm-2-combi-weapon",
+            "name": "Combi-weapon",
+            "description": "Wargear Option: Combi-weapon",
+            "groupId": "group-2-chaos-land-raider-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-chaos-land-raider-wgo-mfm-2-combi-bolter"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-tracks",
+          "twin-heavy-bolter",
+          "soulshatter-lascannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-land-raider-wgo-mfm-1",
+            "name": "Havoc launcher",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-chaos-land-raider-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-tracks": "Armoured tracks",
+          "twin-heavy-bolter": "Twin heavy bolter",
+          "soulshatter-lascannon": "Soulshatter lascannon"
+        },
+        "equippedCounts": {
+          "soulshatter-lascannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-land-raider": 1
+        },
+        "points": 210
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-land-raider": 1
+            },
+            "points": 210
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-land-raider": 1
+            },
+            "points": 230
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Frame",
+      "Land Raider",
+      "Slaanesh",
+      "Smoke",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "chaos-rhino",
+    "name": "Chaos Rhino",
+    "faction": "Emperor’s Children",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-tracks",
+        "name": "Armoured tracks",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "havoc-launcher",
+        "name": "Havoc launcher",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Deadly Demise",
+      "Firing Deck",
+      "Assault Vehicle",
+      "Transport"
+    ],
+    "modelGroups": {
+      "chaos-rhino": {
+        "id": "chaos-rhino",
+        "name": "Chaos Rhino",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+            "name": "Combi-bolter",
+            "description": "Replace Combi-bolter: Combi-bolter",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher"
+            ]
+          },
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+            "name": "2x Combi-bolter",
+            "description": "Replace Combi-bolter: 2x Combi-bolter",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher"
+            ]
+          },
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+            "name": "Havoc launcher, Combi-bolter and Combi-weapon",
+            "description": "Replace Combi-bolter: Havoc launcher, Combi-bolter and Combi-weapon",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher"
+            ]
+          },
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+            "name": "Havoc launcher and 2x Combi-bolter",
+            "description": "Replace Combi-bolter: Havoc launcher and 2x Combi-bolter",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher"
+            ]
+          },
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+            "name": "Combi-bolter and Havoc launcher",
+            "description": "Replace Combi-bolter: Combi-bolter and Havoc launcher",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher"
+            ]
+          },
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+            "name": "Havoc launcher",
+            "description": "Replace Combi-bolter: Havoc launcher",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher"
+            ]
+          },
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon",
+            "name": "Combi-bolter and Combi-weapon",
+            "description": "Replace Combi-bolter: Combi-bolter and Combi-weapon",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher"
+            ]
+          },
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1-combi-weapon-havoc-launcher",
+            "name": "Combi-weapon and Havoc launcher",
+            "description": "Replace Combi-bolter: Combi-weapon and Havoc launcher",
+            "groupId": "group-1-chaos-rhino-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-havoc-launcher",
+              "group-1-chaos-rhino-wgo-mfm-1-combi-bolter-combi-weapon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "combi-bolter",
+          "armoured-tracks-chaos-rhino"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-rhino-wgo-mfm-1",
+            "name": "Replace Combi-bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-rhino-wgo-mfm-1-default-combi-bolter"
+            ],
+            "replaces": [
+              "combi-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "combi-bolter": "Combi-bolter",
+          "armoured-tracks-chaos-rhino": "Armoured tracks"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-rhino": 1
+        },
+        "points": 75
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-rhino": 1
+            },
+            "points": 75
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "chaos-rhino": 1
+            },
+            "points": 85
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Dedicated Transport",
+      "Frame",
+      "Rhino",
+      "Slaanesh",
+      "Smoke",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "chaos-spawn",
+    "name": "Chaos Spawn",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 70,
+    "stats": {
+      "movement": 10,
+      "toughness": 5,
+      "save": 4,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hideous-mutations",
+        "name": "Hideous mutations",
+        "range": "Melee",
+        "attacks": "D6+2",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Feel No Pain",
+      {
+        "name": "Scuttling Horrors",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "chaos-spawn": {
+        "id": "chaos-spawn",
+        "name": "Chaos Spawn",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hideous-mutations"
+        ],
+        "wargearNames": {
+          "hideous-mutations": "Hideous mutations"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chaos-spawn": 2
+        },
+        "points": 70
+      }
+    ],
+    "keywords": [
+      "Beast",
+      "Chaos",
+      "Chaos Spawn",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "chaos-terminators",
+    "name": "Chaos Terminators",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 155,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "accursed-weapon",
+        "name": "Accursed weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "paired-accursed-weapons",
+        "name": "Paired accursed weapons",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "combi-weapon",
+        "name": "Combi-weapon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "reaper-autocannon",
+        "name": "Reaper autocannon",
+        "range": 36,
+        "attacks": 4,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Deep Strike",
+      "Lethal Obsession"
+    ],
+    "modelGroups": {
+      "terminator-champion": {
+        "id": "terminator-champion",
+        "name": "Terminator Champion",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-2-default-accursed-weapon",
+            "name": "Accursed weapon",
+            "description": "Replace Accursed weapon: Accursed weapon",
+            "groupId": "group-1-chaos-terminators-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-chaos-terminators-wgo-mfm-2-chainfist",
+              "group-1-chaos-terminators-wgo-mfm-2-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-2-chainfist",
+            "name": "Chainfist",
+            "description": "Replace Accursed weapon: Chainfist",
+            "groupId": "group-1-chaos-terminators-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-chaos-terminators-wgo-mfm-2-default-accursed-weapon",
+              "group-1-chaos-terminators-wgo-mfm-2-power-fist"
+            ]
+          },
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-2-power-fist",
+            "name": "Power fist",
+            "description": "Replace Accursed weapon: Power fist",
+            "groupId": "group-1-chaos-terminators-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-chaos-terminators-wgo-mfm-2-default-accursed-weapon",
+              "group-1-chaos-terminators-wgo-mfm-2-chainfist"
+            ]
+          },
+          {
+            "id": "group-2-chaos-terminators-wgo-mfm-4-default-combi-bolter",
+            "name": "Combi-bolter",
+            "description": "Replace Combi-bolter: Combi-bolter",
+            "groupId": "group-2-chaos-terminators-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-chaos-terminators-wgo-mfm-4-combi-weapon"
+            ]
+          },
+          {
+            "id": "group-2-chaos-terminators-wgo-mfm-4-combi-weapon",
+            "name": "Combi-weapon",
+            "description": "Replace Combi-bolter: Combi-weapon",
+            "groupId": "group-2-chaos-terminators-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-chaos-terminators-wgo-mfm-4-default-combi-bolter"
+            ]
+          },
+          {
+            "id": "group-3-chaos-terminators-wgo-mfm-5-paired-accursed-weapons",
+            "name": "Paired accursed weapons",
+            "description": "Paired accursed weapons: Paired accursed weapons",
+            "groupId": "group-3-chaos-terminators-wgo-mfm-5"
+          }
+        ],
+        "equippedWargear": [
+          "combi-bolter",
+          "accursed-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-2",
+            "name": "Replace Accursed weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-terminators-wgo-mfm-2-default-accursed-weapon"
+            ],
+            "replaces": [
+              "accursed-weapon"
+            ]
+          },
+          {
+            "id": "group-2-chaos-terminators-wgo-mfm-4",
+            "name": "Replace Combi-bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-chaos-terminators-wgo-mfm-4-default-combi-bolter"
+            ],
+            "replaces": [
+              "combi-bolter"
+            ]
+          },
+          {
+            "id": "group-3-chaos-terminators-wgo-mfm-5",
+            "name": "Paired accursed weapons",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "combi-bolter": "Combi-bolter",
+          "accursed-weapon": "Accursed weapon"
+        }
+      },
+      "chaos-terminators": {
+        "id": "chaos-terminators",
+        "name": "Chaos Terminators",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 4,
+        "maxQuantity": 4,
+        "availableOptions": [
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-1-default-combi-bolter",
+            "name": "Combi-bolter",
+            "description": "Replace Combi-bolter: Combi-bolter",
+            "groupId": "group-1-chaos-terminators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-terminators-wgo-mfm-1-heavy-flamer",
+              "group-1-chaos-terminators-wgo-mfm-1-reaper-autocannon",
+              "group-1-chaos-terminators-wgo-mfm-1-combi-weapon"
+            ]
+          },
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-1-heavy-flamer",
+            "name": "Heavy flamer",
+            "description": "Replace Combi-bolter: Heavy flamer",
+            "groupId": "group-1-chaos-terminators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-terminators-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-terminators-wgo-mfm-1-reaper-autocannon",
+              "group-1-chaos-terminators-wgo-mfm-1-combi-weapon"
+            ]
+          },
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-1-reaper-autocannon",
+            "name": "Reaper autocannon",
+            "description": "Replace Combi-bolter: Reaper autocannon",
+            "groupId": "group-1-chaos-terminators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-terminators-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-terminators-wgo-mfm-1-heavy-flamer",
+              "group-1-chaos-terminators-wgo-mfm-1-combi-weapon"
+            ]
+          },
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-1-combi-weapon",
+            "name": "Combi-weapon",
+            "description": "Replace Combi-bolter: Combi-weapon",
+            "groupId": "group-1-chaos-terminators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-chaos-terminators-wgo-mfm-1-default-combi-bolter",
+              "group-1-chaos-terminators-wgo-mfm-1-heavy-flamer",
+              "group-1-chaos-terminators-wgo-mfm-1-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-2-chaos-terminators-wgo-mfm-3-paired-accursed-weapons",
+            "name": "Paired accursed weapons",
+            "description": "Paired accursed weapons: Paired accursed weapons",
+            "groupId": "group-2-chaos-terminators-wgo-mfm-3"
+          },
+          {
+            "id": "group-3-chaos-terminators-wgo-mfm-6-default-accursed-weapon",
+            "name": "Accursed weapon",
+            "description": "Replace Accursed weapon: Accursed weapon",
+            "groupId": "group-3-chaos-terminators-wgo-mfm-6",
+            "exclusiveWith": [
+              "group-3-chaos-terminators-wgo-mfm-6-chainfist",
+              "group-3-chaos-terminators-wgo-mfm-6-power-fist"
+            ]
+          },
+          {
+            "id": "group-3-chaos-terminators-wgo-mfm-6-chainfist",
+            "name": "Chainfist",
+            "description": "Replace Accursed weapon: Chainfist",
+            "groupId": "group-3-chaos-terminators-wgo-mfm-6",
+            "exclusiveWith": [
+              "group-3-chaos-terminators-wgo-mfm-6-default-accursed-weapon",
+              "group-3-chaos-terminators-wgo-mfm-6-power-fist"
+            ]
+          },
+          {
+            "id": "group-3-chaos-terminators-wgo-mfm-6-power-fist",
+            "name": "Power fist",
+            "description": "Replace Accursed weapon: Power fist",
+            "groupId": "group-3-chaos-terminators-wgo-mfm-6",
+            "exclusiveWith": [
+              "group-3-chaos-terminators-wgo-mfm-6-default-accursed-weapon",
+              "group-3-chaos-terminators-wgo-mfm-6-chainfist"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "combi-bolter",
+          "accursed-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-chaos-terminators-wgo-mfm-1",
+            "name": "Replace Combi-bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-chaos-terminators-wgo-mfm-1-default-combi-bolter"
+            ],
+            "replaces": [
+              "combi-bolter"
+            ]
+          },
+          {
+            "id": "group-2-chaos-terminators-wgo-mfm-3",
+            "name": "Paired accursed weapons",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-chaos-terminators-wgo-mfm-6",
+            "name": "Replace Accursed weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-chaos-terminators-wgo-mfm-6-default-accursed-weapon"
+            ],
+            "replaces": [
+              "accursed-weapon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "combi-bolter": "Combi-bolter",
+          "accursed-weapon": "Accursed weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "terminator-champion": 1,
+          "chaos-terminators": 4
+        },
+        "points": 155
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Infantry",
+      "Slaanesh",
+      "Terminator",
+      "Terminator Squad"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "daemon-prince-of-slaanesh",
+    "name": "Daemon Prince of Slaanesh",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 165,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellforged-weapons-strike",
+        "name": "Hellforged weapons - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "hellforged-weapons-sweep",
+        "name": "Hellforged weapons - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "infernal-cannon",
+        "name": "Infernal cannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Lord of Excess",
+      "Excessive Vigour",
+      "Ecstatic Death"
+    ],
+    "modelGroups": {
+      "daemon-prince-of-slaanesh": {
+        "id": "daemon-prince-of-slaanesh",
+        "name": "Daemon Prince of Slaanesh",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "infernal-cannon",
+          "hellforged-weapons"
+        ],
+        "wargearNames": {
+          "infernal-cannon": "Infernal cannon",
+          "hellforged-weapons": "Hellforged weapons"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "daemon-prince-of-slaanesh": 1
+        },
+        "points": 165
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "daemon-prince-of-slaanesh": 1
+            },
+            "points": 165
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "daemon-prince-of-slaanesh": 1
+            },
+            "points": 180
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Daemon Prince",
+      "Monster",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "daemon-prince-of-slaanesh-with-wings",
+    "name": "Daemon Prince of Slaanesh with Wings",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 190,
+    "stats": {
+      "movement": 14,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellforged-weapons-strike",
+        "name": "Hellforged weapons - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "hellforged-weapons-sweep",
+        "name": "Hellforged weapons - Sweep",
+        "range": "Melee",
+        "attacks": 14,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Hellforged weapons",
+        "weaponSkill": 2
+      },
+      {
+        "id": "infernal-cannon",
+        "name": "Infernal cannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Deep Strike",
+      "Daemonic Destruction",
+      "Stimulated by Pain"
+    ],
+    "modelGroups": {
+      "daemon-prince-of-slaanesh-with-wings": {
+        "id": "daemon-prince-of-slaanesh-with-wings",
+        "name": "Daemon Prince of Slaanesh with Wings",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "infernal-cannon",
+          "hellforged-weapons"
+        ],
+        "wargearNames": {
+          "infernal-cannon": "Infernal cannon",
+          "hellforged-weapons": "Hellforged weapons"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "daemon-prince-of-slaanesh-with-wings": 1
+        },
+        "points": 190
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "daemon-prince-of-slaanesh-with-wings": 1
+            },
+            "points": 190
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "daemon-prince-of-slaanesh-with-wings": 1
+            },
+            "points": 210
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Daemon Prince with Wings",
+      "Fly",
+      "Monster",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "daemonettes",
+    "name": "Daemonettes",
+    "faction": "Emperor’s Children",
+    "role": "TROOPS",
+    "basePoints": 90,
+    "stats": {
+      "movement": 9,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "slashing-claws",
+        "name": "Slashing claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Fights First",
+      "Pact of Excess",
+      {
+        "name": "Horrifying Beauty",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "alluress": {
+        "id": "alluress",
+        "name": "Alluress",
+        "category": "leader",
+        "stats": {
+          "movement": 9,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "slashing-claws"
+        ],
+        "wargearNames": {
+          "slashing-claws": "Slashing claws"
+        }
+      },
+      "daemonettes": {
+        "id": "daemonettes",
+        "name": "Daemonettes",
+        "category": "follower",
+        "stats": {
+          "movement": 9,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-daemonettes-wgo-mfm-1-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-1-daemonettes-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-daemonettes-wgo-mfm-2-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-2-daemonettes-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "slashing-claws"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-daemonettes-wgo-mfm-1",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-daemonettes-wgo-mfm-2",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "slashing-claws": "Slashing claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "alluress": 1,
+          "daemonettes": 9
+        },
+        "points": 90
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Daemon",
+      "Daemonettes",
+      "Infantry",
+      "Slaanesh",
+      "Summoned"
+    ],
+    "factionKeywords": [
+      "Legions of Excess"
+    ]
+  },
+  {
+    "id": "defiler",
+    "name": "Defiler",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 300,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 18,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "electroscourge",
+        "name": "Electroscourge",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks",
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "shearing-claws-strike",
+        "name": "Shearing Claws - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 16,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Precision"
+        ],
+        "profileGroup": "Shearing Claws",
+        "weaponSkill": 3
+      },
+      {
+        "id": "shearing-claws-sweep",
+        "name": "Shearing Claws - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Shearing Claws",
+        "weaponSkill": 3
+      },
+      {
+        "id": "ectoplasma-destructor",
+        "name": "Ectoplasma destructor",
+        "range": 36,
+        "attacks": "D6",
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "excruciator-cannon",
+        "name": "Excruciator cannon",
+        "range": 36,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hades-battle-cannon",
+        "name": "Hades battle cannon",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hades-lascannon",
+        "name": "Hades lascannon",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-baleflamer",
+        "name": "Heavy baleflamer",
+        "range": 12,
+        "attacks": "D6+3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-missile-launcher-frag",
+        "name": "Heavy missile launcher - Frag",
+        "range": 48,
+        "attacks": "2D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Heavy missile launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-missile-launcher-krak",
+        "name": "Heavy missile launcher - Krak",
+        "range": 48,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D6+1",
+        "abilities": [],
+        "profileGroup": "Heavy missile launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-reaper-autocannon",
+        "name": "Heavy reaper autocannon",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "magma-cutters",
+        "name": "Magma cutters",
+        "range": 12,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Thrill Seekers",
+      "Scuttling Walker",
+      "Revel in Desecration",
+      "Damaged: 1-6 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "defiler": {
+        "id": "defiler",
+        "name": "Defiler",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 18,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-defiler-wgo-mfm-1-default-hades-battle-cannon",
+            "name": "Hades battle cannon",
+            "description": "Replace Hades battle cannon: Hades battle cannon",
+            "groupId": "group-1-defiler-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-defiler-wgo-mfm-1-ectoplasma-destructor"
+            ]
+          },
+          {
+            "id": "group-1-defiler-wgo-mfm-1-ectoplasma-destructor",
+            "name": "Ectoplasma destructor",
+            "description": "Replace Hades battle cannon: Ectoplasma destructor",
+            "groupId": "group-1-defiler-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-defiler-wgo-mfm-1-default-hades-battle-cannon"
+            ]
+          },
+          {
+            "id": "group-2-defiler-wgo-mfm-2-default-excruciator-cannon-excruciator-cannon",
+            "name": "2x Excruciator cannon",
+            "description": "Replace 2x Excruciator cannon: 2x Excruciator cannon",
+            "groupId": "group-2-defiler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-defiler-wgo-mfm-2-magma-cutters-defiler-magma-cutters-defiler"
+            ]
+          },
+          {
+            "id": "group-2-defiler-wgo-mfm-2-magma-cutters-defiler-magma-cutters-defiler",
+            "name": "2x Magma cutters",
+            "description": "Replace 2x Excruciator cannon: 2x Magma cutters",
+            "groupId": "group-2-defiler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-defiler-wgo-mfm-2-default-excruciator-cannon-excruciator-cannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+            "name": "Heavy missile launcher and Heavy baleflamer",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Heavy missile launcher and Heavy baleflamer",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+            "name": "2x Heavy reaper autocannon",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: 2x Heavy reaper autocannon",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+            "name": "Electroscourge and Heavy baleflamer",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Electroscourge and Heavy baleflamer",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+            "name": "Heavy baleflamer and Heavy reaper autocannon",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Heavy baleflamer and Heavy reaper autocannon",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+            "name": "Electroscourge and Heavy missile launcher",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Electroscourge and Heavy missile launcher",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+            "name": "Hades lascannon and Heavy reaper autocannon",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Hades lascannon and Heavy reaper autocannon",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+            "name": "Hades lascannon and Heavy missile launcher",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Hades lascannon and Heavy missile launcher",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+            "name": "2x Hades lascannon",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: 2x Hades lascannon",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+            "name": "Heavy missile launcher and Heavy reaper autocannon",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Heavy missile launcher and Heavy reaper autocannon",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+            "name": "Hades lascannon and Electroscourge",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Hades lascannon and Electroscourge",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer",
+            "name": "Hades lascannon and Heavy baleflamer",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Hades lascannon and Heavy baleflamer",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3-electroscourge-heavy-reaper-autocannon",
+            "name": "Electroscourge and Heavy reaper autocannon",
+            "description": "Replace Heavy missile launcher and Heavy baleflamer: Electroscourge and Heavy reaper autocannon",
+            "groupId": "group-3-defiler-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-heavy-reaper-autocannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-baleflamer",
+              "group-3-defiler-wgo-mfm-3-heavy-baleflamer-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-missile-launcher",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-heavy-missile-launcher-heavy-reaper-autocannon",
+              "group-3-defiler-wgo-mfm-3-electroscourge-hades-lascannon",
+              "group-3-defiler-wgo-mfm-3-hades-lascannon-heavy-baleflamer"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "shearing-claws",
+          "hades-battle-cannon",
+          "excruciator-cannon",
+          "heavy-missile-launcher",
+          "heavy-baleflamer"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-defiler-wgo-mfm-1",
+            "name": "Replace Hades battle cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-defiler-wgo-mfm-1-default-hades-battle-cannon"
+            ],
+            "replaces": [
+              "hades-battle-cannon"
+            ]
+          },
+          {
+            "id": "group-2-defiler-wgo-mfm-2",
+            "name": "Replace 2x Excruciator cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-defiler-wgo-mfm-2-default-excruciator-cannon-excruciator-cannon"
+            ],
+            "replaces": [
+              "excruciator-cannon"
+            ]
+          },
+          {
+            "id": "group-3-defiler-wgo-mfm-3",
+            "name": "Replace Heavy missile launcher and Heavy baleflamer",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-defiler-wgo-mfm-3-default-heavy-baleflamer-heavy-missile-launcher"
+            ],
+            "replaces": [
+              "heavy-missile-launcher",
+              "heavy-baleflamer"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "shearing-claws": "Shearing Claws",
+          "hades-battle-cannon": "Hades battle cannon",
+          "excruciator-cannon": "Excruciator cannon",
+          "heavy-missile-launcher": "Heavy missile launcher",
+          "heavy-baleflamer": "Heavy baleflamer"
+        },
+        "equippedCounts": {
+          "excruciator-cannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "defiler": 1
+        },
+        "points": 300
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "defiler": 1
+            },
+            "points": 300
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "defiler": 1
+            },
+            "points": 350
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "heavy reaper autocannon": 15,
+      "hades lascannon": 10
+    },
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Defiler",
+      "Slaanesh",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "fiends",
+    "name": "Fiends",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 7,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "barbed-tail-and-dissecting-claws",
+        "name": "Barbed tail and dissecting claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Pact of Excess",
+      "Soporific Musk"
+    ],
+    "modelGroups": {
+      "blissbringer": {
+        "id": "blissbringer",
+        "name": "Blissbringer",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "barbed-tail-and-dissecting-claws"
+        ],
+        "wargearNames": {
+          "barbed-tail-and-dissecting-claws": "Barbed tail and dissecting claws"
+        }
+      },
+      "fiends": {
+        "id": "fiends",
+        "name": "Fiends",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 7,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "barbed-tail-and-dissecting-claws"
+        ],
+        "wargearNames": {
+          "barbed-tail-and-dissecting-claws": "Barbed tail and dissecting claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blissbringer": 1,
+          "fiends": 2
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "blissbringer": 1,
+          "fiends": 5
+        },
+        "points": 180
+      }
+    ],
+    "keywords": [
+      "Beast",
+      "Chaos",
+      "Daemon",
+      "Fiends",
+      "Slaanesh",
+      "Summoned"
+    ],
+    "factionKeywords": [
+      "Legions of Excess"
+    ]
+  },
+  {
+    "id": "flawless-blades",
+    "name": "Flawless Blades",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 95,
+    "stats": {
+      "movement": 8,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blissblade",
+        "name": "Blissblade",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Daemonic Patrons"
+    ],
+    "modelGroups": {
+      "flawless-blades": {
+        "id": "flawless-blades",
+        "name": "Flawless Blades",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol-flawless-blades",
+          "blissblade"
+        ],
+        "wargearNames": {
+          "bolt-pistol-flawless-blades": "Bolt pistol",
+          "blissblade": "Blissblade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "flawless-blades": 3
+        },
+        "points": 95
+      },
+      {
+        "composition": {
+          "flawless-blades": 6
+        },
+        "points": 190
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Flawless Blades",
+      "Grenades",
+      "Infantry",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "fulgrim",
+    "name": "Fulgrim",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 315,
+    "stats": {
+      "movement": 16,
+      "toughness": 11,
+      "save": 2,
+      "wounds": 16,
+      "leadership": 5,
+      "objectiveControl": 6,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "daemonic-blades-strike",
+        "name": "Daemonic blades - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Daemonic blades",
+        "weaponSkill": 2
+      },
+      {
+        "id": "daemonic-blades-sweep",
+        "name": "Daemonic blades - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Daemonic blades",
+        "weaponSkill": 2
+      },
+      {
+        "id": "serpentine-tail",
+        "name": "Serpentine tail",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "malefic-lash",
+        "name": "Malefic lash",
+        "range": 12,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Deep Strike",
+      "Daemonic Poisons",
+      "Daemon Primarch of Slaanesh",
+      "Supreme Commander",
+      "Beguiling Form",
+      "Daemonic Speed",
+      "Enthralling Hypnosis (Aura)",
+      "Damaged: 1-6 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "fulgrim": {
+        "id": "fulgrim",
+        "name": "Fulgrim",
+        "category": "follower",
+        "stats": {
+          "movement": 16,
+          "toughness": 11,
+          "save": 2,
+          "wounds": 16,
+          "leadership": 5,
+          "objectiveControl": 6,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "malefic-lash",
+          "serpentine-tail",
+          "daemonic-blades"
+        ],
+        "wargearNames": {
+          "malefic-lash": "Malefic lash",
+          "serpentine-tail": "Serpentine tail",
+          "daemonic-blades": "Daemonic blades"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "fulgrim": 1
+        },
+        "points": 315
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Fly",
+      "Fulgrim",
+      "Mobile",
+      "Monster",
+      "Primarch",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "heldrake",
+    "name": "Heldrake",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 155,
+    "stats": {
+      "movement": 12,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 0,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "heldrake-claws",
+        "name": "Heldrake claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "baleflamer",
+        "name": "Baleflamer",
+        "range": 12,
+        "attacks": "D6+3",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "hades-autocannon",
+        "name": "Hades autocannon",
+        "range": 36,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Deadly Demise",
+      "Hover",
+      "Airborne Predator",
+      "Damaged: 1-4 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "heldrake": {
+        "id": "heldrake",
+        "name": "Heldrake",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 0,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-heldrake-wgo-mfm-1-default-hades-autocannon",
+            "name": "Hades autocannon",
+            "description": "Replace Hades autocannon: Hades autocannon",
+            "groupId": "group-1-heldrake-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-heldrake-wgo-mfm-1-baleflamer"
+            ]
+          },
+          {
+            "id": "group-1-heldrake-wgo-mfm-1-baleflamer",
+            "name": "Baleflamer",
+            "description": "Replace Hades autocannon: Baleflamer",
+            "groupId": "group-1-heldrake-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-heldrake-wgo-mfm-1-default-hades-autocannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "hades-autocannon",
+          "heldrake-claws"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-heldrake-wgo-mfm-1",
+            "name": "Replace Hades autocannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-heldrake-wgo-mfm-1-default-hades-autocannon"
+            ],
+            "replaces": [
+              "hades-autocannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "hades-autocannon": "Hades autocannon",
+          "heldrake-claws": "Heldrake claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "heldrake": 1
+        },
+        "points": 155
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Fly",
+      "Heldrake",
+      "Slaanesh",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "infractors",
+    "name": "Infractors",
+    "faction": "Emperor’s Children",
+    "role": "TROOPS",
+    "basePoints": 90,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "duelling-sabre",
+        "name": "Duelling sabre",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-sword",
+        "name": "Power sword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "rapture-lash",
+        "name": "Rapture lash",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Scouts",
+      "Excessive Assault",
+      {
+        "name": "Icon of Excess",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "obsessionist": {
+        "id": "obsessionist",
+        "name": "Obsessionist",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-infractors-wgo-mfm-1-default-bolt-pistol-infractors",
+            "name": "Bolt pistol",
+            "description": "Replace Bolt pistol: Bolt pistol",
+            "groupId": "group-1-infractors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-infractors-wgo-mfm-1-plasma-pistol-infractors"
+            ]
+          },
+          {
+            "id": "group-1-infractors-wgo-mfm-1-plasma-pistol-infractors",
+            "name": "Plasma pistol",
+            "description": "Replace Bolt pistol: Plasma pistol",
+            "groupId": "group-1-infractors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-infractors-wgo-mfm-1-default-bolt-pistol-infractors"
+            ]
+          },
+          {
+            "id": "group-2-infractors-wgo-mfm-3-default-power-sword-infractors",
+            "name": "Power sword",
+            "description": "Replace Power sword: Power sword",
+            "groupId": "group-2-infractors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-infractors-wgo-mfm-3-rapture-lash-infractors"
+            ]
+          },
+          {
+            "id": "group-2-infractors-wgo-mfm-3-rapture-lash-infractors",
+            "name": "Rapture lash",
+            "description": "Replace Power sword: Rapture lash",
+            "groupId": "group-2-infractors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-infractors-wgo-mfm-3-default-power-sword-infractors"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol-infractors",
+          "power-sword-infractors"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-infractors-wgo-mfm-1",
+            "name": "Replace Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-infractors-wgo-mfm-1-default-bolt-pistol-infractors"
+            ],
+            "replaces": [
+              "bolt-pistol-infractors"
+            ]
+          },
+          {
+            "id": "group-2-infractors-wgo-mfm-3",
+            "name": "Replace Power sword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-infractors-wgo-mfm-3-default-power-sword-infractors"
+            ],
+            "replaces": [
+              "power-sword-infractors"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol-infractors": "Bolt pistol",
+          "power-sword-infractors": "Power sword"
+        }
+      },
+      "infractors": {
+        "id": "infractors",
+        "name": "Infractors",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-infractors-wgo-mfm-2-icon-of-excess",
+            "name": "Icon of Excess",
+            "description": "Icon of Excess: Icon of Excess",
+            "groupId": "group-1-infractors-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol-infractors",
+          "duelling-sabre-infractors"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-infractors-wgo-mfm-2",
+            "name": "Icon of Excess",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol-infractors": "Bolt pistol",
+          "duelling-sabre-infractors": "Duelling sabre"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "obsessionist": 1,
+          "infractors": 4
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "obsessionist": 1,
+          "infractors": 9
+        },
+        "points": 175
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Grenades",
+      "Infantry",
+      "Infractors",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "keeper-of-secrets",
+    "name": "Keeper of Secrets",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 265,
+    "stats": {
+      "movement": 14,
+      "toughness": 10,
+      "save": 5,
+      "wounds": 18,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ritual-knife",
+        "name": "Ritual knife",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "snapping-claws",
+        "name": "Snapping claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "witstealer-sword",
+        "name": "Witstealer sword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "living-whip",
+        "name": "Living whip",
+        "range": 12,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "phantasmagoria-focused-witchfire",
+        "name": "Phantasmagoria - focused witchfire",
+        "range": 18,
+        "attacks": 9,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Phantasmagoria",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "phantasmagoria-witchfire",
+        "name": "Phantasmagoria - witchfire",
+        "range": 18,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Psychic"
+        ],
+        "profileGroup": "Phantasmagoria",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Pact of Excess",
+      "Daemon Lord of Slaanesh (Aura)",
+      "Mesmerising Form",
+      "Shining Aegis",
+      "Damaged: 1-6"
+    ],
+    "modelGroups": {
+      "keeper-of-secrets": {
+        "id": "keeper-of-secrets",
+        "name": "Keeper of Secrets",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 10,
+          "save": 5,
+          "wounds": 18,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1-shining-aegis",
+            "name": "Shining aegis",
+            "description": "Wargear Option: Shining aegis",
+            "groupId": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-keeper-of-secrets-wgo-mfm-1-ritual-knife",
+              "group-1-keeper-of-secrets-wgo-mfm-1-living-whip"
+            ]
+          },
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1-ritual-knife",
+            "name": "Ritual knife",
+            "description": "Wargear Option: Ritual knife",
+            "groupId": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-keeper-of-secrets-wgo-mfm-1-shining-aegis",
+              "group-1-keeper-of-secrets-wgo-mfm-1-living-whip"
+            ]
+          },
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1-living-whip",
+            "name": "Living whip",
+            "description": "Wargear Option: Living whip",
+            "groupId": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-keeper-of-secrets-wgo-mfm-1-shining-aegis",
+              "group-1-keeper-of-secrets-wgo-mfm-1-ritual-knife"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "phantasmagoria",
+          "snapping-claws",
+          "witstealer-sword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-keeper-of-secrets-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "phantasmagoria": "Phantasmagoria",
+          "snapping-claws": "Snapping claws",
+          "witstealer-sword": "Witstealer sword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "keeper-of-secrets": 1
+        },
+        "points": 265
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "keeper-of-secrets": 1
+            },
+            "points": 265
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "keeper-of-secrets": 1
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Keeper of Secrets",
+      "Monster",
+      "Psyker",
+      "Slaanesh",
+      "Summoned"
+    ],
+    "factionKeywords": [
+      "Legions of Excess"
+    ]
+  },
+  {
+    "id": "lord-exultant",
+    "name": "Lord Exultant",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 95,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-power-sword",
+        "name": "Master-crafted power sword",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "phoenix-power-spear",
+        "name": "Phoenix power spear",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "rapture-lash",
+        "name": "Rapture lash",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "screamer-pistol",
+        "name": "Screamer pistol",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Strategic Commander",
+      "Leader",
+      "Perfectionists",
+      {
+        "name": "Euphoric Strikes",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Lord of the Host"
+    ],
+    "modelGroups": {
+      "lord-exultant": {
+        "id": "lord-exultant",
+        "name": "Lord Exultant",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-lord-exultant-wgo-mfm-1-default-plasma-pistol",
+            "name": "Plasma pistol",
+            "description": "Replace Plasma pistol: Plasma pistol",
+            "groupId": "group-1-lord-exultant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-lord-exultant-wgo-mfm-1-power-fist-lord-exultant",
+              "group-1-lord-exultant-wgo-mfm-1-rapture-lash"
+            ]
+          },
+          {
+            "id": "group-1-lord-exultant-wgo-mfm-1-power-fist-lord-exultant",
+            "name": "Power fist",
+            "description": "Replace Plasma pistol: Power fist",
+            "groupId": "group-1-lord-exultant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-lord-exultant-wgo-mfm-1-default-plasma-pistol",
+              "group-1-lord-exultant-wgo-mfm-1-rapture-lash"
+            ]
+          },
+          {
+            "id": "group-1-lord-exultant-wgo-mfm-1-rapture-lash",
+            "name": "Rapture lash",
+            "description": "Replace Plasma pistol: Rapture lash",
+            "groupId": "group-1-lord-exultant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-lord-exultant-wgo-mfm-1-default-plasma-pistol",
+              "group-1-lord-exultant-wgo-mfm-1-power-fist-lord-exultant"
+            ]
+          },
+          {
+            "id": "group-2-lord-exultant-wgo-mfm-2-default-phoenix-power-spear",
+            "name": "Phoenix power spear",
+            "description": "Replace Phoenix power spear: Phoenix power spear",
+            "groupId": "group-2-lord-exultant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-lord-exultant-wgo-mfm-2-screamer-pistol",
+              "group-2-lord-exultant-wgo-mfm-2-master-crafted-power-sword"
+            ]
+          },
+          {
+            "id": "group-2-lord-exultant-wgo-mfm-2-screamer-pistol",
+            "name": "Screamer pistol",
+            "description": "Replace Phoenix power spear: Screamer pistol",
+            "groupId": "group-2-lord-exultant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-lord-exultant-wgo-mfm-2-default-phoenix-power-spear",
+              "group-2-lord-exultant-wgo-mfm-2-master-crafted-power-sword"
+            ]
+          },
+          {
+            "id": "group-2-lord-exultant-wgo-mfm-2-master-crafted-power-sword",
+            "name": "Master-crafted power sword",
+            "description": "Replace Phoenix power spear: Master-crafted power sword",
+            "groupId": "group-2-lord-exultant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-lord-exultant-wgo-mfm-2-default-phoenix-power-spear",
+              "group-2-lord-exultant-wgo-mfm-2-screamer-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol-lord-exultant",
+          "plasma-pistol",
+          "phoenix-power-spear",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-lord-exultant-wgo-mfm-1",
+            "name": "Replace Plasma pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-lord-exultant-wgo-mfm-1-default-plasma-pistol"
+            ],
+            "replaces": [
+              "plasma-pistol"
+            ]
+          },
+          {
+            "id": "group-2-lord-exultant-wgo-mfm-2",
+            "name": "Replace Phoenix power spear",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-lord-exultant-wgo-mfm-2-default-phoenix-power-spear"
+            ],
+            "replaces": [
+              "phoenix-power-spear"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol-lord-exultant": "Bolt Pistol",
+          "plasma-pistol": "Plasma pistol",
+          "phoenix-power-spear": "Phoenix power spear",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lord-exultant": 1
+        },
+        "points": 95
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "lord-exultant": 1
+            },
+            "points": 95
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "lord-exultant": 1
+            },
+            "points": 105
+          }
+        ]
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "INFRACTORS",
+        "targetId": "infractors",
+        "targetFaction": "emperor-s-children"
+      },
+      {
+        "name": "TORMENTORS",
+        "targetId": "tormentors",
+        "targetFaction": "emperor-s-children"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Grenades",
+      "Infantry",
+      "Lord Exultant",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "lord-kakophonist",
+    "name": "Lord Kakophonist",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-sword",
+        "name": "Power sword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "screamer-pistol",
+        "name": "Screamer pistol",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Leader",
+      "Obsessive Annunciation",
+      "Doom Siren"
+    ],
+    "modelGroups": {
+      "lord-kakophonist": {
+        "id": "lord-kakophonist",
+        "name": "Lord Kakophonist",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-lord-kakophonist-wgo-mfm-1-default-power-sword",
+            "name": "Power sword",
+            "description": "Replace Power sword: Power sword",
+            "groupId": "group-1-lord-kakophonist-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-lord-kakophonist-wgo-mfm-1-close-combat-weapon-screamer-pistol"
+            ]
+          },
+          {
+            "id": "group-1-lord-kakophonist-wgo-mfm-1-close-combat-weapon-screamer-pistol",
+            "name": "Screamer pistol and Close combat weapon",
+            "description": "Replace Power sword: Screamer pistol and Close combat weapon",
+            "groupId": "group-1-lord-kakophonist-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-lord-kakophonist-wgo-mfm-1-default-power-sword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "screamer-pistol",
+          "power-sword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-lord-kakophonist-wgo-mfm-1",
+            "name": "Replace Power sword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-lord-kakophonist-wgo-mfm-1-default-power-sword"
+            ],
+            "replaces": [
+              "power-sword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "screamer-pistol": "Screamer pistol",
+          "power-sword": "Power sword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lord-kakophonist": 1
+        },
+        "points": 70
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CHAOS TERMINATORS",
+        "targetId": "chaos-terminators",
+        "targetFaction": "emperor-s-children"
+      },
+      {
+        "name": "NOISE MARINES",
+        "targetId": "noise-marines",
+        "targetFaction": "emperor-s-children"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Grenades",
+      "Infantry",
+      "Lord Kakophonist",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "lucius-the-eternal",
+    "name": "Lucius the Eternal",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 130,
+    "stats": {
+      "movement": 8,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blade-of-the-laer",
+        "name": "Blade of the Laer",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "lash-of-torment",
+        "name": "Lash of Torment",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Strategic Commander",
+      "Feel No Pain",
+      "Leader",
+      "Lone Operative",
+      "A Challenge Worthy of Skill",
+      {
+        "name": "Duellist’s Hubris",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "lucius-the-eternal": {
+        "id": "lucius-the-eternal",
+        "name": "Lucius the Eternal",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "blade-of-the-laer",
+          "lash-of-torment"
+        ],
+        "wargearNames": {
+          "blade-of-the-laer": "Blade of the Laer",
+          "lash-of-torment": "Lash of Torment"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lucius-the-eternal": 1
+        },
+        "points": 130
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "FLAWLESS BLADES",
+        "targetId": "flawless-blades",
+        "targetFaction": "emperor-s-children"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Epic Hero",
+      "Infantry",
+      "Lucius the Eternal",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "maulerfiend",
+    "name": "Maulerfiend",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 120,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 12,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lasher-tendrils",
+        "name": "Lasher tendrils",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "maulerfiend-fists",
+        "name": "Maulerfiend fists",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 14,
+        "armourPenetration": -2,
+        "damage": "D6+1",
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "magma-cutters",
+        "name": "Magma cutters",
+        "range": 6,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Deadly Demise",
+      "Glutton for Punishment",
+      "Damaged: 1-4 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "maulerfiend": {
+        "id": "maulerfiend",
+        "name": "Maulerfiend",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 12,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-maulerfiend-wgo-mfm-1-default-lasher-tendrils",
+            "name": "Lasher tendrils",
+            "description": "Replace Lasher tendrils: Lasher tendrils",
+            "groupId": "group-1-maulerfiend-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-maulerfiend-wgo-mfm-1-magma-cutters-magma-cutters"
+            ]
+          },
+          {
+            "id": "group-1-maulerfiend-wgo-mfm-1-magma-cutters-magma-cutters",
+            "name": "2x Magma cutters",
+            "description": "Replace Lasher tendrils: 2x Magma cutters",
+            "groupId": "group-1-maulerfiend-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-maulerfiend-wgo-mfm-1-default-lasher-tendrils"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "lasher-tendrils",
+          "maulerfiend-fists"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-maulerfiend-wgo-mfm-1",
+            "name": "Replace Lasher tendrils",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-maulerfiend-wgo-mfm-1-default-lasher-tendrils"
+            ],
+            "replaces": [
+              "lasher-tendrils"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "lasher-tendrils": "Lasher tendrils",
+          "maulerfiend-fists": "Maulerfiend fists"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "maulerfiend": 1
+        },
+        "points": 120
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "maulerfiend": 1
+            },
+            "points": 120
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "maulerfiend": 1
+            },
+            "points": 130
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Maulerfiend",
+      "Slaanesh",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "noise-marines",
+    "name": "Noise Marines",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 150,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close Combat Weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-sword",
+        "name": "Power sword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blastmaster-single-frequency",
+        "name": "Blastmaster - Single frequency",
+        "range": 18,
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Ignores Cover"
+        ],
+        "profileGroup": "Blastmaster",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blastmaster-varied-frequency",
+        "name": "Blastmaster - Varied frequency",
+        "range": 18,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover"
+        ],
+        "profileGroup": "Blastmaster",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "screamer-pistol",
+        "name": "Screamer pistol",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "sonic-blaster",
+        "name": "Sonic blaster",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Terrifying Crescendo"
+    ],
+    "modelGroups": {
+      "disharmonist": {
+        "id": "disharmonist",
+        "name": "Disharmonist",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-noise-marines-wgo-mfm-1-default-sonic-blaster",
+            "name": "Sonic blaster",
+            "description": "Replace Sonic blaster: Sonic blaster",
+            "groupId": "group-1-noise-marines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-noise-marines-wgo-mfm-1-power-sword-noise-marines-screamer-pistol-noise-marines"
+            ]
+          },
+          {
+            "id": "group-1-noise-marines-wgo-mfm-1-power-sword-noise-marines-screamer-pistol-noise-marines",
+            "name": "Power sword and Screamer pistol",
+            "description": "Replace Sonic blaster: Power sword and Screamer pistol",
+            "groupId": "group-1-noise-marines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-noise-marines-wgo-mfm-1-default-sonic-blaster"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "sonic-blaster",
+          "close-combat-weapon-noise-marines"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-noise-marines-wgo-mfm-1",
+            "name": "Replace Sonic blaster",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-noise-marines-wgo-mfm-1-default-sonic-blaster"
+            ],
+            "replaces": [
+              "sonic-blaster"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "sonic-blaster": "Sonic blaster",
+          "close-combat-weapon-noise-marines": "Close combat weapon"
+        }
+      },
+      "noise-marines": {
+        "id": "noise-marines",
+        "name": "Noise Marines",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 5,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-noise-marines-wgo-mfm-2-default-sonic-blaster",
+            "name": "Sonic blaster",
+            "description": "Replace Sonic blaster: Sonic blaster",
+            "groupId": "group-1-noise-marines-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-noise-marines-wgo-mfm-2-blastmaster"
+            ]
+          },
+          {
+            "id": "group-1-noise-marines-wgo-mfm-2-blastmaster",
+            "name": "Blastmaster",
+            "description": "Replace Sonic blaster: Blastmaster",
+            "groupId": "group-1-noise-marines-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-noise-marines-wgo-mfm-2-default-sonic-blaster"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "sonic-blaster",
+          "close-combat-weapon-noise-marines"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-noise-marines-wgo-mfm-2",
+            "name": "Replace Sonic blaster",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-noise-marines-wgo-mfm-2-default-sonic-blaster"
+            ],
+            "replaces": [
+              "sonic-blaster"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "sonic-blaster": "Sonic blaster",
+          "close-combat-weapon-noise-marines": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "disharmonist": 1,
+          "noise-marines": 5
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "disharmonist": 1,
+              "noise-marines": 5
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "disharmonist": 1,
+              "noise-marines": 5
+            },
+            "points": 165
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Infantry",
+      "Noise Marines",
+      "Slaanesh"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "seekers",
+    "name": "Seekers",
+    "faction": "Emperor’s Children",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 14,
+      "toughness": 4,
+      "save": 7,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "lashing-tongue",
+        "name": "Lashing tongue",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "slashing-claws",
+        "name": "Slashing claws",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Scouts",
+      "Pact of Excess",
+      "Unholy Speed",
+      "Daemonic Icon",
+      "Instrument of Chaos"
+    ],
+    "modelGroups": {
+      "heartseeker": {
+        "id": "heartseeker",
+        "name": "Heartseeker",
+        "category": "leader",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lashing-tongue",
+          "slashing-claws"
+        ],
+        "wargearNames": {
+          "lashing-tongue": "Lashing tongue",
+          "slashing-claws": "Slashing claws"
+        }
+      },
+      "seekers": {
+        "id": "seekers",
+        "name": "Seekers",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 7,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-seekers-wgo-mfm-1-instrument-of-chaos",
+            "name": "Instrument of Chaos",
+            "description": "Instrument of Chaos: Instrument of Chaos",
+            "groupId": "group-1-seekers-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-seekers-wgo-mfm-2-daemonic-icon",
+            "name": "Daemonic Icon",
+            "description": "Daemonic Icon: Daemonic Icon",
+            "groupId": "group-2-seekers-wgo-mfm-2",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "lashing-tongue",
+          "slashing-claws"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-seekers-wgo-mfm-1",
+            "name": "Instrument of Chaos",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-seekers-wgo-mfm-2",
+            "name": "Daemonic Icon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "lashing-tongue": "Lashing tongue",
+          "slashing-claws": "Slashing claws"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "heartseeker": 1,
+          "seekers": 4
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "heartseeker": 1,
+          "seekers": 9
+        },
+        "points": 155
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Daemon",
+      "Mounted",
+      "Seekers",
+      "Slaanesh",
+      "Summoned"
+    ],
+    "factionKeywords": [
+      "Legions of Excess"
+    ]
+  },
+  {
+    "id": "shalaxi-helbane",
+    "name": "Shalaxi Helbane",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 315,
+    "stats": {
+      "movement": 14,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 20,
+      "leadership": 6,
+      "objectiveControl": 5,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "snapping-claws",
+        "name": "Snapping claws",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "soulpiercer",
+        "name": "Soulpiercer",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "lash-of-slaanesh",
+        "name": "Lash of Slaanesh",
+        "range": 12,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pavane-of-slaanesh-focused-witchfire",
+        "name": "Pavane of Slaanesh - focused witchfire",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic",
+          "Sustained Hits 3"
+        ],
+        "profileGroup": "Pavane of Slaanesh",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "pavane-of-slaanesh-witchfire",
+        "name": "Pavane of Slaanesh - witchfire",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Psychic"
+        ],
+        "profileGroup": "Pavane of Slaanesh",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Pact of Excess",
+      "No Prey Can Evade",
+      "Monarch of the Hunt",
+      "Damaged: 1-7"
+    ],
+    "modelGroups": {
+      "shalaxi-helbane": {
+        "id": "shalaxi-helbane",
+        "name": "Shalaxi Helbane",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 20,
+          "leadership": 6,
+          "objectiveControl": 5,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lash-of-slaanesh",
+          "pavane-of-slaanesh",
+          "snapping-claws",
+          "soulpiercer"
+        ],
+        "wargearNames": {
+          "lash-of-slaanesh": "Lash of Slaanesh",
+          "pavane-of-slaanesh": "Pavane of Slaanesh",
+          "snapping-claws": "Snapping claws",
+          "soulpiercer": "Soulpiercer"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "shalaxi-helbane": 1
+        },
+        "points": 315
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Daemon",
+      "Epic Hero",
+      "Monster",
+      "Psyker",
+      "Shalaxi Helbane",
+      "Slaanesh",
+      "Summoned"
+    ],
+    "factionKeywords": [
+      "Legions of Excess"
+    ]
+  },
+  {
+    "id": "sorcerer",
+    "name": "Sorcerer",
+    "faction": "Emperor’s Children",
+    "role": "HQ",
+    "basePoints": 55,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "force-weapon",
+        "name": "Force weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "agonising-energies-focused-witchfire",
+        "name": "Agonising Energies - Focused witchfire",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Agonising Energies",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "agonising-energies-witchfire",
+        "name": "Agonising Energies - Witchfire",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "profileGroup": "Agonising Energies",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Leader",
+      "Warped Interference",
+      "Wracking Agonies"
+    ],
+    "modelGroups": {
+      "sorcerer": {
+        "id": "sorcerer",
+        "name": "Sorcerer",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "agonising-energies",
+          "bolt-pistol-sorcerer",
+          "force-weapon"
+        ],
+        "wargearNames": {
+          "agonising-energies": "Agonising Energies",
+          "bolt-pistol-sorcerer": "Bolt pistol",
+          "force-weapon": "Force weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sorcerer": 1
+        },
+        "points": 55
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "INFRACTORS",
+        "targetId": "infractors",
+        "targetFaction": "emperor-s-children"
+      },
+      {
+        "name": "NOISE MARINES",
+        "targetId": "noise-marines",
+        "targetFaction": "emperor-s-children"
+      },
+      {
+        "name": "TORMENTORS",
+        "targetId": "tormentors",
+        "targetFaction": "emperor-s-children"
+      }
+    ],
+    "keywords": [
+      "Chaos",
+      "Character",
+      "Grenades",
+      "Infantry",
+      "Psyker",
+      "Slaanesh",
+      "Sorcerer"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  },
+  {
+    "id": "tormentors",
+    "name": "Tormentors",
+    "faction": "Emperor’s Children",
+    "role": "TROOPS",
+    "basePoints": 85,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close Combat Weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-sword",
+        "name": "Power sword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "rapture-lash",
+        "name": "Rapture lash",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-gun-standard",
+        "name": "Plasma gun - Standard",
+        "range": 24,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Precision",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma gun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-gun-supercharge",
+        "name": "Plasma gun - Supercharge",
+        "range": 24,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Precision",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma gun",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Precision"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol",
+          "Precision"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Thrill Seekers",
+      "Infiltrators",
+      "Objective Defiled",
+      {
+        "name": "Icon of Excess",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "obsessionist": {
+        "id": "obsessionist",
+        "name": "Obsessionist",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-tormentors-wgo-mfm-1-default-bolt-pistol-tormentors",
+            "name": "Bolt pistol",
+            "description": "Replace Bolt pistol: Bolt pistol",
+            "groupId": "group-1-tormentors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-tormentors-wgo-mfm-1-plasma-pistol-tormentors"
+            ]
+          },
+          {
+            "id": "group-1-tormentors-wgo-mfm-1-plasma-pistol-tormentors",
+            "name": "Plasma pistol",
+            "description": "Replace Bolt pistol: Plasma pistol",
+            "groupId": "group-1-tormentors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-tormentors-wgo-mfm-1-default-bolt-pistol-tormentors"
+            ]
+          },
+          {
+            "id": "group-2-tormentors-wgo-mfm-5-default-power-sword-tormentors",
+            "name": "Power sword",
+            "description": "Replace Power sword: Power sword",
+            "groupId": "group-2-tormentors-wgo-mfm-5",
+            "exclusiveWith": [
+              "group-2-tormentors-wgo-mfm-5-rapture-lash-tormentors"
+            ]
+          },
+          {
+            "id": "group-2-tormentors-wgo-mfm-5-rapture-lash-tormentors",
+            "name": "Rapture lash",
+            "description": "Replace Power sword: Rapture lash",
+            "groupId": "group-2-tormentors-wgo-mfm-5",
+            "exclusiveWith": [
+              "group-2-tormentors-wgo-mfm-5-default-power-sword-tormentors"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol-tormentors",
+          "power-sword-tormentors"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-tormentors-wgo-mfm-1",
+            "name": "Replace Bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-tormentors-wgo-mfm-1-default-bolt-pistol-tormentors"
+            ],
+            "replaces": [
+              "bolt-pistol-tormentors"
+            ]
+          },
+          {
+            "id": "group-2-tormentors-wgo-mfm-5",
+            "name": "Replace Power sword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-tormentors-wgo-mfm-5-default-power-sword-tormentors"
+            ],
+            "replaces": [
+              "power-sword-tormentors"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol-tormentors": "Bolt pistol",
+          "power-sword-tormentors": "Power sword"
+        }
+      },
+      "tormentors": {
+        "id": "tormentors",
+        "name": "Tormentors",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-tormentors-wgo-mfm-2-icon-of-excess",
+            "name": "Icon of Excess",
+            "description": "Icon of Excess: Icon of Excess",
+            "groupId": "group-1-tormentors-wgo-mfm-2",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-tormentors-wgo-mfm-3-default-boltgun",
+            "name": "Boltgun",
+            "description": "Replace Boltgun: Boltgun",
+            "groupId": "group-2-tormentors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-tormentors-wgo-mfm-3-meltagun"
+            ]
+          },
+          {
+            "id": "group-2-tormentors-wgo-mfm-3-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Boltgun: Meltagun",
+            "groupId": "group-2-tormentors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-tormentors-wgo-mfm-3-default-boltgun"
+            ]
+          },
+          {
+            "id": "group-3-tormentors-wgo-mfm-4-plasma-gun",
+            "name": "Plasma gun",
+            "description": "Plasma gun: Plasma gun",
+            "groupId": "group-3-tormentors-wgo-mfm-4"
+          }
+        ],
+        "equippedWargear": [
+          "boltgun",
+          "close-combat-weapon-tormentors"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-tormentors-wgo-mfm-2",
+            "name": "Icon of Excess",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-tormentors-wgo-mfm-3",
+            "name": "Replace Boltgun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-tormentors-wgo-mfm-3-default-boltgun"
+            ],
+            "replaces": [
+              "boltgun"
+            ]
+          },
+          {
+            "id": "group-3-tormentors-wgo-mfm-4",
+            "name": "Plasma gun",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          }
+        ],
+        "wargearNames": {
+          "boltgun": "Boltgun",
+          "close-combat-weapon-tormentors": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "obsessionist": 1,
+          "tormentors": 4
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "obsessionist": 1,
+          "tormentors": 9
+        },
+        "points": 170
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Chaos",
+      "Grenades",
+      "Infantry",
+      "Slaanesh",
+      "Tormentors"
+    ],
+    "factionKeywords": [
+      "Emperor’s Children"
+    ]
+  }
+]

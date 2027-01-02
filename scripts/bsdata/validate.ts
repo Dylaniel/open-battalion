@@ -302,6 +302,7 @@ const checkPricedMixes = (unit: Unit, where: string, errors: string[]): void => 
     Object.values(composition).reduce((sum, n) => sum + n, 0);
   const prices = new Map<number, Set<number>>();
   tiers.forEach((tier) => {
+    if (tier.composition === null) return;
     const size = sizeOf(tier.composition);
     prices.set(size, (prices.get(size) ?? new Set<number>()).add(tier.points));
   });
@@ -325,7 +326,7 @@ const checkPricedMixes = (unit: Unit, where: string, errors: string[]): void => 
   }
   const keyOf = (composition: Record<string, number>): string =>
     groups.map((g) => composition[g.id] ?? 0).join(',');
-  const priced = new Set(tiers.map((tier) => keyOf(tier.composition)));
+  const priced = new Set(tiers.map((tier) => keyOf(tier.composition ?? {})));
   const shared = (unit.sharedLimits ?? []).filter(readsModelsOnly);
   const legal = (composition: Record<string, number>): boolean =>
     groups.every((g) => {
@@ -368,7 +369,7 @@ const checkPricedTypes = (unit: Unit, where: string, errors: string[]): void => 
     });
     return sums;
   };
-  const tiers = (unit.pointTiers ?? []).map((tier) => perType(tier.composition));
+  const tiers = (unit.pointTiers ?? []).map((tier) => perType(tier.composition ?? {}));
   const holdsEvery = tiers.some((top) =>
     tiers.every((other) => Array.from(other).every(([type, n]) => (top.get(type) ?? 0) >= n))
   );
@@ -383,7 +384,7 @@ const checkModelSwap = (unit: Unit, where: string, errors: string[]): void => {
   for (const id of [...Object.keys(swap.out), ...Object.keys(swap.in)]) {
     if (!ids.includes(id)) errors.push(where + 'modelSwap names an unknown model group ' + id);
   }
-  const tiers = (unit.pointTiers ?? []).map((tier) => tier.composition);
+  const tiers = (unit.pointTiers ?? []).map((tier) => tier.composition ?? {});
   const leadsTo = (from: Record<string, number>, to: Record<string, number>): boolean =>
     ids.every((id) => (to[id] ?? 0) === (from[id] ?? 0) - (swap.out[id] ?? 0) + (swap.in[id] ?? 0));
   if (tiers.length !== 2 || !(leadsTo(tiers[0], tiers[1]) || leadsTo(tiers[1], tiers[0]))) {
@@ -448,7 +449,7 @@ const checkUnit = (unit: Unit, where: string, errors: string[], wrapperNames?: S
       if (typeof tiers[i].points !== 'number' || !Number.isFinite(tiers[i].points) || tiers[i].points <= 0) {
         errors.push(where + 'pointTier ' + String(i) + ' has non-positive/NaN points');
       }
-      const composition = tiers[i].composition;
+      const composition = tiers[i].composition as Record<string, number>;
       const compKeys = Object.keys(composition);
       for (let k = 0; k < compKeys.length; k += 1) {
         if (groups === undefined || groups[compKeys[k]] === undefined) {

@@ -16,10 +16,10 @@
 import type {
   LimitWhen,
   ModelGroup,
-  UnitPointTier,
   WargearChoiceGroup,
   WargearOption,
 } from '../../src/types/army';
+import type { BsdataPointTier } from './modelEntries';
 import { attr, resolve, slug } from './common';
 import type { SourceIndex, XmlNode } from './common';
 import {
@@ -614,7 +614,7 @@ export const buildCrucible = (
 
 export interface CrucibleUnit {
   modelGroups: Record<string, ModelGroup>;
-  pointTiers: UnitPointTier[];
+  pointTiers: BsdataPointTier[];
 }
 
 export interface CrucibleBuild extends CrucibleUnit {

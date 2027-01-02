@@ -1158,12 +1158,14 @@ describe('the edition of an imported army (task 11.02)', () => {
   });
 
   it('refuses 11th while it is not selectable, before anything else about the army', () => {
+    restore = fakeEleventhEdition({ selectable: false });
     expect(errorOf(JSON.stringify(file({ edition: '11th' })))).toBe(UNAVAILABLE);
     expect(errorOf(JSON.stringify(file({ edition: '11th', faction: 5 })))).toBe(UNAVAILABLE);
     expect(errorOf(JSON.stringify(file({ edition: '9th', faction: 5 })))).toContain('"edition"');
   });
 
   it.each(['9th', '11th'])('refuses a whole all-armies file for one %s army', (edition) => {
+    restore = fakeEleventhEdition({ selectable: false });
     const result = parseAndValidateArmiesJson(allFile('10th', edition));
     expect(result.ok).toBe(false);
     if (!result.ok) {

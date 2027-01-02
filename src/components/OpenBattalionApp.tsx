@@ -33,6 +33,7 @@ import {
   chooseReferenceEdition,
   dismissImportNotice,
   headerPillLabel,
+  revertImportEdition,
 } from '../utils/editionView';
 import type { AppTab } from '../utils/editionView';
 
@@ -167,7 +168,7 @@ export default function OpenBattalionApp() {
     if (after.saveError !== undefined) setSaveError(after.saveError);
     if (after.revertArmies !== null) {
       setArmies(after.revertArmies);
-      setEditionView(dismissImportNotice); // it may speak of an army the undo removed
+      setEditionView(revertImportEdition); // undo an import's notice and edition switch
       setRevertToken((n) => n + 1);
     }
     if (after.usageNotice !== undefined) {

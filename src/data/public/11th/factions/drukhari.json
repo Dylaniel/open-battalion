@@ -1,0 +1,6717 @@
+[
+  {
+    "id": "archon",
+    "name": "Archon",
+    "faction": "Drukhari",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "agoniser",
+        "name": "Agoniser",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "huskblade",
+        "name": "Huskblade",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted power weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "blast-pistol",
+        "name": "Blast pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3",
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Strategic Commander",
+      "Leader",
+      {
+        "name": "Hatred Eternal",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      },
+      "Overlord",
+      "Tactical Leader (Once per battle round, per army)",
+      "Soul Trap",
+      "Shadowfield"
+    ],
+    "modelGroups": {
+      "archon": {
+        "id": "archon",
+        "name": "Archon",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-archon-wgo-mfm-1-default-splinter-pistol-archon",
+            "name": "Splinter pistol",
+            "description": "Replace Splinter pistol: Splinter pistol",
+            "groupId": "group-1-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archon-wgo-mfm-1-blast-pistol-archon",
+              "group-1-archon-wgo-mfm-1-soul-trap"
+            ]
+          },
+          {
+            "id": "group-1-archon-wgo-mfm-1-blast-pistol-archon",
+            "name": "Blast pistol",
+            "description": "Replace Splinter pistol: Blast pistol",
+            "groupId": "group-1-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archon-wgo-mfm-1-default-splinter-pistol-archon",
+              "group-1-archon-wgo-mfm-1-soul-trap"
+            ]
+          },
+          {
+            "id": "group-1-archon-wgo-mfm-1-soul-trap",
+            "name": "soul trap",
+            "description": "Replace Splinter pistol: soul trap",
+            "groupId": "group-1-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archon-wgo-mfm-1-default-splinter-pistol-archon",
+              "group-1-archon-wgo-mfm-1-blast-pistol-archon"
+            ]
+          },
+          {
+            "id": "group-2-archon-wgo-mfm-2-default-huskblade",
+            "name": "Huskblade",
+            "description": "Replace Huskblade: Huskblade",
+            "groupId": "group-2-archon-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-archon-wgo-mfm-2-master-crafted-power-weapon",
+              "group-2-archon-wgo-mfm-2-agoniser"
+            ]
+          },
+          {
+            "id": "group-2-archon-wgo-mfm-2-master-crafted-power-weapon",
+            "name": "Master-crafted power weapon",
+            "description": "Replace Huskblade: Master-crafted power weapon",
+            "groupId": "group-2-archon-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-archon-wgo-mfm-2-default-huskblade",
+              "group-2-archon-wgo-mfm-2-agoniser"
+            ]
+          },
+          {
+            "id": "group-2-archon-wgo-mfm-2-agoniser",
+            "name": "Agoniser",
+            "description": "Replace Huskblade: Agoniser",
+            "groupId": "group-2-archon-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-archon-wgo-mfm-2-default-huskblade",
+              "group-2-archon-wgo-mfm-2-master-crafted-power-weapon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "shadowfield",
+          "splinter-pistol-archon",
+          "huskblade"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-archon-wgo-mfm-1",
+            "name": "Replace Splinter pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-archon-wgo-mfm-1-default-splinter-pistol-archon"
+            ],
+            "replaces": [
+              "splinter-pistol-archon"
+            ]
+          },
+          {
+            "id": "group-2-archon-wgo-mfm-2",
+            "name": "Replace Huskblade",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-archon-wgo-mfm-2-default-huskblade"
+            ],
+            "replaces": [
+              "huskblade"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "shadowfield": "Shadowfield",
+          "splinter-pistol-archon": "Splinter pistol",
+          "huskblade": "Huskblade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "archon": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "COURT OF THE ARCHON",
+        "targetId": "court-of-the-archon",
+        "targetFaction": "drukhari"
+      },
+      {
+        "name": "HAND OF THE ARCHON",
+        "targetId": "hand-of-the-archon",
+        "targetFaction": "drukhari"
+      },
+      {
+        "name": "INCUBI",
+        "targetId": "incubi",
+        "targetFaction": "drukhari"
+      },
+      {
+        "name": "KABALITE WARRIORS",
+        "targetId": "kabalite-warriors",
+        "targetFaction": "drukhari"
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Archon",
+      "Character",
+      "Infantry",
+      "Kabal"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "beastmaster",
+    "name": "Beastmaster",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 135,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 6,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "agoniser",
+        "name": "Agoniser",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "clawed-fiend-fists",
+        "name": "Clawed Fiend fists",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "khymerae-talons",
+        "name": "Khymerae talons",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "razorwing-feathers",
+        "name": "Razorwing feathers",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "splinter-pods",
+        "name": "Splinter pods",
+        "range": 18,
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Scouts",
+      "Power from Pain",
+      {
+        "name": "Goaded Savagery (Pain)",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Beastmaster"
+    ],
+    "modelGroups": {
+      "beastmaster": {
+        "id": "beastmaster",
+        "name": "Beastmaster",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "clawed-fiends": {
+        "id": "clawed-fiends",
+        "name": "Clawed Fiends",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 5,
+          "leadership": 8,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "khymerae": {
+        "id": "khymerae",
+        "name": "Khymerae",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 2,
+          "leadership": 8,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "razorwing-flocks": {
+        "id": "razorwing-flocks",
+        "name": "Razorwing Flocks",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 3,
+          "leadership": 8,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 3,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "beastmaster": 1,
+          "clawed-fiends": 1,
+          "khymerae": 2,
+          "razorwing-flocks": 3
+        },
+        "points": 135
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aeldari",
+      "Beasts"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "court-of-the-archon",
+    "name": "Court of the Archon",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 95,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "shaimeshi-blade",
+        "name": "Shaimeshi blade",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "sslyth-battle-blade",
+        "name": "Sslyth battle-blade",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "ur-ghul-talons",
+        "name": "Ur-ghul talons",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "eyeburst",
+        "name": "Eyeburst",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "shardcarbine",
+        "name": "Shardcarbine",
+        "range": 18,
+        "attacks": 3,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      {
+        "name": "Deadly Retinue (Pain)",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      },
+      "Court of the Archon",
+      "COURT OF THE ARCHON"
+    ],
+    "modelGroups": {
+      "sslyth": {
+        "id": "sslyth",
+        "name": "Sslyth",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "ur-ghul": {
+        "id": "ur-ghul",
+        "name": "Ur-ghul",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": null,
+        "points": 95
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aeldari",
+      "Court of the Archon",
+      "Infantry",
+      "Kabal"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "cronos",
+    "name": "Cronos",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 55,
+    "stats": {
+      "movement": 7,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "spirit-leech-tentacles",
+        "name": "Spirit-leech tentacles",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "spirit-syphon",
+        "name": "Spirit syphon",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "spirit-vortex",
+        "name": "Spirit vortex",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deadly Demise",
+      "Feel No Pain",
+      {
+        "name": "Pain Parasite",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      },
+      "Pain Engine"
+    ],
+    "modelGroups": {
+      "cronos": {
+        "id": "cronos",
+        "name": "Cronos",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "group-1-cronos-wgo-mfm-1-spirit-vortex",
+            "name": "Spirit vortex",
+            "description": "Spirit vortex: Spirit vortex",
+            "groupId": "group-1-cronos-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "spirit-leech-tentacles",
+          "spirit-syphon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-cronos-wgo-mfm-1",
+            "name": "Spirit vortex",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "spirit-leech-tentacles": "Spirit-leech tentacles",
+          "spirit-syphon": "Spirit syphon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cronos": 1
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "cronos": 2
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Cronos",
+      "Fly",
+      "Haemonculus Covens",
+      "Monster"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "drazhar",
+    "name": "Drazhar",
+    "faction": "Drukhari",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "executioners-demiklaives-dual-blade",
+        "name": "Executioner’s demiklaives - Dual blade",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "Executioner’s demiklaives",
+        "weaponSkill": 2
+      },
+      {
+        "id": "executioners-demiklaives-single-blade",
+        "name": "Executioner’s demiklaives - Single blade",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "Executioner’s demiklaives",
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Leader",
+      {
+        "name": "Master of Blades",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Onslaught",
+      "Silent Executioner"
+    ],
+    "modelGroups": {
+      "drazhar": {
+        "id": "drazhar",
+        "name": "Drazhar",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "executioners-demiklaives"
+        ],
+        "wargearNames": {
+          "executioners-demiklaives": "Executioner’s demiklaives"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "drazhar": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "INCUBI",
+        "targetId": "incubi",
+        "targetFaction": "drukhari"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Aeldari",
+      "Blades for Hire",
+      "Character",
+      "Drazhar",
+      "Epic Hero",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "grotesques",
+    "name": "Grotesques",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 7,
+      "toughness": 5,
+      "save": 6,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "monstrous-weapons",
+        "name": "Monstrous weapons",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "paired-monstrous-weapons",
+        "name": "Paired monstrous weapons",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "liquifier-gun",
+        "name": "Liquifier gun",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Feel No Pain",
+      "Power from Pain",
+      {
+        "name": "Macro-steroids (Pain)",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Monstrous Charge",
+      "Engagement Range of that enemy unit",
+      "MONSTROUS HULKS"
+    ],
+    "modelGroups": {
+      "grotesques": {
+        "id": "grotesques",
+        "name": "Grotesques",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 5,
+          "save": 6,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "grotesques": 3
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "grotesques": 6
+        },
+        "points": 170
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aeldari",
+      "Grotesques",
+      "Haemonculus Covens",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "haemonculus",
+    "name": "Haemonculus",
+    "faction": "Drukhari",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 7,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "haemonculus-tools-and-scissorhands",
+        "name": "Haemonculus tools and scissorhands",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "stinger-pistol",
+        "name": "Stinger pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Pistol",
+          "Precision"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Feel No Pain",
+      "Leader",
+      {
+        "name": "Fleshcraft",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Fear Incarnate",
+      {
+        "name": "Pain Adept",
+        "phase": [
+          "Command"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "haemonculus": {
+        "id": "haemonculus",
+        "name": "Haemonculus",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "haemonculus-tools-and-scissorhands",
+          "stinger-pistol-haemonculus"
+        ],
+        "wargearNames": {
+          "haemonculus-tools-and-scissorhands": "Haemonculus tools and scissorhands",
+          "stinger-pistol-haemonculus": "Stinger pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "haemonculus": 1
+        },
+        "points": 50
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "WRACKS",
+        "targetId": "wracks",
+        "targetFaction": "drukhari"
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Character",
+      "Haemonculus",
+      "Haemonculus Covens",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "hand-of-the-archon",
+    "name": "Hand of the Archon",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 110,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "pain-sculptors",
+        "name": "Pain sculptors",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "razorflail",
+        "name": "Razorflail",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blast-pistol",
+        "name": "Blast pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3",
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blaster",
+        "name": "Blaster",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "shardcarbine",
+        "name": "Shardcarbine",
+        "range": 18,
+        "attacks": 3,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "shredder",
+        "name": "Shredder",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "splinter-cannon",
+        "name": "Splinter cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-rifle",
+        "name": "Splinter rifle",
+        "range": 24,
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stinger-pistol",
+        "name": "Stinger pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Scouts",
+      {
+        "name": "Assassins’ Poisons",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      },
+      "Archon’s Will",
+      "Kabalite Icon",
+      "Phantasm Grenade Launcher",
+      "Stimm-needler",
+      "Archon’s Retinue"
+    ],
+    "modelGroups": {
+      "kabalite-archsybarite": {
+        "id": "kabalite-archsybarite",
+        "name": "Kabalite Archsybarite",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-2-default-splinter-rifle",
+            "name": "Splinter rifle",
+            "description": "Replace Splinter rifle: Splinter rifle",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-2-blast-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-2-splinter-pistol"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-2-blast-pistol",
+            "name": "Blast pistol",
+            "description": "Replace Splinter rifle: Blast pistol",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-2-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-2-splinter-pistol"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-2-splinter-pistol",
+            "name": "Splinter pistol",
+            "description": "Replace Splinter rifle: Splinter pistol",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-2-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-2-blast-pistol"
+            ]
+          },
+          {
+            "id": "group-2-hand-of-the-archon-wgo-mfm-3-default-close-combat-weapon",
+            "name": "Close combat weapon",
+            "description": "Replace Close combat weapon: Close combat weapon",
+            "groupId": "group-2-hand-of-the-archon-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-hand-of-the-archon-wgo-mfm-3-power-weapon-hand-of-the-archon"
+            ]
+          },
+          {
+            "id": "group-2-hand-of-the-archon-wgo-mfm-3-power-weapon-hand-of-the-archon",
+            "name": "Power weapon",
+            "description": "Replace Close combat weapon: Power weapon",
+            "groupId": "group-2-hand-of-the-archon-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-hand-of-the-archon-wgo-mfm-3-default-close-combat-weapon"
+            ]
+          },
+          {
+            "id": "group-3-hand-of-the-archon-wgo-mfm-4-kabalite-icon",
+            "name": "Kabalite icon",
+            "description": "Wargear Option: Kabalite icon",
+            "groupId": "group-3-hand-of-the-archon-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-3-hand-of-the-archon-wgo-mfm-4-phantasm-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-3-hand-of-the-archon-wgo-mfm-4-phantasm-grenade-launcher",
+            "name": "phantasm grenade launcher",
+            "description": "Wargear Option: phantasm grenade launcher",
+            "groupId": "group-3-hand-of-the-archon-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-3-hand-of-the-archon-wgo-mfm-4-kabalite-icon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "splinter-rifle",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-2",
+            "name": "Replace Splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hand-of-the-archon-wgo-mfm-2-default-splinter-rifle"
+            ],
+            "replaces": [
+              "splinter-rifle"
+            ]
+          },
+          {
+            "id": "group-2-hand-of-the-archon-wgo-mfm-3",
+            "name": "Replace Close combat weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-hand-of-the-archon-wgo-mfm-3-default-close-combat-weapon"
+            ],
+            "replaces": [
+              "close-combat-weapon"
+            ]
+          },
+          {
+            "id": "group-3-hand-of-the-archon-wgo-mfm-4",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "splinter-rifle": "Splinter rifle",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      },
+      "kabalite-agents": {
+        "id": "kabalite-agents",
+        "name": "Kabalite Agents",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+            "name": "Splinter rifle",
+            "description": "Replace Splinter rifle: Splinter rifle",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+            "name": "Pain sculptors",
+            "description": "Replace Splinter rifle: Pain sculptors",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+            "name": "Stinger pistol",
+            "description": "Replace Splinter rifle: Stinger pistol",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+            "name": "Splinter cannon",
+            "description": "Replace Splinter rifle: Splinter cannon",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+            "name": "Shredder",
+            "description": "Replace Splinter rifle: Shredder",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+            "name": "Splinter pistol and Razorflail",
+            "description": "Replace Splinter rifle: Splinter pistol and Razorflail",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+            "name": "Blaster",
+            "description": "Replace Splinter rifle: Blaster",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+            "name": "Shardcarbine",
+            "description": "Replace Splinter rifle: Shardcarbine",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance",
+            "name": "Dark lance",
+            "description": "Replace Splinter rifle: Dark lance",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler"
+            ]
+          },
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1-splinter-rifle-stimm-needler",
+            "name": "Stimm-needler and Splinter rifle",
+            "description": "Replace Splinter rifle: Stimm-needler and Splinter rifle",
+            "groupId": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle",
+              "group-1-hand-of-the-archon-wgo-mfm-1-pain-sculptors",
+              "group-1-hand-of-the-archon-wgo-mfm-1-stinger-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-splinter-cannon-hand-of-the-archon",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shredder",
+              "group-1-hand-of-the-archon-wgo-mfm-1-razorflail-splinter-pistol",
+              "group-1-hand-of-the-archon-wgo-mfm-1-blaster",
+              "group-1-hand-of-the-archon-wgo-mfm-1-shardcarbine",
+              "group-1-hand-of-the-archon-wgo-mfm-1-dark-lance"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "splinter-rifle"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hand-of-the-archon-wgo-mfm-1",
+            "name": "Replace Splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hand-of-the-archon-wgo-mfm-1-default-splinter-rifle"
+            ],
+            "replaces": [
+              "splinter-rifle"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "splinter-rifle": "Splinter rifle"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kabalite-archsybarite": 1,
+          "kabalite-agents": 9
+        },
+        "points": 110
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Grenades",
+      "Hand of the Archon",
+      "Infantry",
+      "Kabal"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "hellions",
+    "name": "Hellions",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 14,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hellglaive",
+        "name": "Hellglaive",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Lance",
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Lance",
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "stunclaw",
+        "name": "Stunclaw",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Lance",
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-pods",
+        "name": "Splinter pods",
+        "range": 18,
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deep Strike",
+      {
+        "name": "Battlefield Butchery",
+        "phase": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Skyboard Evasion",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Phantasm Grenade Launcher"
+    ],
+    "modelGroups": {
+      "helliarch": {
+        "id": "helliarch",
+        "name": "Helliarch",
+        "category": "leader",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-hellions-wgo-mfm-1-default-hellglaive",
+            "name": "Hellglaive",
+            "description": "Replace Hellglaive: Hellglaive",
+            "groupId": "group-1-hellions-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hellions-wgo-mfm-1-hellglaive-power-weapon-splinter-pistol",
+              "group-1-hellions-wgo-mfm-1-splinter-pistol-stunclaw",
+              "group-1-hellions-wgo-mfm-1-power-weapon-splinter-pistol",
+              "group-1-hellions-wgo-mfm-1-hellglaive-splinter-pistol-stunclaw"
+            ]
+          },
+          {
+            "id": "group-1-hellions-wgo-mfm-1-hellglaive-power-weapon-splinter-pistol",
+            "name": "Splinter pistol, Power weapon and Hellglaive",
+            "description": "Replace Hellglaive: Splinter pistol, Power weapon and Hellglaive",
+            "groupId": "group-1-hellions-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hellions-wgo-mfm-1-default-hellglaive",
+              "group-1-hellions-wgo-mfm-1-splinter-pistol-stunclaw",
+              "group-1-hellions-wgo-mfm-1-power-weapon-splinter-pistol",
+              "group-1-hellions-wgo-mfm-1-hellglaive-splinter-pistol-stunclaw"
+            ]
+          },
+          {
+            "id": "group-1-hellions-wgo-mfm-1-splinter-pistol-stunclaw",
+            "name": "Stunclaw and Splinter pistol",
+            "description": "Replace Hellglaive: Stunclaw and Splinter pistol",
+            "groupId": "group-1-hellions-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hellions-wgo-mfm-1-default-hellglaive",
+              "group-1-hellions-wgo-mfm-1-hellglaive-power-weapon-splinter-pistol",
+              "group-1-hellions-wgo-mfm-1-power-weapon-splinter-pistol",
+              "group-1-hellions-wgo-mfm-1-hellglaive-splinter-pistol-stunclaw"
+            ]
+          },
+          {
+            "id": "group-1-hellions-wgo-mfm-1-power-weapon-splinter-pistol",
+            "name": "Splinter pistol and Power weapon",
+            "description": "Replace Hellglaive: Splinter pistol and Power weapon",
+            "groupId": "group-1-hellions-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hellions-wgo-mfm-1-default-hellglaive",
+              "group-1-hellions-wgo-mfm-1-hellglaive-power-weapon-splinter-pistol",
+              "group-1-hellions-wgo-mfm-1-splinter-pistol-stunclaw",
+              "group-1-hellions-wgo-mfm-1-hellglaive-splinter-pistol-stunclaw"
+            ]
+          },
+          {
+            "id": "group-1-hellions-wgo-mfm-1-hellglaive-splinter-pistol-stunclaw",
+            "name": "Splinter pistol, Hellglaive and Stunclaw",
+            "description": "Replace Hellglaive: Splinter pistol, Hellglaive and Stunclaw",
+            "groupId": "group-1-hellions-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hellions-wgo-mfm-1-default-hellglaive",
+              "group-1-hellions-wgo-mfm-1-hellglaive-power-weapon-splinter-pistol",
+              "group-1-hellions-wgo-mfm-1-splinter-pistol-stunclaw",
+              "group-1-hellions-wgo-mfm-1-power-weapon-splinter-pistol"
+            ]
+          },
+          {
+            "id": "group-2-hellions-wgo-mfm-2-phantasm-grenade-launcher",
+            "name": "phantasm grenade launcher",
+            "description": "phantasm grenade launcher: phantasm grenade launcher",
+            "groupId": "group-2-hellions-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "splinter-pods",
+          "hellglaive"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hellions-wgo-mfm-1",
+            "name": "Replace Hellglaive",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hellions-wgo-mfm-1-default-hellglaive"
+            ],
+            "replaces": [
+              "hellglaive"
+            ]
+          },
+          {
+            "id": "group-2-hellions-wgo-mfm-2",
+            "name": "phantasm grenade launcher",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "splinter-pods": "Splinter pods",
+          "hellglaive": "Hellglaive"
+        }
+      },
+      "hellions": {
+        "id": "hellions",
+        "name": "Hellions",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "splinter-pods",
+          "hellglaive"
+        ],
+        "wargearNames": {
+          "splinter-pods": "Splinter pods",
+          "hellglaive": "Hellglaive"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "helliarch": 1,
+          "hellions": 4
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "helliarch": 1,
+          "hellions": 9
+        },
+        "points": 180
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "helliarch": 1,
+              "hellions": 4
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "helliarch": 1,
+              "hellions": 9
+            },
+            "points": 180
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "helliarch": 1,
+              "hellions": 4
+            },
+            "points": 100
+          },
+          {
+            "composition": {
+              "helliarch": 1,
+              "hellions": 9
+            },
+            "points": 190
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Fly",
+      "Hellions",
+      "Mounted",
+      "Wych Cult"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "incubi",
+    "name": "Incubi",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "demiklaives-dual-blades",
+        "name": "Demiklaives - Dual blades",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Demiklaives",
+        "weaponSkill": 3
+      },
+      {
+        "id": "demiklaives-single-blade",
+        "name": "Demiklaives - Single blade",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Demiklaives",
+        "weaponSkill": 3
+      },
+      {
+        "id": "klaive",
+        "name": "Klaive",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      {
+        "name": "Decapitating Strikes",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Tormentors",
+      "Incubi Shrine Token"
+    ],
+    "modelGroups": {
+      "klaivex": {
+        "id": "klaivex",
+        "name": "Klaivex",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-incubi-wgo-mfm-1-incubi-shrine-token",
+            "name": "Incubi Shrine token",
+            "description": "Wargear Option: Incubi Shrine token",
+            "groupId": "group-1-incubi-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-incubi-wgo-mfm-1-incubi-shrine-token-incubi-shrine-token"
+            ]
+          },
+          {
+            "id": "group-1-incubi-wgo-mfm-1-incubi-shrine-token-incubi-shrine-token",
+            "name": "2x Incubi Shrine token",
+            "description": "Wargear Option: 2x Incubi Shrine token",
+            "groupId": "group-1-incubi-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-incubi-wgo-mfm-1-incubi-shrine-token"
+            ]
+          },
+          {
+            "id": "group-2-incubi-wgo-mfm-2-default-klaive",
+            "name": "Klaive",
+            "description": "Replace Klaive: Klaive",
+            "groupId": "group-2-incubi-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-incubi-wgo-mfm-2-demiklaives"
+            ]
+          },
+          {
+            "id": "group-2-incubi-wgo-mfm-2-demiklaives",
+            "name": "Demiklaives",
+            "description": "Replace Klaive: Demiklaives",
+            "groupId": "group-2-incubi-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-incubi-wgo-mfm-2-default-klaive"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "klaive"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-incubi-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-incubi-wgo-mfm-2",
+            "name": "Replace Klaive",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-incubi-wgo-mfm-2-default-klaive"
+            ],
+            "replaces": [
+              "klaive"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "klaive": "Klaive"
+        }
+      },
+      "incubi": {
+        "id": "incubi",
+        "name": "Incubi",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 3,
+          "wounds": 1,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "klaive"
+        ],
+        "wargearNames": {
+          "klaive": "Klaive"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "klaivex": 1,
+          "incubi": 4
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "klaivex": 1,
+          "incubi": 9
+        },
+        "points": 180
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "klaivex": 1,
+              "incubi": 4
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "klaivex": 1,
+              "incubi": 9
+            },
+            "points": 180
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "klaivex": 1,
+              "incubi": 4
+            },
+            "points": 100
+          },
+          {
+            "composition": {
+              "klaivex": 1,
+              "incubi": 9
+            },
+            "points": 190
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Blades for Hire",
+      "Incubi",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "kabalite-warriors",
+    "name": "Kabalite Warriors",
+    "faction": "Drukhari",
+    "role": "TROOPS",
+    "basePoints": 100,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blast-pistol",
+        "name": "Blast pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3",
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blaster",
+        "name": "Blaster",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "shredder",
+        "name": "Shredder",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "splinter-cannon",
+        "name": "Splinter cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-rifle",
+        "name": "Splinter rifle",
+        "range": 24,
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Sadistic Raiders",
+      "Cruel Enforcers",
+      "Kabalite Icon",
+      "Phantasm Grenade Launcher"
+    ],
+    "modelGroups": {
+      "sybarite": {
+        "id": "sybarite",
+        "name": "Sybarite",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-kabalite-warriors-wgo-mfm-1-default-splinter-rifle",
+            "name": "Splinter rifle",
+            "description": "Replace Splinter rifle: Splinter rifle",
+            "groupId": "group-1-kabalite-warriors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kabalite-warriors-wgo-mfm-1-splinter-pistol",
+              "group-1-kabalite-warriors-wgo-mfm-1-blast-pistol"
+            ]
+          },
+          {
+            "id": "group-1-kabalite-warriors-wgo-mfm-1-splinter-pistol",
+            "name": "Splinter pistol",
+            "description": "Replace Splinter rifle: Splinter pistol",
+            "groupId": "group-1-kabalite-warriors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kabalite-warriors-wgo-mfm-1-default-splinter-rifle",
+              "group-1-kabalite-warriors-wgo-mfm-1-blast-pistol"
+            ]
+          },
+          {
+            "id": "group-1-kabalite-warriors-wgo-mfm-1-blast-pistol",
+            "name": "Blast pistol",
+            "description": "Replace Splinter rifle: Blast pistol",
+            "groupId": "group-1-kabalite-warriors-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kabalite-warriors-wgo-mfm-1-default-splinter-rifle",
+              "group-1-kabalite-warriors-wgo-mfm-1-splinter-pistol"
+            ]
+          },
+          {
+            "id": "group-2-kabalite-warriors-wgo-mfm-2-kabalite-icon",
+            "name": "Kabalite icon",
+            "description": "Wargear Option: Kabalite icon",
+            "groupId": "group-2-kabalite-warriors-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kabalite-warriors-wgo-mfm-2-phantasm-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-2-kabalite-warriors-wgo-mfm-2-phantasm-grenade-launcher",
+            "name": "phantasm grenade launcher",
+            "description": "Wargear Option: phantasm grenade launcher",
+            "groupId": "group-2-kabalite-warriors-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kabalite-warriors-wgo-mfm-2-kabalite-icon"
+            ]
+          },
+          {
+            "id": "group-3-kabalite-warriors-wgo-mfm-3-default-close-combat-weapon",
+            "name": "Close combat weapon",
+            "description": "Replace Close combat weapon: Close combat weapon",
+            "groupId": "group-3-kabalite-warriors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-kabalite-warriors-wgo-mfm-3-power-weapon-kabalite-warriors"
+            ]
+          },
+          {
+            "id": "group-3-kabalite-warriors-wgo-mfm-3-power-weapon-kabalite-warriors",
+            "name": "Power weapon",
+            "description": "Replace Close combat weapon: Power weapon",
+            "groupId": "group-3-kabalite-warriors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-kabalite-warriors-wgo-mfm-3-default-close-combat-weapon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "splinter-rifle"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kabalite-warriors-wgo-mfm-1",
+            "name": "Replace Splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-kabalite-warriors-wgo-mfm-1-default-splinter-rifle"
+            ],
+            "replaces": [
+              "splinter-rifle"
+            ]
+          },
+          {
+            "id": "group-2-kabalite-warriors-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-kabalite-warriors-wgo-mfm-3",
+            "name": "Replace Close combat weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-kabalite-warriors-wgo-mfm-3-default-close-combat-weapon"
+            ],
+            "replaces": [
+              "close-combat-weapon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "splinter-rifle": "Splinter rifle"
+        }
+      },
+      "kabalite-warriors": {
+        "id": "kabalite-warriors",
+        "name": "Kabalite Warriors",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-kabalite-warriors-wgo-mfm-4-default-splinter-rifle",
+            "name": "Splinter rifle",
+            "description": "Replace Splinter rifle: Splinter rifle",
+            "groupId": "group-1-kabalite-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-1-kabalite-warriors-wgo-mfm-4-shredder"
+            ]
+          },
+          {
+            "id": "group-1-kabalite-warriors-wgo-mfm-4-shredder",
+            "name": "Shredder",
+            "description": "Replace Splinter rifle: Shredder",
+            "groupId": "group-1-kabalite-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-1-kabalite-warriors-wgo-mfm-4-default-splinter-rifle"
+            ]
+          },
+          {
+            "id": "group-2-kabalite-warriors-wgo-mfm-5-dark-lance",
+            "name": "Dark lance",
+            "description": "Dark lance: Dark lance",
+            "groupId": "group-2-kabalite-warriors-wgo-mfm-5",
+            "unitMax": 1
+          },
+          {
+            "id": "group-3-kabalite-warriors-wgo-mfm-6-blaster",
+            "name": "Blaster",
+            "description": "Blaster: Blaster",
+            "groupId": "group-3-kabalite-warriors-wgo-mfm-6",
+            "unitMax": 1
+          },
+          {
+            "id": "group-4-kabalite-warriors-wgo-mfm-7-splinter-cannon-kabalite-warriors",
+            "name": "Splinter cannon",
+            "description": "Splinter cannon: Splinter cannon",
+            "groupId": "group-4-kabalite-warriors-wgo-mfm-7",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "splinter-rifle",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kabalite-warriors-wgo-mfm-4",
+            "name": "Replace Splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-kabalite-warriors-wgo-mfm-4-default-splinter-rifle"
+            ],
+            "replaces": [
+              "splinter-rifle"
+            ]
+          },
+          {
+            "id": "group-2-kabalite-warriors-wgo-mfm-5",
+            "name": "Dark lance",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-kabalite-warriors-wgo-mfm-6",
+            "name": "Blaster",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-4-kabalite-warriors-wgo-mfm-7",
+            "name": "Splinter cannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "splinter-rifle": "Splinter rifle",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sybarite": 1,
+          "kabalite-warriors": 9
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Battleline",
+      "Infantry",
+      "Kabal",
+      "Kabalite Warriors"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "lady-malys",
+    "name": "Lady Malys",
+    "faction": "Drukhari",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 7,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ladys-blade",
+        "name": "Lady’s Blade",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds",
+          "Hazardous"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "razor-fan",
+        "name": "Razor fan",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Strategic Commander",
+      "Feel No Pain",
+      "Leader",
+      {
+        "name": "Archon of the Poisoned Tongue",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      },
+      "Precognisant",
+      "Mind like a Steel Trap"
+    ],
+    "modelGroups": {
+      "lady-malys": {
+        "id": "lady-malys",
+        "name": "Lady Malys",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "ladys-blade",
+          "razor-fan"
+        ],
+        "wargearNames": {
+          "ladys-blade": "Lady’s Blade",
+          "razor-fan": "Razor fan"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lady-malys": 1
+        },
+        "points": 100
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "HAND OF THE ARCHON",
+        "targetId": "hand-of-the-archon",
+        "targetFaction": "drukhari"
+      },
+      {
+        "name": "INCUBI",
+        "targetId": "incubi",
+        "targetFaction": "drukhari"
+      },
+      {
+        "name": "KABALITE WARRIORS",
+        "targetId": "kabalite-warriors",
+        "targetFaction": "drukhari"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Aeldari",
+      "Archon",
+      "Character",
+      "Epic Hero",
+      "Infantry",
+      "Kabal",
+      "Lady Malys"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "lelith-hesperax",
+    "name": "Lelith Hesperax",
+    "faction": "Drukhari",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 8,
+      "toughness": 3,
+      "save": 6,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "leliths-blades",
+        "name": "Lelith’s blades",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Precision",
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Fights First",
+      "Leader",
+      {
+        "name": "Brides of Death",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Blur of Blades",
+      {
+        "name": "Thrilling Spectacle",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "lelith-hesperax": {
+        "id": "lelith-hesperax",
+        "name": "Lelith Hesperax",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 3,
+          "save": 6,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "leliths-blades"
+        ],
+        "wargearNames": {
+          "leliths-blades": "Lelith’s blades"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lelith-hesperax": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "WYCHES",
+        "targetId": "wyches",
+        "targetFaction": "drukhari"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Aeldari",
+      "Character",
+      "Epic Hero",
+      "Infantry",
+      "Lelith Hesperax",
+      "Succubus",
+      "Wych Cult"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "mandrakes",
+    "name": "Mandrakes",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 8,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "glimmersteel-blade",
+        "name": "Glimmersteel blade",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "baleblast",
+        "name": "Baleblast",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Devastating Wounds",
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deep Strike",
+      "Infiltrators",
+      "Stealth",
+      "Fade Away",
+      "Shade Weavers"
+    ],
+    "modelGroups": {
+      "nightfiend": {
+        "id": "nightfiend",
+        "name": "Nightfiend",
+        "category": "leader",
+        "stats": {
+          "movement": 8,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "baleblast",
+          "glimmersteel-blade"
+        ],
+        "wargearNames": {
+          "baleblast": "Baleblast",
+          "glimmersteel-blade": "Glimmersteel blade"
+        }
+      },
+      "mandrakes": {
+        "id": "mandrakes",
+        "name": "Mandrakes",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "baleblast",
+          "glimmersteel-blade"
+        ],
+        "wargearNames": {
+          "baleblast": "Baleblast",
+          "glimmersteel-blade": "Glimmersteel blade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "nightfiend": 1,
+          "mandrakes": 4
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "nightfiend": 1,
+          "mandrakes": 9
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "nightfiend": 1,
+              "mandrakes": 4
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "nightfiend": 1,
+              "mandrakes": 9
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "nightfiend": 1,
+              "mandrakes": 4
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "nightfiend": 1,
+              "mandrakes": 9
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Blades for Hire",
+      "Infantry",
+      "Mandrakes"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "raider",
+    "name": "Raider",
+    "faction": "Drukhari",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 75,
+    "stats": {
+      "movement": 14,
+      "toughness": 8,
+      "save": 4,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladevanes-and-chainsnares",
+        "name": "Bladevanes and chainsnares",
+        "range": "Melee",
+        "attacks": "D3+3",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "disintegrator-cannon",
+        "name": "Disintegrator cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deadly Demise",
+      "Deep Strike",
+      "Firing Deck",
+      {
+        "name": "Splinter Racks",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Vanguard of the Dark City",
+      "Masters of the Shadowed Sky",
+      "Speed of the Kill",
+      "Visions of Butchery",
+      "Aethersails",
+      "Transport"
+    ],
+    "modelGroups": {
+      "raider": {
+        "id": "raider",
+        "name": "Raider",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 8,
+          "save": 4,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-raider-wgo-mfm-1-default-dark-lance-raider",
+            "name": "Dark lance",
+            "description": "Replace Dark lance: Dark lance",
+            "groupId": "group-1-raider-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-raider-wgo-mfm-1-disintegrator-cannon"
+            ]
+          },
+          {
+            "id": "group-1-raider-wgo-mfm-1-disintegrator-cannon",
+            "name": "Disintegrator cannon",
+            "description": "Replace Dark lance: Disintegrator cannon",
+            "groupId": "group-1-raider-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-raider-wgo-mfm-1-default-dark-lance-raider"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "dark-lance-raider",
+          "bladevanes-and-chainsnares"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-raider-wgo-mfm-1",
+            "name": "Replace Dark lance",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-raider-wgo-mfm-1-default-dark-lance-raider"
+            ],
+            "replaces": [
+              "dark-lance-raider"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "dark-lance-raider": "Dark lance",
+          "bladevanes-and-chainsnares": "Bladevanes and chainsnares"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "raider": 1
+        },
+        "points": 75
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "raider": 1
+            },
+            "points": 75
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "raider": 1
+            },
+            "points": 85
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Dedicated Transport",
+      "Fly",
+      "Frame",
+      "Raider",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "ravager",
+    "name": "Ravager",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 110,
+    "stats": {
+      "movement": 14,
+      "toughness": 9,
+      "save": 4,
+      "wounds": 11,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladevanes",
+        "name": "Bladevanes",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "disintegrator-cannon",
+        "name": "Disintegrator cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deadly Demise",
+      "Deep Strike",
+      "Agonising Suppression",
+      "Eradicate the Foe",
+      "Damaged: 1-4 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "ravager": {
+        "id": "ravager",
+        "name": "Ravager",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 9,
+          "save": 4,
+          "wounds": 11,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ravager-wgo-mfm-1-disintegrator-cannon",
+            "name": "Disintegrator cannon",
+            "description": "Disintegrator cannon: Disintegrator cannon",
+            "groupId": "group-1-ravager-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "bladevanes-ravager",
+          "dark-lance-ravager"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ravager-wgo-mfm-1",
+            "name": "Disintegrator cannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "bladevanes-ravager": "Bladevanes",
+          "dark-lance-ravager": "Dark lance"
+        },
+        "equippedCounts": {
+          "dark-lance-ravager": 3
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ravager": 1
+        },
+        "points": 110
+      }
+    ],
+    "wargearPoints": {
+      "dark lance": 5
+    },
+    "keywords": [
+      "Aeldari",
+      "Fly",
+      "Frame",
+      "Kabal",
+      "Ravager",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "raven-strike-fighter",
+    "name": "Raven Strike Fighter",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 170,
+    "stats": {
+      "movement": "20+",
+      "toughness": 8,
+      "save": 4,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 0,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladed-wings",
+        "name": "Bladed wings",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinterstorm-cannon",
+        "name": "Splinterstorm cannon",
+        "range": 36,
+        "attacks": 8,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Stealth",
+      "Power From Pain",
+      {
+        "name": "Shredding Fire (Pain)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Ground-attack Craft"
+    ],
+    "modelGroups": {
+      "raven-strike-fighter": {
+        "id": "raven-strike-fighter",
+        "name": "Raven Strike Fighter",
+        "category": "follower",
+        "stats": {
+          "movement": "20+",
+          "toughness": 8,
+          "save": 4,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 0,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "raven-strike-fighter": 1
+        },
+        "points": 170
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aeldari",
+      "Aircraft",
+      "Fly",
+      "Raven Strike Fighter",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "razorwing-jetfighter",
+    "name": "Razorwing Jetfighter",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 155,
+    "stats": {
+      "movement": "-",
+      "toughness": 8,
+      "save": 4,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": "-",
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladed-wings",
+        "name": "Bladed wings",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "disintegrator-cannon",
+        "name": "Disintegrator cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "razorwing-missiles-monoscythe-missiles",
+        "name": "Razorwing missiles - Monoscythe missiles",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Razorwing missiles",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "razorwing-missiles-necrotoxin-missiles",
+        "name": "Razorwing missiles - Necrotoxin missiles",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Blast"
+        ],
+        "profileGroup": "Razorwing missiles",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "razorwing-missiles-shatterfield-missiles",
+        "name": "Razorwing missiles - Shatterfield missiles",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Razorwing missiles",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-cannon",
+        "name": "Splinter cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-splinter-rifle",
+        "name": "Twin splinter rifle",
+        "range": 24,
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Rapid Fire 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deadly Demise",
+      "Stealth",
+      "Nowhere to Run",
+      "Ground-attack Craft"
+    ],
+    "modelGroups": {
+      "razorwing-jetfighter": {
+        "id": "razorwing-jetfighter",
+        "name": "Razorwing Jetfighter",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 8,
+          "save": 4,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": "-",
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-razorwing-jetfighter-wgo-mfm-1-default-twin-splinter-rifle",
+            "name": "Twin splinter rifle",
+            "description": "Replace Twin splinter rifle: Twin splinter rifle",
+            "groupId": "group-1-razorwing-jetfighter-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-razorwing-jetfighter-wgo-mfm-1-splinter-cannon"
+            ]
+          },
+          {
+            "id": "group-1-razorwing-jetfighter-wgo-mfm-1-splinter-cannon",
+            "name": "Splinter cannon",
+            "description": "Replace Twin splinter rifle: Splinter cannon",
+            "groupId": "group-1-razorwing-jetfighter-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-razorwing-jetfighter-wgo-mfm-1-default-twin-splinter-rifle"
+            ]
+          },
+          {
+            "id": "group-2-razorwing-jetfighter-wgo-mfm-2-default-dark-lance-razorwing-jetfighter-dark-lance-razorwing-jetfighter",
+            "name": "2x Dark lance",
+            "description": "Replace 2x Dark lance: 2x Dark lance",
+            "groupId": "group-2-razorwing-jetfighter-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-razorwing-jetfighter-wgo-mfm-2-disintegrator-cannon-disintegrator-cannon"
+            ]
+          },
+          {
+            "id": "group-2-razorwing-jetfighter-wgo-mfm-2-disintegrator-cannon-disintegrator-cannon",
+            "name": "2x Disintegrator cannon",
+            "description": "Replace 2x Dark lance: 2x Disintegrator cannon",
+            "groupId": "group-2-razorwing-jetfighter-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-razorwing-jetfighter-wgo-mfm-2-default-dark-lance-razorwing-jetfighter-dark-lance-razorwing-jetfighter"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bladed-wings",
+          "twin-splinter-rifle",
+          "dark-lance-razorwing-jetfighter",
+          "razorwing-missiles"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-razorwing-jetfighter-wgo-mfm-1",
+            "name": "Replace Twin splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-razorwing-jetfighter-wgo-mfm-1-default-twin-splinter-rifle"
+            ],
+            "replaces": [
+              "twin-splinter-rifle"
+            ]
+          },
+          {
+            "id": "group-2-razorwing-jetfighter-wgo-mfm-2",
+            "name": "Replace 2x Dark lance",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-razorwing-jetfighter-wgo-mfm-2-default-dark-lance-razorwing-jetfighter-dark-lance-razorwing-jetfighter"
+            ],
+            "replaces": [
+              "dark-lance-razorwing-jetfighter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bladed-wings": "Bladed wings",
+          "twin-splinter-rifle": "Twin splinter rifle",
+          "dark-lance-razorwing-jetfighter": "Dark lance",
+          "razorwing-missiles": "Razorwing missiles"
+        },
+        "equippedCounts": {
+          "dark-lance-razorwing-jetfighter": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "razorwing-jetfighter": 1
+        },
+        "points": 155
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Aircraft",
+      "Fly",
+      "Razorwing Jetfighter",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "reaper",
+    "name": "Reaper",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 115,
+    "stats": {
+      "movement": 14,
+      "toughness": 9,
+      "save": 4,
+      "wounds": 11,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladevanes",
+        "name": "Bladevanes",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "prow-blade",
+        "name": "Prow blade",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks",
+          "Lance",
+          "Sustained Hits 3"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "storm-vortex-projector-beam",
+        "name": "Storm vortex projector - beam",
+        "range": 36,
+        "attacks": 3,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6",
+        "abilities": [],
+        "profileGroup": "Storm vortex projector",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-vortex-projector-blast",
+        "name": "Storm vortex projector - blast",
+        "range": 24,
+        "attacks": "D6+3",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Storm vortex projector",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Power From Pain",
+      {
+        "name": "Electromagentic Cascade (Pain)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Eradicate the Foe",
+      "Damaged: 1-4 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "reaper": {
+        "id": "reaper",
+        "name": "Reaper",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 9,
+          "save": 4,
+          "wounds": 11,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "reaper": 1
+        },
+        "points": 115
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aeldari",
+      "Fly",
+      "Kabal",
+      "Reaper",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "reavers",
+    "name": "Reavers",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 16,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladevanes",
+        "name": "Bladevanes",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blaster",
+        "name": "Blaster",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heat-lance",
+        "name": "Heat lance",
+        "range": 18,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Assault",
+          "Melta 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-rifle",
+        "name": "Splinter rifle",
+        "range": 24,
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Matchless Swiftness",
+      "Eviscerating Fly-by",
+      "Cluster caltrops",
+      "Grav-talon"
+    ],
+    "modelGroups": {
+      "arena-champion": {
+        "id": "arena-champion",
+        "name": "Arena Champion",
+        "category": "leader",
+        "stats": {
+          "movement": 16,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-reavers-wgo-mfm-2-default-splinter-rifle",
+            "name": "Splinter rifle",
+            "description": "Replace Splinter rifle: Splinter rifle",
+            "groupId": "group-1-reavers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-reavers-wgo-mfm-2-heat-lance",
+              "group-1-reavers-wgo-mfm-2-blaster"
+            ]
+          },
+          {
+            "id": "group-1-reavers-wgo-mfm-2-heat-lance",
+            "name": "Heat lance",
+            "description": "Replace Splinter rifle: Heat lance",
+            "groupId": "group-1-reavers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-reavers-wgo-mfm-2-default-splinter-rifle",
+              "group-1-reavers-wgo-mfm-2-blaster"
+            ]
+          },
+          {
+            "id": "group-1-reavers-wgo-mfm-2-blaster",
+            "name": "Blaster",
+            "description": "Replace Splinter rifle: Blaster",
+            "groupId": "group-1-reavers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-reavers-wgo-mfm-2-default-splinter-rifle",
+              "group-1-reavers-wgo-mfm-2-heat-lance"
+            ]
+          },
+          {
+            "id": "group-2-reavers-wgo-mfm-3-grav-talon",
+            "name": "grav-talon",
+            "description": "Wargear Option: grav-talon",
+            "groupId": "group-2-reavers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-reavers-wgo-mfm-3-cluster-caltrops"
+            ]
+          },
+          {
+            "id": "group-2-reavers-wgo-mfm-3-cluster-caltrops",
+            "name": "cluster caltrops",
+            "description": "Wargear Option: cluster caltrops",
+            "groupId": "group-2-reavers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-reavers-wgo-mfm-3-grav-talon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "splinter-pistol",
+          "bladevanes",
+          "splinter-rifle"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-reavers-wgo-mfm-2",
+            "name": "Replace Splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-reavers-wgo-mfm-2-default-splinter-rifle"
+            ],
+            "replaces": [
+              "splinter-rifle"
+            ]
+          },
+          {
+            "id": "group-2-reavers-wgo-mfm-3",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "splinter-pistol": "Splinter pistol",
+          "bladevanes": "Bladevanes",
+          "splinter-rifle": "Splinter rifle"
+        }
+      },
+      "reavers": {
+        "id": "reavers",
+        "name": "Reavers",
+        "category": "follower",
+        "stats": {
+          "movement": 16,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-reavers-wgo-mfm-1-cluster-caltrops",
+            "name": "cluster caltrops",
+            "description": "Wargear Option: cluster caltrops",
+            "groupId": "group-1-reavers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-reavers-wgo-mfm-1-grav-talon"
+            ]
+          },
+          {
+            "id": "group-1-reavers-wgo-mfm-1-grav-talon",
+            "name": "grav-talon",
+            "description": "Wargear Option: grav-talon",
+            "groupId": "group-1-reavers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-reavers-wgo-mfm-1-cluster-caltrops"
+            ]
+          },
+          {
+            "id": "group-2-reavers-wgo-mfm-4-default-splinter-rifle",
+            "name": "Splinter rifle",
+            "description": "Replace Splinter rifle: Splinter rifle",
+            "groupId": "group-2-reavers-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-reavers-wgo-mfm-4-heat-lance",
+              "group-2-reavers-wgo-mfm-4-blaster"
+            ]
+          },
+          {
+            "id": "group-2-reavers-wgo-mfm-4-heat-lance",
+            "name": "Heat lance",
+            "description": "Replace Splinter rifle: Heat lance",
+            "groupId": "group-2-reavers-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-reavers-wgo-mfm-4-default-splinter-rifle",
+              "group-2-reavers-wgo-mfm-4-blaster"
+            ]
+          },
+          {
+            "id": "group-2-reavers-wgo-mfm-4-blaster",
+            "name": "Blaster",
+            "description": "Replace Splinter rifle: Blaster",
+            "groupId": "group-2-reavers-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-reavers-wgo-mfm-4-default-splinter-rifle",
+              "group-2-reavers-wgo-mfm-4-heat-lance"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "splinter-rifle",
+          "splinter-pistol",
+          "bladevanes"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-reavers-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-reavers-wgo-mfm-4",
+            "name": "Replace Splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-reavers-wgo-mfm-4-default-splinter-rifle"
+            ],
+            "replaces": [
+              "splinter-rifle"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "splinter-rifle": "Splinter rifle",
+          "splinter-pistol": "Splinter pistol",
+          "bladevanes": "Bladevanes"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "arena-champion": 1,
+          "reavers": 2
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "arena-champion": 1,
+          "reavers": 5
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "arena-champion": 1,
+              "reavers": 2
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "arena-champion": 1,
+              "reavers": 5
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "arena-champion": 1,
+              "reavers": 2
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "arena-champion": 1,
+              "reavers": 5
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Fly",
+      "Mounted",
+      "Reavers",
+      "Wych Cult"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "scourges-with-heavy-weapons",
+    "name": "Scourges with Heavy Weapons",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 110,
+    "stats": {
+      "movement": 14,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blast-pistol",
+        "name": "Blast pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3",
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blaster",
+        "name": "Blaster",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "dark-lance",
+        "name": "Dark lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "haywire-blaster",
+        "name": "Haywire blaster",
+        "range": 24,
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds",
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heat-lance",
+        "name": "Heat lance",
+        "range": 18,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Assault",
+          "Heavy",
+          "Melta 3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "shardcarbine",
+        "name": "Shardcarbine",
+        "range": 18,
+        "attacks": 3,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "shredder",
+        "name": "Shredder",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "splinter-cannon",
+        "name": "Splinter cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deep Strike",
+      {
+        "name": "Winged Strike",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Airborne Evasion"
+    ],
+    "modelGroups": {
+      "solarite": {
+        "id": "solarite",
+        "name": "Solarite",
+        "category": "leader",
+        "stats": {
+          "movement": 14,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-1-default-shardcarbine",
+            "name": "Shardcarbine",
+            "description": "Replace Shardcarbine: Shardcarbine",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-1-power-weapon-scourges-with-heavy-weapons-splinter-pistol",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-1-blast-pistol-power-weapon-scourges-with-heavy-weapons"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-1-power-weapon-scourges-with-heavy-weapons-splinter-pistol",
+            "name": "Splinter pistol and Power weapon",
+            "description": "Replace Shardcarbine: Splinter pistol and Power weapon",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-1-default-shardcarbine",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-1-blast-pistol-power-weapon-scourges-with-heavy-weapons"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-1-blast-pistol-power-weapon-scourges-with-heavy-weapons",
+            "name": "Blast pistol and Power weapon",
+            "description": "Replace Shardcarbine: Blast pistol and Power weapon",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-1-default-shardcarbine",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-1-power-weapon-scourges-with-heavy-weapons-splinter-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "shardcarbine"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-1",
+            "name": "Replace Shardcarbine",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-1-default-shardcarbine"
+            ],
+            "replaces": [
+              "shardcarbine"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "shardcarbine": "Shardcarbine"
+        }
+      },
+      "scourges": {
+        "id": "scourges",
+        "name": "Scourges",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 4,
+        "availableOptions": [
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-2-default-splinter-cannon-scourges-with-heavy-weapons",
+            "name": "Splinter cannon",
+            "description": "Replace Splinter cannon: Splinter cannon",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-shredder",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-heat-lance-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-dark-lance",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-blaster",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-haywire-blaster"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-2-shredder",
+            "name": "Shredder",
+            "description": "Replace Splinter cannon: Shredder",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-default-splinter-cannon-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-heat-lance-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-dark-lance",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-blaster",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-haywire-blaster"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-2-heat-lance-scourges-with-heavy-weapons",
+            "name": "Heat lance",
+            "description": "Replace Splinter cannon: Heat lance",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-default-splinter-cannon-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-shredder",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-dark-lance",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-blaster",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-haywire-blaster"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-2-dark-lance",
+            "name": "Dark lance",
+            "description": "Replace Splinter cannon: Dark lance",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-default-splinter-cannon-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-shredder",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-heat-lance-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-blaster",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-haywire-blaster"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-2-blaster",
+            "name": "Blaster",
+            "description": "Replace Splinter cannon: Blaster",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-default-splinter-cannon-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-shredder",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-heat-lance-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-dark-lance",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-haywire-blaster"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-2-haywire-blaster",
+            "name": "Haywire blaster",
+            "description": "Replace Splinter cannon: Haywire blaster",
+            "groupId": "group-1-scourges-with-heavy-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-default-splinter-cannon-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-shredder",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-heat-lance-scourges-with-heavy-weapons",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-dark-lance",
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-blaster"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "splinter-cannon-scourges-with-heavy-weapons",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-scourges-with-heavy-weapons-wgo-mfm-2",
+            "name": "Replace Splinter cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-scourges-with-heavy-weapons-wgo-mfm-2-default-splinter-cannon-scourges-with-heavy-weapons"
+            ],
+            "replaces": [
+              "splinter-cannon-scourges-with-heavy-weapons"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "splinter-cannon-scourges-with-heavy-weapons": "Splinter cannon",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "solarite": 1,
+          "scourges": 4
+        },
+        "points": 110
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "solarite": 1,
+              "scourges": 4
+            },
+            "points": 110
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "solarite": 1,
+              "scourges": 4
+            },
+            "points": 120
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "haywire blaster": 5,
+      "dark lance": 5
+    },
+    "keywords": [
+      "Aeldari",
+      "Blades for Hire",
+      "Fly",
+      "Grenades",
+      "Infantry",
+      "Jump Pack",
+      "Scourges",
+      "Scourges with Heavy Weapons"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "scourges-with-shardcarbines",
+    "name": "Scourges with Shardcarbines",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 70,
+    "stats": {
+      "movement": 14,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blast-pistol",
+        "name": "Blast pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3",
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blaster",
+        "name": "Blaster",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "shardcarbine",
+        "name": "Shardcarbine",
+        "range": 18,
+        "attacks": 3,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "shredder",
+        "name": "Shredder",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deep Strike",
+      "Swooping Descent",
+      "Murderous Crossfire"
+    ],
+    "modelGroups": {
+      "solarite": {
+        "id": "solarite",
+        "name": "Solarite",
+        "category": "leader",
+        "stats": {
+          "movement": 14,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-1-default-shardcarbine",
+            "name": "Shardcarbine",
+            "description": "Replace Shardcarbine: Shardcarbine",
+            "groupId": "group-1-scourges-with-shardcarbines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-1-power-weapon-scourges-with-shardcarbines-splinter-pistol",
+              "group-1-scourges-with-shardcarbines-wgo-mfm-1-blast-pistol-power-weapon-scourges-with-shardcarbines"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-1-power-weapon-scourges-with-shardcarbines-splinter-pistol",
+            "name": "Power weapon and Splinter pistol",
+            "description": "Replace Shardcarbine: Power weapon and Splinter pistol",
+            "groupId": "group-1-scourges-with-shardcarbines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-1-default-shardcarbine",
+              "group-1-scourges-with-shardcarbines-wgo-mfm-1-blast-pistol-power-weapon-scourges-with-shardcarbines"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-1-blast-pistol-power-weapon-scourges-with-shardcarbines",
+            "name": "Power weapon and Blast pistol",
+            "description": "Replace Shardcarbine: Power weapon and Blast pistol",
+            "groupId": "group-1-scourges-with-shardcarbines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-1-default-shardcarbine",
+              "group-1-scourges-with-shardcarbines-wgo-mfm-1-power-weapon-scourges-with-shardcarbines-splinter-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "shardcarbine"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-1",
+            "name": "Replace Shardcarbine",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-1-default-shardcarbine"
+            ],
+            "replaces": [
+              "shardcarbine"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "shardcarbine": "Shardcarbine"
+        }
+      },
+      "scourges": {
+        "id": "scourges",
+        "name": "Scourges",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 4,
+        "availableOptions": [
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-2-default-shardcarbine",
+            "name": "Shardcarbine",
+            "description": "Replace Shardcarbine: Shardcarbine",
+            "groupId": "group-1-scourges-with-shardcarbines-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-2-blaster",
+              "group-1-scourges-with-shardcarbines-wgo-mfm-2-shredder"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-2-blaster",
+            "name": "Blaster",
+            "description": "Replace Shardcarbine: Blaster",
+            "groupId": "group-1-scourges-with-shardcarbines-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-2-default-shardcarbine",
+              "group-1-scourges-with-shardcarbines-wgo-mfm-2-shredder"
+            ]
+          },
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-2-shredder",
+            "name": "Shredder",
+            "description": "Replace Shardcarbine: Shredder",
+            "groupId": "group-1-scourges-with-shardcarbines-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-2-default-shardcarbine",
+              "group-1-scourges-with-shardcarbines-wgo-mfm-2-blaster"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "shardcarbine",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-scourges-with-shardcarbines-wgo-mfm-2",
+            "name": "Replace Shardcarbine",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-scourges-with-shardcarbines-wgo-mfm-2-default-shardcarbine"
+            ],
+            "replaces": [
+              "shardcarbine"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "shardcarbine": "Shardcarbine",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "solarite": 1,
+          "scourges": 4
+        },
+        "points": 70
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "solarite": 1,
+              "scourges": 4
+            },
+            "points": 70
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "solarite": 1,
+              "scourges": 4
+            },
+            "points": 80
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Blades for Hire",
+      "Fly",
+      "Grenades",
+      "Infantry",
+      "Jump Pack",
+      "Scourges",
+      "Scourges with Shardcarbines"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "succubus",
+    "name": "Succubus",
+    "faction": "Drukhari",
+    "role": "HQ",
+    "basePoints": 50,
+    "stats": {
+      "movement": 8,
+      "toughness": 3,
+      "save": 6,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "archite-glaive-and-agoniser",
+        "name": "Archite glaive and agoniser",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Leader",
+      "Lithe Agility",
+      "Storm of Blades",
+      "Bloody Spectacle"
+    ],
+    "modelGroups": {
+      "succubus": {
+        "id": "succubus",
+        "name": "Succubus",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 3,
+          "save": 6,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "archite-glaive-and-agoniser"
+        ],
+        "wargearNames": {
+          "archite-glaive-and-agoniser": "Archite glaive and agoniser"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "succubus": 1
+        },
+        "points": 50
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "WYCHES",
+        "targetId": "wyches",
+        "targetFaction": "drukhari"
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Character",
+      "Infantry",
+      "Succubus",
+      "Wych Cult"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "talos",
+    "name": "Talos",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 70,
+    "stats": {
+      "movement": 7,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chain-flails",
+        "name": "Chain flails",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "macro-scalpel",
+        "name": "Macro-scalpel",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "talos-gauntlet",
+        "name": "Talos gauntlet",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "talos-ichor-injector",
+        "name": "Talos ichor injector",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "stinger-pod",
+        "name": "Stinger pod",
+        "range": 24,
+        "attacks": "2D6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-haywire-blaster",
+        "name": "Twin haywire blaster",
+        "range": 24,
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heat-lance",
+        "name": "Twin heat lance",
+        "range": 18,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Assault",
+          "Melta 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-liquifier-gun",
+        "name": "Twin liquifier gun",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Torrent",
+          "Twin-linked"
+        ]
+      },
+      {
+        "id": "twin-splinter-cannon",
+        "name": "Twin splinter cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deadly Demise",
+      "Feel No Pain",
+      {
+        "name": "Mindless Killing Machines",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Devoted to Pain",
+      "Torture Device"
+    ],
+    "modelGroups": {
+      "talos": {
+        "id": "talos",
+        "name": "Talos",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "group-1-talos-wgo-mfm-1-default-maco-scalpel-maco-scalpel",
+            "name": "2x Macro-scalpel",
+            "description": "Replace 2x Macro-scalpel: 2x Macro-scalpel",
+            "groupId": "group-1-talos-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-talos-wgo-mfm-1-chain-flails-twin-liquifier-gun",
+              "group-1-talos-wgo-mfm-1-chain-flails-talos-ichor-injector",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-twin-liquifier-gun",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-talos-ichor-injector"
+            ]
+          },
+          {
+            "id": "group-1-talos-wgo-mfm-1-chain-flails-twin-liquifier-gun",
+            "name": "Chain flails and Twin liquifier gun",
+            "description": "Replace 2x Macro-scalpel: Chain flails and Twin liquifier gun",
+            "groupId": "group-1-talos-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-talos-wgo-mfm-1-default-maco-scalpel-maco-scalpel",
+              "group-1-talos-wgo-mfm-1-chain-flails-talos-ichor-injector",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-twin-liquifier-gun",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-talos-ichor-injector"
+            ]
+          },
+          {
+            "id": "group-1-talos-wgo-mfm-1-chain-flails-talos-ichor-injector",
+            "name": "Talos ichor injector and Chain flails",
+            "description": "Replace 2x Macro-scalpel: Talos ichor injector and Chain flails",
+            "groupId": "group-1-talos-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-talos-wgo-mfm-1-default-maco-scalpel-maco-scalpel",
+              "group-1-talos-wgo-mfm-1-chain-flails-twin-liquifier-gun",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-twin-liquifier-gun",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-talos-ichor-injector"
+            ]
+          },
+          {
+            "id": "group-1-talos-wgo-mfm-1-talos-gauntlet-twin-liquifier-gun",
+            "name": "Twin liquifier gun and Talos gauntlet",
+            "description": "Replace 2x Macro-scalpel: Twin liquifier gun and Talos gauntlet",
+            "groupId": "group-1-talos-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-talos-wgo-mfm-1-default-maco-scalpel-maco-scalpel",
+              "group-1-talos-wgo-mfm-1-chain-flails-twin-liquifier-gun",
+              "group-1-talos-wgo-mfm-1-chain-flails-talos-ichor-injector",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-talos-ichor-injector"
+            ]
+          },
+          {
+            "id": "group-1-talos-wgo-mfm-1-talos-gauntlet-talos-ichor-injector",
+            "name": "Talos gauntlet and Talos ichor injector",
+            "description": "Replace 2x Macro-scalpel: Talos gauntlet and Talos ichor injector",
+            "groupId": "group-1-talos-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-talos-wgo-mfm-1-default-maco-scalpel-maco-scalpel",
+              "group-1-talos-wgo-mfm-1-chain-flails-twin-liquifier-gun",
+              "group-1-talos-wgo-mfm-1-chain-flails-talos-ichor-injector",
+              "group-1-talos-wgo-mfm-1-talos-gauntlet-twin-liquifier-gun"
+            ]
+          },
+          {
+            "id": "group-2-talos-wgo-mfm-2-talos-ichor-injector",
+            "name": "Talos ichor injector",
+            "description": "Wargear Option: Talos ichor injector",
+            "groupId": "group-2-talos-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-talos-wgo-mfm-2-twin-liquifier-gun",
+              "group-2-talos-wgo-mfm-2-chain-flails",
+              "group-2-talos-wgo-mfm-2-talos-gauntlet"
+            ]
+          },
+          {
+            "id": "group-2-talos-wgo-mfm-2-twin-liquifier-gun",
+            "name": "Twin liquifier gun",
+            "description": "Wargear Option: Twin liquifier gun",
+            "groupId": "group-2-talos-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-talos-wgo-mfm-2-talos-ichor-injector",
+              "group-2-talos-wgo-mfm-2-chain-flails",
+              "group-2-talos-wgo-mfm-2-talos-gauntlet"
+            ]
+          },
+          {
+            "id": "group-2-talos-wgo-mfm-2-chain-flails",
+            "name": "Chain flails",
+            "description": "Wargear Option: Chain flails",
+            "groupId": "group-2-talos-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-talos-wgo-mfm-2-talos-ichor-injector",
+              "group-2-talos-wgo-mfm-2-twin-liquifier-gun",
+              "group-2-talos-wgo-mfm-2-talos-gauntlet"
+            ]
+          },
+          {
+            "id": "group-2-talos-wgo-mfm-2-talos-gauntlet",
+            "name": "Talos gauntlet",
+            "description": "Wargear Option: Talos gauntlet",
+            "groupId": "group-2-talos-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-talos-wgo-mfm-2-talos-ichor-injector",
+              "group-2-talos-wgo-mfm-2-twin-liquifier-gun",
+              "group-2-talos-wgo-mfm-2-chain-flails"
+            ]
+          },
+          {
+            "id": "group-3-talos-wgo-mfm-3-default-twin-splinter-cannon",
+            "name": "Twin splinter cannon",
+            "description": "Replace Twin splinter cannon: Twin splinter cannon",
+            "groupId": "group-3-talos-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-talos-wgo-mfm-3-twin-haywire-blaster",
+              "group-3-talos-wgo-mfm-3-stinger-pod",
+              "group-3-talos-wgo-mfm-3-twin-heat-lance"
+            ]
+          },
+          {
+            "id": "group-3-talos-wgo-mfm-3-twin-haywire-blaster",
+            "name": "Twin haywire blaster",
+            "description": "Replace Twin splinter cannon: Twin haywire blaster",
+            "groupId": "group-3-talos-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-talos-wgo-mfm-3-default-twin-splinter-cannon",
+              "group-3-talos-wgo-mfm-3-stinger-pod",
+              "group-3-talos-wgo-mfm-3-twin-heat-lance"
+            ]
+          },
+          {
+            "id": "group-3-talos-wgo-mfm-3-stinger-pod",
+            "name": "Stinger pod",
+            "description": "Replace Twin splinter cannon: Stinger pod",
+            "groupId": "group-3-talos-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-talos-wgo-mfm-3-default-twin-splinter-cannon",
+              "group-3-talos-wgo-mfm-3-twin-haywire-blaster",
+              "group-3-talos-wgo-mfm-3-twin-heat-lance"
+            ]
+          },
+          {
+            "id": "group-3-talos-wgo-mfm-3-twin-heat-lance",
+            "name": "Twin heat lance",
+            "description": "Replace Twin splinter cannon: Twin heat lance",
+            "groupId": "group-3-talos-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-talos-wgo-mfm-3-default-twin-splinter-cannon",
+              "group-3-talos-wgo-mfm-3-twin-haywire-blaster",
+              "group-3-talos-wgo-mfm-3-stinger-pod"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "maco-scalpel",
+          "twin-splinter-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-talos-wgo-mfm-1",
+            "name": "Replace 2x Macro-scalpel",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-talos-wgo-mfm-1-default-maco-scalpel-maco-scalpel"
+            ],
+            "replaces": [
+              "maco-scalpel"
+            ]
+          },
+          {
+            "id": "group-2-talos-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-talos-wgo-mfm-3",
+            "name": "Replace Twin splinter cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-talos-wgo-mfm-3-default-twin-splinter-cannon"
+            ],
+            "replaces": [
+              "twin-splinter-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "maco-scalpel": "Macro-scalpel",
+          "twin-splinter-cannon": "Twin splinter cannon"
+        },
+        "equippedCounts": {
+          "maco-scalpel": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "talos": 1
+        },
+        "points": 70
+      },
+      {
+        "composition": {
+          "talos": 2
+        },
+        "points": 140
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "talos": 1
+            },
+            "points": 70
+          },
+          {
+            "composition": {
+              "talos": 2
+            },
+            "points": 140
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "talos": 1
+            },
+            "points": 80
+          },
+          {
+            "composition": {
+              "talos": 2
+            },
+            "points": 150
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "twin haywire blaster": 5
+    },
+    "keywords": [
+      "Aeldari",
+      "Fly",
+      "Haemonculus Covens",
+      "Monster",
+      "Talos"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "tantalus",
+    "name": "Tantalus",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 230,
+    "stats": {
+      "movement": 16,
+      "toughness": 10,
+      "save": 4,
+      "wounds": 18,
+      "leadership": 7,
+      "objectiveControl": 5,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dire-scythe-blades",
+        "name": "Dire scythe blades",
+        "range": "Melee",
+        "attacks": 9,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "pulse-disintegrators",
+        "name": "Pulse disintegrators",
+        "range": 36,
+        "attacks": 12,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Firing Deck",
+      "Power from Pain",
+      {
+        "name": "Engine of Destruction (Pain)",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Scything Charge",
+      "Damaged: 1-6 WOUNDS REMAINING",
+      "Transport"
+    ],
+    "modelGroups": {
+      "tantalus": {
+        "id": "tantalus",
+        "name": "Tantalus",
+        "category": "follower",
+        "stats": {
+          "movement": 16,
+          "toughness": 10,
+          "save": 4,
+          "wounds": 18,
+          "leadership": 7,
+          "objectiveControl": 5,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tantalus": 1
+        },
+        "points": 230
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Aeldari",
+      "Fly",
+      "Tantalus",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "urien-rakarth",
+    "name": "Urien Rakarth",
+    "faction": "Drukhari",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 7,
+      "toughness": 4,
+      "save": 6,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "haemonculus-tools-and-scissorhands",
+        "name": "Haemonculus tools and scissorhands",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "casket-of-flensing",
+        "name": "Casket of Flensing",
+        "range": 12,
+        "attacks": "3D6",
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "One Shot",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Feel No Pain",
+      "Leader",
+      "Power from Pain",
+      {
+        "name": "Sculptor of Torments (Pain)",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Father of Pain",
+      "Horrific Regeneration",
+      "One Shot"
+    ],
+    "modelGroups": {
+      "urien-rakarth": {
+        "id": "urien-rakarth",
+        "name": "Urien Rakarth",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 4,
+          "save": 6,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "urien-rakarth": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "WRACKS",
+        "targetId": "wracks",
+        "targetFaction": "drukhari"
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Aeldari",
+      "Character",
+      "Epic Hero",
+      "Haemonculus",
+      "Haemonculus Covens",
+      "Infantry",
+      "Urien Rakarth"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "venom",
+    "name": "Venom",
+    "faction": "Drukhari",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 65,
+    "stats": {
+      "movement": 14,
+      "toughness": 6,
+      "save": 4,
+      "wounds": 6,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladevanes",
+        "name": "Bladevanes",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "splinter-cannon",
+        "name": "Splinter cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-splinter-rifle",
+        "name": "Twin splinter rifle",
+        "range": 24,
+        "attacks": 2,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Rapid Fire 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deadly Demise",
+      "Deep Strike",
+      "Firing Deck",
+      "Stealth",
+      "Rapid Deployment",
+      {
+        "name": "Aerialists",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Transport"
+    ],
+    "modelGroups": {
+      "venom": {
+        "id": "venom",
+        "name": "Venom",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 6,
+          "save": 4,
+          "wounds": 6,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-venom-wgo-mfm-1-default-twin-splinter-rifle",
+            "name": "Twin splinter rifle",
+            "description": "Replace Twin splinter rifle: Twin splinter rifle",
+            "groupId": "group-1-venom-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-venom-wgo-mfm-1-splinter-cannon"
+            ]
+          },
+          {
+            "id": "group-1-venom-wgo-mfm-1-splinter-cannon",
+            "name": "Splinter cannon",
+            "description": "Replace Twin splinter rifle: Splinter cannon",
+            "groupId": "group-1-venom-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-venom-wgo-mfm-1-default-twin-splinter-rifle"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bladevanes-venom",
+          "twin-splinter-rifle",
+          "splinter-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-venom-wgo-mfm-1",
+            "name": "Replace Twin splinter rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-venom-wgo-mfm-1-default-twin-splinter-rifle"
+            ],
+            "replaces": [
+              "twin-splinter-rifle"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bladevanes-venom": "Bladevanes",
+          "twin-splinter-rifle": "Twin splinter rifle",
+          "splinter-cannon": "Splinter cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "venom": 1
+        },
+        "points": 65
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "venom": 1
+            },
+            "points": 65
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "venom": 1
+            },
+            "points": 75
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Dedicated Transport",
+      "Fly",
+      "Frame",
+      "Transport",
+      "Vehicle",
+      "Venom"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "voidraven-bomber",
+    "name": "Voidraven Bomber",
+    "faction": "Drukhari",
+    "role": "ELITES",
+    "basePoints": 225,
+    "stats": {
+      "movement": "-",
+      "toughness": 9,
+      "save": 4,
+      "wounds": 12,
+      "leadership": 7,
+      "objectiveControl": "-",
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bladed-wings",
+        "name": "Bladed wings",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "dark-scythe",
+        "name": "Dark scythe",
+        "range": 24,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "void-lance",
+        "name": "Void lance",
+        "range": 36,
+        "attacks": 2,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D6+2",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "voidraven-missiles-implosion-missiles",
+        "name": "Voidraven missiles - Implosion missiles",
+        "range": 48,
+        "attacks": "D3",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Voidraven missiles",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "voidraven-missiles-shatterfield-missiles",
+        "name": "Voidraven missiles - Shatterfield missiles",
+        "range": 48,
+        "attacks": "D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Voidraven missiles",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Deadly Demise",
+      "Stealth",
+      {
+        "name": "Nowhere to Hide",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Void Mine",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Damaged: 1-4 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "voidraven-bomber": {
+        "id": "voidraven-bomber",
+        "name": "Voidraven Bomber",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 9,
+          "save": 4,
+          "wounds": 12,
+          "leadership": 7,
+          "objectiveControl": "-",
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-voidraven-bomber-wgo-mfm-1-default-void-lance-void-lance",
+            "name": "2x Void lance",
+            "description": "Replace 2x Void lance: 2x Void lance",
+            "groupId": "group-1-voidraven-bomber-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-voidraven-bomber-wgo-mfm-1-dark-scythe-dark-scythe"
+            ]
+          },
+          {
+            "id": "group-1-voidraven-bomber-wgo-mfm-1-dark-scythe-dark-scythe",
+            "name": "2x Dark scythe",
+            "description": "Replace 2x Void lance: 2x Dark scythe",
+            "groupId": "group-1-voidraven-bomber-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-voidraven-bomber-wgo-mfm-1-default-void-lance-void-lance"
+            ]
+          },
+          {
+            "id": "group-2-voidraven-bomber-wgo-mfm-2-voidraven-missiles",
+            "name": "Voidraven missiles",
+            "description": "Voidraven missiles: Voidraven missiles",
+            "groupId": "group-2-voidraven-bomber-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "bladed-wings",
+          "void-lance"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-voidraven-bomber-wgo-mfm-1",
+            "name": "Replace 2x Void lance",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-voidraven-bomber-wgo-mfm-1-default-void-lance-void-lance"
+            ],
+            "replaces": [
+              "void-lance"
+            ]
+          },
+          {
+            "id": "group-2-voidraven-bomber-wgo-mfm-2",
+            "name": "Voidraven missiles",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "bladed-wings": "Bladed wings",
+          "void-lance": "Void lance"
+        },
+        "equippedCounts": {
+          "void-lance": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "voidraven-bomber": 1
+        },
+        "points": 225
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Aircraft",
+      "Fly",
+      "Vehicle",
+      "Voidraven Bomber"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "wracks",
+    "name": "Wracks",
+    "faction": "Drukhari",
+    "role": "TROOPS",
+    "basePoints": 55,
+    "stats": {
+      "movement": 7,
+      "toughness": 4,
+      "save": 5,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "torturers-tool",
+        "name": "Torturer’s tool",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-torturers-tools",
+        "name": "Twin torturer’s tools",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "hexrifle",
+        "name": "Hexrifle",
+        "range": 36,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "liquifier-gun",
+        "name": "Liquifier gun",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "ossefactor",
+        "name": "Ossefactor",
+        "range": 24,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stinger-pistol",
+        "name": "Stinger pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      "Experimental Enhancements",
+      {
+        "name": "Torturer’s Craft",
+        "phase": [
+          "Shooting",
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "acothyst": {
+        "id": "acothyst",
+        "name": "Acothyst",
+        "category": "leader",
+        "stats": {
+          "movement": 7,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+            "name": "Twin torturer’s tools",
+            "description": "Replace Twin torturer’s tools: Twin torturer’s tools",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+            "name": "Torturer’s tool and Ossefactor",
+            "description": "Replace Twin torturer’s tools: Torturer’s tool and Ossefactor",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+            "name": "Power weapon and Liquifier gun",
+            "description": "Replace Twin torturer’s tools: Power weapon and Liquifier gun",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+            "name": "Torturer’s tool and Power weapon",
+            "description": "Replace Twin torturer’s tools: Torturer’s tool and Power weapon",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+            "name": "Liquifier gun and Torturer’s tool",
+            "description": "Replace Twin torturer’s tools: Liquifier gun and Torturer’s tool",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+            "name": "Power weapon and Stinger pistol",
+            "description": "Replace Twin torturer’s tools: Power weapon and Stinger pistol",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+            "name": "Ossefactor and Power weapon",
+            "description": "Replace Twin torturer’s tools: Ossefactor and Power weapon",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+            "name": "Hexrifle and Power weapon",
+            "description": "Replace Twin torturer’s tools: Hexrifle and Power weapon",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool",
+            "name": "Torturer’s tool and Stinger pistol",
+            "description": "Replace Twin torturer’s tools: Torturer’s tool and Stinger pistol",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-2-hexrifle-torturers-tool",
+            "name": "Torturer’s tool and Hexrifle",
+            "description": "Replace Twin torturer’s tools: Torturer’s tool and Hexrifle",
+            "groupId": "group-1-wracks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-2-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-2-power-weapon-wracks-stinger-pistol",
+              "group-1-wracks-wgo-mfm-2-ossefactor-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-hexrifle-power-weapon-wracks",
+              "group-1-wracks-wgo-mfm-2-stinger-pistol-torturers-tool"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "twin-torturers-tools"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wracks-wgo-mfm-2",
+            "name": "Replace Twin torturer’s tools",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wracks-wgo-mfm-2-default-twin-torturers-tools"
+            ],
+            "replaces": [
+              "twin-torturers-tools"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "twin-torturers-tools": "Twin torturer’s tools"
+        }
+      },
+      "wracks": {
+        "id": "wracks",
+        "name": "Wracks",
+        "category": "follower",
+        "stats": {
+          "movement": 7,
+          "toughness": 4,
+          "save": 5,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-wracks-wgo-mfm-1-default-twin-torturers-tools",
+            "name": "Twin torturer’s tools",
+            "description": "Replace Twin torturer’s tools: Twin torturer’s tools",
+            "groupId": "group-1-wracks-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-1-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-hexrifle-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-stinger-pistol-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-1-liquifier-gun-torturers-tool",
+            "name": "Liquifier gun and Torturer’s tool",
+            "description": "Replace Twin torturer’s tools: Liquifier gun and Torturer’s tool",
+            "groupId": "group-1-wracks-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-1-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-1-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-hexrifle-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-stinger-pistol-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-1-ossefactor-torturers-tool",
+            "name": "Torturer’s tool and Ossefactor",
+            "description": "Replace Twin torturer’s tools: Torturer’s tool and Ossefactor",
+            "groupId": "group-1-wracks-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-1-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-1-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-hexrifle-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-stinger-pistol-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-1-hexrifle-torturers-tool",
+            "name": "Hexrifle and Torturer’s tool",
+            "description": "Replace Twin torturer’s tools: Hexrifle and Torturer’s tool",
+            "groupId": "group-1-wracks-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-1-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-1-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-stinger-pistol-torturers-tool"
+            ]
+          },
+          {
+            "id": "group-1-wracks-wgo-mfm-1-stinger-pistol-torturers-tool",
+            "name": "Stinger pistol and Torturer’s tool",
+            "description": "Replace Twin torturer’s tools: Stinger pistol and Torturer’s tool",
+            "groupId": "group-1-wracks-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wracks-wgo-mfm-1-default-twin-torturers-tools",
+              "group-1-wracks-wgo-mfm-1-liquifier-gun-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-ossefactor-torturers-tool",
+              "group-1-wracks-wgo-mfm-1-hexrifle-torturers-tool"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "twin-torturers-tools"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wracks-wgo-mfm-1",
+            "name": "Replace Twin torturer’s tools",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wracks-wgo-mfm-1-default-twin-torturers-tools"
+            ],
+            "replaces": [
+              "twin-torturers-tools"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "twin-torturers-tools": "Twin torturer’s tools"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "acothyst": 1,
+          "wracks": 4
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "acothyst": 1,
+          "wracks": 7
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "acothyst": 1,
+          "wracks": 9
+        },
+        "points": 110
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Battleline",
+      "Haemonculus Covens",
+      "Infantry",
+      "Wracks"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  },
+  {
+    "id": "wyches",
+    "name": "Wyches",
+    "faction": "Drukhari",
+    "role": "TROOPS",
+    "basePoints": 90,
+    "stats": {
+      "movement": 8,
+      "toughness": 3,
+      "save": 6,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "gladiatorial-weapons",
+        "name": "Gladiatorial weapons",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "hekatarii-blade",
+        "name": "Hekatarii blade",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 3,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blast-pistol",
+        "name": "Blast pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D3",
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "splinter-pistol",
+        "name": "Splinter pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Assault",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Power from Pain",
+      {
+        "name": "Acrobatic Gladiators",
+        "phase": [
+          "Charge"
+        ]
+      },
+      "No Escape"
+    ],
+    "modelGroups": {
+      "hekatrix": {
+        "id": "hekatrix",
+        "name": "Hekatrix",
+        "category": "leader",
+        "stats": {
+          "movement": 8,
+          "toughness": 3,
+          "save": 6,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-wyches-wgo-mfm-1-default-hekatarii-blade",
+            "name": "Hekatarii blade",
+            "description": "Replace Hekatarii blade: Hekatarii blade",
+            "groupId": "group-1-wyches-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wyches-wgo-mfm-1-power-weapon-wyches"
+            ]
+          },
+          {
+            "id": "group-1-wyches-wgo-mfm-1-power-weapon-wyches",
+            "name": "Power weapon",
+            "description": "Replace Hekatarii blade: Power weapon",
+            "groupId": "group-1-wyches-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-wyches-wgo-mfm-1-default-hekatarii-blade"
+            ]
+          },
+          {
+            "id": "group-2-wyches-wgo-mfm-3-default-splinter-pistol",
+            "name": "Splinter pistol",
+            "description": "Replace Splinter pistol: Splinter pistol",
+            "groupId": "group-2-wyches-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-wyches-wgo-mfm-3-blast-pistol-wyches"
+            ]
+          },
+          {
+            "id": "group-2-wyches-wgo-mfm-3-blast-pistol-wyches",
+            "name": "Blast pistol",
+            "description": "Replace Splinter pistol: Blast pistol",
+            "groupId": "group-2-wyches-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-wyches-wgo-mfm-3-default-splinter-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "hekatarii-blade",
+          "splinter-pistol"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wyches-wgo-mfm-1",
+            "name": "Replace Hekatarii blade",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wyches-wgo-mfm-1-default-hekatarii-blade"
+            ],
+            "replaces": [
+              "hekatarii-blade"
+            ]
+          },
+          {
+            "id": "group-2-wyches-wgo-mfm-3",
+            "name": "Replace Splinter pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-wyches-wgo-mfm-3-default-splinter-pistol"
+            ],
+            "replaces": [
+              "splinter-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "hekatarii-blade": "Hekatarii blade",
+          "splinter-pistol": "Splinter pistol"
+        }
+      },
+      "wyches": {
+        "id": "wyches",
+        "name": "Wyches",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 3,
+          "save": 6,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-wyches-wgo-mfm-2-default-hekatarii-blade-splinter-pistol",
+            "name": "Splinter pistol and Hekatarii blade",
+            "description": "Replace Splinter pistol and Hekatarii blade: Splinter pistol and Hekatarii blade",
+            "groupId": "group-1-wyches-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wyches-wgo-mfm-2-gladiatorial-weapons"
+            ]
+          },
+          {
+            "id": "group-1-wyches-wgo-mfm-2-gladiatorial-weapons",
+            "name": "Gladiatorial weapons",
+            "description": "Replace Splinter pistol and Hekatarii blade: Gladiatorial weapons",
+            "groupId": "group-1-wyches-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-wyches-wgo-mfm-2-default-hekatarii-blade-splinter-pistol"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "splinter-pistol",
+          "hekatarii-blade"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-wyches-wgo-mfm-2",
+            "name": "Replace Splinter pistol and Hekatarii blade",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-wyches-wgo-mfm-2-default-hekatarii-blade-splinter-pistol"
+            ],
+            "replaces": [
+              "splinter-pistol",
+              "hekatarii-blade"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "splinter-pistol": "Splinter pistol",
+          "hekatarii-blade": "Hekatarii blade"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hekatrix": 1,
+          "wyches": 9
+        },
+        "points": 90
+      }
+    ],
+    "keywords": [
+      "Aeldari",
+      "Battleline",
+      "Grenades",
+      "Infantry",
+      "Wych Cult",
+      "Wyches"
+    ],
+    "factionKeywords": [
+      "Drukhari"
+    ]
+  }
+]

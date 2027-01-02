@@ -141,7 +141,7 @@ export const unprintedMinimums = (
 ): number => {
   const total = Object.values(composition).reduce((sum, n) => sum + n, 0);
   const sizes = (unit.pointTiers ?? []).map((tier) =>
-    Object.values(tier.composition).reduce((sum, n) => sum + n, 0)
+    Object.values(tier.composition ?? {}).reduce((sum, n) => sum + n, 0)
   );
   if (sizes.includes(total) || !sizes.some((n) => n < total) || !sizes.some((n) => n > total)) {
     return 0;

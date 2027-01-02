@@ -157,11 +157,27 @@ describe('chapter data', () => {
 
 describe('getChapterOverlay by edition', () => {
   const chapters: string[] = Object.values(SUB_FACTIONS).flat();
+  const chapters11e = new Set([
+    'Black Templars',
+    'Blood Angels',
+    'Dark Angels',
+    'Deathwatch',
+    'Space Wolves',
+  ]);
 
-  it.each(chapters)('%s: an overlay in 10th, none in 11th', (chapter) => {
-    expect(getChapterOverlay(chapter, '11th')).toBeUndefined();
-    expect(getChapterOverlay(chapter, '10th')).toBeDefined();
-  });
+  it.each(chapters)(
+    '%s: an overlay in 10th, and in 11th only for the 5 official chapters',
+    (chapter) => {
+      expect(getChapterOverlay(chapter, '10th')).toBeDefined();
+      if (chapters11e.has(chapter)) {
+        const overlay = getChapterOverlay(chapter, '11th');
+        expect(overlay?.baseFaction).toBe('Space Marines');
+        expect(overlay?.excludedBaseUnitIds.length).toBeGreaterThanOrEqual(18);
+      } else {
+        expect(getChapterOverlay(chapter, '11th')).toBeUndefined();
+      }
+    }
+  );
 
   it.each(['__proto__', 'constructor', 'toString'])('%s is not an overlay', (name) => {
     expect(getChapterOverlay(name, '10th')).toBeUndefined();

@@ -1,11 +1,11 @@
-import { Army, ModelGroup, Unit, UnitPointTier, UnitStats } from '../types/army';
+import { Army, ModelGroup, Unit, UnitStats } from '../types/army';
 import { countValue, effectiveLimit, limitEnvOf, ownEntry } from './wargearLimits';
 import { effectiveUnitWargear } from './unitGear';
 import { countAt, effectiveWargear, modelsOf, startingWargear } from './wargearSelection';
 import type { WargearCounts } from './wargearSelection';
 import { isValidPoints } from './armyDefinitions';
 import { getItemPrice, itemKeyOf } from './itemPrice';
-import { getUsableTiers } from './pointTiers';
+import { getUsableTiers, type UsableUnitPointTier } from './pointTiers';
 import { countUnitItems } from './typeItems';
 import { getModelTypes } from './modelTypes';
 import type { ModelType } from './modelTypes';
@@ -55,8 +55,8 @@ const sumCounts = (counts: Record<string, number>): number =>
  * malformed composition, no models, or non-finite points are ignored by
  * `getUsableTiers`, so corrupt stored data can never produce a 0-model minimum.
  */
-const getSmallestTier = (unit: Unit): UnitPointTier | undefined => {
-  let best: UnitPointTier | undefined;
+const getSmallestTier = (unit: Unit): UsableUnitPointTier | undefined => {
+  let best: UsableUnitPointTier | undefined;
   let bestTotal = Infinity;
   for (const tier of getUsableTiers(unit)) {
     const total = sumCounts(tier.composition);
@@ -242,7 +242,7 @@ export const getStartingComposition = (unit: Unit): Record<string, number> =>
  */
 const resolvePointsByType = (
   unit: Unit,
-  tiers: UnitPointTier[],
+  tiers: UsableUnitPointTier[],
   composition: Record<string, number>
 ): number => {
   const types = getModelTypes(unit);

@@ -62,7 +62,7 @@ export const getArmiesImportLimitError = (
   }
   if (currentCount + incomingCount > MAX_ARMIES) {
     const remaining = MAX_ARMIES - currentCount;
-    return `Cannot import ${incomingCount} armies: you already have ${currentCount} of ${MAX_ARMIES} armies saved (${remaining} ${remaining === 1 ? 'slot' : 'slots'} remaining).`;
+    return `Cannot import ${incomingCount} armies: you already have ${currentCount} of ${MAX_ARMIES} armies (${remaining} ${remaining === 1 ? 'slot' : 'slots'} remaining).`;
   }
   return null;
 };

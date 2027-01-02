@@ -1,0 +1,4630 @@
+[
+  {
+    "id": "astorath",
+    "name": "Astorath",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-executioners-axe",
+        "name": "The Executioner's Axe",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds",
+          "Precision"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      "Deep Strike",
+      "Mass of Doom",
+      {
+        "name": "Redeemer of the Lost",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "astorath": {
+        "id": "astorath",
+        "name": "Astorath",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "the-executioners-axe"
+        ],
+        "wargearNames": {
+          "the-executioners-axe": "The Executioner’s Axe"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "astorath": 1
+        },
+        "points": 90
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DEATH COMPANY MARINES WITH JUMP PACKS",
+        "targetId": "death-company-marines-with-jump-packs",
+        "targetFaction": "blood-angels"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaplain",
+      "Character",
+      "Epic Hero",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "baal-predator",
+    "name": "Baal Predator",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 145,
+    "stats": {
+      "movement": 12,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 11,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-tracks",
+        "name": "Armoured Tracks",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "baal-flamestorm-cannon",
+        "name": "Baal Flamestorm Cannon",
+        "range": 18,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "hunter-killer-missile",
+        "name": "Hunter-killer Missile",
+        "range": 48,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Assault",
+          "One Shot"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-assault-cannon",
+        "name": "Twin Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Damaged",
+      "Overcharged Engines"
+    ],
+    "modelGroups": {
+      "baal-predator": {
+        "id": "baal-predator",
+        "name": "Baal Predator",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 11,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-baal-predator-wgo-mfm-1-default-twin-assault-cannon-baal-predator",
+            "name": "Twin assault cannon",
+            "description": "Replace Twin assault cannon: Twin assault cannon",
+            "groupId": "group-1-baal-predator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-baal-predator-wgo-mfm-1-baal-flamestorm-cannon"
+            ]
+          },
+          {
+            "id": "group-1-baal-predator-wgo-mfm-1-baal-flamestorm-cannon",
+            "name": "Baal flamestorm cannon",
+            "description": "Replace Twin assault cannon: Baal flamestorm cannon",
+            "groupId": "group-1-baal-predator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-baal-predator-wgo-mfm-1-default-twin-assault-cannon-baal-predator"
+            ]
+          },
+          {
+            "id": "group-2-baal-predator-wgo-mfm-2-storm-bolter-baal-predator",
+            "name": "Storm Bolters",
+            "description": "Storm Bolters: Storm Bolters",
+            "groupId": "group-2-baal-predator-wgo-mfm-2"
+          },
+          {
+            "id": "group-3-baal-predator-wgo-mfm-3-hunter-killer-missile",
+            "name": "Hunter-killer missile",
+            "description": "Hunter-killer missile: Hunter-killer missile",
+            "groupId": "group-3-baal-predator-wgo-mfm-3"
+          },
+          {
+            "id": "group-4-baal-predator-wgo-mfm-4-heavy-flamer-baal-predator-heavy-flamer-baal-predator",
+            "name": "2x Heavy flamer",
+            "description": "Wargear Option: 2x Heavy flamer",
+            "groupId": "group-4-baal-predator-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-baal-predator-wgo-mfm-4-heavy-bolter-heavy-bolter"
+            ]
+          },
+          {
+            "id": "group-4-baal-predator-wgo-mfm-4-heavy-bolter-heavy-bolter",
+            "name": "2x Heavy bolter",
+            "description": "Wargear Option: 2x Heavy bolter",
+            "groupId": "group-4-baal-predator-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-baal-predator-wgo-mfm-4-heavy-flamer-baal-predator-heavy-flamer-baal-predator"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-tracks-baal-predator",
+          "twin-assault-cannon-baal-predator"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-baal-predator-wgo-mfm-1",
+            "name": "Replace Twin assault cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-baal-predator-wgo-mfm-1-default-twin-assault-cannon-baal-predator"
+            ],
+            "replaces": [
+              "twin-assault-cannon-baal-predator"
+            ]
+          },
+          {
+            "id": "group-2-baal-predator-wgo-mfm-2",
+            "name": "Storm Bolters",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-baal-predator-wgo-mfm-3",
+            "name": "Hunter-killer missile",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-4-baal-predator-wgo-mfm-4",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-tracks-baal-predator": "Armoured tracks",
+          "twin-assault-cannon-baal-predator": "Twin assault cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "baal-predator": 1
+        },
+        "points": 145
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "baal-predator": 1
+            },
+            "points": 145
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "baal-predator": 1
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Smoke",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "blood-angels-captain",
+    "name": "Blood Angels Captain",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-chainsword",
+        "name": "Master-crafted Chainsword",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "relic-weapon",
+        "name": "Relic Weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno Pistol",
+        "range": 9,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Close-quarters",
+          "Melta 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      "Finest Hour (Once per battle, per unit)",
+      "Strategic Acumen"
+    ],
+    "modelGroups": {
+      "blood-angels-captain": {
+        "id": "blood-angels-captain",
+        "name": "Blood Angels Captain",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-blood-angels-captain-wgo-mfm-1-default-master-crafted-chainsword",
+            "name": "Master-crafted chainsword",
+            "description": "Replace Master-crafted chainsword: Master-crafted chainsword",
+            "groupId": "group-1-blood-angels-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-blood-angels-captain-wgo-mfm-1-relic-weapon",
+              "group-1-blood-angels-captain-wgo-mfm-1-power-fist-blood-angels-captain"
+            ]
+          },
+          {
+            "id": "group-1-blood-angels-captain-wgo-mfm-1-relic-weapon",
+            "name": "Relic weapon",
+            "description": "Replace Master-crafted chainsword: Relic weapon",
+            "groupId": "group-1-blood-angels-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-blood-angels-captain-wgo-mfm-1-default-master-crafted-chainsword",
+              "group-1-blood-angels-captain-wgo-mfm-1-power-fist-blood-angels-captain"
+            ]
+          },
+          {
+            "id": "group-1-blood-angels-captain-wgo-mfm-1-power-fist-blood-angels-captain",
+            "name": "Power fist",
+            "description": "Replace Master-crafted chainsword: Power fist",
+            "groupId": "group-1-blood-angels-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-blood-angels-captain-wgo-mfm-1-default-master-crafted-chainsword",
+              "group-1-blood-angels-captain-wgo-mfm-1-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-2-blood-angels-captain-wgo-mfm-2-default-heavy-bolt-pistol-blood-angels-captain",
+            "name": "Heavy Bolt Pistol",
+            "description": "Replace Heavy Bolt Pistol: Heavy Bolt Pistol",
+            "groupId": "group-2-blood-angels-captain-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-blood-angels-captain-wgo-mfm-2-inferno-pistol-blood-angels-captain"
+            ]
+          },
+          {
+            "id": "group-2-blood-angels-captain-wgo-mfm-2-inferno-pistol-blood-angels-captain",
+            "name": "Inferno pistol",
+            "description": "Replace Heavy Bolt Pistol: Inferno pistol",
+            "groupId": "group-2-blood-angels-captain-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-blood-angels-captain-wgo-mfm-2-default-heavy-bolt-pistol-blood-angels-captain"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol-blood-angels-captain",
+          "master-crafted-chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-blood-angels-captain-wgo-mfm-1",
+            "name": "Replace Master-crafted chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-blood-angels-captain-wgo-mfm-1-default-master-crafted-chainsword"
+            ],
+            "replaces": [
+              "master-crafted-chainsword"
+            ]
+          },
+          {
+            "id": "group-2-blood-angels-captain-wgo-mfm-2",
+            "name": "Replace Heavy Bolt Pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-blood-angels-captain-wgo-mfm-2-default-heavy-bolt-pistol-blood-angels-captain"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol-blood-angels-captain"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol-blood-angels-captain": "Heavy Bolt Pistol",
+          "master-crafted-chainsword": "Master-crafted chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blood-angels-captain": 1
+        },
+        "points": 90
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "COMPANY HEROES",
+        "targetId": "company-heroes",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "keywords": [
+      "Captain",
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "blood-angels-chaplain-with-jump-pack",
+    "name": "Blood Angels Chaplain with Jump Pack",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 5,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "crozius-arcanum",
+        "name": "Crozius Arcanum",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno Pistol",
+        "range": 9,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Close-quarters",
+          "Melta 1"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Leader",
+      "Litany of Hate",
+      "Exhortation of Rage"
+    ],
+    "modelGroups": {
+      "blood-angels-chaplain-with-jump-pack": {
+        "id": "blood-angels-chaplain-with-jump-pack",
+        "name": "Blood Angels Chaplain with Jump Pack",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 5,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "inferno-pistol",
+          "crozius-arcanum-blood-angels-chaplain-with-jump-pack"
+        ],
+        "wargearNames": {
+          "inferno-pistol": "Inferno pistol",
+          "crozius-arcanum-blood-angels-chaplain-with-jump-pack": "Crozius arcanum"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "blood-angels-chaplain-with-jump-pack": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSORS WITH JUMP PACKS",
+        "targetId": "assault-intercessors-with-jump-packs",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "DEATH COMPANY MARINES WITH JUMP PACKS",
+        "targetId": "death-company-marines-with-jump-packs",
+        "targetFaction": "blood-angels"
+      },
+      {
+        "name": "VANGUARD VETERAN SQUAD WITH JUMP PACKS",
+        "targetId": "vanguard-veteran-squad-with-jump-packs",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "keywords": [
+      "Chaplain",
+      "Character",
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "brother-corbulo",
+    "name": "BROTHER CORBULO",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "heavens-teeth",
+        "name": "Heaven’s Teeth",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Sanguinary Priest",
+      "The Red Grail"
+    ],
+    "modelGroups": {
+      "brother-corbulo": {
+        "id": "brother-corbulo",
+        "name": "Brother Corbulo",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "brother-corbulo": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Brother Corbulo",
+      "Character",
+      "Epic Hero",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Sanguinary Priest"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "captain-tycho",
+    "name": "CAPTAIN TYCHO",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dead-mans-hand",
+        "name": "Dead Man’s Hand",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "blood-song",
+        "name": "Blood Song",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Gifted Commander",
+      "Embittered"
+    ],
+    "modelGroups": {
+      "captain-tycho": {
+        "id": "captain-tycho",
+        "name": "Captain Tycho",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "captain-tycho": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Epic Hero",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Tycho"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "chief-librarian-mephiston",
+    "name": "Chief Librarian Mephiston",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 160,
+    "stats": {
+      "movement": 8,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "vitarus",
+        "name": "Vitarus",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Lethal Hits",
+          "Psychic"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "fury-of-the-ancients-focused-witchfire",
+        "name": "Fury of the Ancients - Focused Witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Assault",
+          "Close-quarters",
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Fury of the Ancients",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "fury-of-the-ancients-witchfire",
+        "name": "Fury of the Ancients - Witchfire",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Close-quarters",
+          "Psychic"
+        ],
+        "profileGroup": "Fury of the Ancients",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Lone Operative",
+      "Feel No Pain",
+      "Fights First",
+      "Chief Librarian (psyker level 3)",
+      "Quickening (psychic level 1)",
+      "Transfixing Gaze (psychic level 2)"
+    ],
+    "modelGroups": {
+      "chief-librarian-mephiston": {
+        "id": "chief-librarian-mephiston",
+        "name": "Chief Librarian Mephiston",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "plasma-pistol-chief-librarian-mephiston",
+          "fury-of-the-ancients",
+          "vitarus"
+        ],
+        "wargearNames": {
+          "plasma-pistol-chief-librarian-mephiston": "Plasma pistol",
+          "fury-of-the-ancients": "Fury of the Ancients",
+          "vitarus": "Vitarus"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "chief-librarian-mephiston": 1
+        },
+        "points": 160
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Psyker",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "commander-dante",
+    "name": "Commander Dante",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 130,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-axe-mortalis",
+        "name": "The Axe Mortalis",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "perdition-pistol",
+        "name": "Perdition Pistol",
+        "range": 9,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Close-quarters",
+          "Melta 2",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Deep Strike",
+      "Leader",
+      {
+        "name": "Death Mask of Sanguinius",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Warden of the Imperium Nihilus"
+    ],
+    "modelGroups": {
+      "commander-dante": {
+        "id": "commander-dante",
+        "name": "Commander Dante",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "the-axe-mortalis",
+          "perdition-pistol"
+        ],
+        "wargearNames": {
+          "the-axe-mortalis": "The Axe Mortalis",
+          "perdition-pistol": "Perdition Pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "commander-dante": 1
+        },
+        "points": 130
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSORS WITH JUMP PACKS",
+        "targetId": "assault-intercessors-with-jump-packs",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "SANGUINARY GUARD",
+        "targetId": "sanguinary-guard",
+        "targetFaction": "blood-angels"
+      },
+      {
+        "name": "VANGUARD VETERAN SQUAD WITH JUMP PACKS",
+        "targetId": "vanguard-veteran-squad-with-jump-packs",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chapter Master",
+      "Character",
+      "Epic Hero",
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-captain",
+    "name": "Death Company Captain",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "master-crafted-chainsword",
+        "name": "Master-crafted Chainsword",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "relic-weapon",
+        "name": "Relic Weapon",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno Pistol",
+        "range": 9,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Close-quarters",
+          "Melta 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      "Feel No Pain",
+      "Forlorn Hero",
+      "Black Rage",
+      {
+        "name": "Death Visions of Sanguinius",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "death-company-captain": {
+        "id": "death-company-captain",
+        "name": "Death Company Captain",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-death-company-captain-wgo-mfm-1-default-master-crafted-chainsword-death-company-captain",
+            "name": "Master-crafted chainsword",
+            "description": "Replace Master-crafted chainsword: Master-crafted chainsword",
+            "groupId": "group-1-death-company-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-wgo-mfm-1-relic-weapon-death-company-captain",
+              "group-1-death-company-captain-wgo-mfm-1-power-fist-death-company-captain"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-wgo-mfm-1-relic-weapon-death-company-captain",
+            "name": "Relic weapon",
+            "description": "Replace Master-crafted chainsword: Relic weapon",
+            "groupId": "group-1-death-company-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-wgo-mfm-1-default-master-crafted-chainsword-death-company-captain",
+              "group-1-death-company-captain-wgo-mfm-1-power-fist-death-company-captain"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-wgo-mfm-1-power-fist-death-company-captain",
+            "name": "Power fist",
+            "description": "Replace Master-crafted chainsword: Power fist",
+            "groupId": "group-1-death-company-captain-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-wgo-mfm-1-default-master-crafted-chainsword-death-company-captain",
+              "group-1-death-company-captain-wgo-mfm-1-relic-weapon-death-company-captain"
+            ]
+          },
+          {
+            "id": "group-2-death-company-captain-wgo-mfm-2-default-heavy-bolt-pistol-death-company-captain",
+            "name": "Heavy Bolt Pistol",
+            "description": "Replace Heavy Bolt Pistol: Heavy Bolt Pistol",
+            "groupId": "group-2-death-company-captain-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-death-company-captain-wgo-mfm-2-inferno-pistol-death-company-captain"
+            ]
+          },
+          {
+            "id": "group-2-death-company-captain-wgo-mfm-2-inferno-pistol-death-company-captain",
+            "name": "Inferno pistol",
+            "description": "Replace Heavy Bolt Pistol: Inferno pistol",
+            "groupId": "group-2-death-company-captain-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-death-company-captain-wgo-mfm-2-default-heavy-bolt-pistol-death-company-captain"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol-death-company-captain",
+          "master-crafted-chainsword-death-company-captain"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-death-company-captain-wgo-mfm-1",
+            "name": "Replace Master-crafted chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-death-company-captain-wgo-mfm-1-default-master-crafted-chainsword-death-company-captain"
+            ],
+            "replaces": [
+              "master-crafted-chainsword-death-company-captain"
+            ]
+          },
+          {
+            "id": "group-2-death-company-captain-wgo-mfm-2",
+            "name": "Replace Heavy Bolt Pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-death-company-captain-wgo-mfm-2-default-heavy-bolt-pistol-death-company-captain"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol-death-company-captain"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol-death-company-captain": "Heavy Bolt Pistol",
+          "master-crafted-chainsword-death-company-captain": "Master-crafted chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-captain": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DEATH COMPANY MARINES",
+        "targetId": "death-company-marines",
+        "targetFaction": "blood-angels"
+      }
+    ],
+    "keywords": [
+      "Captain",
+      "Character",
+      "Death Company",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-captain-with-jump-pack",
+    "name": "Death Company Captain with Jump Pack",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "relic-weapon",
+        "name": "Relic Weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand Flamer",
+        "range": 9,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Feel No Pain",
+      {
+        "name": "Death Visions of Sanguinius",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Lost to Fury",
+      "Black Rage",
+      "Relic Shield",
+      "Leader"
+    ],
+    "modelGroups": {
+      "death-company-captain-with-jump-pack": {
+        "id": "death-company-captain-with-jump-pack",
+        "name": "Death Company Captain with Jump Pack",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+            "name": "Heavy Bolt Pistol and Chainsword",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Heavy Bolt Pistol and Chainsword",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+            "name": "Power fist and Plasma pistol",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Power fist and Plasma pistol",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+            "name": "Chainsword and Hand flamer",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Chainsword and Hand flamer",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+            "name": "Power fist and Heavy Bolt Pistol",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Power fist and Heavy Bolt Pistol",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+            "name": "Power fist and Hand flamer",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Power fist and Hand flamer",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+            "name": "Chainsword and Plasma pistol",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Chainsword and Plasma pistol",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+            "name": "relic shield and Thunder hammer",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: relic shield and Thunder hammer",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+            "name": "relic shield and Chainsword",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: relic shield and Chainsword",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+            "name": "Relic weapon and Hand flamer",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Relic weapon and Hand flamer",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon",
+            "name": "Relic weapon and Heavy Bolt Pistol",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Relic weapon and Heavy Bolt Pistol",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-relic-weapon",
+            "name": "Plasma pistol and Relic weapon",
+            "description": "Replace Heavy Bolt Pistol and Chainsword: Plasma pistol and Relic weapon",
+            "groupId": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-plasma-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-hand-flamer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-power-fist-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-plasma-pistol-death-company-captain-with-jump-pack",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-relic-shield-thunder-hammer",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-chainsword-death-company-captain-with-jump-pack-relic-shield",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-hand-flamer-relic-weapon",
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-heavy-bolt-pistol-death-company-captain-with-jump-pack-relic-weapon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol-death-company-captain-with-jump-pack",
+          "chainsword-death-company-captain-with-jump-pack"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-death-company-captain-with-jump-pack-wgo-mfm-1",
+            "name": "Replace Heavy Bolt Pistol and Chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-death-company-captain-with-jump-pack-wgo-mfm-1-default-chainsword-death-company-captain-with-jump-pack-heavy-bolt-pistol-death-company-captain-with-jump-pack"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol-death-company-captain-with-jump-pack",
+              "chainsword-death-company-captain-with-jump-pack"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol-death-company-captain-with-jump-pack": "Heavy Bolt Pistol",
+          "chainsword-death-company-captain-with-jump-pack": "Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-captain-with-jump-pack": 1
+        },
+        "points": 85
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DEATH COMPANY MARINES WITH JUMP PACKS",
+        "targetId": "death-company-marines-with-jump-packs",
+        "targetFaction": "blood-angels"
+      }
+    ],
+    "keywords": [
+      "Captain",
+      "Character",
+      "Death Company",
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-dreadnought",
+    "name": "Death Company Dreadnought",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 165,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 12,
+      "leadership": 6,
+      "objectiveControl": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blood-fists",
+        "name": "Blood Fists",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blood-talons",
+        "name": "Blood Talons",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Cleave 2",
+          "Sustained Hits 1: non-Monster/Vehicle",
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "blood-fist-bolt-rifles",
+        "name": "Blood Fist Bolt Rifles",
+        "range": 24,
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-icarus-ironhail-heavy-stubber",
+        "name": "Twin Icarus Ironhail Heavy Stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Fly 3+",
+          "Rapid Fire 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-multi-melta",
+        "name": "Twin Multi-melta",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Melta 3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Feel No Pain",
+      "Damaged",
+      "Black Rage",
+      {
+        "name": "Driven by Fury",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "death-company-dreadnought": {
+        "id": "death-company-dreadnought",
+        "name": "Death Company Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 12,
+          "leadership": 6,
+          "objectiveControl": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-death-company-dreadnought-wgo-mfm-1-default-blood-fist-bolt-rifles-blood-fists",
+            "name": "Blood fist bolt rifles and Blood fists",
+            "description": "Replace Blood fist bolt rifles and Blood fists: Blood fist bolt rifles and Blood fists",
+            "groupId": "group-1-death-company-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-dreadnought-wgo-mfm-1-blood-talons"
+            ]
+          },
+          {
+            "id": "group-1-death-company-dreadnought-wgo-mfm-1-blood-talons",
+            "name": "Blood talons",
+            "description": "Replace Blood fist bolt rifles and Blood fists: Blood talons",
+            "groupId": "group-1-death-company-dreadnought-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-dreadnought-wgo-mfm-1-default-blood-fist-bolt-rifles-blood-fists"
+            ]
+          },
+          {
+            "id": "group-2-death-company-dreadnought-wgo-mfm-2-default-twin-heavy-bolter",
+            "name": "Twin heavy bolter",
+            "description": "Replace Twin heavy bolter: Twin heavy bolter",
+            "groupId": "group-2-death-company-dreadnought-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-death-company-dreadnought-wgo-mfm-2-twin-multi-melta"
+            ]
+          },
+          {
+            "id": "group-2-death-company-dreadnought-wgo-mfm-2-twin-multi-melta",
+            "name": "Twin multi-melta",
+            "description": "Replace Twin heavy bolter: Twin multi-melta",
+            "groupId": "group-2-death-company-dreadnought-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-death-company-dreadnought-wgo-mfm-2-default-twin-heavy-bolter"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "twin-icarus-ironhail-heavy-stubber",
+          "twin-heavy-bolter",
+          "blood-fist-bolt-rifles",
+          "blood-fists"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-death-company-dreadnought-wgo-mfm-1",
+            "name": "Replace Blood fist bolt rifles and Blood fists",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-death-company-dreadnought-wgo-mfm-1-default-blood-fist-bolt-rifles-blood-fists"
+            ],
+            "replaces": [
+              "blood-fist-bolt-rifles",
+              "blood-fists"
+            ]
+          },
+          {
+            "id": "group-2-death-company-dreadnought-wgo-mfm-2",
+            "name": "Replace Twin heavy bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-death-company-dreadnought-wgo-mfm-2-default-twin-heavy-bolter"
+            ],
+            "replaces": [
+              "twin-heavy-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "twin-icarus-ironhail-heavy-stubber": "Twin Icarus ironhail heavy stubber",
+          "twin-heavy-bolter": "Twin heavy bolter",
+          "blood-fist-bolt-rifles": "Blood fist bolt rifles",
+          "blood-fists": "Blood fists"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-dreadnought": 1
+        },
+        "points": 165
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "death-company-dreadnought": 1
+            },
+            "points": 165
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "death-company-dreadnought": 1
+            },
+            "points": 185
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Death Company",
+      "Dreadnought",
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-dreadnought-with-magna-grapple",
+    "name": "DEATH COMPANY DREADNOUGHT WITH MAGNA-GRAPPLE",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 145,
+    "stats": {
+      "movement": 8,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blood-talons",
+        "name": "Blood talons",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-furioso-fists",
+        "name": "Twin Furioso fists",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Feel No Pain",
+      "Oath of Moment",
+      "Black Rage",
+      {
+        "name": "Frenzied Reprisal",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Magna-grapple",
+      "Smoke Launchers"
+    ],
+    "modelGroups": {
+      "death-company-dreadnought": {
+        "id": "death-company-dreadnought",
+        "name": "Death Company Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-dreadnought": 1
+        },
+        "points": 145
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Death Company Dreadnought",
+      "Dreadnought",
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-marines",
+    "name": "Death Company Marines",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "combat-blade",
+        "name": "Combat Blade",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "eviscerator",
+        "name": "Eviscerator",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder Hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "bolt-rifle-focused-fire",
+        "name": "Bolt Rifle - Focused Fire",
+        "range": 24,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Bolt Rifle",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "bolt-rifle-saturation",
+        "name": "Bolt Rifle - Saturation",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Bolt Rifle",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "grenade-launcher-frag",
+        "name": "Grenade Launcher - Frag",
+        "range": 24,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 1"
+        ],
+        "profileGroup": "Grenade Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "grenade-launcher-krak",
+        "name": "Grenade Launcher - Krak",
+        "range": 24,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Grenade Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand Flamer",
+        "range": 9,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno Pistol",
+        "range": 9,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Close-quarters",
+          "Melta 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Feel No Pain",
+      "Black Rage",
+      "An Honourable Death in Combat"
+    ],
+    "modelGroups": {
+      "death-company-marines": {
+        "id": "death-company-marines",
+        "name": "Death Company Marines",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [
+          {
+            "id": "group-1-death-company-marines-wgo-mfm-1-default-chainsword",
+            "name": "Chainsword",
+            "description": "Replace Chainsword: Chainsword",
+            "groupId": "group-1-death-company-marines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-marines-wgo-mfm-1-bolt-rifle-combat-blade",
+              "group-1-death-company-marines-wgo-mfm-1-power-fist",
+              "group-1-death-company-marines-wgo-mfm-1-thunder-hammer-death-company-marines",
+              "group-1-death-company-marines-wgo-mfm-1-power-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-marines-wgo-mfm-1-bolt-rifle-combat-blade",
+            "name": "Bolt Rifles and Combat blade",
+            "description": "Replace Chainsword: Bolt Rifles and Combat blade",
+            "groupId": "group-1-death-company-marines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-marines-wgo-mfm-1-default-chainsword",
+              "group-1-death-company-marines-wgo-mfm-1-power-fist",
+              "group-1-death-company-marines-wgo-mfm-1-thunder-hammer-death-company-marines",
+              "group-1-death-company-marines-wgo-mfm-1-power-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-marines-wgo-mfm-1-power-fist",
+            "name": "Power fist",
+            "description": "Replace Chainsword: Power fist",
+            "groupId": "group-1-death-company-marines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-marines-wgo-mfm-1-default-chainsword",
+              "group-1-death-company-marines-wgo-mfm-1-bolt-rifle-combat-blade",
+              "group-1-death-company-marines-wgo-mfm-1-thunder-hammer-death-company-marines",
+              "group-1-death-company-marines-wgo-mfm-1-power-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-marines-wgo-mfm-1-thunder-hammer-death-company-marines",
+            "name": "Thunder hammer",
+            "description": "Replace Chainsword: Thunder hammer",
+            "groupId": "group-1-death-company-marines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-marines-wgo-mfm-1-default-chainsword",
+              "group-1-death-company-marines-wgo-mfm-1-bolt-rifle-combat-blade",
+              "group-1-death-company-marines-wgo-mfm-1-power-fist",
+              "group-1-death-company-marines-wgo-mfm-1-power-weapon"
+            ]
+          },
+          {
+            "id": "group-1-death-company-marines-wgo-mfm-1-power-weapon",
+            "name": "Power weapon",
+            "description": "Replace Chainsword: Power weapon",
+            "groupId": "group-1-death-company-marines-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-marines-wgo-mfm-1-default-chainsword",
+              "group-1-death-company-marines-wgo-mfm-1-bolt-rifle-combat-blade",
+              "group-1-death-company-marines-wgo-mfm-1-power-fist",
+              "group-1-death-company-marines-wgo-mfm-1-thunder-hammer-death-company-marines"
+            ]
+          },
+          {
+            "id": "group-2-death-company-marines-wgo-mfm-2-eviscerator",
+            "name": "Eviscerator",
+            "description": "Eviscerator: Eviscerator",
+            "groupId": "group-2-death-company-marines-wgo-mfm-2"
+          },
+          {
+            "id": "group-3-death-company-marines-wgo-mfm-3-bolt-rifle-combat-blade-grenade-launcher-death-company-marines",
+            "name": "Bolt Rifles, Combat blade and Grenade Launcher",
+            "description": "Bolt Rifles, Combat blade and Grenade Launcher: Bolt Rifles, Combat blade and Grenade Launcher",
+            "groupId": "group-3-death-company-marines-wgo-mfm-3"
+          },
+          {
+            "id": "group-4-death-company-marines-wgo-mfm-4-default-heavy-bolt-pistol",
+            "name": "Heavy bolt pistol",
+            "description": "Replace Heavy bolt pistol: Heavy bolt pistol",
+            "groupId": "group-4-death-company-marines-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-death-company-marines-wgo-mfm-4-inferno-pistol",
+              "group-4-death-company-marines-wgo-mfm-4-plasma-pistol-death-company-marines",
+              "group-4-death-company-marines-wgo-mfm-4-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-4-death-company-marines-wgo-mfm-4-inferno-pistol",
+            "name": "Inferno pistol",
+            "description": "Replace Heavy bolt pistol: Inferno pistol",
+            "groupId": "group-4-death-company-marines-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-death-company-marines-wgo-mfm-4-default-heavy-bolt-pistol",
+              "group-4-death-company-marines-wgo-mfm-4-plasma-pistol-death-company-marines",
+              "group-4-death-company-marines-wgo-mfm-4-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-4-death-company-marines-wgo-mfm-4-plasma-pistol-death-company-marines",
+            "name": "Plasma pistol",
+            "description": "Replace Heavy bolt pistol: Plasma pistol",
+            "groupId": "group-4-death-company-marines-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-death-company-marines-wgo-mfm-4-default-heavy-bolt-pistol",
+              "group-4-death-company-marines-wgo-mfm-4-inferno-pistol",
+              "group-4-death-company-marines-wgo-mfm-4-hand-flamer"
+            ]
+          },
+          {
+            "id": "group-4-death-company-marines-wgo-mfm-4-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Replace Heavy bolt pistol: Hand flamer",
+            "groupId": "group-4-death-company-marines-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-death-company-marines-wgo-mfm-4-default-heavy-bolt-pistol",
+              "group-4-death-company-marines-wgo-mfm-4-inferno-pistol",
+              "group-4-death-company-marines-wgo-mfm-4-plasma-pistol-death-company-marines"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-death-company-marines-wgo-mfm-1",
+            "name": "Replace Chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-death-company-marines-wgo-mfm-1-default-chainsword"
+            ],
+            "replaces": [
+              "chainsword"
+            ]
+          },
+          {
+            "id": "group-2-death-company-marines-wgo-mfm-2",
+            "name": "Eviscerator",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          },
+          {
+            "id": "group-3-death-company-marines-wgo-mfm-3",
+            "name": "Bolt Rifles, Combat blade and Grenade Launcher",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          },
+          {
+            "id": "group-4-death-company-marines-wgo-mfm-4",
+            "name": "Replace Heavy bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-4-death-company-marines-wgo-mfm-4-default-heavy-bolt-pistol"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy bolt pistol",
+          "chainsword": "Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-marines": 5
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "death-company-marines": 10
+        },
+        "points": 170
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "death-company-marines": 5
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "death-company-marines": 10
+            },
+            "points": 170
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "death-company-marines": 5
+            },
+            "points": 105
+          },
+          {
+            "composition": {
+              "death-company-marines": 10
+            },
+            "points": 185
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Death Company",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-marines-with-boltguns",
+    "name": "DEATH COMPANY MARINES WITH BOLTGUNS",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 125,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D3",
+        "abilities": [
+          "Melta 2",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Feel No Pain",
+      "Oath of Moment",
+      "Black Rage",
+      "An Honourable Death in Combat"
+    ],
+    "modelGroups": {
+      "death-company-marines": {
+        "id": "death-company-marines",
+        "name": "Death Company Marines",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-marines": 5
+        },
+        "points": 125
+      },
+      {
+        "composition": {
+          "death-company-marines": 10
+        },
+        "points": 250
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Death Compamy Marines with Boltguns",
+      "Death Company",
+      "Grenades",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-marines-with-boltguns-and-jump-packs",
+    "name": "DEATH COMPANY MARINES WITH BOLTGUNS AND JUMP PACKS",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 140,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "boltgun",
+        "name": "Boltgun",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno pistol",
+        "range": 6,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -4,
+        "damage": "D3",
+        "abilities": [
+          "Melta 2",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma pistol - standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma pistol - supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Pistol"
+        ],
+        "profileGroup": "Plasma pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Feel No Pain",
+      "Oath of Moment",
+      "Black Rage",
+      "Berserk Fury"
+    ],
+    "modelGroups": {
+      "death-company-marines-with-jump-packs": {
+        "id": "death-company-marines-with-jump-packs",
+        "name": "Death Company Marines with Jump Packs",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-marines-with-jump-packs": 5
+        },
+        "points": 140
+      },
+      {
+        "composition": {
+          "death-company-marines-with-jump-packs": 10
+        },
+        "points": 280
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Death Company",
+      "Death Company Marines with boltguns and Jump Packs",
+      "Fly",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Jump Pack"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "death-company-marines-with-jump-packs",
+    "name": "Death Company Marines with Jump Packs",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 120,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "eviscerator",
+        "name": "Eviscerator",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "hand-flamer",
+        "name": "Hand Flamer",
+        "range": 9,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno Pistol",
+        "range": 9,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Close-quarters",
+          "Melta 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-standard",
+        "name": "Plasma Pistol - Standard",
+        "range": 12,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-pistol-supercharge",
+        "name": "Plasma Pistol - Supercharge",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Pistol",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Feel No Pain",
+      "Savage Fury",
+      "Black Rage"
+    ],
+    "modelGroups": {
+      "death-company-marines-with-jump-packs": {
+        "id": "death-company-marines-with-jump-packs",
+        "name": "Death Company Marines with Jump Packs",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [
+          {
+            "id": "group-1-death-company-marines-with-jump-packs-wgo-mfm-1-default-chainsword",
+            "name": "Chainsword",
+            "description": "Replace Chainsword: Chainsword",
+            "groupId": "group-1-death-company-marines-with-jump-packs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-marines-with-jump-packs-wgo-mfm-1-eviscerator"
+            ]
+          },
+          {
+            "id": "group-1-death-company-marines-with-jump-packs-wgo-mfm-1-eviscerator",
+            "name": "Eviscerator",
+            "description": "Replace Chainsword: Eviscerator",
+            "groupId": "group-1-death-company-marines-with-jump-packs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-death-company-marines-with-jump-packs-wgo-mfm-1-default-chainsword"
+            ]
+          },
+          {
+            "id": "group-2-death-company-marines-with-jump-packs-wgo-mfm-2-power-fist",
+            "name": "Power fist",
+            "description": "Power fist: Power fist",
+            "groupId": "group-2-death-company-marines-with-jump-packs-wgo-mfm-2"
+          },
+          {
+            "id": "group-3-death-company-marines-with-jump-packs-wgo-mfm-3-power-weapon",
+            "name": "Power weapon",
+            "description": "Power weapon: Power weapon",
+            "groupId": "group-3-death-company-marines-with-jump-packs-wgo-mfm-3"
+          },
+          {
+            "id": "group-4-death-company-marines-with-jump-packs-wgo-mfm-4-default-heavy-bolt-pistol",
+            "name": "Heavy bolt pistol",
+            "description": "Replace Heavy bolt pistol: Heavy bolt pistol",
+            "groupId": "group-4-death-company-marines-with-jump-packs-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-death-company-marines-with-jump-packs-wgo-mfm-4-plasma-pistol-death-company-marines-with-jump-packs"
+            ]
+          },
+          {
+            "id": "group-4-death-company-marines-with-jump-packs-wgo-mfm-4-plasma-pistol-death-company-marines-with-jump-packs",
+            "name": "Plasma pistol",
+            "description": "Replace Heavy bolt pistol: Plasma pistol",
+            "groupId": "group-4-death-company-marines-with-jump-packs-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-death-company-marines-with-jump-packs-wgo-mfm-4-default-heavy-bolt-pistol"
+            ]
+          },
+          {
+            "id": "group-5-death-company-marines-with-jump-packs-wgo-mfm-5-hand-flamer",
+            "name": "Hand flamer",
+            "description": "Hand flamer: Hand flamer",
+            "groupId": "group-5-death-company-marines-with-jump-packs-wgo-mfm-5"
+          },
+          {
+            "id": "group-6-death-company-marines-with-jump-packs-wgo-mfm-6-inferno-pistol",
+            "name": "Inferno pistol",
+            "description": "Inferno pistol: Inferno pistol",
+            "groupId": "group-6-death-company-marines-with-jump-packs-wgo-mfm-6"
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-death-company-marines-with-jump-packs-wgo-mfm-1",
+            "name": "Replace Chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-death-company-marines-with-jump-packs-wgo-mfm-1-default-chainsword"
+            ],
+            "replaces": [
+              "chainsword"
+            ]
+          },
+          {
+            "id": "group-2-death-company-marines-with-jump-packs-wgo-mfm-2",
+            "name": "Power fist",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          },
+          {
+            "id": "group-3-death-company-marines-with-jump-packs-wgo-mfm-3",
+            "name": "Power weapon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-4-death-company-marines-with-jump-packs-wgo-mfm-4",
+            "name": "Replace Heavy bolt pistol",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-4-death-company-marines-with-jump-packs-wgo-mfm-4-default-heavy-bolt-pistol"
+            ],
+            "replaces": [
+              "heavy-bolt-pistol"
+            ]
+          },
+          {
+            "id": "group-5-death-company-marines-with-jump-packs-wgo-mfm-5",
+            "name": "Hand flamer",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          },
+          {
+            "id": "group-6-death-company-marines-with-jump-packs-wgo-mfm-6",
+            "name": "Inferno pistol",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy bolt pistol",
+          "chainsword": "Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "death-company-marines-with-jump-packs": 5
+        },
+        "points": 120
+      },
+      {
+        "composition": {
+          "death-company-marines-with-jump-packs": 10
+        },
+        "points": 240
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "death-company-marines-with-jump-packs": 5
+            },
+            "points": 120
+          },
+          {
+            "composition": {
+              "death-company-marines-with-jump-packs": 10
+            },
+            "points": 240
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "death-company-marines-with-jump-packs": 5
+            },
+            "points": 150
+          },
+          {
+            "composition": {
+              "death-company-marines-with-jump-packs": 10
+            },
+            "points": 270
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Death Company",
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "furioso-dreadnought",
+    "name": "FURIOSO DREADNOUGHT",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 150,
+    "stats": {
+      "movement": 8,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blood-talons",
+        "name": "Blood talons",
+        "range": "Melee",
+        "attacks": 7,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "furioso-fist",
+        "name": "Furioso fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-furioso-fists",
+        "name": "Twin Furioso fists",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-frag-cannon",
+        "name": "Heavy frag cannon",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Rapid Fire D6"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Oath of Moment",
+      "Wrathful Rampage",
+      "Magna-grapple"
+    ],
+    "modelGroups": {
+      "furioso-dreadnought": {
+        "id": "furioso-dreadnought",
+        "name": "Furioso Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "furioso-dreadnought": 1
+        },
+        "points": 150
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Dreadnought",
+      "Furioso Dreadnought",
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "gabriel-seth",
+    "name": "GABRIEL SETH",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blood-reaver",
+        "name": "Blood Reaver",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Oath of Moment",
+      "Lord of Slaughter",
+      "Whirlwind of Gore"
+    ],
+    "modelGroups": {
+      "gabriel-seth": {
+        "id": "gabriel-seth",
+        "name": "Gabriel Seth",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "gabriel-seth": 1
+        },
+        "points": 90
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Chapter Master",
+      "Character",
+      "Epic Hero",
+      "Gabriel Seth",
+      "Grenades",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "lemartes",
+    "name": "Lemartes",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 110,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 5,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-blood-crozius",
+        "name": "The Blood Crozius",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Cleave 1",
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "absolvor-bolt-pistol",
+        "name": "Absolvor Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Leader",
+      "Feel No Pain",
+      "Fury Unbound",
+      "Guardian of the Lost"
+    ],
+    "modelGroups": {
+      "lemartes": {
+        "id": "lemartes",
+        "name": "Lemartes",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 5,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "absolvor-bolt-pistol-lemartes",
+          "the-blood-crozius"
+        ],
+        "wargearNames": {
+          "absolvor-bolt-pistol-lemartes": "Absolvor bolt pistol",
+          "the-blood-crozius": "The Blood Crozius"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lemartes": 1
+        },
+        "points": 110
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DEATH COMPANY MARINES WITH JUMP PACKS",
+        "targetId": "death-company-marines-with-jump-packs",
+        "targetFaction": "blood-angels"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaplain",
+      "Character",
+      "Death Company",
+      "Epic Hero",
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "librarian-dreadnought",
+    "name": "LIBRARIAN DREADNOUGHT",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 170,
+    "stats": {
+      "movement": 8,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 8,
+      "leadership": 6,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "furioso-fist",
+        "name": "Furioso fist",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "furioso-force-halberd",
+        "name": "Furioso force halberd",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": "D6+3",
+        "abilities": [
+          "Extra Attacks",
+          "Psychic"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "blood-lance-focused-witchfire",
+        "name": "Blood Lance - focused witchfire",
+        "range": 18,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+3",
+        "abilities": [
+          "Hazardous",
+          "Psychic",
+          "Sustained Hits D3"
+        ],
+        "profileGroup": "Blood Lance",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blood-lance-witchfire",
+        "name": "Blood Lance - witchfire",
+        "range": 18,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": "D6",
+        "abilities": [
+          "Psychic",
+          "Sustained Hits D3"
+        ],
+        "profileGroup": "Blood Lance",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Oath of Moment",
+      "Shield of Sanguinius (Aura, Psychic)",
+      {
+        "name": "Wings of Sanguinius (Psychic)",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "librarian-dreadnought": {
+        "id": "librarian-dreadnought",
+        "name": "Librarian Dreadnought",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 8,
+          "leadership": 6,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "librarian-dreadnought": 1
+        },
+        "points": 170
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Dreadnought",
+      "Imperium",
+      "Librarian Dreadnought",
+      "Psyker",
+      "Smoke",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "sanguinary-guard",
+    "name": "Sanguinary Guard",
+    "faction": "Blood Angels",
+    "role": "ELITES",
+    "basePoints": 135,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "encarmine-weapon",
+        "name": "Encarmine Weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "angelus-boltgun",
+        "name": "Angelus Boltgun",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "inferno-pistol",
+        "name": "Inferno Pistol",
+        "range": 9,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": "D3+2",
+        "abilities": [
+          "Close-quarters",
+          "Melta 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Angelic Visage",
+      "Heirs of Azkaellon"
+    ],
+    "modelGroups": {
+      "sanguinary-guard": {
+        "id": "sanguinary-guard",
+        "name": "Sanguinary Guard",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [
+          {
+            "id": "group-1-sanguinary-guard-wgo-mfm-1-default-angelus-boltgun",
+            "name": "Angelus boltgun",
+            "description": "Replace Angelus boltgun: Angelus boltgun",
+            "groupId": "group-1-sanguinary-guard-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sanguinary-guard-wgo-mfm-1-inferno-pistol-sanguinary-guard"
+            ]
+          },
+          {
+            "id": "group-1-sanguinary-guard-wgo-mfm-1-inferno-pistol-sanguinary-guard",
+            "name": "Inferno pistol",
+            "description": "Replace Angelus boltgun: Inferno pistol",
+            "groupId": "group-1-sanguinary-guard-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sanguinary-guard-wgo-mfm-1-default-angelus-boltgun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "angelus-boltgun",
+          "encarmine-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sanguinary-guard-wgo-mfm-1",
+            "name": "Replace Angelus boltgun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sanguinary-guard-wgo-mfm-1-default-angelus-boltgun"
+            ],
+            "replaces": [
+              "angelus-boltgun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "angelus-boltgun": "Angelus boltgun",
+          "encarmine-weapon": "Encarmine Weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sanguinary-guard": 3
+        },
+        "points": 135
+      },
+      {
+        "composition": {
+          "sanguinary-guard": 6
+        },
+        "points": 290
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "sanguinary-guard": 3
+            },
+            "points": 135
+          },
+          {
+            "composition": {
+              "sanguinary-guard": 6
+            },
+            "points": 290
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "sanguinary-guard": 3
+            },
+            "points": 155
+          },
+          {
+            "composition": {
+              "sanguinary-guard": 6
+            },
+            "points": 310
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Explosives",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "sanguinary-priest",
+    "name": "Sanguinary Priest",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainsword",
+        "name": "Chainsword",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "absolvor-bolt-pistol",
+        "name": "Absolvor Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Support",
+      "Blood Chalice",
+      {
+        "name": "Narthecium (Once per turn, per unit)",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Support"
+    ],
+    "modelGroups": {
+      "sanguinary-priest": {
+        "id": "sanguinary-priest",
+        "name": "Sanguinary Priest",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "absolvor-bolt-pistol",
+          "chainsword-sanguinary-priest"
+        ],
+        "wargearNames": {
+          "absolvor-bolt-pistol": "Absolvor bolt pistol",
+          "chainsword-sanguinary-priest": "Chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sanguinary-priest": 1
+        },
+        "points": 60
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "COMPANY HEROES",
+        "targetId": "company-heroes",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "DESOLATION SQUAD",
+        "targetId": "desolation-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "HELLBLASTER SQUAD",
+        "targetId": "hellblaster-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "sanguinary-priest-with-jump-pack",
+    "name": "SANGUINARY PRIEST WITH JUMP PACK",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "astartes-chainsword",
+        "name": "Astartes chainsword",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      "Oath of Moment",
+      "Sanguinary Priest",
+      "Blood Chalice"
+    ],
+    "modelGroups": {
+      "sanguinary-priest": {
+        "id": "sanguinary-priest",
+        "name": "Sanguinary Priest",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sanguinary-priest": 1
+        },
+        "points": 100
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Fly",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Sanguinary Priest"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "the-sanguinor",
+    "name": "The Sanguinor",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 110,
+    "stats": {
+      "movement": 12,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 7,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "encarmine-broadsword",
+        "name": "Encarmine Broadsword",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Fights First",
+      "Lone Operative",
+      "Aura of Fervour",
+      {
+        "name": "Miraculous Saviour (Once per battle, per army)",
+        "phase": [
+          "Charge"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "the-sanguinor": {
+        "id": "the-sanguinor",
+        "name": "The Sanguinor",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 7,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "encarmine-broadsword"
+        ],
+        "wargearNames": {
+          "encarmine-broadsword": "Encarmine broadsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "the-sanguinor": 1
+        },
+        "points": 110
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  },
+  {
+    "id": "tycho-the-lost",
+    "name": "TYCHO THE LOST",
+    "faction": "Blood Angels",
+    "role": "HQ",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 2,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dead-mans-hand",
+        "name": "Dead Man’s Hand",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "blood-song",
+        "name": "Blood Song",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Melta 2"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Leader",
+      "Feel No Pain",
+      "Oath of Moment",
+      "Forlorn Hero",
+      "Black Rage",
+      "Death Vision of Sanguinius"
+    ],
+    "modelGroups": {
+      "tycho-the-lost": {
+        "id": "tycho-the-lost",
+        "name": "Tycho the Lost",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 2,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tycho-the-lost": 1
+        },
+        "points": 90
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DEATH COMPANY MARINES WITH BOLTGUNS",
+        "targetId": "death-company-marines-with-boltguns",
+        "targetFaction": "blood-angels"
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Epic Hero",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Tycho the Lost"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Blood Angels"
+    ]
+  }
+]

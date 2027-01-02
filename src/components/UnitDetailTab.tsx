@@ -31,6 +31,7 @@ import UnitCompositionSection from './UnitCompositionSection';
 import UnitEnhancementSection from './UnitEnhancementSection';
 import UnitModelsSection from './UnitModelsSection';
 import UnitStatsCard from './UnitStatsCard';
+import UnitUnresolvedNote from './UnitUnresolvedNote';
 
 interface UnitDetailTabProps {
   unit: Unit;
@@ -151,6 +152,7 @@ export default function UnitDetailTab({
           <UnitCompositionSection unit={unit} onQuantityChange={handleQuantityChange} />
         )}
         {abilities.length > 0 && <UnitAbilitiesSection abilities={abilities} />}
+        <UnitUnresolvedNote unit={drawn} />
       </div>
     </div>
   );

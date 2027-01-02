@@ -1475,26 +1475,32 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
     expect(storage.length).toBe(1);
   });
 
-  it('loads a stored 11th army as 11th, not gated, and saves it back unchanged', async () => {
-    const text = textOf([record({ edition: '11th', subFaction: 'Blood Angels' })]);
-    const storage = holding(text);
-    // The default loader and the real 11th definition: no data, so every roster is refused.
-    const outcome = await loadArmiesFromStorage(storage);
-    expect(outcome.armies[0]).toMatchObject({ edition: '11th', subFaction: 'Blood Angels' });
-    expect(outcome.armies[0].battleline[0].missingDatasheet).toBe(true);
-    expect(outcome.notice).toBe(
-      'The Blood Angels (11th Edition) faction data could not be loaded, so those units show as unavailable and are not counted in points. Your choices for them are kept; reload the page to try again.'
-    );
-    expect(backups(storage)).toEqual([]);
-    saveArmiesToStorage(storage, outcome.armies);
-    expect(savedArmy(storage)).toEqual({
-      ...JSON.parse(text).armies[0],
-      detachments: ['War Horde'],
-    });
+  it('loads a stored 11th army as 11th and suppresses failed-roster notice while 11th is hidden', async () => {
+    const restore = fakeEleventhEdition({ selectable: false });
+    try {
+      const text = textOf([record({ edition: '11th', subFaction: 'Blood Angels' })]);
+      const storage = holding(text);
+      const outcome = await loadArmiesFromStorage(
+        storage,
+        fakeEditionLoader(() => true).loadRoster
+      );
+      expect(outcome.armies[0]).toMatchObject({ edition: '11th', subFaction: 'Blood Angels' });
+      expect(outcome.armies[0].battleline[0].missingDatasheet).toBe(true);
+      // Hidden (unselectable) edition load notice is suppressed while hidden (11.03a).
+      expect(outcome.notice).toBeNull();
+      expect(backups(storage)).toEqual([]);
+      saveArmiesToStorage(storage, outcome.armies);
+      expect(savedArmy(storage)).toEqual({
+        ...JSON.parse(text).armies[0],
+        detachments: ['War Horde'],
+      });
+    } finally {
+      restore();
+    }
   });
 
-  it('names each edition’s failed roster in the notice', async () => {
-    const restore = fakeEleventhEdition();
+  it('names each selectable edition’s failed roster in the notice and omits reload wording for unknown rosters', async () => {
+    const restore = fakeEleventhEdition({ selectable: true });
     try {
       const storage = holding(textOf([record(), record({ id: 'e2', edition: '11th' })]));
       const outcome = await loadArmiesFromStorage(
@@ -1504,6 +1510,15 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
       expect(outcome.notice).toContain(
         'The Space Marines and Space Marines (11th Edition) faction data could not be loaded'
       );
+      expect(outcome.notice).toContain('reload the page');
+
+      const unknownStorage = holding(textOf([record({ faction: 'Unknown Faction' })]));
+      const unknownOutcome = await loadArmiesFromStorage(
+        unknownStorage,
+        fakeEditionLoader(() => true).loadRoster
+      );
+      expect(unknownOutcome.notice).toContain('The Unknown Faction faction data is not available');
+      expect(unknownOutcome.notice).not.toContain('reload the page');
     } finally {
       restore();
     }

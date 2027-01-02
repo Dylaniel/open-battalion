@@ -1,0 +1,4724 @@
+[
+  {
+    "id": "arkanyst-evaluator",
+    "name": "Arkanyst Evaluator",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "transmatter-inverter-full-charge",
+        "name": "Transmatter inverter - Full charge",
+        "range": 18,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Rapid Fire 2"
+        ],
+        "profileGroup": "Transmatter inverter",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "transmatter-inverter-half-charge",
+        "name": "Transmatter inverter - Half charge",
+        "range": 12,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Transmatter inverter",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "transmatter-inverter-overcharge",
+        "name": "Transmatter inverter - Overcharge",
+        "range": 24,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Hazardous",
+          "Overcharge",
+          "Rapid Fire 3"
+        ],
+        "profileGroup": "Transmatter inverter",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Deadly Demise",
+      "Science Guild Support",
+      "Resource Transmutation",
+      "Overcharge"
+    ],
+    "modelGroups": {
+      "arkanyst-evaluator": {
+        "id": "arkanyst-evaluator",
+        "name": "Arkanyst Evaluator",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "transmatter-inverter",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "transmatter-inverter": "Transmatter inverter",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "arkanyst-evaluator": 1
+        },
+        "points": 70
+      }
+    ],
+    "keywords": [
+      "Arkanyst Evaluator",
+      "Character",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "berehk-stornbrow",
+    "name": "Berehk Stornbröw",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 5,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "kromloks-revenge-graviton-strikes",
+        "name": "Kromlôk’s Revenge - Graviton strikes",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [
+          "Anti-Monster 3+",
+          "Anti-Vehicle 3+"
+        ],
+        "profileGroup": "Kromlôk’s Revenge",
+        "weaponSkill": 2
+      },
+      {
+        "id": "kromloks-revenge-plasma-sweeps",
+        "name": "Kromlôk’s Revenge - Plasma sweeps",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Kromlôk’s Revenge",
+        "weaponSkill": 2
+      },
+      {
+        "id": "warforge-gauntlets",
+        "name": "Warforge Gauntlets",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Feel No Pain",
+      "Leader",
+      "Prioritised Efficiency",
+      "Break the Foe",
+      "Relentless Avalanche",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "berehk-stornbrow": {
+        "id": "berehk-stornbrow",
+        "name": "Berehk Stornbröw",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "kromloks-revenge",
+          "warforge-gauntlets"
+        ],
+        "wargearNames": {
+          "kromloks-revenge": "Kromlôk’s Revenge",
+          "warforge-gauntlets": "Warforge Gauntlets"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "berehk-stornbrow": 1
+        },
+        "points": 85
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CTHONIAN BESERKS",
+        "targetId": "cthonian-beserks",
+        "targetFaction": "leagues-of-votann"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Berehk Stornbröw",
+      "Character",
+      "Cthonian",
+      "Epic Hero",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "brokhyr-iron-master",
+    "name": "Brôkhyr Iron-master",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 70,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 4,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "graviton-hammer",
+        "name": "Graviton hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster 3+",
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "manipulator-arms",
+        "name": "Manipulator arms",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plasma-torch",
+        "name": "Plasma torch",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "autoch-pattern-bolt-pistol",
+        "name": "Autoch-pattern bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "graviton-rifle",
+        "name": "Graviton rifle",
+        "range": 18,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster 3+",
+          "Anti-Vehicle 3+"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "las-beam-cutter",
+        "name": "Las-beam cutter",
+        "range": 6,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Leader",
+      "Brôkhyr Guild Support",
+      "Multispectral Visor",
+      {
+        "name": "Forgewrought Expertise",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "brokhyr-iron-master": {
+        "id": "brokhyr-iron-master",
+        "name": "Brôkhyr Iron-master",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "graviton-rifle",
+          "graviton-hammer"
+        ],
+        "wargearNames": {
+          "graviton-rifle": "Graviton rifle",
+          "graviton-hammer": "Graviton hammer"
+        }
+      },
+      "ironkin-assistant": {
+        "id": "ironkin-assistant",
+        "name": "Ironkin Assistant",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "las-beam-cutter",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "las-beam-cutter": "Las-beam cutter",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      },
+      "e-cog-with-autoch-pattern-bolt-pistol": {
+        "id": "e-cog-with-autoch-pattern-bolt-pistol",
+        "name": "E-COG with Autoch-pattern Bolt Pistol",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "close-combat-weapon",
+          "autoch-pattern-bolt-pistol-brokhyr-iron-master"
+        ],
+        "wargearNames": {
+          "close-combat-weapon": "Close combat weapon",
+          "autoch-pattern-bolt-pistol-brokhyr-iron-master": "Autoch-pattern bolt pistol"
+        }
+      },
+      "e-cog-with-plasma-torch": {
+        "id": "e-cog-with-plasma-torch",
+        "name": "E-COG with Plasma Torch",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "plasma-torch"
+        ],
+        "wargearNames": {
+          "plasma-torch": "Plasma torch"
+        }
+      },
+      "e-cog-with-manipulator-arms": {
+        "id": "e-cog-with-manipulator-arms",
+        "name": "E-COG with Manipulator Arms",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "manipulator-arms"
+        ],
+        "wargearNames": {
+          "manipulator-arms": "Manipulator arms"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "brokhyr-iron-master": 1,
+          "ironkin-assistant": 1,
+          "e-cog-with-autoch-pattern-bolt-pistol": 1,
+          "e-cog-with-plasma-torch": 1,
+          "e-cog-with-manipulator-arms": 1
+        },
+        "points": 70
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "BRÔKHYR THUNDERKYN",
+        "targetId": "brokhyr-thunderkyn",
+        "targetFaction": "leagues-of-votann"
+      },
+      {
+        "name": "HEARTHKYN WARRIORS",
+        "targetId": "hearthkyn-warriors",
+        "targetFaction": "leagues-of-votann"
+      }
+    ],
+    "keywords": [
+      "Brôkhyr",
+      "Character",
+      "Infantry",
+      "Iron-master"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "brokhyr-thunderkyn",
+    "name": "Brôkhyr Thunderkyn",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "bolt-cannon",
+        "name": "Bolt cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "graviton-blast-cannon",
+        "name": "Graviton blast cannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster 3+",
+          "Anti-Vehicle 3+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "sp-conversion-beamer",
+        "name": "SP conversion beamer",
+        "range": 24,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Conversion",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Breaching Fire",
+      "Conversion"
+    ],
+    "modelGroups": {
+      "brokhyr-thunderkyn": {
+        "id": "brokhyr-thunderkyn",
+        "name": "Brôkhyr Thunderkyn",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [
+          {
+            "id": "group-1-brokhyr-thunderkyn-wgo-mfm-1-default-bolt-cannon",
+            "name": "Bolt cannon",
+            "description": "Replace Bolt cannon: Bolt cannon",
+            "groupId": "group-1-brokhyr-thunderkyn-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-brokhyr-thunderkyn-wgo-mfm-1-sp-conversion-beamer",
+              "group-1-brokhyr-thunderkyn-wgo-mfm-1-graviton-blast-cannon"
+            ]
+          },
+          {
+            "id": "group-1-brokhyr-thunderkyn-wgo-mfm-1-sp-conversion-beamer",
+            "name": "SP conversion beamer",
+            "description": "Replace Bolt cannon: SP conversion beamer",
+            "groupId": "group-1-brokhyr-thunderkyn-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-brokhyr-thunderkyn-wgo-mfm-1-default-bolt-cannon",
+              "group-1-brokhyr-thunderkyn-wgo-mfm-1-graviton-blast-cannon"
+            ]
+          },
+          {
+            "id": "group-1-brokhyr-thunderkyn-wgo-mfm-1-graviton-blast-cannon",
+            "name": "Graviton blast cannon",
+            "description": "Replace Bolt cannon: Graviton blast cannon",
+            "groupId": "group-1-brokhyr-thunderkyn-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-brokhyr-thunderkyn-wgo-mfm-1-default-bolt-cannon",
+              "group-1-brokhyr-thunderkyn-wgo-mfm-1-sp-conversion-beamer"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon-brokhyr-thunderkyn",
+          "bolt-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-brokhyr-thunderkyn-wgo-mfm-1",
+            "name": "Replace Bolt cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-brokhyr-thunderkyn-wgo-mfm-1-default-bolt-cannon"
+            ],
+            "replaces": [
+              "bolt-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon-brokhyr-thunderkyn": "Close combat weapon",
+          "bolt-cannon": "Bolt cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "brokhyr-thunderkyn": 3
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "brokhyr-thunderkyn": 6
+        },
+        "points": 170
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "brokhyr-thunderkyn": 3
+            },
+            "points": 80
+          },
+          {
+            "composition": {
+              "brokhyr-thunderkyn": 6
+            },
+            "points": 170
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "brokhyr-thunderkyn": 3
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "brokhyr-thunderkyn": 6
+            },
+            "points": 180
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Brôkhyr",
+      "Exoframe",
+      "Infantry",
+      "Thunderkyn"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "buri-aegnirssen",
+    "name": "Buri Aegnirssen",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 85,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bane-strike",
+        "name": "Bane - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Precision"
+        ],
+        "profileGroup": "Bane",
+        "weaponSkill": 2
+      },
+      {
+        "id": "bane-sweep",
+        "name": "Bane - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Bane",
+        "weaponSkill": 2
+      },
+      {
+        "id": "autoch-pattern-bolt-pistol",
+        "name": "Autoch-pattern bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Strategic Commander",
+      "Lone Operative",
+      "Stealth",
+      "Grudge-fuelled Fortitude",
+      {
+        "name": "Unhinged Vengeance",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "buri-aegnirssen": {
+        "id": "buri-aegnirssen",
+        "name": "Buri Aegnirssen",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "autoch-pattern-bolt-pistol-buri-aegnirssen",
+          "bane"
+        ],
+        "wargearNames": {
+          "autoch-pattern-bolt-pistol-buri-aegnirssen": "Autoch-pattern bolt pistol",
+          "bane": "Bane"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "buri-aegnirssen": 1
+        },
+        "points": 85
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Buri Aegnirssen",
+      "Character",
+      "Epic Hero",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "cthonian-beserks",
+    "name": "Cthonian Beserks",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 6,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "concussion-maul",
+        "name": "Concussion maul",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster 3+",
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "heavy-plasma-axe",
+        "name": "Heavy plasma axe",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-concussion-gauntlet",
+        "name": "Twin concussion gauntlet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "mole-grenade-launcher",
+        "name": "Mole grenade launcher",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Feel No Pain",
+      "Cyberstimms",
+      "Subterranean Explosives"
+    ],
+    "modelGroups": {
+      "cthonian-beserks": {
+        "id": "cthonian-beserks",
+        "name": "Cthonian Beserks",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 6,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [
+          {
+            "id": "group-1-cthonian-beserks-wgo-mfm-1-default-heavy-plasma-axe",
+            "name": "Heavy plasma axe",
+            "description": "Replace Heavy plasma axe: Heavy plasma axe",
+            "groupId": "group-1-cthonian-beserks-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-cthonian-beserks-wgo-mfm-1-concussion-maul"
+            ]
+          },
+          {
+            "id": "group-1-cthonian-beserks-wgo-mfm-1-concussion-maul",
+            "name": "Concussion maul",
+            "description": "Replace Heavy plasma axe: Concussion maul",
+            "groupId": "group-1-cthonian-beserks-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-cthonian-beserks-wgo-mfm-1-default-heavy-plasma-axe"
+            ]
+          },
+          {
+            "id": "group-2-cthonian-beserks-wgo-mfm-2-heavy-plasma-axe-mole-grenade-launcher",
+            "name": "Mole grenade launcher and Heavy plasma axe",
+            "description": "Wargear Option: Mole grenade launcher and Heavy plasma axe",
+            "groupId": "group-2-cthonian-beserks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-cthonian-beserks-wgo-mfm-2-concussion-maul-mole-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-2-cthonian-beserks-wgo-mfm-2-concussion-maul-mole-grenade-launcher",
+            "name": "Mole grenade launcher and Concussion maul",
+            "description": "Wargear Option: Mole grenade launcher and Concussion maul",
+            "groupId": "group-2-cthonian-beserks-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-cthonian-beserks-wgo-mfm-2-heavy-plasma-axe-mole-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-3-cthonian-beserks-wgo-mfm-3-twin-concussion-gauntlet",
+            "name": "Twin concussion gauntlet",
+            "description": "Twin concussion gauntlet: Twin concussion gauntlet",
+            "groupId": "group-3-cthonian-beserks-wgo-mfm-3"
+          }
+        ],
+        "equippedWargear": [
+          "heavy-plasma-axe"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-cthonian-beserks-wgo-mfm-1",
+            "name": "Replace Heavy plasma axe",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-cthonian-beserks-wgo-mfm-1-default-heavy-plasma-axe"
+            ],
+            "replaces": [
+              "heavy-plasma-axe"
+            ]
+          },
+          {
+            "id": "group-2-cthonian-beserks-wgo-mfm-2",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          },
+          {
+            "id": "group-3-cthonian-beserks-wgo-mfm-3",
+            "name": "Twin concussion gauntlet",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": [],
+            "perModels": 5
+          }
+        ],
+        "wargearNames": {
+          "heavy-plasma-axe": "Heavy plasma axe"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cthonian-beserks": 5
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "cthonian-beserks": 10
+        },
+        "points": 180
+      }
+    ],
+    "keywords": [
+      "Beserks",
+      "Cthonian",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "cthonian-earthshakers",
+    "name": "Cthonian Earthshakers",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 100,
+    "stats": {
+      "movement": 4,
+      "toughness": 6,
+      "save": 4,
+      "wounds": 6,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "plasma-picks",
+        "name": "Plasma picks",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autoch-pattern-bolt-pistol",
+        "name": "Autoch-pattern bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "breacher-ordnance",
+        "name": "Breacher ordnance",
+        "range": 24,
+        "attacks": "D6+1",
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Heavy",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "tremor-shells",
+        "name": "Tremor shells",
+        "range": 36,
+        "attacks": "D6+4",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Heavy",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 5
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      {
+        "name": "Destabilising Quakes",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Geomantic Hunters",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "cthonian-earthshakers": {
+        "id": "cthonian-earthshakers",
+        "name": "Cthonian Earthshakers",
+        "category": "follower",
+        "stats": {
+          "movement": 4,
+          "toughness": 6,
+          "save": 4,
+          "wounds": 6,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "group-1-cthonian-earthshakers-wgo-mfm-1-default-breacher-ordnance",
+            "name": "Breacher ordnance",
+            "description": "Replace Breacher ordnance: Breacher ordnance",
+            "groupId": "group-1-cthonian-earthshakers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-cthonian-earthshakers-wgo-mfm-1-tremor-shells"
+            ]
+          },
+          {
+            "id": "group-1-cthonian-earthshakers-wgo-mfm-1-tremor-shells",
+            "name": "Tremor shells",
+            "description": "Replace Breacher ordnance: Tremor shells",
+            "groupId": "group-1-cthonian-earthshakers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-cthonian-earthshakers-wgo-mfm-1-default-breacher-ordnance"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "autoch-pattern-bolt-pistol",
+          "breacher-ordnance",
+          "plasma-picks"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-cthonian-earthshakers-wgo-mfm-1",
+            "name": "Replace Breacher ordnance",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-cthonian-earthshakers-wgo-mfm-1-default-breacher-ordnance"
+            ],
+            "replaces": [
+              "breacher-ordnance"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "autoch-pattern-bolt-pistol": "Autoch-pattern bolt pistol",
+          "breacher-ordnance": "Breacher ordnance",
+          "plasma-picks": "Plasma picks"
+        },
+        "equippedCounts": {
+          "autoch-pattern-bolt-pistol": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cthonian-earthshakers": 2
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Artillery",
+      "Cthonian",
+      "Earthshakers",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "einhyr-champion",
+    "name": "Einhyr Champion",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "darkstar-axe",
+        "name": "Darkstar axe",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "mass-hammer",
+        "name": "Mass hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autoch-pattern-combi-bolter",
+        "name": "Autoch-pattern combi-bolter",
+        "range": 24,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Leader",
+      "Exemplar of the Einhyr",
+      "Mass Driver Accelerators",
+      "Teleport Crest",
+      "Weavefield Crest"
+    ],
+    "modelGroups": {
+      "einhyr-champion": {
+        "id": "einhyr-champion",
+        "name": "Einhyr Champion",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-einhyr-champion-wgo-mfm-1-default-mass-hammer",
+            "name": "Mass hammer",
+            "description": "Replace Mass hammer: Mass hammer",
+            "groupId": "group-1-einhyr-champion-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-einhyr-champion-wgo-mfm-1-darkstar-axe"
+            ]
+          },
+          {
+            "id": "group-1-einhyr-champion-wgo-mfm-1-darkstar-axe",
+            "name": "Darkstar axe",
+            "description": "Replace Mass hammer: Darkstar axe",
+            "groupId": "group-1-einhyr-champion-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-einhyr-champion-wgo-mfm-1-default-mass-hammer"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-champion-wgo-mfm-2-default-weavefield-crest",
+            "name": "weavefield crest",
+            "description": "Replace weavefield crest: weavefield crest",
+            "groupId": "group-2-einhyr-champion-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-einhyr-champion-wgo-mfm-2-teleport-crest"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-champion-wgo-mfm-2-teleport-crest",
+            "name": "teleport crest",
+            "description": "Replace weavefield crest: teleport crest",
+            "groupId": "group-2-einhyr-champion-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-einhyr-champion-wgo-mfm-2-default-weavefield-crest"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "weavefield-crest",
+          "mass-hammer",
+          "autoch-pattern-combi-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-einhyr-champion-wgo-mfm-1",
+            "name": "Replace Mass hammer",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-einhyr-champion-wgo-mfm-1-default-mass-hammer"
+            ],
+            "replaces": [
+              "mass-hammer"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-champion-wgo-mfm-2",
+            "name": "Replace weavefield crest",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-einhyr-champion-wgo-mfm-2-default-weavefield-crest"
+            ],
+            "replaces": [
+              "weavefield-crest"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "weavefield-crest": "weavefield crest",
+          "mass-hammer": "Mass hammer",
+          "autoch-pattern-combi-bolter": "Autoch-pattern combi-bolter"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "einhyr-champion": 1
+        },
+        "points": 65
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "EINHYR HEARTHGUARD",
+        "targetId": "einhyr-hearthguard",
+        "targetFaction": "leagues-of-votann"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Einhyr Champion",
+      "Exoarmour",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "einhyr-hearthguard",
+    "name": "Einhyr Hearthguard",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 130,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "concussion-gauntlet",
+        "name": "Concussion gauntlet",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "graviton-hammer",
+        "name": "Graviton hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Anti-Monster 3+",
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plasma-blade-gauntlet",
+        "name": "Plasma blade gauntlet",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "etacarn-plasma-gun",
+        "name": "EtaCarn plasma gun",
+        "range": 24,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "exoarmour-grenade-launcher",
+        "name": "Exoarmour grenade launcher",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "volkanite-disintegrator",
+        "name": "Volkanite disintegrator",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Decisive Destruction",
+      "Teleport Crest",
+      "Weavefield crest"
+    ],
+    "modelGroups": {
+      "hesyr": {
+        "id": "hesyr",
+        "name": "Hesyr",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-einhyr-hearthguard-wgo-mfm-1-default-etacarn-plasma-gun",
+            "name": "EtaCarn plasma gun",
+            "description": "Replace EtaCarn plasma gun: EtaCarn plasma gun",
+            "groupId": "group-1-einhyr-hearthguard-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-einhyr-hearthguard-wgo-mfm-1-volkanite-disintegrator"
+            ]
+          },
+          {
+            "id": "group-1-einhyr-hearthguard-wgo-mfm-1-volkanite-disintegrator",
+            "name": "Volkanite disintegrator",
+            "description": "Replace EtaCarn plasma gun: Volkanite disintegrator",
+            "groupId": "group-1-einhyr-hearthguard-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-einhyr-hearthguard-wgo-mfm-1-default-etacarn-plasma-gun"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-hearthguard-wgo-mfm-3-default-weavefield-crest",
+            "name": "weavefield crest",
+            "description": "Replace weavefield crest: weavefield crest",
+            "groupId": "group-2-einhyr-hearthguard-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-einhyr-hearthguard-wgo-mfm-3-teleport-crest"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-hearthguard-wgo-mfm-3-teleport-crest",
+            "name": "teleport crest",
+            "description": "Replace weavefield crest: teleport crest",
+            "groupId": "group-2-einhyr-hearthguard-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-einhyr-hearthguard-wgo-mfm-3-default-weavefield-crest"
+            ]
+          },
+          {
+            "id": "group-3-einhyr-hearthguard-wgo-mfm-5-default-concussion-gauntlet",
+            "name": "Concussion gauntlet",
+            "description": "Replace Concussion gauntlet: Concussion gauntlet",
+            "groupId": "group-3-einhyr-hearthguard-wgo-mfm-5",
+            "exclusiveWith": [
+              "group-3-einhyr-hearthguard-wgo-mfm-5-plasma-blade-gauntlet",
+              "group-3-einhyr-hearthguard-wgo-mfm-5-graviton-hammer"
+            ]
+          },
+          {
+            "id": "group-3-einhyr-hearthguard-wgo-mfm-5-plasma-blade-gauntlet",
+            "name": "Plasma blade gauntlet",
+            "description": "Replace Concussion gauntlet: Plasma blade gauntlet",
+            "groupId": "group-3-einhyr-hearthguard-wgo-mfm-5",
+            "exclusiveWith": [
+              "group-3-einhyr-hearthguard-wgo-mfm-5-default-concussion-gauntlet",
+              "group-3-einhyr-hearthguard-wgo-mfm-5-graviton-hammer"
+            ]
+          },
+          {
+            "id": "group-3-einhyr-hearthguard-wgo-mfm-5-graviton-hammer",
+            "name": "Graviton hammer",
+            "description": "Replace Concussion gauntlet: Graviton hammer",
+            "groupId": "group-3-einhyr-hearthguard-wgo-mfm-5",
+            "exclusiveWith": [
+              "group-3-einhyr-hearthguard-wgo-mfm-5-default-concussion-gauntlet",
+              "group-3-einhyr-hearthguard-wgo-mfm-5-plasma-blade-gauntlet"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "weavefield-crest",
+          "exoarmour-grenade-launcher",
+          "etacarn-plasma-gun",
+          "concussion-gauntlet"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-einhyr-hearthguard-wgo-mfm-1",
+            "name": "Replace EtaCarn plasma gun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-einhyr-hearthguard-wgo-mfm-1-default-etacarn-plasma-gun"
+            ],
+            "replaces": [
+              "etacarn-plasma-gun"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-hearthguard-wgo-mfm-3",
+            "name": "Replace weavefield crest",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-einhyr-hearthguard-wgo-mfm-3-default-weavefield-crest"
+            ],
+            "replaces": [
+              "weavefield-crest"
+            ]
+          },
+          {
+            "id": "group-3-einhyr-hearthguard-wgo-mfm-5",
+            "name": "Replace Concussion gauntlet",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-einhyr-hearthguard-wgo-mfm-5-default-concussion-gauntlet"
+            ],
+            "replaces": [
+              "concussion-gauntlet"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "weavefield-crest": "weavefield crest",
+          "exoarmour-grenade-launcher": "Exoarmour grenade launcher",
+          "etacarn-plasma-gun": "EtaCarn plasma gun",
+          "concussion-gauntlet": "Concussion gauntlet"
+        }
+      },
+      "hearthguard": {
+        "id": "hearthguard",
+        "name": "Hearthguard",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-einhyr-hearthguard-wgo-mfm-2-default-concussion-gauntlet",
+            "name": "Concussion gauntlet",
+            "description": "Replace Concussion gauntlet: Concussion gauntlet",
+            "groupId": "group-1-einhyr-hearthguard-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-einhyr-hearthguard-wgo-mfm-2-plasma-blade-gauntlet"
+            ]
+          },
+          {
+            "id": "group-1-einhyr-hearthguard-wgo-mfm-2-plasma-blade-gauntlet",
+            "name": "Plasma blade gauntlet",
+            "description": "Replace Concussion gauntlet: Plasma blade gauntlet",
+            "groupId": "group-1-einhyr-hearthguard-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-einhyr-hearthguard-wgo-mfm-2-default-concussion-gauntlet"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-hearthguard-wgo-mfm-4-default-etacarn-plasma-gun",
+            "name": "EtaCarn plasma gun",
+            "description": "Replace EtaCarn plasma gun: EtaCarn plasma gun",
+            "groupId": "group-2-einhyr-hearthguard-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-einhyr-hearthguard-wgo-mfm-4-volkanite-disintegrator"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-hearthguard-wgo-mfm-4-volkanite-disintegrator",
+            "name": "Volkanite disintegrator",
+            "description": "Replace EtaCarn plasma gun: Volkanite disintegrator",
+            "groupId": "group-2-einhyr-hearthguard-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-einhyr-hearthguard-wgo-mfm-4-default-etacarn-plasma-gun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "etacarn-plasma-gun",
+          "concussion-gauntlet",
+          "exoarmour-grenade-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-einhyr-hearthguard-wgo-mfm-2",
+            "name": "Replace Concussion gauntlet",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-einhyr-hearthguard-wgo-mfm-2-default-concussion-gauntlet"
+            ],
+            "replaces": [
+              "concussion-gauntlet"
+            ]
+          },
+          {
+            "id": "group-2-einhyr-hearthguard-wgo-mfm-4",
+            "name": "Replace EtaCarn plasma gun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-einhyr-hearthguard-wgo-mfm-4-default-etacarn-plasma-gun"
+            ],
+            "replaces": [
+              "etacarn-plasma-gun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "etacarn-plasma-gun": "EtaCarn plasma gun",
+          "concussion-gauntlet": "Concussion gauntlet",
+          "exoarmour-grenade-launcher": "Exoarmour grenade launcher"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hesyr": 1,
+          "hearthguard": 4
+        },
+        "points": 130
+      },
+      {
+        "composition": {
+          "hesyr": 1,
+          "hearthguard": 9
+        },
+        "points": 270
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "hesyr": 1,
+              "hearthguard": 4
+            },
+            "points": 130
+          },
+          {
+            "composition": {
+              "hesyr": 1,
+              "hearthguard": 9
+            },
+            "points": 270
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "hesyr": 1,
+              "hearthguard": 4
+            },
+            "points": 140
+          },
+          {
+            "composition": {
+              "hesyr": 1,
+              "hearthguard": 9
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Einhyr Hearthguard",
+      "Exoarmour",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "grimnyr",
+    "name": "Grimnyr",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 4,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ancestral-ward-stave",
+        "name": "Ancestral ward stave",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "ancestral-wrath-focused-witchfire",
+        "name": "Ancestral Wrath - Focused witchfire",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Hazardous",
+          "Psychic"
+        ],
+        "profileGroup": "Ancestral Wrath",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "ancestral-wrath-witchfire",
+        "name": "Ancestral Wrath - Witchfire",
+        "range": 24,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Psychic"
+        ],
+        "profileGroup": "Ancestral Wrath",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "autoch-pattern-bolter",
+        "name": "Autoch-pattern bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Leader",
+      "Fortify",
+      "Grimnyr’s Regard"
+    ],
+    "modelGroups": {
+      "grimnyr": {
+        "id": "grimnyr",
+        "name": "Grimnyr",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "ancestral-ward-stave",
+          "ancestral-wrath"
+        ],
+        "wargearNames": {
+          "ancestral-ward-stave": "Ancestral ward stave",
+          "ancestral-wrath": "Ancestral Wrath"
+        }
+      },
+      "corvs": {
+        "id": "corvs",
+        "name": "CORVs",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "autoch-pattern-bolter",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "autoch-pattern-bolter": "Autoch-pattern bolter",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "grimnyr": 1,
+          "corvs": 2
+        },
+        "points": 65
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "HEARTHKYN WARRIORS",
+        "targetId": "hearthkyn-warriors",
+        "targetFaction": "leagues-of-votann"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Grimnyr",
+      "Infantry",
+      "Psyker"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "hearthkyn-warriors",
+    "name": "Hearthkyn Warriors",
+    "faction": "Leagues of Votann",
+    "role": "TROOPS",
+    "basePoints": 90,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 4,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plasma-knife",
+        "name": "Plasma knife",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "theyns-melee-weapon",
+        "name": "Theyn’s melee weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "autoch-pattern-bolt-pistol",
+        "name": "Autoch-pattern bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "autoch-pattern-bolter",
+        "name": "Autoch-pattern bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "etacarn-plasma-beamer",
+        "name": "EtaCarn plasma beamer",
+        "range": 18,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits D3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "hylas-auto-rifle",
+        "name": "HYLas auto rifle",
+        "range": 24,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "hylas-rotary-cannon",
+        "name": "HYLas rotary cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "ion-blaster",
+        "name": "Ion blaster",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "l7-missile-launcher-blast",
+        "name": "L7 missile launcher - Blast",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "L7 missile launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "l7-missile-launcher-focused",
+        "name": "L7 missile launcher - Focused",
+        "range": 24,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "profileGroup": "L7 missile launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "magna-rail-rifle",
+        "name": "Magna-rail rifle",
+        "range": 18,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Devastating Wounds",
+          "Heavy"
+        ],
+        "ballisticSkill": 5
+      },
+      {
+        "id": "theyns-pistol",
+        "name": "Theyn’s pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Feel No Pain",
+      "Luck Has. Need Keeps. Toil Earns.",
+      "Panspectral Scanning",
+      "Weavefield crest"
+    ],
+    "modelGroups": {
+      "theyn": {
+        "id": "theyn",
+        "name": "Theyn",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-hearthkyn-warriors-wgo-mfm-1-theyns-melee-weapon",
+            "name": "Theyn’s melee weapon",
+            "description": "Theyn’s melee weapon: Theyn’s melee weapon",
+            "groupId": "group-1-hearthkyn-warriors-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-2-default-autoch-pattern-bolter",
+            "name": "Autoch-pattern bolter",
+            "description": "Replace Autoch-pattern bolter: Autoch-pattern bolter",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-2-ion-blaster",
+              "group-2-hearthkyn-warriors-wgo-mfm-2-theyns-pistol"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-2-ion-blaster",
+            "name": "Ion blaster",
+            "description": "Replace Autoch-pattern bolter: Ion blaster",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-2-default-autoch-pattern-bolter",
+              "group-2-hearthkyn-warriors-wgo-mfm-2-theyns-pistol"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-2-theyns-pistol",
+            "name": "Theyn’s pistol",
+            "description": "Replace Autoch-pattern bolter: Theyn’s pistol",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-2-default-autoch-pattern-bolter",
+              "group-2-hearthkyn-warriors-wgo-mfm-2-ion-blaster"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "weavefield-crest",
+          "autoch-pattern-bolter",
+          "autoch-pattern-bolt-pistol",
+          "close-combat-weapon-hearthkyn-warriors"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hearthkyn-warriors-wgo-mfm-1",
+            "name": "Theyn’s melee weapon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-2",
+            "name": "Replace Autoch-pattern bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-hearthkyn-warriors-wgo-mfm-2-default-autoch-pattern-bolter"
+            ],
+            "replaces": [
+              "autoch-pattern-bolter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "weavefield-crest": "weavefield crest",
+          "autoch-pattern-bolter": "Autoch-pattern bolter",
+          "autoch-pattern-bolt-pistol": "Autoch-pattern bolt pistol",
+          "close-combat-weapon-hearthkyn-warriors": "Close combat weapon"
+        }
+      },
+      "hearthkyn-warriors": {
+        "id": "hearthkyn-warriors",
+        "name": "Hearthkyn Warriors",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-hearthkyn-warriors-wgo-mfm-3-default-autoch-pattern-bolter",
+            "name": "Autoch-pattern bolter",
+            "description": "Replace Autoch-pattern bolter: Autoch-pattern bolter",
+            "groupId": "group-1-hearthkyn-warriors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-hearthkyn-warriors-wgo-mfm-3-plasma-knife"
+            ]
+          },
+          {
+            "id": "group-1-hearthkyn-warriors-wgo-mfm-3-plasma-knife",
+            "name": "Plasma knife",
+            "description": "Replace Autoch-pattern bolter: Plasma knife",
+            "groupId": "group-1-hearthkyn-warriors-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-hearthkyn-warriors-wgo-mfm-3-default-autoch-pattern-bolter"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-4-ion-blaster",
+            "name": "Ion blaster",
+            "description": "Wargear Option: Ion blaster",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-4-magna-rail-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-l7-missile-launcher-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-auto-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-rotary-cannon-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-etacarn-plasma-beamer"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-4-magna-rail-rifle",
+            "name": "Magna-rail rifle",
+            "description": "Wargear Option: Magna-rail rifle",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-4-ion-blaster",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-l7-missile-launcher-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-auto-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-rotary-cannon-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-etacarn-plasma-beamer"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-4-l7-missile-launcher-hearthkyn-warriors",
+            "name": "L7 missile launcher",
+            "description": "Wargear Option: L7 missile launcher",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-4-ion-blaster",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-magna-rail-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-auto-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-rotary-cannon-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-etacarn-plasma-beamer"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-auto-rifle",
+            "name": "HYLas auto rifle",
+            "description": "Wargear Option: HYLas auto rifle",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-4-ion-blaster",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-magna-rail-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-l7-missile-launcher-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-rotary-cannon-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-etacarn-plasma-beamer"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-rotary-cannon-hearthkyn-warriors",
+            "name": "HYLas rotary cannon",
+            "description": "Wargear Option: HYLas rotary cannon",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-4-ion-blaster",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-magna-rail-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-l7-missile-launcher-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-auto-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-etacarn-plasma-beamer"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-4-etacarn-plasma-beamer",
+            "name": "EtaCarn plasma beamer",
+            "description": "Wargear Option: EtaCarn plasma beamer",
+            "groupId": "group-2-hearthkyn-warriors-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-2-hearthkyn-warriors-wgo-mfm-4-ion-blaster",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-magna-rail-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-l7-missile-launcher-hearthkyn-warriors",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-auto-rifle",
+              "group-2-hearthkyn-warriors-wgo-mfm-4-hylas-rotary-cannon-hearthkyn-warriors"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "autoch-pattern-bolt-pistol",
+          "close-combat-weapon-hearthkyn-warriors",
+          "autoch-pattern-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hearthkyn-warriors-wgo-mfm-3",
+            "name": "Replace Autoch-pattern bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hearthkyn-warriors-wgo-mfm-3-default-autoch-pattern-bolter"
+            ],
+            "replaces": [
+              "autoch-pattern-bolter"
+            ]
+          },
+          {
+            "id": "group-2-hearthkyn-warriors-wgo-mfm-4",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "autoch-pattern-bolt-pistol": "Autoch-pattern bolt pistol",
+          "close-combat-weapon-hearthkyn-warriors": "Close combat weapon",
+          "autoch-pattern-bolter": "Autoch-pattern bolter"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "theyn": 1,
+          "hearthkyn-warriors": 9
+        },
+        "points": 90
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Grenades",
+      "Hearthkyn Warriors",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "hekaton-land-fortress",
+    "name": "Hekaton Land Fortress",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 250,
+    "stats": {
+      "movement": 10,
+      "toughness": 12,
+      "save": 2,
+      "wounds": 16,
+      "leadership": 7,
+      "objectiveControl": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-wheels",
+        "name": "Armoured wheels",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "cyclic-ion-cannon",
+        "name": "Cyclic ion cannon",
+        "range": 24,
+        "attacks": "D6+2",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-magna-rail-cannon",
+        "name": "Heavy magna-rail cannon",
+        "range": 30,
+        "attacks": 2,
+        "strength": 18,
+        "armourPenetration": -4,
+        "damage": "D6+4",
+        "abilities": [
+          "Devastating Wounds",
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "hekaton-warhead",
+        "name": "Hekaton warhead",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "One Shot"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "matr-autocannon",
+        "name": "MATR autocannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "sp-heavy-conversion-beamer",
+        "name": "SP heavy conversion beamer",
+        "range": 24,
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [
+          "Conversion",
+          "Lethal Hits"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-bolt-cannon",
+        "name": "Twin bolt cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-ion-beamer",
+        "name": "Twin ion beamer",
+        "range": 18,
+        "attacks": "D3+1",
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Deadly Demise",
+      "MultiCOG Targeting",
+      "Panspectral Scanner",
+      "Damaged: 1-5 WOUNDS REMAINING",
+      "Transport",
+      "Conversion",
+      "One Shot"
+    ],
+    "modelGroups": {
+      "hekaton-land-fortress": {
+        "id": "hekaton-land-fortress",
+        "name": "Hekaton Land Fortress",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 12,
+          "save": 2,
+          "wounds": 16,
+          "leadership": 7,
+          "objectiveControl": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-hekaton-land-fortress-wgo-mfm-1-default-twin-bolt-cannon-twin-bolt-cannon",
+            "name": "2x Twin bolt cannon",
+            "description": "Replace 2x Twin bolt cannon: 2x Twin bolt cannon",
+            "groupId": "group-1-hekaton-land-fortress-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hekaton-land-fortress-wgo-mfm-1-twin-ion-beamer-twin-ion-beamer"
+            ]
+          },
+          {
+            "id": "group-1-hekaton-land-fortress-wgo-mfm-1-twin-ion-beamer-twin-ion-beamer",
+            "name": "2x Twin ion beamer",
+            "description": "Replace 2x Twin bolt cannon: 2x Twin ion beamer",
+            "groupId": "group-1-hekaton-land-fortress-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hekaton-land-fortress-wgo-mfm-1-default-twin-bolt-cannon-twin-bolt-cannon"
+            ]
+          },
+          {
+            "id": "group-2-hekaton-land-fortress-wgo-mfm-2-twin-ion-beamer",
+            "name": "Twin ion beamer",
+            "description": "Twin ion beamer: Twin ion beamer",
+            "groupId": "group-2-hekaton-land-fortress-wgo-mfm-2"
+          },
+          {
+            "id": "group-3-hekaton-land-fortress-wgo-mfm-3-default-panspectral-scanner",
+            "name": "Panspectral Scanner",
+            "description": "Replace Panspectral Scanner: Panspectral Scanner",
+            "groupId": "group-3-hekaton-land-fortress-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-hekaton-land-fortress-wgo-mfm-3-hekaton-warhead"
+            ]
+          },
+          {
+            "id": "group-3-hekaton-land-fortress-wgo-mfm-3-hekaton-warhead",
+            "name": "Hekaton warhead",
+            "description": "Replace Panspectral Scanner: Hekaton warhead",
+            "groupId": "group-3-hekaton-land-fortress-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-hekaton-land-fortress-wgo-mfm-3-default-panspectral-scanner"
+            ]
+          },
+          {
+            "id": "group-4-hekaton-land-fortress-wgo-mfm-4-default-cyclic-ion-cannon",
+            "name": "Cyclic ion cannon",
+            "description": "Replace Cyclic ion cannon: Cyclic ion cannon",
+            "groupId": "group-4-hekaton-land-fortress-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-hekaton-land-fortress-wgo-mfm-4-heavy-magna-rail-cannon",
+              "group-4-hekaton-land-fortress-wgo-mfm-4-sp-heavy-conversion-beamer"
+            ]
+          },
+          {
+            "id": "group-4-hekaton-land-fortress-wgo-mfm-4-heavy-magna-rail-cannon",
+            "name": "Heavy magna-rail cannon",
+            "description": "Replace Cyclic ion cannon: Heavy magna-rail cannon",
+            "groupId": "group-4-hekaton-land-fortress-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-hekaton-land-fortress-wgo-mfm-4-default-cyclic-ion-cannon",
+              "group-4-hekaton-land-fortress-wgo-mfm-4-sp-heavy-conversion-beamer"
+            ]
+          },
+          {
+            "id": "group-4-hekaton-land-fortress-wgo-mfm-4-sp-heavy-conversion-beamer",
+            "name": "SP heavy conversion beamer",
+            "description": "Replace Cyclic ion cannon: SP heavy conversion beamer",
+            "groupId": "group-4-hekaton-land-fortress-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-hekaton-land-fortress-wgo-mfm-4-default-cyclic-ion-cannon",
+              "group-4-hekaton-land-fortress-wgo-mfm-4-heavy-magna-rail-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "cyclic-ion-cannon",
+          "matr-autocannon",
+          "twin-bolt-cannon",
+          "armoured-wheels",
+          "panspectral-scanner"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hekaton-land-fortress-wgo-mfm-1",
+            "name": "Replace 2x Twin bolt cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hekaton-land-fortress-wgo-mfm-1-default-twin-bolt-cannon-twin-bolt-cannon"
+            ],
+            "replaces": [
+              "twin-bolt-cannon"
+            ]
+          },
+          {
+            "id": "group-2-hekaton-land-fortress-wgo-mfm-2",
+            "name": "Twin ion beamer",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-hekaton-land-fortress-wgo-mfm-3",
+            "name": "Replace Panspectral Scanner",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-hekaton-land-fortress-wgo-mfm-3-default-panspectral-scanner"
+            ],
+            "replaces": [
+              "panspectral-scanner"
+            ]
+          },
+          {
+            "id": "group-4-hekaton-land-fortress-wgo-mfm-4",
+            "name": "Replace Cyclic ion cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-4-hekaton-land-fortress-wgo-mfm-4-default-cyclic-ion-cannon"
+            ],
+            "replaces": [
+              "cyclic-ion-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "cyclic-ion-cannon": "Cyclic ion cannon",
+          "matr-autocannon": "MATR autocannon",
+          "twin-bolt-cannon": "Twin bolt cannon",
+          "armoured-wheels": "Armoured wheels",
+          "panspectral-scanner": "Panspectral Scanner"
+        },
+        "equippedCounts": {
+          "twin-bolt-cannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hekaton-land-fortress": 1
+        },
+        "points": 250
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "hekaton-land-fortress": 1
+            },
+            "points": 250
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "hekaton-land-fortress": 1
+            },
+            "points": 270
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Frame",
+      "Hekaton Land Fortress",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "hernkyn-pioneers",
+    "name": "Hernkyn Pioneers",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 12,
+      "toughness": 6,
+      "save": 4,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "plasma-knife",
+        "name": "Plasma knife",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "bolt-revolver",
+        "name": "Bolt revolver",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "bolt-shotgun",
+        "name": "Bolt shotgun",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "hylas-rotary-cannon",
+        "name": "HYLas rotary cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "ion-beamer",
+        "name": "Ion beamer",
+        "range": 18,
+        "attacks": "D3+1",
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "magna-coil-autocannon",
+        "name": "Magna-coil autocannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Scouts",
+      "Outflanking Mag-Riders",
+      "Rollbar Searchlight",
+      "Panspectral Scanner",
+      "Multiwave Comms Array"
+    ],
+    "modelGroups": {
+      "hernkyn-pioneers": {
+        "id": "hernkyn-pioneers",
+        "name": "Hernkyn Pioneers",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 4,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [
+          {
+            "id": "group-1-hernkyn-pioneers-wgo-mfm-1-rollbar-searchlight",
+            "name": "Rollbar Searchlight",
+            "description": "Rollbar Searchlight: Rollbar Searchlight",
+            "groupId": "group-1-hernkyn-pioneers-wgo-mfm-1",
+            "unitMax": 1
+          },
+          {
+            "id": "group-2-hernkyn-pioneers-wgo-mfm-2-panspectral-scanner",
+            "name": "Panspectral Scanner",
+            "description": "Panspectral Scanner: Panspectral Scanner",
+            "groupId": "group-2-hernkyn-pioneers-wgo-mfm-2",
+            "unitMax": 1
+          },
+          {
+            "id": "group-3-hernkyn-pioneers-wgo-mfm-3-hylas-rotary-cannon",
+            "name": "HYLas rotary cannon",
+            "description": "Wargear Option: HYLas rotary cannon",
+            "groupId": "group-3-hernkyn-pioneers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-hernkyn-pioneers-wgo-mfm-3-ion-beamer"
+            ]
+          },
+          {
+            "id": "group-3-hernkyn-pioneers-wgo-mfm-3-ion-beamer",
+            "name": "Ion beamer",
+            "description": "Wargear Option: Ion beamer",
+            "groupId": "group-3-hernkyn-pioneers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-hernkyn-pioneers-wgo-mfm-3-hylas-rotary-cannon"
+            ]
+          },
+          {
+            "id": "group-4-hernkyn-pioneers-wgo-mfm-4-multiwave-comms-array",
+            "name": "Multiwave Comms Array",
+            "description": "Multiwave Comms Array: Multiwave Comms Array",
+            "groupId": "group-4-hernkyn-pioneers-wgo-mfm-4",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "bolt-revolver",
+          "bolt-shotgun",
+          "magna-coil-autocannon",
+          "plasma-knife"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hernkyn-pioneers-wgo-mfm-1",
+            "name": "Rollbar Searchlight",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-hernkyn-pioneers-wgo-mfm-2",
+            "name": "Panspectral Scanner",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-hernkyn-pioneers-wgo-mfm-3",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-4-hernkyn-pioneers-wgo-mfm-4",
+            "name": "Multiwave Comms Array",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "bolt-revolver": "Bolt revolver",
+          "bolt-shotgun": "Bolt shotgun",
+          "magna-coil-autocannon": "Magna-coil autocannon",
+          "plasma-knife": "Plasma knife"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hernkyn-pioneers": 3
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "hernkyn-pioneers": 6
+        },
+        "points": 170
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "hernkyn-pioneers": 3
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "hernkyn-pioneers": 6
+            },
+            "points": 170
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "hernkyn-pioneers": 3
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "hernkyn-pioneers": 6
+            },
+            "points": 180
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Grenades",
+      "Hernkyn",
+      "Mounted",
+      "Pioneers"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "hernkyn-yaegirs",
+    "name": "Hernkyn Yaegirs",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plasma-knife",
+        "name": "Plasma knife",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "apm-launcher",
+        "name": "APM launcher",
+        "range": 24,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Anti-Monster 3+",
+          "Anti-Vehicle 3+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "bolt-revolver",
+        "name": "Bolt revolver",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "bolt-shotgun",
+        "name": "Bolt shotgun",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "magna-coil-rifle",
+        "name": "Magna-coil rifle",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Precision"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Infiltrators",
+      {
+        "name": "Pragmatic Hunters",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "yaegir-theyn": {
+        "id": "yaegir-theyn",
+        "name": "Yaegir Theyn",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-2-default-bolt-shotgun",
+            "name": "Bolt shotgun",
+            "description": "Replace Bolt shotgun: Bolt shotgun",
+            "groupId": "group-1-hernkyn-yaegirs-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-2-bolt-revolver-plasma-knife"
+            ]
+          },
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-2-bolt-revolver-plasma-knife",
+            "name": "Bolt revolver and Plasma knife",
+            "description": "Replace Bolt shotgun: Bolt revolver and Plasma knife",
+            "groupId": "group-1-hernkyn-yaegirs-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-2-default-bolt-shotgun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-shotgun",
+          "close-combat-weapon-hernkyn-yaegirs"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-2",
+            "name": "Replace Bolt shotgun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-2-default-bolt-shotgun"
+            ],
+            "replaces": [
+              "bolt-shotgun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-shotgun": "Bolt shotgun",
+          "close-combat-weapon-hernkyn-yaegirs": "Close combat weapon"
+        }
+      },
+      "hernkyn-yaegirs": {
+        "id": "hernkyn-yaegirs",
+        "name": "Hernkyn Yaegirs",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-1-default-bolt-shotgun",
+            "name": "Bolt shotgun",
+            "description": "Replace Bolt shotgun: Bolt shotgun",
+            "groupId": "group-1-hernkyn-yaegirs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-magna-coil-rifle",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-apm-launcher",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-bolt-revolver-plasma-knife"
+            ]
+          },
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-1-magna-coil-rifle",
+            "name": "Magna-coil rifle",
+            "description": "Replace Bolt shotgun: Magna-coil rifle",
+            "groupId": "group-1-hernkyn-yaegirs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-default-bolt-shotgun",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-apm-launcher",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-bolt-revolver-plasma-knife"
+            ]
+          },
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-1-apm-launcher",
+            "name": "APM launcher",
+            "description": "Replace Bolt shotgun: APM launcher",
+            "groupId": "group-1-hernkyn-yaegirs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-default-bolt-shotgun",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-magna-coil-rifle",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-bolt-revolver-plasma-knife"
+            ]
+          },
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-1-bolt-revolver-plasma-knife",
+            "name": "Plasma knife and Bolt revolver",
+            "description": "Replace Bolt shotgun: Plasma knife and Bolt revolver",
+            "groupId": "group-1-hernkyn-yaegirs-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-default-bolt-shotgun",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-magna-coil-rifle",
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-apm-launcher"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon-hernkyn-yaegirs",
+          "bolt-shotgun"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-hernkyn-yaegirs-wgo-mfm-1",
+            "name": "Replace Bolt shotgun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-hernkyn-yaegirs-wgo-mfm-1-default-bolt-shotgun"
+            ],
+            "replaces": [
+              "bolt-shotgun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon-hernkyn-yaegirs": "Close combat weapon",
+          "bolt-shotgun": "Bolt shotgun"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "yaegir-theyn": 1,
+          "hernkyn-yaegirs": 9
+        },
+        "points": 90
+      }
+    ],
+    "keywords": [
+      "Grenades",
+      "Hernkyn",
+      "Infantry",
+      "Yaegirs"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "ironkin-steeljacks-with-heavy-volkanite-disintegrators",
+    "name": "Ironkin Steeljacks with Heavy Volkanite Disintegrators",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 80,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "plasma-knife",
+        "name": "Plasma knife",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "plasma-sword",
+        "name": "Plasma sword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autoch-pattern-bolter",
+        "name": "Autoch-pattern bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-volkanite-disintegrator",
+        "name": "Heavy volkanite disintegrator",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Purge Response",
+      "Preymark Crest"
+    ],
+    "modelGroups": {
+      "steeljack-theyn": {
+        "id": "steeljack-theyn",
+        "name": "Steeljack Theyn",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1-default-heavy-volkanite-disintegrator-plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators",
+            "name": "Heavy volkanite disintegrator and Plasma knife",
+            "description": "Replace Heavy volkanite disintegrator and Plasma knife: Heavy volkanite disintegrator and Plasma knife",
+            "groupId": "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1-autoch-pattern-bolter-ironkin-steeljacks-with-heavy-volkanite-disintegrators-plasma-sword"
+            ]
+          },
+          {
+            "id": "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1-autoch-pattern-bolter-ironkin-steeljacks-with-heavy-volkanite-disintegrators-plasma-sword",
+            "name": "Autoch-pattern bolter and Plasma sword",
+            "description": "Replace Heavy volkanite disintegrator and Plasma knife: Autoch-pattern bolter and Plasma sword",
+            "groupId": "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1-default-heavy-volkanite-disintegrator-plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-volkanite-disintegrator",
+          "plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators",
+          "preymark-crest"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1",
+            "name": "Replace Heavy volkanite disintegrator and Plasma knife",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ironkin-steeljacks-with-heavy-volkanite-disintegrators-wgo-mfm-1-default-heavy-volkanite-disintegrator-plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators"
+            ],
+            "replaces": [
+              "heavy-volkanite-disintegrator",
+              "plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-volkanite-disintegrator": "Heavy volkanite disintegrator",
+          "plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators": "Plasma knife",
+          "preymark-crest": "Preymark Crest"
+        }
+      },
+      "ironkin-steeljacks": {
+        "id": "ironkin-steeljacks",
+        "name": "Ironkin Steeljacks",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-volkanite-disintegrator",
+          "plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators"
+        ],
+        "wargearNames": {
+          "heavy-volkanite-disintegrator": "Heavy volkanite disintegrator",
+          "plasma-knife-ironkin-steeljacks-with-heavy-volkanite-disintegrators": "Plasma knife"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "steeljack-theyn": 1,
+          "ironkin-steeljacks": 2
+        },
+        "points": 80
+      },
+      {
+        "composition": {
+          "steeljack-theyn": 1,
+          "ironkin-steeljacks": 5
+        },
+        "points": 170
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 2
+            },
+            "points": 80
+          },
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 5
+            },
+            "points": 170
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 2
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 5
+            },
+            "points": 180
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Infantry",
+      "Ironkin Steeljacks",
+      "Ironkin Steeljacks with Heavy Volkanite Disintegrators"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "ironkin-steeljacks-with-melee-weapons",
+    "name": "Ironkin Steeljacks with Melee Weapons",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "concussion-gauntlet",
+        "name": "Concussion gauntlet",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plasma-sword",
+        "name": "Plasma sword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autoch-pattern-bolter",
+        "name": "Autoch-pattern bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Merciless Eradication",
+      "Preymark Crest"
+    ],
+    "modelGroups": {
+      "steeljack-theyn": {
+        "id": "steeljack-theyn",
+        "name": "Steeljack Theyn",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2-default-plasma-sword",
+            "name": "Plasma sword",
+            "description": "Replace Plasma sword: Plasma sword",
+            "groupId": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2-concussion-gauntlet-ironkin-steeljacks-with-melee-weapons"
+            ]
+          },
+          {
+            "id": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2-concussion-gauntlet-ironkin-steeljacks-with-melee-weapons",
+            "name": "Concussion gauntlet",
+            "description": "Replace Plasma sword: Concussion gauntlet",
+            "groupId": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2-default-plasma-sword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "autoch-pattern-bolter-ironkin-steeljacks-with-melee-weapons",
+          "plasma-sword",
+          "preymark-crest"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2",
+            "name": "Replace Plasma sword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-2-default-plasma-sword"
+            ],
+            "replaces": [
+              "plasma-sword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "autoch-pattern-bolter-ironkin-steeljacks-with-melee-weapons": "Autoch-pattern bolter",
+          "plasma-sword": "Plasma sword",
+          "preymark-crest": "Preymark Crest"
+        }
+      },
+      "ironkin-steeljacks": {
+        "id": "ironkin-steeljacks",
+        "name": "Ironkin Steeljacks",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1-default-plasma-sword",
+            "name": "Plasma sword",
+            "description": "Replace Plasma sword: Plasma sword",
+            "groupId": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1-concussion-gauntlet-ironkin-steeljacks-with-melee-weapons"
+            ]
+          },
+          {
+            "id": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1-concussion-gauntlet-ironkin-steeljacks-with-melee-weapons",
+            "name": "Concussion gauntlet",
+            "description": "Replace Plasma sword: Concussion gauntlet",
+            "groupId": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1-default-plasma-sword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "autoch-pattern-bolter-ironkin-steeljacks-with-melee-weapons",
+          "plasma-sword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1",
+            "name": "Replace Plasma sword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ironkin-steeljacks-with-melee-weapons-wgo-mfm-1-default-plasma-sword"
+            ],
+            "replaces": [
+              "plasma-sword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "autoch-pattern-bolter-ironkin-steeljacks-with-melee-weapons": "Autoch-pattern bolter",
+          "plasma-sword": "Plasma sword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "steeljack-theyn": 1,
+          "ironkin-steeljacks": 2
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "steeljack-theyn": 1,
+          "ironkin-steeljacks": 5
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 2
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 5
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 2
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "steeljack-theyn": 1,
+              "ironkin-steeljacks": 5
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Infantry",
+      "Ironkin Steeljacks",
+      "Ironkin Steeljacks with Melee Weapons"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "kahl",
+    "name": "Kâhl",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 75,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "forgewrought-plasma-axe",
+        "name": "Forgewrought plasma axe",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "mass-gauntlet",
+        "name": "Mass gauntlet",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "autoch-pattern-combi-bolter",
+        "name": "Autoch-pattern combi-bolter",
+        "range": 24,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "volkanite-disintegrator",
+        "name": "Volkanite disintegrator",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Strategic Commander",
+      "Leader",
+      "Kindred Hero",
+      "Seized Opportunity",
+      "Rampart Crest",
+      "Teleport Crest"
+    ],
+    "modelGroups": {
+      "kahl": {
+        "id": "kahl",
+        "name": "Kâhl",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-kahl-wgo-mfm-1-default-autoch-pattern-combi-bolter",
+            "name": "Autoch-pattern combi-bolter",
+            "description": "Replace Autoch-pattern combi-bolter: Autoch-pattern combi-bolter",
+            "groupId": "group-1-kahl-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kahl-wgo-mfm-1-volkanite-disintegrator-kahl"
+            ]
+          },
+          {
+            "id": "group-1-kahl-wgo-mfm-1-volkanite-disintegrator-kahl",
+            "name": "Volkanite disintegrator",
+            "description": "Replace Autoch-pattern combi-bolter: Volkanite disintegrator",
+            "groupId": "group-1-kahl-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kahl-wgo-mfm-1-default-autoch-pattern-combi-bolter"
+            ]
+          },
+          {
+            "id": "group-2-kahl-wgo-mfm-2-default-rampart-crest",
+            "name": "rampart crest",
+            "description": "Replace rampart crest: rampart crest",
+            "groupId": "group-2-kahl-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kahl-wgo-mfm-2-teleport-crest"
+            ]
+          },
+          {
+            "id": "group-2-kahl-wgo-mfm-2-teleport-crest",
+            "name": "teleport crest",
+            "description": "Replace rampart crest: teleport crest",
+            "groupId": "group-2-kahl-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kahl-wgo-mfm-2-default-rampart-crest"
+            ]
+          },
+          {
+            "id": "group-3-kahl-wgo-mfm-3-default-forgewrought-plasma-axe",
+            "name": "Forgewrought plasma axe",
+            "description": "Replace Forgewrought plasma axe: Forgewrought plasma axe",
+            "groupId": "group-3-kahl-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-kahl-wgo-mfm-3-mass-gauntlet"
+            ]
+          },
+          {
+            "id": "group-3-kahl-wgo-mfm-3-mass-gauntlet",
+            "name": "Mass gauntlet",
+            "description": "Replace Forgewrought plasma axe: Mass gauntlet",
+            "groupId": "group-3-kahl-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-kahl-wgo-mfm-3-default-forgewrought-plasma-axe"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "forgewrought-plasma-axe",
+          "rampart-crest",
+          "autoch-pattern-combi-bolter"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kahl-wgo-mfm-1",
+            "name": "Replace Autoch-pattern combi-bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-kahl-wgo-mfm-1-default-autoch-pattern-combi-bolter"
+            ],
+            "replaces": [
+              "autoch-pattern-combi-bolter"
+            ]
+          },
+          {
+            "id": "group-2-kahl-wgo-mfm-2",
+            "name": "Replace rampart crest",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-kahl-wgo-mfm-2-default-rampart-crest"
+            ],
+            "replaces": [
+              "rampart-crest"
+            ]
+          },
+          {
+            "id": "group-3-kahl-wgo-mfm-3",
+            "name": "Replace Forgewrought plasma axe",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-kahl-wgo-mfm-3-default-forgewrought-plasma-axe"
+            ],
+            "replaces": [
+              "forgewrought-plasma-axe"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "forgewrought-plasma-axe": "Forgewrought plasma axe",
+          "rampart-crest": "rampart crest",
+          "autoch-pattern-combi-bolter": "Autoch-pattern combi-bolter"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kahl": 1
+        },
+        "points": 75
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "EINHYR HEARTHGUARD",
+        "targetId": "einhyr-hearthguard",
+        "targetFaction": "leagues-of-votann"
+      },
+      {
+        "name": "HEARTHKYN WARRIORS",
+        "targetId": "hearthkyn-warriors",
+        "targetFaction": "leagues-of-votann"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Infantry",
+      "Kâhl"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "kapricus-carrier",
+    "name": "Kapricus Carrier",
+    "faction": "Leagues of Votann",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 70,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": 4,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "magna-coil-autocannon",
+        "name": "Magna-coil autocannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-magna-coil-autocannon",
+        "name": "Twin magna-coil autocannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Deadly Demise",
+      "Firing Deck",
+      "Scouts",
+      "Scanner Uplinks",
+      "Smoke Launcher",
+      "Transport"
+    ],
+    "modelGroups": {
+      "kapricus-carrier": {
+        "id": "kapricus-carrier",
+        "name": "Kapricus Carrier",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": 4,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-kapricus-carrier-wgo-mfm-1-smoke-launcher",
+            "name": "smoke launcher",
+            "description": "smoke launcher: smoke launcher",
+            "groupId": "group-1-kapricus-carrier-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "magna-coil-autocannon",
+          "twin-magna-coil-autocannon",
+          "armoured-hull"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kapricus-carrier-wgo-mfm-1",
+            "name": "smoke launcher",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "magna-coil-autocannon": "Magna-coil autocannon",
+          "twin-magna-coil-autocannon": "Twin magna-coil autocannon",
+          "armoured-hull": "Armoured hull"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kapricus-carrier": 1
+        },
+        "points": 70
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "kapricus-carrier": 1
+            },
+            "points": 70
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "kapricus-carrier": 1
+            },
+            "points": 80
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Carrier",
+      "Dedicated Transport",
+      "Fly",
+      "Hernkyn",
+      "Kapricus",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "kapricus-defenders",
+    "name": "Kapricus Defenders",
+    "faction": "Leagues of Votann",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 7,
+      "save": 4,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hylas-rotary-cannon",
+        "name": "HYLas rotary cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "magna-rail-cannon",
+        "name": "Magna-rail cannon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D3+3",
+        "abilities": [
+          "Devastating Wounds",
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-magna-coil-autocannon",
+        "name": "Twin magna-coil autocannon",
+        "range": 24,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Deadly Demise",
+      "Scouts",
+      "Opportunistic Manoeuvre",
+      "Smoke Launcher"
+    ],
+    "modelGroups": {
+      "kapricus-defenders": {
+        "id": "kapricus-defenders",
+        "name": "Kapricus Defenders",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 7,
+          "save": 4,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 2,
+        "availableOptions": [
+          {
+            "id": "group-1-kapricus-defenders-wgo-mfm-1-default-magna-rail-cannon",
+            "name": "Magna-rail cannon",
+            "description": "Replace Magna-rail cannon: Magna-rail cannon",
+            "groupId": "group-1-kapricus-defenders-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kapricus-defenders-wgo-mfm-1-hylas-rotary-cannon-kapricus-defenders"
+            ]
+          },
+          {
+            "id": "group-1-kapricus-defenders-wgo-mfm-1-hylas-rotary-cannon-kapricus-defenders",
+            "name": "HYLas rotary cannon",
+            "description": "Replace Magna-rail cannon: HYLas rotary cannon",
+            "groupId": "group-1-kapricus-defenders-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kapricus-defenders-wgo-mfm-1-default-magna-rail-cannon"
+            ]
+          },
+          {
+            "id": "group-2-kapricus-defenders-wgo-mfm-2-smoke-launcher",
+            "name": "smoke launcher",
+            "description": "smoke launcher: smoke launcher",
+            "groupId": "group-2-kapricus-defenders-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "magna-rail-cannon",
+          "twin-magna-coil-autocannon",
+          "armoured-hull"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kapricus-defenders-wgo-mfm-1",
+            "name": "Replace Magna-rail cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-kapricus-defenders-wgo-mfm-1-default-magna-rail-cannon"
+            ],
+            "replaces": [
+              "magna-rail-cannon"
+            ]
+          },
+          {
+            "id": "group-2-kapricus-defenders-wgo-mfm-2",
+            "name": "smoke launcher",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "magna-rail-cannon": "Magna-rail cannon",
+          "twin-magna-coil-autocannon": "Twin magna-coil autocannon",
+          "armoured-hull": "Armoured hull"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kapricus-defenders": 1
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "kapricus-defenders": 2
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "kapricus-defenders": 1
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "kapricus-defenders": 2
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "kapricus-defenders": 1
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "kapricus-defenders": 2
+            },
+            "points": 170
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Defenders",
+      "Fly",
+      "Hernkyn",
+      "Kapricus",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "memnyr-strategist",
+    "name": "Memnyr Strategist",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 45,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 4,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "autoch-pattern-bolt-pistol",
+        "name": "Autoch-pattern bolt pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Leader",
+      {
+        "name": "Computational Mastermind",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Predictive Guidance"
+    ],
+    "modelGroups": {
+      "memnyr-strategist": {
+        "id": "memnyr-strategist",
+        "name": "Memnyr Strategist",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 4,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "autoch-pattern-bolt-pistol",
+          "close-combat-weapon"
+        ],
+        "wargearNames": {
+          "autoch-pattern-bolt-pistol": "Autoch-pattern bolt pistol",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "memnyr-strategist": 1
+        },
+        "points": 45
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "IRONKIN STEELJACKS WITH HEAVY VOLKANITE DISINTEGRATORS",
+        "targetId": "ironkin-steeljacks-with-heavy-volkanite-disintegrators",
+        "targetFaction": "leagues-of-votann"
+      },
+      {
+        "name": "IRONKIN STEELJACKS WITH MELEE WEAPONS",
+        "targetId": "ironkin-steeljacks-with-melee-weapons",
+        "targetFaction": "leagues-of-votann"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Infantry",
+      "Memnyr Strategist"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "sagitaur",
+    "name": "Sagitaur",
+    "faction": "Leagues of Votann",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 85,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 9,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-wheels",
+        "name": "Armoured wheels",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hylas-beam-cannon",
+        "name": "HYLas beam cannon",
+        "range": 24,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "l7-missile-launcher-blast",
+        "name": "L7 missile launcher - Blast",
+        "range": 36,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "L7 missile launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "l7-missile-launcher-focused",
+        "name": "L7 missile launcher - Focused",
+        "range": 36,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "profileGroup": "L7 missile launcher",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "matr-autocannon",
+        "name": "MATR autocannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "sagitaur-missile-launcher",
+        "name": "Sagitaur missile launcher",
+        "range": 36,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-bolt-cannon",
+        "name": "Twin bolt cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Deadly Demise",
+      "Blistering Advance",
+      "Transport"
+    ],
+    "modelGroups": {
+      "sagitaur": {
+        "id": "sagitaur",
+        "name": "Sagitaur",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 9,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-sagitaur-wgo-mfm-1-default-hylas-beam-cannon",
+            "name": "HYLas beam cannon",
+            "description": "Replace HYLas beam cannon: HYLas beam cannon",
+            "groupId": "group-1-sagitaur-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sagitaur-wgo-mfm-1-matr-autocannon",
+              "group-1-sagitaur-wgo-mfm-1-l7-missile-launcher-sagitaur-missile-launcher"
+            ]
+          },
+          {
+            "id": "group-1-sagitaur-wgo-mfm-1-matr-autocannon",
+            "name": "MATR autocannon",
+            "description": "Replace HYLas beam cannon: MATR autocannon",
+            "groupId": "group-1-sagitaur-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sagitaur-wgo-mfm-1-default-hylas-beam-cannon",
+              "group-1-sagitaur-wgo-mfm-1-l7-missile-launcher-sagitaur-missile-launcher"
+            ]
+          },
+          {
+            "id": "group-1-sagitaur-wgo-mfm-1-l7-missile-launcher-sagitaur-missile-launcher",
+            "name": "L7 missile launcher and Sagitaur missile launcher",
+            "description": "Replace HYLas beam cannon: L7 missile launcher and Sagitaur missile launcher",
+            "groupId": "group-1-sagitaur-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sagitaur-wgo-mfm-1-default-hylas-beam-cannon",
+              "group-1-sagitaur-wgo-mfm-1-matr-autocannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "twin-bolt-cannon",
+          "hylas-beam-cannon",
+          "armoured-wheels-sagitaur"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sagitaur-wgo-mfm-1",
+            "name": "Replace HYLas beam cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sagitaur-wgo-mfm-1-default-hylas-beam-cannon"
+            ],
+            "replaces": [
+              "hylas-beam-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "twin-bolt-cannon": "Twin bolt cannon",
+          "hylas-beam-cannon": "HYLas beam cannon",
+          "armoured-wheels-sagitaur": "Armoured wheels"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sagitaur": 1
+        },
+        "points": 85
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "sagitaur": 1
+            },
+            "points": 85
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "sagitaur": 1
+            },
+            "points": 95
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dedicated Transport",
+      "Frame",
+      "Sagitaur",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  },
+  {
+    "id": "uthar-the-destined",
+    "name": "Ûthar the Destined",
+    "faction": "Leagues of Votann",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "blade-of-the-ancestors",
+        "name": "Blade of the Ancestors",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "volkanite-disintegrator",
+        "name": "Volkanite disintegrator",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Prioritised Efficiency",
+      "Strategic Commander",
+      "Leader",
+      "Ancestral Fortune",
+      "Tactical Leader (Once per battle round, per army)",
+      "Rampart Crest"
+    ],
+    "modelGroups": {
+      "uthar-the-destined": {
+        "id": "uthar-the-destined",
+        "name": "Ûthar the Destined",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "rampart-crest",
+          "volkanite-disintegrator-uthar-the-destined",
+          "blade-of-the-ancestors"
+        ],
+        "wargearNames": {
+          "rampart-crest": "rampart crest",
+          "volkanite-disintegrator-uthar-the-destined": "Volkanite disintegrator",
+          "blade-of-the-ancestors": "Blade of the Ancestors"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "uthar-the-destined": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "EINHYR HEARTHGUARD",
+        "targetId": "einhyr-hearthguard",
+        "targetFaction": "leagues-of-votann"
+      },
+      {
+        "name": "HEARTHKYN WARRIORS",
+        "targetId": "hearthkyn-warriors",
+        "targetFaction": "leagues-of-votann"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Infantry",
+      "Kâhl",
+      "Ûthar the Destined"
+    ],
+    "factionKeywords": [
+      "Leagues of Votann"
+    ]
+  }
+]

@@ -11,6 +11,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  PUBLIC_11E_FACTION_PATH,
+  PUBLIC_11E_RULES_PATH,
   PUBLIC_FACTION_PATH,
   PUBLIC_OVERLAY_PATH,
   findProse,
@@ -128,13 +130,22 @@ export function classify(filePath, readContent, readBytes) {
   const written = filePath.replace(/\\/g, '/').replace(/^\.\//, '');
   const isPublicFaction = PUBLIC_FACTION_PATH.test(written);
   const isPublicOverlay = written === PUBLIC_OVERLAY_PATH;
-  if (isPublicFaction || isPublicOverlay) {
+  const isPublic11eFaction = PUBLIC_11E_FACTION_PATH.test(written);
+  const isPublic11eRules = written === PUBLIC_11E_RULES_PATH;
+  if (isPublicFaction || isPublicOverlay || isPublic11eFaction || isPublic11eRules) {
     const bytes = readBytes ? readBytes() : Buffer.from(readContent(), 'utf8');
     const canonical = isCanonicalJson(bytes);
     if (!canonical.ok) {
       return `public data is not canonical UTF-8 JSON: ${canonical.reason}`;
     }
-    const problems = findProse(isPublicFaction ? 'faction' : 'overlays', canonical.value);
+    const kind = isPublicFaction
+      ? 'faction'
+      : isPublicOverlay
+        ? 'overlays'
+        : isPublic11eFaction
+          ? 'faction11e'
+          : 'rules11e';
+    const problems = findProse(kind, canonical.value);
     if (problems.length > 0) {
       return `public data has prose: ${problems.join('; ')}`;
     }

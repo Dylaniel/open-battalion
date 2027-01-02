@@ -1,0 +1,3785 @@
+[
+  {
+    "id": "asmodai",
+    "name": "Asmodai",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 5,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "crozius-arcanum-and-power-weapon-strike",
+        "name": "Crozius Arcanum and Power Weapon - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "profileGroup": "Crozius Arcanum and Power Weapon",
+        "weaponSkill": 2
+      },
+      {
+        "id": "crozius-arcanum-and-power-weapon-sweep",
+        "name": "Crozius Arcanum and Power Weapon - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Cleave 1"
+        ],
+        "profileGroup": "Crozius Arcanum and Power Weapon",
+        "weaponSkill": 2
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      {
+        "name": "Feared Interrogator",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Exemplar of Hate"
+    ],
+    "modelGroups": {
+      "asmodai": {
+        "id": "asmodai",
+        "name": "Asmodai",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 5,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-bolt-pistol-asmodai",
+          "crozius-arcanum-and-power-weapon"
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol-asmodai": "Heavy bolt pistol",
+          "crozius-arcanum-and-power-weapon": "Crozius arcanum and power weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "asmodai": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "HELLBLASTER SQUAD",
+        "targetId": "hellblaster-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INNER CIRCLE COMPANIONS",
+        "targetId": "inner-circle-companions",
+        "targetFaction": "dark-angels"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chaplain",
+      "Character",
+      "Deathwing",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "azrael",
+    "name": "Azrael",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 150,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-sword-of-secrets",
+        "name": "The Sword of Secrets",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -4,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "lions-wrath",
+        "name": "Lion's Wrath",
+        "range": 24,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      "Masterful Tactician",
+      "Watcher in the Dark (Once per battle, per unit)",
+      "Supreme Grand Master",
+      "The Lion Helm"
+    ],
+    "modelGroups": {
+      "azrael": {
+        "id": "azrael",
+        "name": "Azrael",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "lions-wrath",
+          "the-sword-of-secrets",
+          "the-lion-helm"
+        ],
+        "wargearNames": {
+          "lions-wrath": "Lion’s Wrath",
+          "the-sword-of-secrets": "The Sword of Secrets",
+          "the-lion-helm": "The Lion Helm"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "azrael": 1
+        },
+        "points": 150
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "COMPANY HEROES",
+        "targetId": "company-heroes",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "HELLBLASTER SQUAD",
+        "targetId": "hellblaster-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INNER CIRCLE COMPANIONS",
+        "targetId": "inner-circle-companions",
+        "targetFaction": "dark-angels"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Chapter Master",
+      "Character",
+      "Deathwing",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "belial",
+    "name": "Belial",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 100,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-sword-of-silence",
+        "name": "The Sword of Silence",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-storm-bolter",
+        "name": "Master-crafted Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Deep Strike",
+      "Leader",
+      "Grand Master of the Deathwing",
+      "Strikes of Retribution"
+    ],
+    "modelGroups": {
+      "belial": {
+        "id": "belial",
+        "name": "Belial",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "master-crafted-storm-bolter",
+          "the-sword-of-silence"
+        ],
+        "wargearNames": {
+          "master-crafted-storm-bolter": "Master-crafted storm bolter",
+          "the-sword-of-silence": "The Sword of Silence"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "belial": 1
+        },
+        "points": 100
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "DEATHWING COMMAND SQUAD",
+        "targetId": "deathwing-command-squad",
+        "targetFaction": "dark-angels"
+      },
+      {
+        "name": "DEATHWING KNIGHTS",
+        "targetId": "deathwing-knights",
+        "targetFaction": "dark-angels"
+      },
+      {
+        "name": "DEATHWING TERMINATOR SQUAD",
+        "targetId": "deathwing-terminator-squad",
+        "targetFaction": "dark-angels"
+      },
+      {
+        "name": "TERMINATOR ASSAULT SQUAD",
+        "targetId": "terminator-assault-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "TERMINATOR SQUAD",
+        "targetId": "terminator-squad",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Deathwing",
+      "Epic Hero",
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "deathwing-command-squad",
+    "name": "DEATHWING COMMAND SQUAD",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 200,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "halberd-of-caliban",
+        "name": "Halberd of Caliban",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Precision"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-frag",
+        "name": "Cyclone missile launcher - frag",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Cyclone missile launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-krak",
+        "name": "Cyclone missile launcher - krak",
+        "range": 36,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "profileGroup": "Cyclone missile launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "plasma-cannon-standard",
+        "name": "Plasma cannon - standard",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Plasma cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-cannon-supercharge",
+        "name": "Plasma cannon - supercharge",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Oath of Moment",
+      {
+        "name": "Narthecium",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Astartes Banner",
+      "Honour or Death",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "deathwing-ancient": {
+        "id": "deathwing-ancient",
+        "name": "Deathwing Ancient",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "deathwing-apothecary": {
+        "id": "deathwing-apothecary",
+        "name": "Deathwing Apothecary",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "deathwing-champion": {
+        "id": "deathwing-champion",
+        "name": "Deathwing Champion",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "deathwing-command-terminators": {
+        "id": "deathwing-command-terminators",
+        "name": "Deathwing Command Terminators",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 2,
+        "maxQuantity": 7,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "deathwing-ancient": 1,
+          "deathwing-apothecary": 1,
+          "deathwing-champion": 1,
+          "deathwing-command-terminators": 2
+        },
+        "points": 200
+      },
+      {
+        "composition": {
+          "deathwing-ancient": 1,
+          "deathwing-apothecary": 1,
+          "deathwing-champion": 1,
+          "deathwing-command-terminators": 7
+        },
+        "points": 400
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Deathwing",
+      "Deathwing Command Squad",
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "deathwing-knights",
+    "name": "Deathwing Knights",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 255,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "great-weapon-of-the-unforgiven",
+        "name": "Great Weapon of the Unforgiven",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds",
+          "Sustained Hits 1"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "mace-of-absolution",
+        "name": "Mace of Absolution",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Monster/Vehicle 4+"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "relic-weapon",
+        "name": "Relic Weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "weaponSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Inner Circle",
+      "Teleport Homer (Once per battle, per unit)",
+      "Watcher in the Dark"
+    ],
+    "modelGroups": {
+      "knight-master": {
+        "id": "knight-master",
+        "name": "Knight Master",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-deathwing-knights-wgo-mfm-1-watcher-in-the-dark",
+            "name": "Watcher in the Dark",
+            "description": "Watcher in the Dark: Watcher in the Dark",
+            "groupId": "group-1-deathwing-knights-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-deathwing-knights-wgo-mfm-2-default-great-weapon-of-the-unforgiven",
+            "name": "Great weapon of the Unforgiven",
+            "description": "Replace Great weapon of the Unforgiven: Great weapon of the Unforgiven",
+            "groupId": "group-2-deathwing-knights-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-deathwing-knights-wgo-mfm-2-relic-weapon-deathwing-knights"
+            ]
+          },
+          {
+            "id": "group-2-deathwing-knights-wgo-mfm-2-relic-weapon-deathwing-knights",
+            "name": "Relic weapon",
+            "description": "Replace Great weapon of the Unforgiven: Relic weapon",
+            "groupId": "group-2-deathwing-knights-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-deathwing-knights-wgo-mfm-2-default-great-weapon-of-the-unforgiven"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "great-weapon-of-the-unforgiven"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-deathwing-knights-wgo-mfm-1",
+            "name": "Watcher in the Dark",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-deathwing-knights-wgo-mfm-2",
+            "name": "Replace Great weapon of the Unforgiven",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-deathwing-knights-wgo-mfm-2-default-great-weapon-of-the-unforgiven"
+            ],
+            "replaces": [
+              "great-weapon-of-the-unforgiven"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "great-weapon-of-the-unforgiven": "Great weapon of the Unforgiven"
+        }
+      },
+      "deathwing-knights": {
+        "id": "deathwing-knights",
+        "name": "Deathwing Knights",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 4,
+        "maxQuantity": 4,
+        "availableOptions": [
+          {
+            "id": "group-1-deathwing-knights-wgo-mfm-3-default-mace-of-absolution",
+            "name": "Mace of absolution",
+            "description": "Replace Mace of absolution: Mace of absolution",
+            "groupId": "group-1-deathwing-knights-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-deathwing-knights-wgo-mfm-3-power-weapon-deathwing-knights"
+            ]
+          },
+          {
+            "id": "group-1-deathwing-knights-wgo-mfm-3-power-weapon-deathwing-knights",
+            "name": "Power weapon",
+            "description": "Replace Mace of absolution: Power weapon",
+            "groupId": "group-1-deathwing-knights-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-deathwing-knights-wgo-mfm-3-default-mace-of-absolution"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "mace-of-absolution"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-deathwing-knights-wgo-mfm-3",
+            "name": "Replace Mace of absolution",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-deathwing-knights-wgo-mfm-3-default-mace-of-absolution"
+            ],
+            "replaces": [
+              "mace-of-absolution"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "mace-of-absolution": "Mace of absolution"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-master": 1,
+          "deathwing-knights": 4
+        },
+        "points": 255
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-master": 1,
+              "deathwing-knights": 4
+            },
+            "points": 255
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-master": 1,
+              "deathwing-knights": 4
+            },
+            "points": 275
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Deathwing",
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "deathwing-strikemaster",
+    "name": "DEATHWING STRIKEMASTER",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 5,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "mace-of-absolution",
+        "name": "Mace of absolution",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted power weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunder-hammer",
+        "name": "Thunder hammer",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-lightning-claws",
+        "name": "Twin lightning claws",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Deep Strike",
+      "Support",
+      "Oath of Moment",
+      "Tactical Precision",
+      "Vanquish the Foe",
+      "Storm Shield"
+    ],
+    "modelGroups": {
+      "deathwing-strikemaster": {
+        "id": "deathwing-strikemaster",
+        "name": "Deathwing Strikemaster",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "deathwing-strikemaster": 1
+        },
+        "points": 80
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "DEATHWING COMMAND SQUAD",
+        "targetId": "deathwing-command-squad",
+        "targetFaction": "dark-angels"
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Deathwing",
+      "Deathwing Strikemaster",
+      "Imperium",
+      "Infantry",
+      "Lieutenant",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "deathwing-terminator-squad",
+    "name": "Deathwing Terminator Squad",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 190,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "chainfist",
+        "name": "Chainfist",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "chainfist-2",
+        "name": "Chainfist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-fist",
+        "name": "Power Fist",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power Weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-frag",
+        "name": "Cyclone Missile Launcher - Frag",
+        "range": 36,
+        "attacks": 8,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2"
+        ],
+        "profileGroup": "Cyclone Missile Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "cyclone-missile-launcher-krak",
+        "name": "Cyclone Missile Launcher - Krak",
+        "range": 36,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D3+3",
+        "abilities": [],
+        "profileGroup": "Cyclone Missile Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy Flamer",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 2",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "plasma-cannon-standard",
+        "name": "Plasma Cannon - Standard",
+        "range": 36,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast 1"
+        ],
+        "profileGroup": "Plasma Cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-cannon-supercharge",
+        "name": "Plasma Cannon - Supercharge",
+        "range": 36,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast 1",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma Cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "storm-bolter",
+        "name": "Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deep Strike",
+      "Deathwing",
+      "Watcher in the Dark"
+    ],
+    "modelGroups": {
+      "deathwing-sergeant": {
+        "id": "deathwing-sergeant",
+        "name": "Deathwing Sergeant",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-2-default-power-fist",
+            "name": "Power fist",
+            "description": "Replace Power fist: Power fist",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-2-power-weapon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-2-chainfist-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-2-power-weapon-deathwing-terminator-squad",
+            "name": "Power weapon",
+            "description": "Replace Power fist: Power weapon",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-2-default-power-fist",
+              "group-1-deathwing-terminator-squad-wgo-mfm-2-chainfist-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-2-chainfist-deathwing-terminator-squad",
+            "name": "Chainfist",
+            "description": "Replace Power fist: Chainfist",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-2-default-power-fist",
+              "group-1-deathwing-terminator-squad-wgo-mfm-2-power-weapon-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-2-deathwing-terminator-squad-wgo-mfm-4-watcher-in-the-dark",
+            "name": "Watcher in the Dark",
+            "description": "Watcher in the Dark: Watcher in the Dark",
+            "groupId": "group-2-deathwing-terminator-squad-wgo-mfm-4"
+          }
+        ],
+        "equippedWargear": [
+          "storm-bolter-deathwing-terminator-squad",
+          "power-fist"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-2",
+            "name": "Replace Power fist",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-2-default-power-fist"
+            ],
+            "replaces": [
+              "power-fist"
+            ]
+          },
+          {
+            "id": "group-2-deathwing-terminator-squad-wgo-mfm-4",
+            "name": "Watcher in the Dark",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "storm-bolter-deathwing-terminator-squad": "Storm Bolters",
+          "power-fist": "Power fist"
+        }
+      },
+      "deathwing-terminators": {
+        "id": "deathwing-terminators",
+        "name": "Deathwing Terminators",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-1-default-storm-bolter-deathwing-terminator-squad",
+            "name": "Storm Bolters",
+            "description": "Replace Storm Bolters: Storm Bolters",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-assault-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-plasma-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-cyclone-missile-launcher-storm-bolter-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-heavy-flamer-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-1-assault-cannon-deathwing-terminator-squad",
+            "name": "Assault Cannon",
+            "description": "Replace Storm Bolters: Assault Cannon",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-default-storm-bolter-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-plasma-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-cyclone-missile-launcher-storm-bolter-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-heavy-flamer-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-1-plasma-cannon-deathwing-terminator-squad",
+            "name": "Plasma cannon",
+            "description": "Replace Storm Bolters: Plasma cannon",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-default-storm-bolter-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-assault-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-cyclone-missile-launcher-storm-bolter-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-heavy-flamer-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-1-cyclone-missile-launcher-storm-bolter-deathwing-terminator-squad",
+            "name": "Cyclone missile launcher and Storm Bolters",
+            "description": "Replace Storm Bolters: Cyclone missile launcher and Storm Bolters",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-default-storm-bolter-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-assault-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-plasma-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-heavy-flamer-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-1-heavy-flamer-deathwing-terminator-squad",
+            "name": "Heavy flamer",
+            "description": "Replace Storm Bolters: Heavy flamer",
+            "groupId": "group-1-deathwing-terminator-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-default-storm-bolter-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-assault-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-plasma-cannon-deathwing-terminator-squad",
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-cyclone-missile-launcher-storm-bolter-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-2-deathwing-terminator-squad-wgo-mfm-3-default-power-fist",
+            "name": "Power fist",
+            "description": "Replace Power fist: Power fist",
+            "groupId": "group-2-deathwing-terminator-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-deathwing-terminator-squad-wgo-mfm-3-chainfist-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-2-deathwing-terminator-squad-wgo-mfm-3-chainfist-deathwing-terminator-squad",
+            "name": "Chainfist",
+            "description": "Replace Power fist: Chainfist",
+            "groupId": "group-2-deathwing-terminator-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-2-deathwing-terminator-squad-wgo-mfm-3-default-power-fist"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "power-fist",
+          "storm-bolter-deathwing-terminator-squad"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-deathwing-terminator-squad-wgo-mfm-1",
+            "name": "Replace Storm Bolters",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-deathwing-terminator-squad-wgo-mfm-1-default-storm-bolter-deathwing-terminator-squad"
+            ],
+            "replaces": [
+              "storm-bolter-deathwing-terminator-squad"
+            ]
+          },
+          {
+            "id": "group-2-deathwing-terminator-squad-wgo-mfm-3",
+            "name": "Replace Power fist",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-deathwing-terminator-squad-wgo-mfm-3-default-power-fist"
+            ],
+            "replaces": [
+              "power-fist"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "power-fist": "Power fist",
+          "storm-bolter-deathwing-terminator-squad": "Storm Bolters"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "deathwing-sergeant": 1,
+          "deathwing-terminators": 4
+        },
+        "points": 190
+      },
+      {
+        "composition": {
+          "deathwing-sergeant": 1,
+          "deathwing-terminators": 9
+        },
+        "points": 400
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "deathwing-sergeant": 1,
+              "deathwing-terminators": 4
+            },
+            "points": 190
+          },
+          {
+            "composition": {
+              "deathwing-sergeant": 1,
+              "deathwing-terminators": 9
+            },
+            "points": 400
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "deathwing-sergeant": 1,
+              "deathwing-terminators": 4
+            },
+            "points": 230
+          },
+          {
+            "composition": {
+              "deathwing-sergeant": 1,
+              "deathwing-terminators": 9
+            },
+            "points": 440
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "cyclone missile launcher": 10,
+      "chainfist": 5
+    },
+    "keywords": [
+      "Deathwing",
+      "Imperium",
+      "Infantry",
+      "Terminator"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "ezekiel",
+    "name": "Ezekiel",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 110,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 2,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "traitors-bane",
+        "name": "Traitor's Bane",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Precision",
+          "Psychic"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "mind-wipe-focused-witchfire",
+        "name": "Mind Wipe - Focused Witchfire",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D3+3",
+        "abilities": [
+          "Anti-Character 4+",
+          "Close-quarters",
+          "Devastating Wounds",
+          "Hazardous",
+          "Precision",
+          "Psychic"
+        ],
+        "profileGroup": "Mind Wipe",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "mind-wipe-witchfire",
+        "name": "Mind Wipe - Witchfire",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Close-quarters",
+          "Devastating Wounds",
+          "Precision",
+          "Psychic"
+        ],
+        "profileGroup": "Mind Wipe",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "the-deliverer",
+        "name": "The Deliverer",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters",
+          "Precision"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Leader",
+      "Psychic Hood",
+      "Book of Salvation",
+      "Chief Librarian (psyker level 3)",
+      "Engulfing Fear (psychic level 1)",
+      "Whispers of the Shadow Forest (psychic level 1)"
+    ],
+    "modelGroups": {
+      "ezekiel": {
+        "id": "ezekiel",
+        "name": "Ezekiel",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 2,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "the-deliverer",
+          "mind-wipe",
+          "traitors-bane"
+        ],
+        "wargearNames": {
+          "the-deliverer": "The Deliverer",
+          "mind-wipe": "Mind Wipe",
+          "traitors-bane": "Traitor’s Bane"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ezekiel": 1
+        },
+        "points": 110
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "HELLBLASTER SQUAD",
+        "targetId": "hellblaster-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INNER CIRCLE COMPANIONS",
+        "targetId": "inner-circle-companions",
+        "targetFaction": "dark-angels"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Deathwing",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Librarian",
+      "Psyker",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "inner-circle-companions",
+    "name": "Inner Circle Companions",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "calibanite-greatsword-strike",
+        "name": "Calibanite Greatsword - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Calibanite Greatsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "calibanite-greatsword-sweep",
+        "name": "Calibanite Greatsword - Sweep",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "profileGroup": "Calibanite Greatsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "heavy-bolt-pistol",
+        "name": "Heavy Bolt Pistol",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Braziers of Judgement",
+      "Emnity for the Unworthy"
+    ],
+    "modelGroups": {
+      "inner-circle-companions": {
+        "id": "inner-circle-companions",
+        "name": "Inner Circle Companions",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-bolt-pistol",
+          "calibanite-greatsword"
+        ],
+        "wargearNames": {
+          "heavy-bolt-pistol": "Heavy bolt pistol",
+          "calibanite-greatsword": "Calibanite greatsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "inner-circle-companions": 3
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "inner-circle-companions": 6
+        },
+        "points": 180
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "inner-circle-companions": 3
+            },
+            "points": 90
+          },
+          {
+            "composition": {
+              "inner-circle-companions": 6
+            },
+            "points": 180
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "inner-circle-companions": 3
+            },
+            "points": 105
+          },
+          {
+            "composition": {
+              "inner-circle-companions": 6
+            },
+            "points": 195
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Deathwing",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "land-speeder-vengeance",
+    "name": "Land Speeder Vengeance",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 160,
+    "stats": {
+      "movement": 14,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 11,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-storm-battery-standard",
+        "name": "Plasma Storm Battery - Standard",
+        "range": 36,
+        "attacks": "D3+3",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast 1",
+          "Twin-linked"
+        ],
+        "profileGroup": "Plasma Storm Battery",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-storm-battery-supercharge",
+        "name": "Plasma Storm Battery - Supercharge",
+        "range": 36,
+        "attacks": "D3+3",
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast 1",
+          "Hazardous",
+          "Twin-linked"
+        ],
+        "profileGroup": "Plasma Storm Battery",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Deep Strike",
+      {
+        "name": "Storm of Vengeance (Once per turn, per unit)",
+        "phase": [
+          "Shooting"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "land-speeder-vengeance": {
+        "id": "land-speeder-vengeance",
+        "name": "Land Speeder Vengeance",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 11,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-land-speeder-vengeance-wgo-mfm-1-default-heavy-bolter-land-speeder-vengeance",
+            "name": "Heavy bolter",
+            "description": "Replace Heavy bolter: Heavy bolter",
+            "groupId": "group-1-land-speeder-vengeance-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-land-speeder-vengeance-wgo-mfm-1-assault-cannon-land-speeder-vengeance"
+            ]
+          },
+          {
+            "id": "group-1-land-speeder-vengeance-wgo-mfm-1-assault-cannon-land-speeder-vengeance",
+            "name": "Assault Cannon",
+            "description": "Replace Heavy bolter: Assault Cannon",
+            "groupId": "group-1-land-speeder-vengeance-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-land-speeder-vengeance-wgo-mfm-1-default-heavy-bolter-land-speeder-vengeance"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolter-land-speeder-vengeance",
+          "plasma-storm-battery",
+          "armoured-hull"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-land-speeder-vengeance-wgo-mfm-1",
+            "name": "Replace Heavy bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-land-speeder-vengeance-wgo-mfm-1-default-heavy-bolter-land-speeder-vengeance"
+            ],
+            "replaces": [
+              "heavy-bolter-land-speeder-vengeance"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolter-land-speeder-vengeance": "Heavy bolter",
+          "plasma-storm-battery": "Plasma storm battery",
+          "armoured-hull": "Armoured hull"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "land-speeder-vengeance": 1
+        },
+        "points": 160
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "land-speeder-vengeance": 1
+            },
+            "points": 160
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "land-speeder-vengeance": 1
+            },
+            "points": 175
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Frame",
+      "Imperium",
+      "Ravenwing",
+      "Speeder",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "lazarus",
+    "name": "Lazarus",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 5,
+      "save": 3,
+      "wounds": 5,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "enmitys-edge",
+        "name": "Enmity's Edge",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Anti-Psyker 2+"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      "The Spiritshield Helm",
+      {
+        "name": "Intractable Will",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "lazarus": {
+        "id": "lazarus",
+        "name": "Lazarus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 5,
+          "save": 3,
+          "wounds": 5,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "bolt-pistol-lazarus",
+          "enmitys-edge"
+        ],
+        "wargearNames": {
+          "bolt-pistol-lazarus": "Bolt Pistol",
+          "enmitys-edge": "Enmity’s Edge"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lazarus": 1
+        },
+        "points": 80
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "ASSAULT INTERCESSOR SQUAD",
+        "targetId": "assault-intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "BLADEGUARD VETERAN SQUAD",
+        "targetId": "bladeguard-veteran-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "COMPANY HEROES",
+        "targetId": "company-heroes",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INFERNUS SQUAD",
+        "targetId": "infernus-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "INNER CIRCLE COMPANIONS",
+        "targetId": "inner-circle-companions",
+        "targetFaction": "dark-angels"
+      },
+      {
+        "name": "INTERCESSOR SQUAD",
+        "targetId": "intercessor-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "STERNGUARD VETERAN SQUAD",
+        "targetId": "sternguard-veteran-squad",
+        "targetFaction": "space-marines"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Deathwing",
+      "Epic Hero",
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Tacticus"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "lion-eljonson",
+    "name": "Lion El'Jonson",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 385,
+    "stats": {
+      "movement": 8,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 16,
+      "leadership": 5,
+      "objectiveControl": 4,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "fealty-strike",
+        "name": "Fealty - Strike",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": 4,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Fealty",
+        "weaponSkill": 2
+      },
+      {
+        "id": "fealty-sweep",
+        "name": "Fealty - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Cleave 2",
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Fealty",
+        "weaponSkill": 2
+      },
+      {
+        "id": "arma-luminis-bolt",
+        "name": "Arma Luminis - Bolt",
+        "range": 18,
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Arma Luminis",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "arma-luminis-plasma",
+        "name": "Arma Luminis - Plasma",
+        "range": 18,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "profileGroup": "Arma Luminis",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Deep Strike",
+      "Fights First",
+      "The Emperor's Shield",
+      "Dark Angels Bodyguard",
+      "Master Strategist",
+      "Primarch of the First Legion",
+      "Supreme Commander",
+      "Mist-wreathed Shadow Realms",
+      "Martial Exemplar",
+      "No Hiding from the Watchers"
+    ],
+    "modelGroups": {
+      "lion-eljonson": {
+        "id": "lion-eljonson",
+        "name": "Lion El'Jonson",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 16,
+          "leadership": 5,
+          "objectiveControl": 4,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "arma-luminis",
+          "fealty"
+        ],
+        "wargearNames": {
+          "arma-luminis": "Arma Luminis",
+          "fealty": "Fealty"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "lion-eljonson": 1
+        },
+        "points": 385
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Mobile",
+      "Monster",
+      "Primarch"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "nephilim-jetfighter",
+    "name": "Nephilim Jetfighter",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 210,
+    "stats": {
+      "movement": "-",
+      "toughness": 8,
+      "save": 3,
+      "wounds": 11,
+      "leadership": 6,
+      "objectiveControl": "-",
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "avenger-mega-bolter",
+        "name": "Avenger Mega Bolter",
+        "range": 36,
+        "attacks": 10,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "blacksword-missiles",
+        "name": "Blacksword Missiles",
+        "range": 36,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D3+2",
+        "abilities": [
+          "Anti-Fly 2+"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "nephilim-lascannons",
+        "name": "Nephilim Lascannons",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Damaged",
+      "Lightning-fast Manoeuvres"
+    ],
+    "modelGroups": {
+      "nephilim-jetfighter": {
+        "id": "nephilim-jetfighter",
+        "name": "Nephilim Jetfighter",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 8,
+          "save": 3,
+          "wounds": 11,
+          "leadership": 6,
+          "objectiveControl": "-",
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-nephilim-jetfighter-wgo-mfm-1-default-twin-heavy-bolter-nephilim-jetfighter",
+            "name": "Twin heavy bolter",
+            "description": "Replace Twin heavy bolter: Twin heavy bolter",
+            "groupId": "group-1-nephilim-jetfighter-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-nephilim-jetfighter-wgo-mfm-1-nephilim-lascannons"
+            ]
+          },
+          {
+            "id": "group-1-nephilim-jetfighter-wgo-mfm-1-nephilim-lascannons",
+            "name": "Nephilim lascannons",
+            "description": "Replace Twin heavy bolter: Nephilim lascannons",
+            "groupId": "group-1-nephilim-jetfighter-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-nephilim-jetfighter-wgo-mfm-1-default-twin-heavy-bolter-nephilim-jetfighter"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull",
+          "twin-heavy-bolter-nephilim-jetfighter",
+          "avenger-mega-bolter",
+          "blacksword-missiles"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-nephilim-jetfighter-wgo-mfm-1",
+            "name": "Replace Twin heavy bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-nephilim-jetfighter-wgo-mfm-1-default-twin-heavy-bolter-nephilim-jetfighter"
+            ],
+            "replaces": [
+              "twin-heavy-bolter-nephilim-jetfighter"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "twin-heavy-bolter-nephilim-jetfighter": "Twin heavy bolter",
+          "avenger-mega-bolter": "Avenger mega bolter",
+          "blacksword-missiles": "Blacksword missiles"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "nephilim-jetfighter": 1
+        },
+        "points": 210
+      }
+    ],
+    "keywords": [
+      "Aircraft",
+      "Fly",
+      "Imperium",
+      "Ravenwing",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "ravenwing-black-knights",
+    "name": "Ravenwing Black Knights",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 12,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "corvus-hammers",
+        "name": "Corvus Hammers",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "grenade-launcher-frag",
+        "name": "Grenade Launcher - Frag",
+        "range": 24,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 1"
+        ],
+        "profileGroup": "Grenade Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "grenade-launcher-krak",
+        "name": "Grenade Launcher - Krak",
+        "range": 24,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Grenade Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-talon-standard",
+        "name": "Plasma Talon - Standard",
+        "range": 18,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma Talon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-talon-supercharge",
+        "name": "Plasma Talon - Supercharge",
+        "range": 18,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma Talon",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Knights of Caliban"
+    ],
+    "modelGroups": {
+      "ravenwing-huntmaster": {
+        "id": "ravenwing-huntmaster",
+        "name": "Ravenwing Huntmaster",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ravenwing-black-knights-wgo-mfm-2-default-plasma-talon",
+            "name": "Plasma talon",
+            "description": "Replace Plasma talon: Plasma talon",
+            "groupId": "group-1-ravenwing-black-knights-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-ravenwing-black-knights-wgo-mfm-2-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-1-ravenwing-black-knights-wgo-mfm-2-grenade-launcher",
+            "name": "Grenade Launcher",
+            "description": "Replace Plasma talon: Grenade Launcher",
+            "groupId": "group-1-ravenwing-black-knights-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-ravenwing-black-knights-wgo-mfm-2-default-plasma-talon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "plasma-talon",
+          "corvus-hammers"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ravenwing-black-knights-wgo-mfm-2",
+            "name": "Replace Plasma talon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ravenwing-black-knights-wgo-mfm-2-default-plasma-talon"
+            ],
+            "replaces": [
+              "plasma-talon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "plasma-talon": "Plasma talon",
+          "corvus-hammers": "Corvus Hammers"
+        }
+      },
+      "ravenwing-black-knight": {
+        "id": "ravenwing-black-knight",
+        "name": "Ravenwing Black Knight",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-ravenwing-black-knights-wgo-mfm-1-default-plasma-talon",
+            "name": "Plasma talon",
+            "description": "Replace Plasma talon: Plasma talon",
+            "groupId": "group-1-ravenwing-black-knights-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ravenwing-black-knights-wgo-mfm-1-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-1-ravenwing-black-knights-wgo-mfm-1-grenade-launcher",
+            "name": "Grenade Launcher",
+            "description": "Replace Plasma talon: Grenade Launcher",
+            "groupId": "group-1-ravenwing-black-knights-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ravenwing-black-knights-wgo-mfm-1-default-plasma-talon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "plasma-talon",
+          "corvus-hammers"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ravenwing-black-knights-wgo-mfm-1",
+            "name": "Replace Plasma talon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ravenwing-black-knights-wgo-mfm-1-default-plasma-talon"
+            ],
+            "replaces": [
+              "plasma-talon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "plasma-talon": "Plasma talon",
+          "corvus-hammers": "Corvus Hammers"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ravenwing-huntmaster": 1,
+          "ravenwing-black-knight": 2
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "ravenwing-huntmaster": 1,
+          "ravenwing-black-knight": 5
+        },
+        "points": 170
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "ravenwing-huntmaster": 1,
+              "ravenwing-black-knight": 2
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "ravenwing-huntmaster": 1,
+              "ravenwing-black-knight": 5
+            },
+            "points": 170
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "ravenwing-huntmaster": 1,
+              "ravenwing-black-knight": 2
+            },
+            "points": 95
+          },
+          {
+            "composition": {
+              "ravenwing-huntmaster": 1,
+              "ravenwing-black-knight": 5
+            },
+            "points": 180
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Explosives",
+      "Imperium",
+      "Mounted",
+      "Ravenwing"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "ravenwing-command-squad",
+    "name": "Ravenwing Command Squad",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 135,
+    "stats": {
+      "movement": 12,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 4,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "corvus-hammers",
+        "name": "Corvus Hammers",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "master-crafted-power-weapon",
+        "name": "Master-crafted Power Weapon",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "grenade-launcher-frag",
+        "name": "Grenade Launcher - Frag",
+        "range": 24,
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Blast 1"
+        ],
+        "profileGroup": "Grenade Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "grenade-launcher-krak",
+        "name": "Grenade Launcher - Krak",
+        "range": 24,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Grenade Launcher",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-talon-standard",
+        "name": "Plasma Talon - Standard",
+        "range": 18,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma Talon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-talon-supercharge",
+        "name": "Plasma Talon - Supercharge",
+        "range": 18,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous",
+          "Rapid Fire 1"
+        ],
+        "profileGroup": "Plasma Talon",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Support",
+      {
+        "name": "Narthecium",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Astartes Banner",
+      "Honour or Death",
+      "Support"
+    ],
+    "modelGroups": {
+      "ravenwing-champion": {
+        "id": "ravenwing-champion",
+        "name": "Ravenwing Champion",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-1-default-plasma-talon",
+            "name": "Plasma talon",
+            "description": "Replace Plasma talon: Plasma talon",
+            "groupId": "group-1-ravenwing-command-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ravenwing-command-squad-wgo-mfm-1-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-1-grenade-launcher",
+            "name": "Grenade Launcher",
+            "description": "Replace Plasma talon: Grenade Launcher",
+            "groupId": "group-1-ravenwing-command-squad-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ravenwing-command-squad-wgo-mfm-1-default-plasma-talon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "plasma-talon",
+          "bolt-pistol",
+          "master-crafted-power-weapon-ravenwing-command-squad"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-1",
+            "name": "Replace Plasma talon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ravenwing-command-squad-wgo-mfm-1-default-plasma-talon"
+            ],
+            "replaces": [
+              "plasma-talon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "plasma-talon": "Plasma talon",
+          "bolt-pistol": "Bolt pistol",
+          "master-crafted-power-weapon-ravenwing-command-squad": "Master-crafted power weapon"
+        }
+      },
+      "ravenwing-apothecary": {
+        "id": "ravenwing-apothecary",
+        "name": "Ravenwing Apothecary",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-2-default-plasma-talon",
+            "name": "Plasma talon",
+            "description": "Replace Plasma talon: Plasma talon",
+            "groupId": "group-1-ravenwing-command-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-ravenwing-command-squad-wgo-mfm-2-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-2-grenade-launcher",
+            "name": "Grenade Launcher",
+            "description": "Replace Plasma talon: Grenade Launcher",
+            "groupId": "group-1-ravenwing-command-squad-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-ravenwing-command-squad-wgo-mfm-2-default-plasma-talon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "plasma-talon",
+          "corvus-hammers"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-2",
+            "name": "Replace Plasma talon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ravenwing-command-squad-wgo-mfm-2-default-plasma-talon"
+            ],
+            "replaces": [
+              "plasma-talon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "plasma-talon": "Plasma talon",
+          "corvus-hammers": "Corvus Hammers"
+        }
+      },
+      "ravenwing-ancient": {
+        "id": "ravenwing-ancient",
+        "name": "Ravenwing Ancient",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 4,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-3-default-plasma-talon",
+            "name": "Plasma talon",
+            "description": "Replace Plasma talon: Plasma talon",
+            "groupId": "group-1-ravenwing-command-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-ravenwing-command-squad-wgo-mfm-3-grenade-launcher"
+            ]
+          },
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-3-grenade-launcher",
+            "name": "Grenade Launcher",
+            "description": "Replace Plasma talon: Grenade Launcher",
+            "groupId": "group-1-ravenwing-command-squad-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-ravenwing-command-squad-wgo-mfm-3-default-plasma-talon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "bolt-pistol",
+          "plasma-talon",
+          "corvus-hammers"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ravenwing-command-squad-wgo-mfm-3",
+            "name": "Replace Plasma talon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ravenwing-command-squad-wgo-mfm-3-default-plasma-talon"
+            ],
+            "replaces": [
+              "plasma-talon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "bolt-pistol": "Bolt pistol",
+          "plasma-talon": "Plasma talon",
+          "corvus-hammers": "Corvus Hammers"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ravenwing-champion": 1,
+          "ravenwing-apothecary": 1,
+          "ravenwing-ancient": 1
+        },
+        "points": 135
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "ravenwing-champion": 1,
+              "ravenwing-apothecary": 1,
+              "ravenwing-ancient": 1
+            },
+            "points": 135
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "ravenwing-champion": 1,
+              "ravenwing-apothecary": 1,
+              "ravenwing-ancient": 1
+            },
+            "points": 155
+          }
+        ]
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "OUTRIDER SQUAD",
+        "targetId": "outrider-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "RAVENWING BLACK KNIGHTS",
+        "targetId": "ravenwing-black-knights",
+        "targetFaction": "dark-angels"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Explosives",
+      "Imperium",
+      "Mounted",
+      "Ravenwing"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "ravenwing-dark-talon",
+    "name": "Ravenwing Dark Talon",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 190,
+    "stats": {
+      "movement": "-",
+      "toughness": 8,
+      "save": 3,
+      "wounds": 11,
+      "leadership": 6,
+      "objectiveControl": "-",
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hurricane-bolter",
+        "name": "Hurricane Bolter",
+        "range": 24,
+        "attacks": 6,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 6",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "rift-cannon",
+        "name": "Rift Cannon",
+        "range": 18,
+        "attacks": "D3+1",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": 3,
+        "abilities": [
+          "Blast 1",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Damaged",
+      "Stasis Bomb"
+    ],
+    "modelGroups": {
+      "ravenwing-dark-talon": {
+        "id": "ravenwing-dark-talon",
+        "name": "Ravenwing Dark Talon",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 8,
+          "save": 3,
+          "wounds": 11,
+          "leadership": 6,
+          "objectiveControl": "-",
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "rift-cannon",
+          "hurricane-bolter-ravenwing-dark-talon",
+          "armoured-hull"
+        ],
+        "wargearNames": {
+          "rift-cannon": "Rift cannon",
+          "hurricane-bolter-ravenwing-dark-talon": "Hurricane bolter",
+          "armoured-hull": "Armoured hull"
+        },
+        "equippedCounts": {
+          "hurricane-bolter-ravenwing-dark-talon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ravenwing-dark-talon": 1
+        },
+        "points": 190
+      }
+    ],
+    "keywords": [
+      "Aircraft",
+      "Fly",
+      "Imperium",
+      "Ravenwing",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "ravenwing-darkshroud",
+    "name": "Ravenwing Darkshroud",
+    "faction": "Dark Angels",
+    "role": "ELITES",
+    "basePoints": 110,
+    "stats": {
+      "movement": 14,
+      "toughness": 8,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured Hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "assault-cannon",
+        "name": "Assault Cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy Bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Deadly Demise",
+      "Deep Strike",
+      "Lone Operative",
+      "Icon of Old Caliban"
+    ],
+    "modelGroups": {
+      "ravenwing-darkshroud": {
+        "id": "ravenwing-darkshroud",
+        "name": "Ravenwing Darkshroud",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 8,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-ravenwing-darkshroud-wgo-mfm-1-default-heavy-bolter-ravenwing-darkshroud",
+            "name": "Heavy bolter",
+            "description": "Replace Heavy bolter: Heavy bolter",
+            "groupId": "group-1-ravenwing-darkshroud-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ravenwing-darkshroud-wgo-mfm-1-assault-cannon-ravenwing-darkshroud"
+            ]
+          },
+          {
+            "id": "group-1-ravenwing-darkshroud-wgo-mfm-1-assault-cannon-ravenwing-darkshroud",
+            "name": "Assault Cannon",
+            "description": "Replace Heavy bolter: Assault Cannon",
+            "groupId": "group-1-ravenwing-darkshroud-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ravenwing-darkshroud-wgo-mfm-1-default-heavy-bolter-ravenwing-darkshroud"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-bolter-ravenwing-darkshroud",
+          "armoured-hull"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ravenwing-darkshroud-wgo-mfm-1",
+            "name": "Replace Heavy bolter",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ravenwing-darkshroud-wgo-mfm-1-default-heavy-bolter-ravenwing-darkshroud"
+            ],
+            "replaces": [
+              "heavy-bolter-ravenwing-darkshroud"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-bolter-ravenwing-darkshroud": "Heavy bolter",
+          "armoured-hull": "Armoured hull"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ravenwing-darkshroud": 1
+        },
+        "points": 110
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Frame",
+      "Imperium",
+      "Ravenwing",
+      "Speeder",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "ravenwing-talonmaster",
+    "name": "RAVENWING TALONMASTER",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 105,
+    "stats": {
+      "movement": 16,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 6,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "twin-assault-cannon",
+        "name": "Twin assault cannon",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin heavy bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Oath of Moment",
+      "Talonmaster",
+      "Nowhere to Hide",
+      {
+        "name": "Master of Manoeuvre",
+        "phase": [
+          "Movement"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "ravenwing-talonmaster": {
+        "id": "ravenwing-talonmaster",
+        "name": "Ravenwing Talonmaster",
+        "category": "follower",
+        "stats": {
+          "movement": 16,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 6,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ravenwing-talonmaster": 1
+        },
+        "points": 105
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Character",
+      "Fly",
+      "Imperium",
+      "Ravenwing",
+      "Ravenwing Talonmaster",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  },
+  {
+    "id": "sammael",
+    "name": "Sammael",
+    "faction": "Dark Angels",
+    "role": "HQ",
+    "basePoints": 120,
+    "stats": {
+      "movement": 12,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 7,
+      "leadership": 6,
+      "objectiveControl": 2,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "the-raven-sword",
+        "name": "The Raven Sword",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "bolt-pistol",
+        "name": "Bolt Pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Close-quarters"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "master-crafted-plasma-cannon",
+        "name": "Master-crafted Plasma Cannon",
+        "range": 36,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast 1"
+        ],
+        "ballisticSkill": 2
+      },
+      {
+        "id": "twin-storm-bolter",
+        "name": "Twin Storm Bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Combat Doctrines",
+      "Transhuman Strategist",
+      "Leader",
+      "Cut Off Their Escape",
+      "Grand Master of the Ravenwing"
+    ],
+    "modelGroups": {
+      "sammael": {
+        "id": "sammael",
+        "name": "Sammael",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 7,
+          "leadership": 6,
+          "objectiveControl": 2,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "twin-storm-bolter",
+          "bolt-pistol-sammael",
+          "the-raven-sword",
+          "master-crafted-plasma-cannon"
+        ],
+        "wargearNames": {
+          "twin-storm-bolter": "Twin storm bolter",
+          "bolt-pistol-sammael": "Bolt Pistol",
+          "the-raven-sword": "The Raven Sword",
+          "master-crafted-plasma-cannon": "Master-crafted plasma cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sammael": 1
+        },
+        "points": 120
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "OUTRIDER SQUAD",
+        "targetId": "outrider-squad",
+        "targetFaction": "space-marines"
+      },
+      {
+        "name": "RAVENWING BLACK KNIGHTS",
+        "targetId": "ravenwing-black-knights",
+        "targetFaction": "dark-angels"
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Captain",
+      "Character",
+      "Epic Hero",
+      "Explosives",
+      "Fly",
+      "Frame",
+      "Imperium",
+      "Mounted",
+      "Ravenwing"
+    ],
+    "factionKeywords": [
+      "Adeptus Astartes",
+      "Dark Angels"
+    ]
+  }
+]

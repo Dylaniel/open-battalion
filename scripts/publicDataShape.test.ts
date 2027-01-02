@@ -8,8 +8,11 @@ import {
   isCanonicalJson,
   MAX_ABILITY_TEXT,
   MAX_VIOLATIONS,
+  PUBLIC_11E_FACTION_PATH,
+  PUBLIC_11E_RULES_PATH,
   PUBLIC_FACTION_PATH,
   PUBLIC_OVERLAY_PATH,
+  UNIT_11E_KEYS,
   UNIT_KEYS,
 } from './publicDataShape.mjs';
 
@@ -115,6 +118,12 @@ describe('publicDataShape paths & UNIT_KEYS', () => {
     expect(PUBLIC_FACTION_PATH.test('src/data/public/x.json')).toBe(false);
     expect(PUBLIC_FACTION_PATH.test('src/data/factions-v3/orks.json')).toBe(false);
     expect(PUBLIC_OVERLAY_PATH).toBe('src/data/public/chapterOverlays.json');
+    expect(PUBLIC_11E_FACTION_PATH.test('src/data/public/11th/factions/t-au-empire.json')).toBe(true);
+    expect(PUBLIC_11E_FACTION_PATH.test('src/data/public/11th/factions/Space-Marines.json')).toBe(false);
+    expect(PUBLIC_11E_FACTION_PATH.test('11th/factions/space-marines.json')).toBe(false);
+    expect(PUBLIC_11E_RULES_PATH).toBe('src/data/public/11th/rules.json');
+    expect(UNIT_11E_KEYS).toContain('copyPointTiers');
+    expect(UNIT_11E_KEYS).toContain('unresolvedKeywords');
   });
 });
 
@@ -369,6 +378,131 @@ describe('findProse', () => {
       findProse('overlays', { 'Blood Angels': { baseFaction: 1, excludedBaseUnitIds: [] } }).length
     ).toBeGreaterThan(0);
     expect(findProse('overlays', []).length).toBeGreaterThan(0);
+  });
+
+  it('rule 8: validates 11th faction units strictly and rejects prose/HTML/stratagem keys', () => {
+    const clean11e = () => ({
+      id: 'intercessor-squad',
+      name: 'Intercessor Squad',
+      faction: 'Space Marines',
+      role: 'TROOPS',
+      basePoints: 80,
+      stats: {
+        movement: 6,
+        toughness: 4,
+        save: 3,
+        wounds: 2,
+        leadership: 6,
+        objectiveControl: 2,
+      },
+      options: [],
+      weapons: [
+        {
+          id: 'bolt-rifle',
+          name: 'Bolt Rifle',
+          range: 24,
+          attacks: 2,
+          ballisticSkill: 3,
+          strength: 4,
+          armourPenetration: -1,
+          damage: 1,
+          abilities: ['Heavy'],
+        },
+      ],
+      abilities: ['Oath of Moment', { name: 'Objective Secured', phase: ['Command'] }],
+      pointTiers: [{ composition: null, points: 80 }],
+      unresolvedKeywords: ['Deathwing'],
+    });
+    expect(findProse('faction11e', [clean11e()])).toEqual([]);
+
+    for (const [key, val] of [
+      ['invulnerableSaveCondition', 'vs ranged'],
+      ['text', 'Rules wording'],
+      ['when', 'Shooting phase'],
+      ['target', 'One unit'],
+      ['effect', 'Add 1'],
+      ['secondaryEffect', 'Or add 2'],
+      ['restrictions', 'Once per turn'],
+    ] as const) {
+      const dirty = clean11e() as Record<string, unknown>;
+      dirty.stats = { ...(dirty.stats as Record<string, unknown>), [key]: val };
+      expect(findProse('faction11e', [dirty]).length, key).toBeGreaterThan(0);
+    }
+
+    const withHtml = clean11e();
+    withHtml.name = 'Squad <b>bold</b>';
+    expect(findProse('faction11e', [withHtml]).length).toBeGreaterThan(0);
+
+    const withUnknown = { ...clean11e(), extraField: true };
+    expect(findProse('faction11e', [withUnknown]).length).toBeGreaterThan(0);
+  });
+
+  it('rule 9: validates 11th rules bundle strictly and allows cp: null', () => {
+    const cleanRules = () => ({
+      factions: ['Space Marines'],
+      subFactions: { 'Space Marines': ['Black Templars'] },
+      detachments: { 'Space Marines': ['Gladius Task Force'] },
+      detachmentMeta: {
+        'Space Marines': [
+          {
+            id: 'gladius-task-force',
+            name: 'Gladius Task Force',
+            dpCost: 1,
+            forceDispositions: ['Standard'],
+            uniqueTags: [],
+            enhancements: [
+              {
+                id: 'honour-vehement',
+                name: 'Honour Vehement',
+                points: 15,
+                eligibleUnitIds: ['captain'],
+              },
+            ],
+            rules: [{ id: 'combat-doctrines', name: 'Combat Doctrines', phase: ['Command'] }],
+            stratagems: [
+              { id: 'armour-of-contempt', name: 'Armour of Contempt', cp: 1, turn: 'either', phase: ['Shooting'] },
+              { id: 'variable-strat', name: 'Variable Strat', cp: null },
+            ],
+          },
+        ],
+      },
+      coreStratagems: [{ id: 'command-re-roll', name: 'Command Re-roll', cp: 1, turn: 'either' }],
+      allyOptions11e: {
+        'Space Marines': [
+          {
+            id: 'test-ally',
+            name: 'Test Ally',
+            sourceFactions: ['imperial-agents'],
+            detachments: [],
+            units: [{ targetFaction: 'imperial-agents', targetId: 'inquisitor' }],
+            cannotBeWarlord: true,
+            cannotTakeEnhancements: true,
+            exclusive: false,
+          },
+        ],
+      },
+      armyFactionKeywords: {
+        'Space Marines': ['Adeptus Astartes'],
+      },
+      chapterOverlays: {
+        'Black Templars': { baseFaction: 'Space Marines', excludedBaseUnitIds: ['librarian'] },
+      },
+    });
+    expect(findProse('rules11e', cleanRules())).toEqual([]);
+
+    for (const badKey of ['text', 'when', 'target', 'effect', 'secondaryEffect', 'restrictions', 'description']) {
+      const dirty = cleanRules();
+      (dirty.detachmentMeta['Space Marines'][0].stratagems[0] as Record<string, unknown>)[badKey] = 'Prose';
+      expect(findProse('rules11e', dirty).length, badKey).toBeGreaterThan(0);
+    }
+
+    const badEnh = cleanRules();
+    (badEnh.detachmentMeta['Space Marines'][0].enhancements[0] as Record<string, unknown>).description = 'Prose';
+    expect(findProse('rules11e', badEnh).length).toBeGreaterThan(0);
+
+    const badHtml = cleanRules();
+    badHtml.factions = ['<span>Space Marines</span>'];
+    expect(findProse('rules11e', badHtml).length).toBeGreaterThan(0);
   });
 
   it('caps violations at MAX_VIOLATIONS', () => {

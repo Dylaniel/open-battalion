@@ -55,7 +55,9 @@ describe('shared limits and size bounds on 21.13 real public units', () => {
     // At 10 models, adding a 2nd sergeant moves to 11 models (the 20-model tier), where
     // the branch-0 cap (<= 10 models) lifts so the player can build toward 20.
     const tier20 = sheet.pointTiers?.find(
-      (tier) => Object.values(tier.composition).reduce((a, b) => a + b, 0) === 20
+      (tier) =>
+        tier.composition !== null &&
+        Object.values(tier.composition).reduce((a, b) => a + b, 0) === 20
     );
     expect(tier20?.points).toBeDefined();
     const at11 = applyTypeCountChange(u, sergeant, 1);
@@ -193,7 +195,7 @@ describe('shared limits and size bounds on 21.13 real public units', () => {
   ])('grows min -> max and shrinks max -> min cleanly by clicks on %s / %s', (slug, name) => {
     const sheet = loadUnit(slug, name);
     const tierTotals = (sheet.pointTiers ?? []).map((t) =>
-      Object.values(t.composition).reduce((a, b) => a + b, 0)
+      Object.values(t.composition ?? {}).reduce((a, b) => a + b, 0)
     );
     const minTotal = Math.min(...tierTotals);
     const maxTotal = Math.max(...tierTotals);

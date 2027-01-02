@@ -709,10 +709,15 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
     army({ faction: 'Space Marines', edition, subFaction });
 
   it('keeps any chapter of an 11th army while there is no 11th data to judge it by', () => {
-    for (const chapter of ['Blood Angels', 'A Chapter Nobody Has Yet']) {
-      const { army: out, ctx } = run(chapterArmy('11th', chapter));
-      expect(out?.subFaction).toBe(chapter);
-      expect(ctx.lossy).toBe(0);
+    const restoreEmpty = fakeEleventhEdition({ factions: [], subFactions: {} });
+    try {
+      for (const chapter of ['Blood Angels', 'A Chapter Nobody Has Yet']) {
+        const { army: out, ctx } = run(chapterArmy('11th', chapter));
+        expect(out?.subFaction).toBe(chapter);
+        expect(ctx.lossy).toBe(0);
+      }
+    } finally {
+      restoreEmpty();
     }
   });
 

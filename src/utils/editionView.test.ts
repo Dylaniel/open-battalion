@@ -11,6 +11,7 @@ import {
   findArmyInEdition,
   headerPillLabel,
   hiddenArmiesMessages,
+  revertImportEdition,
   showAddedArmy,
 } from './editionView';
 
@@ -72,26 +73,28 @@ describe('the toggle and an added army', () => {
     expect(showAddedArmy(INITIAL_EDITION_VIEW, { edition: '11th' })).toEqual({
       edition: '11th',
       referenceEdition: '10th',
+      previousEdition: '10th',
       importNotice: 'The imported army is 11th Ed, so the list switched to 11th Ed.',
     });
     const onEleventh = chooseEdition(INITIAL_EDITION_VIEW, '11th');
     expect(showAddedArmy(onEleventh, { edition: '10th' })).toEqual({
       edition: '10th',
       referenceEdition: '10th',
+      previousEdition: '11th',
       importNotice: 'The imported army is 10th Ed, so the list switched to 10th Ed.',
     });
   });
 
-  it('keeps the notice through a choice and a same-edition import, until dismissed', () => {
+  it('clears the notice when switching editions, dismissing, or reverting a refused save', () => {
     const switched = showAddedArmy(INITIAL_EDITION_VIEW, { edition: '11th' });
-    const back = chooseEdition(switched, '10th');
-    expect(back).toEqual({
-      edition: '10th',
+    expect(chooseEdition(switched, '10th')).toEqual(INITIAL_EDITION_VIEW);
+    expect(showAddedArmy(switched, { edition: '11th' })).toBe(switched);
+    expect(dismissImportNotice(switched)).toEqual({
+      edition: '11th',
       referenceEdition: '10th',
-      importNotice: switched.importNotice,
+      importNotice: null,
     });
-    expect(showAddedArmy(back, { edition: '10th' })).toBe(back);
-    expect(dismissImportNotice(back)).toEqual(INITIAL_EDITION_VIEW);
+    expect(revertImportEdition(switched)).toEqual(INITIAL_EDITION_VIEW);
   });
 });
 
@@ -134,6 +137,7 @@ describe('headerPillLabel', () => {
 
 describe('editionToggleOptions', () => {
   it('disables 11th, with a reason, while it is not selectable', () => {
+    restore = fakeEleventhEdition({ selectable: false });
     expect(editionToggleOptions('10th')).toEqual([
       { edition: '10th', label: '10th Ed', pressed: true, disabledReason: null },
       {
@@ -145,8 +149,7 @@ describe('editionToggleOptions', () => {
     ]);
   });
 
-  it('enables 11th once it is selectable', () => {
-    restore = fakeEleventhEdition({ selectable: true });
+  it('enables 11th now that it is selectable', () => {
     expect(editionToggleOptions('11th').map((o) => [o.label, o.pressed, o.disabledReason])).toEqual(
       [
         ['10th Ed', false, null],
@@ -163,6 +166,7 @@ describe('hiddenArmiesMessages', () => {
   });
 
   it('counts the armies of an edition that cannot be chosen', () => {
+    restore = fakeEleventhEdition({ selectable: false });
     expect(hiddenArmiesMessages(mixed)).toEqual([
       "1 army in 11th Ed is not shown, because 11th Ed isn't available yet. It stays saved, unchanged.",
     ]);
@@ -172,7 +176,6 @@ describe('hiddenArmiesMessages', () => {
   });
 
   it('says nothing once that edition is selectable', () => {
-    restore = fakeEleventhEdition({ selectable: true });
     expect(hiddenArmiesMessages(mixed)).toEqual([]);
   });
 });

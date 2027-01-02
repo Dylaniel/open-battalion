@@ -1,7 +1,8 @@
 import { Army } from '../types/army';
 import { describeSectionMoves, moveArmiesToRoleSections } from './armyCategories';
 import { ARMIES_SCHEMA_VERSION, ARMIES_V2_KEY } from '../types/storedArmy';
-import { formatRosterName, loadRoster } from './rosterLoader';
+import { getEdition } from '../editions/registry';
+import { formatRosterName, isKnownRoster, loadRoster } from './rosterLoader';
 import type { RosterRef } from './rosterLoader';
 import { describeCompositionShrinks, hydrateArmies, toStoredArmy } from './storedArmyHydration';
 import type { HydrationResult, RosterLoad } from './storedArmyHydration';
@@ -76,11 +77,25 @@ const joinNames = (names: readonly string[]): string =>
     ? (names[0] ?? '')
     : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
-/** The notice for rosters that failed to load (a transient error), or null when all loaded. */
-const describeFailedRosters = (failedRosters: readonly RosterRef[]): string | null =>
-  failedRosters.length === 0
-    ? null
-    : `The ${joinNames(failedRosters.map(formatRosterName))} faction data could not be loaded, so those units show as unavailable and are not counted in points. Your choices for them are kept; reload the page to try again.`;
+/** The notice for rosters that failed to load, or null when none are visible/failed. */
+const describeFailedRosters = (failedRosters: readonly RosterRef[]): string | null => {
+  const visible = failedRosters.filter((ref) => getEdition(ref.edition).selectable);
+  if (visible.length === 0) return null;
+  const known = visible.filter((ref) => isKnownRoster(ref.roster, ref.edition));
+  const missing = visible.filter((ref) => !isKnownRoster(ref.roster, ref.edition));
+  const parts: string[] = [];
+  if (known.length > 0) {
+    parts.push(
+      `The ${joinNames(known.map(formatRosterName))} faction data could not be loaded, so those units show as unavailable and are not counted in points. Your choices for them are kept; reload the page to try again.`
+    );
+  }
+  if (missing.length > 0) {
+    parts.push(
+      `The ${joinNames(missing.map(formatRosterName))} faction data is not available, so those units show as unavailable and are not counted in points. Your choices for them are kept.`
+    );
+  }
+  return parts.join(' ');
+};
 
 /**
  * Keeps the stored text before a load saves over it without a Warlord it held (task 21.92) or

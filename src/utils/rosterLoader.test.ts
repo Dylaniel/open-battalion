@@ -360,11 +360,12 @@ describe('rosters by edition (task 11.02)', () => {
     await expect(loadRoster('Necrons', '11th')).rejects.toThrow('Unknown roster.');
     restore();
     restore = () => {};
-    // The real 11th edition has no data: every name is unknown and it has no generic units.
+    // Real 11th edition knows its 30 official rosters and refuses unknown names.
     for (const name of ['Orks', 'Space Marines', 'Blood Angels']) {
-      expect(isKnownRoster(name, '11th'), name).toBe(false);
-      await expect(loadRoster(name, '11th'), name).rejects.toThrow('Unknown roster.');
+      expect(isKnownRoster(name, '11th'), name).toBe(true);
     }
+    expect(isKnownRoster('Not A Faction', '11th')).toBe(false);
+    await expect(loadRoster('Not A Faction', '11th')).rejects.toThrow('Unknown roster.');
     await expect(loadRoster('', '11th')).rejects.toThrow('Unknown roster.');
   });
 

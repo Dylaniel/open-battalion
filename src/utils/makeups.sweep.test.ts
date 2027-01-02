@@ -75,6 +75,7 @@ describe.runIf(HAS_REAL_DATA)('Crusader Squad [Legends], every make-up (task 21.
       ...(unit.pointTiers ?? [])
         .filter(
           (tier) =>
+            tier.composition !== null &&
             modelsOfKind(tier.composition, 'initiate') >= initiates &&
             modelsOfKind(tier.composition, 'neophyte') >= neophytes
         )

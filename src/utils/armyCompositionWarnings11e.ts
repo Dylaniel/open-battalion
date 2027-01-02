@@ -414,7 +414,8 @@ const addAllyWarnings = (army: Army, warnings: ArmyCompositionWarning[]): void =
  */
 export const get11thCompositionWarnings = (
   army: Army,
-  detachmentMetaList: readonly DetachmentMeta[] = []
+  detachmentMetaList: readonly DetachmentMeta[] = [],
+  allowedFactionKeywords?: readonly string[]
 ): ArmyCompositionWarning[] => {
   const warnings: ArmyCompositionWarning[] = [];
 
@@ -434,13 +435,24 @@ export const get11thCompositionWarnings = (
     });
   }
 
-  const armyFactionLower = army.faction.trim().toLowerCase();
-  if (armyFactionLower !== '') {
+  const allowedSet = new Set(
+    (allowedFactionKeywords !== undefined && allowedFactionKeywords.length > 0
+      ? allowedFactionKeywords
+      : army.faction.trim() !== ''
+        ? [army.faction]
+        : []
+    )
+      .map((kw) => kw.trim().toLowerCase())
+      .filter((kw) => kw !== '')
+  );
+  if (allowedSet.size > 0) {
+    const alliedSet = new Set<Unit>(Array.isArray(army.alliedUnits) ? army.alliedUnits : []);
     for (const unit of getArmyUnits(army)) {
       if (!unit || typeof unit !== 'object' || unit.missingDatasheet === true) continue;
+      if (alliedSet.has(unit)) continue;
       if (!Array.isArray(unit.factionKeywords) || unit.factionKeywords.length === 0) continue;
       const matches = unit.factionKeywords.some(
-        (kw) => typeof kw === 'string' && kw.trim().toLowerCase() === armyFactionLower
+        (kw) => typeof kw === 'string' && allowedSet.has(kw.trim().toLowerCase())
       );
       if (!matches) {
         warnings.push({

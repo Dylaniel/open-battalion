@@ -35,7 +35,9 @@ export default function ReferenceStratagems({
           <div key={entry.id}>
             <p className="flex items-start justify-between gap-2">
               <strong className="min-w-0 uppercase">{entry.heading}</strong>
-              <span className="shrink-0 font-semibold">{entry.cpCost} CP</span>
+              <span className="shrink-0 font-semibold">
+                {entry.cpCost === null ? '— CP' : `${entry.cpCost} CP`}
+              </span>
             </p>
             {showTurn && (
               <div className="my-0.5 flex flex-wrap items-center gap-1.5">

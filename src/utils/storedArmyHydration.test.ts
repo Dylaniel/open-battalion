@@ -1544,7 +1544,7 @@ describe('two editions in one list (task 11.02)', () => {
 
   it('with no 11th data keeps 11th units as stubs that save back exactly', async () => {
     restore();
-    restore = () => {};
+    restore = fakeEleventhEdition({ factions: [], subFactions: {}, chapterOverlays: {} });
     const stored: StoredArmy[] = [
       storedArmy('plain', '11th', [
         unit('a', 'intercessor-squad'),

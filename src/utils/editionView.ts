@@ -13,8 +13,10 @@ export interface EditionViewState {
   edition: ArmyEdition;
   /** The Reference tab's own choice: which guide it shows. */
   referenceEdition: ArmyEdition;
-  /** Says an import moved the toggle; stays until dismissed. */
+  /** Says an import moved the toggle; stays until dismissed or switched away. */
   importNotice: string | null;
+  /** The toggle's edition before an import switched it, so a refused save can undo the switch. */
+  previousEdition?: ArmyEdition;
 }
 
 export const INITIAL_EDITION_VIEW: EditionViewState = {
@@ -23,10 +25,14 @@ export const INITIAL_EDITION_VIEW: EditionViewState = {
   importNotice: null,
 };
 
-export const chooseEdition = (view: EditionViewState, edition: ArmyEdition): EditionViewState => ({
-  ...view,
-  edition,
-});
+export const chooseEdition = (view: EditionViewState, edition: ArmyEdition): EditionViewState => {
+  if (edition === view.edition) return { ...view, edition };
+  return {
+    edition,
+    referenceEdition: view.referenceEdition,
+    importNotice: null,
+  };
+};
 
 export const chooseReferenceEdition = (
   view: EditionViewState,
@@ -46,12 +52,21 @@ export const showAddedArmy = (
   return {
     ...view,
     edition: army.edition,
+    previousEdition: view.edition,
     importNotice: `The imported army is ${label}, so the list switched to ${label}.`,
   };
 };
 
 export const dismissImportNotice = (view: EditionViewState): EditionViewState => ({
-  ...view,
+  edition: view.edition,
+  referenceEdition: view.referenceEdition,
+  importNotice: null,
+});
+
+/** Undoes an import-triggered edition switch when a refused save reverts the list. */
+export const revertImportEdition = (view: EditionViewState): EditionViewState => ({
+  edition: view.previousEdition ?? view.edition,
+  referenceEdition: view.referenceEdition,
   importNotice: null,
 });
 

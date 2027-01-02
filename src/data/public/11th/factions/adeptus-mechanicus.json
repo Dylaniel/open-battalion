@@ -1,0 +1,6982 @@
+[
+  {
+    "id": "archaeopter-fusilave",
+    "name": "Archaeopter Fusilave",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 160,
+    "stats": {
+      "movement": "-",
+      "toughness": 9,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": "-"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "cognis-heavy-stubber-array",
+        "name": "Cognis heavy stubber array",
+        "range": 36,
+        "attacks": 9,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 9",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      {
+        "name": "Bomb Rack",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Command Uplink",
+      "Chaff Launcher"
+    ],
+    "modelGroups": {
+      "archaeopter-fusilave": {
+        "id": "archaeopter-fusilave",
+        "name": "Archaeopter Fusilave",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 9,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": "-"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-archaeopter-fusilave-wgo-mfm-1-default-command-uplink",
+            "name": "command uplink",
+            "description": "Replace command uplink: command uplink",
+            "groupId": "group-1-archaeopter-fusilave-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archaeopter-fusilave-wgo-mfm-1-chaff-launcher"
+            ]
+          },
+          {
+            "id": "group-1-archaeopter-fusilave-wgo-mfm-1-chaff-launcher",
+            "name": "chaff launcher",
+            "description": "Replace command uplink: chaff launcher",
+            "groupId": "group-1-archaeopter-fusilave-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archaeopter-fusilave-wgo-mfm-1-default-command-uplink"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull",
+          "command-uplink",
+          "cognis-heavy-stubber-array"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-archaeopter-fusilave-wgo-mfm-1",
+            "name": "Replace command uplink",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-archaeopter-fusilave-wgo-mfm-1-default-command-uplink"
+            ],
+            "replaces": [
+              "command-uplink"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "command-uplink": "command uplink",
+          "cognis-heavy-stubber-array": "Cognis heavy stubber array"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "archaeopter-fusilave": 1
+        },
+        "points": 160
+      }
+    ],
+    "keywords": [
+      "Aircraft",
+      "Archaeopter Fusilave",
+      "Fly",
+      "Imperium",
+      "Skitarii",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "archaeopter-stratoraptor",
+    "name": "Archaeopter Stratoraptor",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 185,
+    "stats": {
+      "movement": "-",
+      "toughness": 9,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": "-"
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "cognis-heavy-stubber",
+        "name": "Cognis heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-phosphor-blaster",
+        "name": "Heavy phosphor blaster",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-cognis-lascannon",
+        "name": "Twin cognis lascannon",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Strafing Run",
+      "Command Uplink",
+      "Chaff Launcher"
+    ],
+    "modelGroups": {
+      "archaeopter-stratoraptor": {
+        "id": "archaeopter-stratoraptor",
+        "name": "Archaeopter Stratoraptor",
+        "category": "follower",
+        "stats": {
+          "movement": "-",
+          "toughness": 9,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": "-"
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-archaeopter-stratoraptor-wgo-mfm-1-default-command-uplink",
+            "name": "command uplink",
+            "description": "Replace command uplink: command uplink",
+            "groupId": "group-1-archaeopter-stratoraptor-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archaeopter-stratoraptor-wgo-mfm-1-chaff-launcher"
+            ]
+          },
+          {
+            "id": "group-1-archaeopter-stratoraptor-wgo-mfm-1-chaff-launcher",
+            "name": "chaff launcher",
+            "description": "Replace command uplink: chaff launcher",
+            "groupId": "group-1-archaeopter-stratoraptor-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archaeopter-stratoraptor-wgo-mfm-1-default-command-uplink"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "command-uplink",
+          "heavy-phosphor-blaster",
+          "twin-cognis-lascannon",
+          "armoured-hull",
+          "cognis-heavy-stubber"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-archaeopter-stratoraptor-wgo-mfm-1",
+            "name": "Replace command uplink",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-archaeopter-stratoraptor-wgo-mfm-1-default-command-uplink"
+            ],
+            "replaces": [
+              "command-uplink"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "command-uplink": "command uplink",
+          "heavy-phosphor-blaster": "Heavy phosphor blaster",
+          "twin-cognis-lascannon": "Twin cognis lascannon",
+          "armoured-hull": "Armoured hull",
+          "cognis-heavy-stubber": "Cognis heavy stubber"
+        },
+        "equippedCounts": {
+          "heavy-phosphor-blaster": 2,
+          "cognis-heavy-stubber": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "archaeopter-stratoraptor": 1
+        },
+        "points": 185
+      }
+    ],
+    "keywords": [
+      "Aircraft",
+      "Archaeopter Stratoraptor",
+      "Fly",
+      "Imperium",
+      "Skitarii",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "archaeopter-transvector",
+    "name": "Archaeopter Transvector",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 145,
+    "stats": {
+      "movement": 14,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 10,
+      "leadership": 7,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "cognis-heavy-stubber-array",
+        "name": "Cognis heavy stubber array",
+        "range": 36,
+        "attacks": 9,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 9",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Deep Strike",
+      "Hover",
+      "Aerial Deployment",
+      "Command Uplink",
+      "Chaff Launcher",
+      "Transport"
+    ],
+    "modelGroups": {
+      "archaeopter-transvector": {
+        "id": "archaeopter-transvector",
+        "name": "Archaeopter Transvector",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 10,
+          "leadership": 7,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-archaeopter-transvector-wgo-mfm-1-default-command-uplink",
+            "name": "command uplink",
+            "description": "Replace command uplink: command uplink",
+            "groupId": "group-1-archaeopter-transvector-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archaeopter-transvector-wgo-mfm-1-chaff-launcher"
+            ]
+          },
+          {
+            "id": "group-1-archaeopter-transvector-wgo-mfm-1-chaff-launcher",
+            "name": "chaff launcher",
+            "description": "Replace command uplink: chaff launcher",
+            "groupId": "group-1-archaeopter-transvector-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-archaeopter-transvector-wgo-mfm-1-default-command-uplink"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-hull",
+          "cognis-heavy-stubber-array",
+          "command-uplink"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-archaeopter-transvector-wgo-mfm-1",
+            "name": "Replace command uplink",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-archaeopter-transvector-wgo-mfm-1-default-command-uplink"
+            ],
+            "replaces": [
+              "command-uplink"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-hull": "Armoured hull",
+          "cognis-heavy-stubber-array": "Cognis heavy stubber array",
+          "command-uplink": "command uplink"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "archaeopter-transvector": 1
+        },
+        "points": 145
+      }
+    ],
+    "keywords": [
+      "Archaeopter Transvector",
+      "Fly",
+      "Imperium",
+      "Skitarii",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "belisarius-cawl",
+    "name": "Belisarius Cawl",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 245,
+    "stats": {
+      "movement": 8,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "arc-scourge",
+        "name": "Arc scourge",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 2
+      },
+      {
+        "id": "cawls-omnissian-axe",
+        "name": "Cawl’s Omnissian axe",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 2
+      },
+      {
+        "id": "mechadendrite-hive",
+        "name": "Mechadendrite hive",
+        "range": "Melee",
+        "attacks": "2D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 3
+      },
+      {
+        "id": "solar-atomiser",
+        "name": "Solar atomiser",
+        "range": 18,
+        "attacks": 3,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 3"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Strategic Commander",
+      "Canticles of the Omnissiah",
+      "Mechanicus Bodyguard",
+      {
+        "name": "Self-repair Mechanisms",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Supreme Commander",
+      "Invocation of Machine Vengeance (Aura)",
+      "Mantra of Discipline",
+      "Shroudpsalm (Aura)"
+    ],
+    "modelGroups": {
+      "belisarius-cawl": {
+        "id": "belisarius-cawl",
+        "name": "Belisarius Cawl",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "arc-scourge",
+          "cawls-omnissian-axe",
+          "mechadendrite-hive",
+          "solar-atomiser"
+        ],
+        "wargearNames": {
+          "arc-scourge": "Arc scourge",
+          "cawls-omnissian-axe": "Cawl’s Omnissian axe",
+          "mechadendrite-hive": "Mechadendrite hive",
+          "solar-atomiser": "Solar atomiser"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "belisarius-cawl": 1
+        },
+        "points": 245
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Belisarius Cawl",
+      "Character",
+      "Cult Mechanicus",
+      "Epic Hero",
+      "Imperium",
+      "Mobile",
+      "Monster",
+      "Tech-Priest"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "corpuscarii-electro-priests",
+    "name": "Corpuscarii Electro-Priests",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "electrostatic-gauntlets-melee",
+        "name": "Electrostatic gauntlets",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "electrostatic-gauntlets-ranged",
+        "name": "Electrostatic gauntlets",
+        "range": 12,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol",
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Feel No Pain",
+      "Electro-shock"
+    ],
+    "modelGroups": {
+      "corpuscarii-electro-priests": {
+        "id": "corpuscarii-electro-priests",
+        "name": "Corpuscarii Electro-Priests",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "electrostatic-gauntlets"
+        ],
+        "wargearNames": {
+          "electrostatic-gauntlets": "Electrostatic gauntlets"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "corpuscarii-electro-priests": 5
+        },
+        "points": 50
+      },
+      {
+        "composition": {
+          "corpuscarii-electro-priests": 10
+        },
+        "points": 100
+      }
+    ],
+    "keywords": [
+      "Corpuscarii",
+      "Cult Mechanicus",
+      "Electro-Priests",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "cybernetica-datasmith",
+    "name": "Cybernetica Datasmith",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 20,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 2,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "power-fist",
+        "name": "Power fist",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Support",
+      "Battle Protocols",
+      "Data-severed",
+      "Support"
+    ],
+    "modelGroups": {
+      "cybernetica-datasmith": {
+        "id": "cybernetica-datasmith",
+        "name": "Cybernetica Datasmith",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 2,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "power-fist",
+          "mechanicus-pistol"
+        ],
+        "wargearNames": {
+          "power-fist": "Power fist",
+          "mechanicus-pistol": "Mechanicus pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cybernetica-datasmith": 1
+        },
+        "points": 20
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "KASTELAN ROBOTS",
+        "targetId": "kastelan-robots",
+        "targetFaction": "adeptus-mechanicus"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Cybernetica Datasmith",
+      "Imperium",
+      "Legio Cybernetica",
+      "Tech-Priest",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "fulgurite-electro-priests",
+    "name": "Fulgurite Electro-Priests",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 55,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 7,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "electroleech-stave",
+        "name": "Electroleech stave",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Feel No Pain",
+      "Electro-infusion"
+    ],
+    "modelGroups": {
+      "fulgurite-electro-priests": {
+        "id": "fulgurite-electro-priests",
+        "name": "Fulgurite Electro-Priests",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 7,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 5,
+        "maxQuantity": 10,
+        "availableOptions": [],
+        "equippedWargear": [
+          "electroleech-stave"
+        ],
+        "wargearNames": {
+          "electroleech-stave": "Electroleech stave"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "fulgurite-electro-priests": 5
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "fulgurite-electro-priests": 10
+        },
+        "points": 110
+      }
+    ],
+    "keywords": [
+      "Cult Mechanicus",
+      "Electro-Priests",
+      "Fulgurite",
+      "Imperium",
+      "Infantry"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "hastarii-exterminators",
+    "name": "Hastarii Exterminators",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 90,
+    "stats": {
+      "movement": 5,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "eradication-caster-dissipated",
+        "name": "Eradication caster - Dissipated",
+        "range": 30,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 4+"
+        ],
+        "profileGroup": "Eradication caster",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "eradication-caster-focused",
+        "name": "Eradication caster - Focused",
+        "range": 15,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 4+"
+        ],
+        "profileGroup": "Eradication caster",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "hastarii-arc-blaster",
+        "name": "Hastarii arc blaster",
+        "range": 18,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Broad-spectrum Targeting Augurs",
+      "Attached Unit"
+    ],
+    "modelGroups": {
+      "hastarii-exterminator-alpha": {
+        "id": "hastarii-exterminator-alpha",
+        "name": "Hastarii Exterminator Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hastarii-arc-blaster",
+          "eradication-caster",
+          "power-weapon-hastarii-exterminators"
+        ],
+        "wargearNames": {
+          "hastarii-arc-blaster": "Hastarii arc blaster",
+          "eradication-caster": "Eradication caster",
+          "power-weapon-hastarii-exterminators": "Power weapon"
+        }
+      },
+      "hastarii-exterminators": {
+        "id": "hastarii-exterminators",
+        "name": "Hastarii Exterminators",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "hastarii-arc-blaster",
+          "eradication-caster",
+          "close-combat-weapon-hastarii-exterminators"
+        ],
+        "wargearNames": {
+          "hastarii-arc-blaster": "Hastarii arc blaster",
+          "eradication-caster": "Eradication caster",
+          "close-combat-weapon-hastarii-exterminators": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hastarii-exterminator-alpha": 1,
+          "hastarii-exterminators": 4
+        },
+        "points": 90
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "hastarii-exterminator-alpha": 1,
+              "hastarii-exterminators": 4
+            },
+            "points": 90
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "hastarii-exterminator-alpha": 1,
+              "hastarii-exterminators": 4
+            },
+            "points": 105
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Exterminators",
+      "Hastarii",
+      "Imperium",
+      "Infantry",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "hastarii-fusiliers",
+    "name": "Hastarii Fusiliers",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 105,
+    "stats": {
+      "movement": 5,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hastarii-phosphor-blaster",
+        "name": "Hastarii phosphor blaster",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "neutron-fusil",
+        "name": "Neutron fusil",
+        "range": 24,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Monocular Targeting Helms",
+      "Attached Unit"
+    ],
+    "modelGroups": {
+      "hastarii-fusilier-alpha": {
+        "id": "hastarii-fusilier-alpha",
+        "name": "Hastarii Fusilier Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 5,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "neutron-fusil",
+          "hastarii-phosphor-blaster",
+          "power-weapon-hastarii-fusiliers"
+        ],
+        "wargearNames": {
+          "neutron-fusil": "Neutron fusil",
+          "hastarii-phosphor-blaster": "Hastarii phosphor blaster",
+          "power-weapon-hastarii-fusiliers": "Power weapon"
+        }
+      },
+      "hastarii-fusiliers": {
+        "id": "hastarii-fusiliers",
+        "name": "Hastarii Fusiliers",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 4,
+        "availableOptions": [],
+        "equippedWargear": [
+          "neutron-fusil",
+          "hastarii-phosphor-blaster",
+          "close-combat-weapon-hastarii-fusiliers"
+        ],
+        "wargearNames": {
+          "neutron-fusil": "Neutron fusil",
+          "hastarii-phosphor-blaster": "Hastarii phosphor blaster",
+          "close-combat-weapon-hastarii-fusiliers": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hastarii-fusilier-alpha": 1,
+          "hastarii-fusiliers": 4
+        },
+        "points": 105
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "hastarii-fusilier-alpha": 1,
+              "hastarii-fusiliers": 4
+            },
+            "points": 105
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "hastarii-fusilier-alpha": 1,
+              "hastarii-fusiliers": 4
+            },
+            "points": 120
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fusiliers",
+      "Hastarii",
+      "Imperium",
+      "Infantry",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "ironstrider-ballistarii",
+    "name": "Ironstrider Ballistarii",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 85,
+    "stats": {
+      "movement": 10,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ironstrider-feet",
+        "name": "Ironstrider feet",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-cognis-autocannon",
+        "name": "Twin cognis autocannon",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-cognis-lascannon",
+        "name": "Twin cognis lascannon",
+        "range": 48,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Elevated Strider",
+      "Broad Spectrum Data-tether"
+    ],
+    "modelGroups": {
+      "ironstrider-ballistarii": {
+        "id": "ironstrider-ballistarii",
+        "name": "Ironstrider Ballistarii",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 3,
+        "availableOptions": [
+          {
+            "id": "group-1-ironstrider-ballistarii-wgo-mfm-1-default-twin-cognis-autocannon",
+            "name": "Twin cognis autocannon",
+            "description": "Replace Twin cognis autocannon: Twin cognis autocannon",
+            "groupId": "group-1-ironstrider-ballistarii-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ironstrider-ballistarii-wgo-mfm-1-twin-cognis-lascannon-ironstrider-ballistarii"
+            ]
+          },
+          {
+            "id": "group-1-ironstrider-ballistarii-wgo-mfm-1-twin-cognis-lascannon-ironstrider-ballistarii",
+            "name": "Twin cognis lascannon",
+            "description": "Replace Twin cognis autocannon: Twin cognis lascannon",
+            "groupId": "group-1-ironstrider-ballistarii-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-ironstrider-ballistarii-wgo-mfm-1-default-twin-cognis-autocannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "ironstrider-feet",
+          "twin-cognis-autocannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-ironstrider-ballistarii-wgo-mfm-1",
+            "name": "Replace Twin cognis autocannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-ironstrider-ballistarii-wgo-mfm-1-default-twin-cognis-autocannon"
+            ],
+            "replaces": [
+              "twin-cognis-autocannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "ironstrider-feet": "Ironstrider feet",
+          "twin-cognis-autocannon": "Twin cognis autocannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "ironstrider-ballistarii": 1
+        },
+        "points": 85
+      },
+      {
+        "composition": {
+          "ironstrider-ballistarii": 2
+        },
+        "points": 170
+      },
+      {
+        "composition": {
+          "ironstrider-ballistarii": 3
+        },
+        "points": 265
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "ironstrider-ballistarii": 1
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "ironstrider-ballistarii": 2
+            },
+            "points": 170
+          },
+          {
+            "composition": {
+              "ironstrider-ballistarii": 3
+            },
+            "points": 265
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "ironstrider-ballistarii": 1
+            },
+            "points": 100
+          },
+          {
+            "composition": {
+              "ironstrider-ballistarii": 2
+            },
+            "points": 185
+          },
+          {
+            "composition": {
+              "ironstrider-ballistarii": 3
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "twin cognis lascannon": 5
+    },
+    "keywords": [
+      "Imperium",
+      "Ironstrider Ballistarii",
+      "Skitarii",
+      "Smoke",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "kastelan-robots",
+    "name": "Kastelan Robots",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 150,
+    "stats": {
+      "movement": 6,
+      "toughness": 9,
+      "save": 2,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "kastelan-fist",
+        "name": "Kastelan fist",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "twin-kastelan-fist",
+        "name": "Twin Kastelan fist",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Twin-linked"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "heavy-phosphor-blaster",
+        "name": "Heavy phosphor blaster",
+        "range": 36,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "incendine-combustor",
+        "name": "Incendine combustor",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "kastelan-phosphor-blaster",
+        "name": "Kastelan phosphor blaster",
+        "range": 24,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-kastelan-phosphor-blaster",
+        "name": "Twin Kastelan phosphor blaster",
+        "range": 24,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Robotic Bodyguard",
+      "Repulsor Grid"
+    ],
+    "modelGroups": {
+      "kastelan-robots": {
+        "id": "kastelan-robots",
+        "name": "Kastelan Robots",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 9,
+          "save": 2,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 4,
+        "availableOptions": [
+          {
+            "id": "group-1-kastelan-robots-wgo-mfm-1-default-twin-kastelan-fist",
+            "name": "Twin Kastelan fist",
+            "description": "Replace Twin Kastelan fist: Twin Kastelan fist",
+            "groupId": "group-1-kastelan-robots-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kastelan-robots-wgo-mfm-1-kastelan-fist-kastelan-phosphor-blaster",
+              "group-1-kastelan-robots-wgo-mfm-1-close-combat-weapon-kastelan-robots-twin-kastelan-phosphor-blaster"
+            ]
+          },
+          {
+            "id": "group-1-kastelan-robots-wgo-mfm-1-kastelan-fist-kastelan-phosphor-blaster",
+            "name": "Kastelan phosphor blaster and Kastelan fist",
+            "description": "Replace Twin Kastelan fist: Kastelan phosphor blaster and Kastelan fist",
+            "groupId": "group-1-kastelan-robots-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kastelan-robots-wgo-mfm-1-default-twin-kastelan-fist",
+              "group-1-kastelan-robots-wgo-mfm-1-close-combat-weapon-kastelan-robots-twin-kastelan-phosphor-blaster"
+            ]
+          },
+          {
+            "id": "group-1-kastelan-robots-wgo-mfm-1-close-combat-weapon-kastelan-robots-twin-kastelan-phosphor-blaster",
+            "name": "Close combat weapon and Twin Kastelan phosphor blaster",
+            "description": "Replace Twin Kastelan fist: Close combat weapon and Twin Kastelan phosphor blaster",
+            "groupId": "group-1-kastelan-robots-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kastelan-robots-wgo-mfm-1-default-twin-kastelan-fist",
+              "group-1-kastelan-robots-wgo-mfm-1-kastelan-fist-kastelan-phosphor-blaster"
+            ]
+          },
+          {
+            "id": "group-2-kastelan-robots-wgo-mfm-2-default-incendine-combustor",
+            "name": "Incendine combustor",
+            "description": "Replace Incendine combustor: Incendine combustor",
+            "groupId": "group-2-kastelan-robots-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kastelan-robots-wgo-mfm-2-heavy-phosphor-blaster"
+            ]
+          },
+          {
+            "id": "group-2-kastelan-robots-wgo-mfm-2-heavy-phosphor-blaster",
+            "name": "Heavy phosphor blaster",
+            "description": "Replace Incendine combustor: Heavy phosphor blaster",
+            "groupId": "group-2-kastelan-robots-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kastelan-robots-wgo-mfm-2-default-incendine-combustor"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "incendine-combustor",
+          "twin-kastelan-fist"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kastelan-robots-wgo-mfm-1",
+            "name": "Replace Twin Kastelan fist",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-kastelan-robots-wgo-mfm-1-default-twin-kastelan-fist"
+            ],
+            "replaces": [
+              "twin-kastelan-fist"
+            ]
+          },
+          {
+            "id": "group-2-kastelan-robots-wgo-mfm-2",
+            "name": "Replace Incendine combustor",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-kastelan-robots-wgo-mfm-2-default-incendine-combustor"
+            ],
+            "replaces": [
+              "incendine-combustor"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "incendine-combustor": "Incendine combustor",
+          "twin-kastelan-fist": "Twin Kastelan fist"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kastelan-robots": 2
+        },
+        "points": 150
+      },
+      {
+        "composition": {
+          "kastelan-robots": 4
+        },
+        "points": 320
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "kastelan-robots": 2
+            },
+            "points": 150
+          },
+          {
+            "composition": {
+              "kastelan-robots": 4
+            },
+            "points": 320
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "kastelan-robots": 2
+            },
+            "points": 180
+          },
+          {
+            "composition": {
+              "kastelan-robots": 4
+            },
+            "points": 350
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Kastelan Robots",
+      "Legio Cybernetica",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "kataphron-breachers",
+    "name": "Kataphron Breachers",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 130,
+    "stats": {
+      "movement": 5,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "arc-claw",
+        "name": "Arc claw",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Vehicle 4+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "hydraulic-claw",
+        "name": "Hydraulic claw",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "heavy-arc-rifle",
+        "name": "Heavy arc rifle",
+        "range": 30,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "torsion-cannon",
+        "name": "Torsion cannon",
+        "range": 36,
+        "attacks": "D3",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Blast"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Breaching Command"
+    ],
+    "modelGroups": {
+      "kataphron-breachers": {
+        "id": "kataphron-breachers",
+        "name": "Kataphron Breachers",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [
+          {
+            "id": "group-1-kataphron-breachers-wgo-mfm-1-default-arc-claw",
+            "name": "Arc claw",
+            "description": "Replace Arc claw: Arc claw",
+            "groupId": "group-1-kataphron-breachers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kataphron-breachers-wgo-mfm-1-hydraulic-claw"
+            ]
+          },
+          {
+            "id": "group-1-kataphron-breachers-wgo-mfm-1-hydraulic-claw",
+            "name": "Hydraulic claw",
+            "description": "Replace Arc claw: Hydraulic claw",
+            "groupId": "group-1-kataphron-breachers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kataphron-breachers-wgo-mfm-1-default-arc-claw"
+            ]
+          },
+          {
+            "id": "group-2-kataphron-breachers-wgo-mfm-2-default-heavy-arc-rifle-kataphron-breachers",
+            "name": "Heavy arc rifle",
+            "description": "Replace Heavy arc rifle: Heavy arc rifle",
+            "groupId": "group-2-kataphron-breachers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kataphron-breachers-wgo-mfm-2-torsion-cannon"
+            ]
+          },
+          {
+            "id": "group-2-kataphron-breachers-wgo-mfm-2-torsion-cannon",
+            "name": "Torsion cannon",
+            "description": "Replace Heavy arc rifle: Torsion cannon",
+            "groupId": "group-2-kataphron-breachers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kataphron-breachers-wgo-mfm-2-default-heavy-arc-rifle-kataphron-breachers"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "arc-claw",
+          "heavy-arc-rifle-kataphron-breachers"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kataphron-breachers-wgo-mfm-1",
+            "name": "Replace Arc claw",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-kataphron-breachers-wgo-mfm-1-default-arc-claw"
+            ],
+            "replaces": [
+              "arc-claw"
+            ]
+          },
+          {
+            "id": "group-2-kataphron-breachers-wgo-mfm-2",
+            "name": "Replace Heavy arc rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-kataphron-breachers-wgo-mfm-2-default-heavy-arc-rifle-kataphron-breachers"
+            ],
+            "replaces": [
+              "heavy-arc-rifle-kataphron-breachers"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "arc-claw": "Arc claw",
+          "heavy-arc-rifle-kataphron-breachers": "Heavy arc rifle"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kataphron-breachers": 3
+        },
+        "points": 130
+      },
+      {
+        "composition": {
+          "kataphron-breachers": 6
+        },
+        "points": 260
+      }
+    ],
+    "keywords": [
+      "Breachers",
+      "Cult Mechanicus",
+      "Imperium",
+      "Infantry",
+      "Kataphron"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "kataphron-destroyers",
+    "name": "Kataphron Destroyers",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 100,
+    "stats": {
+      "movement": 5,
+      "toughness": 6,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "cognis-flamer",
+        "name": "Cognis flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "heavy-grav-cannon",
+        "name": "Heavy grav-cannon",
+        "range": 30,
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 2+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "kataphron-plasma-culverin-standard",
+        "name": "Kataphron plasma culverin - Standard",
+        "range": 36,
+        "attacks": 4,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Kataphron plasma culverin",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "kataphron-plasma-culverin-supercharge",
+        "name": "Kataphron plasma culverin - Supercharge",
+        "range": 36,
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous"
+        ],
+        "profileGroup": "Kataphron plasma culverin",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "phosphor-blaster",
+        "name": "Phosphor blaster",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Sentinel Directives"
+    ],
+    "modelGroups": {
+      "kataphron-destroyers": {
+        "id": "kataphron-destroyers",
+        "name": "Kataphron Destroyers",
+        "category": "follower",
+        "stats": {
+          "movement": 5,
+          "toughness": 6,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 3,
+        "maxQuantity": 6,
+        "availableOptions": [
+          {
+            "id": "group-1-kataphron-destroyers-wgo-mfm-1-default-heavy-grav-cannon",
+            "name": "Heavy grav-cannon",
+            "description": "Replace Heavy grav-cannon: Heavy grav-cannon",
+            "groupId": "group-1-kataphron-destroyers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kataphron-destroyers-wgo-mfm-1-kataphron-plasma-culverin"
+            ]
+          },
+          {
+            "id": "group-1-kataphron-destroyers-wgo-mfm-1-kataphron-plasma-culverin",
+            "name": "Kataphron plasma culverin",
+            "description": "Replace Heavy grav-cannon: Kataphron plasma culverin",
+            "groupId": "group-1-kataphron-destroyers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-kataphron-destroyers-wgo-mfm-1-default-heavy-grav-cannon"
+            ]
+          },
+          {
+            "id": "group-2-kataphron-destroyers-wgo-mfm-2-default-phosphor-blaster",
+            "name": "Phosphor blaster",
+            "description": "Replace Phosphor blaster: Phosphor blaster",
+            "groupId": "group-2-kataphron-destroyers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kataphron-destroyers-wgo-mfm-2-cognis-flamer"
+            ]
+          },
+          {
+            "id": "group-2-kataphron-destroyers-wgo-mfm-2-cognis-flamer",
+            "name": "Cognis flamer",
+            "description": "Replace Phosphor blaster: Cognis flamer",
+            "groupId": "group-2-kataphron-destroyers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-kataphron-destroyers-wgo-mfm-2-default-phosphor-blaster"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-grav-cannon",
+          "phosphor-blaster",
+          "close-combat-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-kataphron-destroyers-wgo-mfm-1",
+            "name": "Replace Heavy grav-cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-kataphron-destroyers-wgo-mfm-1-default-heavy-grav-cannon"
+            ],
+            "replaces": [
+              "heavy-grav-cannon"
+            ]
+          },
+          {
+            "id": "group-2-kataphron-destroyers-wgo-mfm-2",
+            "name": "Replace Phosphor blaster",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-kataphron-destroyers-wgo-mfm-2-default-phosphor-blaster"
+            ],
+            "replaces": [
+              "phosphor-blaster"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-grav-cannon": "Heavy grav-cannon",
+          "phosphor-blaster": "Phosphor blaster",
+          "close-combat-weapon": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "kataphron-destroyers": 3
+        },
+        "points": 100
+      },
+      {
+        "composition": {
+          "kataphron-destroyers": 6
+        },
+        "points": 200
+      }
+    ],
+    "keywords": [
+      "Cult Mechanicus",
+      "Destroyers",
+      "Imperium",
+      "Infantry",
+      "Kataphron"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "onager-dunecrawler",
+    "name": "Onager Dunecrawler",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 160,
+    "stats": {
+      "movement": 8,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 11,
+      "leadership": 7,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dunecrawler-legs",
+        "name": "Dunecrawler legs",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "cognis-heavy-stubber",
+        "name": "Cognis heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "daedalus-missile-launcher",
+        "name": "Daedalus missile launcher",
+        "range": 48,
+        "attacks": 2,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-Fly 2+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "eradication-beamer-dissipated",
+        "name": "Eradication beamer - Dissipated",
+        "range": 36,
+        "attacks": "3D3",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Eradication beamer",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "eradication-beamer-focused",
+        "name": "Eradication beamer - Focused",
+        "range": 18,
+        "attacks": "3D3",
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Eradication beamer",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "icarus-array",
+        "name": "Icarus array",
+        "range": 48,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 4+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "neutron-laser",
+        "name": "Neutron laser",
+        "range": 48,
+        "attacks": 3,
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+2",
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-onager-heavy-phosphor-blaster",
+        "name": "Twin Onager heavy phosphor blaster",
+        "range": 36,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Scuttling Walker",
+      "Emanatus Force Field",
+      "Broad spectrum data-tether",
+      "Damaged: 1-4 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "onager-dunecrawler": {
+        "id": "onager-dunecrawler",
+        "name": "Onager Dunecrawler",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 11,
+          "leadership": 7,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-onager-dunecrawler-wgo-mfm-1-broad-spectrum-data-tether",
+            "name": "broad spectrum data-tether",
+            "description": "broad spectrum data-tether: broad spectrum data-tether",
+            "groupId": "group-1-onager-dunecrawler-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+            "name": "Eradication beamer",
+            "description": "Replace Eradication beamer: Eradication beamer",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer"
+            ]
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+            "name": "Neutron laser and 2x Cognis heavy stubber",
+            "description": "Replace Eradication beamer: Neutron laser and 2x Cognis heavy stubber",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer"
+            ]
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+            "name": "Cognis heavy stubber and Twin Onager heavy phosphor blaster",
+            "description": "Replace Eradication beamer: Cognis heavy stubber and Twin Onager heavy phosphor blaster",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer"
+            ]
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+            "name": "Cognis heavy stubber and Neutron laser",
+            "description": "Replace Eradication beamer: Cognis heavy stubber and Neutron laser",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer"
+            ]
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+            "name": "Twin Onager heavy phosphor blaster",
+            "description": "Replace Eradication beamer: Twin Onager heavy phosphor blaster",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer"
+            ]
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+            "name": "Icarus array, Daedalus missile launcher and Cognis heavy stubber",
+            "description": "Replace Eradication beamer: Icarus array, Daedalus missile launcher and Cognis heavy stubber",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer"
+            ]
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array",
+            "name": "Icarus array and Daedalus missile launcher",
+            "description": "Replace Eradication beamer: Icarus array and Daedalus missile launcher",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer"
+            ]
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-eradication-beamer",
+            "name": "Cognis heavy stubber and Eradication beamer",
+            "description": "Replace Eradication beamer: Cognis heavy stubber and Eradication beamer",
+            "groupId": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-neutron-laser",
+              "group-2-onager-dunecrawler-wgo-mfm-2-twin-onager-heavy-phosphor-blaster",
+              "group-2-onager-dunecrawler-wgo-mfm-2-cognis-heavy-stubber-daedalus-missile-launcher-icarus-array",
+              "group-2-onager-dunecrawler-wgo-mfm-2-daedalus-missile-launcher-icarus-array"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "eradication-beamer",
+          "dunecrawler-legs"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-onager-dunecrawler-wgo-mfm-1",
+            "name": "broad spectrum data-tether",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-onager-dunecrawler-wgo-mfm-2",
+            "name": "Replace Eradication beamer",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-onager-dunecrawler-wgo-mfm-2-default-eradication-beamer"
+            ],
+            "replaces": [
+              "eradication-beamer"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "eradication-beamer": "Eradication beamer",
+          "dunecrawler-legs": "Dunecrawler legs"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "onager-dunecrawler": 1
+        },
+        "points": 160
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Onager Dunecrawler",
+      "Skitarii",
+      "Smoke",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "pteraxii-skystalkers",
+    "name": "Pteraxii Skystalkers",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "taser-goad",
+        "name": "Taser goad",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "flechette-blaster",
+        "name": "Flechette blaster",
+        "range": 12,
+        "attacks": 5,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "flechette-carbine",
+        "name": "Flechette carbine",
+        "range": 18,
+        "attacks": 6,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deep Strike",
+      "Ride the Thermals"
+    ],
+    "modelGroups": {
+      "pteraxii-skystalker-alpha": {
+        "id": "pteraxii-skystalker-alpha",
+        "name": "Pteraxii Skystalker Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "flechette-blaster",
+          "taser-goad-pteraxii-skystalkers"
+        ],
+        "wargearNames": {
+          "flechette-blaster": "Flechette blaster",
+          "taser-goad-pteraxii-skystalkers": "Taser goad"
+        }
+      },
+      "pteraxii-skystalkers": {
+        "id": "pteraxii-skystalkers",
+        "name": "Pteraxii Skystalkers",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "flechette-carbine",
+          "close-combat-weapon-pteraxii-skystalkers"
+        ],
+        "wargearNames": {
+          "flechette-carbine": "Flechette carbine",
+          "close-combat-weapon-pteraxii-skystalkers": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pteraxii-skystalker-alpha": 1,
+          "pteraxii-skystalkers": 4
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "pteraxii-skystalker-alpha": 1,
+          "pteraxii-skystalkers": 9
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "pteraxii-skystalker-alpha": 1,
+              "pteraxii-skystalkers": 4
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "pteraxii-skystalker-alpha": 1,
+              "pteraxii-skystalkers": 9
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "pteraxii-skystalker-alpha": 1,
+              "pteraxii-skystalkers": 4
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "pteraxii-skystalker-alpha": 1,
+              "pteraxii-skystalkers": 9
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Grenades",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Pteraxii",
+      "Skitarii",
+      "Skystalkers"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "pteraxii-sterylizors",
+    "name": "Pteraxii Sterylizors",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "pteraxii-talons",
+        "name": "Pteraxii talons",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "taser-goad",
+        "name": "Taser goad",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "flechette-blaster",
+        "name": "Flechette blaster",
+        "range": 12,
+        "attacks": 5,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "phosphor-torch",
+        "name": "Phosphor torch",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deep Strike",
+      "Searing Conflagration"
+    ],
+    "modelGroups": {
+      "pteraxii-sterylizor-alpha": {
+        "id": "pteraxii-sterylizor-alpha",
+        "name": "Pteraxii Sterylizor Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "flechette-blaster",
+          "pteraxii-talons",
+          "taser-goad-pteraxii-sterylizors"
+        ],
+        "wargearNames": {
+          "flechette-blaster": "Flechette blaster",
+          "pteraxii-talons": "Pteraxii talons",
+          "taser-goad-pteraxii-sterylizors": "Taser goad"
+        }
+      },
+      "pteraxii-sterylizors": {
+        "id": "pteraxii-sterylizors",
+        "name": "Pteraxii Sterylizors",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": [
+          "phosphor-torch",
+          "pteraxii-talons"
+        ],
+        "wargearNames": {
+          "phosphor-torch": "Phosphor torch",
+          "pteraxii-talons": "Pteraxii talons"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "pteraxii-sterylizor-alpha": 1,
+          "pteraxii-sterylizors": 4
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "pteraxii-sterylizor-alpha": 1,
+          "pteraxii-sterylizors": 9
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "pteraxii-sterylizor-alpha": 1,
+              "pteraxii-sterylizors": 4
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "pteraxii-sterylizor-alpha": 1,
+              "pteraxii-sterylizors": 9
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "pteraxii-sterylizor-alpha": 1,
+              "pteraxii-sterylizors": 4
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "pteraxii-sterylizor-alpha": 1,
+              "pteraxii-sterylizors": 9
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Fly",
+      "Imperium",
+      "Infantry",
+      "Jump Pack",
+      "Pteraxii",
+      "Skitarii",
+      "Sterylizors"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "secutarii-hoplites",
+    "name": "Secutarii Hoplites",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "alpha-close-combat-weapon",
+        "name": "Alpha close combat weapon",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arc-lance-melee",
+        "name": "Arc lance",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds",
+          "Lance"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arc-lance-ranged",
+        "name": "Arc lance",
+        "range": 12,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "archeotech-pistol",
+        "name": "Archeotech pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Titan Guard",
+      "Enhanced data-tether",
+      "Omnispex",
+      "ATTACHED UNIT"
+    ],
+    "modelGroups": {
+      "hoplite-alpha": {
+        "id": "hoplite-alpha",
+        "name": "Hoplite Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "secutarii-hoplites": {
+        "id": "secutarii-hoplites",
+        "name": "Secutarii Hoplites",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "hoplite-alpha": 1,
+          "secutarii-hoplites": 4
+        },
+        "points": 65
+      },
+      {
+        "composition": {
+          "hoplite-alpha": 1,
+          "secutarii-hoplites": 9
+        },
+        "points": 130
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Secutarii Hoplites",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "secutarii-peltasts",
+    "name": "Secutarii Peltasts",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 50,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 5,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "alpha-close-combat-weapon",
+        "name": "Alpha close combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "archeotech-pistol",
+        "name": "Archeotech pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "galvanic-caster-flechette",
+        "name": "Galvanic caster - flechette",
+        "range": 18,
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Assault"
+        ],
+        "profileGroup": "Galvanic caster",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "galvanic-caster-hammershot",
+        "name": "Galvanic caster - hammershot",
+        "range": 24,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Heavy"
+        ],
+        "profileGroup": "Galvanic caster",
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Blind Barrage",
+      "Enhanced data-tether",
+      "Omnispex",
+      "SECUTARII"
+    ],
+    "modelGroups": {
+      "peltast-alpha": {
+        "id": "peltast-alpha",
+        "name": "Peltast Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      },
+      "secutarii-peltasts": {
+        "id": "secutarii-peltasts",
+        "name": "Secutarii Peltasts",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 5,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "peltast-alpha": 1,
+          "secutarii-peltasts": 4
+        },
+        "points": 50
+      },
+      {
+        "composition": {
+          "peltast-alpha": 1,
+          "secutarii-peltasts": 9
+        },
+        "points": 100
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Secutarii Peltasts",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "serberys-raiders",
+    "name": "Serberys Raiders",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 60,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cavalry-sabre-and-clawed-limbs",
+        "name": "Cavalry sabre and clawed limbs",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "galvanic-carbine",
+        "name": "Galvanic carbine",
+        "range": 18,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Scouts",
+      {
+        "name": "Tactica Obliqua",
+        "phase": [
+          "Movement"
+        ]
+      },
+      "Enhanced data-tether"
+    ],
+    "modelGroups": {
+      "serberys-raider-alpha": {
+        "id": "serberys-raider-alpha",
+        "name": "Serberys Raider Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "mechanicus-pistol-serberys-raiders",
+          "galvanic-carbine",
+          "cavalry-sabre-and-clawed-limbs"
+        ],
+        "wargearNames": {
+          "mechanicus-pistol-serberys-raiders": "Mechanicus pistol",
+          "galvanic-carbine": "Galvanic carbine",
+          "cavalry-sabre-and-clawed-limbs": "Cavalry sabre and clawed limbs"
+        }
+      },
+      "serberys-raiders": {
+        "id": "serberys-raiders",
+        "name": "Serberys Raiders",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-serberys-raiders-wgo-mfm-1-enhanced-data-tether",
+            "name": "enhanced data-tether",
+            "description": "enhanced data-tether: enhanced data-tether",
+            "groupId": "group-1-serberys-raiders-wgo-mfm-1",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "galvanic-carbine",
+          "cavalry-sabre-and-clawed-limbs"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-serberys-raiders-wgo-mfm-1",
+            "name": "enhanced data-tether",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "galvanic-carbine": "Galvanic carbine",
+          "cavalry-sabre-and-clawed-limbs": "Cavalry sabre and clawed limbs"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "serberys-raider-alpha": 1,
+          "serberys-raiders": 2
+        },
+        "points": 60
+      },
+      {
+        "composition": {
+          "serberys-raider-alpha": 1,
+          "serberys-raiders": 5
+        },
+        "points": 105
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Mounted",
+      "Serberys Raiders",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "serberys-sulphurhounds",
+    "name": "Serberys Sulphurhounds",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 55,
+    "stats": {
+      "movement": 12,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cavalry-arc-maul",
+        "name": "Cavalry arc maul",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds",
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "clawed-limbs",
+        "name": "Clawed limbs",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "phosphor-blast-carbine",
+        "name": "Phosphor blast carbine",
+        "range": 18,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Ignores Cover"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "phosphor-pistol",
+        "name": "Phosphor pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "sulphur-breath",
+        "name": "Sulphur breath",
+        "range": 9,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Line-breakers"
+    ],
+    "modelGroups": {
+      "serberys-sulphurhound-alpha": {
+        "id": "serberys-sulphurhound-alpha",
+        "name": "Serberys Sulphurhound Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "mechanicus-pistol-serberys-sulphurhounds",
+          "sulphur-breath",
+          "cavalry-arc-maul",
+          "clawed-limbs"
+        ],
+        "wargearNames": {
+          "mechanicus-pistol-serberys-sulphurhounds": "Mechanicus pistol",
+          "sulphur-breath": "Sulphur breath",
+          "cavalry-arc-maul": "Cavalry arc maul",
+          "clawed-limbs": "Clawed limbs"
+        }
+      },
+      "serberys-sulphurhounds": {
+        "id": "serberys-sulphurhounds",
+        "name": "Serberys Sulphurhounds",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 2,
+        "maxQuantity": 5,
+        "availableOptions": [
+          {
+            "id": "group-1-serberys-sulphurhounds-wgo-mfm-1-phosphor-blast-carbine",
+            "name": "Phosphor blast carbine",
+            "description": "Phosphor blast carbine: Phosphor blast carbine",
+            "groupId": "group-1-serberys-sulphurhounds-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "phosphor-pistol",
+          "sulphur-breath",
+          "clawed-limbs"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-serberys-sulphurhounds-wgo-mfm-1",
+            "name": "Phosphor blast carbine",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "phosphor-pistol": "Phosphor pistol",
+          "sulphur-breath": "Sulphur breath",
+          "clawed-limbs": "Clawed limbs"
+        },
+        "equippedCounts": {
+          "phosphor-pistol": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "serberys-sulphurhound-alpha": 1,
+          "serberys-sulphurhounds": 2
+        },
+        "points": 55
+      },
+      {
+        "composition": {
+          "serberys-sulphurhound-alpha": 1,
+          "serberys-sulphurhounds": 5
+        },
+        "points": 95
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Mounted",
+      "Serberys Sulphurhounds",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "servitor-battleclade",
+    "name": "Servitor Battleclade",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 6
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "dataspikes",
+        "name": "Dataspikes",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "servo-claw",
+        "name": "Servo-claw",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "heavy-arc-rifle",
+        "name": "Heavy arc rifle",
+        "range": 30,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-bolter",
+        "name": "Heavy bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Heavy",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "incendine-igniter",
+        "name": "Incendine igniter",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "phosphor-blaster",
+        "name": "Phosphor blaster",
+        "range": 24,
+        "attacks": 1,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Network Override",
+      "ATTACHED UNIT"
+    ],
+    "modelGroups": {
+      "servitor-underseer": {
+        "id": "servitor-underseer",
+        "name": "Servitor Underseer",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "mechanicus-pistol-servitor-battleclade",
+          "dataspikes"
+        ],
+        "wargearNames": {
+          "mechanicus-pistol-servitor-battleclade": "Mechanicus pistol",
+          "dataspikes": "Dataspikes"
+        }
+      },
+      "gun-servitors": {
+        "id": "gun-servitors",
+        "name": "Gun Servitors",
+        "category": "follower",
+        "stats": {
+          "movement": null,
+          "toughness": null,
+          "save": null,
+          "wounds": null,
+          "leadership": null,
+          "objectiveControl": null,
+          "invulnerableSave": null
+        },
+        "minQuantity": 2,
+        "maxQuantity": 2,
+        "availableOptions": [],
+        "equippedWargear": [
+          "heavy-arc-rifle",
+          "heavy-bolter",
+          "servo-claw"
+        ],
+        "wargearNames": {
+          "heavy-arc-rifle": "Heavy arc rifle",
+          "heavy-bolter": "Heavy bolter",
+          "servo-claw": "Servo-claw"
+        }
+      },
+      "combat-servitors": {
+        "id": "combat-servitors",
+        "name": "Combat Servitors",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 8,
+          "objectiveControl": 1,
+          "invulnerableSave": 6
+        },
+        "minQuantity": 6,
+        "maxQuantity": 6,
+        "availableOptions": [
+          {
+            "id": "group-1-servitor-battleclade-wgo-mfm-1-default-phosphor-blaster-servitor-battleclade",
+            "name": "Phosphor blaster",
+            "description": "Replace Phosphor blaster: Phosphor blaster",
+            "groupId": "group-1-servitor-battleclade-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-servitor-battleclade-wgo-mfm-1-meltagun",
+              "group-1-servitor-battleclade-wgo-mfm-1-incendine-igniter"
+            ]
+          },
+          {
+            "id": "group-1-servitor-battleclade-wgo-mfm-1-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Phosphor blaster: Meltagun",
+            "groupId": "group-1-servitor-battleclade-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-servitor-battleclade-wgo-mfm-1-default-phosphor-blaster-servitor-battleclade",
+              "group-1-servitor-battleclade-wgo-mfm-1-incendine-igniter"
+            ]
+          },
+          {
+            "id": "group-1-servitor-battleclade-wgo-mfm-1-incendine-igniter",
+            "name": "Incendine igniter",
+            "description": "Replace Phosphor blaster: Incendine igniter",
+            "groupId": "group-1-servitor-battleclade-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-servitor-battleclade-wgo-mfm-1-default-phosphor-blaster-servitor-battleclade",
+              "group-1-servitor-battleclade-wgo-mfm-1-meltagun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "servo-claw",
+          "phosphor-blaster-servitor-battleclade"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-servitor-battleclade-wgo-mfm-1",
+            "name": "Replace Phosphor blaster",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-servitor-battleclade-wgo-mfm-1-default-phosphor-blaster-servitor-battleclade"
+            ],
+            "replaces": [
+              "phosphor-blaster-servitor-battleclade"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "servo-claw": "Servo-claw",
+          "phosphor-blaster-servitor-battleclade": "Phosphor blaster"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "servitor-underseer": 1,
+          "gun-servitors": 2,
+          "combat-servitors": 6
+        },
+        "points": 75
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "servitor-underseer": 1,
+              "gun-servitors": 2,
+              "combat-servitors": 6
+            },
+            "points": 75
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "servitor-underseer": 1,
+              "gun-servitors": 2,
+              "combat-servitors": 6
+            },
+            "points": 85
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cult Mechanicus",
+      "Imperium",
+      "Infantry",
+      "Servitor Battleclade"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "sicarian-infiltrators",
+    "name": "Sicarian Infiltrators",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "power-weapon",
+        "name": "Power weapon",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 4,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "taser-goad",
+        "name": "Taser goad",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "flechette-blaster",
+        "name": "Flechette blaster",
+        "range": 12,
+        "attacks": 5,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "stubcarbine",
+        "name": "Stubcarbine",
+        "range": 12,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Infiltrators",
+      "Stealth",
+      {
+        "name": "Voices in the Code",
+        "phase": [
+          "Fight"
+        ]
+      },
+      "Neurostatic Interference"
+    ],
+    "modelGroups": {
+      "sicarian-infiltrator-princeps": {
+        "id": "sicarian-infiltrator-princeps",
+        "name": "Sicarian Infiltrator Princeps",
+        "category": "leader",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-sicarian-infiltrators-wgo-mfm-1-default-power-weapon-stubcarbine",
+            "name": "Stubcarbine and Power weapon",
+            "description": "Replace Stubcarbine and Power weapon: Stubcarbine and Power weapon",
+            "groupId": "group-1-sicarian-infiltrators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sicarian-infiltrators-wgo-mfm-1-flechette-blaster-taser-goad"
+            ]
+          },
+          {
+            "id": "group-1-sicarian-infiltrators-wgo-mfm-1-flechette-blaster-taser-goad",
+            "name": "Flechette blaster and Taser goad",
+            "description": "Replace Stubcarbine and Power weapon: Flechette blaster and Taser goad",
+            "groupId": "group-1-sicarian-infiltrators-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sicarian-infiltrators-wgo-mfm-1-default-power-weapon-stubcarbine"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "stubcarbine",
+          "power-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sicarian-infiltrators-wgo-mfm-1",
+            "name": "Replace Stubcarbine and Power weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sicarian-infiltrators-wgo-mfm-1-default-power-weapon-stubcarbine"
+            ],
+            "replaces": [
+              "stubcarbine",
+              "power-weapon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "stubcarbine": "Stubcarbine",
+          "power-weapon": "Power weapon"
+        }
+      },
+      "sicarian-infiltrators": {
+        "id": "sicarian-infiltrators",
+        "name": "Sicarian Infiltrators",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-sicarian-infiltrators-wgo-mfm-2-default-power-weapon-stubcarbine",
+            "name": "Stubcarbine and Power weapon",
+            "description": "Replace Stubcarbine and Power weapon: Stubcarbine and Power weapon",
+            "groupId": "group-1-sicarian-infiltrators-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-sicarian-infiltrators-wgo-mfm-2-flechette-blaster-taser-goad"
+            ]
+          },
+          {
+            "id": "group-1-sicarian-infiltrators-wgo-mfm-2-flechette-blaster-taser-goad",
+            "name": "Taser goad and Flechette blaster",
+            "description": "Replace Stubcarbine and Power weapon: Taser goad and Flechette blaster",
+            "groupId": "group-1-sicarian-infiltrators-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-sicarian-infiltrators-wgo-mfm-2-default-power-weapon-stubcarbine"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "stubcarbine",
+          "power-weapon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sicarian-infiltrators-wgo-mfm-2",
+            "name": "Replace Stubcarbine and Power weapon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sicarian-infiltrators-wgo-mfm-2-default-power-weapon-stubcarbine"
+            ],
+            "replaces": [
+              "stubcarbine",
+              "power-weapon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "stubcarbine": "Stubcarbine",
+          "power-weapon": "Power weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sicarian-infiltrator-princeps": 1,
+          "sicarian-infiltrators": 4
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "sicarian-infiltrator-princeps": 1,
+          "sicarian-infiltrators": 9
+        },
+        "points": 155
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "sicarian-infiltrator-princeps": 1,
+              "sicarian-infiltrators": 4
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "sicarian-infiltrator-princeps": 1,
+              "sicarian-infiltrators": 9
+            },
+            "points": 155
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "sicarian-infiltrator-princeps": 1,
+              "sicarian-infiltrators": 4
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "sicarian-infiltrator-princeps": 1,
+              "sicarian-infiltrators": 9
+            },
+            "points": 165
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Infiltrators",
+      "Sicarian",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "sicarian-ruststalkers",
+    "name": "Sicarian Ruststalkers",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 75,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 2,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "transonic-blades",
+        "name": "Transonic blades",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Precision"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "transonic-blades-and-chordclaw",
+        "name": "Transonic blades and chordclaw",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Devastating Wounds",
+          "Precision"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "transonic-razor-and-chordclaw",
+        "name": "Transonic razor and chordclaw",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Precision"
+        ],
+        "weaponSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Stealth",
+      "Optimised Gait"
+    ],
+    "modelGroups": {
+      "sicarian-ruststalker-princeps": {
+        "id": "sicarian-ruststalker-princeps",
+        "name": "Sicarian Ruststalker Princeps",
+        "category": "leader",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-sicarian-ruststalkers-wgo-mfm-2-default-transonic-razor-and-chordclaw",
+            "name": "Transonic razor and chordclaw",
+            "description": "Replace Transonic razor and chordclaw: Transonic razor and chordclaw",
+            "groupId": "group-1-sicarian-ruststalkers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-sicarian-ruststalkers-wgo-mfm-2-transonic-blades-and-chordclaw"
+            ]
+          },
+          {
+            "id": "group-1-sicarian-ruststalkers-wgo-mfm-2-transonic-blades-and-chordclaw",
+            "name": "Transonic blades and chordclaw",
+            "description": "Replace Transonic razor and chordclaw: Transonic blades and chordclaw",
+            "groupId": "group-1-sicarian-ruststalkers-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-sicarian-ruststalkers-wgo-mfm-2-default-transonic-razor-and-chordclaw"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "transonic-razor-and-chordclaw"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sicarian-ruststalkers-wgo-mfm-2",
+            "name": "Replace Transonic razor and chordclaw",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sicarian-ruststalkers-wgo-mfm-2-default-transonic-razor-and-chordclaw"
+            ],
+            "replaces": [
+              "transonic-razor-and-chordclaw"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "transonic-razor-and-chordclaw": "Transonic razor and chordclaw"
+        }
+      },
+      "sicarian-ruststalkers": {
+        "id": "sicarian-ruststalkers",
+        "name": "Sicarian Ruststalkers",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 2,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 4,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-sicarian-ruststalkers-wgo-mfm-1-default-transonic-razor-and-chordclaw",
+            "name": "Transonic razor and chordclaw",
+            "description": "Replace Transonic razor and chordclaw: Transonic razor and chordclaw",
+            "groupId": "group-1-sicarian-ruststalkers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sicarian-ruststalkers-wgo-mfm-1-transonic-blades"
+            ]
+          },
+          {
+            "id": "group-1-sicarian-ruststalkers-wgo-mfm-1-transonic-blades",
+            "name": "Transonic blades",
+            "description": "Replace Transonic razor and chordclaw: Transonic blades",
+            "groupId": "group-1-sicarian-ruststalkers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sicarian-ruststalkers-wgo-mfm-1-default-transonic-razor-and-chordclaw"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "transonic-razor-and-chordclaw"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sicarian-ruststalkers-wgo-mfm-1",
+            "name": "Replace Transonic razor and chordclaw",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sicarian-ruststalkers-wgo-mfm-1-default-transonic-razor-and-chordclaw"
+            ],
+            "replaces": [
+              "transonic-razor-and-chordclaw"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "transonic-razor-and-chordclaw": "Transonic razor and chordclaw"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sicarian-ruststalker-princeps": 1,
+          "sicarian-ruststalkers": 4
+        },
+        "points": 75
+      },
+      {
+        "composition": {
+          "sicarian-ruststalker-princeps": 1,
+          "sicarian-ruststalkers": 9
+        },
+        "points": 160
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "sicarian-ruststalker-princeps": 1,
+              "sicarian-ruststalkers": 4
+            },
+            "points": 75
+          },
+          {
+            "composition": {
+              "sicarian-ruststalker-princeps": 1,
+              "sicarian-ruststalkers": 9
+            },
+            "points": 160
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "sicarian-ruststalker-princeps": 1,
+              "sicarian-ruststalkers": 4
+            },
+            "points": 85
+          },
+          {
+            "composition": {
+              "sicarian-ruststalker-princeps": 1,
+              "sicarian-ruststalkers": 9
+            },
+            "points": 170
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Imperium",
+      "Infantry",
+      "Ruststalkers",
+      "Sicarian",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "skitarii-marshal",
+    "name": "Skitarii Marshal",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 30,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 3,
+      "leadership": 6,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "control-stave",
+        "name": "Control stave",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Support",
+      "Control Edict",
+      "Servo-skull Uplink",
+      "Support"
+    ],
+    "modelGroups": {
+      "skitarii-marshal": {
+        "id": "skitarii-marshal",
+        "name": "Skitarii Marshal",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 3,
+          "leadership": 6,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "control-stave",
+          "mechanicus-pistol"
+        ],
+        "wargearNames": {
+          "control-stave": "Control stave",
+          "mechanicus-pistol": "Mechanicus pistol"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skitarii-marshal": 1
+        },
+        "points": 30
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "HASTARII EXTERMINATORS",
+        "targetId": "hastarii-exterminators",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "HASTARII FUSILIERS",
+        "targetId": "hastarii-fusiliers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII HOPLITES",
+        "targetId": "secutarii-hoplites",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII PELTASTS",
+        "targetId": "secutarii-peltasts",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII RANGERS",
+        "targetId": "skitarii-rangers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII VANGUARD",
+        "targetId": "skitarii-vanguard",
+        "targetFaction": "adeptus-mechanicus"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Marshal",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "skitarii-rangers",
+    "name": "Skitarii Rangers",
+    "faction": "Adeptus Mechanicus",
+    "role": "TROOPS",
+    "basePoints": 85,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "alpha-combat-weapon",
+        "name": "Alpha combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arc-rifle",
+        "name": "Arc rifle",
+        "range": 30,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "galvanic-rifle",
+        "name": "Galvanic rifle",
+        "range": 30,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "plasma-caliver-standard",
+        "name": "Plasma caliver - Standard",
+        "range": 30,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Plasma caliver",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "plasma-caliver-supercharge",
+        "name": "Plasma caliver - Supercharge",
+        "range": 30,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma caliver",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "transuranic-arquebus",
+        "name": "Transuranic arquebus",
+        "range": 36,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Scouts",
+      "Objective Scouted",
+      "Omnispex",
+      "Enhanced data-tether"
+    ],
+    "modelGroups": {
+      "skitarii-ranger-alpha": {
+        "id": "skitarii-ranger-alpha",
+        "name": "Skitarii Ranger Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-skitarii-rangers-wgo-mfm-1-default-galvanic-rifle",
+            "name": "Galvanic rifle",
+            "description": "Replace Galvanic rifle: Galvanic rifle",
+            "groupId": "group-1-skitarii-rangers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-skitarii-rangers-wgo-mfm-1-mechanicus-pistol-skitarii-rangers"
+            ]
+          },
+          {
+            "id": "group-1-skitarii-rangers-wgo-mfm-1-mechanicus-pistol-skitarii-rangers",
+            "name": "Mechanicus pistol",
+            "description": "Replace Galvanic rifle: Mechanicus pistol",
+            "groupId": "group-1-skitarii-rangers-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-skitarii-rangers-wgo-mfm-1-default-galvanic-rifle"
+            ]
+          },
+          {
+            "id": "group-2-skitarii-rangers-wgo-mfm-2-alpha-combat-weapon",
+            "name": "Alpha combat weapon",
+            "description": "Alpha combat weapon: Alpha combat weapon",
+            "groupId": "group-2-skitarii-rangers-wgo-mfm-2"
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon-skitarii-rangers",
+          "galvanic-rifle"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-skitarii-rangers-wgo-mfm-1",
+            "name": "Replace Galvanic rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-skitarii-rangers-wgo-mfm-1-default-galvanic-rifle"
+            ],
+            "replaces": [
+              "galvanic-rifle"
+            ]
+          },
+          {
+            "id": "group-2-skitarii-rangers-wgo-mfm-2",
+            "name": "Alpha combat weapon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon-skitarii-rangers": "Close combat weapon",
+          "galvanic-rifle": "Galvanic rifle"
+        }
+      },
+      "skitarii-rangers": {
+        "id": "skitarii-rangers",
+        "name": "Skitarii Rangers",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-skitarii-rangers-wgo-mfm-3-default-galvanic-rifle",
+            "name": "Galvanic rifle",
+            "description": "Replace Galvanic rifle: Galvanic rifle",
+            "groupId": "group-1-skitarii-rangers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-skitarii-rangers-wgo-mfm-3-galvanic-rifle-omnispex",
+              "group-1-skitarii-rangers-wgo-mfm-3-enhanced-data-tether-galvanic-rifle"
+            ]
+          },
+          {
+            "id": "group-1-skitarii-rangers-wgo-mfm-3-galvanic-rifle-omnispex",
+            "name": "Galvanic rifle and omnispex",
+            "description": "Replace Galvanic rifle: Galvanic rifle and omnispex",
+            "groupId": "group-1-skitarii-rangers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-skitarii-rangers-wgo-mfm-3-default-galvanic-rifle",
+              "group-1-skitarii-rangers-wgo-mfm-3-enhanced-data-tether-galvanic-rifle"
+            ]
+          },
+          {
+            "id": "group-1-skitarii-rangers-wgo-mfm-3-enhanced-data-tether-galvanic-rifle",
+            "name": "Galvanic rifle and enhanced data-tether",
+            "description": "Replace Galvanic rifle: Galvanic rifle and enhanced data-tether",
+            "groupId": "group-1-skitarii-rangers-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-1-skitarii-rangers-wgo-mfm-3-default-galvanic-rifle",
+              "group-1-skitarii-rangers-wgo-mfm-3-galvanic-rifle-omnispex"
+            ]
+          },
+          {
+            "id": "group-2-skitarii-rangers-wgo-mfm-4-arc-rifle",
+            "name": "Arc rifle",
+            "description": "Arc rifle: Arc rifle",
+            "groupId": "group-2-skitarii-rangers-wgo-mfm-4",
+            "unitMax": 1
+          },
+          {
+            "id": "group-3-skitarii-rangers-wgo-mfm-5-transuranic-arquebus",
+            "name": "Transuranic arquebus",
+            "description": "Transuranic arquebus: Transuranic arquebus",
+            "groupId": "group-3-skitarii-rangers-wgo-mfm-5",
+            "unitMax": 1
+          },
+          {
+            "id": "group-4-skitarii-rangers-wgo-mfm-6-plasma-caliver",
+            "name": "Plasma caliver",
+            "description": "Plasma caliver: Plasma caliver",
+            "groupId": "group-4-skitarii-rangers-wgo-mfm-6",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "galvanic-rifle",
+          "close-combat-weapon-skitarii-rangers"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-skitarii-rangers-wgo-mfm-3",
+            "name": "Replace Galvanic rifle",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-skitarii-rangers-wgo-mfm-3-default-galvanic-rifle"
+            ],
+            "replaces": [
+              "galvanic-rifle"
+            ]
+          },
+          {
+            "id": "group-2-skitarii-rangers-wgo-mfm-4",
+            "name": "Arc rifle",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-skitarii-rangers-wgo-mfm-5",
+            "name": "Transuranic arquebus",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-4-skitarii-rangers-wgo-mfm-6",
+            "name": "Plasma caliver",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "galvanic-rifle": "Galvanic rifle",
+          "close-combat-weapon-skitarii-rangers": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skitarii-ranger-alpha": 1,
+          "skitarii-rangers": 9
+        },
+        "points": 85
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Imperium",
+      "Infantry",
+      "Rangers",
+      "Skitarii"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "skitarii-vanguard",
+    "name": "Skitarii Vanguard",
+    "faction": "Adeptus Mechanicus",
+    "role": "TROOPS",
+    "basePoints": 80,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 1,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "alpha-combat-weapon",
+        "name": "Alpha combat weapon",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "close-combat-weapon",
+        "name": "Close combat weapon",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "arc-rifle",
+        "name": "Arc rifle",
+        "range": 30,
+        "attacks": 1,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "plasma-caliver-standard",
+        "name": "Plasma caliver - Standard",
+        "range": 30,
+        "attacks": 2,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Plasma caliver",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "plasma-caliver-supercharge",
+        "name": "Plasma caliver - Supercharge",
+        "range": 30,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma caliver",
+        "ballisticSkill": 4
+      },
+      {
+        "id": "radium-carbine",
+        "name": "Radium carbine",
+        "range": 18,
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 4+"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "transuranic-arquebus",
+        "name": "Transuranic arquebus",
+        "range": 36,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Rad-saturation",
+      "Omnispex",
+      "Enhanced data-tether"
+    ],
+    "modelGroups": {
+      "skitarii-vanguard-alpha": {
+        "id": "skitarii-vanguard-alpha",
+        "name": "Skitarii Vanguard Alpha",
+        "category": "leader",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-skitarii-vanguard-wgo-mfm-1-alpha-combat-weapon",
+            "name": "Alpha combat weapon",
+            "description": "Alpha combat weapon: Alpha combat weapon",
+            "groupId": "group-1-skitarii-vanguard-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-skitarii-vanguard-wgo-mfm-6-default-radium-carbine",
+            "name": "Radium carbine",
+            "description": "Replace Radium carbine: Radium carbine",
+            "groupId": "group-2-skitarii-vanguard-wgo-mfm-6",
+            "exclusiveWith": [
+              "group-2-skitarii-vanguard-wgo-mfm-6-mechanicus-pistol-skitarii-vanguard"
+            ]
+          },
+          {
+            "id": "group-2-skitarii-vanguard-wgo-mfm-6-mechanicus-pistol-skitarii-vanguard",
+            "name": "Mechanicus pistol",
+            "description": "Replace Radium carbine: Mechanicus pistol",
+            "groupId": "group-2-skitarii-vanguard-wgo-mfm-6",
+            "exclusiveWith": [
+              "group-2-skitarii-vanguard-wgo-mfm-6-default-radium-carbine"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "close-combat-weapon-skitarii-vanguard",
+          "radium-carbine"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-skitarii-vanguard-wgo-mfm-1",
+            "name": "Alpha combat weapon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-skitarii-vanguard-wgo-mfm-6",
+            "name": "Replace Radium carbine",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-skitarii-vanguard-wgo-mfm-6-default-radium-carbine"
+            ],
+            "replaces": [
+              "radium-carbine"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "close-combat-weapon-skitarii-vanguard": "Close combat weapon",
+          "radium-carbine": "Radium carbine"
+        }
+      },
+      "skitarii-vanguard": {
+        "id": "skitarii-vanguard",
+        "name": "Skitarii Vanguard",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 1,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 9,
+        "maxQuantity": 9,
+        "availableOptions": [
+          {
+            "id": "group-1-skitarii-vanguard-wgo-mfm-2-default-radium-carbine",
+            "name": "Radium carbine",
+            "description": "Replace Radium carbine: Radium carbine",
+            "groupId": "group-1-skitarii-vanguard-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-skitarii-vanguard-wgo-mfm-2-enhanced-data-tether-radium-carbine",
+              "group-1-skitarii-vanguard-wgo-mfm-2-omnispex-radium-carbine"
+            ]
+          },
+          {
+            "id": "group-1-skitarii-vanguard-wgo-mfm-2-enhanced-data-tether-radium-carbine",
+            "name": "Radium carbine and enhanced data-tether",
+            "description": "Replace Radium carbine: Radium carbine and enhanced data-tether",
+            "groupId": "group-1-skitarii-vanguard-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-skitarii-vanguard-wgo-mfm-2-default-radium-carbine",
+              "group-1-skitarii-vanguard-wgo-mfm-2-omnispex-radium-carbine"
+            ]
+          },
+          {
+            "id": "group-1-skitarii-vanguard-wgo-mfm-2-omnispex-radium-carbine",
+            "name": "Radium carbine and omnispex",
+            "description": "Replace Radium carbine: Radium carbine and omnispex",
+            "groupId": "group-1-skitarii-vanguard-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-1-skitarii-vanguard-wgo-mfm-2-default-radium-carbine",
+              "group-1-skitarii-vanguard-wgo-mfm-2-enhanced-data-tether-radium-carbine"
+            ]
+          },
+          {
+            "id": "group-2-skitarii-vanguard-wgo-mfm-3-transuranic-arquebus",
+            "name": "Transuranic arquebus",
+            "description": "Transuranic arquebus: Transuranic arquebus",
+            "groupId": "group-2-skitarii-vanguard-wgo-mfm-3",
+            "unitMax": 1
+          },
+          {
+            "id": "group-3-skitarii-vanguard-wgo-mfm-4-plasma-caliver",
+            "name": "Plasma caliver",
+            "description": "Plasma caliver: Plasma caliver",
+            "groupId": "group-3-skitarii-vanguard-wgo-mfm-4",
+            "unitMax": 1
+          },
+          {
+            "id": "group-4-skitarii-vanguard-wgo-mfm-5-arc-rifle",
+            "name": "Arc rifle",
+            "description": "Arc rifle: Arc rifle",
+            "groupId": "group-4-skitarii-vanguard-wgo-mfm-5",
+            "unitMax": 1
+          }
+        ],
+        "equippedWargear": [
+          "radium-carbine",
+          "close-combat-weapon-skitarii-vanguard"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-skitarii-vanguard-wgo-mfm-2",
+            "name": "Replace Radium carbine",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-skitarii-vanguard-wgo-mfm-2-default-radium-carbine"
+            ],
+            "replaces": [
+              "radium-carbine"
+            ]
+          },
+          {
+            "id": "group-2-skitarii-vanguard-wgo-mfm-3",
+            "name": "Transuranic arquebus",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-3-skitarii-vanguard-wgo-mfm-4",
+            "name": "Plasma caliver",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-4-skitarii-vanguard-wgo-mfm-5",
+            "name": "Arc rifle",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "radium-carbine": "Radium carbine",
+          "close-combat-weapon-skitarii-vanguard": "Close combat weapon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skitarii-vanguard-alpha": 1,
+          "skitarii-vanguard": 9
+        },
+        "points": 80
+      }
+    ],
+    "keywords": [
+      "Battleline",
+      "Imperium",
+      "Infantry",
+      "Skitarii",
+      "Vanguard"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "skorpius-disintegrator",
+    "name": "Skorpius Disintegrator",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 170,
+    "stats": {
+      "movement": 10,
+      "toughness": 10,
+      "save": 2,
+      "wounds": 12,
+      "leadership": 7,
+      "objectiveControl": 3
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "belleros-energy-cannon",
+        "name": "Belleros energy cannon",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "cognis-heavy-stubber",
+        "name": "Cognis heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3",
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "disruptor-missile-launcher",
+        "name": "Disruptor missile launcher",
+        "range": 36,
+        "attacks": 3,
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "ferrumite-cannon",
+        "name": "Ferrumite cannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Broad Spectrum Data-tether",
+      "Blistering Salvoes",
+      "Damaged: 1-4 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "skorpius-disintegrator": {
+        "id": "skorpius-disintegrator",
+        "name": "Skorpius Disintegrator",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 10,
+          "save": 2,
+          "wounds": 12,
+          "leadership": 7,
+          "objectiveControl": 3
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-skorpius-disintegrator-wgo-mfm-1-default-belleros-energy-cannon",
+            "name": "Belleros energy cannon",
+            "description": "Replace Belleros energy cannon: Belleros energy cannon",
+            "groupId": "group-1-skorpius-disintegrator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-skorpius-disintegrator-wgo-mfm-1-ferrumite-cannon"
+            ]
+          },
+          {
+            "id": "group-1-skorpius-disintegrator-wgo-mfm-1-ferrumite-cannon",
+            "name": "Ferrumite cannon",
+            "description": "Replace Belleros energy cannon: Ferrumite cannon",
+            "groupId": "group-1-skorpius-disintegrator-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-skorpius-disintegrator-wgo-mfm-1-default-belleros-energy-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "disruptor-missile-launcher",
+          "cognis-heavy-stubber",
+          "armoured-hull",
+          "belleros-energy-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-skorpius-disintegrator-wgo-mfm-1",
+            "name": "Replace Belleros energy cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-skorpius-disintegrator-wgo-mfm-1-default-belleros-energy-cannon"
+            ],
+            "replaces": [
+              "belleros-energy-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "disruptor-missile-launcher": "Disruptor missile launcher",
+          "cognis-heavy-stubber": "Cognis heavy stubber",
+          "armoured-hull": "Armoured hull",
+          "belleros-energy-cannon": "Belleros energy cannon"
+        },
+        "equippedCounts": {
+          "cognis-heavy-stubber": 3
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skorpius-disintegrator": 1
+        },
+        "points": 170
+      }
+    ],
+    "wargearPoints": {
+      "ferrumite cannon": 10
+    },
+    "keywords": [
+      "Frame",
+      "Imperium",
+      "Skitarii",
+      "Skorpius Disintegrator",
+      "Smoke",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "skorpius-dunerider",
+    "name": "Skorpius Dunerider",
+    "faction": "Adeptus Mechanicus",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 75,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 11,
+      "leadership": 7,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-hull",
+        "name": "Armoured hull",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "cognis-heavy-stubber-array",
+        "name": "Cognis heavy stubber array",
+        "range": 36,
+        "attacks": 9,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 9",
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Firing Deck",
+      "Broad Spectrum Data-tether",
+      {
+        "name": "Fire Support",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Transport"
+    ],
+    "modelGroups": {
+      "skorpius-dunerider": {
+        "id": "skorpius-dunerider",
+        "name": "Skorpius Dunerider",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 11,
+          "leadership": 7,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "cognis-heavy-stubber-array",
+          "armoured-hull"
+        ],
+        "wargearNames": {
+          "cognis-heavy-stubber-array": "Cognis heavy stubber array",
+          "armoured-hull": "Armoured hull"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "skorpius-dunerider": 1
+        },
+        "points": 75
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "skorpius-dunerider": 1
+            },
+            "points": 75
+          }
+        ],
+        "maxCopy": 3
+      },
+      {
+        "minCopy": 4,
+        "pointTiers": [
+          {
+            "composition": {
+              "skorpius-dunerider": 1
+            },
+            "points": 85
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Dedicated Transport",
+      "Frame",
+      "Imperium",
+      "Skitarii",
+      "Skorpius Dunerider",
+      "Smoke",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "sydonian-dragoons-with-radium-jezzails",
+    "name": "Sydonian Dragoons with Radium Jezzails",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 50,
+    "stats": {
+      "movement": 10,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "ironstrider-feet",
+        "name": "Ironstrider feet",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "phosphor-serpenta",
+        "name": "Phosphor serpenta",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "radium-jezzail",
+        "name": "Radium jezzail",
+        "range": 36,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Stealth",
+      "Focused Hunters",
+      "Broad Spectrum Data-tether"
+    ],
+    "modelGroups": {
+      "sydonian-dragoons": {
+        "id": "sydonian-dragoons",
+        "name": "Sydonian Dragoons",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "phosphor-serpenta",
+          "radium-jezzail",
+          "ironstrider-feet"
+        ],
+        "wargearNames": {
+          "phosphor-serpenta": "Phosphor serpenta",
+          "radium-jezzail": "Radium jezzail",
+          "ironstrider-feet": "Ironstrider feet"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sydonian-dragoons": 1
+        },
+        "points": 50
+      },
+      {
+        "composition": {
+          "sydonian-dragoons": 2
+        },
+        "points": 90
+      },
+      {
+        "composition": {
+          "sydonian-dragoons": 3
+        },
+        "points": 130
+      }
+    ],
+    "keywords": [
+      "Dragoons with Radium Jezzails",
+      "Imperium",
+      "Skitarii",
+      "Smoke",
+      "Sydonian",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "sydonian-dragoons-with-taser-lances",
+    "name": "Sydonian Dragoons with Taser Lances",
+    "faction": "Adeptus Mechanicus",
+    "role": "ELITES",
+    "basePoints": 60,
+    "stats": {
+      "movement": 10,
+      "toughness": 7,
+      "save": 3,
+      "wounds": 7,
+      "leadership": 7,
+      "objectiveControl": 2,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "taser-lance",
+        "name": "Taser lance",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Walker 2+",
+          "Lance",
+          "Sustained Hits 2"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "phosphor-serpenta",
+        "name": "Phosphor serpenta",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Deadly Demise",
+      "Stealth",
+      "Dynamic Efficiency",
+      "Broad Spectrum Data-tether"
+    ],
+    "modelGroups": {
+      "sydonian-dragoons": {
+        "id": "sydonian-dragoons",
+        "name": "Sydonian Dragoons",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 7,
+          "save": 3,
+          "wounds": 7,
+          "leadership": 7,
+          "objectiveControl": 2,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 3,
+        "availableOptions": [],
+        "equippedWargear": [
+          "taser-lance",
+          "phosphor-serpenta"
+        ],
+        "wargearNames": {
+          "taser-lance": "Taser lance",
+          "phosphor-serpenta": "Phosphor serpenta"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sydonian-dragoons": 1
+        },
+        "points": 60
+      },
+      {
+        "composition": {
+          "sydonian-dragoons": 2
+        },
+        "points": 120
+      },
+      {
+        "composition": {
+          "sydonian-dragoons": 3
+        },
+        "points": 170
+      }
+    ],
+    "keywords": [
+      "Dragoons with Taser Lances",
+      "Imperium",
+      "Skitarii",
+      "Smoke",
+      "Sydonian",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "sydonian-skatros",
+    "name": "Sydonian Skatros",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 45,
+    "stats": {
+      "movement": 8,
+      "toughness": 4,
+      "save": 4,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "sydonian-feet",
+        "name": "Sydonian feet",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 3,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "radium-jezzail",
+        "name": "Radium jezzail",
+        "range": 36,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Anti-Infantry 3+",
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "skatros-transuranic-arquebus",
+        "name": "Skatros transuranic arquebus",
+        "range": 36,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": "D3",
+        "abilities": [
+          "Anti-Monster 4+",
+          "Anti-Vehicle 4+",
+          "Heavy",
+          "Precision"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Lone Operative",
+      "Stealth",
+      {
+        "name": "Dread Snipers",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Achillan Eye",
+      "Sydonian Sentinel"
+    ],
+    "modelGroups": {
+      "sydonian-skatros": {
+        "id": "sydonian-skatros",
+        "name": "Sydonian Skatros",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 4,
+          "save": 4,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-sydonian-skatros-wgo-mfm-1-default-radium-jezzail-sydonian-skatros",
+            "name": "Radium jezzail",
+            "description": "Replace Radium jezzail: Radium jezzail",
+            "groupId": "group-1-sydonian-skatros-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sydonian-skatros-wgo-mfm-1-skatros-transuranic-arquebus"
+            ]
+          },
+          {
+            "id": "group-1-sydonian-skatros-wgo-mfm-1-skatros-transuranic-arquebus",
+            "name": "Skatros transuranic arquebus",
+            "description": "Replace Radium jezzail: Skatros transuranic arquebus",
+            "groupId": "group-1-sydonian-skatros-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-sydonian-skatros-wgo-mfm-1-default-radium-jezzail-sydonian-skatros"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "sydonian-feet",
+          "mechanicus-pistol",
+          "radium-jezzail-sydonian-skatros"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-sydonian-skatros-wgo-mfm-1",
+            "name": "Replace Radium jezzail",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-sydonian-skatros-wgo-mfm-1-default-radium-jezzail-sydonian-skatros"
+            ],
+            "replaces": [
+              "radium-jezzail-sydonian-skatros"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "sydonian-feet": "Sydonian feet",
+          "mechanicus-pistol": "Mechanicus pistol",
+          "radium-jezzail-sydonian-skatros": "Radium jezzail"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "sydonian-skatros": 1
+        },
+        "points": 45
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Infantry",
+      "Skatros",
+      "Skitarii",
+      "Sydonian"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "tech-priest-dominus",
+    "name": "Tech-Priest Dominus",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 2,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "omnissian-axe",
+        "name": "Omnissian axe",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "eradication-ray-dissipated",
+        "name": "Eradication ray - Dissipated",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Eradication ray",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "eradication-ray-focused",
+        "name": "Eradication ray - Focused",
+        "range": 12,
+        "attacks": "D3",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Eradication ray",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "macrostubber",
+        "name": "Macrostubber",
+        "range": 12,
+        "attacks": 5,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "phosphor-serpenta",
+        "name": "Phosphor serpenta",
+        "range": 18,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "volkite-blaster",
+        "name": "Volkite blaster",
+        "range": 24,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Strategic Commander",
+      "Leader",
+      "Lord of the Machine Cult",
+      {
+        "name": "Dataspike",
+        "phase": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Data-spike",
+        "phase": [
+          "Fight"
+        ]
+      }
+    ],
+    "modelGroups": {
+      "tech-priest-dominus": {
+        "id": "tech-priest-dominus",
+        "name": "Tech-Priest Dominus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 2,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-tech-priest-dominus-wgo-mfm-1-default-volkite-blaster",
+            "name": "Volkite blaster",
+            "description": "Replace Volkite blaster: Volkite blaster",
+            "groupId": "group-1-tech-priest-dominus-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-tech-priest-dominus-wgo-mfm-1-eradication-ray"
+            ]
+          },
+          {
+            "id": "group-1-tech-priest-dominus-wgo-mfm-1-eradication-ray",
+            "name": "Eradication ray",
+            "description": "Replace Volkite blaster: Eradication ray",
+            "groupId": "group-1-tech-priest-dominus-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-tech-priest-dominus-wgo-mfm-1-default-volkite-blaster"
+            ]
+          },
+          {
+            "id": "group-2-tech-priest-dominus-wgo-mfm-2-default-macrostubber",
+            "name": "Macrostubber",
+            "description": "Replace Macrostubber: Macrostubber",
+            "groupId": "group-2-tech-priest-dominus-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-tech-priest-dominus-wgo-mfm-2-phosphor-serpenta-tech-priest-dominus"
+            ]
+          },
+          {
+            "id": "group-2-tech-priest-dominus-wgo-mfm-2-phosphor-serpenta-tech-priest-dominus",
+            "name": "Phosphor serpenta",
+            "description": "Replace Macrostubber: Phosphor serpenta",
+            "groupId": "group-2-tech-priest-dominus-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-tech-priest-dominus-wgo-mfm-2-default-macrostubber"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "volkite-blaster",
+          "macrostubber",
+          "omnissian-axe"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-tech-priest-dominus-wgo-mfm-1",
+            "name": "Replace Volkite blaster",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-tech-priest-dominus-wgo-mfm-1-default-volkite-blaster"
+            ],
+            "replaces": [
+              "volkite-blaster"
+            ]
+          },
+          {
+            "id": "group-2-tech-priest-dominus-wgo-mfm-2",
+            "name": "Replace Macrostubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-tech-priest-dominus-wgo-mfm-2-default-macrostubber"
+            ],
+            "replaces": [
+              "macrostubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "volkite-blaster": "Volkite blaster",
+          "macrostubber": "Macrostubber",
+          "omnissian-axe": "Omnissian axe"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tech-priest-dominus": 1
+        },
+        "points": 60
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CORPUSCARII ELECTRO-PRIESTS",
+        "targetId": "corpuscarii-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "FULGURITE ELECTRO-PRIESTS",
+        "targetId": "fulgurite-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "HASTARII EXTERMINATORS",
+        "targetId": "hastarii-exterminators",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "HASTARII FUSILIERS",
+        "targetId": "hastarii-fusiliers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON BREACHERS",
+        "targetId": "kataphron-breachers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON DESTROYERS",
+        "targetId": "kataphron-destroyers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII HOPLITES",
+        "targetId": "secutarii-hoplites",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII PELTASTS",
+        "targetId": "secutarii-peltasts",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SERVITOR BATTLECLADE",
+        "targetId": "servitor-battleclade",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII RANGERS",
+        "targetId": "skitarii-rangers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII VANGUARD",
+        "targetId": "skitarii-vanguard",
+        "targetFaction": "adeptus-mechanicus"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Cult Mechanicus",
+      "Dominus",
+      "Imperium",
+      "Infantry",
+      "Tech-Priest"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "tech-priest-enginseer",
+    "name": "Tech-Priest Enginseer",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 65,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "omnissian-axe",
+        "name": "Omnissian axe",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "servo-arm",
+        "name": "Servo-arm",
+        "range": "Melee",
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Extra Attacks"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Leader",
+      "Enginseer",
+      "Omnissiah’s Blessing",
+      "Vengeance for the Omnissiah"
+    ],
+    "modelGroups": {
+      "tech-priest-enginseer": {
+        "id": "tech-priest-enginseer",
+        "name": "Tech-Priest Enginseer",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "mechanicus-pistol",
+          "omnissian-axe-tech-priest-enginseer",
+          "servo-arm"
+        ],
+        "wargearNames": {
+          "mechanicus-pistol": "Mechanicus pistol",
+          "omnissian-axe-tech-priest-enginseer": "Omnissian axe",
+          "servo-arm": "Servo-arm"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tech-priest-enginseer": 1
+        },
+        "points": 65
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CORPUSCARII ELECTRO-PRIESTS",
+        "targetId": "corpuscarii-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "FULGURITE ELECTRO-PRIESTS",
+        "targetId": "fulgurite-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON BREACHERS",
+        "targetId": "kataphron-breachers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON DESTROYERS",
+        "targetId": "kataphron-destroyers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII HOPLITES",
+        "targetId": "secutarii-hoplites",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII PELTASTS",
+        "targetId": "secutarii-peltasts",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII RANGERS",
+        "targetId": "skitarii-rangers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII VANGUARD",
+        "targetId": "skitarii-vanguard",
+        "targetFaction": "adeptus-mechanicus"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Cult Mechanicus",
+      "Enginseer",
+      "Imperium",
+      "Infantry",
+      "Tech-Priest"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "tech-priest-manipulus",
+    "name": "Tech-Priest Manipulus",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 60,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 2,
+      "wounds": 4,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "omnissian-staff",
+        "name": "Omnissian staff",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "magnarail-lance",
+        "name": "Magnarail lance",
+        "range": 36,
+        "attacks": 1,
+        "strength": 7,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "transonic-cannon",
+        "name": "Transonic cannon",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds",
+          "Torrent"
+        ]
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Strategic Commander",
+      "Leader",
+      "Galvanic Field",
+      "Defend the Divine Work"
+    ],
+    "modelGroups": {
+      "tech-priest-manipulus": {
+        "id": "tech-priest-manipulus",
+        "name": "Tech-Priest Manipulus",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 2,
+          "wounds": 4,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-tech-priest-manipulus-wgo-mfm-1-default-magnarail-lance",
+            "name": "Magnarail lance",
+            "description": "Replace Magnarail lance: Magnarail lance",
+            "groupId": "group-1-tech-priest-manipulus-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-tech-priest-manipulus-wgo-mfm-1-transonic-cannon"
+            ]
+          },
+          {
+            "id": "group-1-tech-priest-manipulus-wgo-mfm-1-transonic-cannon",
+            "name": "Transonic cannon",
+            "description": "Replace Magnarail lance: Transonic cannon",
+            "groupId": "group-1-tech-priest-manipulus-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-tech-priest-manipulus-wgo-mfm-1-default-magnarail-lance"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "magnarail-lance",
+          "omnissian-staff"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-tech-priest-manipulus-wgo-mfm-1",
+            "name": "Replace Magnarail lance",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-tech-priest-manipulus-wgo-mfm-1-default-magnarail-lance"
+            ],
+            "replaces": [
+              "magnarail-lance"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "magnarail-lance": "Magnarail lance",
+          "omnissian-staff": "Omnissian staff"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "tech-priest-manipulus": 1
+        },
+        "points": 60
+      }
+    ],
+    "isLeader": true,
+    "leaderTargets": [
+      {
+        "name": "CORPUSCARII ELECTRO-PRIESTS",
+        "targetId": "corpuscarii-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "FULGURITE ELECTRO-PRIESTS",
+        "targetId": "fulgurite-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "HASTARII EXTERMINATORS",
+        "targetId": "hastarii-exterminators",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "HASTARII FUSILIERS",
+        "targetId": "hastarii-fusiliers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON BREACHERS",
+        "targetId": "kataphron-breachers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON DESTROYERS",
+        "targetId": "kataphron-destroyers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII HOPLITES",
+        "targetId": "secutarii-hoplites",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII PELTASTS",
+        "targetId": "secutarii-peltasts",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SERVITOR BATTLECLADE",
+        "targetId": "servitor-battleclade",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII RANGERS",
+        "targetId": "skitarii-rangers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII VANGUARD",
+        "targetId": "skitarii-vanguard",
+        "targetFaction": "adeptus-mechanicus"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Cult Mechanicus",
+      "Imperium",
+      "Infantry",
+      "Manipulus",
+      "Tech-Priest"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "technoarcheologist",
+    "name": "Technoarcheologist",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 45,
+    "stats": {
+      "movement": 6,
+      "toughness": 4,
+      "save": 3,
+      "wounds": 3,
+      "leadership": 7,
+      "objectiveControl": 1,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "servo-arc-claw",
+        "name": "Servo-arc claw",
+        "range": "Melee",
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 4+",
+          "Devastating Wounds"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "mechanicus-pistol",
+        "name": "Mechanicus pistol",
+        "range": 12,
+        "attacks": 1,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Devastating Wounds",
+          "Pistol"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Support",
+      "Seekers of Divine Arcana",
+      "Cogitative Instincts",
+      "Support"
+    ],
+    "modelGroups": {
+      "technoarcheologist": {
+        "id": "technoarcheologist",
+        "name": "Technoarcheologist",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 4,
+          "save": 3,
+          "wounds": 3,
+          "leadership": 7,
+          "objectiveControl": 1,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "mechanicus-pistol",
+          "servo-arc-claw"
+        ],
+        "wargearNames": {
+          "mechanicus-pistol": "Mechanicus pistol",
+          "servo-arc-claw": "Servo-arc claw"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "technoarcheologist": 1
+        },
+        "points": 45
+      }
+    ],
+    "isSupport": true,
+    "supportTargets": [
+      {
+        "name": "CORPUSCARII ELECTRO-PRIESTS",
+        "targetId": "corpuscarii-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "FULGURITE ELECTRO-PRIESTS",
+        "targetId": "fulgurite-electro-priests",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "HASTARII EXTERMINATORS",
+        "targetId": "hastarii-exterminators",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "HASTARII FUSILIERS",
+        "targetId": "hastarii-fusiliers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON BREACHERS",
+        "targetId": "kataphron-breachers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "KATAPHRON DESTROYERS",
+        "targetId": "kataphron-destroyers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII HOPLITES",
+        "targetId": "secutarii-hoplites",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SECUTARII PELTASTS",
+        "targetId": "secutarii-peltasts",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SERVITOR BATTLECLADE",
+        "targetId": "servitor-battleclade",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII RANGERS",
+        "targetId": "skitarii-rangers",
+        "targetFaction": "adeptus-mechanicus"
+      },
+      {
+        "name": "SKITARII VANGUARD",
+        "targetId": "skitarii-vanguard",
+        "targetFaction": "adeptus-mechanicus"
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Cult Mechanicus",
+      "Imperium",
+      "Infantry",
+      "Tech-Priest",
+      "Technoarcheologist"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "terrax-pattern-termite",
+    "name": "Terrax-pattern Termite",
+    "faction": "Adeptus Mechanicus",
+    "role": "DEDICATED_TRANSPORT",
+    "basePoints": 200,
+    "stats": {
+      "movement": 8,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 6,
+      "objectiveControl": 2
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "termite-drill",
+        "name": "Termite drill",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 14,
+        "armourPenetration": -2,
+        "damage": "D3+3",
+        "abilities": [
+          "Anti-Vehicle 3+"
+        ],
+        "weaponSkill": 4
+      },
+      {
+        "id": "combi-bolter",
+        "name": "Combi-bolter",
+        "range": 24,
+        "attacks": 2,
+        "strength": 4,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "terrax-melta-cutter",
+        "name": "Terrax melta cutter",
+        "range": 12,
+        "attacks": 5,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 4
+      },
+      {
+        "id": "twin-volkite-charger",
+        "name": "Twin volkite charger",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 4
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Deep Strike",
+      "Doctrina Imperatives",
+      "Termite Assault",
+      "Damaged: 1-5 WOUNDS REMAINING",
+      "Transport"
+    ],
+    "modelGroups": {
+      "terrax-pattern-termite": {
+        "id": "terrax-pattern-termite",
+        "name": "Terrax-pattern Termite",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 6,
+          "objectiveControl": 2
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "terrax-pattern-termite": 1
+        },
+        "points": 200
+      }
+    ],
+    "isLegends": true,
+    "keywords": [
+      "Dedicated Transport",
+      "Imperium",
+      "Terrax-pattern Termite",
+      "Transport",
+      "Vehicle"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "thulia-ghuld",
+    "name": "Thulia Ghuld",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 205,
+    "stats": {
+      "movement": 8,
+      "toughness": 8,
+      "save": 2,
+      "wounds": 10,
+      "leadership": 6,
+      "objectiveControl": 3,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "rod-of-the-war-forge-strike",
+        "name": "Rod of the War Forge - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Rod of the War Forge",
+        "weaponSkill": 2
+      },
+      {
+        "id": "rod-of-the-war-forge-sweep",
+        "name": "Rod of the War Forge - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Rod of the War Forge",
+        "weaponSkill": 2
+      },
+      {
+        "id": "jericho-class-conversion-resonator-shockwave",
+        "name": "Jericho-class conversion resonator - Shockwave",
+        "range": 24,
+        "attacks": "D6+2",
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Jericho-class conversion resonator",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "jericho-class-conversion-resonator-titanic-impact",
+        "name": "Jericho-class conversion resonator - Titanic impact",
+        "range": 24,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "Jericho-class conversion resonator",
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Rod of the War Forge",
+      "Mechanicus Bodyguard",
+      {
+        "name": "Secutor of Olympus",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Strategic Commander",
+      "Supreme Commander",
+      "Fanatical Devotion",
+      "Adaptive Tactics",
+      "The Fires of Mars"
+    ],
+    "modelGroups": {
+      "archmagos-terminus-thulia-ghuld": {
+        "id": "archmagos-terminus-thulia-ghuld",
+        "name": "Archmagos Terminus Thulia Ghuld",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 8,
+          "save": 2,
+          "wounds": 10,
+          "leadership": 6,
+          "objectiveControl": 3,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "jericho-class-conversion-resonator",
+          "rod-of-the-war-forge"
+        ],
+        "wargearNames": {
+          "jericho-class-conversion-resonator": "Jericho-class conversion resonator",
+          "rod-of-the-war-forge": "Rod of the War Forge"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "archmagos-terminus-thulia-ghuld": 1
+        },
+        "points": 205
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Cult Mechanicus",
+      "Epic Hero",
+      "Imperium",
+      "Mobile",
+      "Monster",
+      "Tech-Priest",
+      "Thulia Ghuld"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  },
+  {
+    "id": "x-101",
+    "name": "X-101",
+    "faction": "Adeptus Mechanicus",
+    "role": "HQ",
+    "basePoints": 40,
+    "stats": {
+      "movement": 6,
+      "toughness": 3,
+      "save": 4,
+      "wounds": 3,
+      "leadership": 8,
+      "objectiveControl": 0
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hydraulic-claw",
+        "name": "Hydraulic claw",
+        "range": "Melee",
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "grav-gun",
+        "name": "Grav-gun",
+        "range": 18,
+        "attacks": 2,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 4+"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Doctrina Imperatives",
+      "Mindlock",
+      "Bound Creation",
+      "SERVITOR BODYGUARD"
+    ],
+    "modelGroups": {
+      "x-101": {
+        "id": "x-101",
+        "name": "X-101",
+        "category": "follower",
+        "stats": {
+          "movement": 6,
+          "toughness": 3,
+          "save": 4,
+          "wounds": 3,
+          "leadership": 8,
+          "objectiveControl": 0
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": []
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "x-101": 1
+        },
+        "points": 40
+      }
+    ],
+    "isLegends": true,
+    "isEpicHero": true,
+    "keywords": [
+      "Character",
+      "Cult Mechanicus",
+      "Epic Hero",
+      "Imperium",
+      "Infantry",
+      "X-101"
+    ],
+    "factionKeywords": [
+      "Adeptus Mechanicus"
+    ]
+  }
+]

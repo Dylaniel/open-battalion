@@ -603,7 +603,11 @@ describe.runIf(HAS_REAL_DATA)('model types in src/data/factions-v3', () => {
       }));
       if (input.some((g) => isLoadoutNamed(g))) return;
       const datasheetId = OVERRIDDEN.find(([f, n]) => f === file && n === unit.name)?.[2] ?? 'none';
-      const rerun = assignModelTypes(datasheetId, input, (unit.pointTiers ?? []).map((t) => t.composition));
+      const rerun = assignModelTypes(
+        datasheetId,
+        input,
+        (unit.pointTiers ?? []).flatMap((t) => (t.composition === null ? [] : [t.composition]))
+      );
       const key = (parts: string[][]): string => parts.map((p) => p.join(',')).sort().join('|');
       const committed = Array.from(typesIn(unit).values()).map((members) => members.map((m) => m.id));
       if (key(rerun.map((t) => t.groupIds)) !== key(committed)) mismatches.push(file + ' | ' + unit.name);

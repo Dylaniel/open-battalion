@@ -1,0 +1,5165 @@
+[
+  {
+    "id": "acastus-knight-asterius",
+    "name": "Acastus Knight Asterius",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 785,
+    "stats": {
+      "movement": 8,
+      "toughness": 13,
+      "save": 2,
+      "wounds": 30,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "asterius-volkite-culverin",
+        "name": "Asterius volkite culverin",
+        "range": 24,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "karacnos-mortar-battery",
+        "name": "Karacnos mortar battery",
+        "range": 48,
+        "attacks": "D6+3",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Blast",
+          "Ignores Cover",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-conversion-beam-cannon",
+        "name": "Twin conversion beam cannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 16,
+        "armourPenetration": -2,
+        "damage": 6,
+        "abilities": [
+          "Conversion",
+          "Sustained Hits D3",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Sunderer of Fortresses",
+      "A Class of Their Own",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander",
+      "Conversion"
+    ],
+    "modelGroups": {
+      "acastus-knight-asterius": {
+        "id": "acastus-knight-asterius",
+        "name": "Acastus Knight Asterius",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 13,
+          "save": 2,
+          "wounds": 30,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "titanic-feet",
+          "twin-conversion-beam-cannon",
+          "asterius-volkite-culverin",
+          "karacnos-mortar-battery"
+        ],
+        "wargearNames": {
+          "titanic-feet": "Titanic feet",
+          "twin-conversion-beam-cannon": "Twin conversion beam cannon",
+          "asterius-volkite-culverin": "Asterius volkite culverin",
+          "karacnos-mortar-battery": "Karacnos mortar battery"
+        },
+        "equippedCounts": {
+          "twin-conversion-beam-cannon": 2,
+          "asterius-volkite-culverin": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "acastus-knight-asterius": 1
+        },
+        "points": 785
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "acastus-knight-asterius": 1
+            },
+            "points": 785
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "acastus-knight-asterius": 1
+            },
+            "points": 860
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Acastus",
+      "Character",
+      "Frame",
+      "Imperium",
+      "Knight Asterius",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "acastus-knight-porphyrion",
+    "name": "Acastus Knight Porphyrion",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 725,
+    "stats": {
+      "movement": 8,
+      "toughness": 13,
+      "save": 2,
+      "wounds": 30,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "acastus-autocannon",
+        "name": "Acastus autocannon",
+        "range": 48,
+        "attacks": 2,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "acastus-ironstorm-missile-pod",
+        "name": "Acastus ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+6",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Heavy",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "helios-defence-missiles",
+        "name": "Helios defence missiles",
+        "range": 48,
+        "attacks": 3,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [
+          "Anti-Fly 2+",
+          "Heavy"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "lascannon",
+        "name": "Lascannon",
+        "range": 48,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+1",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-magna-lascannon",
+        "name": "Twin magna lascannon",
+        "range": 72,
+        "attacks": "D6",
+        "strength": 18,
+        "armourPenetration": -4,
+        "damage": "D6+6",
+        "abilities": [
+          "Blast",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Bastion of Firepower",
+      "A Class of Their Own",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "acastus-knight-porphyrion": {
+        "id": "acastus-knight-porphyrion",
+        "name": "Acastus Knight Porphyrion",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 13,
+          "save": 2,
+          "wounds": 30,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-acastus-knight-porphyrion-wgo-mfm-1-lascannon",
+            "name": "Lascannon",
+            "description": "Lascannon: Lascannon",
+            "groupId": "group-1-acastus-knight-porphyrion-wgo-mfm-1"
+          },
+          {
+            "id": "group-2-acastus-knight-porphyrion-wgo-mfm-2-default-acastus-autocannon-acastus-autocannon",
+            "name": "2x Acastus autocannon",
+            "description": "Replace 2x Acastus autocannon: 2x Acastus autocannon",
+            "groupId": "group-2-acastus-knight-porphyrion-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-acastus-knight-porphyrion-wgo-mfm-2-lascannon-lascannon"
+            ]
+          },
+          {
+            "id": "group-2-acastus-knight-porphyrion-wgo-mfm-2-lascannon-lascannon",
+            "name": "2x Lascannon",
+            "description": "Replace 2x Acastus autocannon: 2x Lascannon",
+            "groupId": "group-2-acastus-knight-porphyrion-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-acastus-knight-porphyrion-wgo-mfm-2-default-acastus-autocannon-acastus-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-acastus-knight-porphyrion-wgo-mfm-3-default-acastus-ironstorm-missile-pod",
+            "name": "Acastus ironstorm missile pod",
+            "description": "Replace Acastus ironstorm missile pod: Acastus ironstorm missile pod",
+            "groupId": "group-3-acastus-knight-porphyrion-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-acastus-knight-porphyrion-wgo-mfm-3-helios-defence-missiles"
+            ]
+          },
+          {
+            "id": "group-3-acastus-knight-porphyrion-wgo-mfm-3-helios-defence-missiles",
+            "name": "Helios defence missiles",
+            "description": "Replace Acastus ironstorm missile pod: Helios defence missiles",
+            "groupId": "group-3-acastus-knight-porphyrion-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-acastus-knight-porphyrion-wgo-mfm-3-default-acastus-ironstorm-missile-pod"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "acastus-autocannon",
+          "titanic-feet",
+          "twin-magna-lascannon",
+          "acastus-ironstorm-missile-pod"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-acastus-knight-porphyrion-wgo-mfm-1",
+            "name": "Lascannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-acastus-knight-porphyrion-wgo-mfm-2",
+            "name": "Replace 2x Acastus autocannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-acastus-knight-porphyrion-wgo-mfm-2-default-acastus-autocannon-acastus-autocannon"
+            ],
+            "replaces": [
+              "acastus-autocannon"
+            ]
+          },
+          {
+            "id": "group-3-acastus-knight-porphyrion-wgo-mfm-3",
+            "name": "Replace Acastus ironstorm missile pod",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-acastus-knight-porphyrion-wgo-mfm-3-default-acastus-ironstorm-missile-pod"
+            ],
+            "replaces": [
+              "acastus-ironstorm-missile-pod"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "acastus-autocannon": "Acastus autocannon",
+          "titanic-feet": "Titanic feet",
+          "twin-magna-lascannon": "Twin magna lascannon",
+          "acastus-ironstorm-missile-pod": "Acastus ironstorm missile pod"
+        },
+        "equippedCounts": {
+          "acastus-autocannon": 2,
+          "twin-magna-lascannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "acastus-knight-porphyrion": 1
+        },
+        "points": 725
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "acastus-knight-porphyrion": 1
+            },
+            "points": 725
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "acastus-knight-porphyrion": 1
+            },
+            "points": 800
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Acastus",
+      "Character",
+      "Frame",
+      "Imperium",
+      "Knight Porphyrion",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "armiger-helverin",
+    "name": "Armiger Helverin",
+    "faction": "Imperial Knights",
+    "role": "ELITES",
+    "basePoints": 140,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-feet",
+        "name": "Armoured feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "armiger-autocannon",
+        "name": "Armiger autocannon",
+        "range": 48,
+        "attacks": 4,
+        "strength": 9,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Deadly Demise",
+      "Suppression Protocols",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "armiger-helverin": {
+        "id": "armiger-helverin",
+        "name": "Armiger Helverin",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-armiger-helverin-wgo-mfm-1-default-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Questoris heavy stubber: Questoris heavy stubber",
+            "groupId": "group-1-armiger-helverin-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-armiger-helverin-wgo-mfm-1-meltagun"
+            ]
+          },
+          {
+            "id": "group-1-armiger-helverin-wgo-mfm-1-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Questoris heavy stubber: Meltagun",
+            "groupId": "group-1-armiger-helverin-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-armiger-helverin-wgo-mfm-1-default-questoris-heavy-stubber"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "armoured-feet",
+          "questoris-heavy-stubber",
+          "armiger-autocannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-armiger-helverin-wgo-mfm-1",
+            "name": "Replace Questoris heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-armiger-helverin-wgo-mfm-1-default-questoris-heavy-stubber"
+            ],
+            "replaces": [
+              "questoris-heavy-stubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "armoured-feet": "Armoured feet",
+          "questoris-heavy-stubber": "Questoris heavy stubber",
+          "armiger-autocannon": "Armiger autocannon"
+        },
+        "equippedCounts": {
+          "armiger-autocannon": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "armiger-helverin": 1
+        },
+        "points": 140
+      }
+    ],
+    "keywords": [
+      "Armiger",
+      "Helverin",
+      "Imperium",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "armiger-moirax",
+    "name": "Armiger Moirax",
+    "faction": "Imperial Knights",
+    "role": "ELITES",
+    "basePoints": 150,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "armoured-feet",
+        "name": "Armoured feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "siege-claw",
+        "name": "Siege claw",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D6+2",
+        "abilities": [],
+        "weaponSkill": 3
+      },
+      {
+        "id": "conversion-beam-cannon",
+        "name": "Conversion beam cannon",
+        "range": 24,
+        "attacks": 1,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Conversion",
+          "Sustained Hits D3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "graviton-pulsar",
+        "name": "Graviton pulsar",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 2+",
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "lightning-lock",
+        "name": "Lightning lock",
+        "range": 36,
+        "attacks": 6,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "rad-cleanser",
+        "name": "Rad cleanser",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "volkite-veuglaire",
+        "name": "Volkite veuglaire",
+        "range": 36,
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Protection Protocols",
+      "Damaged: 1-5 WOUNDS REMAINING",
+      "Conversion"
+    ],
+    "modelGroups": {
+      "armiger-moirax": {
+        "id": "armiger-moirax",
+        "name": "Armiger Moirax",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-armiger-moirax-wgo-mfm-1-graviton-pulsar",
+            "name": "Graviton pulsar",
+            "description": "Wargear Option: Graviton pulsar",
+            "groupId": "group-1-armiger-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-armiger-moirax-wgo-mfm-1-rad-cleanser-siege-claw",
+            "name": "Siege claw and Rad cleanser",
+            "description": "Wargear Option: Siege claw and Rad cleanser",
+            "groupId": "group-1-armiger-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-armiger-moirax-wgo-mfm-1-lightning-lock",
+            "name": "Lightning lock",
+            "description": "Wargear Option: Lightning lock",
+            "groupId": "group-1-armiger-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-armiger-moirax-wgo-mfm-1-conversion-beam-cannon",
+            "name": "Conversion beam cannon",
+            "description": "Wargear Option: Conversion beam cannon",
+            "groupId": "group-1-armiger-moirax-wgo-mfm-1"
+          },
+          {
+            "id": "group-1-armiger-moirax-wgo-mfm-1-volkite-veuglaire",
+            "name": "Volkite veuglaire",
+            "description": "Wargear Option: Volkite veuglaire",
+            "groupId": "group-1-armiger-moirax-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "armoured-feet",
+          "graviton-pulsar",
+          "volkite-veuglaire"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-armiger-moirax-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 2,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "armoured-feet": "Armoured feet",
+          "graviton-pulsar": "Graviton pulsar",
+          "volkite-veuglaire": "Volkite veuglaire"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "armiger-moirax": 1
+        },
+        "points": 150
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "armiger-moirax": 1
+            },
+            "points": 150
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "armiger-moirax": 1
+            },
+            "points": 160
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Armiger",
+      "Imperium",
+      "Moirax",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "armiger-warglaive",
+    "name": "Armiger Warglaive",
+    "faction": "Imperial Knights",
+    "role": "ELITES",
+    "basePoints": 140,
+    "stats": {
+      "movement": 12,
+      "toughness": 9,
+      "save": 3,
+      "wounds": 14,
+      "leadership": 7,
+      "objectiveControl": 6,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chain-cleaver-strike",
+        "name": "Reaper chain-cleaver - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Reaper chain-cleaver",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chain-cleaver-sweep",
+        "name": "Reaper chain-cleaver - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 1,
+        "abilities": [],
+        "profileGroup": "Reaper chain-cleaver",
+        "weaponSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "thermal-spear",
+        "name": "Thermal spear",
+        "range": 18,
+        "attacks": 2,
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 4"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Deadly Demise",
+      "Impetuous Glory",
+      "Damaged: 1-5 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "armiger-warglaive": {
+        "id": "armiger-warglaive",
+        "name": "Armiger Warglaive",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 9,
+          "save": 3,
+          "wounds": 14,
+          "leadership": 7,
+          "objectiveControl": 6,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-armiger-warglaive-wgo-mfm-1-default-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Questoris heavy stubber: Questoris heavy stubber",
+            "groupId": "group-1-armiger-warglaive-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-armiger-warglaive-wgo-mfm-1-meltagun"
+            ]
+          },
+          {
+            "id": "group-1-armiger-warglaive-wgo-mfm-1-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Questoris heavy stubber: Meltagun",
+            "groupId": "group-1-armiger-warglaive-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-armiger-warglaive-wgo-mfm-1-default-questoris-heavy-stubber"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "thermal-spear",
+          "reaper-chain-cleaver",
+          "questoris-heavy-stubber"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-armiger-warglaive-wgo-mfm-1",
+            "name": "Replace Questoris heavy stubber",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-armiger-warglaive-wgo-mfm-1-default-questoris-heavy-stubber"
+            ],
+            "replaces": [
+              "questoris-heavy-stubber"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "thermal-spear": "Thermal spear",
+          "reaper-chain-cleaver": "Reaper chain-cleaver",
+          "questoris-heavy-stubber": "Questoris heavy stubber"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "armiger-warglaive": 1
+        },
+        "points": 140
+      }
+    ],
+    "keywords": [
+      "Armiger",
+      "Imperium",
+      "Vehicle",
+      "Walker",
+      "Warglaive"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "canis-rex",
+    "name": "Canis Rex",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 415,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "freedoms-hand-strike",
+        "name": "Freedom’s Hand - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 9,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Freedom’s Hand",
+        "weaponSkill": 2
+      },
+      {
+        "id": "freedoms-hand-sweep",
+        "name": "Freedom’s Hand - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Freedom’s Hand",
+        "weaponSkill": 2
+      },
+      {
+        "id": "las-impulsor-high-intensity",
+        "name": "Las-impulsor - High intensity",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Blast",
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Las-impulsor",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "las-impulsor-low-intensity",
+        "name": "Las-impulsor - Low intensity",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast",
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Las-impulsor",
+        "ballisticSkill": 2
+      },
+      {
+        "id": "questoris-multi-laser",
+        "name": "Questoris multi-laser",
+        "range": 36,
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "ballisticSkill": 2
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Tactical Leader (Once per battle round, per army)",
+      "Chainbreaker",
+      "Using Sir Hekhtur",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "canis-rex": {
+        "id": "canis-rex",
+        "name": "Canis Rex",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "las-impulsor-canis-rex",
+          "chainbreaker-multi-laser",
+          "freedoms-hand"
+        ],
+        "wargearNames": {
+          "las-impulsor-canis-rex": "Las-impulsor",
+          "chainbreaker-multi-laser": "Questoris multi-laser",
+          "freedoms-hand": "Freedom’s Hand"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "canis-rex": 1
+        },
+        "points": 415
+      }
+    ],
+    "isEpicHero": true,
+    "keywords": [
+      "Canis Rex",
+      "Character",
+      "Epic Hero",
+      "Imperium",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "cerastus-knight-acheron",
+    "name": "Cerastus Knight Acheron",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 380,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainfist-strike",
+        "name": "Reaper chainfist - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainfist",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainfist-sweep",
+        "name": "Reaper chainfist - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainfist",
+        "weaponSkill": 3
+      },
+      {
+        "id": "acheron-flame-cannon",
+        "name": "Acheron flame cannon",
+        "range": 18,
+        "attacks": "D6+6",
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Torrent"
+        ]
+      },
+      {
+        "id": "twin-heavy-bolter",
+        "name": "Twin heavy bolter",
+        "range": 36,
+        "attacks": 3,
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      {
+        "name": "Acheron’s Duty (Bondsman)",
+        "phase": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Searing Flames",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "cerastus-knight-acheron": {
+        "id": "cerastus-knight-acheron",
+        "name": "Cerastus Knight Acheron",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "reaper-chainfist",
+          "twin-heavy-bolter",
+          "acheron-flame-cannon"
+        ],
+        "wargearNames": {
+          "reaper-chainfist": "Reaper chainfist",
+          "twin-heavy-bolter": "Twin heavy bolter",
+          "acheron-flame-cannon": "Acheron flame cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cerastus-knight-acheron": 1
+        },
+        "points": 380
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-acheron": 1
+            },
+            "points": 380
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-acheron": 1
+            },
+            "points": 395
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Character",
+      "Imperium",
+      "Knight Acheron",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "cerastus-knight-atrapos",
+    "name": "Cerastus Knight Atrapos",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 420,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "atrapos-lascutter-high-intensity-melee",
+        "name": "Atrapos lascutter - High intensity",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "weaponSkill": 3
+      },
+      {
+        "id": "atrapos-lascutter-low-intensity-melee",
+        "name": "Atrapos lascutter - Low intensity",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "weaponSkill": 3
+      },
+      {
+        "id": "atrapos-lascutter-high-intensity-ranged",
+        "name": "Atrapos lascutter - High intensity",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "atrapos-lascutter-low-intensity-ranged",
+        "name": "Atrapos lascutter - Low intensity",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 1"
+        ],
+        "profileGroup": "Atrapos lascutter",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "graviton-singularity-cannon-contained",
+        "name": "Graviton singularity cannon - Contained",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Graviton singularity cannon",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "graviton-singularity-cannon-singularity",
+        "name": "Graviton singularity cannon - Singularity",
+        "range": 24,
+        "attacks": "D3",
+        "strength": 16,
+        "armourPenetration": -4,
+        "damage": "D6+1",
+        "abilities": [
+          "Blast",
+          "Devastating Wounds",
+          "Hazardous"
+        ],
+        "profileGroup": "Graviton singularity cannon",
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Atrapos’ Duty (Bondsman)",
+      "Macro-extinction Protocols",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "cerastus-knight-atrapos": {
+        "id": "cerastus-knight-atrapos",
+        "name": "Cerastus Knight Atrapos",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "atrapos-lascutter",
+          "graviton-singularity-cannon"
+        ],
+        "wargearNames": {
+          "atrapos-lascutter": "Atrapos lascutter",
+          "graviton-singularity-cannon": "Graviton singularity cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cerastus-knight-atrapos": 1
+        },
+        "points": 420
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-atrapos": 1
+            },
+            "points": 420
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-atrapos": 1
+            },
+            "points": 440
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Character",
+      "Imperium",
+      "Knight Atrapos",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "cerastus-knight-castigator",
+    "name": "Cerastus Knight Castigator",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 380,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "tempest-warblade-strike",
+        "name": "Tempest warblade - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Tempest warblade",
+        "weaponSkill": 3
+      },
+      {
+        "id": "tempest-warblade-sweep",
+        "name": "Tempest warblade - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Tempest warblade",
+        "weaponSkill": 3
+      },
+      {
+        "id": "castigator-bolt-cannon",
+        "name": "Castigator bolt cannon",
+        "range": 36,
+        "attacks": 18,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Ignores Cover",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Castigator’s Duty (Bondsman)",
+      "Storm of Bolts",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "cerastus-knight-castigator": {
+        "id": "cerastus-knight-castigator",
+        "name": "Cerastus Knight Castigator",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "tempest-warblade",
+          "castigator-bolt-cannon"
+        ],
+        "wargearNames": {
+          "tempest-warblade": "Tempest warblade",
+          "castigator-bolt-cannon": "Castigator bolt cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cerastus-knight-castigator": 1
+        },
+        "points": 380
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-castigator": 1
+            },
+            "points": 380
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-castigator": 1
+            },
+            "points": 395
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Character",
+      "Imperium",
+      "Knight Castigator",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "cerastus-knight-lancer",
+    "name": "Cerastus Knight Lancer",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 415,
+    "stats": {
+      "movement": 14,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "cerastus-shock-lance-strike",
+        "name": "Cerastus shock lance - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [
+          "Lance"
+        ],
+        "profileGroup": "Cerastus shock lance",
+        "weaponSkill": 2
+      },
+      {
+        "id": "cerastus-shock-lance-sweep",
+        "name": "Cerastus shock lance - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Cerastus shock lance",
+        "weaponSkill": 2
+      },
+      {
+        "id": "cerastus-shock-lance",
+        "name": "Cerastus shock lance",
+        "range": 12,
+        "attacks": 6,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Lancer’s Duty (Bondsman)",
+      "Shock Charge",
+      "Damaged: 1-10 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "cerastus-knight-lancer": {
+        "id": "cerastus-knight-lancer",
+        "name": "Cerastus Knight Lancer",
+        "category": "follower",
+        "stats": {
+          "movement": 14,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "cerastus-shock-lance"
+        ],
+        "wargearNames": {
+          "cerastus-shock-lance": "Cerastus shock lance"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "cerastus-knight-lancer": 1
+        },
+        "points": 415
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-lancer": 1
+            },
+            "points": 415
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "cerastus-knight-lancer": 1
+            },
+            "points": 435
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Cerastus",
+      "Character",
+      "Imperium",
+      "Knight Lancer",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-castellan",
+    "name": "Knight Castellan",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 435,
+    "stats": {
+      "movement": 8,
+      "toughness": 12,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "plasma-decimator-standard",
+        "name": "Plasma decimator - Standard",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Plasma decimator",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-decimator-supercharge",
+        "name": "Plasma decimator - Supercharge",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -4,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma decimator",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "shieldbreaker-missile-launcher",
+        "name": "Shieldbreaker missile launcher",
+        "range": 72,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -6,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-Titanic 4+",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-meltagun",
+        "name": "Twin meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-siegebreaker-cannon",
+        "name": "Twin siegebreaker cannon",
+        "range": 36,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "volcano-lance",
+        "name": "Volcano lance",
+        "range": 72,
+        "attacks": "D3",
+        "strength": 18,
+        "armourPenetration": -5,
+        "damage": "D6+8",
+        "abilities": [
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Ion Aegis",
+      "Titan Hunter",
+      "Damaged: 1-10 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-castellan": {
+        "id": "knight-castellan",
+        "name": "Knight Castellan",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 12,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-castellan-wgo-mfm-1-twin-siegebreaker-cannon",
+            "name": "Twin siegebreaker cannon",
+            "description": "Twin siegebreaker cannon: Twin siegebreaker cannon",
+            "groupId": "group-1-knight-castellan-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "titanic-feet-knight-castellan",
+          "twin-siegebreaker-cannon",
+          "shieldbreaker-missile-launcher",
+          "volcano-lance",
+          "plasma-decimator",
+          "twin-meltagun"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-castellan-wgo-mfm-1",
+            "name": "Twin siegebreaker cannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "titanic-feet-knight-castellan": "Titanic feet",
+          "twin-siegebreaker-cannon": "Twin siegebreaker cannon",
+          "shieldbreaker-missile-launcher": "Shieldbreaker missile launcher",
+          "volcano-lance": "Volcano lance",
+          "plasma-decimator": "Plasma decimator",
+          "twin-meltagun": "Twin meltagun"
+        },
+        "equippedCounts": {
+          "shieldbreaker-missile-launcher": 2,
+          "twin-meltagun": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-castellan": 1
+        },
+        "points": 435
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-castellan": 1
+            },
+            "points": 435
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-castellan": 1
+            },
+            "points": 460
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Dominus",
+      "Imperium",
+      "Knight Castellan",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-crusader",
+    "name": "Knight Crusader",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 395,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "avenger-gatling-cannon",
+        "name": "Avenger gatling cannon",
+        "range": 36,
+        "attacks": 18,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "ironstorm-missile-pod",
+        "name": "Ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "rapid-fire-battle-cannon",
+        "name": "Rapid-fire battle cannon",
+        "range": 72,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Rapid Fire D6+3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stormspear-rocket-pod",
+        "name": "Stormspear rocket pod",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "thermal-cannon",
+        "name": "Thermal cannon",
+        "range": 24,
+        "attacks": "2D3",
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Blast",
+          "Melta 6"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-icarus-autocannon",
+        "name": "Twin Icarus autocannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Crusader’s Duty",
+      "Punishing Salvoes",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-crusader": {
+        "id": "knight-crusader",
+        "name": "Knight Crusader",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-crusader-wgo-mfm-1-stormspear-rocket-pod",
+            "name": "Stormspear rocket pod",
+            "description": "Wargear Option: Stormspear rocket pod",
+            "groupId": "group-1-knight-crusader-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-crusader-wgo-mfm-1-twin-icarus-autocannon",
+              "group-1-knight-crusader-wgo-mfm-1-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-crusader-wgo-mfm-1-twin-icarus-autocannon",
+            "name": "Twin Icarus autocannon",
+            "description": "Wargear Option: Twin Icarus autocannon",
+            "groupId": "group-1-knight-crusader-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-crusader-wgo-mfm-1-stormspear-rocket-pod",
+              "group-1-knight-crusader-wgo-mfm-1-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-crusader-wgo-mfm-1-ironstorm-missile-pod",
+            "name": "Ironstorm missile pod",
+            "description": "Wargear Option: Ironstorm missile pod",
+            "groupId": "group-1-knight-crusader-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-crusader-wgo-mfm-1-stormspear-rocket-pod",
+              "group-1-knight-crusader-wgo-mfm-1-twin-icarus-autocannon"
+            ]
+          },
+          {
+            "id": "group-2-knight-crusader-wgo-mfm-2-default-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Meltagun: Meltagun",
+            "groupId": "group-2-knight-crusader-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-crusader-wgo-mfm-2-questoris-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-2-knight-crusader-wgo-mfm-2-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Meltagun: Questoris heavy stubber",
+            "groupId": "group-2-knight-crusader-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-crusader-wgo-mfm-2-default-meltagun"
+            ]
+          },
+          {
+            "id": "group-3-knight-crusader-wgo-mfm-3-questoris-heavy-stubber-questoris-heavy-stubber-rapid-fire-battle-cannon",
+            "name": "2x Questoris heavy stubber and Rapid-fire battle cannon",
+            "description": "2x Questoris heavy stubber and Rapid-fire battle cannon: 2x Questoris heavy stubber and Rapid-fire battle cannon",
+            "groupId": "group-3-knight-crusader-wgo-mfm-3"
+          },
+          {
+            "id": "group-4-knight-crusader-wgo-mfm-4-default-thermal-cannon",
+            "name": "Thermal cannon",
+            "description": "Replace Thermal cannon: Thermal cannon",
+            "groupId": "group-4-knight-crusader-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-knight-crusader-wgo-mfm-4-questoris-heavy-stubber-rapid-fire-battle-cannon"
+            ]
+          },
+          {
+            "id": "group-4-knight-crusader-wgo-mfm-4-questoris-heavy-stubber-rapid-fire-battle-cannon",
+            "name": "Questoris heavy stubber and Rapid-fire battle cannon",
+            "description": "Replace Thermal cannon: Questoris heavy stubber and Rapid-fire battle cannon",
+            "groupId": "group-4-knight-crusader-wgo-mfm-4",
+            "exclusiveWith": [
+              "group-4-knight-crusader-wgo-mfm-4-default-thermal-cannon"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "thermal-cannon",
+          "heavy-flamer",
+          "titanic-feet-knight-crusader",
+          "meltagun",
+          "avenger-gatling-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-crusader-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-knight-crusader-wgo-mfm-2",
+            "name": "Replace Meltagun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-crusader-wgo-mfm-2-default-meltagun"
+            ],
+            "replaces": [
+              "meltagun"
+            ]
+          },
+          {
+            "id": "group-3-knight-crusader-wgo-mfm-3",
+            "name": "2x Questoris heavy stubber and Rapid-fire battle cannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-4-knight-crusader-wgo-mfm-4",
+            "name": "Replace Thermal cannon",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-4-knight-crusader-wgo-mfm-4-default-thermal-cannon"
+            ],
+            "replaces": [
+              "thermal-cannon"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "thermal-cannon": "Thermal cannon",
+          "heavy-flamer": "Heavy flamer",
+          "titanic-feet-knight-crusader": "Titanic feet",
+          "meltagun": "Meltagun",
+          "avenger-gatling-cannon": "Avenger gatling cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-crusader": 1
+        },
+        "points": 395
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-crusader": 1
+            },
+            "points": 395
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-crusader": 1
+            },
+            "points": 415
+          }
+        ]
+      }
+    ],
+    "wargearPoints": {
+      "rapid fire battle cannon": 15
+    },
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Crusader",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-defender",
+    "name": "Knight Defender",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 385,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 4
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "conversion-beam-obliterator",
+        "name": "Conversion beam obliterator",
+        "range": 36,
+        "attacks": 3,
+        "strength": 12,
+        "armourPenetration": -2,
+        "damage": 4,
+        "abilities": [
+          "Conversion",
+          "Sustained Hits D3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "phosphor-blaster",
+        "name": "Phosphor blaster",
+        "range": 24,
+        "attacks": 1,
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Rapid Fire 1"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-executor-standard",
+        "name": "Plasma executor - Standard",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 9,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Plasma executor",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "plasma-executor-supercharge",
+        "name": "Plasma executor - Supercharge",
+        "range": 36,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -3,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Hazardous"
+        ],
+        "profileGroup": "Plasma executor",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-incendine-combustor",
+        "name": "Twin incendine combustor",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Defender’s Duty",
+      "Selfless Protector",
+      "Damaged: 1-9 WOUNDS REMAINING",
+      "Conversion"
+    ],
+    "modelGroups": {
+      "knight-defender": {
+        "id": "knight-defender",
+        "name": "Knight Defender",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 4
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [],
+        "equippedWargear": [
+          "conversion-beam-obliterator",
+          "plasma-executor",
+          "twin-incendine-combustor",
+          "phosphor-blaster",
+          "titanic-feet-knight-defender"
+        ],
+        "wargearNames": {
+          "conversion-beam-obliterator": "Conversion beam obliterator",
+          "plasma-executor": "Plasma executor",
+          "twin-incendine-combustor": "Twin incendine combustor",
+          "phosphor-blaster": "Phosphor blaster",
+          "titanic-feet-knight-defender": "Titanic feet"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-defender": 1
+        },
+        "points": 385
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-defender": 1
+            },
+            "points": 385
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-defender": 1
+            },
+            "points": 405
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Defender",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-destrier",
+    "name": "Knight Destrier",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 265,
+    "stats": {
+      "movement": 12,
+      "toughness": 10,
+      "save": 3,
+      "wounds": 18,
+      "leadership": 6,
+      "objectiveControl": 8,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "bellatus-reaper-chainsword-strike",
+        "name": "Bellatus reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [],
+        "profileGroup": "Bellatus reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "bellatus-reaper-chainsword-sweep",
+        "name": "Bellatus reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Bellatus reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thundershock-spear-strike",
+        "name": "Thundershock spear - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 12,
+        "armourPenetration": -3,
+        "damage": "D3+3",
+        "abilities": [
+          "Lance"
+        ],
+        "profileGroup": "Thundershock spear",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thundershock-spear-sweep",
+        "name": "Thundershock spear - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 6,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Lance"
+        ],
+        "profileGroup": "Thundershock spear",
+        "weaponSkill": 3
+      },
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "chastiser-gatling-cannon",
+        "name": "Chastiser gatling cannon",
+        "range": 24,
+        "attacks": 12,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "frag-bombard",
+        "name": "Frag bombard",
+        "range": 24,
+        "attacks": "D6+3",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Assault",
+          "Blast",
+          "Rapid Fire D6+3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 6,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Assault",
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Ram Jets",
+      "Thundercharge",
+      "Saturation Fire",
+      "Damaged: 1-6 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-destrier": {
+        "id": "knight-destrier",
+        "name": "Knight Destrier",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 10,
+          "save": 3,
+          "wounds": 18,
+          "leadership": 6,
+          "objectiveControl": 8,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-destrier-wgo-mfm-1-default-chastiser-gatling-cannon-frag-bombard",
+            "name": "Chastiser gatling cannon and Frag bombard",
+            "description": "Replace Chastiser gatling cannon and Frag bombard: Chastiser gatling cannon and Frag bombard",
+            "groupId": "group-1-knight-destrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-chastiser-gatling-cannon-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-chastiser-gatling-cannon",
+              "group-1-knight-destrier-wgo-mfm-1-frag-bombard-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-thundershock-spear"
+            ]
+          },
+          {
+            "id": "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-frag-bombard",
+            "name": "Frag bombard and Bellatus reaper chainsword",
+            "description": "Replace Chastiser gatling cannon and Frag bombard: Frag bombard and Bellatus reaper chainsword",
+            "groupId": "group-1-knight-destrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-destrier-wgo-mfm-1-default-chastiser-gatling-cannon-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-chastiser-gatling-cannon-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-chastiser-gatling-cannon",
+              "group-1-knight-destrier-wgo-mfm-1-frag-bombard-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-thundershock-spear"
+            ]
+          },
+          {
+            "id": "group-1-knight-destrier-wgo-mfm-1-chastiser-gatling-cannon-thundershock-spear",
+            "name": "Chastiser gatling cannon and Thundershock spear",
+            "description": "Replace Chastiser gatling cannon and Frag bombard: Chastiser gatling cannon and Thundershock spear",
+            "groupId": "group-1-knight-destrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-destrier-wgo-mfm-1-default-chastiser-gatling-cannon-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-chastiser-gatling-cannon",
+              "group-1-knight-destrier-wgo-mfm-1-frag-bombard-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-thundershock-spear"
+            ]
+          },
+          {
+            "id": "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-chastiser-gatling-cannon",
+            "name": "Bellatus reaper chainsword and Chastiser gatling cannon",
+            "description": "Replace Chastiser gatling cannon and Frag bombard: Bellatus reaper chainsword and Chastiser gatling cannon",
+            "groupId": "group-1-knight-destrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-destrier-wgo-mfm-1-default-chastiser-gatling-cannon-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-chastiser-gatling-cannon-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-frag-bombard-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-thundershock-spear"
+            ]
+          },
+          {
+            "id": "group-1-knight-destrier-wgo-mfm-1-frag-bombard-thundershock-spear",
+            "name": "Frag bombard and Thundershock spear",
+            "description": "Replace Chastiser gatling cannon and Frag bombard: Frag bombard and Thundershock spear",
+            "groupId": "group-1-knight-destrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-destrier-wgo-mfm-1-default-chastiser-gatling-cannon-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-chastiser-gatling-cannon-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-chastiser-gatling-cannon",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-thundershock-spear"
+            ]
+          },
+          {
+            "id": "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-thundershock-spear",
+            "name": "Thundershock spear and Bellatus reaper chainsword",
+            "description": "Replace Chastiser gatling cannon and Frag bombard: Thundershock spear and Bellatus reaper chainsword",
+            "groupId": "group-1-knight-destrier-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-destrier-wgo-mfm-1-default-chastiser-gatling-cannon-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-frag-bombard",
+              "group-1-knight-destrier-wgo-mfm-1-chastiser-gatling-cannon-thundershock-spear",
+              "group-1-knight-destrier-wgo-mfm-1-bellatus-reaper-chainsword-chastiser-gatling-cannon",
+              "group-1-knight-destrier-wgo-mfm-1-frag-bombard-thundershock-spear"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "chastiser-gatling-cannon",
+          "frag-bombard",
+          "questoris-heavy-stubber-knight-destrier",
+          "titanic-feet-knight-destrier"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-destrier-wgo-mfm-1",
+            "name": "Replace Chastiser gatling cannon and Frag bombard",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-knight-destrier-wgo-mfm-1-default-chastiser-gatling-cannon-frag-bombard"
+            ],
+            "replaces": [
+              "chastiser-gatling-cannon",
+              "frag-bombard"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "chastiser-gatling-cannon": "Chastiser gatling cannon",
+          "frag-bombard": "Frag bombard",
+          "questoris-heavy-stubber-knight-destrier": "Questoris heavy stubber",
+          "titanic-feet-knight-destrier": "Titanic feet"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-destrier": 1
+        },
+        "points": 265
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-destrier": 1
+            },
+            "points": 265
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-destrier": 1
+            },
+            "points": 280
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Bellatus",
+      "Character",
+      "Imperium",
+      "Knight Destrier",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-errant",
+    "name": "Knight Errant",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 355,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-strike",
+        "name": "Thunderstrike gauntlet - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-sweep",
+        "name": "Thunderstrike gauntlet - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "ironstorm-missile-pod",
+        "name": "Ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stormspear-rocket-pod",
+        "name": "Stormspear rocket pod",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "thermal-cannon",
+        "name": "Thermal cannon",
+        "range": 24,
+        "attacks": "2D3",
+        "strength": 12,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Blast",
+          "Melta 6"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-icarus-autocannon",
+        "name": "Twin Icarus autocannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Errant’s Duty",
+      "Aggressive Assault",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-errant": {
+        "id": "knight-errant",
+        "name": "Knight Errant",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-errant-wgo-mfm-1-twin-icarus-autocannon",
+            "name": "Twin Icarus autocannon",
+            "description": "Wargear Option: Twin Icarus autocannon",
+            "groupId": "group-1-knight-errant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-errant-wgo-mfm-1-stormspear-rocket-pod",
+              "group-1-knight-errant-wgo-mfm-1-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-errant-wgo-mfm-1-stormspear-rocket-pod",
+            "name": "Stormspear rocket pod",
+            "description": "Wargear Option: Stormspear rocket pod",
+            "groupId": "group-1-knight-errant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-errant-wgo-mfm-1-twin-icarus-autocannon",
+              "group-1-knight-errant-wgo-mfm-1-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-errant-wgo-mfm-1-ironstorm-missile-pod",
+            "name": "Ironstorm missile pod",
+            "description": "Wargear Option: Ironstorm missile pod",
+            "groupId": "group-1-knight-errant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-errant-wgo-mfm-1-twin-icarus-autocannon",
+              "group-1-knight-errant-wgo-mfm-1-stormspear-rocket-pod"
+            ]
+          },
+          {
+            "id": "group-2-knight-errant-wgo-mfm-2-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-2-knight-errant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-errant-wgo-mfm-2-thunderstrike-gauntlet"
+            ]
+          },
+          {
+            "id": "group-2-knight-errant-wgo-mfm-2-thunderstrike-gauntlet",
+            "name": "Thunderstrike gauntlet",
+            "description": "Replace Reaper chainsword: Thunderstrike gauntlet",
+            "groupId": "group-2-knight-errant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-errant-wgo-mfm-2-default-reaper-chainsword"
+            ]
+          },
+          {
+            "id": "group-3-knight-errant-wgo-mfm-3-default-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Meltagun: Meltagun",
+            "groupId": "group-3-knight-errant-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-errant-wgo-mfm-3-questoris-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-3-knight-errant-wgo-mfm-3-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Meltagun: Questoris heavy stubber",
+            "groupId": "group-3-knight-errant-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-errant-wgo-mfm-3-default-meltagun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "thermal-cannon",
+          "reaper-chainsword",
+          "meltagun"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-errant-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-knight-errant-wgo-mfm-2",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-errant-wgo-mfm-2-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          },
+          {
+            "id": "group-3-knight-errant-wgo-mfm-3",
+            "name": "Replace Meltagun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-knight-errant-wgo-mfm-3-default-meltagun"
+            ],
+            "replaces": [
+              "meltagun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "thermal-cannon": "Thermal cannon",
+          "reaper-chainsword": "Reaper chainsword",
+          "meltagun": "Meltagun"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-errant": 1
+        },
+        "points": 355
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-errant": 1
+            },
+            "points": 355
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-errant": 1
+            },
+            "points": 370
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Errant",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-gallant",
+    "name": "Knight Gallant",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 355,
+    "stats": {
+      "movement": 12,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 18,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunderstrike-gauntlet-strike",
+        "name": "Thunderstrike gauntlet - Strike",
+        "range": "Melee",
+        "attacks": 6,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 2
+      },
+      {
+        "id": "thunderstrike-gauntlet-sweep",
+        "name": "Thunderstrike gauntlet - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [
+          "Lethal Hits"
+        ],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 2
+      },
+      {
+        "id": "ironstorm-missile-pod",
+        "name": "Ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stormspear-rocket-pod",
+        "name": "Stormspear rocket pod",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-icarus-autocannon",
+        "name": "Twin Icarus autocannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Gallant’s Duty",
+      "Martial Pride",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-gallant": {
+        "id": "knight-gallant",
+        "name": "Knight Gallant",
+        "category": "follower",
+        "stats": {
+          "movement": 12,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-gallant-wgo-mfm-1-stormspear-rocket-pod",
+            "name": "Stormspear rocket pod",
+            "description": "Wargear Option: Stormspear rocket pod",
+            "groupId": "group-1-knight-gallant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-gallant-wgo-mfm-1-ironstorm-missile-pod",
+              "group-1-knight-gallant-wgo-mfm-1-twin-icarus-autocannon"
+            ]
+          },
+          {
+            "id": "group-1-knight-gallant-wgo-mfm-1-ironstorm-missile-pod",
+            "name": "Ironstorm missile pod",
+            "description": "Wargear Option: Ironstorm missile pod",
+            "groupId": "group-1-knight-gallant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-gallant-wgo-mfm-1-stormspear-rocket-pod",
+              "group-1-knight-gallant-wgo-mfm-1-twin-icarus-autocannon"
+            ]
+          },
+          {
+            "id": "group-1-knight-gallant-wgo-mfm-1-twin-icarus-autocannon",
+            "name": "Twin Icarus autocannon",
+            "description": "Wargear Option: Twin Icarus autocannon",
+            "groupId": "group-1-knight-gallant-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-gallant-wgo-mfm-1-stormspear-rocket-pod",
+              "group-1-knight-gallant-wgo-mfm-1-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-2-knight-gallant-wgo-mfm-2-default-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Meltagun: Meltagun",
+            "groupId": "group-2-knight-gallant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-gallant-wgo-mfm-2-questoris-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-2-knight-gallant-wgo-mfm-2-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Meltagun: Questoris heavy stubber",
+            "groupId": "group-2-knight-gallant-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-gallant-wgo-mfm-2-default-meltagun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "reaper-chainsword-knight-gallant",
+          "thunderstrike-gauntlet-knight-gallant",
+          "meltagun"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-gallant-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-knight-gallant-wgo-mfm-2",
+            "name": "Replace Meltagun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-gallant-wgo-mfm-2-default-meltagun"
+            ],
+            "replaces": [
+              "meltagun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "reaper-chainsword-knight-gallant": "Reaper chainsword",
+          "thunderstrike-gauntlet-knight-gallant": "Thunderstrike gauntlet",
+          "meltagun": "Meltagun"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-gallant": 1
+        },
+        "points": 355
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-gallant": 1
+            },
+            "points": 355
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-gallant": 1
+            },
+            "points": 370
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Gallant",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-paladin",
+    "name": "Knight Paladin",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 375,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-strike",
+        "name": "Thunderstrike gauntlet - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-sweep",
+        "name": "Thunderstrike gauntlet - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "ironstorm-missile-pod",
+        "name": "Ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "rapid-fire-battle-cannon",
+        "name": "Rapid-fire battle cannon",
+        "range": 72,
+        "attacks": "D6+3",
+        "strength": 10,
+        "armourPenetration": -1,
+        "damage": 3,
+        "abilities": [
+          "Blast",
+          "Rapid Fire D6+3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stormspear-rocket-pod",
+        "name": "Stormspear rocket pod",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-icarus-autocannon",
+        "name": "Twin Icarus autocannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Paladin’s Duty",
+      "Seasoned Noble",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-paladin": {
+        "id": "knight-paladin",
+        "name": "Knight Paladin",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-paladin-wgo-mfm-1-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-1-knight-paladin-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-paladin-wgo-mfm-1-thunderstrike-gauntlet"
+            ]
+          },
+          {
+            "id": "group-1-knight-paladin-wgo-mfm-1-thunderstrike-gauntlet",
+            "name": "Thunderstrike gauntlet",
+            "description": "Replace Reaper chainsword: Thunderstrike gauntlet",
+            "groupId": "group-1-knight-paladin-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-paladin-wgo-mfm-1-default-reaper-chainsword"
+            ]
+          },
+          {
+            "id": "group-2-knight-paladin-wgo-mfm-2-default-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Meltagun: Meltagun",
+            "groupId": "group-2-knight-paladin-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-paladin-wgo-mfm-2-questoris-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-2-knight-paladin-wgo-mfm-2-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Meltagun: Questoris heavy stubber",
+            "groupId": "group-2-knight-paladin-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-paladin-wgo-mfm-2-default-meltagun"
+            ]
+          },
+          {
+            "id": "group-3-knight-paladin-wgo-mfm-3-twin-icarus-autocannon",
+            "name": "Twin Icarus autocannon",
+            "description": "Wargear Option: Twin Icarus autocannon",
+            "groupId": "group-3-knight-paladin-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-paladin-wgo-mfm-3-ironstorm-missile-pod",
+              "group-3-knight-paladin-wgo-mfm-3-stormspear-rocket-pod"
+            ]
+          },
+          {
+            "id": "group-3-knight-paladin-wgo-mfm-3-ironstorm-missile-pod",
+            "name": "Ironstorm missile pod",
+            "description": "Wargear Option: Ironstorm missile pod",
+            "groupId": "group-3-knight-paladin-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-paladin-wgo-mfm-3-twin-icarus-autocannon",
+              "group-3-knight-paladin-wgo-mfm-3-stormspear-rocket-pod"
+            ]
+          },
+          {
+            "id": "group-3-knight-paladin-wgo-mfm-3-stormspear-rocket-pod",
+            "name": "Stormspear rocket pod",
+            "description": "Wargear Option: Stormspear rocket pod",
+            "groupId": "group-3-knight-paladin-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-paladin-wgo-mfm-3-twin-icarus-autocannon",
+              "group-3-knight-paladin-wgo-mfm-3-ironstorm-missile-pod"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "meltagun",
+          "reaper-chainsword",
+          "questoris-heavy-stubber",
+          "rapid-fire-battle-cannon"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-paladin-wgo-mfm-1",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-knight-paladin-wgo-mfm-1-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          },
+          {
+            "id": "group-2-knight-paladin-wgo-mfm-2",
+            "name": "Replace Meltagun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-paladin-wgo-mfm-2-default-meltagun"
+            ],
+            "replaces": [
+              "meltagun"
+            ]
+          },
+          {
+            "id": "group-3-knight-paladin-wgo-mfm-3",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "meltagun": "Meltagun",
+          "reaper-chainsword": "Reaper chainsword",
+          "questoris-heavy-stubber": "Questoris heavy stubber",
+          "rapid-fire-battle-cannon": "Rapid-fire battle cannon"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-paladin": 1
+        },
+        "points": 375
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-paladin": 1
+            },
+            "points": 375
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-paladin": 1
+            },
+            "points": 390
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Paladin",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-preceptor",
+    "name": "Knight Preceptor",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 365,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-strike",
+        "name": "Thunderstrike gauntlet - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-sweep",
+        "name": "Thunderstrike gauntlet - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "ironstorm-missile-pod",
+        "name": "Ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "las-impulsor-high-intensity",
+        "name": "Las-impulsor - High intensity",
+        "range": 24,
+        "attacks": "D6",
+        "strength": 14,
+        "armourPenetration": -3,
+        "damage": 4,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Las-impulsor",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "las-impulsor-low-intensity",
+        "name": "Las-impulsor - Low intensity",
+        "range": 36,
+        "attacks": "2D6",
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Blast"
+        ],
+        "profileGroup": "Las-impulsor",
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-multi-laser",
+        "name": "Questoris multi-laser",
+        "range": 36,
+        "attacks": 4,
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stormspear-rocket-pod",
+        "name": "Stormspear rocket pod",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-icarus-autocannon",
+        "name": "Twin Icarus autocannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Mentor",
+      "Exemplar of the Code",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-preceptor": {
+        "id": "knight-preceptor",
+        "name": "Knight Preceptor",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-preceptor-wgo-mfm-1-ironstorm-missile-pod",
+            "name": "Ironstorm missile pod",
+            "description": "Wargear Option: Ironstorm missile pod",
+            "groupId": "group-1-knight-preceptor-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-preceptor-wgo-mfm-1-stormspear-rocket-pod",
+              "group-1-knight-preceptor-wgo-mfm-1-twin-icarus-autocannon"
+            ]
+          },
+          {
+            "id": "group-1-knight-preceptor-wgo-mfm-1-stormspear-rocket-pod",
+            "name": "Stormspear rocket pod",
+            "description": "Wargear Option: Stormspear rocket pod",
+            "groupId": "group-1-knight-preceptor-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-preceptor-wgo-mfm-1-ironstorm-missile-pod",
+              "group-1-knight-preceptor-wgo-mfm-1-twin-icarus-autocannon"
+            ]
+          },
+          {
+            "id": "group-1-knight-preceptor-wgo-mfm-1-twin-icarus-autocannon",
+            "name": "Twin Icarus autocannon",
+            "description": "Wargear Option: Twin Icarus autocannon",
+            "groupId": "group-1-knight-preceptor-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-preceptor-wgo-mfm-1-ironstorm-missile-pod",
+              "group-1-knight-preceptor-wgo-mfm-1-stormspear-rocket-pod"
+            ]
+          },
+          {
+            "id": "group-2-knight-preceptor-wgo-mfm-2-default-questoris-multi-laser",
+            "name": "Questoris multi-laser",
+            "description": "Replace Questoris multi-laser: Questoris multi-laser",
+            "groupId": "group-2-knight-preceptor-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-preceptor-wgo-mfm-2-meltagun",
+              "group-2-knight-preceptor-wgo-mfm-2-questoris-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-2-knight-preceptor-wgo-mfm-2-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Questoris multi-laser: Meltagun",
+            "groupId": "group-2-knight-preceptor-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-preceptor-wgo-mfm-2-default-questoris-multi-laser",
+              "group-2-knight-preceptor-wgo-mfm-2-questoris-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-2-knight-preceptor-wgo-mfm-2-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Questoris multi-laser: Questoris heavy stubber",
+            "groupId": "group-2-knight-preceptor-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-preceptor-wgo-mfm-2-default-questoris-multi-laser",
+              "group-2-knight-preceptor-wgo-mfm-2-meltagun"
+            ]
+          },
+          {
+            "id": "group-3-knight-preceptor-wgo-mfm-3-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-3-knight-preceptor-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-preceptor-wgo-mfm-3-thunderstrike-gauntlet"
+            ]
+          },
+          {
+            "id": "group-3-knight-preceptor-wgo-mfm-3-thunderstrike-gauntlet",
+            "name": "Thunderstrike gauntlet",
+            "description": "Replace Reaper chainsword: Thunderstrike gauntlet",
+            "groupId": "group-3-knight-preceptor-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-preceptor-wgo-mfm-3-default-reaper-chainsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "las-impulsor",
+          "questoris-multi-laser",
+          "reaper-chainsword"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-preceptor-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-knight-preceptor-wgo-mfm-2",
+            "name": "Replace Questoris multi-laser",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-preceptor-wgo-mfm-2-default-questoris-multi-laser"
+            ],
+            "replaces": [
+              "questoris-multi-laser"
+            ]
+          },
+          {
+            "id": "group-3-knight-preceptor-wgo-mfm-3",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-knight-preceptor-wgo-mfm-3-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "las-impulsor": "Las-impulsor",
+          "questoris-multi-laser": "Questoris multi-laser",
+          "reaper-chainsword": "Reaper chainsword"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-preceptor": 1
+        },
+        "points": 365
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-preceptor": 1
+            },
+            "points": 365
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-preceptor": 1
+            },
+            "points": 380
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Preceptor",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-valiant",
+    "name": "Knight Valiant",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 400,
+    "stats": {
+      "movement": 8,
+      "toughness": 12,
+      "save": 3,
+      "wounds": 28,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "titanic-feet",
+        "name": "Titanic feet",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 8,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [],
+        "weaponSkill": 4
+      },
+      {
+        "id": "conflagration-cannon",
+        "name": "Conflagration cannon",
+        "range": 18,
+        "attacks": "D6+6",
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [
+          "Torrent"
+        ]
+      },
+      {
+        "id": "shieldbreaker-missile-launcher",
+        "name": "Shieldbreaker missile launcher",
+        "range": 72,
+        "attacks": 1,
+        "strength": 12,
+        "armourPenetration": -6,
+        "damage": "D6+1",
+        "abilities": [
+          "Anti-Titanic 4+",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "thundercoil-harpoon",
+        "name": "Thundercoil harpoon",
+        "range": 12,
+        "attacks": "D3",
+        "strength": 24,
+        "armourPenetration": -6,
+        "damage": 10,
+        "abilities": [
+          "Blast",
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-meltagun",
+        "name": "Twin meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-siegebreaker-cannon",
+        "name": "Twin siegebreaker cannon",
+        "range": 36,
+        "attacks": "D6",
+        "strength": 6,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Ion Aegis",
+      {
+        "name": "Thundershock",
+        "phase": [
+          "Shooting"
+        ]
+      },
+      "Damaged: 1-10 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-valiant": {
+        "id": "knight-valiant",
+        "name": "Knight Valiant",
+        "category": "follower",
+        "stats": {
+          "movement": 8,
+          "toughness": 12,
+          "save": 3,
+          "wounds": 28,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-valiant-wgo-mfm-1-twin-siegebreaker-cannon",
+            "name": "Twin siegebreaker cannon",
+            "description": "Twin siegebreaker cannon: Twin siegebreaker cannon",
+            "groupId": "group-1-knight-valiant-wgo-mfm-1"
+          }
+        ],
+        "equippedWargear": [
+          "twin-siegebreaker-cannon",
+          "conflagration-cannon",
+          "thundercoil-harpoon",
+          "titanic-feet-knight-valiant",
+          "twin-meltagun",
+          "shieldbreaker-missile-launcher"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-valiant-wgo-mfm-1",
+            "name": "Twin siegebreaker cannon",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          }
+        ],
+        "wargearNames": {
+          "twin-siegebreaker-cannon": "Twin siegebreaker cannon",
+          "conflagration-cannon": "Conflagration cannon",
+          "thundercoil-harpoon": "Thundercoil harpoon",
+          "titanic-feet-knight-valiant": "Titanic feet",
+          "twin-meltagun": "Twin meltagun",
+          "shieldbreaker-missile-launcher": "Shieldbreaker missile launcher"
+        },
+        "equippedCounts": {
+          "twin-meltagun": 2,
+          "shieldbreaker-missile-launcher": 2
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-valiant": 1
+        },
+        "points": 400
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-valiant": 1
+            },
+            "points": 400
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-valiant": 1
+            },
+            "points": 415
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Dominus",
+      "Imperium",
+      "Knight Valiant",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "knight-warden",
+    "name": "Knight Warden",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 365,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 15,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-strike",
+        "name": "Thunderstrike gauntlet - Strike",
+        "range": "Melee",
+        "attacks": 5,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "thunderstrike-gauntlet-sweep",
+        "name": "Thunderstrike gauntlet - Sweep",
+        "range": "Melee",
+        "attacks": 10,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Thunderstrike gauntlet",
+        "weaponSkill": 3
+      },
+      {
+        "id": "avenger-gatling-cannon",
+        "name": "Avenger gatling cannon",
+        "range": 36,
+        "attacks": 18,
+        "strength": 6,
+        "armourPenetration": -2,
+        "damage": 2,
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "heavy-flamer",
+        "name": "Heavy flamer",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 5,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Ignores Cover",
+          "Torrent"
+        ]
+      },
+      {
+        "id": "ironstorm-missile-pod",
+        "name": "Ironstorm missile pod",
+        "range": 48,
+        "attacks": "D6+1",
+        "strength": 5,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Blast",
+          "Indirect Fire"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "meltagun",
+        "name": "Meltagun",
+        "range": 12,
+        "attacks": 1,
+        "strength": 9,
+        "armourPenetration": -4,
+        "damage": "D6",
+        "abilities": [
+          "Melta 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "questoris-heavy-stubber",
+        "name": "Questoris heavy stubber",
+        "range": 36,
+        "attacks": 3,
+        "strength": 4,
+        "armourPenetration": -1,
+        "damage": 1,
+        "abilities": [
+          "Rapid Fire 3"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "stormspear-rocket-pod",
+        "name": "Stormspear rocket pod",
+        "range": 48,
+        "attacks": 3,
+        "strength": 8,
+        "armourPenetration": -2,
+        "damage": "D6",
+        "abilities": [],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-icarus-autocannon",
+        "name": "Twin Icarus autocannon",
+        "range": 48,
+        "attacks": 3,
+        "strength": 7,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Fly 2+",
+          "Twin-linked"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Strategic Commander",
+      "Deadly Demise",
+      "Warden’s Duty",
+      "Thin Their Ranks",
+      "Damaged: 1-9 WOUNDS REMAINING"
+    ],
+    "modelGroups": {
+      "knight-warden": {
+        "id": "knight-warden",
+        "name": "Knight Warden",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-knight-warden-wgo-mfm-1-twin-icarus-autocannon",
+            "name": "Twin Icarus autocannon",
+            "description": "Wargear Option: Twin Icarus autocannon",
+            "groupId": "group-1-knight-warden-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-warden-wgo-mfm-1-stormspear-rocket-pod",
+              "group-1-knight-warden-wgo-mfm-1-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-warden-wgo-mfm-1-stormspear-rocket-pod",
+            "name": "Stormspear rocket pod",
+            "description": "Wargear Option: Stormspear rocket pod",
+            "groupId": "group-1-knight-warden-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-warden-wgo-mfm-1-twin-icarus-autocannon",
+              "group-1-knight-warden-wgo-mfm-1-ironstorm-missile-pod"
+            ]
+          },
+          {
+            "id": "group-1-knight-warden-wgo-mfm-1-ironstorm-missile-pod",
+            "name": "Ironstorm missile pod",
+            "description": "Wargear Option: Ironstorm missile pod",
+            "groupId": "group-1-knight-warden-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-knight-warden-wgo-mfm-1-twin-icarus-autocannon",
+              "group-1-knight-warden-wgo-mfm-1-stormspear-rocket-pod"
+            ]
+          },
+          {
+            "id": "group-2-knight-warden-wgo-mfm-2-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-2-knight-warden-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-warden-wgo-mfm-2-thunderstrike-gauntlet"
+            ]
+          },
+          {
+            "id": "group-2-knight-warden-wgo-mfm-2-thunderstrike-gauntlet",
+            "name": "Thunderstrike gauntlet",
+            "description": "Replace Reaper chainsword: Thunderstrike gauntlet",
+            "groupId": "group-2-knight-warden-wgo-mfm-2",
+            "exclusiveWith": [
+              "group-2-knight-warden-wgo-mfm-2-default-reaper-chainsword"
+            ]
+          },
+          {
+            "id": "group-3-knight-warden-wgo-mfm-3-default-meltagun",
+            "name": "Meltagun",
+            "description": "Replace Meltagun: Meltagun",
+            "groupId": "group-3-knight-warden-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-warden-wgo-mfm-3-questoris-heavy-stubber"
+            ]
+          },
+          {
+            "id": "group-3-knight-warden-wgo-mfm-3-questoris-heavy-stubber",
+            "name": "Questoris heavy stubber",
+            "description": "Replace Meltagun: Questoris heavy stubber",
+            "groupId": "group-3-knight-warden-wgo-mfm-3",
+            "exclusiveWith": [
+              "group-3-knight-warden-wgo-mfm-3-default-meltagun"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "heavy-flamer",
+          "reaper-chainsword",
+          "avenger-gatling-cannon",
+          "meltagun"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-knight-warden-wgo-mfm-1",
+            "name": "Wargear Option",
+            "min": 0,
+            "max": 1,
+            "defaultOptionIds": []
+          },
+          {
+            "id": "group-2-knight-warden-wgo-mfm-2",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-2-knight-warden-wgo-mfm-2-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          },
+          {
+            "id": "group-3-knight-warden-wgo-mfm-3",
+            "name": "Replace Meltagun",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-3-knight-warden-wgo-mfm-3-default-meltagun"
+            ],
+            "replaces": [
+              "meltagun"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "heavy-flamer": "Heavy flamer",
+          "reaper-chainsword": "Reaper chainsword",
+          "avenger-gatling-cannon": "Avenger gatling cannon",
+          "meltagun": "Meltagun"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "knight-warden": 1
+        },
+        "points": 365
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-warden": 1
+            },
+            "points": 365
+          }
+        ],
+        "maxCopy": 2
+      },
+      {
+        "minCopy": 3,
+        "pointTiers": [
+          {
+            "composition": {
+              "knight-warden": 1
+            },
+            "points": 380
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Warden",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "questoris-knight-magaera",
+    "name": "Questoris Knight Magaera",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 385,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hekaton-siege-claw-strike",
+        "name": "Hekaton siege claw - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "hekaton-siege-claw-sweep",
+        "name": "Hekaton siege claw - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "lightning-cannon",
+        "name": "Lightning cannon",
+        "range": 48,
+        "attacks": 12,
+        "strength": 9,
+        "armourPenetration": 0,
+        "damage": 2,
+        "abilities": [
+          "Sustained Hits 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "phased-plasma-fusil",
+        "name": "Phased plasma-fusil",
+        "range": 24,
+        "attacks": 2,
+        "strength": 8,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [
+          "Rapid Fire 2"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-rad-cleanser",
+        "name": "Twin rad cleanser",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Magaera’s Duty (Bondsman)",
+      {
+        "name": "Repair Auto-simulacra",
+        "phase": [
+          "Command"
+        ]
+      },
+      "Damaged: 1-9 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "questoris-knight-magaera": {
+        "id": "questoris-knight-magaera",
+        "name": "Questoris Knight Magaera",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-questoris-knight-magaera-wgo-mfm-1-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-1-questoris-knight-magaera-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-questoris-knight-magaera-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser"
+            ]
+          },
+          {
+            "id": "group-1-questoris-knight-magaera-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser",
+            "name": "Hekaton siege claw and Twin rad cleanser",
+            "description": "Replace Reaper chainsword: Hekaton siege claw and Twin rad cleanser",
+            "groupId": "group-1-questoris-knight-magaera-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-questoris-knight-magaera-wgo-mfm-1-default-reaper-chainsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "reaper-chainsword",
+          "lightning-cannon",
+          "phased-plasma-fusil"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-questoris-knight-magaera-wgo-mfm-1",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-questoris-knight-magaera-wgo-mfm-1-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "reaper-chainsword": "Reaper chainsword",
+          "lightning-cannon": "Lightning cannon",
+          "phased-plasma-fusil": "Phased plasma-fusil"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "questoris-knight-magaera": 1
+        },
+        "points": 385
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "questoris-knight-magaera": 1
+            },
+            "points": 385
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "questoris-knight-magaera": 1
+            },
+            "points": 400
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Magaera",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  },
+  {
+    "id": "questoris-knight-styrix",
+    "name": "Questoris Knight Styrix",
+    "faction": "Imperial Knights",
+    "role": "HQ",
+    "basePoints": 375,
+    "stats": {
+      "movement": 10,
+      "toughness": 11,
+      "save": 3,
+      "wounds": 26,
+      "leadership": 6,
+      "objectiveControl": 10,
+      "invulnerableSave": 5
+    },
+    "options": [],
+    "weapons": [
+      {
+        "id": "hekaton-siege-claw-strike",
+        "name": "Hekaton siege claw - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 20,
+        "armourPenetration": -3,
+        "damage": 8,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "hekaton-siege-claw-sweep",
+        "name": "Hekaton siege claw - Sweep",
+        "range": "Melee",
+        "attacks": 8,
+        "strength": 10,
+        "armourPenetration": -2,
+        "damage": 3,
+        "abilities": [],
+        "profileGroup": "Hekaton siege claw",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-strike",
+        "name": "Reaper chainsword - Strike",
+        "range": "Melee",
+        "attacks": 4,
+        "strength": 14,
+        "armourPenetration": -4,
+        "damage": 6,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "reaper-chainsword-sweep",
+        "name": "Reaper chainsword - Sweep",
+        "range": "Melee",
+        "attacks": 12,
+        "strength": 9,
+        "armourPenetration": -3,
+        "damage": 2,
+        "abilities": [],
+        "profileGroup": "Reaper chainsword",
+        "weaponSkill": 3
+      },
+      {
+        "id": "graviton-crusher",
+        "name": "Graviton crusher",
+        "range": 18,
+        "attacks": 3,
+        "strength": 6,
+        "armourPenetration": -1,
+        "damage": 2,
+        "abilities": [
+          "Anti-Vehicle 2+",
+          "Blast"
+        ],
+        "ballisticSkill": 3
+      },
+      {
+        "id": "twin-rad-cleanser",
+        "name": "Twin rad cleanser",
+        "range": 12,
+        "attacks": "D6",
+        "strength": 2,
+        "armourPenetration": 0,
+        "damage": 1,
+        "abilities": [
+          "Anti-Infantry 2+",
+          "Ignores Cover",
+          "Torrent",
+          "Twin-linked"
+        ]
+      },
+      {
+        "id": "volkite-chierovile",
+        "name": "Volkite chierovile",
+        "range": 30,
+        "attacks": 12,
+        "strength": 12,
+        "armourPenetration": 0,
+        "damage": 3,
+        "abilities": [
+          "Devastating Wounds"
+        ],
+        "ballisticSkill": 3
+      }
+    ],
+    "abilities": [
+      "Deadly Demise",
+      "Code Chivalric",
+      "Super-heavy Walker",
+      "Styrix’s Duty (Bondsman)",
+      "Grav-pinned",
+      "Damaged: 1-9 WOUNDS REMAINING",
+      "Strategic Commander"
+    ],
+    "modelGroups": {
+      "questoris-knight-styrix": {
+        "id": "questoris-knight-styrix",
+        "name": "Questoris Knight Styrix",
+        "category": "follower",
+        "stats": {
+          "movement": 10,
+          "toughness": 11,
+          "save": 3,
+          "wounds": 26,
+          "leadership": 6,
+          "objectiveControl": 10,
+          "invulnerableSave": 5
+        },
+        "minQuantity": 1,
+        "maxQuantity": 1,
+        "availableOptions": [
+          {
+            "id": "group-1-questoris-knight-styrix-wgo-mfm-1-default-reaper-chainsword",
+            "name": "Reaper chainsword",
+            "description": "Replace Reaper chainsword: Reaper chainsword",
+            "groupId": "group-1-questoris-knight-styrix-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-questoris-knight-styrix-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser"
+            ]
+          },
+          {
+            "id": "group-1-questoris-knight-styrix-wgo-mfm-1-hekaton-siege-claw-twin-rad-cleanser",
+            "name": "Hekaton siege claw and Twin rad cleanser",
+            "description": "Replace Reaper chainsword: Hekaton siege claw and Twin rad cleanser",
+            "groupId": "group-1-questoris-knight-styrix-wgo-mfm-1",
+            "exclusiveWith": [
+              "group-1-questoris-knight-styrix-wgo-mfm-1-default-reaper-chainsword"
+            ]
+          }
+        ],
+        "equippedWargear": [
+          "graviton-crusher",
+          "reaper-chainsword",
+          "volkite-chierovile"
+        ],
+        "wargearGroups": [
+          {
+            "id": "group-1-questoris-knight-styrix-wgo-mfm-1",
+            "name": "Replace Reaper chainsword",
+            "min": 1,
+            "max": 1,
+            "defaultOptionIds": [
+              "group-1-questoris-knight-styrix-wgo-mfm-1-default-reaper-chainsword"
+            ],
+            "replaces": [
+              "reaper-chainsword"
+            ]
+          }
+        ],
+        "wargearNames": {
+          "graviton-crusher": "Graviton crusher",
+          "reaper-chainsword": "Reaper chainsword",
+          "volkite-chierovile": "Volkite chierovile"
+        }
+      }
+    },
+    "pointTiers": [
+      {
+        "composition": {
+          "questoris-knight-styrix": 1
+        },
+        "points": 375
+      }
+    ],
+    "copyPointTiers": [
+      {
+        "minCopy": 1,
+        "pointTiers": [
+          {
+            "composition": {
+              "questoris-knight-styrix": 1
+            },
+            "points": 375
+          }
+        ],
+        "maxCopy": 1
+      },
+      {
+        "minCopy": 2,
+        "pointTiers": [
+          {
+            "composition": {
+              "questoris-knight-styrix": 1
+            },
+            "points": 390
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Character",
+      "Imperium",
+      "Knight Styrix",
+      "Questoris",
+      "Titanic",
+      "Towering",
+      "Vehicle",
+      "Walker"
+    ],
+    "factionKeywords": [
+      "Imperial Knights"
+    ]
+  }
+]

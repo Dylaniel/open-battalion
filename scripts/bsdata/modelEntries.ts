@@ -3,7 +3,13 @@
  * No side effects, so tests can import it.
  */
 
-import type { LimitModifier, LimitWhen, ModelGroup, UnitPointTier, UnitStats } from '../../src/types/army';
+import type { LimitModifier, LimitWhen, ModelGroup, UnitStats } from '../../src/types/army';
+
+/** 10th-edition BSData point tier, whose composition map is always known (never `null`). */
+export interface BsdataPointTier {
+  composition: Record<string, number>;
+  points: number;
+}
 import {
   META_SUBTREES,
   attr,
@@ -2251,7 +2257,7 @@ export interface PointTierInput {
 }
 
 export interface PointTiers {
-  pointTiers: UnitPointTier[];
+  pointTiers: BsdataPointTier[];
   usePerModelCost: boolean;
   /** Modifiers read but left out because the tiers cannot express them. */
   unsupported: number;
@@ -2895,16 +2901,16 @@ export const buildPointTiers = (input: PointTierInput): PointTiers => {
     costModifiers,
     usePerModelCost ? boundInputs.map((b) => b.id) : perExtra ? extraIds : []
   );
-  const tier = (composition: Record<string, number>): UnitPointTier => ({
+  const tier = (composition: Record<string, number>): BsdataPointTier => ({
     composition,
     points: tableBySize?.get(sizeOf(composition)) ?? pointsFor(composition),
   });
-  const size = (t: UnitPointTier): number => sizeOf(t.composition);
+  const size = (t: BsdataPointTier): number => sizeOf(t.composition);
 
   if (compositions !== undefined) {
     // With an extra model's cost the app's starting unit is the first of the smallest tiers, so
     // the tree's own composition of a size comes first among those of one price.
-    const isUsual = (t: UnitPointTier): number => {
+    const isUsual = (t: BsdataPointTier): number => {
       if (!perExtra) return 0;
       const usual = pick(size(t)) ?? {};
       return groups.every((g) => (usual[g.id] ?? 0) === (t.composition[g.id] ?? 0)) ? 0 : 1;
@@ -2946,8 +2952,8 @@ export const buildPointTiers = (input: PointTierInput): PointTiers => {
   // real 10th-edition tier breakpoint. A cost that comes back after another one starts a new
   // run: the app prices a size by the smallest tier at or above it, so one tier for both runs
   // would charge the first run the price in between and could raise the unit's minimum size.
-  const runs: UnitPointTier[] = [];
-  let smallest: UnitPointTier | undefined;
+  const runs: BsdataPointTier[] = [];
+  let smallest: BsdataPointTier | undefined;
   for (let i = 0; i < totals.length; i += 1) {
     const composition = pick(totals[i]);
     if (composition === undefined) continue;

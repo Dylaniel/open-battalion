@@ -20,6 +20,7 @@ Modules have no side effects on import. Readers take strings and objects, so tes
 | `aliases.ts` | Reads `warhammerEditionData/11th/aliases.json` (data repo): hand-confirmed name differences, each with a reason (unit names between sources; `weaponNames` between weapon profiles; wargear names between a printed sentence and the unit's data; `ruleNames` for detachments, enhancements, and stratagems). |
 | `match.ts` | The matching rules (its header comment), including which unit a 40kdc record with two official ids is used for (`describedUnit`). |
 | `report.ts` | `warhammerEditionData/11th/reports/matching.json` and `warhammerEditionData/11th/reports/matching.md`. |
+| `publicExport11e.ts` | Pure prose-free public exporter (`npm run export:public-11e`, CLI `scripts/export-public-11e.ts`): converts all 30 faction files and rules + `warhammerEditionData/11th/rules/core.json` into `src/data/public/11th/factions/` and `src/data/public/11th/rules.json`, pre-computing `phase` via `readPhases` before stripping prose and validating via `findProse`. |
 | `types.ts`, `text.ts`, `json.ts` | Shared types, name normalisation and ordering, JSON narrowing. |
 | `pageFixture.ts` | Builds invented official pages for the tests. |
 
