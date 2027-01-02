@@ -50,7 +50,7 @@ Order: the data first (`28.00`, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50
 - [x] **28.53 Muster-time `Leader`/`Support` attachment & MFM Allied Units** *(archived 2027-01-02; app `30412e6`; formerly `11.43`)*
 - [x] **28.54 Battle Mode detachment rules, stratagems & Leader/Enhancement display** *(archived 2027-01-02; app `ba55b83`)*
 - [x] **28.60 11th edition datasheet & wargear hydration** *(archived 2027-01-02; app `2e54be1`; formerly `11.60`)*
-- [/] **28.70 Guided "Port to 11th Edition" & direct 10th-JSON → 11th import translator** *(in progress — moved to `tasks/tasks.md`)*
-- [ ] **28.80 Optional browser-local IndexedDB Data Pack import** *(formerly `11.52`; 10th-edition migration to private `Dylaniel/warhammerEditionData` and public-CI synthetic fallback completed `2026-12-21`; remaining scope: optional IndexedDB `dataPackStore.ts` / `dataPackImport.ts` for users running a public static build without bundled data. Note: older public git commits retain historical `factions-v3/` unless history is rewritten with explicit owner approval.)* Last on purpose: a data pack holds the 11th files in the form `28.60` settles.
+- [x] **28.70 Guided "Port to 11th Edition" & direct 10th-JSON → 11th import translator** *(archived 2027-01-02; app `2631e44`; formerly `11.70`)*
+- [/] **28.80 Optional browser-local IndexedDB Data Pack import** *(in progress — moved to `tasks/tasks.md`)*
 
 **Research already done** (data repo `docs/`, merged on data `main` at `b4c0eec`): `11th-open-questions-lookup.md`, `11.57-rules-survey.md`, `11.57-format-proposal.md`, `11.56-parser-readings.md` (how the parser author read the format, with open doubts), `11th-scripts/` (checks our unit files against the official packs).
