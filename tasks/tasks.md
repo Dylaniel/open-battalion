@@ -17,12 +17,12 @@
 
 ## Start here
 
-State on 2027-01-02: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and archived** (last completed batch: **Batch 26**; last completed task: **`28.70`**). **11th-edition Data Phase (`28.00`–`28.30`) is complete** and **11th edition is live (`selectable: true`)** with prose-free public data under `src/data/public/11th/` (30 faction files / 1,299 units + `rules.json`, zero verbatim GW prose). **`28.40`** (`88def9c`), **`28.50`** (`ba55b83`), **`28.60`** (`2e54be1`), and **`28.70`** (`2631e44`) merged. On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition (`src/data/public/`, 34 factions / 2,262 units) and 11th-edition (`src/data/public/11th/`, 30 factions / 1,299 units) datasets, with `warhammerEditionData` serving strictly as the private library.
+State on 2027-01-02: **Batches 17, 18, 21, 23, 24, 25, 26, and 27 are complete and archived** (last completed batch: **Batch 27 — 11th edition implementation**, `28.00`–`28.80`; last completed task: **`28.80`**). **11th edition is live (`selectable: true`)** with prose-free public data under `src/data/public/11th/` (30 faction files / 1,299 units + `rules.json`, zero verbatim GW prose) plus optional browser-local IndexedDB Data Packs (`openbattalion-datapacks`). Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition (`src/data/public/`, 34 factions / 2,262 units) and 11th-edition (`src/data/public/11th/`, 30 factions / 1,299 units) datasets, with `warhammerEditionData` serving strictly as the private library. Next proposed batch (awaiting owner approval): **Batch 28 (`29.00`–`29.10`)**.
 
 **Order of work** *(renumbered 2027-01-01)*
 
 1. ~~**Batch 26 — Pre-11th foundations & shared contracts (`27.00`–`27.40`)**~~: **complete & archived 2027-01-01.** Detail: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md).
-2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (~~`28.00`~~ done, ~~`28.10`~~ done, ~~`28.20`~~ done, ~~`28.30`~~ done), then ~~`28.40`~~ done, ~~`28.50` (`28.51`–`28.54`)~~ done, ~~`28.60`~~ done, ~~`28.70`~~ done, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
+2. ~~**Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**~~: **complete & archived 2027-01-02.** Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
 3. **Batch 28 — Finish 10th edition & retire its parser (`29.00`–`29.10`)**: `29.00` (10th enhancements, formerly `21.50`, reuses `28.52`'s picker), then `29.10` (retire 10th parser + surviving-code comments from Batch 7 PL).
 4. **Batch 29 — Two-edition UI polish (`30.00`–`30.10`)**: promotes Batches 4 PL and 5 PL so Battle Mode cards, `InSv` statlines, modals, sticky notices, and focus restoration are polished once across both editions. Detail: [`batch-29-ui-polish.md`](batch-29-ui-polish.md).
 5. **Batch 30 — Reports and the fix pass (`31.00`–`31.30`, formerly Batch 14)**: `31.00`–`31.30` (formerly `17.00`–`17.30`).
@@ -63,8 +63,7 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 Plan and owner decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Tasks `28.00`–`28.30` change nothing under `src/`. The 11th edition stays switched off until `28.60`.
 
-- [/] **28.80 Optional browser-local IndexedDB Data Pack import** *(formerly `11.52`; High tier — untrusted JSON import, IndexedDB storage & overlay merging; review + autonomous QA)*
-  - Add optional browser-local IndexedDB store (`src/utils/dataPackStore.ts`, injectable adapter, SSR/unavailable-IDB safe, DB `openbattalion-datapacks`, separate from `localStorage['armies-v2']`), pure untrusted parser + overlay helpers (`src/utils/dataPackImport.ts`, zero prose leakage into `toStoredArmy`/`serializeArmy`), overlay hook/display enrichment (`UnitAbilitiesSection`, `UnitDetailTab`, `BattleModeTab`), and compact `DataPackSection.tsx` on `ProfileTab` (import/status/clear). Zero GW prose committed to `open-battalion`; `check-no-game-data.mjs --all` exits `0`.
+*(Batch 27 complete & archived 2027-01-02 — see [`batch-8-11th-edition.md`](batch-8-11th-edition.md) and [`TASKS_ARCHIVE.md`](TASKS_ARCHIVE.md).)*
 
 ---
 
