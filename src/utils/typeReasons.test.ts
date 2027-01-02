@@ -2,9 +2,20 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { LimitModifier, ModelGroup, Unit, WargearOption } from '@/types/army';
-import { getHeaderReasons, getItemReason, isUnavailableType } from './typeReasons';
+import { formatCountName } from './typeLabels';
+import {
+  getGroupOptionReason,
+  getHeaderReasons,
+  getItemReason,
+  isUnavailableType,
+} from './typeReasons';
 import type { TypeItemView, TypeView } from './typeWargear';
-import { applyTypeCountChange, applyTypeItemChange, getUnitTypeView } from './unitTypeWargear';
+import {
+  applyTypeCountChange,
+  applyTypeItemChange,
+  applyTypeWargearChange,
+  getUnitTypeView,
+} from './unitTypeWargear';
 import { createArmyUnit } from './unitUtils';
 import { swapUnit } from './testMakeupUnits';
 import { HAS_REAL_DATA, loadRealFactionSync, REAL_DATA_DIR } from './testRealData';
@@ -322,5 +333,212 @@ describe.runIf(HAS_REAL_DATA)('unavailable types', { timeout: 30_000 }, () => {
         `${id}: ${dead.map((v) => v.name).join(', ')}`
       ).toBe(false);
     }
+  });
+});
+
+describe('formatCountName', () => {
+  it('formats singular, regular plural, -man plural, and fallback × notation', () => {
+    expect(formatCountName(1, 'Grenadier')).toBe('1 Grenadier');
+    expect(formatCountName(-2, 'Grenadier')).toBe('2 Grenadiers');
+    expect(formatCountName(2, 'Atalan Wolfquad')).toBe('2 Atalan Wolfquads');
+    expect(formatCountName(2, 'Guardsman')).toBe('2 Guardsmen');
+    expect(formatCountName(2, 'Skitarii')).toBe('2 Skitariis');
+    expect(formatCountName(2, 'Heavy Boy')).toBe('2× Heavy Boy');
+    expect(formatCountName(3, 'Astartes')).toBe('3× Astartes');
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('batch 26 task 27.40 actionable reasons', { timeout: 30_000 }, () => {
+  it('Note 1: Sicarian Infiltrators over-limit Princeps at unit floor tells user what to do', () => {
+    const base = real(loadRealFactionSync('adeptus-mechanicus'), 'sicarian-infiltrators');
+    const unit: Unit = {
+      ...base,
+      composition: {
+        'sicarian-infiltrator-power-weapon-stubcarbine': 3,
+        'sicarian-infiltrator-taser-goad-flechette-blaster': 0,
+        'sicarian-infiltrator-princeps-power-weapon-stub-carbine': 1,
+        'sicarian-infiltrator-princeps-taser-goad-flechette-blaster': 1,
+      },
+    };
+    const reasons = getHeaderReasons(unit, getUnitTypeView(unit));
+    expect(reasons['sicarian-infiltrator-princeps'].decrease).toBe(
+      'Add another model or remove a weapon first'
+    );
+  });
+
+  it('Note 2a: Hernkyn Yaegirs specialists name Bolt revolver to remove first', () => {
+    const base = real(loadRealFactionSync('leagues-of-votann'), 'hernkyn-yaegirs');
+    const unit: Unit = {
+      ...base,
+      composition: {
+        'hernkyn-yaegir-w-bolt-shotgun': 0,
+        'hernkyn-yaegir-w-apm-launcher': 1,
+        'hernkyn-yaegir-w-magna-coil-rifle': 1,
+        'hernkyn-yaegir-w-revolver-and-knife': 7,
+        'yaegir-theyn': 1,
+      },
+      wargear: { 'yaegir-theyn': { 'weapon-bolt-revolver-and-plasma-knife': 1 } },
+    };
+    const yaegir = view(unit, 'hernkyn-yaegir');
+    expect(getItemReason(item(yaegir, 'apm launcher'), 'remove')).toBe(
+      'Press "-" on Bolt revolver first'
+    );
+    expect(getItemReason(item(yaegir, 'magna coil rifle'), 'remove')).toBe(
+      'Press "-" on Bolt revolver first'
+    );
+  });
+
+  it('Note 2b: Crisis Battlesuits [Legends] Shas’ui burst cannon says to add another weapon first', () => {
+    const unit = real(loadRealFactionSync('t-au-empire'), 'crisis-battlesuits-legends');
+    const burst = item(view(unit, 'crisis-shasui'), 'burst cannon');
+    expect(burst.count).toBe(2);
+    expect(burst.canRemove).toBe(false);
+    expect(getItemReason(burst, 'remove')).toBe('Add another weapon first');
+  });
+
+  it('Note 2c: Crisis Fireknife Battlesuits Shas’vre counter group disabled "-" gives actionable reason', () => {
+    const unit = real(loadRealFactionSync('t-au-empire'), 'crisis-fireknife-battlesuits');
+    const weapons = view(unit, 'crisis-fireknife-shasvre').groups!.find((g) => g.id === 'weapons')!;
+    const missile = weapons.options.find((o) => o.id === 'weapons-missile-pod')!;
+    const plasma = weapons.options.find((o) => o.id === 'weapons-plasma-rifle')!;
+    expect(getGroupOptionReason(weapons, missile, 'remove')).toBe('Add 1 Plasma rifle instead');
+    expect(getGroupOptionReason(weapons, plasma, 'remove')).toBe('Add 1 Missile pod instead');
+    expect(
+      getGroupOptionReason(
+        { ...weapons, options: [{ ...missile, canAdd: false, removeInsteadAdd: undefined }] },
+        { ...missile, canAdd: false, removeInsteadAdd: undefined },
+        'remove'
+      )
+    ).toBe('At the minimum required');
+  });
+
+  it('Note 2d: Command Squad [Legends] second claws names Plasma pistol to remove first', () => {
+    let unit = real(loadRealFactionSync('space-marines'), 'command-squad-legends');
+    unit = applyTypeItemChange(unit, 'company-veterans', 'plasma pistol', 'add');
+    unit = applyTypeItemChange(unit, 'company-veterans', 'twin lightning claws', 'add');
+    const claws = item(view(unit, 'company-veterans'), 'twin lightning claws');
+    expect(claws.count).toBe(1);
+    expect(claws.canAdd).toBe(false);
+    expect(getItemReason(claws, 'add')).toBe('Press "-" on Plasma pistol first');
+  });
+
+  it('Note 2e: Deathwatch Veterans saved at 10 models without Sergeant tells user to remove another model first', () => {
+    const base = real(loadRealFactionSync('deathwatch'), 'deathwatch-veterans');
+    const unit: Unit = {
+      ...base,
+      composition: {
+        ...base.composition,
+        'veteran-w-boltgun-and-power-weapon': 10,
+        'sgt-w-boltgun-and-power-weapon': 0,
+      },
+    };
+    const reasons = getHeaderReasons(unit, getUnitTypeView(unit));
+    expect(reasons.sgt.increase).toBe('Remove another model first');
+  });
+
+  it('Note 4: Corsair Skyreavers Fusion gun names the weapon holding the shared limit', () => {
+    let unit = real(loadRealFactionSync('aeldari'), 'corsair-skyreavers');
+    unit = applyTypeItemChange(unit, 'skyreaver', 'corsair blaster', 'add');
+    unit = applyTypeItemChange(unit, 'skyreaver', 'flamer', 'add');
+    const fusion = item(view(unit, 'skyreaver'), 'fusion gun');
+    expect(fusion.count).toBe(0);
+    expect(fusion.canAdd).toBe(false);
+    expect(getItemReason(fusion, 'add')).toBe('Press "-" on Close Combat Weapon first');
+  });
+
+  it('Note 5: Krieg Command Squad chainsword veteran pistol swap tells user to select Laspistol first', () => {
+    const base = real(loadRealFactionSync('astra-militarum'), 'krieg-command-squad');
+    const withPlasma = applyTypeWargearChange(
+      base,
+      'veteran-guardsman-w-chainsword',
+      'laspistol-plasma-pistol',
+      'select'
+    );
+    const laspistolGroup = view(withPlasma, 'veteran-guardsman-w-chainsword').groups!.find(
+      (g) => g.id === 'laspistol'
+    )!;
+    const bolt = laspistolGroup.options.find((o) => o.id === 'laspistol-bolt-pistol')!;
+    expect(getGroupOptionReason(laspistolGroup, bolt, 'select')).toBe('Select Laspistol first');
+
+    const withBolt = applyTypeWargearChange(
+      base,
+      'veteran-guardsman-w-chainsword',
+      'laspistol-bolt-pistol',
+      'select'
+    );
+    const boltGroup = view(withBolt, 'veteran-guardsman-w-chainsword').groups!.find(
+      (g) => g.id === 'laspistol'
+    )!;
+    const plasma = boltGroup.options.find((o) => o.id === 'laspistol-plasma-pistol')!;
+    expect(getGroupOptionReason(boltGroup, plasma, 'select')).toBe('Select Laspistol first');
+  });
+
+  it('Note 8: Atalan Jackals with 8 Jackals and 2 Wolfquads names Atalan Wolfquad on disabled "-"', () => {
+    let unit = real(loadRealFactionSync('genestealer-cults'), 'atalan-jackals');
+    for (let i = 0; i < 4; i += 1) unit = applyTypeCountChange(unit, 'atalan-jackal', 1);
+    unit = applyTypeCountChange(unit, 'atalan-wolfquad', 1);
+    const reasons = getHeaderReasons(unit, getUnitTypeView(unit));
+    expect(reasons['atalan-jackal'].decrease).toBe('Remove 1 Atalan Wolfquad first');
+  });
+
+  it('Finding 2: Wulfen Dreadnought and Warhound Titan never emit misleading Add-instead reasons', () => {
+    const wulfen = real(loadRealFactionSync('space-wolves'), 'wulfen-dreadnought');
+    const wulfenGroup = view(wulfen, 'wulfen-dreadnought').groups!.find((g) => g.id === 'wargear')!;
+    const claw = wulfenGroup.options.find((o) => o.id === 'wargear-great-wolf-claw')!;
+    expect(claw.count).toBe(1);
+    expect(claw.canRemove).toBe(false);
+    expect(claw.removeInsteadAdd).toBeUndefined();
+    expect(getGroupOptionReason(wulfenGroup, claw, 'remove')).toBe('At the minimum required');
+
+    const warhound = real(loadRealFactionSync('space-marines'), 'warhound-titan');
+    const warhoundGroup = view(warhound, 'warhound-titan').groups!.find((g) => g.id === 'weapons')!;
+    const vulcan = warhoundGroup.options.find(
+      (o) => o.id === 'weapons-warhound-vulcan-mega-bolter'
+    )!;
+    expect(vulcan.count).toBe(1);
+    expect(vulcan.canRemove).toBe(false);
+    expect(vulcan.removeInsteadAdd).toBe('Warhound plasma blastgun');
+    expect(getGroupOptionReason(warhoundGroup, vulcan, 'remove')).toBe(
+      'Add 1 Warhound plasma blastgun instead'
+    );
+  });
+
+  it('QA D1: disabled select options only emit Select X first when selecting X unlocks them', () => {
+    // Death Guard Helbrute: Missile launcher in Replace multi-melta is blocked by shared limit 1/1
+    // from Replace helbrute fist; Twin heavy bolter does not unlock it.
+    const helbrute = applyTypeWargearChange(
+      real(loadRealFactionSync('death-guard'), 'helbrute'),
+      'helbrute',
+      'replace-helbrute-fist-missile-launcher',
+      'select'
+    );
+    const meltaGroup = view(helbrute, 'helbrute').groups!.find(
+      (g) => g.id === 'replace-multi-melta'
+    )!;
+    const missile = meltaGroup.options.find(
+      (o) => o.id === 'replace-multi-melta-missile-launcher'
+    )!;
+    expect(missile.canAdd).toBe(false);
+    expect(missile.selectFirst).toBeUndefined();
+    expect(getGroupOptionReason(meltaGroup, missile, 'select')).toBe('At its limit');
+
+    // Chaos Terminator Squad: fill unit & chainfists to the shared limit so the champion's
+    // Chainfist is blocked; Accursed weapon does not unlock it.
+    let termies = real(loadRealFactionSync('chaos-space-marines'), 'chaos-terminator-squad');
+    for (let i = 0; i < 10; i += 1) {
+      const inc = getUnitTypeView(termies).find((v) => v.canIncrease);
+      if (!inc) break;
+      termies = applyTypeCountChange(termies, inc.id, 1);
+    }
+    for (let i = 0; i < 4; i += 1) {
+      termies = applyTypeItemChange(termies, 'chaos-terminator', 'chainfist', 'add');
+    }
+    const champGroup = view(termies, 'terminator-champion').groups!.find(
+      (g) => g.id === 'accursed-weapon'
+    )!;
+    const chainfist = champGroup.options.find((o) => o.id === 'accursed-weapon-chainfist')!;
+    expect(chainfist.canAdd).toBe(false);
+    expect(chainfist.selectFirst).toBeUndefined();
+    expect(getGroupOptionReason(champGroup, chainfist, 'select')).toBe('At its limit');
   });
 });

@@ -25,3 +25,16 @@ export const getTypeLabels = (unit: Pick<Unit, 'modelGroups'>): Record<string, s
   }
   return labels;
 };
+
+/**
+ * Formats a count and singular noun naturally: `"1 Grenadier"`, `"2 Grenadiers"`, `"2× Guardsman"`
+ * when a simple plural suffix would be awkward. Used by effect hints and blocking reasons.
+ */
+export const formatCountName = (count: number, name: string): string => {
+  const n = Math.abs(count);
+  if (n === 1) return `1 ${name}`;
+  if (/(?:[sxzo]|ch|sh|f|fe|y)$/i.test(name)) return `${n}× ${name}`;
+  if (/man$/i.test(name)) return `${n} ${name.slice(0, -3)}men`;
+  if (/[a-z]$/i.test(name)) return `${n} ${name}s`;
+  return `${n}× ${name}`;
+};

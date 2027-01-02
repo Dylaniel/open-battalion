@@ -42,7 +42,7 @@ const backupDate = (backup: BackupInfo): string =>
 interface BackupsSectionProps {
   /** Changes when stored data may have changed (another tab replaced the armies): the list is read again. */
   refreshOn: unknown;
-  /** The list is read-only (task 8.31): Download stays, Delete is off. */
+  /** The list is read-only (task 8.31): Download stays, Delete stays on so users can free space. */
   readOnly: boolean;
 }
 

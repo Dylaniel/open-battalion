@@ -34,45 +34,87 @@ export default function WargearGroupBlock({
   const baseId = useId();
   const radioName = `${baseId}-${group.id}`;
   const unavailableId = `${baseId}-unavailable`;
-  const disabledReason = group.unavailable
-    ? 'Not available with the current choices'
-    : 'At its limit';
+  const shared = group.sharedLimit;
+  const selectedOption =
+    group.kind === 'select' ? group.options.find((o) => o.count > 0) : undefined;
+  const showNoneOption =
+    group.kind === 'select' &&
+    group.options.length > 1 &&
+    group.required === 0 &&
+    (selectedOption === undefined || selectedOption.canRemove);
+  const noneDisabled = group.unavailable;
+  const sharedSuffix = shared !== undefined ? ` (${shared.count} of ${shared.max} shared)` : '';
   return (
     <div className={group.unavailable ? 'opacity-60' : undefined}>
       {!hideHeader && (
-        <div className="mb-1 flex items-baseline justify-between text-xs">
+        <div className="mb-1 flex items-baseline justify-between gap-2 text-xs">
           <span className="font-medium text-of-ink dark:text-of-ink-dark">{group.name}</span>
           {group.kind === 'counter' && (
             <span
-              className={
+              className={`shrink-0 ${
                 over
                   ? 'font-semibold text-of-warning-ink dark:text-of-warning-ink-dark'
                   : 'text-of-muted dark:text-of-muted-dark'
-              }
+              }`}
             >
               {group.total}
               {group.limit !== null ? ` of ${group.limit}` : ''}
+              {sharedSuffix}
+            </span>
+          )}
+          {group.kind === 'select' && shared !== undefined && (
+            <span className="shrink-0 text-of-muted dark:text-of-muted-dark">
+              {shared.count} of {shared.max} shared
             </span>
           )}
         </div>
       )}
+      {!hideHeader &&
+        shared !== undefined &&
+        shared.otherCount > 0 &&
+        shared.otherGroups.length > 0 && (
+          <p className="mb-1 text-[11px] leading-snug text-of-subtle dark:text-of-subtle-dark">
+            {shared.otherCount} {shared.otherCount === 1 ? 'slot' : 'slots'} used by{' '}
+            {shared.otherGroups.join(', ')}
+          </p>
+        )}
       {group.unavailable && (
         <p id={unavailableId} className="mb-1 text-xs text-of-subtle dark:text-of-subtle-dark">
           Not available with the current choices.
         </p>
       )}
       <ul className="space-y-1">
+        {showNoneOption && (
+          <li>
+            <label
+              className={`flex items-center gap-2 rounded-control border border-of-border bg-of-inset px-2.5 py-1.5 dark:border-of-border-dark dark:bg-of-inset-dark ${noneDisabled ? 'cursor-not-allowed text-of-disabled-ink dark:text-of-disabled-ink-dark' : 'cursor-pointer text-of-ink dark:text-of-ink-dark'}`}
+            >
+              <input
+                type="radio"
+                name={radioName}
+                checked={selectedOption === undefined}
+                disabled={noneDisabled}
+                title={group.unavailable ? 'Not available with the current choices' : undefined}
+                aria-describedby={group.unavailable ? unavailableId : undefined}
+                onChange={() => {
+                  if (selectedOption !== undefined && selectedOption.canRemove) {
+                    onChange(selectedOption.id, 'remove');
+                  }
+                }}
+                className="h-4 w-4 shrink-0 accent-of-primary dark:accent-of-primary-dark"
+              />
+              <span className="text-sm">None</span>
+            </label>
+          </li>
+        )}
         {group.options.map((option) => (
           <WargearGroupOptionRow
             key={option.id}
-            kind={group.kind}
+            group={group}
             option={option}
-            optionCount={group.options.length}
             ownerLabel={ownerLabel}
             radioName={radioName}
-            unavailable={group.unavailable}
             unavailableId={unavailableId}
-            disabledReason={disabledReason}
             baseId={baseId}
             childGroups={childGroups}
             onChange={onChange}

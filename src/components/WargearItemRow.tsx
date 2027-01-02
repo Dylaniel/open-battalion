@@ -56,10 +56,12 @@ export default function WargearItemRow({ item, typeLabel, onChange }: WargearIte
   const addReason = hasButtons && !item.canAdd ? (reason ?? getItemReason(item, 'add')) : undefined;
   const removeReason =
     hasButtons && !item.canRemove ? (reason ?? getItemReason(item, 'remove')) : undefined;
-  // One hidden text when both buttons give the same reason (a fixed item).
+  // One visible reason line when both buttons give the same reason (a fixed or default item).
   const sameReason = addReason !== undefined && addReason === removeReason;
+  const bothDifferent = addReason !== undefined && removeReason !== undefined && !sameReason;
   const hasAddNote = item.canAdd && item.addEffects.length > 0;
   const hasRemoveNote = item.canRemove && item.removeEffects.length > 0;
+  const reasonCls = 'text-[11px] leading-snug text-of-subtle dark:text-of-subtle-dark';
   // Only ids that exist are referenced.
   const describedBy = (ids: Array<string | false>): string | undefined => {
     const found = ids.filter((id): id is string => id !== false);
@@ -74,14 +76,14 @@ export default function WargearItemRow({ item, typeLabel, onChange }: WargearIte
           {item.points !== undefined && <WargearPriceChip points={item.points} />}
         </span>
         {addReason !== undefined && (
-          <span id={addReasonId} className="sr-only">
-            {addReason}
-          </span>
+          <p id={addReasonId} className={reasonCls}>
+            {bothDifferent ? `+: ${addReason}` : addReason}
+          </p>
         )}
         {removeReason !== undefined && !sameReason && (
-          <span id={removeReasonId} className="sr-only">
-            {removeReason}
-          </span>
+          <p id={removeReasonId} className={reasonCls}>
+            {bothDifferent ? `−: ${removeReason}` : removeReason}
+          </p>
         )}
         {hasAddNote && <WargearEffectNote id={addNoteId} sign="+" effects={item.addEffects} />}
         {hasRemoveNote && (

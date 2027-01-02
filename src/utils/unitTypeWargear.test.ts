@@ -5,6 +5,7 @@ import {
   applyTypeCountChange,
   applyTypeItemChange,
   applyTypeWargearChange,
+  describeRemovedPicks,
   getUnitGearView,
   getUnitTypeView,
   getUnitTypeWarnings,
@@ -269,5 +270,99 @@ describe('malformed unit.wargear guards (task 27.30)', () => {
       const cleared = applyTypeWargearChange(updated, CHIEF, 'star-blade', 'remove');
       expect('wargear' in cleared).toBe(false);
     }
+  });
+});
+
+describe('describeRemovedPicks counts and deduplication (Note 7)', () => {
+  it('combines overlapping weapon across withModel and takenOff with a total count', () => {
+    expect(
+      describeRemovedPicks(['Meltagun'], ['Meltagun'], {
+        withModel: { meltagun: 1 },
+        takenOff: { meltagun: 1 },
+      })
+    ).toBe('Removed: Meltagun (2).');
+    expect(describeRemovedPicks(['Meltagun', 'Flamer'], ['Meltagun'])).toBe(
+      'Removed: Meltagun (2), Flamer.'
+    );
+  });
+
+  it('includes counts when multiple copies are removed within one sentence', () => {
+    expect(
+      describeRemovedPicks(['Meltagun'], [], {
+        withModel: {},
+        takenOff: { meltagun: 2 },
+      })
+    ).toBe('Removed, no longer possible: Meltagun (2).');
+  });
+
+  it('keeps separate sentences when no weapon overlaps', () => {
+    expect(describeRemovedPicks(['Flamer'], ['Melta'])).toBe(
+      'Removed with the model: Melta. Removed, no longer possible: Flamer.'
+    );
+  });
+
+  it('Finding 3: does not double-count duplicate names when counts owns the key', () => {
+    expect(
+      describeRemovedPicks(['Meltagun', 'Meltagun'], [], {
+        takenOff: { meltagun: 2 },
+        withModel: {},
+      })
+    ).toBe('Removed, no longer possible: Meltagun (2).');
+  });
+
+  it('Finding 3: skips items whose owned count is invalid (0, negative, NaN, Infinity, or non-integer)', () => {
+    for (const badCount of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, 1.5, 0.5]) {
+      expect(
+        describeRemovedPicks(['Meltagun'], [], {
+          takenOff: { meltagun: badCount },
+          withModel: {},
+        })
+      ).toBeNull();
+    }
+  });
+
+  it('Finding 3: ignores prototype keys when reading counts', () => {
+    expect(
+      describeRemovedPicks(['toString', 'toString'], [], {
+        takenOff: {},
+        withModel: {},
+      })
+    ).toBe('Removed, no longer possible: toString (2).');
+    expect(
+      describeRemovedPicks(['constructor'], [], {
+        takenOff: {},
+        withModel: {},
+      })
+    ).toBe('Removed, no longer possible: constructor.');
+  });
+});
+
+describe.runIf(HAS_REAL_DATA)('Broadside shared-cap group metadata (Note 6)', () => {
+  it('reports shared cap usage from Secondary Weapons on Support Systems (0-2)', () => {
+    const raw = (loadRealFactionSync('t-au-empire') as Unit[]).find(
+      (u) => u.id === 'broadside-battlesuits'
+    ) as Unit;
+    let unit = createArmyUnit(raw);
+    unit = applyTypeWargearChange(
+      unit,
+      'broadside-shasvre',
+      'support-systems-0-2-weapon-support-system',
+      'add'
+    );
+    unit = applyTypeWargearChange(
+      unit,
+      'broadside-shasvre',
+      'secondary-weapons-twin-plasma-rifle',
+      'select'
+    );
+    const vre = getUnitTypeView(unit).find((v) => v.id === 'broadside-shasvre')!;
+    const support = vre.groups!.find((g) => g.id === 'support-systems-0-2')!;
+    expect(support.sharedLimit).toEqual({
+      name: "Broadside Shas'vre support & secondary",
+      count: 2,
+      max: 2,
+      otherCount: 1,
+      otherGroups: ['Secondary Weapons'],
+    });
   });
 });
