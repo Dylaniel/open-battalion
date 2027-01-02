@@ -238,7 +238,7 @@ export function voteString(statements: Partial<Record<RulesSource, string>>): {
   const distinct = new Set(speaking.map((s) => statements[s]!));
   if (distinct.size <= 1) {
     return {
-      value: speaking.length >= 2 ? statements[speaking[0]]! : speaking.length === 1 ? statements[speaking[0]]! : null,
+      value: speaking.length >= 2 ? statements[speaking[0]]! : null,
       odd: [],
       differs: false,
     };

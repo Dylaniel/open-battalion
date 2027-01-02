@@ -106,6 +106,79 @@ describe('buildStratagems', () => {
     expect(res.stratagems[0].effect).toBe('Waha effect.');
   });
 
+  it('requires at least two agreeing sources for cpCost, turn, and phases', () => {
+    const single = buildStratagems({
+      scope: 'stratagem',
+      faction: 'chaos-daemons',
+      ownerOfficialId: 'det-s',
+      ownerName: 'Solo Detachment',
+      pathPrefix: 'detachments[det-s].stratagems',
+      kdc: [
+        {
+          folder: 'chaos-daemons',
+          id: 'k-only',
+          name: 'Lone Ploy',
+          detachmentId: 'det-k',
+          cpCost: 1,
+          playerTurn: 'your-turn',
+          phases: ['movement'],
+          record: {},
+        },
+      ],
+      gdc: [],
+      waha: [],
+      aliases: emptyAliases,
+    });
+
+    expect(single.stratagems[0].cpCost).toBeNull();
+    expect(single.stratagems[0].turn).toBeNull();
+    expect(single.stratagems[0].phases).toBeNull();
+    expect(single.items.filter((i) => i.kind === 'stratagem-unknown')).toHaveLength(3);
+
+    const split = buildStratagems({
+      scope: 'stratagem',
+      faction: 'orks',
+      ownerOfficialId: 'det-p',
+      ownerName: 'Split Detachment',
+      pathPrefix: 'detachments[det-p].stratagems',
+      kdc: [
+        {
+          folder: 'orks',
+          id: 'k1',
+          name: 'Split Ploy',
+          detachmentId: 'det-k',
+          cpCost: 1,
+          playerTurn: 'your-turn',
+          phases: ['shooting'],
+          record: {},
+        },
+      ],
+      gdc: [
+        {
+          file: 'orks',
+          record: {
+            id: 'g1',
+            name: 'Split Ploy',
+            cost: 2,
+            turn: 'opponents',
+            phase: ['fight'],
+            effect: 'Effect.',
+          },
+        },
+      ],
+      waha: [],
+      aliases: emptyAliases,
+    });
+
+    expect(split.stratagems[0].cpCost).toBeNull();
+    expect(split.stratagems[0].turn).toBeNull();
+    expect(split.stratagems[0].phases).toBeNull();
+    expect(split.items.filter((i) => i.kind === 'stratagem-unknown')).toHaveLength(3);
+    expect(split.items.map((i) => i.kind)).toEqual(
+      expect.arrayContaining(['stratagem-cost', 'stratagem-turn', 'stratagem-phase'])
+    );
+  });
+
   it('emits no-stratagems note (not a gap) for Sanctified Orators, Brute Bosses, Wurrband', () => {
     for (const name of ['Sanctified Orators', 'Brute Bosses', 'Wurrband']) {
       const res = buildStratagems({

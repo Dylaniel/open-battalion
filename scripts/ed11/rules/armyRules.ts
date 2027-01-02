@@ -99,8 +99,8 @@ export function buildArmyRules(
       if (nonEmpty.length > 0) {
         const distinct = new Map<string, string>();
         for (const r of nonEmpty) {
-          const wk = wordingKey(r.description);
-          if (!distinct.has(wk)) distinct.set(wk, r.description.trim());
+          const trimmed = r.description.trim();
+          if (!distinct.has(trimmed)) distinct.set(trimmed, trimmed);
         }
         const values = Array.from(distinct.values());
         wahaText = values[0];

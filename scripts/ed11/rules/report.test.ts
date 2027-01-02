@@ -34,6 +34,47 @@ describe('buildArmyRules', () => {
     expect(res.items.some((i) => i.kind === 'rule-rows-differ')).toBe(true);
     expect(res.items.some((i) => i.kind === 'text-completed')).toBe(true);
   });
+
+  it('reports rule-rows-differ when Wahapedia rows differ only in spacing like 1 CP vs 1CP', () => {
+    const res = buildArmyRules(
+      'chaos-daemons',
+      [],
+      [
+        { faction_id: 'CD', name: 'Strategic Commander', description: 'Gain 1 CP.' },
+        { faction_id: 'CD', name: 'Strategic Commander', description: 'Gain 1CP.' },
+        { faction_id: 'CD', name: 'Strategic Commander', description: 'Gain 1 CP.' },
+      ],
+      {
+        formatVersion: 1,
+        faction: 'chaos-daemons',
+        name: 'Chaos Daemons',
+        units: [
+          {
+            id: 'u1',
+            officialId: 'o1',
+            name: 'Leader',
+            officialName: 'Leader',
+            faction: 'chaos-daemons',
+            legends: false,
+            keywords: [],
+            factionKeywords: [],
+            statlines: [],
+            models: [],
+            squadSizes: [],
+            copyPointTiers: [],
+            paidWargear: [],
+            weapons: [],
+            wargear: { structured: null, printed: { source: null, options: [], loadout: [] }, inexpressible: [] },
+            abilities: [{ id: 'strategic-commander', type: 'faction', name: 'Strategic Commander', text: 'Gain 1 CP.' }],
+            leader: [],
+            support: [],
+            sourceRefs: { official: [], factionPack: null, kdc: null, gdc: null, wahapedia: null },
+          },
+        ],
+      }
+    );
+    expect(res.items.some((i) => i.kind === 'rule-rows-differ')).toBe(true);
+  });
 });
 
 describe('rulesReport', () => {
