@@ -11,6 +11,25 @@ export interface KeywordList {
   unresolved: string[];
 }
 
+const MINOR_WORDS = new Set(['of', 'the', 'and', 'in', 'on', 'to', 'with']);
+
+/** Formats an ALL-CAPS or all-lowercase pack-only keyword as Title Case. */
+function titleCaseKeyword(raw: string): string {
+  const cleaned = cleanName(raw);
+  const isAllCaps = cleaned === cleaned.toUpperCase() && /[A-Z]/.test(cleaned);
+  const isAllLower = cleaned === cleaned.toLowerCase() && /[a-z]/.test(cleaned);
+  if (!isAllCaps && !isAllLower) return cleaned;
+  return cleaned
+    .toLowerCase()
+    .split(' ')
+    .map((word, index) =>
+      index > 0 && MINOR_WORDS.has(word)
+        ? word
+        : word.replace(/(^|-)[a-z]/g, (m) => m.toUpperCase())
+    )
+    .join(' ');
+}
+
 export function voteKeywords(
   sheets: Sheet[],
   field: 'keywords' | 'factionKeywords',
@@ -37,12 +56,13 @@ export function voteKeywords(
     const statements: Statements = {};
     let shown = '';
     const packFound = packList.find((k) => nameKey(k) === key);
-    if (packClean && packFound !== undefined) shown = cleanName(packFound);
     for (const sheet of speakers) {
       const found = listed.get(sheet)!.find((k) => nameKey(k) === key);
       statements[sheet.source as Source] = found === undefined ? 'absent' : 'present';
+      // Prefer display spelling from the first unofficial source (gdc, wahapedia, kdc).
       shown ||= found === undefined ? '' : cleanName(found);
     }
+    if (!shown && packFound !== undefined) shown = titleCaseKeyword(packFound);
     const packVal = packClean
       ? { value: packFound === undefined ? 'absent' : 'present', file: pack!.file }
       : undefined;

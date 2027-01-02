@@ -7,6 +7,7 @@ import {
   mostAt,
   ratioLimit,
   squadsOf,
+  sumLimits,
 } from './swapLimits';
 
 const squad = { size: 6, composition: { keeper: 5, warden: 1 } };
@@ -66,5 +67,14 @@ describe('squadsOf a text listed with ", and "', () => {
   it('counts its models', () => {
     const sizes = [{ printed: '1 Warden, 4 Keepers, and 1 Moth', composition: null }];
     expect(squadsOf(sizes)).toEqual([{ size: 6, composition: null }]);
+  });
+});
+
+describe('sumLimits', () => {
+  it('simplifies summed counts and same-step ratios to canonical wording', () => {
+    expect(sumLimits([[countLimit(1)], [countLimit(1)]])[0].words).toBe('at most 2');
+    expect(sumLimits([[ratioLimit(1, 5)], [ratioLimit(1, 5)]])[0].words).toBe(
+      '2 for every 5 models'
+    );
   });
 });

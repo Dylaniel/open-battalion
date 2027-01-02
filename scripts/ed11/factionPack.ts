@@ -57,7 +57,7 @@ const STAT_ROW =
 const BADGE_TAIL =
   / {3,}(?:WARHAMMER(?:\s+LEGENDS)?|WA\s*R\s*HA\s*M\s*M\s*E\s*R(?:\s+L\s*E\s*G\s*E\s*N\s*D\s*S)?|LEGENDS?|\d+\+\s*\*?\s*INVULNERABLE\s+SAVE.*)$/i;
 const WEAPON_STATS_ONLY =
-  /^\s*(Melee|\d+(?:"|”|″)?|N\/A|-)\s+(\d*D\d+(?:\+\d+)?|\d+)\s+(\d+\+|N\/A|-)\s+(\d+|N\/A|-|\*)\s+(-?\d+|N\/A)\s+(\d*D\d+(?:\+\d+)?|\d+)\s*$/i;
+  /^\s*(Melee|\d+(?:"|”|″)?|N[\\/]A|-)\s+(\d*D\d+(?:\+\d+)?|\d+)\s+(\d+\+|N[\\/]A|-)\s+(\d+|N[\\/]A|-|\*)\s+(-?\d+|N[\\/]A)\s+(\d*D\d+(?:\+\d+)?|\d+)\s*$/i;
 const FOOTER_NOTE = /^Before selecting targets for this weapon/i;
 const BULLET_LEAD = /^[\u25a0\u25e6\u25ab\u2022●◦■]\s*/;
 
@@ -68,8 +68,8 @@ export function fileToFaction(file: string): string {
   return file.replace(/\.txt$/i, '').replace(/_/g, '-');
 }
 
-/** Strips `\u0007` and `\u0008` control characters injected by `pdftotext`. */
-export const stripPackControls = (raw: string): string => raw.replace(/[\u0007\u0008]/g, '');
+/** Strips `\u0007` and `\u0008` control/kerning characters (and trailing stray space) from `pdftotext`. */
+export const stripPackControls = (raw: string): string => raw.replace(/[\u0007\u0008] ?/g, '');
 
 /** Normalises kerning gaps inside capitalised words (e.g. `V ehicle` → `Vehicle`). */
 const fixKerning = (text: string): string =>
@@ -211,7 +211,7 @@ function parseKeywordsFromColumn(lines: string[]): string[] {
     .replace(/\b(?:ALL MODELS|FACTION KEYWORDS|KEYWORDS)\s*:\s*/gi, '')
     .replace(/\.$/, '');
   return text
-    .split(',')
+    .split(/[,;]/)
     .map((part) => cleanName(fixKerning(part.trim())))
     .filter((part) => part.length > 0);
 }
@@ -356,7 +356,9 @@ function buildSheetWeapon(
   tuple: string[]
 ): SheetWeapon {
   const { name, tags } = splitNameAndTags(rawName);
-  const [range, attacks, skill, strength, ap, damage] = tuple;
+  const [range, attacks, skill, strength, ap, damage] = tuple.map((v) =>
+    v.replace(/N\\A/i, 'N/A')
+  );
   const values: SheetWeapon['values'] = {};
   const cols = [
     ['range', range],
@@ -393,11 +395,18 @@ function parseWeapons(
       .filter(Boolean);
 
   // Skip inline reminder prose ("One Shot: ...", "Fortifications...", etc.) before splitting
-  // at `RANGE`, because prose spans wider than the weapon name column.
+  // at `RANGE`, because prose spans wider than the weapon name column. Also stop before any
+  // 1-page card section (`WARGEAR OPTIONS`, `UNIT COMPOSITION`, `WARGEAR ABILITIES`).
   const bodyLines: string[] = [];
   for (const raw of leftLines) {
     const trimmed = raw.trim();
-    if (/^(?:KEYWORDS:|FACTION KEYWORDS:|Before selecting)/i.test(trimmed)) break;
+    if (
+      /^(?:KEYWORDS:|FACTION KEYWORDS:|Before selecting|WARGEAR OPTIONS\b|UNIT COMPOSITION\b|WARGEAR ABILITIES\b)/i.test(
+        trimmed
+      )
+    ) {
+      break;
+    }
     if (/^(?:One Shot\s*:|Fortifications?\b)/i.test(trimmed)) continue;
     bodyLines.push(raw);
   }
@@ -633,6 +642,9 @@ function parseOptions(lines: string[]): string[] {
   return Array.from(new Set(bullets.map(joined).filter(isOption)));
 }
 
+const COMP_STOP =
+  /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|[A-Z][A-Z0-9'’\- ]{2,})$/;
+
 /** Joins wrapped lines from `UNIT COMPOSITION` into model bullets and `is equipped with:` sentences. */
 function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutLines: string[] } {
   const entries: string[] = [];
@@ -640,7 +652,7 @@ function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutL
     const line = fixKerning(raw.trim());
     if (!line) continue;
     if (/^UNIT COMPOSITION$/i.test(line)) continue;
-    if (/^(?:LEADER|SUPPORT|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i.test(line)) {
+    if (COMP_STOP.test(line)) {
       break;
     }
     if (/^[\u25a0\u25e6\u25ab\u2022●◦■]/.test(line)) {
@@ -670,7 +682,12 @@ function sectionSlice(lines: string[], startRe: RegExp, stopRe: RegExp): string[
   return end < 0 ? rest : rest.slice(0, end + 1);
 }
 
-/** Parses one faction pack `.txt` file into all 2-page datasheet cards it contains. */
+const isFrontPageText = (text: string): boolean => {
+  const nonEmpty = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  return nonEmpty.slice(0, 12).some((l) => STAT_HEADER.test(l));
+};
+
+/** Parses one faction pack `.txt` file into all 1-page and 2-page datasheet cards it contains. */
 export function parseFactionPack(file: string, rawText: string): FactionPackCard[] {
   const faction = fileToFaction(file);
   const text = stripPackControls(rawText);
@@ -694,7 +711,12 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
     const name = cleanName(cleanBadge(rawName));
     if (!name) continue;
 
-    const back = nonBlank[i + 1] ?? null;
+    // 1-page datasheets (e.g. aeldari.txt:12-15) carry UNIT COMPOSITION on the front page itself;
+    // do not consume the next page as their back page. Otherwise pair with the following non-blank
+    // page only when it does not start a new datasheet.
+    const isOnePage = /\bUNIT COMPOSITION\b/.test(front.text);
+    const candidateBack = !isOnePage ? (nonBlank[i + 1] ?? null) : null;
+    const back = candidateBack && !isFrontPageText(candidateBack.text) ? candidateBack : null;
     const issues: PackIssue[] = [];
 
     // Front page: extract keyword band first, then split body horizontally at ABILITIES.
@@ -743,23 +765,30 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       foundFactionKeywords: false,
     };
 
-    if (back) {
-      const backLines = back.text.split(/\r?\n/);
-      const kwExtracted = extractKeywordBand(backLines);
-      backKw = kwExtracted;
-      const rightCols = [
-        colOf(kwExtracted.body, /\bUNIT COMPOSITION\b/, 20),
-        colOf(kwExtracted.body, /\bWARGEAR ABILITIES\b/, 20),
-      ].filter((c): c is number => c !== null);
+    const backPageSource = back ? back.text.split(/\r?\n/) : isOnePage ? frontLeft : null;
+    const backPageNum = back?.page ?? front.page;
+
+    if (backPageSource) {
+      const kwExtracted = back ? extractKeywordBand(backPageSource) : { body: backPageSource, keywords: [] as string[], factionKeywords: [] as string[], foundKeywords: false, foundFactionKeywords: false };
+      if (back) backKw = kwExtracted;
+      const rightCols = back
+        ? [
+            colOf(kwExtracted.body, /\bUNIT COMPOSITION\b/, 20),
+            colOf(kwExtracted.body, /\bWARGEAR ABILITIES\b/, 20),
+          ].filter((c): c is number => c !== null)
+        : [];
       const rawBackCol = rightCols.length ? Math.min(...rightCols) : null;
       const backCol = rawBackCol !== null ? snapToGutter(kwExtracted.body, rawBackCol) : null;
-      const { left: backLeft, right: backRight } =
-        backCol !== null ? splitAt(kwExtracted.body, backCol) : { left: kwExtracted.body, right: [] };
+      const { left: backLeft, right: backRight } = back
+        ? backCol !== null
+          ? splitAt(kwExtracted.body, backCol)
+          : { left: kwExtracted.body, right: [] }
+        : { left: kwExtracted.body, right: kwExtracted.body };
 
       const wargearOptLines = sectionSlice(
         backLeft,
         /^WARGEAR OPTIONS$/i,
-        /^(?:KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i
+        /^(?:UNIT COMPOSITION|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i
       );
       const rawOptions = parseOptions(wargearOptLines);
       const movedFromOptions = rawOptions.filter(isEquipped);
@@ -768,7 +797,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       const compSection = sectionSlice(
         backRight,
         /^UNIT COMPOSITION$/i,
-        /^(?:LEADER|SUPPORT|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
+        /^(?:ATTACHED UNIT|LEADER|SUPPORT|WARGEAR ABILITIES|WARGEAR OPTIONS|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
       );
       const parsedComp = parseCompositionBlock(compSection);
       compLines = parsedComp.compLines;
@@ -777,7 +806,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       const wargearAbSection = sectionSlice(
         backRight,
         /^WARGEAR ABILITIES$/i,
-        /^(?:UNIT COMPOSITION|LEADER|SUPPORT|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
+        /^(?:UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
       );
       if (wargearAbSection.length > 0) {
         abilities.push(...parseAbilitySection(wargearAbSection, 'wargear'));
@@ -788,7 +817,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
     for (const line of unread) {
       issues.push({
         path: 'models',
-        detail: `${file}:${back?.page ?? front.page}: ${line}`,
+        detail: `${file}:${backPageNum}: ${line}`,
       });
     }
 

@@ -1148,4 +1148,18 @@ describe('28.00 summed printed limits and printed limit precedence', () => {
       odd: ['kdc'],
     });
   });
+
+  it('uses canonical wording and printed as separate swaps detail for summed limits', () => {
+    const a = 'Up to one Keeper can replace their Rake with 1 Hoe.';
+    const b = 'One Keeper can replace their Rake with 1 Hoe.';
+    const capped = [option(['rake'], ['hoe'], { any_number: undefined, max_count: 1 })];
+    const { differences } = compare(capped, [gdc([a, b]), waha([a, b])]);
+    const limitDiff = differences.find((d) => d.kind === 'wargear-limit');
+    expect(limitDiff).toMatchObject({
+      values: { kdc: 'at most 1', gdc: 'at most 2', wahapedia: 'at most 2' },
+      result: 'at most 2',
+      odd: ['kdc'],
+      detail: expect.stringContaining(`printed as separate swaps: "${b}" + "${a}"`),
+    });
+  });
 });

@@ -465,7 +465,7 @@ function printedSays(
       ways: [{ modelId: idsOf(direct[0].rule.model, models), limits }],
       limitUnread: unreadLimit(direct),
       quote: quoteOf(
-        direct.map((p) => `printed: "${p.sentence}"`).join('; '),
+        `printed as separate swaps: ${sorted(direct.map((p) => `"${p.sentence}"`)).join(' + ')}`,
         direct,
         read
       ),

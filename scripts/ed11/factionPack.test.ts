@@ -53,8 +53,11 @@ describe('fileToFaction', () => {
 });
 
 describe('stripPackControls', () => {
-  it('removes bell and backspace control characters injected by pdftotext', () => {
+  it('removes bell and backspace control characters and their trailing stray space', () => {
     expect(stripPackControls('A\u0007B\u0008C')).toBe('ABC');
+    expect(stripPackControls('N\u0007 on-Legends U\u0008 p to 2 O\u0007 n a 3+')).toBe(
+      'Non-Legends Up to 2 On a 3+'
+    );
   });
 });
 
@@ -211,5 +214,45 @@ describe('faction pack precedence in buildUnit', () => {
       detail: 'from official faction pack blood_angels.txt',
       values: { factionPack: '4', kdc: '3' },
     });
+  });
+
+  it('handles 1-page cards without consuming the next page, splits semicolon keywords, stops loadout at ALL-CAPS headings, and normalises N\\A', () => {
+    const onePage = [
+      'ONE PAGER',
+      '',
+      'M   T   SV  W   LD  OC',
+      '10" 5   4+  4   7+  2',
+      '',
+      'RANGED WEAPONS           RANGE A BS S AP D       ARMY RULES         Battle Focus',
+      'Flamer [TORRENT]          12" D6 N\\A 4 0 1       ABILITIES',
+      '',
+      'WARGEAR OPTIONS                                  Test: This model’s rule.',
+      '■ 1 model can take 1 lamp.',
+      '',
+      'UNIT COMPOSITION',
+      '■ 1 One Pager model',
+      'Every model is equipped with: 1 flamer.',
+      '',
+      'ATTACHED UNIT',
+      'Ignore this trailing paragraph.',
+      '',
+      'KEYWORDS: MOUNTED; AELDARI; EXODITE              FACTION KEYWORDS:',
+      '                                                 ASURYANI',
+      '\f',
+      'NEXT UNIT',
+      '',
+      'M   T   SV  W   LD  OC',
+      '6"  3   5+  1   7+  1',
+      '\f',
+    ].join('\n');
+    const cards = parseFactionPack('aeldari.txt', onePage);
+    expect(cards).toHaveLength(2);
+    expect(cards[0].backPage).toBeNull();
+    expect(cards[0].sheet.weapons[0].values.skill).toBe('-');
+    expect(cards[0].sheet.keywords).toEqual(['MOUNTED', 'AELDARI', 'EXODITE']);
+    expect(cards[0].sheet.factionKeywords).toEqual(['ASURYANI']);
+    expect(cards[0].sheet.loadout).toEqual(['Every model is equipped with: 1 flamer.']);
+    expect(cards[0].sheet.abilities.find((a) => a.name === 'Test')?.text).toBe('This model’s rule.');
+    expect(cards[1].name).toBe('NEXT UNIT');
   });
 });

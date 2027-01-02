@@ -62,7 +62,11 @@ export const modelsOf = ({ size, composition }: Squad, modelId: Way['modelId']):
 export const mostOfWay = ({ modelId, limits }: Way, squad: Squad): number =>
   Math.min(modelsOf(squad, modelId), ...limits.map((limit) => limit.most(squad)));
 
-/** A limit representing the sum of multiple distinct swap allowances of one source. */
+/**
+ * A limit representing the sum of multiple distinct swap allowances of one source.
+ * Simplifies pure count limits (`at most 1` + `at most 1` → `at most 2`) and same-step ratio
+ * limits (`1 for every 5 models` + `1 for every 5 models` → `2 for every 5 models`).
+ */
 export function sumLimits(parts: SwapLimit[][]): SwapLimit[] {
   const active = parts.filter((limits) => limits.length > 0);
   if (active.length === 0) return [];
@@ -72,10 +76,22 @@ export function sumLimits(parts: SwapLimit[][]): SwapLimit[] {
       (total, limits) => total + Math.min(...limits.map((limit) => limit.most(squad))),
       0
     );
-  const words = active
-    .map((limits) => Array.from(new Set(limits.map((l) => l.words))).join(' and '))
-    .join(' + ');
-  return [{ most, words }];
+  const perLimitWords = active.map((limits) =>
+    Array.from(new Set(limits.map((l) => l.words))).join(' and ')
+  );
+  const counts = perLimitWords.map((w) => /^at most (\d+)$/.exec(w)?.[1]);
+  if (counts.every((c): c is string => c !== undefined)) {
+    return [countLimit(counts.reduce((sum, c) => sum + Number(c), 0))];
+  }
+  const ratios = perLimitWords.map((w) => /^(\d+) for every (\d+) models$/.exec(w));
+  if (
+    ratios.every((r): r is RegExpExecArray => r !== null) &&
+    new Set(ratios.map((r) => r[2])).size === 1
+  ) {
+    const totalN = ratios.reduce((sum, r) => sum + Number(r[1]), 0);
+    return [ratioLimit(totalN, Number(ratios[0][2]))];
+  }
+  return [{ most, words: perLimitWords.join(' + ') }];
 }
 
 /** With several ways to make a swap, the largest of them. */
