@@ -251,7 +251,10 @@ function line(item: ReportItem): string {
   // The missing entry's own line already says it all.
   // So does "the ruling's" on an ability's wording.
   const told = item.kind === 'ability-wording' && detail === RULED;
-  if (detail && !told && item.kind !== 'no-record') parts.push(detail);
+  if (detail && !told && item.kind !== 'no-record') {
+    const safeDetail = item.kind === 'pack-line-not-read' ? detail.replace(/\|/g, '/') : detail;
+    parts.push(safeDetail);
+  }
   if (item.path) parts.push(`\`${item.path}\``);
   return `- ${parts.join(' | ').replace(/\s*[\r\n]+\s*/g, ' ')}`;
 }

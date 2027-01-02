@@ -290,4 +290,61 @@ describe('faction pack precedence in buildUnit', () => {
       '1 model can take one of the following: \u25e6 1 lamp \u25e6 1 bell',
     ]);
   });
+
+  it('parses 2-column statline headers, WARGEAR starting equipment, Designer Note skipping, and inline keyword footnotes', () => {
+    const doc = [
+      'DUAL CARD',
+      '',
+      'M   T   SV  W   LD  OC      M   T   SV  W   LD  OC',
+      '6"  4   3+  4   5+  2 CHAPL 5"  5   2+  3   6+  2 KILL TEAM',
+      '                      CASS                      TERMINATOR',
+      '',
+      'RANGED WEAPON            RANGE A BS S AP D      ABILITIES',
+      'Conversion gun           24"  1 3+ 7 -1 3       CORE: Deep Strike',
+      '[CONVERSION]: Targets more than 12" away score',
+      'critical hits on 4+.',
+      'Flamer                   12"  D6 N/A 5 -1 1',
+      '\f',
+      'DUAL CARD',
+      '',
+      'WARGEAR                                         UNIT COMPOSITION',
+      '■ Chapl Cass is equipped with: bolt pistol.     ■ 1 Chapl Cass',
+      '                                                ■ 2 Veterans:',
+      '                                                  ◦ Named One',
+      '                                                ■ 1 Kill Team',
+      '                                                  Terminator',
+      '                                                Designer’s Note: Tokens do not count as models.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.statsClean).toBe(true);
+    expect(card.sheet.statlines.map((s) => [s.name, s.stats.movement])).toEqual([
+      ['CHAPL CASS', '6'],
+      ['KILL TEAM TERMINATOR', '5'],
+    ]);
+    expect(card.weaponsClean).toBe(true);
+    expect(card.sheet.weapons.map((w) => w.name)).toEqual(['Conversion gun', 'Flamer']);
+    expect(card.sheet.options).toEqual([]);
+    expect(card.sheet.loadout).toEqual(['Chapl Cass is equipped with: bolt pistol.']);
+    expect(card.issues).toEqual([]);
+  });
+
+  it('splits abilities whose parenthetical title holds a comma', () => {
+    const doc = [
+      'COMMA ABILITY',
+      '',
+      'M   T   SV  W   LD  OC',
+      '6"  4   3+  3   6+  1',
+      '',
+      'MELEE WEAPON             RANGE A WS S AP D      ABILITIES',
+      'Blade                    Melee 3 3+ 4 0 1       First: Alpha text.',
+      '                                                Second (Once per battle, per token): Beta text.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.abilities.map((a) => a.name)).toEqual([
+      'First',
+      'Second (Once per battle, per token)',
+    ]);
+  });
 });

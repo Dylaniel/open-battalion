@@ -55,6 +55,7 @@ export interface FactionPackCard {
 }
 
 const STAT_HEADER = /^\s*M\s+T\s+S ?V\s+W\s+L ?D\s+O ?C\b/;
+const STAT_HEADER_SECOND = /\bOC\s+(M\s+T\s+S ?V\s+W\s+L ?D\s+O ?C\b)/;
 const STAT_ROW =
   /^\s*(\d+[+]?"?|N\/A|-)\s+(\d+|-)\s+(\d+\+|N\/A|-)\s+(\d+|-)\s+(\d+\+|N\/A|-)\s+(\d+|-)(?:\s+(.*))?$/i;
 const BADGE_TAIL =
@@ -271,28 +272,25 @@ function extractKeywordBand(lines: string[]): {
   };
 }
 
-function parseStatlines(
-  headerLines: string[],
+function parseSingleStatColumn(
+  rows: string[],
   defaultName: string,
   file: string,
   page: number,
   issues: PackIssue[]
-): { statlines: SheetStatline[]; clean: boolean; consumedEnd: number } {
-  const hIdx = headerLines.findIndex((l) => STAT_HEADER.test(l));
-  if (hIdx < 0) return { statlines: [], clean: false, consumedEnd: 0 };
+): { statlines: SheetStatline[]; clean: boolean } {
   const statlines: SheetStatline[] = [];
   let clean = true;
-  let i = hIdx + 1;
-  while (i < headerLines.length) {
-    const raw = headerLines[i];
+  let lastModelRaw = '';
+  for (let i = 0; i < rows.length; i += 1) {
+    const raw = rows[i];
     const trimmed = raw.trim();
     if (!trimmed) {
-      if (statlines.length > 0) break;
-      i += 1;
+      if (statlines.length > 0 && lastModelRaw) lastModelRaw = '';
       continue;
     }
     if (
-      /^(?:RANGED WEAPONS|MELEE WEAPONS|ABILITIES|CORE ABILITIES|ARMY RULES|KEYWORDS:|FACTION KEYWORDS:)/i.test(
+      /^(?:RANGED WEAPONS?|MELEE WEAPONS?|ABILITIES|CORE ABILITIES|ARMY RULES|FORTIFICATION\b|KEYWORDS:|FACTION KEYWORDS:)/i.test(
         trimmed
       ) ||
       isStandaloneInvLine(trimmed) ||
@@ -302,14 +300,25 @@ function parseStatlines(
     }
     const m = STAT_ROW.exec(raw);
     if (!m) {
-      // A line beside a multi-statline block may be the model name for the next/prev row.
-      if (raw.search(/\S/) >= 20 && statlines.length > 0 && !/\d["+]/.test(trimmed)) {
-        i += 1;
+      // Wrapped model-name continuation line right beneath a stat row (e.g. "CASSIUS", "TERMINATOR").
+      if (
+        statlines.length > 0 &&
+        raw.search(/\S/) >= 15 &&
+        !/\d["+]/.test(trimmed) &&
+        /^[A-Z0-9'’\-\s(),]+$/.test(trimmed)
+      ) {
+        lastModelRaw = lastModelRaw ? `${lastModelRaw} ${trimmed}` : trimmed;
+        statlines[statlines.length - 1].name = modelName(
+          lastModelRaw
+            .replace(/^\d+\s+/, '')
+            .replace(/\s*\([^()]*\)\s*$/, '')
+            .trim()
+        );
         continue;
       }
       issues.push({ path: 'statlines', detail: `${file}:${page}: ${trimmed}` });
       clean = false;
-      i += 1;
+      lastModelRaw = '';
       continue;
     }
     const [, mv, t, sv, w, ld, oc, tail] = m;
@@ -326,18 +335,81 @@ function parseStatlines(
       const parsed = statValue(val, isMove);
       if (parsed !== null) stats[key] = parsed;
     }
-    const rowName = tail
+    lastModelRaw = (tail ?? '').trim();
+    const rowName = lastModelRaw
       ? modelName(
-          tail
+          lastModelRaw
             .replace(/^\d+\s+/, '')
             .replace(/\s*\([^()]*\)\s*$/, '')
             .trim()
         )
       : defaultName;
     statlines.push({ name: rowName || defaultName, stats, invulnerable: null });
-    i += 1;
   }
-  return { statlines, clean: clean && statlines.length > 0, consumedEnd: i };
+  return { statlines, clean };
+}
+
+function expandMultiModelStatlines(rows: SheetStatline[]): SheetStatline[] {
+  const out: SheetStatline[] = [];
+  for (const row of rows) {
+    const parts = row.name
+      .split(/,\s*|\s+AND\s+/i)
+      .map((p) => modelName(p.trim()))
+      .filter(Boolean);
+    if (parts.length > 1) {
+      for (const name of parts) out.push({ ...row, name });
+    } else {
+      out.push(row);
+    }
+  }
+  return out;
+}
+
+function parseStatlines(
+  headerLines: string[],
+  defaultName: string,
+  file: string,
+  page: number,
+  issues: PackIssue[]
+): { statlines: SheetStatline[]; clean: boolean; consumedEnd: number } {
+  const hIdx = headerLines.findIndex((l) => STAT_HEADER.test(l));
+  if (hIdx < 0) return { statlines: [], clean: false, consumedEnd: 0 };
+  const headerLine = headerLines[hIdx];
+  const body = headerLines.slice(hIdx + 1);
+  const stopIdx = body.findIndex((raw) => {
+    const trimmed = raw.trim();
+    return (
+      /^(?:RANGED WEAPONS?|MELEE WEAPONS?|ABILITIES|CORE ABILITIES|ARMY RULES|FORTIFICATION\b|KEYWORDS:|FACTION KEYWORDS:)/i.test(
+        trimmed
+      ) ||
+      isStandaloneInvLine(trimmed) ||
+      trimmed.startsWith('*')
+    );
+  });
+  const block = stopIdx >= 0 ? body.slice(0, stopIdx) : body;
+
+  // Support 2-column side-by-side statline headers (`M T SV W LD OC    M T SV W LD OC`).
+  const secondMatch = STAT_HEADER_SECOND.exec(headerLine);
+  if (secondMatch) {
+    const secondMCol = secondMatch.index + secondMatch[0].indexOf(secondMatch[1]);
+    const { left, right } = splitAt(block, secondMCol);
+    const leftRes = parseSingleStatColumn(left, defaultName, file, page, issues);
+    const rightRes = parseSingleStatColumn(right, defaultName, file, page, issues);
+    const combined = expandMultiModelStatlines([...leftRes.statlines, ...rightRes.statlines]);
+    return {
+      statlines: combined,
+      clean: leftRes.clean && rightRes.clean && combined.length > 0,
+      consumedEnd: hIdx + 1 + block.length,
+    };
+  }
+
+  const single = parseSingleStatColumn(block, defaultName, file, page, issues);
+  const combined = expandMultiModelStatlines(single.statlines);
+  return {
+    statlines: combined,
+    clean: single.clean && combined.length > 0,
+    consumedEnd: hIdx + 1 + block.length,
+  };
 }
 
 function splitNameAndTags(rawName: string): { name: string; tags: string[] } {
@@ -397,20 +469,27 @@ function parseWeapons(
       .map((t) => t.trim())
       .filter(Boolean);
 
-  // Skip inline reminder prose ("One Shot: ...", "Fortifications...", etc.) before splitting
-  // at `RANGE`, because prose spans wider than the weapon name column. Also stop before any
-  // 1-page card section (`WARGEAR OPTIONS`, `UNIT COMPOSITION`, `WARGEAR ABILITIES`).
+  // Skip inline reminder prose ("One Shot: ...", "[CONVERSION]: ...", "Fortifications...", etc.)
+  // and their wrapped continuation lines before splitting at `RANGE`.
   const bodyLines: string[] = [];
+  let inFootnote = false;
   for (const raw of leftLines) {
     const trimmed = raw.trim();
     if (
-      /^(?:KEYWORDS:|FACTION KEYWORDS:|Before selecting|WARGEAR OPTIONS\b|UNIT COMPOSITION\b|WARGEAR ABILITIES\b)/i.test(
+      /^(?:KEYWORDS:|FACTION KEYWORDS:|Before selecting|WARGEAR OPTIONS\b|WARGEAR ABILITIES\b|UNIT COMPOSITION\b)/i.test(
         trimmed
       )
     ) {
       break;
     }
-    if (/^(?:One Shot\s*:|Fortifications?\b)/i.test(trimmed)) continue;
+    if (/^(?:One Shot\s*:|\[[A-Z0-9\-\s]+\]\s*:|Fortifications?\b)/i.test(trimmed)) {
+      inFootnote = !/\.\s*$/.test(trimmed);
+      continue;
+    }
+    if (inFootnote) {
+      if (!trimmed || /\.\s*$/.test(trimmed)) inFootnote = false;
+      continue;
+    }
     bodyLines.push(raw);
   }
 
@@ -616,7 +695,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
       continue;
     }
 
-    const heading = /^([A-Z][A-Za-z0-9'’\-\s()]{1,60}?):\s*(.*)$/.exec(line);
+    const heading = /^([A-Z][A-Za-z0-9'’\-\s(),]{1,65}?):\s*(.*)$/.exec(line);
     if (
       heading &&
       !heading[1].includes('.') &&
@@ -642,14 +721,14 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
   return abilities;
 }
 
-/** Joins wrapped bullet lines (`■ ...` and nested `◦ ...`) from `WARGEAR OPTIONS`. */
+/** Joins wrapped bullet lines (`■ ...` and nested `◦ ...`) from `WARGEAR OPTIONS` or `WARGEAR`. */
 function parseOptions(lines: string[]): string[] {
   const bullets: string[] = [];
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) continue;
-    if (/^(?:WARGEAR OPTIONS|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i.test(line)) {
-      if (!/^WARGEAR OPTIONS$/i.test(line)) break;
+    if (/^(?:WARGEAR OPTIONS|WARGEAR|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i.test(line)) {
+      if (!/^(?:WARGEAR OPTIONS|WARGEAR)$/i.test(line)) break;
       continue;
     }
     if (/^[\u25a0\u2022●]/.test(line)) {
@@ -669,20 +748,37 @@ const COMP_STOP =
 /** Joins wrapped lines from `UNIT COMPOSITION` into model bullets and `is equipped with:` sentences. */
 function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutLines: string[] } {
   const entries: string[] = [];
+  let inDesignerNote = false;
+  let inSubRoster = false;
   for (const raw of lines) {
-    const line = fixKerning(raw.trim());
-    if (!line) continue;
+    const line = fixKerning(raw.trim()).replace(/^(\d+)([A-Z])/, '$1 $2');
+    if (!line) {
+      inDesignerNote = false;
+      continue;
+    }
     if (/^UNIT COMPOSITION$/i.test(line)) continue;
     if (COMP_STOP.test(line)) {
       break;
     }
-    if (/^[\u25a0\u25e6\u25ab\u2022●◦■]/.test(line)) {
+    if (/^Designer[’']s Note\s*:/i.test(line)) {
+      inDesignerNote = true;
+      continue;
+    }
+    if (inDesignerNote) continue;
+    // Skip named-member sub-bullets (`◦ Vael Donatus`) beneath a roster count (`■ 8 Kill Team Veterans:`).
+    if (/^[\u25e6\u25ab◦▪]/.test(line) && inSubRoster) continue;
+    if (/^[\u25a0\u2022●]/.test(line)) {
+      inSubRoster = /:\s*$/.test(line);
+      entries.push(line.replace(BULLET_LEAD, '').trim());
+    } else if (/^[\u25e6\u25ab◦▪]/.test(line)) {
       entries.push(line.replace(BULLET_LEAD, '').trim());
     } else if (isEquipped(line) || entries.length === 0) {
+      inSubRoster = false;
       entries.push(line);
     } else if (entries[entries.length - 1].endsWith(';') || !/^(?:OR|or:|One of the following:)$/i.test(line)) {
       entries[entries.length - 1] = `${entries[entries.length - 1]} ${line}`;
     } else {
+      inSubRoster = false;
       entries.push(line);
     }
   }
@@ -834,7 +930,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
 
       const wargearOptLines = sectionSlice(
         backLeft,
-        /^WARGEAR OPTIONS$/i,
+        /^(?:WARGEAR OPTIONS|WARGEAR)$/i,
         /^(?:UNIT COMPOSITION|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i
       );
       const rawOptions = parseOptions(wargearOptLines);

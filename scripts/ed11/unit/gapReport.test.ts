@@ -442,3 +442,17 @@ describe('a printed limit that was not compared', () => {
     );
   });
 });
+
+describe('pack-line-not-read pipe escaping', () => {
+  it('replaces literal pipes in pack-line-not-read details inside markdown output', () => {
+    const note = item({
+      category: 'note',
+      kind: 'pack-line-not-read',
+      path: 'weapons',
+      detail: 'pack.txt:3: Regimental |',
+    });
+    expect(gapMarkdown({ files: [], items: [note] })).toContain(
+      'pack.txt:3: Regimental / | `weapons`'
+    );
+  });
+});
