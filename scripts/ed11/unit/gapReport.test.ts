@@ -316,6 +316,18 @@ describe("an ability's wording difference", () => {
       "Wahapedia: shines | in the unit file: the ruling's | `abilities[glow].text`"
     );
   });
+
+  it("says it holds the official faction pack's wording when factionPack speaks", () => {
+    const text = only({
+      category: 'disagreement',
+      kind: 'ability-wording',
+      path: 'abilities[glow].text',
+      values: { factionPack: 'beams', gdc: 'glows', wahapedia: 'shines' },
+    });
+    expect(text).toContain(
+      "official faction pack: beams; game-datacards: glows; Wahapedia: shines | in the unit file: the official faction pack's wording | `abilities[glow].text`"
+    );
+  });
 });
 
 describe('something the vote could not settle', () => {

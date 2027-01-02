@@ -223,9 +223,16 @@ const KW_LABEL_LINE = /^(?:KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS
 function parseKeywordsFromColumn(lines: string[]): string[] {
   const joinedLines: string[] = [];
   for (const raw of lines) {
-    const trimmed = raw.trim();
-    if (!trimmed) continue;
-    joinedLines.push(trimmed);
+    // Trim leading indent first, then drop any right-column prose separated by 6+ spaces
+    // (e.g. `Storm of Bolts:`, `suppressed.`, `DAMAGED:` sitting beside `KEYWORDS:`).
+    const leftOnly = raw.trim().replace(/\s{6,}.*$/, '').trim();
+    if (!leftOnly) {
+      if (joinedLines.length > 0) break;
+      continue;
+    }
+    // Wait: lines that started far right (pure right-column continuations) have `raw.search(/\S/) >= 35`.
+    if (joinedLines.length > 0 && raw.search(/\S/) >= 35) break;
+    joinedLines.push(leftOnly);
   }
   const combined = fixKerning(joinedLines.join(' '));
   // For `KEYWORDS – ALL MODELS: A, B | <MODEL>: C`, take the unit-wide segment before the first `|`.
@@ -263,18 +270,7 @@ function extractKeywordBand(lines: string[]): {
   const preBand = cleanLines.slice(0, start);
   const band = cleanLines.slice(start);
   const fCol = colOf(band, /\bFACTION KEYWORDS:/i, 10);
-  // Check on `band` itself BEFORE splitting at `fCol`, because `FACTION KEYWORDS:` can sit right of
-  // an adjacent right-column ability heading (e.g. `imperial_knights.txt:15` `Storm of Bolts:`).
-  let leftCol: number | null = fCol;
-  const abLine = band.find((l) => /\S.*\s{4,}[A-Z][A-Za-z0-9'’\- ]{1,45}:\s/.test(l));
-  if (abLine) {
-    const match = /\s{4,}([A-Z][A-Za-z0-9'’\- ]{1,45}:\s)/.exec(abLine);
-    if (match && match.index >= 25) {
-      const splitCol = match.index + match[0].indexOf(match[1]);
-      leftCol = leftCol === null ? splitCol : Math.min(leftCol, splitCol);
-    }
-  }
-  const leftBand = leftCol !== null ? splitAt(band, leftCol).left : band;
+  const leftBand = fCol !== null ? splitAt(band, fCol).left : band;
   const rightBand = fCol !== null ? splitAt(band, fCol).right : [];
   const kwStart = leftBand.findIndex((l) => KW_LABEL.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
   const fkwStart = rightBand.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));

@@ -222,7 +222,12 @@ function valueParts(item: ReportItem, wargear: boolean): string[] {
     sources.map((s) => `${SOURCE_NAMES[s]}: ${said(values[s] ?? 'says nothing')}`).join('; '),
   ];
   if (kind === 'ability-wording') {
-    const whose = detail === RULED ? "the ruling's" : `${SOURCE_NAMES.gdc}' wording`;
+    const whose =
+      detail === RULED
+        ? "the ruling's"
+        : values.factionPack !== undefined
+          ? `the ${SOURCE_NAMES.factionPack}'s wording`
+          : `${SOURCE_NAMES.gdc}' wording`;
     parts.push(`in the unit file: ${whose}`);
   }
   return parts;
