@@ -17,12 +17,12 @@
 
 ## Start here
 
-State on 2027-01-01: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and archived** (last completed batch: **Batch 26**; last completed task: **`28.00`**). On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. `28.00` (formerly `11.56`, 11th edition) is **complete & archived** (`a5aebf8`, data `b4c0eec`, 0 checker diffs across 30 factions / 1,299 units).
+State on 2027-01-02: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and archived** (last completed batch: **Batch 26**; last completed task: **`28.10`**). On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. `28.00` (`a5aebf8`, data `b4c0eec`) and `28.10` (`9342a5f`, data `d5535a8`) are **complete & archived** (0 checker diffs across 30 factions / 1,299 units; 284 Legends: 237 pack-backed, 47 `notCrossChecked`).
 
 **Order of work** *(renumbered 2027-01-01)*
 
 1. ~~**Batch 26 — Pre-11th foundations & shared contracts (`27.00`–`27.40`)**~~: **complete & archived 2027-01-01.** Detail: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md).
-2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (~~`28.00`~~ done, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50` (`28.51`–`28.54`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
+2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (~~`28.00`~~ done, ~~`28.10`~~ done, `28.20`, `28.30`), then `28.40`, `28.50` (`28.51`–`28.54`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
 3. **Batch 28 — Finish 10th edition & retire its parser (`29.00`–`29.10`)**: `29.00` (10th enhancements, formerly `21.50`, reuses `28.52`'s picker), then `29.10` (retire 10th parser + surviving-code comments from Batch 7 PL).
 4. **Batch 29 — Two-edition UI polish (`30.00`–`30.10`)**: promotes Batches 4 PL and 5 PL so Battle Mode cards, `InSv` statlines, modals, sticky notices, and focus restoration are polished once across both editions. Detail: [`batch-29-ui-polish.md`](batch-29-ui-polish.md).
 5. **Batch 30 — Reports and the fix pass (`31.00`–`31.30`, formerly Batch 14)**: `31.00`–`31.30` (formerly `17.00`–`17.30`).
@@ -38,7 +38,7 @@ Since Batch 23 the app reads only `src/data/public/`, so any 10th data change sh
 | `open-battalion` | App main checkout of `Dylaniel/open-battalion` *(the folder was `warhammer-army-builder` until 2026-12-31)* (on `main`; its local `src/data/factions-v3` junction, which the app no longer reads, points to the main data folder) |
 | `open-battalion-wt-11th-edition` | *(was `openforge-wt-11th-edition` until 2026-12-31)* On hold until Batch 27 (formerly Batch 8): 11th edition work until `23.40`; relink data after merging `main` |
 | `open-battalion-wt2`, `open-battalion-wt3` | *(were `openforge-wt2` and `openforge-wt3` until 2026-12-31)* Worktrees for the running tasks; clean and detached when free (where they stand: `git worktree list`). Their private data links may point at different data worktrees (`wt2` → `warhammerEditionData-wt10`, `wt3` → `warhammerEditionData/warhammerEditionData`): check with `node scripts/link-data.mjs --status`, and relink before 10th parser work |
-| `warhammerEditionData/warhammerEditionData` | Private data repo, on `main` (`b4c0eec`; merge data `main` into any open data branch after every data merge). The public export reads this folder unless `--source` says otherwise |
+| `warhammerEditionData/warhammerEditionData` | Private data repo, on `main` (`d5535a8`; merge data `main` into any open data branch after every data merge). The public export reads this folder unless `--source` says otherwise |
 | `warhammerEditionData-wt10` | Data worktree for 10th parser work — on data `main` or the running task's data branch; agent guard blocks deleting it |
 | `warhammerEditionData-wt-11th-edition` | *(was `warhammerEditionData-wt`)* On hold until Batch 27 (formerly Batch 8): 11th edition checker until `23.40` |
 
@@ -63,8 +63,7 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 Plan and owner decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Tasks `28.00`–`28.30` change nothing under `src/`. The 11th edition stays switched off until `28.60`.
 
-- [/] **28.10 Legends units** *(formerly `11.58`; Standard tier; review; straight after `28.00`, to finish the unit files)*
-  - Flag them in the data (`notCrossChecked?: true` when no official pack card exists) and the report (`legendsUnits`, item `legends: true`, `[Legends]` headings, `legends-not-cross-checked` note). Add the Necrons `SENTRY PYLONS` → `SENTRY PYLON` `faction-pack` alias (`237` pack-backed Legends units including all 31 BA/DA/SW, `47` `notCrossChecked` across the 3 Codex factions without packs).
+- Next up: **`28.20`** (Detachments, enhancements, stratagems, army rules, allies; move block from [`batch-8-11th-edition.md`](batch-8-11th-edition.md) when started).
 
 ---
 
