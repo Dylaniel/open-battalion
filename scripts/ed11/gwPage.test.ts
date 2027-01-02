@@ -74,7 +74,35 @@ describe('parseGwPage', () => {
     detachments: [
       div(
         'm-1 flex flex-col space-y-1',
-        [div('flex', [span('Night Shift'), span('1DP')])],
+        [
+          div('flex', [span('Night Shift'), span('1DP \u25bc')]),
+          div('m-0 px-1 py-0.5 font-bold text-white', 'DISRUPTION'),
+          div('m-0 bg-slate-200 px-1 py-0.5 font-bold', [span('UNIQUE: LAMP')]),
+          div('m-0 bg-slate-200 px-1 py-0.5 font-bold', [span('UNIQUE TAG UPDATED')]),
+          div('m-0 bg-purple-300 px-1 py-0.5 font-bold', 'UPDATED'),
+          div('space-y-1', [
+            div('text-foreground bg-slate-200 px-1 py-0.5 font-bold', 'ENHANCEMENTS'),
+            ['$', 'ul', null, {
+              className: 'leaders',
+              children: [
+                ['$', '$1', 'enh-1', {
+                  children: [
+                    ['$', 'li', null, {
+                      children: div('flex flex-row justify-between', [
+                        span('Bright Lens (Upgrade)'),
+                        span('\u25b2 (+5) 15 pts'),
+                      ]),
+                    }],
+                    ['$', 'li', null, {
+                      className: 'no-leaders mx-3 font-bold',
+                      children: [span('LEADER:'), span('LAMP WARDENS, OIL SQUAD')],
+                    }],
+                  ],
+                }],
+              ],
+            }],
+          ]),
+        ],
         'det-1'
       ),
     ],
@@ -90,7 +118,36 @@ describe('parseGwPage', () => {
       ['id-moth', 'Moth Rider', 'MOTHS', 'units', false, '\u25b2'],
       ['id-old', 'Old Beacon', '', 'legends', true, ''],
     ]);
-    expect(page.detachments).toEqual([{ id: 'det-1', name: 'Night Shift' }]);
+    expect(page.detachments).toEqual([
+      {
+        id: 'det-1',
+        name: 'Night Shift',
+        detachmentPoints: 1,
+        forceDispositions: ['DISRUPTION'],
+        uniqueTags: ['LAMP'],
+        notices: ['UNIQUE TAG UPDATED', 'UPDATED'],
+        enhancements: [
+          {
+            id: 'enh-1',
+            name: 'Bright Lens (Upgrade)',
+            points: 15,
+            change: 5,
+            price: '\u25b2 (+5) 15 pts',
+            attachment: { type: 'leader', units: ['LAMP WARDENS', 'OIL SQUAD'] },
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('reads enhancement fragments when the nested stream uses another fragment ref ($2)', () => {
+    const nested = {
+      ...spec,
+      detachments: JSON.parse(JSON.stringify(spec.detachments).replace('"$1"', '"$2"')) as unknown[],
+    };
+    const both = parseGwPage(pageHtml(spec, nested), 'test-page');
+    expect(both.problems).toEqual([]);
+    expect(both.detachments[0].enhancements).toHaveLength(1);
   });
 
   it('keeps squad text, copy ranges, paid wargear, links and notices', () => {

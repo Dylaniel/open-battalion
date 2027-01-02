@@ -16,6 +16,49 @@ export interface Alias {
   reason: string;
 }
 
+/** A rule name (detachment, enhancement, or stratagem) confirmed to refer to an official id. */
+export interface RuleName {
+  /** Enhancement official id, detachment official id, or `"core"` for core stratagems. */
+  officialId: string;
+  source: 'kdc' | 'gdc' | 'wahapedia';
+  sourceName: string;
+  reason: string;
+}
+
+/** The optional `ruleNames` list of `aliases.json`. */
+export function parseRuleNames(text: string, file: string): RuleName[] {
+  const { ruleNames } = asObject(parseJson(text, file), file);
+  if (ruleNames === undefined) return [];
+  const seenTriples = new Set<string>();
+  const seenPairs = new Set<string>();
+  return asRecords(ruleNames, file).map((row) => {
+    const source = requireString(row, 'source', file);
+    if (source !== 'kdc' && source !== 'gdc' && source !== 'wahapedia')
+      throw new Error(`${file}: unknown ruleNames source "${source}"`);
+    const entry: RuleName = {
+      officialId: requireString(row, 'officialId', file),
+      source,
+      sourceName: requireString(row, 'sourceName', file),
+      reason: requireString(row, 'reason', file),
+    };
+    const tripleKey = `${entry.officialId}\0${entry.source}\0${entry.sourceName}`;
+    if (seenTriples.has(tripleKey)) {
+      throw new Error(
+        `${file}: duplicate ruleNames entry for (${entry.officialId}, ${entry.source}, ${entry.sourceName})`
+      );
+    }
+    seenTriples.add(tripleKey);
+    const pairKey = `${entry.officialId}\0${entry.source}`;
+    if (seenPairs.has(pairKey)) {
+      throw new Error(
+        `${file}: duplicate ruleNames entry for (${entry.officialId}, ${entry.source})`
+      );
+    }
+    seenPairs.add(pairKey);
+    return entry;
+  });
+}
+
 /** A wargear name a unit's printed sentences use for an item its data names differently. */
 export interface WargearName {
   /** Official unit id. */

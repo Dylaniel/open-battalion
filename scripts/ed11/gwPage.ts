@@ -66,9 +66,25 @@ export interface GwUnit {
   unknownBlocks: string[];
 }
 
+export interface GwEnhancementAttachment {
+  type: 'leader' | 'support';
+  units: string[];
+}
+
+export interface GwEnhancement extends GwPrice {
+  id: string;
+  name: string;
+  attachment?: GwEnhancementAttachment;
+}
+
 export interface GwDetachment {
   id: string;
   name: string;
+  detachmentPoints: number | null;
+  forceDispositions: string[];
+  uniqueTags: string[];
+  notices: string[];
+  enhancements: GwEnhancement[];
 }
 
 export interface GwPage {
@@ -263,6 +279,101 @@ function readCard(
   return unit;
 }
 
+const DP_TEXT = /^(\d+)DP(?:\s*([\u25b2\u25bc]))?$/;
+
+function readDetachmentCard(card: ViewElement, report: Report): GwDetachment | null {
+  const [header, ...blocks] = elements(card);
+  const hparts = header ? elements(header) : [];
+  if (card.key === null || hparts.length !== 2) {
+    report(`unreadable detachment card: ${textOf(card).slice(0, 80)}`);
+    return null;
+  }
+  const name = textOf(hparts[0]).trim();
+  if (!name) {
+    report(`unreadable detachment card: ${textOf(card).slice(0, 80)}`);
+    return null;
+  }
+  const dpRaw = textOf(hparts[1]).trim();
+  const dpMatch = DP_TEXT.exec(dpRaw);
+  if (!dpMatch) report(`${name}: unknown detachment points format "${dpRaw}"`);
+  const det: GwDetachment = {
+    id: card.key,
+    name,
+    detachmentPoints: dpMatch ? Number(dpMatch[1]) : null,
+    forceDispositions: [],
+    uniqueTags: [],
+    notices: [],
+    enhancements: [],
+  };
+  for (const block of blocks) {
+    if (block.className.startsWith('m-0 bg-purple-300')) {
+      det.notices.push(textOf(block).trim());
+    } else if (block.className.startsWith('m-0 bg-slate-200')) {
+      const text = textOf(block).trim();
+      if (text.startsWith('UNIQUE: ')) det.uniqueTags.push(text.slice('UNIQUE: '.length).trim());
+      else det.notices.push(text);
+    } else if (block.className.startsWith('m-0 px-1')) {
+      const disp = textOf(block).trim();
+      if (disp) det.forceDispositions.push(disp);
+    } else if (block.className.startsWith('space-y-1')) {
+      const parts = elements(block);
+      if (parts.length !== 2 || textOf(parts[0]).trim() !== 'ENHANCEMENTS' || parts[1].type !== 'ul') {
+        report(`${name}: unrecognised detachment block: ${textOf(block).slice(0, 80)}`);
+        continue;
+      }
+      for (const item of elements(parts[1])) {
+        const fragment = /^\$\d+$/.test(item.type);
+        const lis = item.type === 'li' ? [item] : fragment ? elements(item) : [];
+        if (!lis.length && !fragment) {
+          report(`${name}: unrecognised enhancement entry: ${textOf(item).slice(0, 80)}`);
+          continue;
+        }
+        for (const li of lis) {
+          if (li.className.includes('no-leaders')) {
+            const spans = elements(li);
+            const rawType = spans[0] ? textOf(spans[0]).trim() : '';
+            const rawUnits = spans[1] ? textOf(spans[1]).trim() : '';
+            const type = rawType === 'LEADER:' ? 'leader' : rawType === 'SUPPORT:' ? 'support' : null;
+            if (!type || !rawUnits) {
+              report(`${name}: unrecognised enhancement attachment row: ${textOf(li)}`);
+              continue;
+            }
+            const last = det.enhancements[det.enhancements.length - 1];
+            if (!last) {
+              report(`${name}: attachment row without preceding enhancement: ${textOf(li)}`);
+              continue;
+            }
+            last.attachment = {
+              type,
+              units: rawUnits
+                .split(',')
+                .map((u) => u.trim())
+                .filter(Boolean),
+            };
+            continue;
+          }
+          const [rowDiv] = elements(li);
+          const spans = rowDiv ? elements(rowDiv) : [];
+          if (spans.length !== 2) {
+            report(`${name}: unreadable enhancement row: ${textOf(li).slice(0, 80)}`);
+            continue;
+          }
+          const enhName = textOf(spans[0]).trim();
+          const price = parsePrice(textOf(spans[1]).trim());
+          if (price.points === null)
+            report(`${name}: unknown price format "${price.price}" for enhancement "${enhName}"`);
+          const enhId = item.key ?? li.key ?? '';
+          if (!enhId) report(`${name}: enhancement has no id: ${enhName}`);
+          det.enhancements.push({ id: enhId, name: enhName, ...price });
+        }
+      }
+    } else {
+      report(`${name}: unrecognised detachment block: ${textOf(block).slice(0, 80)}`);
+    }
+  }
+  return det;
+}
+
 interface StreamResult {
   units: GwUnit[];
   detachments: GwDetachment[];
@@ -282,11 +393,8 @@ function readStream(stream: FlightStream, page: string): StreamResult {
       if (isCard(child)) {
         result.cards += 1;
         if (area === 'DETACHMENTS') {
-          const [header] = elements(child);
-          const [name] = header ? elements(header) : [];
-          if (child.key === null || !name)
-            report(`unreadable detachment card: ${textOf(child).slice(0, 80)}`);
-          else result.detachments.push({ id: child.key, name: textOf(name).trim() });
+          const det = readDetachmentCard(child, report);
+          if (det) result.detachments.push(det);
         } else {
           const where = { page, section, area: area === 'LEGENDS' ? 'legends' : 'units' } as const;
           const unit = readCard(child, where, report);
