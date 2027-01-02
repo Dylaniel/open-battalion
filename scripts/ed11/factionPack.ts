@@ -35,8 +35,11 @@ export interface FactionPackCard {
   statsClean: boolean;
   /** Whether the card's invulnerable save state (value or absence) was read cleanly. */
   invulnerableClean: boolean;
-  /** Whether the card's weapons parsed cleanly. */
+  /** Whether the card's weapons parsed cleanly (overall, and per kind). */
   weaponsClean: boolean;
+  /** Per-kind cleanliness for whole-kind fallback on count mismatch. */
+  rangedWeaponsClean: boolean;
+  meleeWeaponsClean: boolean;
   /** Whether KEYWORDS parsed cleanly. */
   keywordsClean: boolean;
   /** Whether FACTION KEYWORDS parsed cleanly. */
@@ -387,7 +390,7 @@ function parseWeapons(
   file: string,
   page: number,
   issues: PackIssue[]
-): { weapons: SheetWeapon[]; clean: boolean } {
+): { weapons: SheetWeapon[]; clean: boolean; rangedClean: boolean; meleeClean: boolean } {
   const splitTags = (raw: string): string[] =>
     raw
       .split(',')
@@ -420,7 +423,7 @@ function parseWeapons(
   const rangeCol = rangeCols.length ? Math.min(...rangeCols) : null;
 
   if (rangeCol === null) {
-    return { weapons: [], clean: true };
+    return { weapons: [], clean: true, rangedClean: true, meleeClean: true };
   }
 
   // Only consider a line's right side for `Melee` offset if it actually starts with a stat token
@@ -429,7 +432,7 @@ function parseWeapons(
     .map((l) => {
       const from = Math.max(0, rangeCol - 4);
       const slice = l.slice(from);
-      if (!/^\s*(?:Melee|\d+"|\d+|N\/A|-)\s+\S/.test(slice)) return null;
+      if (!/^\s*(?:Melee|\d+"|\d+|N[\\/]A|-)\s+\S/.test(slice)) return null;
       const m = WEAPON_STATS_ONLY.exec(slice);
       if (!m) return null;
       return from + slice.search(/\S/);
@@ -439,52 +442,62 @@ function parseWeapons(
 
   const { left: nameCol, right: statsCol } = splitAt(bodyLines, col);
 
-  // 1. Read weapon names and wrapped `[TAGS]` lines from the left sub-column.
-  const names: { name: string; tags: string[]; raw: string }[] = [];
-  let inWeapons = false;
+  // 1. Read weapon names and wrapped `[TAGS]` lines per kind (singular or plural header).
+  const namesByKind: Record<'ranged' | 'melee', { name: string; tags: string[]; raw: string }[]> = {
+    ranged: [],
+    melee: [],
+  };
+  let nameKind: 'ranged' | 'melee' | null = null;
   for (const raw of nameCol) {
     const line = raw.trim();
     if (!line || FOOTER_NOTE.test(line)) continue;
-    if (/^(?:RANGED WEAPONS|MELEE WEAPONS)\b/i.test(line)) {
-      inWeapons = true;
+    if (/^RANGED WEAPONS?\b/i.test(line)) {
+      nameKind = 'ranged';
       continue;
     }
-    if (!inWeapons || line.startsWith('*') || isStandaloneInvLine(line)) continue;
-    // Skip inline wargear reminder prose like "One Shot: The bearer can only shoot...".
+    if (/^MELEE WEAPONS?\b/i.test(line)) {
+      nameKind = 'melee';
+      continue;
+    }
+    if (nameKind === null || line.startsWith('*') || isStandaloneInvLine(line)) continue;
     if (/^One Shot\s*:/i.test(line)) continue;
 
-    // Wrapped "[TAGS]" continuation (possibly split across two lines, e.g. "[ANTI-X,\nPRECISION]").
+    const bucket = namesByKind[nameKind];
     if (line.startsWith('[') && line.endsWith(']')) {
-      if (names.length > 0) {
-        names[names.length - 1].tags.push(...splitTags(line.slice(1, -1)));
+      if (bucket.length > 0) {
+        bucket[bucket.length - 1].tags.push(...splitTags(line.slice(1, -1)));
       }
       continue;
     }
-    if (names.length > 0 && names[names.length - 1].name.includes('[') && !names[names.length - 1].name.includes(']')) {
-      names[names.length - 1].name = `${names[names.length - 1].name} ${line}`;
+    if (
+      bucket.length > 0 &&
+      bucket[bucket.length - 1].name.includes('[') &&
+      !bucket[bucket.length - 1].name.includes(']')
+    ) {
+      bucket[bucket.length - 1].name = `${bucket[bucket.length - 1].name} ${line}`;
       continue;
     }
-    // Check if previous line was an unclosed tag continuation stored separately.
     if (
       line.endsWith(']') &&
-      names.length > 0 &&
-      /^\[/.test(names[names.length - 1].raw) &&
-      !names[names.length - 1].raw.endsWith(']')
+      bucket.length > 0 &&
+      /^\[/.test(bucket[bucket.length - 1].raw) &&
+      !bucket[bucket.length - 1].raw.endsWith(']')
     ) {
-      const prev = names.pop()!;
+      const prev = bucket.pop()!;
       const joinedTags = `${prev.raw} ${line}`.slice(1, -1);
-      if (names.length > 0) names[names.length - 1].tags.push(...splitTags(joinedTags));
+      if (bucket.length > 0) bucket[bucket.length - 1].tags.push(...splitTags(joinedTags));
       continue;
     }
-    // Trailing prose inside the weapons table (e.g. a second sentence ending with a period) belongs
-    // to an ability/reminder line, not a weapon name.
     if (/^One Shot\b/i.test(line) || /\.\s*$/.test(line)) continue;
 
-    names.push({ name: line, tags: [], raw: line });
+    bucket.push({ name: line, tags: [], raw: line });
   }
 
-  // 2. Read stat tuples and their `BS` (ranged) / `WS` (melee) header kind from the right sub-column.
-  const stats: { tuple: string[]; kind: 'ranged' | 'melee'; raw: string }[] = [];
+  // 2. Read stat tuples per kind from the right sub-column.
+  const statsByKind: Record<'ranged' | 'melee', { tuple: string[]; raw: string }[]> = {
+    ranged: [],
+    melee: [],
+  };
   let statKind: 'ranged' | 'melee' = 'ranged';
   for (const raw of statsCol) {
     const line = raw.trim();
@@ -498,31 +511,39 @@ function parseWeapons(
     if (tupleMatch) {
       const tuple = tupleMatch.slice(1, 7);
       const kind: 'ranged' | 'melee' = /^melee$/i.test(tuple[0]) ? 'melee' : statKind;
-      stats.push({ tuple, kind, raw: line });
+      statsByKind[kind].push({ tuple, raw: line });
       continue;
     }
-    // Unrecognised line inside the stat sub-column.
     if (!FOOTER_NOTE.test(line)) {
       issues.push({ path: 'weapons', detail: `${file}:${page}: ${line}` });
-      return { weapons: [], clean: false };
+      return { weapons: [], clean: false, rangedClean: false, meleeClean: false };
     }
   }
 
-  const count = Math.min(names.length, stats.length);
+  // 3. Pair each kind 1-to-1 when counts match; otherwise fall back that entire kind cleanly.
   const weapons: SheetWeapon[] = [];
-  for (let i = 0; i < count; i += 1) {
-    weapons.push(buildSheetWeapon(names[i].name, names[i].tags, stats[i].kind, stats[i].tuple));
-  }
-  const clean = names.length === stats.length;
-  if (!clean) {
-    for (const extra of names.slice(count)) {
-      issues.push({ path: 'weapons', detail: `${file}:${page}: ${extra.raw}` });
+  const kindClean: Record<'ranged' | 'melee', boolean> = { ranged: true, melee: true };
+  for (const kind of ['ranged', 'melee'] as const) {
+    const names = namesByKind[kind];
+    const stats = statsByKind[kind];
+    if (names.length !== stats.length) {
+      issues.push({
+        path: 'weapons',
+        detail: `${file}:${page}: ${kind} count mismatch: ${names.length} names vs ${stats.length} stat rows`,
+      });
+      kindClean[kind] = false;
+      continue;
     }
-    for (const extra of stats.slice(count)) {
-      issues.push({ path: 'weapons', detail: `${file}:${page}: ${extra.raw}` });
+    for (let i = 0; i < names.length; i += 1) {
+      weapons.push(buildSheetWeapon(names[i].name, names[i].tags, kind, stats[i].tuple));
     }
   }
-  return { weapons, clean };
+  return {
+    weapons,
+    clean: kindClean.ranged && kindClean.melee,
+    rangedClean: kindClean.ranged,
+    meleeClean: kindClean.melee,
+  };
 }
 
 function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargear'): SheetAbility[] {
@@ -634,7 +655,7 @@ function parseOptions(lines: string[]): string[] {
     if (/^[\u25a0\u2022●]/.test(line)) {
       bullets.push(line.replace(BULLET_LEAD, '').trim());
     } else if (/^[\u25e6\u25ab◦▪]/.test(line) && bullets.length > 0) {
-      bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} \u25ab ${line.replace(BULLET_LEAD, '').trim()}`;
+      bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} \u25e6 ${line.replace(BULLET_LEAD, '').trim()}`;
     } else if (bullets.length > 0) {
       bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} ${line}`;
     }
@@ -724,15 +745,41 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
     const headerLineIdx = frontKw.body.findIndex((l) => STAT_HEADER.test(l));
     const preBody = frontKw.body.slice(0, headerLineIdx);
     const statAndRest = frontKw.body.slice(headerLineIdx);
-    const bodyStart = statAndRest.findIndex((l, idx) => idx > 0 && /^\s*(?:RANGED WEAPONS|MELEE WEAPONS)\b/i.test(l));
-    const headerBand = bodyStart > 0 ? statAndRest.slice(0, bodyStart) : statAndRest;
-    const mainBody = bodyStart > 0 ? statAndRest.slice(bodyStart) : [];
+    const bodyStart = statAndRest.findIndex(
+      (l, idx) =>
+        idx > 0 &&
+        /^\s*(?:RANGED WEAPONS?|MELEE WEAPONS?|FORTIFICATION\b)/i.test(l)
+    );
+    const fallbackBodyStart =
+      bodyStart > 0
+        ? bodyStart
+        : statAndRest.findIndex(
+            (l, idx) => idx > 0 && /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/.test(l)
+          );
+    const headerBand = fallbackBodyStart > 0 ? statAndRest.slice(0, fallbackBodyStart) : statAndRest;
+    const mainBody = fallbackBodyStart > 0 ? statAndRest.slice(fallbackBodyStart) : [];
 
     const parsedStats = parseStatlines(headerBand, name, file, front.page, issues);
 
-    // Split mainBody at ABILITIES / CORE ABILITIES / ARMY RULES column directly (no leftward
-    // snap into weapon table columns).
-    const abCol = colOf(mainBody, /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/, 25);
+    // Split mainBody at ABILITIES / CORE ABILITIES / ARMY RULES column. Allow at most 2 chars
+    // leftward snap into a clean whitespace gutter (fixes `equipped` starting 1 char left of
+    // `ABILITIES` on 1-page cards without slicing through `D` or `FACTION:`).
+    const rawAbCol = colOf(mainBody, /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/, 25);
+    const dEndCols = mainBody
+      .map((l) => /\bRANGE\s+A\s+(?:BS|WS)\s+S\s+AP\s+D\b/i.exec(l))
+      .filter((m): m is RegExpExecArray => m !== null)
+      .map((m) => m.index + m[0].length + 2);
+    const minFrontCol = dEndCols.length ? Math.max(...dEndCols) : 25;
+    let abCol = rawAbCol;
+    if (rawAbCol !== null) {
+      const floor = Math.max(minFrontCol, rawAbCol - 2);
+      for (let c = rawAbCol; c >= floor; c -= 1) {
+        const cleanBoundary = mainBody.every(
+          (l) => l.length <= c || l[c - 1] === ' ' || l[c] === ' '
+        );
+        if (cleanBoundary) abCol = c;
+      }
+    }
     const { left: frontLeft, right: frontRight } =
       abCol !== null ? splitAt(mainBody, abCol) : { left: mainBody, right: [] };
 
@@ -838,6 +885,8 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       statsClean: parsedStats.clean,
       invulnerableClean: inv.clean && parsedStats.clean,
       weaponsClean: parsedWeapons.clean,
+      rangedWeaponsClean: parsedWeapons.rangedClean,
+      meleeWeaponsClean: parsedWeapons.meleeClean,
       keywordsClean,
       factionKeywordsClean,
       abilitiesClean: abilities.length > 0,

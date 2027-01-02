@@ -129,9 +129,10 @@ export function buildModels(
       if (claim.max !== undefined) maxes[src] = claim.max;
       if (claim.unfit !== undefined) unfit.push(src);
     }
+    // Display name precedence: gdc -> wahapedia -> kdc -> factionPack (never overwrite Chaos Titan name).
     const name =
-      packClaim?.name ??
       sheets.map((s) => names[s.source as Source]).find((n) => n !== undefined) ??
+      packClaim?.name ??
       leading.name;
     const id = nextId(slugify(name));
     const path = `models[${id}]`;

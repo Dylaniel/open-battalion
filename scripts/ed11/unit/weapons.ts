@@ -120,15 +120,22 @@ function weapon(
   // Names are taken from the text sources first: `sheets` is in that order.
   const unofficialSheets = sheets.filter((s) => s.source !== 'faction-pack');
   const have = unofficialSheets.map((s) => s.source as Source).filter((s) => rows[s]);
-  const packRow = pack?.weaponsClean ? rows['faction-pack'] : undefined;
+  // Whole-kind fallback: only use pack values for a kind that parsed cleanly.
+  const kindClean =
+    pack !== undefined &&
+    (kind === 'ranged'
+      ? (pack.rangedWeaponsClean ?? pack.weaponsClean)
+      : (pack.meleeWeaponsClean ?? pack.weaponsClean));
+  const packRow = kindClean ? rows['faction-pack'] : undefined;
   const allHave = sheets.map((s) => s.source).filter((s) => rows[s]);
-  const name = packRow?.name ?? rows[allHave[0]]!.name;
+  // Display name precedence: gdc -> wahapedia -> kdc -> factionPack.
+  const name = have.length > 0 ? rows[have[0]]!.name : rows[allHave[0]]!.name;
   const lacking = unofficialSheets.map((s) => s.source as Source).filter((s) => !rows[s]);
-  if (lacking.length || (pack?.weaponsClean && !packRow)) {
+  if (lacking.length || (kindClean && !packRow)) {
     const shown: ReportStatements = {
       ...Object.fromEntries(have.map((s) => [s, rows[s]!.name])),
       ...Object.fromEntries(lacking.map((s) => [s, NO_ROW])),
-      ...(pack?.weaponsClean && { factionPack: packRow ? packRow.name : NO_ROW }),
+      ...(kindClean && { factionPack: packRow ? packRow.name : NO_ROW }),
     };
     findings.differ('weapon-missing', path, shown);
   }
@@ -220,7 +227,17 @@ export function bareNames(rows: SheetWeapon[]): SheetWeapon[] {
 }
 
 export function buildWeapons(sheets: Sheet[], findings: Findings, pack?: PackSheet): Weapon[] {
-  const allSheets = pack?.weaponsClean ? [pack.sheet, ...sheets] : sheets;
+  const cleanPackWeapons = pack
+    ? pack.sheet.weapons.filter((w) =>
+        w.kind === 'ranged'
+          ? (pack.rangedWeaponsClean ?? pack.weaponsClean)
+          : (pack.meleeWeaponsClean ?? pack.weaponsClean)
+      )
+    : [];
+  const allSheets =
+    pack && cleanPackWeapons.length > 0
+      ? [{ ...pack.sheet, weapons: cleanPackWeapons }, ...sheets]
+      : sheets;
   // Rows are grouped by melee or ranged and the loose name (so names differing only in number
   // fall together); within a group, profiles are paired by their values.
   const byName = new Map<

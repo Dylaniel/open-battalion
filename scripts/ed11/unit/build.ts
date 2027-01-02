@@ -171,6 +171,8 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
         statsClean: packCard.statsClean,
         invulnerableClean: packCard.invulnerableClean,
         weaponsClean: packCard.weaponsClean,
+        rangedWeaponsClean: packCard.rangedWeaponsClean,
+        meleeWeaponsClean: packCard.meleeWeaponsClean,
         keywordsClean: packCard.keywordsClean,
         factionKeywordsClean: packCard.factionKeywordsClean,
         abilitiesClean: packCard.abilitiesClean,

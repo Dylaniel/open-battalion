@@ -97,6 +97,8 @@ export interface PackSheet {
   statsClean: boolean;
   invulnerableClean: boolean;
   weaponsClean: boolean;
+  rangedWeaponsClean?: boolean;
+  meleeWeaponsClean?: boolean;
   keywordsClean: boolean;
   factionKeywordsClean: boolean;
   abilitiesClean: boolean;

@@ -204,9 +204,10 @@ describe('faction pack precedence in buildUnit', () => {
       { official, id: 'lamp-warden', pack: card, kdc, gdc: null, waha: null },
       { official: [official], slugs: new Map([[official.id, 'lamp-warden']]), rulings: [] }
     );
+    // Display name precedence prefers kdc (`Warden`) over pack (`Lamp Warden`).
     expect(built.record.statlines[0].toughness).toBe(4);
     const diff = built.findings.list.find(
-      (f) => f.category === 'disagreement' && f.path === 'statlines[lamp-warden].toughness'
+      (f) => f.category === 'disagreement' && f.path === 'statlines[warden].toughness'
     );
     expect(diff).toMatchObject({
       result: '4',
@@ -254,5 +255,39 @@ describe('faction pack precedence in buildUnit', () => {
     expect(cards[0].sheet.loadout).toEqual(['Every model is equipped with: 1 flamer.']);
     expect(cards[0].sheet.abilities.find((a) => a.name === 'Test')?.text).toBe('This model’s rule.');
     expect(cards[1].name).toBe('NEXT UNIT');
+  });
+
+  it('uses ◦ for sub-choices, reads singular weapon headers, and falls back only the mismatched kind', () => {
+    const doc = [
+      'SINGULAR CARD',
+      '',
+      'M   T   SV  W   LD  OC',
+      '6"  4   3+  3   6+  1',
+      '',
+      'RANGED WEAPON            RANGE A BS S AP D      ABILITIES',
+      'First gun                 24"  1 3+ 4 0 1       CORE: Leader',
+      'Second gun',
+      '',
+      'MELEE WEAPON             RANGE A WS S AP D',
+      'Blade                    Melee 3 3+ 4 -1 1',
+      '\f',
+      'SINGULAR CARD',
+      '',
+      'WARGEAR OPTIONS                                 UNIT COMPOSITION',
+      '■ 1 model can take one of the following:        ■ 1 Singular Card',
+      '  ◦ 1 lamp',
+      '  ◦ 1 bell',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.rangedWeaponsClean).toBe(false);
+    expect(card.meleeWeaponsClean).toBe(true);
+    expect(card.sheet.weapons.map((w) => w.name)).toEqual(['Blade']);
+    expect(card.issues).toEqual([
+      { path: 'weapons', detail: 'test.txt:1: ranged count mismatch: 2 names vs 1 stat rows' },
+    ]);
+    expect(card.sheet.options).toEqual([
+      '1 model can take one of the following: \u25e6 1 lamp \u25e6 1 bell',
+    ]);
   });
 });
