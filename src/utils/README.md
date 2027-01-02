@@ -87,16 +87,17 @@ The screen works by model type; the per-group modules underneath judge every lim
 | File | Owns |
 |---|---|
 | `armyIO.ts` | Export, and the sync half of import: untrusted text to stored armies plus warnings |
-| `armyImport.ts` | The async half: hydrate, check the ceiling, collect warnings. Never rejects |
+| `armyImport.ts` | Async half: hydrate, ceiling, warnings; never rejects |
+| `portToEleventh.ts` | Non-destructive 10th -> 11th translator: faction/size/unit mapping, `planPortToEleventh`, `finalizePortedArmy`, `portArmyFromJson` |
 | `armyFileName.ts` | Safe download file names |
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load (and whether it failed), and whether the loaded units are current. The whole roster comes beside the list (`rosterUnits`) |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
 | `hooks/useRemovedPicks.ts` | The unit screen's "Removed" line: cleared when the stored list is put back or replaced |
-| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testWargearFindings.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts`, `src/utils/eleventhHydration.test.ts` | Tests only: fake `Storage`; `HAS_REAL_DATA` (`src/data/public/`) and `HAS_PRIVATE_DATA` (optional private link); 11th registry helper; findings helper; synthetic unit builders (`testCrucibleUnit.ts`, `testItemUnit.ts`); oracle for `typeRemoval.sweep.test.ts`; full 30-faction 11th hydration/paid-item/round-trip audit |
+| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testWargearFindings.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts`, `eleventhHydration.test.ts` | Tests only: fake `Storage`; `HAS_REAL_DATA` (`src/data/public/`) / `HAS_PRIVATE_DATA`; 11th registry & findings helpers; unit builders (`testCrucibleUnit.ts`, `testItemUnit.ts`); removal sweep oracle; 30-faction 11th audit |
 
 ## Data flow
 
-- **Catalogue:** `factions-v3/<slug>.json` -> `loadRoster(roster, edition)` -> `useFactionUnits(edition, faction, subFaction)`. The faction file importer and generic units are the edition's own (`../editions/`). `loadRoster` returns a new array each call but shares the unit objects, so never mutate them. It rejects when a faction file fails to load (a retry works); the hook then gives generic units only, with `failed`.
+- **Catalogue:** `factions-v3/<slug>.json` -> `loadRoster(roster, edition)` -> `useFactionUnits(edition, faction, subFaction)`. Each edition supplies its importer and generic units (`../editions/`). `loadRoster` returns a new array sharing cached unit objects (never mutate). On load failure it rejects (retryable) and the hook falls back to generic units with `failed`.
 - **Adding a unit:** `createArmyUnit` starts at the minimum size (a unit with `modelSwap` at the standard make-up, `getStartingComposition`) with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
 - **In memory:** `OpenBattalionApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
@@ -129,7 +130,7 @@ The rules files hold the storage, import and points invariants. Also:
 - **Unit ids:** they are unique within an army and mean nothing (`generateArmyUnitId`, `ensureUniqueUnitIds`): never read a datasheet or anything else out of one. `deleteUnit` filters by id, so a duplicate id would delete both units.
 - **Faction or chapter data:** `subFactions.ts` is used by load, import, `useFactionUnits`, the picker and `factionChange.ts`. A datasheet renamed in one roster only is no longer the same one to `factionChange.ts`. After a data change, `rosterConversion.sweep.test.ts` names units that can no longer be carried between rosters.
 - **Storage key or format:** also the `storage` listener in `OpenBattalionApp`, `useArmyViewState` and the backup key prefix.
-- **Export format:** files at every `schemaVersion` up to the current one must keep importing (`army-import.md`). A file with no `format` is refused.
+- **Export format:** every `schemaVersion` up to current must keep importing (`army-import.md`). Files without `format` are refused.
 
 ## Easy mistakes
 
@@ -147,4 +148,4 @@ The rules files hold the storage, import and points invariants. Also:
 - Test at the boundaries: minimum size, tier round-up, non-finite and negative points, unreadable stored text, oversize or hostile import.
 - Use `FakeStorage` (set `quota` or `failSet` to refuse writes), never the real `localStorage`.
 - For real units use `testRealData.ts`: `HAS_REAL_DATA` reads the tracked `src/data/public/` dataset (always present on a public clone); gate only tests that need `raw-data/` or verbatim prose on `HAS_PRIVATE_DATA`. Give a test over every unit its own timeout: 5 seconds is too short on a loaded machine.
-- `typeWargear.property.test.ts` and `typeRemoval.sweep.test.ts` walk every real unit (~30 s each; `SWEEP=full` ~2 min).
+- `typeWargear.property.test.ts`, `typeRemoval.sweep.test.ts`: every real unit (~30 s; `SWEEP=full` ~2 min).

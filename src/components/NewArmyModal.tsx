@@ -22,7 +22,18 @@ interface NewArmyModalProps {
   /** The Armies toggle's edition: a created army is of it. An imported one keeps the file's. */
   edition: ArmyEdition;
   onSubmit: (formData: Omit<Army, 'id'>) => void;
+  onPortFrom10th?: (army: Army) => void;
 }
+
+const emptyForm = (isEleventh: boolean) => ({
+  armyName: '',
+  faction: '',
+  subFaction: undefined as string | undefined,
+  detachment: '',
+  detachments: isEleventh ? ([] as string[]) : undefined,
+  battleSize: isEleventh ? ('strike-force' as BattleSize) : undefined,
+  note: '',
+});
 
 export default function NewArmyModal({
   isOpen,
@@ -30,18 +41,11 @@ export default function NewArmyModal({
   armyCount,
   edition,
   onSubmit,
+  onPortFrom10th,
 }: NewArmyModalProps) {
   const idPrefix = useId();
   const isEleventh = edition === '11th';
-  const [formData, setFormData] = useState({
-    armyName: '',
-    faction: '',
-    subFaction: undefined as string | undefined,
-    detachment: '',
-    detachments: isEleventh ? ([] as string[]) : undefined,
-    battleSize: isEleventh ? ('strike-force' as BattleSize) : undefined,
-    note: '',
-  });
+  const [formData, setFormData] = useState(() => emptyForm(isEleventh));
   // The raw text of the points field, checked on Create (see EditArmyModal).
   const [pointsText, setPointsText] = useState('2000');
   const [formError, setFormError] = useState<string | null>(null);
@@ -56,15 +60,7 @@ export default function NewArmyModal({
     setFormError(problem);
     if (problem !== null) return;
     onSubmit(buildNewArmy({ ...formData, points }, edition));
-    setFormData({
-      armyName: '',
-      faction: '',
-      subFaction: undefined,
-      detachment: '',
-      detachments: isEleventh ? [] : undefined,
-      battleSize: isEleventh ? 'strike-force' : undefined,
-      note: '',
-    });
+    setFormData(emptyForm(isEleventh));
     setPointsText('2000');
   };
 
@@ -148,7 +144,13 @@ export default function NewArmyModal({
         </div>
       </form>
 
-      <ImportArmyPanel armyCount={armyCount} onImported={onSubmit} duplicateOf={formError} />
+      <ImportArmyPanel
+        armyCount={armyCount}
+        onImported={onSubmit}
+        duplicateOf={formError}
+        edition={edition}
+        onPortFrom10th={onPortFrom10th}
+      />
     </SurfaceCard>
   );
 }

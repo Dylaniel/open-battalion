@@ -17,13 +17,21 @@ interface ArmyCardProps {
   onDelete: () => void;
   onView: () => void;
   onEdit: () => void;
+  onPort?: () => void;
   readOnly: boolean;
 }
 
 /** One army in the list, with its edition as a sideways bookmark on the right edge.
  * Delete asks first. */
-export default function ArmyCard({ army, onDelete, onView, onEdit, readOnly }: ArmyCardProps) {
-  const { canChange, canView } = listPermissions(readOnly);
+export default function ArmyCard({
+  army,
+  onDelete,
+  onView,
+  onEdit,
+  onPort,
+  readOnly,
+}: ArmyCardProps) {
+  const { canCreate, canChange, canView } = listPermissions(readOnly);
   const currentPoints = getArmyTotalPoints(army);
   const isOverPoints = currentPoints > army.points;
   const [confirming, setConfirming] = useState(false);
@@ -62,16 +70,23 @@ export default function ArmyCard({ army, onDelete, onView, onEdit, readOnly }: A
           <span className="sr-only"> edition</span>
         </span>
       </div>
-      <div className="mt-4 flex items-center justify-between">
-        <ActionButton
-          variant="danger"
-          size="sm"
-          onClick={() => setConfirming(true)}
-          disabled={!canChange}
-          title={canChange ? 'Delete Army' : READ_ONLY_REASON}
-        >
-          Delete Army
-        </ActionButton>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-2">
+          <ActionButton
+            variant="danger"
+            size="sm"
+            onClick={() => setConfirming(true)}
+            disabled={!canChange}
+            title={canChange ? 'Delete Army' : READ_ONLY_REASON}
+          >
+            Delete Army
+          </ActionButton>
+          {army.edition === '10th' && canCreate && canView && onPort !== undefined && (
+            <ActionButton variant="secondary" size="sm" onClick={onPort} title="Port to 11th">
+              Port to 11th
+            </ActionButton>
+          )}
+        </div>
         <div className="flex gap-2">
           <ActionButton
             variant="secondary"
