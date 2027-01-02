@@ -1,8 +1,8 @@
 # Batch 26 — Pre-11th foundations & shared contracts
 
-> Promoted on 2027-01-01 from `tasks/parking-lot.md` (Batches 1 PL, 2 PL, 3 PL, 6 PL, and 8 PL) plus the Custodian Guard vexilla entry from `tasks/known-issues.md`, ordered to settle shared engine, schema, export, storage, and wargear-UI contracts once before **Batch 27** (11th edition, formerly Batch 8).
+> **Complete & archived (2027-01-01):** All five tasks (`27.00`–`27.40`) have been implemented, reviewed, QA'd, merged to `main`, doc-synced, and archived in [`TASKS_ARCHIVE.md`](TASKS_ARCHIVE.md).
 >
-> **When a task starts,** move its entry into `tasks/tasks.md` if needed for archiving; `of-git.mjs archive` reads tasks from there.
+> Promoted on 2027-01-01 from `tasks/parking-lot.md` (Batches 1 PL, 2 PL, 3 PL, 6 PL, and 8 PL) plus the Custodian Guard vexilla entry from `tasks/known-issues.md`, ordered to settle shared engine, schema, export, storage, and wargear-UI contracts once before **Batch 27** (11th edition, formerly Batch 8).
 
 ## Rules for every task in this batch
 
@@ -13,15 +13,4 @@
 
 ---
 
-## 27.40 Buttons that say why and what to do
-
-*(Formerly Batch 2 PL; screen and wargear reasons; review + QA; 8 notes.)* Cleans up `typeReasons.ts`, touch-accessible reasons, and radio clearing so `28.60` inherits a clean wargear UI. Done when: every case in the notes shows a reason that, followed, makes the button work.
-
-- **A saved unit with too many models of one type, two small leftovers** *(from 21.00 QA, 2026-12-25, low; only a hand-edited save can hold such a unit, as far as known)*: while the unit as a whole is not above its largest size, the type's "-" can be off although the type is over its number (Sicarian Infiltrators with two Princeps in a unit of 5; Proteus Kill Team [Legends] with seven veterans). A way out exists (add a model first, or "Remove" a weapon), but the Princeps' reason says only "At the fewest models". And when "-" brings a type with a fixed number back to it, the counter goes and the keyboard focus should fall back to the page (`WargearTypeBlock.tsx`; read in the code, not tried).
-- **A disabled "-" that doesn't say what to do** *(from 21.24 QA, 2026-12-28, minor)*: "Can't remove with the current choices" shows on the Hernkyn Yaegir specialists while the squad has revolvers (press "-" on the revolver first) and on a new Crisis Battlesuits [Legends] Shas'ui's burst cannon (add another weapon first); Crisis Fireknife's Shas'vre gives no reason at all. A "+" that is closed because another model of the squad holds a swapped weapon says only "At its limit" (Command Squad [Legends]: put the plasma pistol back before the second pair of claws). Deathwatch Veterans saved at full size without their Sergeant: his "+" says "Not available with the current choices", not that a Veteran must go first (21.11 QA). `getItemReason` in `typeReasons.ts`.
-- **A checkbox's hint starts with "+" or "-"** *(from 21.97's QA, 2026-12-30, low)*: "+ also removes 2 Grenadier" sits beside a checkbox, which has no such button; the plural is missing too (`WargearEffectNote.tsx`, there since 8.04).
-- **"At its limit" on a weapon nobody carries** *(from 21.12's QA, 2026-12-28; low)*: when a shared limit blocks a "+", the reason doesn't say that another weapon used the limit up. The reasons are tooltips and screen-reader text, so a touch user sees none of them.
-- **A swap that is blocked without a reason** *(from 16.20 QA, 2026-12-22; there before)*: on the Krieg chainsword veteran, picking the plasma pistol greys out the bolt pistol and the reverse, and nothing says to go back to the laspistol first.
-- **Two minor `Broadside Battlesuits` UX notes from 21.14 browser QA** *(2026-12-29, low)*: under `Broadside Shas'vre`, the heading reads `Support Systems (0-2)` / `1 of 2` even when 1 Secondary Weapon + 1 Support System fill the shared cap of 2 (cap enforcement itself is accurate); and `Secondary Weapons` renders a radio group with no explicit "None" option to clear it back to 2 Support Systems.
-- **The "Removed" line gives no counts** *(from 21.95's QA, 2026-12-30, cosmetic)*: when one "-" takes two copies of a weapon, one with the model and one off by a limit, the line names it twice; the button's hint says "2".
-- **A "-" that is off without saying what to do first** *(from 21.93, 2026-12-29, low)*: with 8 Atalan Jackals and 2 Wolfquads the Jackals' "-" is rightly off, but the reason ("Can't remove more with the current choices") doesn't say that a Wolfquad has to go first.
+*All Batch 26 tasks (`27.00`, `27.10`, `27.20`, `27.30`, `27.40`) are complete and archived in [`TASKS_ARCHIVE.md`](TASKS_ARCHIVE.md).*

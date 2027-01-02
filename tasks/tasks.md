@@ -17,11 +17,11 @@
 
 ## Start here
 
-State on 2027-01-01: **Batches 17, 18, 21, 23, 24, and 25 are complete and archived** (last completed batch: **Batch 25**; last completed task: **`26.43`**). On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1970`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. `28.00` (formerly `11.56`, 11th edition) is half done on branch `task-11.56-all-factions`.
+State on 2027-01-01: **Batches 17, 18, 21, 23, 24, 25, and 26 are complete and archived** (last completed batch: **Batch 26**; last completed task: **`27.40`**). On 2027-01-01, open work was restructured to minimize repeated design work and renumbered sequentially starting at **Batch 26 / task `27.00`**. Print-check baseline on `main`: `NEW 0, GONE 0, WAITING 0, accepted 1966`, no task's differences. A clean `git clone` of `Dylaniel/open-battalion` runs wholly standalone using the committed prose-free 10th-edition dataset under `src/data/public/` (34 faction files + `chapterOverlays.json`, 2,262 units, zero verbatim GW rules prose), with `warhammerEditionData` serving strictly as the private library. `28.00` (formerly `11.56`, 11th edition) is half done on branch `task-11.56-all-factions`.
 
 **Order of work** *(renumbered 2027-01-01)*
 
-1. **Batch 26 — Pre-11th foundations & shared contracts (`27.00`–`27.40`)**: promotes Batches 8 PL, 1 PL (+ Custodian Guard from `known-issues.md`), 3 PL, 6 PL, and 2 PL to settle tooling, shared rules, prose-free export normalization, storage edge cases, and wargear reasons once before 11th edition. Detail: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md).
+1. ~~**Batch 26 — Pre-11th foundations & shared contracts (`27.00`–`27.40`)**~~: **complete & archived 2027-01-01.** Detail: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md).
 2. **Batch 27 — 11th edition implementation (`28.00`–`28.80`, formerly Batch 8)**: approved as a whole (merge each task once its gate and CI pass). Data first (`28.00` half done on `task-11.56-all-factions`, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50` (`28.51`–`28.53`), `28.60`, `28.70`, and last `28.80`. Plan and decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md).
 3. **Batch 28 — Finish 10th edition & retire its parser (`29.00`–`29.10`)**: `29.00` (10th enhancements, formerly `21.50`, reuses `28.52`'s picker), then `29.10` (retire 10th parser + surviving-code comments from Batch 7 PL).
 4. **Batch 29 — Two-edition UI polish (`30.00`–`30.10`)**: promotes Batches 4 PL and 5 PL so Battle Mode cards, `InSv` statlines, modals, sticky notices, and focus restoration are polished once across both editions. Detail: [`batch-29-ui-polish.md`](batch-29-ui-polish.md).
@@ -29,7 +29,7 @@ State on 2027-01-01: **Batches 17, 18, 21, 23, 24, and 25 are complete and archi
 
 *Optional unscheduled draft:* **Batch 31 — Automatic fresh-session handover (`32.00`, formerly Batch 22 / `24.00`)** — only needed ahead of Batch 27 if `24.01`'s 5-compaction handover feels insufficient. Detail: [`batch-22-session-handover.md`](batch-22-session-handover.md).
 
-Since Batch 23 the app reads only `src/data/public/`, so any 10th data change shows in the app, its tests and browser QA only after `export:public-data --source <data worktree>` on the task branch; the exported files are committed there and go through its review. Historical records: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md), [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md), [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md), [`21.60-audit-log.md`](21.60-audit-log.md), and [private archive](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/TASKS_ARCHIVE.md).
+Since Batch 23 the app reads only `src/data/public/`, so any 10th data change shows in the app, its tests and browser QA only after `export:public-data --source <data worktree>` on the task branch; the exported files are committed there and go through its review. Historical records: [`batch-18-10th-print-faults.md`](batch-18-10th-print-faults.md), [`batch-21-guards-and-audit-fixes.md`](batch-21-guards-and-audit-fixes.md), [`batch-23-public-standalone-data.md`](batch-23-public-standalone-data.md), [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md), [`21.60-audit-log.md`](21.60-audit-log.md), and [private archive](https://github.com/Dylaniel/warhammerEditionData/blob/main/tasks/TASKS_ARCHIVE.md).
 
 **Where things are** (live branches and free/dirty state: run `node .claude/skills/orchestrator-merge/scripts/of-git.mjs status` and, in the data repo, `git worktree list`; static link notes below, folders in `C:/Users/xboxl/projects/warhammerProject/`):
 
@@ -56,16 +56,6 @@ These block nothing.
 ## Open work, by batch
 
 Tasks run in the order listed; numbering is in Process decisions.
-
-## Batch 26 — Pre-11th foundations & shared contracts
-
-Full notes and acceptance criteria: [`batch-26-pre-11th-foundations.md`](batch-26-pre-11th-foundations.md). Ordered to settle shared contracts once before Batch 27 (11th edition).
-
-- [ ] **27.40 Buttons that say why and what to do** *(formerly Batch 2 PL; screen and wargear reasons; review + QA; 8 notes)*. Improves disabled `+`/`-` reasons (and touch visibility), checkbox hints, `Broadside Battlesuits` heading/clear option, "Removed" counts, and over-limit focus/reason leftovers.
-
----
-
-**Batch 26 (end)**
 
 *(**Batch 27 — 11th edition implementation, `28.00`–`28.80`, formerly Batch 8** is tracked in [`batch-8-11th-edition.md`](batch-8-11th-edition.md) until each primary task starts or `28.00` resumes.)*
 
