@@ -20,13 +20,17 @@ export const getCategoryRoles = (category: string): Unit['role'][] | null => {
 };
 
 /**
- * Whether the picker offers `unit` under `category`: an allied unit (`Unit.allyGroup`) under
- * Allied Units only, every other by its role.
+ * Whether the picker offers `unit` under `category`: an allied unit (`Unit.allyGroup`, or 11th
+ * `alliedRule` / `alliedPoints`) under Allied Units only, every other by its role.
  */
 export const isOfferedUnder = (unit: Unit, category: string): boolean => {
-  if (category === 'Allied Units') return unit.allyGroup !== undefined;
+  const isAllied =
+    unit.allyGroup !== undefined ||
+    unit.alliedRule !== undefined ||
+    unit.alliedPoints !== undefined;
+  if (category === 'Allied Units') return isAllied;
   const roles = getCategoryRoles(category);
-  return unit.allyGroup === undefined && (roles === null || roles.includes(unit.role));
+  return !isAllied && (roles === null || roles.includes(unit.role));
 };
 
 // Get the army's units for a category

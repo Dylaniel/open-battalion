@@ -331,7 +331,7 @@ describe.runIf(HAS_REAL_DATA)('schemaVersion 1 to 5 envelopes keep every choice'
     expect(outcome.saveBlocked).toBe(false);
     expect(backupKeys(storage)).toEqual([]);
     expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
-    expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(9);
+    expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(10);
     expect(v2Armies(storage)).toEqual(expected);
   });
 });
@@ -457,7 +457,7 @@ describe('reading armies-v2', () => {
       expect(storage.getItem(ARMIES_V2_KEY)).toBe(text);
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
       const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-      expect(saved.schemaVersion).toBe(9);
+      expect(saved.schemaVersion).toBe(10);
       expect(saved.armies[0].battleline[0].name).toBe('Beast Snagga Boyz');
       expect('wargear' in saved.armies[0].battleline[0]).toBe(false);
       // And what the next load sees is the same army.
@@ -503,16 +503,16 @@ describe('reading armies-v2', () => {
       });
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
       const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-      expect(saved.schemaVersion).toBe(9);
+      expect(saved.schemaVersion).toBe(10);
       expect(saved.armies[0].otherDatasheets[0].wargear).toEqual({
         'sternguard-veteran-sergeant': { 'weapon-option-combi-weapon': 1 },
       });
     }
   );
 
-  it('refuses a version 10 envelope with the newer-version notice and writes nothing', async () => {
+  it('refuses a version 11 envelope with the newer-version notice and writes nothing', async () => {
     const storage = newStorage();
-    const text = v2Of([storedArmy()], 10);
+    const text = v2Of([storedArmy()], 11);
     storage.setItem(ARMIES_V2_KEY, text);
     storage.writes.length = 0;
     const outcome = await loadArmiesFromStorage(storage, load);
@@ -749,7 +749,7 @@ describe('saveArmiesToStorage', () => {
     const storage = newStorage();
     expect(saveArmiesToStorage(storage, armies)).toBeNull();
     const text = storage.getItem(ARMIES_V2_KEY) as string;
-    expect(text).toBe(JSON.stringify({ schemaVersion: 9, armies: [JSON.parse(text).armies[0]] }));
+    expect(text).toBe(JSON.stringify({ schemaVersion: 10, armies: [JSON.parse(text).armies[0]] }));
     expect(JSON.parse(text).armies[0]).toMatchObject({ id: 'legacy-0', armyName: 'Test Army' });
   });
 
@@ -1199,7 +1199,7 @@ describe.runIf(HAS_REAL_DATA)('units edited by model type (task 8.03)', { timeou
     const storage = newStorage();
     expect(saveArmiesToStorage(storage, armies)).toBeNull();
     const saved = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-    expect(saved.schemaVersion).toBe(9);
+    expect(saved.schemaVersion).toBe(10);
     // Stored as per-group composition and picks: no type-level field exists.
     expect(Object.keys(saved.armies[0].otherDatasheets[0]).sort()).toEqual(
       ['composition', 'datasheetId', 'instanceId', 'name', 'wargear'].sort()
@@ -1326,7 +1326,7 @@ describe('the trimmed stored format (schema version 5, task 15.10)', () => {
       // Exactly what may differ: the version, the added edition (10th), a roster equal to the
       // army's and empty options.
       const expected = JSON.parse(V4_TEXT);
-      expected.schemaVersion = 9;
+      expected.schemaVersion = 10;
       const { id, armyName, ...rest } = expected.armies[0];
       const army = { id, armyName, edition: '10th', ...rest };
       expected.armies = [army];
@@ -1443,7 +1443,7 @@ describe('the stored army edition (schema version 6, task 11.02)', () => {
       expect(outcome.armies[0].edition).toBe('10th');
       expect(outcome.armies[0].battleline[0].totalPoints).toBe(80);
       expect(saveArmiesToStorage(storage, outcome.armies)).toBeNull();
-      expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(9);
+      expect(JSON.parse(storage.getItem(ARMIES_V2_KEY) as string).schemaVersion).toBe(10);
       expect(savedArmy(storage).edition).toBe('10th');
       expect(backups(storage)).toEqual([]);
     }
@@ -1958,7 +1958,7 @@ describe('11th enhancement persistence (task 28.52, schemaVersion 9)', () => {
       };
       expect(saveArmiesToStorage(storage, [loadedArmy])).toBeNull();
       const raw = JSON.parse(storage.getItem(ARMIES_V2_KEY) as string);
-      expect(raw.schemaVersion).toBe(9);
+      expect(raw.schemaVersion).toBe(10);
       expect(raw.armies[0].characters[0].enhancement).toEqual({
         detachment: 'Strike Detachment',
         id: 'enh-1',

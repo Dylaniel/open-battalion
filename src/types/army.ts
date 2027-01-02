@@ -401,6 +401,40 @@ export interface AttachTarget {
   targetFaction: string | null; // The faction of that datasheet; null with `targetId`
 }
 
+/** Keyword-count cap for an 11th-edition allied force (`warhammerEditionData/11th/rules/*.json`). */
+export interface AlliedKeywordLimit {
+  keyword: string;
+  battle_size: string;
+  max_count: number;
+  exemptions?: readonly {
+    donor_keywords: readonly string[];
+    receiver_keywords: readonly string[];
+  }[];
+}
+
+/** One unit entry in an 11th-edition allied rule (`warhammerEditionData/11th/rules/*.json`). */
+export interface AlliedUnitRef {
+  officialId?: string;
+  targetFaction: string;
+  targetId: string;
+  copyPointTiers?: CopyPointBracket[];
+  paidWargear?: readonly unknown[];
+}
+
+/** Metadata for one 11th-edition allied option (`warhammerEditionData/11th/rules/*.json`). */
+export interface AlliedOption {
+  id: string;
+  name: string;
+  sourceFactions: readonly string[];
+  detachments: readonly string[];
+  units: readonly AlliedUnitRef[];
+  keywordLimits?: readonly AlliedKeywordLimit[];
+  cannotBeWarlord: boolean;
+  cannotTakeEnhancements: boolean;
+  exclusive: boolean;
+  crossChecked?: boolean;
+}
+
 /** The capacity that holds while a model carries one option (`Unit.transportCapacityWith`). */
 export interface LoadoutCapacity {
   modelGroupId: string;
@@ -515,14 +549,22 @@ interface Unit {
   // --- 11th edition datasheet fields (from the data, never stored) ---
   copyPointTiers?: CopyPointBracket[]; // Prices that depend on which copy the unit is
   wargearPoints?: Record<string, number>; // Price per copy of a paid item, by item key; every copy carried is charged
+  isLeader?: boolean; // Datasheet flag for 11th Leader attachment role
+  isSupport?: boolean; // Datasheet flag for 11th Support attachment role
   leaderTargets?: AttachTarget[]; // Units this one can join as their Leader
   supportTargets?: AttachTarget[]; // Units this one can join as their Support
+  alliedPoints?: number; // Alternate points cost when taken as an allied unit (e.g. IMPERIUM requisition)
+  alliedRule?: string; // Allied rule id/name granting access to this unit
+  cannotBeWarlord?: boolean; // Allied rule flag forbidding Warlord designation
+  cannotTakeEnhancements?: boolean; // Allied rule flag forbidding enhancements
   isLegends?: boolean; // A Legends datasheet
   isEpicHero?: boolean; // Datasheet flag for 11th copy/enhancement limits
   keywords?: readonly string[]; // Optional unit keywords (e.g. CHARACTER, EPIC HERO)
   factionKeywords?: readonly string[]; // Optional faction keywords for Army Faction check
   /** Army units only (11th): assigned enhancement; stored as `StoredEnhancement` (no price/prose). */
   enhancement?: UnitEnhancement;
+  /** Army units only (11th): instance id of the Bodyguard this Leader/Support is attached to. */
+  attachedToUnitId?: string;
 }
 
 export type { Unit, UnitRole, UnitStats, UnitOption, Weapon };

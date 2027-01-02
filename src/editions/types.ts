@@ -1,4 +1,4 @@
-import type { Army, ArmyEdition, DetachmentMeta, Unit } from '../types/army';
+import type { AlliedOption, Army, ArmyEdition, DetachmentMeta, Unit } from '../types/army';
 import type { ArmyCompositionWarning } from '../utils/armyCompositionWarnings';
 import type { ChapterOverlay } from './chapterOverlays';
 
@@ -107,6 +107,8 @@ export interface EditionDefinition {
   readonly armyRules: ArmyRules | null;
   /** Null while the edition's ally limits aren't in the app: nothing is then refused or warned. */
   readonly allyRules: AllyRules | null;
+  /** Optional 11th-edition allied options keyed by faction id/name (`warhammerEditionData/11th/rules/*.json`). */
+  readonly allyOptions11e?: Readonly<Record<string, readonly AlliedOption[]>>;
   readonly calculateArmyPoints: (army: Army) => number;
   readonly getCompositionWarnings: (army: Army) => ArmyCompositionWarning[];
 }

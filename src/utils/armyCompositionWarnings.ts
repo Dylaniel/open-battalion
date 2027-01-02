@@ -36,6 +36,8 @@ export type ArmyCompositionWarningKind =
   | 'detachment-unique'
   | 'enhancement-limit'
   | 'enhancement-rule'
+  | 'attachment-rule'
+  | 'ally-rule'
   /** Added by `factionChange.ts`, which needs the loaded roster. */
   | 'wrong-roster';
 

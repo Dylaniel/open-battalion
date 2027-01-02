@@ -173,3 +173,81 @@ describe('getArmyCompositionWarnings decoupling (parking-lot fix)', () => {
     expect(warnings).toEqual([]);
   });
 });
+
+describe('11th attachment and ally warnings (task 28.53)', () => {
+  it('warns on unattached Support, illegal/dangling attachments, >1 Leader/Support, and >1 group enhancement', () => {
+    const bg = makeUnit('bg-1', {
+      datasheetId: 'intercessor-squad',
+      name: 'Intercessors',
+      role: 'TROOPS',
+      enhancement: { detachment: 'Det A', id: 'up1', name: 'Gear', points: 5, upgrade: true },
+    });
+    const unattachedSupport = makeUnit('sup-solo', {
+      name: 'Solo Apothecary',
+      role: 'HQ',
+      isSupport: true,
+    });
+    const l1 = makeUnit('l1', {
+      name: 'Captain',
+      role: 'HQ',
+      isLeader: true,
+      attachedToUnitId: 'bg-1',
+      leaderTargets: [{ name: 'Intercessors', targetId: 'intercessor-squad', targetFaction: null }],
+      enhancement: { detachment: 'Det A', id: 'e1', name: 'Blade', points: 20 },
+    });
+    const l2 = makeUnit('l2', {
+      name: 'Lieutenant',
+      role: 'HQ',
+      isLeader: true,
+      attachedToUnitId: 'bg-1',
+      leaderTargets: [{ name: 'Intercessors', targetId: 'intercessor-squad', targetFaction: null }],
+    });
+    const wrongTarget = makeUnit('l3', {
+      name: 'Wrong Leader',
+      role: 'HQ',
+      isLeader: true,
+      attachedToUnitId: 'bg-1',
+      leaderTargets: [{ name: 'Other', targetId: 'other-squad', targetFaction: null }],
+    });
+    const dangling = makeUnit('l4', {
+      name: 'Ghost Leader',
+      role: 'HQ',
+      isLeader: true,
+      attachedToUnitId: 'missing-bg',
+    });
+
+    const warnings = get11thCompositionWarnings(
+      makeArmy({
+        characters: [unattachedSupport, l1, l2, wrongTarget, dangling],
+        battleline: [bg],
+      }),
+      META
+    );
+    const msgs = warnings.filter((w) => w.kind === 'attachment-rule').map((w) => w.message);
+    expect(msgs.some((m) => m.includes('Solo Apothecary') && m.includes('must be attached'))).toBe(
+      true
+    );
+    expect(msgs.some((m) => m.includes('Ghost Leader') && m.includes('no longer available'))).toBe(
+      true
+    );
+    expect(msgs.some((m) => m.includes('Wrong Leader') && m.includes('cannot attach'))).toBe(true);
+    expect(msgs.some((m) => m.includes('3 Leaders attached'))).toBe(true);
+    expect(msgs.some((m) => m.includes('2 enhancements'))).toBe(true);
+  });
+
+  it('warns when an allied unit violates cannotBeWarlord or cannotTakeEnhancements', () => {
+    const ally = makeUnit('ally-1', {
+      name: 'Callidus Assassin',
+      role: 'HQ',
+      isWarlord: true,
+      cannotBeWarlord: true,
+      cannotTakeEnhancements: true,
+      enhancement: { detachment: 'Det A', id: 'e1', name: 'Relic', points: 10 },
+    });
+    const warnings = get11thCompositionWarnings(makeArmy({ characters: [ally] }), META);
+    const allyWarnings = warnings.filter((w) => w.kind === 'ally-rule');
+    expect(allyWarnings).toHaveLength(2);
+    expect(allyWarnings.some((w) => w.message.includes('cannot be your Warlord'))).toBe(true);
+    expect(allyWarnings.some((w) => w.message.includes('cannot take enhancements'))).toBe(true);
+  });
+});

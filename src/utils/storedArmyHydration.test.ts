@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, it, expect } from 'vitest';
 import type { Army, ArmyEdition, ModelGroup, Unit, UnitOption } from '../types/army';
 import { ARMIES_SCHEMA_VERSION } from '../types/storedArmy';
 import type { StoredArmy, StoredUnit } from '../types/storedArmy';
-import { isKnownRoster } from './rosterLoader';
+import { isKnownRoster, rosterKey } from './rosterLoader';
 import type { RosterLoader } from './rosterLoader';
 import { createRealDataLoader, HAS_REAL_DATA } from './testRealData';
 import { CATEGORIES } from './armyUnitIds';
@@ -1728,7 +1728,7 @@ describe('a version 7 army and a datasheet with starting picks (task 21.24)', ()
   const index = buildRosterIndex([sheet]);
 
   it('keeps the schema version, and adds no pick to a stored unit', () => {
-    expect(ARMIES_SCHEMA_VERSION).toBe(9);
+    expect(ARMIES_SCHEMA_VERSION).toBe(10);
     const records = [
       storedUnit({ instanceId: 'bare', datasheetId: 'boyz', name: 'Boyz' }),
       storedUnit({
@@ -1743,5 +1743,70 @@ describe('a version 7 army and a datasheet with starting picks (task 21.24)', ()
       const { unit } = hydrateUnit(stored, index, 'battleline');
       expect(toStoredUnit(unit, stored.roster)).toEqual(own(stored));
     });
+  });
+
+  it('preserves valid and stub attachedToUnitId links while clearing dangling non-stub links', () => {
+    const bodyguard = { ...sheet, id: 'bg-sheet', name: 'Intercessors', role: 'TROOPS' as const };
+    const leader = {
+      ...sheet,
+      id: 'ldr-sheet',
+      name: 'Captain',
+      role: 'HQ' as const,
+      isLeader: true,
+    };
+    const rosterIndex = buildRosterIndex([bodyguard, leader]);
+    const indexes = new Map([[rosterKey('11th', 'Space Marines'), rosterIndex]]);
+    const storedArmy = {
+      id: 'a-11',
+      armyName: 'Attach Test',
+      edition: '11th' as const,
+      faction: 'Space Marines',
+      detachment: 'Gladius',
+      points: 2000,
+      characters: [
+        storedUnit({
+          instanceId: 'l-ok',
+          datasheetId: 'ldr-sheet',
+          roster: 'Space Marines',
+          name: 'Captain',
+          attachedToUnitId: 'bg-1',
+        }),
+        storedUnit({
+          instanceId: 'l-dangling',
+          datasheetId: 'ldr-sheet',
+          roster: 'Space Marines',
+          name: 'Captain',
+          attachedToUnitId: 'gone-id',
+        }),
+        storedUnit({
+          instanceId: 'stub-1',
+          datasheetId: 'missing-ds',
+          roster: 'Space Marines',
+          name: 'Missing',
+          attachedToUnitId: 'gone-id',
+        }),
+      ],
+      battleline: [
+        storedUnit({
+          instanceId: 'bg-1',
+          datasheetId: 'bg-sheet',
+          roster: 'Space Marines',
+          name: 'Intercessors',
+        }),
+      ],
+      dedicatedTransports: [],
+      otherDatasheets: [],
+      alliedUnits: [],
+    };
+    const hydrated = hydrateArmyWithRosters(storedArmy, indexes);
+    expect(hydrated.army.characters[0].missingDatasheet).toBeUndefined();
+    expect(hydrated.army.characters[0].attachedToUnitId).toBe('bg-1');
+    expect(hydrated.army.characters[1].missingDatasheet).toBeUndefined();
+    expect(hydrated.army.characters[1].attachedToUnitId).toBeUndefined();
+    expect(hydrated.army.characters[2].missingDatasheet).toBe(true);
+    expect(hydrated.army.characters[2].attachedToUnitId).toBe('gone-id');
+    expect(toStoredUnit(hydrated.army.characters[2], 'Space Marines').attachedToUnitId).toBe(
+      'gone-id'
+    );
   });
 });

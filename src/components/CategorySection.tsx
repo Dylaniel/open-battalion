@@ -9,6 +9,7 @@ import SurfaceCard from './SurfaceCard';
 interface CategorySectionProps {
   army: Army;
   copyIndexById: ReadonlyMap<string, number>;
+  unitNamesById?: ReadonlyMap<string, string>;
   category: string;
   categoryUnits: Unit[];
   availableUnits: Unit[];
@@ -19,6 +20,8 @@ interface CategorySectionProps {
   onSelectUnit: (unitId: string) => void;
   onToggleMenu: (unitId: string) => void;
   onCloseMenu: () => void;
+  onOpenAttach?: (unitId: string) => void;
+  onDetach?: (unitId: string) => void;
   onDuplicate: (unit: Unit) => void;
   onMakeWarlord: (unitId: string) => void;
   onDelete: (unitId: string) => void;
@@ -28,6 +31,7 @@ interface CategorySectionProps {
 export default function CategorySection({
   army,
   copyIndexById,
+  unitNamesById,
   category,
   categoryUnits,
   availableUnits,
@@ -38,6 +42,8 @@ export default function CategorySection({
   onSelectUnit,
   onToggleMenu,
   onCloseMenu,
+  onOpenAttach,
+  onDetach,
   onDuplicate,
   onMakeWarlord,
   onDelete,
@@ -84,11 +90,19 @@ export default function CategorySection({
                 key={unit.id}
                 unit={unit}
                 category={category}
+                edition={army.edition}
                 copyOrdinal={copyOrdinal}
+                attachedToName={
+                  unit.attachedToUnitId !== undefined
+                    ? unitNamesById?.get(unit.attachedToUnitId)
+                    : undefined
+                }
                 isMenuOpen={openMenuId === unit.id}
                 onSelect={() => onSelectUnit(unit.id)}
                 onToggleMenu={() => onToggleMenu(unit.id)}
                 onCloseMenu={onCloseMenu}
+                onOpenAttach={onOpenAttach ? () => onOpenAttach(unit.id) : undefined}
+                onDetach={onDetach ? () => onDetach(unit.id) : undefined}
                 onDuplicate={() => onDuplicate(unit)}
                 onMakeWarlord={() => onMakeWarlord(unit.id)}
                 onDelete={() => onDelete(unit.id)}

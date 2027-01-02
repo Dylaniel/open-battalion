@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
-import { Unit } from '../types/army';
+import { ArmyEdition, Unit } from '../types/army';
 import { getEnhancementPoints } from '../utils/armyPricing';
+import { isSupportUnit } from '../utils/unitAttachment';
 import { describeUnitComposition, getSafeUnitPoints } from '../utils/unitUtils';
 import { getUnitTypeWarnings } from '../utils/unitTypeWargear';
 import PointsBadge from './PointsBadge';
@@ -9,11 +10,15 @@ import UnitMenu from './UnitMenu';
 interface ArmyUnitRowProps {
   unit: Unit;
   category: string;
+  edition?: ArmyEdition;
   copyOrdinal?: number;
+  attachedToName?: string;
   isMenuOpen: boolean;
   onSelect: () => void;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
+  onOpenAttach?: () => void;
+  onDetach?: () => void;
   onDuplicate: () => void;
   onMakeWarlord: () => void;
   onDelete: () => void;
@@ -22,22 +27,28 @@ interface ArmyUnitRowProps {
 export default function ArmyUnitRow({
   unit,
   category,
+  edition,
   copyOrdinal,
+  attachedToName,
   isMenuOpen,
   onSelect,
   onToggleMenu,
   onCloseMenu,
+  onOpenAttach,
+  onDetach,
   onDuplicate,
   onMakeWarlord,
   onDelete,
 }: ArmyUnitRowProps) {
-  // The same type warnings the unit screen lists, so the badge count matches (task 8.04).
   const warnings = useMemo(() => getUnitTypeWarnings(unit), [unit]);
   const unitPoints = getSafeUnitPoints(unit);
   const stop = (fn: () => void) => (e: React.MouseEvent) => {
     e.stopPropagation();
     fn();
   };
+  const showAttachBadge = unit.missingDatasheet !== true && attachedToName !== undefined;
+  const showUnattachedSupport =
+    unit.missingDatasheet !== true && attachedToName === undefined && isSupportUnit(unit);
   return (
     <div
       key={unit.id}
@@ -64,10 +75,18 @@ export default function ArmyUnitRow({
               {unit.enhancement.name} (+{getEnhancementPoints(unit)} pts)
             </span>
           )}
+          {showAttachBadge && (
+            <span className="rounded border border-of-border-strong bg-of-surface px-1.5 py-0.5 text-[10px] font-semibold text-of-muted dark:border-of-border-strong-dark dark:bg-of-surface-dark dark:text-of-muted-dark">
+              Attached to {attachedToName}
+            </span>
+          )}
+          {showUnattachedSupport && (
+            <span className="rounded border border-of-warning-border bg-of-warning-bg px-1.5 py-0.5 text-[10px] font-bold text-of-warning-ink dark:border-of-warning-border-dark dark:bg-of-warning-bg-dark dark:text-of-warning-ink-dark">
+              Unattached Support
+            </span>
+          )}
         </div>
         {unit.missingDatasheet === true ? (
-          // A stand-in for a datasheet that is not available: its stored choices are kept, but it
-          // has no composition to describe and no price.
           <div className="mt-1">
             <span className="inline-block rounded border border-of-border-strong bg-of-surface px-1.5 py-0.5 text-[10px] font-bold text-of-muted dark:border-of-border-strong-dark dark:bg-of-surface-dark dark:text-of-muted-dark">
               Datasheet unavailable; not counted in points
@@ -79,8 +98,6 @@ export default function ArmyUnitRow({
           </div>
         )}
         {warnings.length > 0 && (
-          // A non-blocking heads-up: a required wargear choice is unpicked, or something is over a
-          // limit. The unit screen's Models and Wargear section lists each one.
           <div className="mt-1">
             <span
               title={warnings.join('\n')}
@@ -117,11 +134,14 @@ export default function ArmyUnitRow({
 
         {isMenuOpen && (
           <>
-            {/* Invisible overlay to catch clicks outside the dropdown */}
             <div className="fixed inset-0 z-40" onClick={stop(onCloseMenu)} />
             <UnitMenu
               unit={unit}
               category={category}
+              edition={edition}
+              attachedToName={attachedToName}
+              onOpenAttach={onOpenAttach}
+              onDetach={onDetach}
               onDuplicate={onDuplicate}
               onMakeWarlord={onMakeWarlord}
               onDelete={onDelete}

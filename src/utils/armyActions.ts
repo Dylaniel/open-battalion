@@ -10,6 +10,7 @@ import { CATEGORIES } from './armyDefinitions';
 import { getArmyChangeError, getCopyLimitError } from './armyLimits';
 import { repriceArmyUnits } from './armyPricing';
 import { assignForcedWarlord, getWarlordRefusal, reassignForcedWarlord } from './armyRules';
+import { detachOrphansOnDelete } from './unitAttachment';
 import { joinNames } from './unitCopyLimits';
 
 export interface ArmyAction {
@@ -88,7 +89,7 @@ export const deleteUnit = (prev: Army, unitId: string): ArmyAction => {
     wasWarlord ||= list.some((u) => u.id === unitId && u.isWarlord === true);
     next[category] = list.filter((u) => u.id !== unitId);
   }
-  const army = repriceArmyUnits(next);
+  const army = repriceArmyUnits(detachOrphansOnDelete(next, unitId));
 
   const { armyRules } = getEdition(prev.edition);
   if (!wasWarlord || armyRules === null) return { army, error: null, notice: null };
