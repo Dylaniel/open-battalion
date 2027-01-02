@@ -111,6 +111,7 @@ describe('Port to 11th SSR rendering', () => {
     );
     expect(html).toContain('Port to 11th: Port Test Force');
     expect(html).toContain('1. Battle Size &amp; Detachments');
+    expect(html).toContain('Matched detachment &quot;Gladius Task Force&quot;');
     expect(html).toContain('2. Datasheets');
     expect(html).toContain('3. Wargear, Squad Size &amp; Points');
     expect(html).toContain('4. 11th-Edition Requirements');
