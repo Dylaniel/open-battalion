@@ -410,4 +410,49 @@ describe('faction pack precedence in buildUnit', () => {
     ]);
     expect(card.issues).toEqual([]);
   });
+
+  it('keeps mid-sentence wrapped colon inside ability, reads left-column WARGEAR ABILITIES, stops weapons at DAMAGED, stops options at DEPLOYMENT, and strips trailing dot from save condition', () => {
+    const doc = [
+      'ROUND SEVEN',
+      '',
+      'M   T   SV  W   LD  OC',
+      '6"  4   3+  3   6+  1',
+      '',
+      '    4+ INVULNERABLE SAVE* * Against ranged attacks only.',
+      '',
+      'MELEE WEAPON             RANGE A WS S AP D      ABILITIES',
+      'Blade                    Melee 3 3+ 4 0 1       Network: While this unit holds one',
+      '                                                Tech-Priest, this unit is:',
+      'DAMAGED: 1-2 WOUNDS REMAINING                   ■ Able to advance and shoot.',
+      'Subtract 1 from Hit rolls.',
+      '\f',
+      'ROUND SEVEN',
+      '',
+      'WARGEAR ABILITIES                               UNIT COMPOSITION',
+      'Medikit: Return D3 models.                      ■ 1 Round Seven',
+      '',
+      'WARGEAR OPTIONS',
+      '■ None',
+      '',
+      'DEPLOYMENT',
+      'Set up both halves together.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.statlines[0].invulnerable).toEqual({
+      value: '4',
+      condition: 'Against ranged attacks only',
+    });
+    expect(card.weaponsClean).toBe(true);
+    expect(card.sheet.weapons.map((w) => w.name)).toEqual(['Blade']);
+    expect(card.sheet.abilities.find((a) => a.name === 'Network')?.text).toContain(
+      'Tech-Priest, this unit is:'
+    );
+    expect(card.sheet.abilities.find((a) => a.name === 'Medikit')).toMatchObject({
+      type: 'wargear',
+      text: 'Return D3 models.',
+    });
+    expect(card.sheet.options).toEqual([]);
+    expect(card.issues).toEqual([]);
+  });
 });
