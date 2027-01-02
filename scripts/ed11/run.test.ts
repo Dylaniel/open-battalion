@@ -40,7 +40,7 @@ const ROWS: Record<WahaTable, Record<string, string>> = {
     source_id: 's',
     virtual: 'false',
   },
-  Datasheets_abilities: { datasheet_id: 'w1' },
+  Datasheets_abilities: { datasheet_id: 'w1', ability_id: 'a1' },
   Datasheets_keywords: { datasheet_id: 'w1', keyword: 'Glow', is_faction_keyword: 'false' },
   Datasheets_leader: { leader_id: 'w1', attached_id: 'w1' },
   Datasheets_models: { datasheet_id: 'w1' },
@@ -65,31 +65,45 @@ function dataRepo(): string {
   );
   const sources = '11th/sources';
   for (const f of FACTIONS) {
+    const orks = f.slug === 'orks';
+    // Every page, faction folder and datacard file must hold something.
+    const filler = unitCard(
+      `filler-${f.slug}`,
+      `Filler ${f.slug}`,
+      costBlock('YOUR UNIT COSTS', [['1 model', '10 pts']])
+    );
     put(
       root,
       `${sources}/gw-40k-rules/html/legends-shown/${f.slug}.html`,
-      pageHtml({ units: f.slug === 'orks' ? [card] : [] })
+      pageHtml({ units: [orks ? card : filler] })
     );
-    for (const name of [
-      'units',
-      'unit-compositions',
-      'wargear-options',
-      'wargear',
-      'weapons',
-      'leader-attachments',
-    ]) {
-      const units =
-        f.kdc === 'orks' && name === 'units'
-          ? [{ id: 'lamp', name: 'Lamp Wardens', external_refs: [{ namespace: 'mfm', id: 'o1' }] }]
-          : [];
-      put(root, `${sources}/40kdc-data/data/core/${f.kdc}/${name}.json`, JSON.stringify(units));
-    }
+    const unit =
+      f.kdc === 'orks'
+        ? { id: 'lamp', name: 'Lamp Wardens', external_refs: [{ namespace: 'mfm', id: 'o1' }] }
+        : { id: 'filler', name: `Filler ${f.kdc}` };
+    const files = {
+      units: [unit],
+      'unit-compositions': [{ unit_id: unit.id, models: [] }],
+      'wargear-options': [],
+      wargear: [],
+      weapons: [{ id: 'filler-blade', name: 'Filler Blade', profiles: [] }],
+      'leader-attachments': [],
+    };
+    for (const [name, rows] of Object.entries(files))
+      put(root, `${sources}/40kdc-data/data/core/${f.kdc}/${name}.json`, JSON.stringify(rows));
     if (f.gdc) {
-      const datasheets =
-        f.slug === 'orks' ? [{ id: 'g1', name: { en: 'Lamp Wardens' }, faction_id: 'x' }] : [];
-      put(root, `${sources}/game-datacards/11th/gdc/${f.gdc}.json`, JSON.stringify({ datasheets }));
+      const datasheet = orks
+        ? { id: 'g1', name: { en: 'Lamp Wardens' }, faction_id: 'x' }
+        : { id: `filler-${f.slug}`, name: { en: `Filler ${f.slug}` }, faction_id: 'x' };
+      put(
+        root,
+        `${sources}/game-datacards/11th/gdc/${f.gdc}.json`,
+        JSON.stringify({ datasheets: [datasheet] })
+      );
     }
   }
+  put(root, '11th/aliases.json', JSON.stringify({ aliases: [] }));
+  put(root, '11th/rulings.json', JSON.stringify({ rulings: [] }));
   put(root, `${sources}/40kdc-data/data/enrichment/orks/abilities.json`, '[]');
   for (const table of WAHAPEDIA_TABLES) {
     put(root, `${sources}/wahapedia/${table}.csv`, csv(WAHAPEDIA_COLUMNS[table], ROWS[table]));
@@ -113,12 +127,62 @@ describe('run', () => {
       expect(text).not.toContain(path.basename(root));
     }
     const report = JSON.parse(first[0]) as {
-      units: { kdc: { refs: string[] }; gdc: { refs: string[] }; wahapedia: { refs: string[] } }[];
+      units: {
+        id: string;
+        kdc: { refs: string[] };
+        gdc: { refs: string[] };
+        wahapedia: { refs: string[] };
+      }[];
     };
-    expect(report.units.map((u) => [u.kdc.refs, u.gdc.refs, u.wahapedia.refs])).toEqual([
+    const lamp = report.units.filter((u) => u.id === 'o1');
+    expect(lamp.map((u) => [u.kdc.refs, u.gdc.refs, u.wahapedia.refs])).toEqual([
       [['orks/lamp'], ['orks:g1'], ['w1']],
     ]);
-    expect(log).toContain('1 official units, 0 unexpected items');
+    expect(log).toContain('30 official units, 0 unexpected items');
+  }, 30_000);
+
+  const core = 'sources/40kdc-data/data/core';
+  const orksCards = `sources/game-datacards/11th/gdc/${FACTIONS.find((f) => f.slug === 'orks')!.gdc}.json`;
+
+  it.each([
+    [
+      'sources/gw-40k-rules/html/legends-shown/orks.html',
+      pageHtml({ units: [] }),
+      'the page gives no unit',
+    ],
+    [`${core}/orks/units.json`, '[]', 'it has no unit'],
+    [`${core}/orks/unit-compositions.json`, '[]', 'it has no composition'],
+    [`${core}/orks/weapons.json`, '[]', 'it has no weapon'],
+    [orksCards, '{"datasheets": []}', 'it has no datasheet'],
+    [orksCards, '{}', 'it has no datasheet'],
+  ])(
+    'fails on an empty %s holding %j',
+    (relative, content, problem) => {
+      const root = dataRepo();
+      put(root, `11th/${relative}`, content);
+      expect(() => loadSources(root)).toThrow(`11th/${relative}: ${problem}`);
+    },
+    30_000
+  );
+
+  it.each(['aliases.json', 'rulings.json'])(
+    'fails when %s is missing',
+    (name) => {
+      const root = dataRepo();
+      fs.rmSync(path.join(root, '11th', name));
+      expect(() => loadSources(root)).toThrow(`11th/${name}: cannot read it (file is missing)`);
+    },
+    30_000
+  );
+
+  it('lets the other 40kdc files be empty, and a folder no faction uses', () => {
+    const root = dataRepo();
+    for (const name of ['wargear-options', 'wargear', 'leader-attachments'])
+      put(root, `11th/${core}/orks/${name}.json`, '[]');
+    for (const name of ['units', 'unit-compositions', 'wargear-options', 'wargear', 'weapons'])
+      put(root, `11th/${core}/moth-hunters/${name}.json`, '[]');
+    put(root, `11th/${core}/moth-hunters/leader-attachments.json`, '[]');
+    expect(() => loadSources(root)).not.toThrow();
   }, 30_000);
 
   it('names the file that is missing or not valid JSON', () => {
@@ -189,11 +253,48 @@ describe('run', () => {
     expect(fs.readdirSync(reports).sort()).toEqual(['matching.json', 'matching.md']);
   }, 30_000);
 
-  it('rejects an unknown argument and a folder that is not the data repo', () => {
-    expect(() => findDataRoot('unused', ['--out', 'x'])).toThrow('usage:');
-    expect(() => findDataRoot('unused', ['--data', tempDir()])).toThrow(
-      'holds no 11th/sources/ folder'
+  it('writes the factions asked for into --out, leaving the data repo as it was', () => {
+    const root = dataRepo();
+    const out = tempDir();
+    const before = fs.readdirSync(path.join(root, '11th')).sort();
+    run(
+      path.join(tempDir(), 'repo'),
+      ['--data', root, '--factions', 'necrons', '--out', out],
+      () => {}
     );
+    expect(fs.readdirSync(path.join(out, 'factions'))).toEqual(['necrons.json']);
+    expect(fs.readdirSync(path.join(out, 'reports')).sort()).toEqual([
+      'gaps-and-conflicts.json',
+      'gaps-and-conflicts.md',
+      'matching.json',
+      'matching.md',
+    ]);
+    expect(fs.readdirSync(path.join(root, '11th')).sort()).toEqual(before);
+  }, 30_000);
+
+  it('neither reads nor builds what belongs to a faction not asked for', () => {
+    const root = dataRepo();
+    const out = tempDir();
+    // An update page that cannot be read: a run that asks for it fails.
+    fs.mkdirSync(path.join(root, '11th/sources/gw-40k-rules/text/updates/orks.txt'), {
+      recursive: true,
+    });
+    const args = ['--data', root, '--factions', 'necrons', '--out', out];
+    run(path.join(tempDir(), 'repo'), args, () => {});
+    const report = fs.readFileSync(path.join(out, 'reports', 'gaps-and-conflicts.json'), 'utf8');
+    expect(Object.keys((JSON.parse(report) as { units: object }).units)).toEqual(['necrons']);
+  }, 30_000);
+
+  it('reads the update page of each faction being built, built by default or not', () => {
+    const root = dataRepo();
+    put(root, '11th/sources/gw-40k-rules/text/updates/necrons.txt', 'Invented line');
+    expect(loadSources(root, ['necrons']).updates).toEqual({ necrons: 'Invented line' });
+    expect(loadSources(root).updates).toEqual({ necrons: 'Invented line' });
+    expect(loadSources(root, ['orks']).updates).toEqual({});
+  }, 30_000);
+
+  it('rejects a folder that is not the data repo', () => {
+    expect(() => findDataRoot('unused', tempDir())).toThrow('holds no 11th/sources/ folder');
   });
 });
 
@@ -226,6 +327,38 @@ describe('assertWritable', () => {
     fs.unlinkSync(link);
     expect(fs.existsSync(link)).toBe(false);
     expect(fs.readdirSync(path.join(root, '11th', 'sources'))).toEqual(['kept.txt']);
+  });
+});
+
+describe('the captured faction packs', () => {
+  const repo = () => {
+    const root = tempDir();
+    fs.mkdirSync(path.join(root, '11th', 'sources'), { recursive: true });
+    put(root, '11th/faction-packs/kept.txt', 'kept');
+    return root;
+  };
+  const packs = (root: string): string => path.join(root, '11th', 'faction-packs');
+
+  it('are never written into', () => {
+    const root = repo();
+    for (const target of [
+      packs(root),
+      path.join(packs(root), 'a'),
+      path.join(root, '11th', 'reports', '..', 'faction-packs', 'a'),
+    ])
+      expect(() => assertWritable(root, target), target).toThrow('11th/faction-packs/');
+    const outputs = [{ relative: 'faction-packs/kept.txt', content: 'new' }];
+    expect(() => writeOutputs(root, outputs)).toThrow('refusing to write');
+    expect(fs.readdirSync(packs(root))).toEqual(['kept.txt']);
+    expect(fs.readFileSync(path.join(packs(root), 'kept.txt'), 'utf8')).toBe('kept');
+  });
+
+  it('are not reached through a link either', () => {
+    const root = repo();
+    const link = path.join(root, '11th', 'reports');
+    fs.symlinkSync(packs(root), link, 'junction');
+    expect(() => assertWritable(root, path.join(link, 'a.json'))).toThrow('refusing to write');
+    fs.unlinkSync(link);
   });
 });
 
@@ -288,6 +421,11 @@ describe('parseWargearNames', () => {
   it('reads the list, which may be left out', () => {
     expect(parse({ aliases: [], wargearNames: [entry] })).toEqual([entry]);
     expect(parse({ aliases: [] })).toEqual([]);
+  });
+
+  it('takes two names of one loose key as one', () => {
+    const twice = [entry, { ...entry, printed: 'Leaf  Combs', name: 'Hoe' }];
+    expect(() => parse({ wargearNames: twice })).toThrow('two wargear names');
   });
 
   it('refuses an entry with no reason and a repeated name', () => {

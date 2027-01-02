@@ -4,9 +4,12 @@
 import { isObject, listOf, recordList, stringList } from '../json';
 import type { Discard, JsonObject } from '../json';
 import type { KdcUnit } from '../kdc';
+import { sorted } from '../text';
 import type { Findings } from './findings';
 import type { ModelType } from './models';
 import { cleanName, looseKey } from './notation';
+import { defaultsOf, modelOwner, rowTypes, sharedTypes } from './modelRows';
+import type { ModelOwner } from './modelRows';
 import { kdcModels } from './fromKdc';
 
 export interface ItemCount {
@@ -93,6 +96,30 @@ export interface Inexpressible {
   rule: Option | Limit | VariantBudget | StructuredWargear['uniform'][number] | Option[];
 }
 
+/**
+ * The item ids in every place of the structured wargear that holds one (FORMAT.md, line 5). This
+ * is the only list of those places: a new one belongs here. `modelId`, the weapon ids of `items`
+ * and the variant names of a variant budget are not item ids.
+ */
+function itemIdsUsed(wargear: StructuredWargear): string[] {
+  const of = (counts: ItemCount[]): string[] => counts.map((c) => c.itemId);
+  return [
+    ...wargear.defaults.flatMap((d) => of(d.items)),
+    ...wargear.options.flatMap((o) => [...o.replaces, ...o.choices.flat()]),
+    ...[...wargear.slots, ...wargear.limits].flatMap((r) => of(r.choices.flat())),
+    ...wargear.uniform.flatMap((u) => u.choices.flatMap((c) => of(c.items))),
+    ...wargear.itemCaps.map((c) => c.itemId),
+    ...wargear.budgets.flatMap((b) => b.itemIds),
+    ...wargear.variants.flatMap((v) => of(v.items)),
+  ];
+}
+
+/** The item ids the structured wargear uses that are none of its `items`, each once. */
+export function unlistedItemIds(wargear: StructuredWargear): string[] {
+  const listed = new Set(wargear.items.map((i) => i.id));
+  return sorted(new Set(itemIdsUsed(wargear).filter((id) => !listed.has(id))));
+}
+
 const counted = (ids: string[]): ItemCount[] => {
   const counts = new Map<string, number>();
   for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
@@ -102,21 +129,12 @@ const counted = (ids: string[]): ItemCount[] => {
 /** Each model type's starting item ids, repeats counted. */
 export function kdcDefaults(unit: KdcUnit, models: ModelType[]): Map<string, string[]> {
   const out = new Map<string, string[]>();
-  for (const row of kdcModels(unit, 'models')) {
-    const id = modelId(row.name, models);
-    if (id !== null)
-      out.set(
-        id,
-        stringList(row.default_weapon_ids, 'default_weapon_ids', () => undefined)
-      );
-  }
+  const types = rowTypes(unit, models);
+  kdcModels(unit, 'models').forEach((row, index) => {
+    const id = types[index];
+    if (id !== null) out.set(id, defaultsOf(row));
+  });
   return out;
-}
-
-function modelId(name: unknown, models: ModelType[]): string | null {
-  if (typeof name !== 'string') return null;
-  const key = looseKey(name);
-  return models.find((m) => m.keys.includes(key))?.id ?? null;
 }
 
 /** Every item the unit's records name, with the name its own file gives it. */
@@ -128,16 +146,30 @@ export function kdcItems(
   return [...of(unit.weapons, 'weapon'), ...of(unit.wargear, 'wargear')];
 }
 
+/** Each id once: where its weapons and its wargear both have one, the weapon's record. */
+const onceEach = <T extends { id: string }>(items: T[]): T[] =>
+  items.filter((item, at) => items.findIndex((other) => other.id === item.id) === at);
+
 /** `{[key]: n}` when the source has the value, else nothing. */
 const optional = <K extends string>(key: K, value: unknown): Partial<Record<K, number>> =>
   (value === undefined || value === null ? {} : { [key]: Number(value) }) as Partial<
     Record<K, number>
   >;
 
+/**
+ * The slots and item caps 40kdc writes under a plain name several rows share, with the model
+ * types of those rows. The unit file gives each to one of them; the comparison counts it for all.
+ */
+export type SharedRows = ReadonlyMap<object, string[]>;
+
+/** Records an entry written under `name`, when that name is shared. */
+type Under = <T extends object>(name: unknown, entry: T) => T;
+
 /** The items a loadout's rows limit by offering only checkboxes (FORMAT.md "Wargear"). */
 function itemCapsOf(
   loadout: JsonObject,
-  owner: (name: unknown) => string | null,
+  owner: ModelOwner,
+  under: Under,
   discard: Discard
 ): ItemCap[] {
   const options = recordList(loadout.options, 'loadout.options', discard);
@@ -166,12 +198,12 @@ function itemCapsOf(
             options
               .filter((o) => rowOf(o) === row && Number(o.default) > 0)
               .every((o) => o.input === 'checkbox')));
-      return {
-        modelId: owner(model),
+      return under(model, {
+        modelId: owner(model, [String(id)]),
         itemId: String(id),
         count: Math.max(group.length, copies),
         perModel,
-      };
+      });
     });
 }
 
@@ -180,18 +212,18 @@ export function structuredWargear(
   models: ModelType[],
   weaponsOfItem: ReadonlyMap<string, string[]>,
   findings: Findings,
-  discard: Discard
+  discard: Discard,
+  /** Filled with the slots and item caps written under a shared name. */
+  shared = new Map<object, string[]>()
 ): StructuredWargear {
-  const owner = (name: unknown): string | null => {
-    const id = modelId(name, models);
-    if (name !== undefined && id === null)
-      findings.note(
-        'wargear-model-unknown',
-        'wargear.structured',
-        `no model type is called "${String(name)}"`
-      );
-    return id;
+  const owner = modelOwner(unit, models, findings);
+  const sharing = sharedTypes(unit, models);
+  const under: Under = (name, entry) => {
+    const ids = sharing(name);
+    if (ids) shared.set(entry, ids);
+    return entry;
   };
+  const types = rowTypes(unit, models);
   const items = (value: unknown): ItemCount[] =>
     recordList(value, 'items', discard).map((i) => ({
       itemId: String(i.id),
@@ -211,7 +243,7 @@ export function structuredWargear(
         : listOf(o.replacement_choice, 'replacement_choice', discard);
     return {
       id: String(o.id),
-      modelId: owner(model_name),
+      modelId: owner(model_name, stringList(o.replaces, 'replaces', discard)),
       replaces: stringList(o.replaces, 'replaces', discard),
       choices: gives.map((g) => stringList(g, 'replacement', discard)),
       constraint: rest,
@@ -221,19 +253,24 @@ export function structuredWargear(
   const modelRows = kdcModels(unit, 'models');
 
   return {
-    items: kdcItems(unit).map((i) => ({ ...i, weapons: weaponsOfItem.get(i.id) ?? [] })),
+    items: onceEach(kdcItems(unit)).map((i) => ({
+      ...i,
+      weapons: weaponsOfItem.get(i.id) ?? [],
+    })),
     defaults: Array.from(kdcDefaults(unit, models), ([id, ids]) => ({
       modelId: id,
       items: counted(ids),
     })),
     options,
-    slots: rows('slots').map((s) => ({
-      modelId: owner(s.model),
-      picks: Number(s.picks),
-      repeats: s.repeats === true,
-      alternate: s.alternate === true,
-      choices: groups(s.choices),
-    })),
+    slots: rows('slots').map((s) =>
+      under(s.model, {
+        modelId: owner(s.model),
+        picks: Number(s.picks),
+        repeats: s.repeats === true,
+        alternate: s.alternate === true,
+        choices: groups(s.choices),
+      })
+    ),
     limits: rows('limits').map((l) => ({
       modelId: owner(l.model),
       breakpoints: recordList(l.breakpoints, 'breakpoints', discard).map((b) => ({
@@ -250,25 +287,25 @@ export function structuredWargear(
         items: items(c.items),
       })),
     })),
-    itemCaps: loadouts.flatMap((l) => itemCapsOf(l, owner, discard)),
+    itemCaps: loadouts.flatMap((l) => itemCapsOf(l, owner, under, discard)),
     budgets: recordList(unit.record.wargear_budgets, 'wargear_budgets', discard).map((b) => ({
       itemIds: stringList(b.items, 'budget items', discard),
       count: Number(b.count),
       perModels: Number(b.per_models),
       ...optional('duplicateLimit', b.duplicate_limit),
     })),
-    variants: modelRows.flatMap((row) =>
+    variants: modelRows.flatMap((row, index) =>
       recordList(row.loadout_variants, 'loadout_variants', discard).map((v) => ({
-        modelId: owner(row.name),
-        name: String(v.name),
+        modelId: types[index],
+        name: cleanName(String(v.name)),
         items: counted(stringList(v.weapon_ids, 'variant weapon_ids', discard)),
         ...optional('maxCount', v.max_count),
       }))
     ),
-    variantBudgets: modelRows.flatMap((row) =>
+    variantBudgets: modelRows.flatMap((row, index) =>
       recordList(row.loadout_variant_budgets, 'loadout_variant_budgets', discard).map((b) => ({
-        modelId: owner(row.name),
-        variants: stringList(b.variant_names, 'variant_names', discard),
+        modelId: types[index],
+        variants: stringList(b.variant_names, 'variant_names', discard).map(cleanName),
         count: Number(b.count),
         perModels: Number(b.per_models),
         scope: b.scope === 'model-row' ? ('model-row' as const) : ('unit' as const),

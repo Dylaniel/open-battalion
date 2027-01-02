@@ -145,6 +145,22 @@ describe('buildAbilities', () => {
       ['abilities[glow].text', 'settled by a ruling'],
       ['abilities[hum].text', undefined],
     ]);
+    // The ruled text is the result, and nobody is outvoted.
+    expect(findings.list.map((f) => [f.result, f.odd])).toEqual([
+      ['Ruled words.', undefined],
+      [undefined, undefined],
+    ]);
+  });
+
+  it('leaves a disputed rating empty, and words its gap as the other gaps are', () => {
+    const { findings } = build(
+      [ability('Glow', { value: '1' })],
+      [ability('Glow', { value: '2' })]
+    );
+    expect(findings.map((f) => [f.category, f.result, f.detail])).toEqual([
+      ['disagreement', null, undefined],
+      ['gap', undefined, 'no two sources agree'],
+    ]);
   });
 
   it('does not report the repeat of a Support list as a one-sided ability', () => {
@@ -184,10 +200,31 @@ describe('buildAbilities', () => {
   });
 
   it('records the wargear a wargear ability needs, with no id when 40kdc has none', () => {
-    const lamp = ability('Tin Lamp', { type: 'wargear', wargear: 'Tin Lamp' });
-    expect(build([lamp], [lamp]).out[0].requiresWargear).toEqual({
-      name: 'Tin Lamp',
+    const bell = ability('Tin Bell', { type: 'wargear', wargear: 'Tin Bell' });
+    expect(build([bell], [bell]).out[0].requiresWargear).toEqual({
+      name: 'Tin Bell',
       itemIds: [],
+    });
+  });
+
+  it('takes the ids of the items of the ability\u2019s name, bracketed remarks aside', () => {
+    const lamp = ability('Tin Lamps (once)', { type: 'wargear', wargear: 'Tin Lamps (once)' });
+    const kdc = kdcUnit({ wargear: [{ id: 'lamp-case', name: 'Tin Lamp (spare)' }] });
+    expect(build([lamp], [lamp], kdc).out[0].requiresWargear).toEqual({
+      name: 'Tin Lamps (once)',
+      itemIds: ['tin-lamp', 'lamp-case'],
+    });
+  });
+
+  it('takes the item a 40kdc ability names when none has the ability\u2019s name', () => {
+    const kdc = kdcUnit({
+      abilities: [
+        { id: 'a1', value: null, wargear: 'wand', definition: { name: 'Glow (bright)' } },
+      ],
+    });
+    expect(build([ability('Glow')], [ability('Glow')], kdc).out[0].requiresWargear).toEqual({
+      name: 'Wand',
+      itemIds: ['wand'],
     });
   });
 
@@ -240,6 +277,213 @@ describe('firstDifference', () => {
     expect(firstDifference('one two', 'one two three')).toEqual({
       a: 'one two',
       b: 'one two three',
+    });
+  });
+});
+
+describe('buildAbilities Damaged', () => {
+  const damaged = (name: string) => ability(name, { type: 'damaged' });
+
+  it('is one ability of a range, named as game-datacards names it', () => {
+    const { out, findings } = build(
+      [damaged('Damaged: 1-4 WOUNDS REMAINING')],
+      [damaged('Damaged: 1-4')]
+    );
+    expect(out.map((a) => a.name)).toEqual(['Damaged: 1-4 WOUNDS REMAINING']);
+    expect(findings).toEqual([]);
+  });
+
+  it('stays two for two ranges, and the words count in any other ability', () => {
+    expect(
+      build([damaged('Damaged: 1-4 WOUNDS REMAINING')], [damaged('Damaged: 1-5')]).out
+    ).toHaveLength(2);
+    expect(build([ability('Glow Wounds Remaining')], [ability('Glow')]).out).toHaveLength(2);
+  });
+});
+
+describe('buildAbilities with a nameless ability', () => {
+  const nameless: SheetAbility = { type: 'core', name: '', text: 'Invented.' };
+
+  it('stops the run, naming the unit and each source that has it', () => {
+    const run = (gdc: SheetAbility[], waha: SheetAbility[]) => () =>
+      buildAbilities(
+        [sheet('gdc', gdc), sheet('wahapedia', waha)],
+        kdcUnit(),
+        new Findings(),
+        'orks/keeper-watch'
+      );
+    expect(run([nameless], [])).toThrow(
+      'orks/keeper-watch: an ability in game-datacards has no name'
+    );
+    expect(run([], [nameless])).toThrow('orks/keeper-watch: an ability in Wahapedia has no name');
+    expect(run([nameless], [nameless])).toThrow('in game-datacards and Wahapedia has no name');
+  });
+});
+
+describe('28.00 no-abilities gap', () => {
+  it('emits a no-abilities gap when no source supplies any ability', () => {
+    const findings = new Findings();
+    const out = buildAbilities([sheet('gdc', []), sheet('wahapedia', [])], null, findings);
+    expect(out).toEqual([]);
+    expect(findings.list).toEqual([
+      {
+        category: 'gap',
+        kind: 'no-abilities',
+        path: 'abilities',
+        detail: 'no source lists any ability',
+      },
+    ]);
+  });
+
+  it('includes factionPack in ability-wording values when pack supplies text and gdc/wahapedia differ', () => {
+    const findings = new Findings();
+    const out = buildAbilities(
+      [
+        sheet('gdc', [ability('Glow', { text: 'One two red.' })]),
+        sheet('wahapedia', [ability('Glow', { text: 'One two blue.' })]),
+      ],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Glow', { text: 'One two green.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(out[0].textSource).toBe('faction-pack');
+    expect(findings.list.find((f) => f.kind === 'ability-wording')?.values).toEqual({
+      factionPack: 'One two green.',
+      gdc: 'One two red.',
+      wahapedia: 'One two blue.',
+    });
+  });
+
+  it('emits ability-presence when factionPack has an ability missing from gdc or wahapedia', () => {
+    const findings = new Findings();
+    buildAbilities(
+      [sheet('gdc', [ability('Other')]), sheet('wahapedia', [ability('Other')])],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Shadow Form', { text: 'Pack only.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(findings.list.find((f) => f.kind === 'ability-presence')?.values).toEqual({
+      factionPack: 'Shadow Form',
+      gdc: '(no row)',
+      wahapedia: '(no row)',
+    });
+  });
+
+  it('does not emit ability-presence when gdc and wahapedia agree and only factionPack omits an ability', () => {
+    const findings = new Findings();
+    buildAbilities(
+      [sheet('gdc', [ability('Transport'), ability('Other')]), sheet('wahapedia', [ability('Transport'), ability('Other')])],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Other', { text: 'Pack text.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(findings.list.filter((f) => f.kind === 'ability-presence')).toEqual([]);
+  });
+
+  it('keeps factionPack as (no row) on ability-presence when gdc and wahapedia disagree and pack omits it', () => {
+    const findings = new Findings();
+    buildAbilities(
+      [sheet('gdc', [ability('Other')]), sheet('wahapedia', [ability('Other'), ability('Only Waha')])],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Other', { text: 'Pack text.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(findings.list.find((f) => f.kind === 'ability-presence')?.values).toEqual({
+      factionPack: '(no row)',
+      gdc: '(no row)',
+      wahapedia: 'Only Waha',
     });
   });
 });

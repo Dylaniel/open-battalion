@@ -2,14 +2,16 @@
 
 import type { CsvRow } from '../csv';
 import type { WahaUnit } from '../wahapedia';
-import { cleanName, parseTag, statValue } from './notation';
-import { plainLines, readComposition } from './printedText';
+import { readComposition } from './composition';
+import { cleanName, modelName, parseTag, skillValue, statValue } from './notation';
+import { isEquipped, isOption, joined, plainLines } from './printedText';
 import type { Sheet, SheetAbility, SheetStatline, SheetWeapon } from './sheet';
 
 /** The source writes some ability types with non-English words; only the leading word is kept. */
 function abilityType(type: string): string {
   const word = /^[a-z]+/i.exec(type.trim())?.[0].toLowerCase() ?? '';
-  return ['core', 'faction', 'datasheet', 'wargear', 'primarch'].includes(word) ? word : 'special';
+  const known = ['faction', 'core', 'datasheet', 'wargear', 'primarch', 'damaged'];
+  return known.includes(word) ? word : 'special';
 }
 
 function statline(row: CsvRow): SheetStatline {
@@ -23,7 +25,7 @@ function statline(row: CsvRow): SheetStatline {
     ['objectiveControl', 'OC'],
   ] as const;
   for (const [key, column] of columns) {
-    const value = statValue(row[column]);
+    const value = statValue(row[column], key === 'movement');
     if (value !== null) stats[key] = value;
   }
   const save = statValue(row.inv_sv);
@@ -31,7 +33,7 @@ function statline(row: CsvRow): SheetStatline {
     .replace(/<[^<>]*>/g, '')
     .replace(/^[*\s]+|[*\s]+$/g, '');
   return {
-    name: cleanName(row.name),
+    name: modelName(row.name),
     stats,
     invulnerable: save === null || save === '-' ? null : { value: save, condition },
   };
@@ -48,7 +50,7 @@ function weapon(row: CsvRow): SheetWeapon {
     ['damage', 'D'],
   ] as const;
   for (const [key, column] of columns) {
-    const value = statValue(row[column]);
+    const value = key === 'skill' ? skillValue(row[column]) : statValue(row[column]);
     if (value !== null) values[key] = value;
   }
   return {
@@ -67,10 +69,11 @@ export function wahaSheet(unit: WahaUnit): Sheet {
   const abilities: SheetAbility[] = unit.abilities.map(({ row, ability }) => {
     const type = abilityType(row.type);
     const name = cleanName(row.name || ability?.name || '');
+    const parameter = (row.parameter ?? '').trim();
     return {
       type,
       name,
-      ...(row.parameter && { value: row.parameter }),
+      ...(parameter && { value: parameter }),
       text: row.description || ability?.description || null,
       ...(type === 'wargear' && { wargear: name }),
     };
@@ -87,24 +90,28 @@ export function wahaSheet(unit: WahaUnit): Sheet {
     if (!abilities.some((a) => a.name.toLowerCase() === 'transport'))
       abilities.push({ type: 'special', name: 'Transport', text: sheet.transport });
   }
+  const loadout = plainLines(sheet.loadout);
+  const composition = plainLines(unit.composition.map((row) => row.description));
+  const { models, unread } = readComposition(composition, loadout);
+  // A sub-list stays inside its sentence, with each entry marked.
+  const rawOptions = unit.options
+    .map((row) =>
+      joined(row.description.replace(/<li\b[^<>]*>/gi, ' \u25ab ').replace(/<[^<>]*>/g, ''))
+    )
+    .filter(isOption);
+  const options = Array.from(new Set(rawOptions.filter((line) => !isEquipped(line))));
+  const movedLoadout = rawOptions.filter(isEquipped);
   return {
     source: 'wahapedia',
     name: cleanName(unit.name),
     statlines: unit.models.map(statline),
     weapons: unit.wargear.filter((row) => row.name).map(weapon),
-    models: readComposition(plainLines(unit.composition.map((row) => row.description))).models,
+    models,
+    unread,
     keywords: unit.keywords.filter((k) => !k.faction).map((k) => k.keyword),
     factionKeywords: unit.keywords.filter((k) => k.faction).map((k) => k.keyword),
     abilities,
-    // A sub-list stays inside its sentence, with each entry marked.
-    options: unit.options
-      .map((row) =>
-        row.description
-          .replace(/<li[^<>]*>/g, ' \u25ab ')
-          .replace(/<[^<>]*>/g, '')
-          .trim()
-      )
-      .filter((v) => v && v !== 'None'),
-    loadout: plainLines(sheet.loadout).filter((line) => /equipped\s+with:/.test(line)),
+    options,
+    loadout: Array.from(new Set([...loadout.filter(isEquipped), ...movedLoadout])),
   };
 }

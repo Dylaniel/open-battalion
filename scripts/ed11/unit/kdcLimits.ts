@@ -2,17 +2,17 @@
 // budgets, composition limits, item caps and whole-model variants, all applying together
 // (FORMAT.md "What each source says of a swap"). Pure.
 
-import { without } from './combine';
 import type {
   Budget,
   ItemCount,
   Limit,
   Option,
+  SharedRows,
   StructuredWargear,
   Variant,
   VariantBudget,
 } from './kdcWargear';
-import { countLimit, modelsOf, ratioLimit } from './swapLimits';
+import { countLimit, describeWays, modelsOf, mostOfWay, ratioLimit } from './swapLimits';
 import type { Squad, SwapLimit } from './swapLimits';
 
 export interface Swap {
@@ -84,21 +84,64 @@ function breakpointLimit(breakpoints: Limit['breakpoints']): SwapLimit {
   };
 }
 
-function compositionLimits({ limits }: StructuredWargear, swap: Swap, keyOf: KeyOf): SwapLimit[] {
+/** What one model carries: `items` less each of `replaced` it has, plus the choice. */
+function carriedAfter(items: ItemCount[], { option, choice }: Swap, keyOf: KeyOf) {
+  const rest = keysOf(items, keyOf);
+  let startsWithAll = true;
+  for (const key of option.replaces.map(keyOf)) {
+    const at = rest.indexOf(key);
+    if (at >= 0) rest.splice(at, 1);
+    else startsWithAll = false;
+  }
+  return { startsWithAll, after: [...rest, ...choice.map(keyOf)] };
+}
+
+/**
+ * The model types the swap can be made on (the one it names, else every type) that start with all
+ * it gives up, each with what one of its models carries afterwards.
+ */
+function makers(
+  { defaults }: StructuredWargear,
+  swap: Swap,
+  keyOf: KeyOf
+): { id: string; startsWithAll: boolean; after: string[] }[] {
   const { modelId } = swap.option;
-  return limits
+  return defaults
+    .filter((d) => modelId === null || d.modelId === modelId)
+    .map((d) => ({ ...carriedAfter(d.items, swap, keyOf), id: d.modelId }))
+    .filter((t) => t.startsWithAll);
+}
+
+/**
+ * The composition limits with a choice that holds something the swap takes and nothing a model
+ * would not have after it, so that one pairing a new item with a kept one counts.
+ */
+function compositionLimits(wargear: StructuredWargear, swap: Swap, keyOf: KeyOf): Limit[] {
+  const { modelId } = swap.option;
+  const carried = makers(wargear, swap, keyOf);
+  const fits = (items: ItemCount[]): boolean => {
+    const keys = items.map((i) => keyOf(i.itemId));
+    return (
+      keys.some((key) => swap.takes.includes(key)) &&
+      carried.some(({ after }) => keys.every((key) => after.includes(key)))
+    );
+  };
+  return wargear.limits
     .filter((l) => l.modelId === null || modelId === null || l.modelId === modelId)
-    .filter((l) =>
-      l.choices.some((items) => items.every((i) => swap.takes.includes(keyOf(i.itemId))))
-    )
-    .filter((l) => l.breakpoints.length)
-    .map((l) => breakpointLimit(l.breakpoints));
+    .filter((l) => l.breakpoints.length && l.choices.some(fits));
 }
 
 /** Rows offering only checkboxes for an item carry at most so many of it. */
-function itemCapLimits(wargear: StructuredWargear, swap: Swap, keyOf: KeyOf): SwapLimit[] {
+function itemCapLimits(
+  wargear: StructuredWargear,
+  swap: Swap,
+  keyOf: KeyOf,
+  shared: SharedRows
+): SwapLimit[] {
   const { modelId } = swap.option;
   const { itemCaps, slots } = wargear;
+  const rowsOf = (entry: { modelId: string | null }): (string | null)[] =>
+    shared.get(entry) ?? [entry.modelId];
   const taken = Array.from(new Set(swap.takes)).filter((key) =>
     itemCaps.some((cap) => keyOf(cap.itemId) === key)
   );
@@ -111,15 +154,16 @@ function itemCapLimits(wargear: StructuredWargear, swap: Swap, keyOf: KeyOf): Sw
         new Set(
           slots
             .filter((s) => s.choices.some((c) => c.some((i) => keyOf(i.itemId) === key)))
-            .map((s) => s.modelId)
+            .flatMap(rowsOf)
         )
       ).filter((row) => modelId === null || row === null || row === modelId);
       const caps = rows.map((row) =>
-        itemCaps.filter((cap) => cap.modelId === row && keyOf(cap.itemId) === key)
+        itemCaps.filter((cap) => rowsOf(cap).includes(row) && keyOf(cap.itemId) === key)
       );
       if (!rows.length || caps.some((mine) => !mine.length || mine.some((c) => c.perModel)))
         return [];
-      const sum = caps.flat().reduce((total, cap) => total + cap.count, 0);
+      // A cap several rows share is for their models together, so it counts once.
+      const sum = Array.from(new Set(caps.flat())).reduce((total, cap) => total + cap.count, 0);
       return [countLimit(Math.floor(sum / times(swap.takes, key)))];
     });
 }
@@ -167,7 +211,9 @@ function mostModels(variants: Variant[], entries: Entry[], squad: Squad): number
     entry.modelId === v.modelId && entry.names.includes(v.name);
   const sum = (mine: (v: Variant) => boolean): number =>
     variants.reduce((total, v, i) => total + (mine(v) ? taken[i] : 0), 0);
+  // The size holds all types together: with no composition, each alone may be all of the squad.
   const allowed = (): boolean =>
+    sum(() => true) <= squad.size &&
     variants.every((v) => sum((o) => o.modelId === v.modelId) <= modelsOf(squad, v.modelId)) &&
     entries.every((e) => sum((v) => applies(e, v)) <= e.allows(squad));
   let best = 0;
@@ -198,25 +244,13 @@ function variantLimits(
   keyOf: KeyOf,
   squads: Squad[]
 ): SwapLimit[] {
-  const { option, choice } = swap;
-  const replaced = option.replaces.map(keyOf);
-  const given = choice.map(keyOf);
-  const types = wargear.defaults
-    .filter((d) => option.modelId === null || d.modelId === option.modelId)
-    .map((d) => {
-      const rest = keysOf(d.items, keyOf);
-      const starts = without(rest, replaced) !== null;
-      for (const key of replaced) {
-        const at = rest.indexOf(key);
-        if (at >= 0) rest.splice(at, 1);
-      }
-      const after = JSON.stringify([...rest, ...given].sort());
-      const matching = wargear.variants.filter(
-        (v) => v.modelId === d.modelId && JSON.stringify(keysOf(v.items, keyOf).sort()) === after
-      );
-      return { starts, matching };
-    });
-  const starting = types.filter((t) => t.starts);
+  const starting = makers(wargear, swap, keyOf).map(({ id, after }) => {
+    const carried = JSON.stringify(after.sort());
+    const matching = wargear.variants.filter(
+      (v) => v.modelId === id && JSON.stringify(keysOf(v.items, keyOf).sort()) === carried
+    );
+    return { id, matching };
+  });
   if (!starting.length || starting.some((t) => !t.matching.length)) return [];
   const matched = starting.flatMap((t) => t.matching);
 
@@ -228,7 +262,13 @@ function variantLimits(
   ];
   const most = (squad: Squad): number => mostModels(matched, entries, squad);
   // Variants with no stated ceiling limit nothing unless they leave some model out.
-  if (!entries.length && squads.every((s) => most(s) >= modelsOf(s, option.modelId))) return [];
+  const able = Array.from(new Set(starting.map((t) => t.id)));
+  const couldTake = (squad: Squad): number =>
+    Math.min(
+      squad.size,
+      able.reduce((sum, id) => sum + modelsOf(squad, id), 0)
+    );
+  if (!entries.length && squads.every((s) => most(s) >= couldTake(s))) return [];
   let deciding: Entry | undefined;
   if (matched.length === 1) {
     if (entries.length === 1) deciding = entries[0];
@@ -248,13 +288,64 @@ export function kdcLimits(
   wargear: StructuredWargear,
   swap: Swap,
   keyOf: KeyOf,
-  squads: Squad[]
+  squads: Squad[],
+  shared: SharedRows = new Map()
 ): SwapLimit[] {
   return [
     ...constraintLimits(wargear, swap, keyOf),
     ...wargear.budgets.flatMap((budget) => budgetLimits(budget, swap.takes, keyOf)),
-    ...compositionLimits(wargear, swap, keyOf),
-    ...itemCapLimits(wargear, swap, keyOf),
+    ...compositionLimits(wargear, swap, keyOf).map((l) => breakpointLimit(l.breakpoints)),
+    ...itemCapLimits(wargear, swap, keyOf, shared),
     ...variantLimits(wargear, swap, keyOf, squads),
   ];
+}
+
+/** What holds the types of one swap together: what names no model type, counted once. */
+function sharedLimits(
+  wargear: StructuredWargear,
+  swaps: Swap[],
+  keyOf: KeyOf,
+  shared: SharedRows
+): SwapLimit[] {
+  const [first] = swaps;
+  const unnamed = { ...first, option: { ...first.option, modelId: null } };
+  const applying = new Set(swaps.flatMap((swap) => compositionLimits(wargear, swap, keyOf)));
+  return [
+    ...wargear.budgets.flatMap((budget) => budgetLimits(budget, first.takes, keyOf)),
+    ...Array.from(applying)
+      .filter((l) => l.modelId === null)
+      .map((l) => breakpointLimit(l.breakpoints)),
+    ...itemCapLimits(wargear, unnamed, keyOf, shared),
+  ];
+}
+
+/**
+ * One swap written once for each model type, as one limit: what each type's option allows,
+ * added up, within what they share. `swaps` is one option per type; `named` shows a type.
+ */
+export function perTypeLimit(
+  wargear: StructuredWargear,
+  swaps: Swap[],
+  keyOf: KeyOf,
+  squads: Squad[],
+  named: (modelId: string) => string,
+  rows: SharedRows = new Map()
+): SwapLimit {
+  const ways = swaps.map((swap) => ({
+    modelId: swap.option.modelId,
+    limits: kdcLimits(wargear, swap, keyOf, squads, rows),
+  }));
+  const shared = sharedLimits(wargear, swaps, keyOf, rows);
+  const words = ways.map((way) => describeWays([way], squads));
+  return {
+    most: (squad) =>
+      Math.min(
+        ways.reduce((sum, way) => sum + mostOfWay(way, squad), 0),
+        ...shared.map((limit) => limit.most(squad))
+      ),
+    words:
+      new Set(words).size === 1
+        ? words[0]
+        : ways.map((way, at) => `${named(String(way.modelId))}: ${words[at]}`).join('; '),
+  };
 }

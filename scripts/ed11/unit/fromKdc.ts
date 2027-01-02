@@ -1,9 +1,9 @@
 // A 40kdc record as a Sheet. It holds no rules text, printed sentences or ability types. Pure.
 
-import { isObject, recordList, stringList } from '../json';
+import { isObject, recordList, stringList, toNumber } from '../json';
 import type { Discard, JsonObject } from '../json';
 import type { KdcUnit } from '../kdc';
-import { cleanName, looseKey, statValue } from './notation';
+import { cleanName, looseKey, modelName, statValue } from './notation';
 import type { Tag } from './notation';
 import type { Sheet, SheetModel, SheetStatline, SheetWeapon } from './sheet';
 
@@ -29,7 +29,8 @@ export function kdcTag(keyword: JsonObject, discard: Discard): Tag | null {
     else if (name === 'required_target_keywords_any') condition = `: ${list(value)}`;
     else discard(`weapon keyword ${id} has a parameter that is not read: ${name}`);
   }
-  return { key: subject, value: `${rating}${condition}` };
+  // Lower case like a printed tag, whatever the case the data is in.
+  return { key: subject.toLowerCase(), value: `${rating}${condition}`.toLowerCase() };
 }
 
 function weaponsOf(unit: KdcUnit, discard: Discard): SheetWeapon[] {
@@ -86,14 +87,23 @@ function statline(profile: JsonObject): SheetStatline {
     ['objectiveControl', 'OC'],
   ] as const;
   for (const [key, column] of columns) {
-    const value = statValue(profile[column]);
+    const value = statValue(profile[column], key === 'movement');
     if (value !== null) stats[key] = value;
   }
   const save = statValue(profile.invuln_sv);
+  const melee = statValue(profile.invuln_sv_melee);
+  const ranged = statValue(profile.invuln_sv_ranged);
+  const isNumber = (v: string | null): v is string => v !== null && /^\d+$/.test(v);
+  let invulnerable: SheetStatline['invulnerable'] = null;
+  if (save !== null) invulnerable = { value: save, condition: '' };
+  else if (isNumber(melee) && !isNumber(ranged))
+    invulnerable = { value: melee, condition: 'Against melee attacks only' };
+  else if (isNumber(ranged) && !isNumber(melee))
+    invulnerable = { value: ranged, condition: 'Against ranged attacks only' };
   return {
-    name: cleanName(text(profile.name)),
+    name: modelName(text(profile.name)),
     stats,
-    invulnerable: save === null ? null : { value: save, condition: '' },
+    invulnerable,
   };
 }
 
@@ -102,11 +112,17 @@ export function kdcModels(unit: KdcUnit, list: 'models' | 'added_models'): JsonO
   return unit.compositions.flatMap((c) => recordList(c[list], list, () => undefined));
 }
 
+/** A model count of 40kdc's; null when it gives none, which is unknown and not 0. */
+export function kdcCount(value: unknown): number | null {
+  const count = toNumber(value);
+  return Number.isFinite(count) ? count : null;
+}
+
 export function kdcSheet(unit: KdcUnit, discard: Discard): Sheet {
   const models: SheetModel[] = kdcModels(unit, 'models').map((m) => ({
-    name: cleanName(text(m.name)),
-    min: Number(m.min),
-    max: Number(m.max),
+    name: modelName(text(m.name)),
+    min: kdcCount(m.min),
+    max: kdcCount(m.max),
   }));
   return {
     source: 'kdc',

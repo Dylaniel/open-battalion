@@ -21,8 +21,8 @@ describe('kdcTag', () => {
 
   it('reads a number, dice and a roll as the printed tag is read', () => {
     expect(tag('glow', { value: 2 })).toEqual(parseTag('GLOW 2'));
-    expect(tag('glow', { value: 'D3' })).toEqual({ key: 'glow', value: 'D3' });
-    expect(tag('glow', { value: 'D6+1' })).toEqual({ key: 'glow', value: 'D6+1' });
+    expect(tag('glow', { value: 'D3' })).toEqual({ key: 'glow', value: 'd3' });
+    expect(tag('glow', { value: 'D6+1' })).toEqual({ key: 'glow', value: 'd6+1' });
     expect(tag('glow', { threshold: 4 })).toEqual({ key: 'glow', value: '4+' });
   });
 
@@ -60,5 +60,17 @@ describe('splitRating', () => {
     for (const name of ['Bright Glow', 'Glow 2 Ways', 'Glow-2']) {
       expect(splitRating(name)).toEqual({ name });
     }
+  });
+});
+
+describe('ability ratings and tag case', () => {
+  it('reads dice with a count as a rating', () => {
+    expect(splitRating('Bright Glow 2D6')).toEqual({ name: 'Bright Glow', value: '2D6' });
+  });
+
+  it('writes a structured tag in lower case throughout', () => {
+    expect(kdcTag({ keyword_id: 'Glow', parameters: { value: 'D3' } }, () => {})).toEqual(
+      parseTag('GLOW D3')
+    );
   });
 });

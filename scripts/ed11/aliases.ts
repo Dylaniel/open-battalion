@@ -3,11 +3,12 @@
 // given a reason. 40kdc units are matched by id, so take no unit alias.
 
 import { asObject, asRecords, parseJson, requireString } from './json';
+import { looseKey } from './unit/notation';
 
 export interface Alias {
   /** Official faction slug. */
   faction: string;
-  source: 'gdc' | 'wahapedia';
+  source: 'faction-pack' | 'gdc' | 'wahapedia';
   /** The name on the official site. */
   official: string;
   /** The name the source uses. */
@@ -38,7 +39,7 @@ export function parseWargearNames(text: string, file: string): WargearName[] {
       name: requireString(row, 'name', file),
       reason: requireString(row, 'reason', file),
     };
-    const key = `${entry.unit} ${entry.printed.toLowerCase()}`;
+    const key = `${entry.unit} ${looseKey(entry.printed)}`;
     if (seen.has(key)) throw new Error(`${file}: two wargear names for ${key}`);
     seen.add(key);
     return entry;
@@ -49,7 +50,7 @@ export function parseAliases(text: string, file: string): Alias[] {
   const top = asObject(parseJson(text, file), file);
   return asRecords(top.aliases, file).map((row) => {
     const source = requireString(row, 'source', file);
-    if (source !== 'gdc' && source !== 'wahapedia')
+    if (source !== 'faction-pack' && source !== 'gdc' && source !== 'wahapedia')
       throw new Error(`${file}: unknown alias source "${source}"`);
     return {
       faction: requireString(row, 'faction', file),

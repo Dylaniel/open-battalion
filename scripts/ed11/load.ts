@@ -6,14 +6,14 @@ import path from 'node:path';
 import { parseAliases, parseWargearNames } from './aliases';
 import type { Alias, WargearName } from './aliases';
 import { parseTable } from './csv';
-import { FACTIONS } from './factions';
+import type { FactionPackFile } from './factionPack';
+import { FACTIONS, FACTION_SLUGS } from './factions';
 import type { GdcFile } from './gdc';
 import { parseGwPage } from './gwPage';
 import type { GwPage } from './gwPage';
-import { asRecords, parseJson } from './json';
+import { asObject, asRecords, parseJson } from './json';
 import type { JsonObject } from './json';
 import type { KdcAbilities, KdcFolder } from './kdc';
-import { BUILT } from './unit/faction';
 import { parseRulings } from './unit/rulings';
 import type { Ruling } from './unit/rulings';
 import { compareText, sorted } from './text';
@@ -22,13 +22,14 @@ import type { WahaTables } from './wahapedia';
 
 export interface Sources {
   pages: GwPage[];
+  factionPacks?: FactionPackFile[];
   kdcFolders: KdcFolder[];
   kdcAbilities: KdcAbilities[];
   gdcFiles: GdcFile[];
   wahaTables: WahaTables;
   aliases: Alias[];
   wargearNames: WargearName[];
-  /** Plain text of the official update page of each built faction that has one. */
+  /** Plain text of the official update page of each faction being built that has one. */
   updates: Record<string, string>;
   rulings: Ruling[];
 }
@@ -57,16 +58,26 @@ function reader(dataRoot: string): {
   };
 }
 
-export function loadSources(dataRoot: string): Sources {
+/** The list, when it has something in it; an empty one means a capture went wrong. */
+function filled<T>(list: T[], relative: string, problem: string): T[] {
+  if (!list.length) throw new Error(`11th/${relative}: ${problem}`);
+  return list;
+}
+
+/** `built` are the factions whose update pages are read. */
+export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): Sources {
   const data = reader(dataRoot);
   const records = (relative: string): JsonObject[] =>
     asRecords(parseJson(data.text(relative), relative), relative);
 
   const pages = FACTIONS.map((f) => f.slug)
     .sort(compareText)
-    .map((slug) =>
-      parseGwPage(data.text(`sources/gw-40k-rules/html/legends-shown/${slug}.html`), slug)
-    );
+    .map((slug) => {
+      const relative = `sources/gw-40k-rules/html/legends-shown/${slug}.html`;
+      const page = parseGwPage(data.text(relative), slug);
+      filled(page.units, relative, 'the page gives no unit');
+      return page;
+    });
 
   const core = 'sources/40kdc-data/data/core';
   const required = new Set(FACTIONS.map((f) => f.kdc));
@@ -78,13 +89,18 @@ export function loadSources(dataRoot: string): Sources {
     // Some folders hold only detachments: they have no units to read.
     if (!required.has(folder) && !data.exists(`${core}/${folder}/units.json`)) continue;
     const file = (name: string): JsonObject[] => records(`${core}/${folder}/${name}.json`);
+    // A faction's own folder must hold these; a folder no faction uses may be empty.
+    const needed = (name: string, what: string): JsonObject[] =>
+      required.has(folder)
+        ? filled(file(name), `${core}/${folder}/${name}.json`, `it has no ${what}`)
+        : file(name);
     kdcFolders.push({
       folder,
-      units: file('units'),
-      compositions: file('unit-compositions'),
+      units: needed('units', 'unit'),
+      compositions: needed('unit-compositions', 'composition'),
       wargearOptions: file('wargear-options'),
       wargear: file('wargear'),
-      weapons: file('weapons'),
+      weapons: needed('weapons', 'weapon'),
       leaderAttachments: file('leader-attachments'),
     });
   }
@@ -104,11 +120,17 @@ export function loadSources(dataRoot: string): Sources {
       .filter((name) => name.endsWith('.json'))
       .map((name) => name.slice(0, -5))
   );
-  for (const f of FACTIONS) if (f.gdc !== null) gdcNames.add(f.gdc);
-  const gdcFiles = sorted(gdcNames).map((file) => ({
-    file,
-    data: parseJson(data.text(`${gdc}/${file}.json`), `${gdc}/${file}.json`),
-  }));
+  const factionFiles = new Set(FACTIONS.flatMap((f) => (f.gdc === null ? [] : [f.gdc])));
+  factionFiles.forEach((name) => gdcNames.add(name));
+  const gdcFiles = sorted(gdcNames).map((file) => {
+    const relative = `${gdc}/${file}.json`;
+    const parsed = parseJson(data.text(relative), relative);
+    if (factionFiles.has(file)) {
+      const { datasheets } = asObject(parsed, relative);
+      filled(Array.isArray(datasheets) ? datasheets : [], relative, 'it has no datasheet');
+    }
+    return { file, data: parsed };
+  });
 
   const wahaTables = {} as WahaTables;
   for (const table of WAHAPEDIA_TABLES) {
@@ -116,19 +138,24 @@ export function loadSources(dataRoot: string): Sources {
     wahaTables[table] = parseTable(data.text(relative), relative, WAHAPEDIA_COLUMNS[table]);
   }
 
-  const aliasText = data.exists('aliases.json') ? data.text('aliases.json') : null;
-  const aliases = aliasText === null ? [] : parseAliases(aliasText, '11th/aliases.json');
-  const wargearNames = aliasText === null ? [] : parseWargearNames(aliasText, '11th/aliases.json');
+  const aliasText = data.text('aliases.json');
+  const aliases = parseAliases(aliasText, '11th/aliases.json');
+  const wargearNames = parseWargearNames(aliasText, '11th/aliases.json');
   const updates: Record<string, string> = {};
-  for (const slug of BUILT) {
+  for (const slug of built) {
     const relative = `sources/gw-40k-rules/text/updates/${slug}.txt`;
     if (data.exists(relative)) updates[slug] = data.text(relative);
   }
-  const rulings = data.exists('rulings.json')
-    ? parseRulings(data.text('rulings.json'), '11th/rulings.json')
+  const factionPacks: FactionPackFile[] = data.exists('faction-packs')
+    ? data
+        .list('faction-packs')
+        .filter((name) => name.endsWith('.txt'))
+        .map((file) => ({ file, text: data.text(`faction-packs/${file}`) }))
     : [];
+  const rulings = parseRulings(data.text('rulings.json'), '11th/rulings.json');
   return {
     pages,
+    factionPacks,
     kdcFolders,
     kdcAbilities,
     gdcFiles,

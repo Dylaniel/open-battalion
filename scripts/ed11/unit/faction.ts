@@ -1,7 +1,8 @@
-// The units of the factions built so far, with their ids, and what the report lists for them.
+// The units of each faction built, with their ids, and what the report lists for them.
 
 import type { WargearName } from '../aliases';
-import { FACTIONS } from '../factions';
+import type { FactionPackCard } from '../factionPack';
+import { FACTIONS, FACTION_SLUGS } from '../factions';
 import type { GdcUnit } from '../gdc';
 import type { KdcUnit } from '../kdc';
 import type { MatchResult } from '../match';
@@ -12,17 +13,17 @@ import { buildUnit } from './build';
 import type { UnitRecord } from './build';
 import type { Finding } from './findings';
 import { idMaker } from './ids';
+import { unlistedItemIds } from './kdcWargear';
 import { cleanName, slugify } from './notation';
 import { uncovered } from './nulls';
 import type { Ruling } from './rulings';
 import { updateLines } from './updatePage';
 
-/** The factions whose unit files are written. Adding one needs no other change. */
-export const BUILT = ['adeptus-custodes', 'black-templars'];
-
 export interface FactionInput {
   match: MatchResult;
   official: OfficialUnit[];
+  /** Matched official faction pack card per official unit id. */
+  packByUnit?: ReadonlyMap<string, FactionPackCard>;
   kdc: KdcUnit[];
   gdc: GdcUnit[];
   waha: WahaUnit[];
@@ -70,7 +71,7 @@ export function unitSlugs(official: OfficialUnit[]): Map<string, string> {
   return out;
 }
 
-export function buildFactions(input: FactionInput, built: string[] = BUILT): Factions {
+export function buildFactions(input: FactionInput, built: string[] = FACTION_SLUGS): Factions {
   const slugs = unitSlugs(input.official);
   const { wargearNames = [] } = input;
   const context = { official: input.official, slugs, rulings: input.rulings, wargearNames };
@@ -79,6 +80,8 @@ export function buildFactions(input: FactionInput, built: string[] = BUILT): Fac
   const waha = new Map(input.waha.map((u) => [u.id, u]));
   const out: Factions = { files: [], items: [] };
   const used = new Set<Ruling>();
+  // Where each built unit is filed, by official id.
+  const filed = new Map<string, Pick<ReportItem, 'faction' | 'unit' | 'unitName'>>();
   const usedNames = new Set<object>();
 
   for (const faction of built) {
@@ -98,9 +101,11 @@ export function buildFactions(input: FactionInput, built: string[] = BUILT): Fac
         {
           official: unit,
           id: slugs.get(unit.id)!,
+          pack: input.packByUnit?.get(unit.id) ?? null,
           kdc: kdc.get(ref('kdc')) ?? null,
           gdc: gdc.get(ref('gdc')) ?? null,
           waha: waha.get(ref('wahapedia')) ?? null,
+          kdcNotUsed: matches.kdc.notUsed,
         },
         context
       );
@@ -109,7 +114,15 @@ export function buildFactions(input: FactionInput, built: string[] = BUILT): Fac
         throw new Error(
           `${faction}/${record.id}: unknown values with no gap: ${missing.join(', ')}`
         );
+      const { structured } = record.wargear;
+      const unlisted = structured ? unlistedItemIds(structured) : [];
+      if (unlisted.length)
+        throw new Error(
+          `${faction}/${record.id}: wargear.structured names item ids that are none of the ` +
+            `unit's items: ${unlisted.join(', ')}`
+        );
       file.units.push(record);
+      filed.set(unit.id, { faction, unit: record.id, unitName: record.name });
       findings.namesUsed.forEach((name) => usedNames.add(name));
       for (const ruling of input.rulings) {
         if (ruling.unit === unit.id && findings.ruled.has(ruling.field)) used.add(ruling);
@@ -127,22 +140,22 @@ export function buildFactions(input: FactionInput, built: string[] = BUILT): Fac
         });
       }
     }
-    if (page === undefined && matched.length) {
+    // A page captured with no text says as little as none.
+    if (!page?.trim()) {
       out.items.push(factionNote(faction, 'no-update-page', 'no official update page was read'));
     }
     file.units.sort((a, b) => compareText(a.id, b.id));
     out.files.push(file);
   }
   for (const ruling of input.rulings) {
-    if (!used.has(ruling)) {
-      out.items.push(
-        factionNote(
-          '',
-          'ruling-unused',
-          `no built unit used the ruling ${ruling.unit} ${ruling.field}`
-        )
-      );
-    }
+    if (used.has(ruling)) continue;
+    const { unit, field, value } = ruling;
+    const detail = `no built unit used the ruling ${unit} ${field} = "${value}"`;
+    out.items.push({
+      ...factionNote('', 'ruling-unused', detail),
+      ...filed.get(unit),
+      path: field,
+    });
   }
   for (const entry of wargearNames) {
     if (!usedNames.has(entry)) {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Findings } from './findings';
 import { voteKeywords } from './lists';
-import type { Sheet } from './sheet';
+import type { PackSheet, Sheet } from './sheet';
 
 const sheet = (source: Sheet['source'], keywords: string[]): Sheet => ({
   source,
@@ -47,5 +47,23 @@ describe('voteKeywords', () => {
     const { out, findings } = vote(sheet('gdc', []), sheet('wahapedia', ['']));
     expect(out).toEqual({ agreed: [], unresolved: [] });
     expect(findings.map((f) => `${f.category}:${f.kind}`)).toEqual(['gap:no-keywords']);
+  });
+
+  it('prefers unofficial spelling over ALL-CAPS pack keywords and Title-Cases pack-only keywords', () => {
+    const pack: PackSheet = {
+      file: 'aeldari.txt',
+      ref: 'aeldari.txt:12',
+      sheet: sheet('faction-pack', ['MOUNTED', 'EXODITE']),
+      statsClean: true,
+      invulnerableClean: true,
+      weaponsClean: true,
+      keywordsClean: true,
+      factionKeywordsClean: true,
+      abilitiesClean: true,
+      modelsClean: true,
+    };
+    const findings = new Findings();
+    const out = voteKeywords([sheet('gdc', ['Mounted'])], 'keywords', findings, pack);
+    expect(out).toEqual({ agreed: ['Exodite', 'Mounted'], unresolved: [] });
   });
 });

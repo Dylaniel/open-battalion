@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Factions, ReportItem } from './faction';
-import { gapJson, gapMarkdown } from './gapReport';
+import { KINDS, gapJson, gapMarkdown } from './gapReport';
 
 const item = (change: Partial<ReportItem>): ReportItem => ({
   faction: 'lampers',
@@ -46,6 +46,31 @@ const factions: Factions = {
     }),
   ],
 };
+
+describe('gapMarkdown items of no unit', () => {
+  const none = { unit: '', unitName: '', category: 'note' as const, path: '' };
+
+  it('stand under one heading of their own, led by the faction they have', () => {
+    const md = gapMarkdown({
+      ...factions,
+      items: [
+        item({ ...none, faction: '', kind: 'ruling-unused', detail: 'nothing used it' }),
+        item({ ...none, kind: 'no-update-page', detail: 'no official update page was read' }),
+        item({ kind: 'points', path: 'points', category: 'note' }),
+      ],
+    });
+    const lines = md.split('\n');
+    expect(lines.filter((l) => l.startsWith('- ') && l.includes('nothing used it'))).toEqual([
+      `- ${KINDS['ruling-unused']} | nothing used it`,
+    ]);
+    expect(lines).toContain(
+      `- lampers: ${KINDS['no-update-page']} | no official update page was read`
+    );
+    expect(lines).toContain('### Not about one unit');
+    // An item of a unit stands under its unit, with no faction before it.
+    expect(lines).toContain(`- ${KINDS.points} | \`points\``);
+  });
+});
 
 describe('gapJson', () => {
   it('counts exactly the items, by category and kind in a stable order', () => {
@@ -107,7 +132,7 @@ describe('gapMarkdown', () => {
     expect(text).toContain(
       '- Model "bearer": most allowed | game-datacards: a | "b" <c>; Wahapedia: d | left empty | `models[bearer].max`'
     );
-    expect(text).toContain('- invented-kind | first second');
+    expect(text).toContain('- lampers: invented-kind | first second');
   });
 });
 
@@ -171,6 +196,17 @@ describe('a weapon-swap item in the readable report', () => {
     expect(text).toContain(
       '- How many times a swap may be made: add Flag | 40kdc: no limit; game-datacards: at most 1; Wahapedia: says nothing | in the unit file now (40kdc): no limit | printed: "1 model can be equipped with 1 Flag." | `wargear.structured`'
     );
+  });
+
+  it('says "nothing" for a model that starts with no item', () => {
+    const text = swap({
+      kind: 'wargear-default',
+      path: 'wargear.structured.defaults',
+      values: { kdc: '1 Rake', gdc: '' },
+      result: '1 Rake',
+      detail: 'Keeper',
+    });
+    expect(text).toContain('40kdc: 1 Rake; game-datacards: nothing;');
   });
 
   it('says in words that a source does not have a swap', () => {
@@ -280,6 +316,18 @@ describe("an ability's wording difference", () => {
       "Wahapedia: shines | in the unit file: the ruling's | `abilities[glow].text`"
     );
   });
+
+  it("says it holds the official faction pack's wording when factionPack speaks", () => {
+    const text = only({
+      category: 'disagreement',
+      kind: 'ability-wording',
+      path: 'abilities[glow].text',
+      values: { factionPack: 'beams', gdc: 'glows', wahapedia: 'shines' },
+    });
+    expect(text).toContain(
+      "official faction pack: beams; game-datacards: glows; Wahapedia: shines | in the unit file: the official faction pack's wording | `abilities[glow].text`"
+    );
+  });
 });
 
 describe('something the vote could not settle', () => {
@@ -336,5 +384,100 @@ describe('the summary table', () => {
         '| A weapon swap that is in the data but not in the printed text, or the reverse | 1 | `wargear-option` |',
       ].join('\n')
     );
+  });
+});
+
+describe('labels the format states', () => {
+  it('words the row for wargear that is only printed', () => {
+    const text = only({ kind: 'no-structured-wargear', path: 'wargear.structured' });
+    expect(text).toContain(
+      '| What may be changed or added exists only as printed sentences, not as data the app can use | 1 | `no-structured-wargear` |'
+    );
+  });
+
+  it('does not repeat a ruled ability text after "the ruling\'s"', () => {
+    const text = only({
+      category: 'disagreement',
+      kind: 'ability-wording',
+      path: 'abilities[glow].text',
+      values: { gdc: 'glows', wahapedia: 'shines' },
+      result: 'Ruled words.',
+      detail: 'settled by a ruling',
+    });
+    expect(text).toContain("in the unit file: the ruling's | `abilities[glow].text`");
+    expect(text).not.toContain('used:');
+  });
+
+  it('groups the own name as a faction keyword too, naming and quoting a unit once', () => {
+    const values = { kdc: 'present', gdc: 'absent', wahapedia: 'absent' };
+    const updatePage = { named: true, lines: ['Change.'] };
+    const own = keyword('Keeper Watch', 'keeper watch', values);
+    const text = gapMarkdown({
+      files: [],
+      items: [
+        { ...own, updatePage },
+        { ...own, updatePage, path: 'factionKeywords[keeper watch]' },
+      ],
+    });
+    expect(text).toContain("### The unit's own name as a keyword: 2");
+    expect(text).toContain('- lampers: Keeper Watch\n');
+    expect(text.split('> Official update page, Keeper Watch: Change.')).toHaveLength(2);
+    expect(text).not.toContain('- Faction keyword');
+  });
+});
+
+describe('row labels', () => {
+  it('has a label of its own for every kind the value rules add', () => {
+    const added = [
+      'add-on-price',
+      'composition-line-not-read',
+      'min-from-official',
+      'listing-links-differ',
+      'record-not-used',
+      'model-rows-shared',
+    ];
+    expect(added.filter((kind) => !KINDS[kind])).toEqual([]);
+  });
+});
+
+describe('a printed limit that was not compared', () => {
+  it('has its own row, saying to check it by hand', () => {
+    const note = item({
+      category: 'note',
+      kind: 'printed-limit-not-compared',
+      path: 'wargear.printed',
+      detail: 'check its limit by hand',
+    });
+    expect(gapMarkdown({ files: [], items: [note] })).toContain(
+      '| A printed swap has a limit in words that was not compared; check it by hand | 1 | ' +
+        '`printed-limit-not-compared` |'
+    );
+  });
+});
+
+describe('pack-line-not-read pipe escaping', () => {
+  it('replaces literal pipes in pack-line-not-read details inside markdown output', () => {
+    const note = item({
+      category: 'note',
+      kind: 'pack-line-not-read',
+      path: 'weapons',
+      detail: 'pack.txt:3: Regimental |',
+    });
+    expect(gapMarkdown({ files: [], items: [note] })).toContain(
+      'pack.txt:3: Regimental / | `weapons`'
+    );
+  });
+
+  it('shows factionPack swap text instead of undefined on wargear-option lines', () => {
+    const opt = item({
+      category: 'disagreement',
+      kind: 'wargear-option',
+      path: 'wargear.structured',
+      values: { factionPack: 'add Lamp', kdc: '(no row)' },
+      result: '(no row)',
+    });
+    const md = gapMarkdown({ files: [], items: [opt] });
+    expect(md).toContain('A swap only some sources have: add Lamp');
+    expect(md).not.toContain('undefined');
   });
 });

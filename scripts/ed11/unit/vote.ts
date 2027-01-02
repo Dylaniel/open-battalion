@@ -3,10 +3,17 @@
 
 export type Source = 'kdc' | 'gdc' | 'wahapedia';
 
+export type ReportSource = 'factionPack' | Source;
+
 export const SOURCES: Source[] = ['kdc', 'gdc', 'wahapedia'];
+
+export const REPORT_SOURCES: ReportSource[] = ['factionPack', 'kdc', 'gdc', 'wahapedia'];
 
 /** What each source that speaks says. A source that is silent has no key. */
 export type Statements = Partial<Record<Source, string>>;
+
+/** Statements including an optional official faction pack entry. */
+export type ReportStatements = Partial<Record<ReportSource, string>>;
 
 export interface Vote {
   /** null when no two sources share a value. */

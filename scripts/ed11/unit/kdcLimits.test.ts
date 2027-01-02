@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kdcLimits } from './kdcLimits';
+import { kdcLimits, perTypeLimit } from './kdcLimits';
 import type { Budget, ItemCap, Option, StructuredWargear, Variant } from './kdcWargear';
 import type { VariantBudget } from './kdcWargear';
 import { describeWays, mostOfWay } from './swapLimits';
@@ -229,6 +229,56 @@ describe('item caps', () => {
   });
 });
 
+describe('a composition limit that pairs the new item with another', () => {
+  const pairing = (names: string[], modelId: string | null = null) => ({
+    modelId,
+    breakpoints: [{ models: 0, choices: 1 }],
+    choices: [items(...names)],
+  });
+  const words = (names: string[], change: Partial<Option> = {}) =>
+    limited({ limits: [pairing(names)] }, at, change).words;
+
+  it('counts where the other item is one the model keeps', () => {
+    expect(words(['hoe', 'bell'])).toBe('at most 1');
+    expect(words(['hoe', 'bell'], { modelId: 'keeper' })).toBe('at most 1');
+  });
+
+  it('does not count with an item the model gives up, or never had', () => {
+    expect(words(['hoe', 'rake'])).toBe('no limit');
+    expect(words(['hoe', 'net'])).toBe('no limit');
+  });
+
+  it('needs something the swap takes among its items', () => {
+    expect(words(['bell'])).toBe('no limit');
+  });
+
+  it('looks at a type the swap can be made on, and at no other', () => {
+    const defaults = [
+      { modelId: 'keeper', items: items('rake', 'bell') },
+      { modelId: 'warden', items: items('lamp') },
+    ];
+    const lamp = { defaults, limits: [pairing(['hoe', 'lamp'])] };
+    // The Warden has no Rake to give up, also when the swap names it.
+    expect(limited(lamp, at).words).toBe('no limit');
+    expect(limited(lamp, [keepers(4, 1)], { modelId: 'warden' }).words).toBe('no limit');
+    const rake = [defaults[0], { modelId: 'warden', items: items('rake', 'lamp') }];
+    const armed = { ...lamp, defaults: rake };
+    expect(limited(armed, [keepers(4, 1)], { modelId: 'warden' }).words).toBe('at most 1');
+  });
+});
+
+describe('variants where only some model types can make the swap', () => {
+  const variants = [{ modelId: 'keeper', name: 'Hoer', items: items('bell', 'hoe') }];
+  const defaults = [
+    { modelId: 'keeper', items: items('rake', 'bell') },
+    { modelId: 'warden', items: items('lamp') },
+  ];
+
+  it('limit nothing when every model of those types may take one', () => {
+    expect(limited({ variants, defaults }, [keepers(4, 1)]).words).toBe('no limit');
+  });
+});
+
 describe('whole-model variants', () => {
   const variant = (name: string, ids: string[], maxCount?: number): Variant => ({
     modelId: 'keeper',
@@ -314,6 +364,17 @@ describe('whole-model variants', () => {
     expect(limited(change, [keepers(4, 2)])).toEqual({ words: 'at most 1', most: [1] });
   });
 
+  it('never sums variants of several types past the squad, known or not', () => {
+    const types = ['keeper', 'warden'];
+    const change = {
+      defaults: types.map((modelId) => ({ modelId, items: items('rake', 'bell') })),
+      variants: types.map((modelId) => ({ ...hoer, modelId, maxCount: 10 })),
+    };
+    const unknown = { size: 4, composition: null };
+    expect(limited(change, [unknown]).words).toBe('at most 4 at 4 models');
+    expect(limited(change, [keepers(3, 1)]).words).toBe('at most 4 at 4 models');
+  });
+
   it('shares a budget between two matching variants', () => {
     const variants = [hoer, variant('Old Hoer', ['hoe', 'bell'])];
     const shared = budget({ variants: ['Hoer', 'Old Hoer'] });
@@ -361,5 +422,152 @@ describe('limits together', () => {
 
   it('never allows more than the models of the type the swap names', () => {
     expect(limited({ budgets }, [keepers(4, 1)], { modelId: 'warden' }).most).toEqual([1]);
+  });
+});
+
+describe('a composition limit when no model type starts with what the option replaces', () => {
+  const change = {
+    defaults: [
+      { modelId: 'keeper', items: items('bell') },
+      { modelId: 'warden', items: items('lamp') },
+    ],
+    limits: [{ modelId: null, breakpoints: [{ models: 0, choices: 1 }], choices: [items('hoe')] }],
+  };
+  const named = { modelId: 'keeper' };
+
+  it('does not apply, though the option names a type', () => {
+    expect(limited(change, [keepers(4, 1)], named).words).toBe('no limit');
+  });
+
+  it('does not apply when only another type than the named one starts with it', () => {
+    const defaults = [change.defaults[0], { modelId: 'warden', items: items('rake') }];
+    expect(limited({ ...change, defaults }, [keepers(4, 1)], named).words).toBe('no limit');
+    expect(limited({ ...change, defaults }, [keepers(4, 1)]).words).toBe('at most 1');
+  });
+});
+
+describe('one swap written once for each model type', () => {
+  const squad = keepers(4, 2);
+  const swaps = ['keeper', 'warden'].map((modelId) => ({
+    option: option({ modelId }),
+    choice: ['hoe'],
+    takes: ['hoe'],
+  }));
+  const most = (change: Partial<StructuredWargear>) => {
+    const defaults = ['keeper', 'warden'].map((modelId) => ({ modelId, items: items('rake') }));
+    const data = wargear({ defaults, ...change });
+    return perTypeLimit(
+      data,
+      swaps,
+      (id) => id,
+      [squad],
+      (id) => id
+    ).most(squad);
+  };
+  const capped = (modelId: string | null) => ({
+    modelId,
+    breakpoints: [{ models: 0, choices: 1 }],
+    choices: [items('hoe')],
+  });
+
+  it('counts a composition limit naming a type for that type, else once', () => {
+    expect(most({ limits: [capped('keeper')] })).toBe(3);
+    expect(most({ limits: [capped(null)] })).toBe(1);
+  });
+
+  it('counts an item cap once, over the rows of every type', () => {
+    const slot = (modelId: string | null) => ({
+      modelId,
+      picks: 1,
+      repeats: false,
+      alternate: false,
+      choices: [items('hoe')],
+    });
+    const cap = (modelId: string | null) => ({ modelId, itemId: 'hoe', count: 1, perModel: false });
+    const rows = { slots: [slot('keeper'), slot('warden')] };
+    expect(most({ ...rows, itemCaps: [cap('keeper'), cap('warden')] })).toBe(2);
+    expect(most({ slots: [slot(null)], itemCaps: [cap(null)] })).toBe(1);
+  });
+});
+
+describe('an item cap under a name several rows share', () => {
+  const rows = ['keeper', 'warden'];
+  const slot = (modelId: string) => ({
+    modelId,
+    picks: 1,
+    repeats: false,
+    alternate: false,
+    choices: [items('hoe')],
+  });
+  const cap = (modelId: string) => ({ modelId, itemId: 'hoe', count: 1, perModel: false });
+  // Both stand under the shared name, and the unit file gives them to the Keeper's row.
+  const data = wargear({
+    defaults: rows.map((modelId) => ({ modelId, items: items('rake') })),
+    slots: [slot('keeper')],
+    itemCaps: [cap('keeper')],
+  });
+  const shared = new Map<object, string[]>([data.slots[0], data.itemCaps[0]].map((e) => [e, rows]));
+  const squad = keepers(4, 2);
+  const swap = (modelId: string | null) => ({
+    option: option({ modelId }),
+    choice: ['hoe'],
+    takes: ['hoe'],
+  });
+  const uses = (modelId: string | null, by?: Map<object, string[]>): number =>
+    mostOfWay({ modelId, limits: kdcLimits(data, swap(modelId), (id) => id, [squad], by) }, squad);
+
+  it('counts for each of those rows', () => {
+    expect(uses('warden')).toBe(2);
+    expect(uses('warden', shared)).toBe(1);
+    expect(uses('keeper', shared)).toBe(1);
+  });
+
+  it('is for their models together', () => {
+    expect(uses(null, shared)).toBe(1);
+    const both = rows.map(swap);
+    const limit = perTypeLimit(
+      data,
+      both,
+      (id) => id,
+      [squad],
+      (id) => id,
+      shared
+    );
+    expect(limit.most(squad)).toBe(1);
+  });
+
+  it('adds a cap of one of the rows to the shared one', () => {
+    const own = { ...data, slots: [data.slots[0]], itemCaps: [data.itemCaps[0], cap('warden')] };
+    const limits = kdcLimits(own, swap('warden'), (id) => id, [squad], shared);
+    expect(mostOfWay({ modelId: 'warden', limits }, squad)).toBe(2);
+  });
+});
+
+describe('variants of a swap written once for each model type', () => {
+  it('are read for each type', () => {
+    const variant = (modelId: string, maxCount: number): Variant => ({
+      modelId,
+      name: 'Hoer',
+      items: items('hoe'),
+      maxCount,
+    });
+    const data = wargear({
+      defaults: ['keeper', 'warden'].map((modelId) => ({ modelId, items: items('rake') })),
+      variants: [variant('keeper', 2), variant('warden', 1)],
+    });
+    const swaps = ['keeper', 'warden'].map((modelId) => ({
+      option: option({ modelId }),
+      choice: ['hoe'],
+      takes: ['hoe'],
+    }));
+    const squad = keepers(4, 2);
+    const limit = perTypeLimit(
+      data,
+      swaps,
+      (id) => id,
+      [squad],
+      (id) => id
+    );
+    expect(limit.most(squad)).toBe(3);
   });
 });

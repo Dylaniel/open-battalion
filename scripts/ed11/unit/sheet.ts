@@ -3,6 +3,8 @@
 import type { Tag } from './notation';
 import type { Source } from './vote';
 
+export type SheetSource = 'faction-pack' | Source;
+
 export const STAT_KEYS = [
   'movement',
   'toughness',
@@ -14,11 +16,21 @@ export const STAT_KEYS = [
 
 export type StatKey = (typeof STAT_KEYS)[number];
 
+/** `value` is null when the source gives only the condition. */
+export interface Invulnerable {
+  value: string | null;
+  condition: string;
+}
+
 export interface SheetStatline {
   name: string;
   stats: Partial<Record<StatKey, string>>;
-  /** null: the source says, or shows, no invulnerable save. */
-  invulnerable: { value: string; condition: string } | null;
+  /** null: the source gives neither a save nor a condition. */
+  invulnerable: Invulnerable | null;
+  /** Set when the source says "none" of this row though the card has a save for others. */
+  statesNone?: boolean;
+  /** Set when the card's save is for a model the unit does not have, so it says nothing. */
+  silent?: boolean;
 }
 
 export const WEAPON_KEYS = [
@@ -44,8 +56,11 @@ export interface SheetWeapon {
 
 export interface SheetModel {
   name: string;
-  min: number;
-  max: number;
+  /** null: unknown, so the source states nothing of it (40kdc only; a text line gives both). */
+  min: number | null;
+  max: number | null;
+  /** The composition line it was read from (text sources only). */
+  line?: string;
 }
 
 export interface SheetAbility {
@@ -58,11 +73,13 @@ export interface SheetAbility {
 }
 
 export interface Sheet {
-  source: Source;
+  source: SheetSource;
   name: string;
   statlines: SheetStatline[];
   weapons: SheetWeapon[];
   models: SheetModel[];
+  /** Composition lines that could not be read (text sources only). */
+  unread?: string[];
   keywords: string[];
   factionKeywords: string[];
   abilities: SheetAbility[];
@@ -70,4 +87,21 @@ export interface Sheet {
   options: string[];
   /** Printed "is equipped with" sentences (text sources only). */
   loadout: string[];
+}
+
+/** An official faction pack card matched to a unit, with per-section cleanliness flags. */
+export interface PackSheet {
+  file: string;
+  ref: string;
+  sheet: Sheet;
+  statsClean: boolean;
+  statsPartial?: boolean;
+  invulnerableClean: boolean;
+  weaponsClean: boolean;
+  rangedWeaponsClean?: boolean;
+  meleeWeaponsClean?: boolean;
+  keywordsClean: boolean;
+  factionKeywordsClean: boolean;
+  abilitiesClean: boolean;
+  modelsClean: boolean;
 }

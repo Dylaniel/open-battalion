@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Findings } from './findings';
-import { inexpressible, structuredWargear } from './kdcWargear';
+import { inexpressible, structuredWargear, unlistedItemIds } from './kdcWargear';
 import type { Limit, Option, StructuredWargear, VariantBudget } from './kdcWargear';
 import type { ModelType } from './models';
 import { kdcUnit } from './unitFixture';
@@ -35,6 +35,55 @@ const limit = (choices: Limit['choices']): Limit => ({
 });
 
 const reasons = (w: StructuredWargear) => inexpressible(w).map((i) => i.reason);
+
+describe('unlistedItemIds', () => {
+  const ghost = [{ itemId: 'ghost', count: 1 }];
+  const staff = [{ itemId: 'staff', count: 1 }];
+  const listed = ['staff', 'wand'].map((id) => ({
+    id,
+    name: id,
+    kind: 'weapon' as const,
+    weapons: ['a-weapon-id'],
+  }));
+  const slot = { modelId: null, picks: 1, repeats: false, alternate: false };
+  const uniform = (items: typeof ghost) => [
+    { modelId: null, choices: [{ substitute: false, items }] },
+  ];
+
+  it.each<[string, Partial<StructuredWargear>]>([
+    ['a default', { defaults: [{ modelId: 'keeper', items: ghost }] }],
+    ['what an option gives up', { options: [option('o', { replaces: ['ghost'] })] }],
+    ['what an option gives', { options: [option('o', { choices: [['wand'], ['ghost']] })] }],
+    ['a slot', { slots: [{ ...slot, choices: [staff, ghost] }] }],
+    ['a limit', { limits: [limit([ghost])] }],
+    ['a uniform rule', { uniform: uniform(ghost) }],
+    ['a cap', { itemCaps: [{ modelId: null, itemId: 'ghost', count: 1, perModel: false }] }],
+    ['a budget', { budgets: [{ itemIds: ['staff', 'ghost'], count: 1, perModels: 0 }] }],
+    ['a variant', { variants: [{ modelId: null, name: 'Lit', items: ghost }] }],
+  ])('finds an unknown item id in %s', (_, place) => {
+    expect(unlistedItemIds(wargear({ items: listed, ...place }))).toEqual(['ghost']);
+  });
+
+  it('takes listed ids, and no model id or variant name for one', () => {
+    const variantBudget = { modelId: 'moth', variants: ['Lit'], count: 1, perModels: 0 };
+    expect(
+      unlistedItemIds(
+        wargear({
+          items: listed,
+          defaults: [{ modelId: 'moth', items: staff }],
+          options: [option('o', { modelId: null }), option('p', { modelId: 'moth' })],
+          slots: [{ ...slot, choices: [staff] }],
+          variantBudgets: [{ ...variantBudget, scope: 'unit', stepped: false }],
+        })
+      )
+    ).toEqual([]);
+  });
+
+  it('names each unknown id once, in order', () => {
+    const options = [option('o', { replaces: ['moth', 'kite'], choices: [['moth']] })];
+    expect(unlistedItemIds(wargear({ options }))).toEqual(['kite', 'moth']);
+  });
+});
 
 describe('inexpressible', () => {
   it('passes a one-choice cap and plain swaps with the known conditions', () => {
@@ -232,5 +281,40 @@ describe('structuredWargear: the limits read from the composition and unit', () 
       { models: 0, choices: 2, perChoice: 1 },
       { models: 5, choices: 3 },
     ]);
+  });
+});
+
+describe('structuredWargear items and names', () => {
+  const built = () =>
+    structuredWargear(
+      kdcUnit({
+        compositions: [
+          {
+            models: [
+              {
+                name: 'Keeper',
+                loadout_variants: [{ name: 'Lamp\u2011 bearer', weapon_ids: ['staff'] }],
+                loadout_variant_budgets: [{ variant_names: ['Lamp\u2011 bearer'], count: 1 }],
+              },
+            ],
+          },
+        ],
+        weapons: [{ id: 'lamp', name: 'Lamp' }],
+        wargear: [{ id: 'lamp', name: 'Lamp case' }],
+        wargearOptions: [],
+      }),
+      [],
+      new Map(),
+      new Findings(),
+      () => undefined
+    );
+
+  it('lists an id once, as the weapon', () => {
+    expect(built().items).toEqual([{ id: 'lamp', name: 'Lamp', kind: 'weapon', weapons: [] }]);
+  });
+
+  it('cleans the names of variants and their budgets', () => {
+    expect(built().variants[0].name).toBe('Lamp- bearer');
+    expect(built().variantBudgets[0].variants).toEqual(['Lamp- bearer']);
   });
 });

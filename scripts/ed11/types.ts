@@ -1,15 +1,15 @@
 // Types shared by the 11th-edition readers and the matcher. Each source's record shapes live
 // in its reader.
 
-/** The three sources matched against the official site. */
+/** The three unofficial sources matched against the official site. */
 export type OtherSource = 'kdc' | 'gdc' | 'wahapedia';
 
 export const OTHER_SOURCES: OtherSource[] = ['kdc', 'gdc', 'wahapedia'];
 
 /** Something a reader could not read, or did not expect. Reported, never dropped. */
 export interface Problem {
-  source: 'gw' | OtherSource | 'aliases';
-  /** File or page, relative to `11th/sources/`. Never an absolute path. */
+  source: 'gw' | 'faction-pack' | OtherSource | 'aliases';
+  /** File or page, relative to `11th/`. Never an absolute path. */
   where: string;
   message: string;
 }
@@ -26,4 +26,6 @@ export interface SourceRecordRef {
   filedUnder: string;
   /** Official ids the record carries (40kdc only). */
   officialIds: string[];
+  /** The chapters the record's faction keywords name (40kdc only). */
+  chapters?: string[];
 }

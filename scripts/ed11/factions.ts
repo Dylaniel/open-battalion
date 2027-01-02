@@ -71,8 +71,18 @@ export const FACTIONS: Faction[] = [
   faction('world-eaters', 'World Eaters', 'WE'),
 ];
 
+/** Every official faction's slug: what a plain run builds. */
+export const FACTION_SLUGS: string[] = FACTIONS.map((f) => f.slug);
+
 const chapterOfKeywords = (keywords: string[]): Faction | undefined =>
   FACTIONS.find((f) => f.chapterKeyword !== null && keywords.includes(f.chapterKeyword));
+
+/** The chapters a list of faction keywords names. */
+export function chaptersOf(keywords: string[]): string[] {
+  return FACTIONS.filter((f) => f.chapterKeyword && keywords.includes(f.chapterKeyword)).map(
+    (f) => f.slug
+  );
+}
 
 /** The official faction of a 40kdc unit, or '' when its folder maps to none. */
 export function kdcFaction(folder: string, factionKeywords: string[]): string {

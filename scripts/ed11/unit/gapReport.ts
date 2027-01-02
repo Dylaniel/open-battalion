@@ -7,7 +7,7 @@ import type { Factions, ReportItem } from './faction';
 import { NO_ROW, RULED } from './findings';
 import type { Category } from './findings';
 import { looseKey } from './notation';
-import { SOURCES } from './vote';
+import { REPORT_SOURCES, SOURCES } from './vote';
 
 const CATEGORIES: [Category, string, string][] = [
   [
@@ -30,7 +30,7 @@ export const KINDS: Record<string, string> = {
   'no-record': 'A source has no entry for this unit at all',
   'no-composition': 'No source says which models make up the unit',
   'no-structured-wargear':
-    'The weapon-swap rules exist only as printed sentences, not as data the app can use',
+    'What may be changed or added exists only as printed sentences, not as data the app can use',
   'no-structured-loadout': 'The starting weapons are not known as data the app can use',
   'no-printed-wargear': 'No printed weapon-swap text',
   'statline-single-source':
@@ -45,6 +45,8 @@ export const KINDS: Record<string, string> = {
   keyword: 'A keyword (a label rules use to pick units)',
   'no-keywords': 'No keywords anywhere',
   'no-factionKeywords': 'No faction keywords anywhere',
+  'no-abilities': 'No abilities anywhere',
+  'pack-line-not-read': 'A line on an official faction pack card could not be read cleanly',
   'model-missing': 'A source does not list a model type the others do',
   'model-extra': 'A source lists a model type the others do not',
   'model-count': 'How many of a model the unit may have',
@@ -58,6 +60,8 @@ export const KINDS: Record<string, string> = {
   'wargear-default': 'What a model starts with',
   'printed-option-not-compared': 'A printed swap sentence too unusual to check by program',
   'printed-loadout-not-compared': 'The starting equipment text could not be checked by program',
+  'printed-limit-not-compared':
+    'A printed swap has a limit in words that was not compared; check it by hand',
   'app-shape': 'A wargear rule the app cannot yet express',
   'squad-composition': 'Which models a printed squad size means',
   'squad-outside-composition': 'A printed squad size outside the allowed model numbers',
@@ -71,6 +75,8 @@ export const KINDS: Record<string, string> = {
   'link-other-faction': 'A Leader or Support target that belongs to another faction',
   'name-differs': 'The sources spell the unit name differently from the official site',
   'statline-without-model': 'A characteristics line no model uses',
+  'statline-rows-differ': 'One source gives differing characteristics lines of one name',
+  'save-model-unknown': 'An invulnerable save printed for a model the unit does not have',
   'wargear-model-unknown': 'A swap rule for a model type that cannot be found',
   'source-problem': 'Something in a source that could not be read',
   'no-update-page': 'No official update page was read',
@@ -78,6 +84,13 @@ export const KINDS: Record<string, string> = {
   'ruling-applied': 'A value set by a hand-made ruling',
   'wargear-name': 'Two names taken as the same item, confirmed by hand',
   'wargear-name-unused': 'A hand-confirmed item name that had no effect',
+  'add-on-price': 'A price added to a squad rather than for a whole squad',
+  'composition-line-not-read': 'A line about which models make up the unit that was not read',
+  'min-from-official': 'A model the official site lets a squad do without',
+  'listing-links-differ': 'Another official page gives a different Leader or Support list',
+  'record-not-used': 'A source entry that carries two units\u2019 ids is not used for this one',
+  'model-rows-shared':
+    'A swap rule\u2019s model name fits several kinds of model; the first is taken',
 };
 
 const countsOf = (items: ReportItem[]): Record<string, number> => {
@@ -133,7 +146,7 @@ const words = (id: string): string => id.replace(/-/g, ' ');
 
 /** What an item is about, without its path. */
 function subject({ kind, path }: ReportItem): string {
-  const source = /^sourceRefs\.(kdc|gdc|wahapedia)$/.exec(path);
+  const source = /^sourceRefs\.(factionPack|kdc|gdc|wahapedia)$/.exec(path);
   if (source)
     return `No entry for this unit in ${SOURCE_NAMES[source[1] as keyof typeof SOURCE_NAMES]}`;
   const keyword = /^(keywords|factionKeywords)\[(.+)\]$/.exec(path);
@@ -160,14 +173,18 @@ const SAME_WEAPON = 'Whether all models must take the same weapon';
 const isSameWeapon = (item: ReportItem): boolean =>
   item.kind === 'wargear-limit' && item.detail === undefined;
 
-const said = (value: string): string => (value === NO_ROW ? 'does not have it' : value);
+const said = (value: string): string => {
+  if (value === NO_ROW) return 'does not have it';
+  // A model that starts with no weapon or wargear.
+  return value === '' ? 'nothing' : value;
+};
 
 /** A weapon-swap item led by the swap or model it is about, and the rest of its detail. */
 function wargearSubject(item: ReportItem): [string, string?] {
   const { kind, values = {}, detail } = item;
   if (kind === 'wargear-default') return [`What a model starts with: ${detail}`];
   if (kind === 'wargear-option') {
-    const swap = SOURCES.map((s) => values[s]).find((v) => v !== undefined && v !== NO_ROW);
+    const swap = REPORT_SOURCES.map((s) => values[s]).find((v) => v !== undefined && v !== NO_ROW);
     return [`A swap only some sources have: ${swap}`, detail];
   }
   if (isSameWeapon(item)) return [SAME_WEAPON];
@@ -178,13 +195,14 @@ function wargearSubject(item: ReportItem): [string, string?] {
 
 /** Which of a source's characteristics lines is this model's, and what the unit file holds. */
 function statlineParts({ values = {} }: ReportItem): string[] {
-  const sources = SOURCES.filter((s) => values[s] !== undefined);
+  const sources = REPORT_SOURCES.filter((s) => values[s] !== undefined);
   const said = sources.map((s) => {
     const line = values[s] === NO_ROW ? 'has no line for it' : `its line is named "${values[s]}"`;
     return `${SOURCE_NAMES[s]}: ${line}`;
   });
-  // A statline only one source has is written with every characteristic empty.
-  const voted = sources.filter((s) => values[s] !== NO_ROW).length >= 2;
+  // A statline only one source has is written with every characteristic empty (unless pack speaks).
+  const hasPack = values.factionPack !== undefined && values.factionPack !== NO_ROW;
+  const voted = hasPack || sources.filter((s) => values[s] !== NO_ROW).length >= 2;
   return [
     said.join('; '),
     `in the unit file: ${voted ? 'voted from the sources that have one' : 'left empty'}`,
@@ -196,13 +214,20 @@ function valueParts(item: ReportItem, wargear: boolean): string[] {
   const { kind, values, detail } = item;
   if (!values) return [];
   if (kind === 'statline-missing') return statlineParts(item);
-  // For weapon swaps all three are named, so that a silent source shows.
-  const sources = wargear ? SOURCES : SOURCES.filter((s) => values[s] !== undefined);
+  // Include factionPack only when a pack card speaks; for weapon swaps show all three unofficial.
+  const sources = wargear
+    ? [...(values.factionPack !== undefined ? ['factionPack' as const] : []), ...SOURCES]
+    : REPORT_SOURCES.filter((s) => values[s] !== undefined);
   const parts = [
     sources.map((s) => `${SOURCE_NAMES[s]}: ${said(values[s] ?? 'says nothing')}`).join('; '),
   ];
   if (kind === 'ability-wording') {
-    const whose = detail === RULED ? "the ruling's" : `${SOURCE_NAMES.gdc}' wording`;
+    const whose =
+      detail === RULED
+        ? "the ruling's"
+        : values.factionPack !== undefined
+          ? `the ${SOURCE_NAMES.factionPack}'s wording`
+          : `${SOURCE_NAMES.gdc}' wording`;
     parts.push(`in the unit file: ${whose}`);
   }
   return parts;
@@ -218,23 +243,30 @@ const unsettled = (kind: string): string =>
 function line(item: ReportItem): string {
   const wargear = isWargear(item);
   const [about, detail] = wargear ? wargearSubject(item) : [subject(item), item.detail];
-  const parts = [about, ...valueParts(item, wargear)];
+  // Items of no unit share a heading, so each says whose it is.
+  const led = !item.unit && item.faction ? `${item.faction}: ${about}` : about;
+  const parts = [led, ...valueParts(item, wargear)];
   if (item.odd?.length) parts.push(`outvoted: ${item.odd.map((s) => SOURCE_NAMES[s]).join(', ')}`);
-  if (item.category === 'disagreement' && item.result !== undefined) {
+  // An ability's wording line says whose text the file holds in its own words, above.
+  const worded = item.kind === 'ability-wording';
+  if (item.category === 'disagreement' && item.result !== undefined && !worded) {
     if (wargear) parts.push(`in the unit file now (40kdc): ${said(String(item.result))}`);
     else parts.push(item.result === null ? unsettled(item.kind) : `used: ${String(item.result)}`);
   }
   // The missing entry's own line already says it all.
   // So does "the ruling's" on an ability's wording.
   const told = item.kind === 'ability-wording' && detail === RULED;
-  if (detail && !told && item.kind !== 'no-record') parts.push(detail);
+  if (detail && !told && item.kind !== 'no-record') {
+    const safeDetail = item.kind === 'pack-line-not-read' ? detail.replace(/\|/g, '/') : detail;
+    parts.push(safeDetail);
+  }
   if (item.path) parts.push(`\`${item.path}\``);
   return `- ${parts.join(' | ').replace(/\s*[\r\n]+\s*/g, ' ')}`;
 }
 
 /** 40kdc alone listing the unit's own name as a keyword, and so outvoted. */
 function isOwnName({ kind, path, values, result, unitName }: ReportItem): boolean {
-  const keyword = /^keywords\[(.+)\]$/.exec(path);
+  const keyword = /^(?:keywords|factionKeywords)\[(.+)\]$/.exec(path);
   if (kind !== 'keyword' || !keyword || result !== 'absent' || values?.kdc !== 'present')
     return false;
   const others = [values.gdc, values.wahapedia].filter((v) => v !== undefined);
@@ -246,22 +278,24 @@ function ownNames(items: ReportItem[], others: ReportItem[]): string[] {
   if (!items.length) return [];
   const unitKey = (i: ReportItem): string => JSON.stringify([i.faction, i.unit]);
   const headed = new Set(others.map(unitKey));
-  const quoted = items
+  // Once for each unit, also for one with the name as both kinds of keyword.
+  const quoted = Array.from(new Map(items.map((i) => [unitKey(i), i])).values())
     .filter((i) => i.updatePage?.named && !headed.has(unitKey(i)))
     .flatMap((i) => [
       '',
       ...i.updatePage!.lines.map((l) => `> Official update page, ${i.unitName}: ${l}`),
     ]);
   const units = sorted(new Set(items.map((i) => i.faction))).map((faction) => {
-    const names = items.filter((i) => i.faction === faction).map((i) => i.unitName);
-    return `- ${faction}: ${names.join(', ')}`;
+    const names = new Set(items.filter((i) => i.faction === faction).map((i) => i.unitName));
+    return `- ${faction}: ${Array.from(names).join(', ')}`;
   });
   return [
     '',
     `### The unit's own name as a keyword: ${items.length}`,
     '',
     "Only 40kdc lists the unit's name as one of its keywords; the other sources that have the",
-    'unit do not. It is left out of the unit files. (`keywords[<unit name>]`)',
+    'unit do not. It is left out of the unit files. (`keywords[<unit name>]`, or the same',
+    'under `factionKeywords`)',
     '',
     ...units,
     ...quoted,
