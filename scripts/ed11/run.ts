@@ -4,6 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { resolveDataSource } from '../link-data.mjs';
+import type { Alias } from './aliases';
+import { chaosTitanPackCard, readFactionPacks } from './factionPack';
+import type { FactionPackCard } from './factionPack';
 import { chaptersOf, gdcFaction, kdcFaction, wahapediaFaction } from './factions';
 import { readGdc } from './gdc';
 import type { GdcUnit } from './gdc';
@@ -12,6 +15,7 @@ import type { KdcUnit } from './kdc';
 import { loadSources } from './load';
 import type { Sources } from './load';
 import { matchUnits } from './match';
+import type { OfficialUnit } from './official';
 import { collectOfficial } from './official';
 import { outputFolder, parseOptions } from './options';
 import { writeFolder, writeOutputs } from './output';
@@ -19,6 +23,7 @@ import { reportJson, reportMarkdown, summaries } from './report';
 import type { ReportInput } from './report';
 import { buildFactions } from './unit/faction';
 import { gapJson, gapMarkdown } from './unit/gapReport';
+import { normaliseName } from './text';
 import type { SourceRecordRef } from './types';
 import { readWahapedia } from './wahapedia';
 import type { WahaUnit } from './wahapedia';
@@ -59,17 +64,60 @@ export function wahaRef(unit: WahaUnit): SourceRecordRef {
   };
 }
 
+/** Matches official faction pack cards to official units, including Chaos Titans. */
+export function matchFactionPacks(
+  official: OfficialUnit[],
+  cards: FactionPackCard[],
+  aliases: Alias[]
+): Map<string, FactionPackCard> {
+  const byKey = new Map<string, FactionPackCard[]>();
+  for (const card of cards) {
+    const key = `${card.faction}/${normaliseName(card.name)}`;
+    const list = byKey.get(key) ?? [];
+    list.push(card);
+    byKey.set(key, list);
+  }
+  const out = new Map<string, FactionPackCard>();
+  for (const unit of official) {
+    const alias = aliases.find(
+      (a) =>
+        a.source === 'faction-pack' &&
+        a.faction === unit.faction &&
+        normaliseName(a.official) === normaliseName(unit.name)
+    );
+    const wanted = alias ? alias.sourceName : unit.name;
+    let candidates = byKey.get(`${unit.faction}/${normaliseName(wanted)}`) ?? [];
+    if (candidates.length === 1) {
+      out.set(unit.id, candidates[0]);
+      continue;
+    }
+    // Chaos Titans (`chaos-titan-legions`) match the loyalist card in `adeptus_titanicus.txt`
+    // stripping leading `Chaos `, with keyword Imperium -> Chaos and Adeptus Titanicus -> Titanicus Traitoris.
+    if (unit.faction === 'chaos-titan-legions' && /^chaos\s+/i.test(unit.name)) {
+      const loyalName = unit.name.replace(/^chaos\s+/i, '');
+      candidates = byKey.get(`titan-legions/${normaliseName(loyalName)}`) ?? [];
+      if (candidates.length === 1) {
+        out.set(unit.id, chaosTitanPackCard(candidates[0], unit.name));
+      }
+    }
+  }
+  return out;
+}
+
 export function readSources(sources: Sources) {
   const official = collectOfficial(sources.pages);
   const kdc = readKdc(sources.kdcFolders, sources.kdcAbilities);
   const gdc = readGdc(sources.gdcFiles);
   const waha = readWahapedia(sources.wahaTables);
+  const packCards = readFactionPacks(sources.factionPacks ?? []);
+  const packByUnit = matchFactionPacks(official.units, packCards, sources.aliases);
+  const unitAliases = sources.aliases.filter((a) => a.source !== 'faction-pack');
   const match = matchUnits(
     official.units,
     { kdc: kdc.units.map(kdcRef), gdc: gdc.units.map(gdcRef), wahapedia: waha.units.map(wahaRef) },
-    sources.aliases
+    unitAliases
   );
-  return { official, kdc, gdc, waha, match };
+  return { official, kdc, gdc, waha, packCards, packByUnit, match };
 }
 
 export function buildReport(sources: Sources, read = readSources(sources)): ReportInput {
@@ -111,6 +159,7 @@ export function run(repoRoot: string, args: string[], log: (line: string) => voi
     {
       match: read.match,
       official: read.official.units,
+      packByUnit: read.packByUnit,
       kdc: read.kdc.units,
       gdc: read.gdc.units,
       waha: read.waha.units,

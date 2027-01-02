@@ -1,6 +1,7 @@
 // The units of each faction built, with their ids, and what the report lists for them.
 
 import type { WargearName } from '../aliases';
+import type { FactionPackCard } from '../factionPack';
 import { FACTIONS, FACTION_SLUGS } from '../factions';
 import type { GdcUnit } from '../gdc';
 import type { KdcUnit } from '../kdc';
@@ -21,6 +22,8 @@ import { updateLines } from './updatePage';
 export interface FactionInput {
   match: MatchResult;
   official: OfficialUnit[];
+  /** Matched official faction pack card per official unit id. */
+  packByUnit?: ReadonlyMap<string, FactionPackCard>;
   kdc: KdcUnit[];
   gdc: GdcUnit[];
   waha: WahaUnit[];
@@ -98,6 +101,7 @@ export function buildFactions(input: FactionInput, built: string[] = FACTION_SLU
         {
           official: unit,
           id: slugs.get(unit.id)!,
+          pack: input.packByUnit?.get(unit.id) ?? null,
           kdc: kdc.get(ref('kdc')) ?? null,
           gdc: gdc.get(ref('gdc')) ?? null,
           waha: waha.get(ref('wahapedia')) ?? null,

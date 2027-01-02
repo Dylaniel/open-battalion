@@ -1,0 +1,215 @@
+import { describe, expect, it } from 'vitest';
+import {
+  chaosTitanPackCard,
+  fileToFaction,
+  parseFactionPack,
+  stripPackControls,
+} from './factionPack';
+import { buildUnit } from './unit/build';
+import { kdcUnit, officialUnit } from './unit/unitFixture';
+
+const SAMPLE_CARD = [
+  'COVER PAGE',
+  '\f',
+  '\f',
+  'LAMP WARDEN\u0007                                                        WA R HA M M E R L E G E N D S',
+  '',
+  'M   T   SV  W   LD  OC',
+  '6"  4   3+  5   6+  1',
+  '',
+  '    4+ INVULNERABLE SAVE* * Against melee attacks only',
+  '',
+  'RANGED WEAPONS                       RANGE A BS S AP D    ABILITIES',
+  'Lamp pistol [PISTOL]                   12"  1 2+ 4 0 1    CORE: Leader',
+  'Beam rifle                             24"  2 3+ 6 -2 2',
+  '[HEAVY, PRECISION]                                        FACTION: Light of Day',
+  '',
+  'MELEE WEAPONS                        RANGE A WS S AP D    Beacon: Add 1 to Hit rolls.',
+  'Lamp blade                            Melee 4 3+ 5 -1 1',
+  '',
+  'KEYWORDS: Infantry, Character, Imperium, Lamp Warden      FACTION KEYWORDS:',
+  '                                                          Adeptus Titanicus',
+  '\f',
+  'LAMP WARDEN                                                         WARHAMMER LEGENDS',
+  '',
+  'Flavour text line.                                        WARGEAR ABILITIES',
+  '',
+  'WARGEAR OPTIONS                                           Glass Hood: Bearer has 4+ FNP.',
+  '■ This model’s lamp pistol can be replaced with',
+  '  1 flare pistol.                                         UNIT COMPOSITION',
+  '■ None                                                    ■ 1 Lamp Warden',
+  '■ Extra model is equipped with: 1 brass rod.              This model is equipped with:',
+  '                                                          1 lamp pistol; 1 lamp blade.',
+  '\f',
+].join('\n');
+
+describe('fileToFaction', () => {
+  it('maps special filenames and converts underscores to hyphens', () => {
+    expect(fileToFaction('emperor_s_children.txt')).toBe('emperors-children');
+    expect(fileToFaction('adeptus_titanicus.txt')).toBe('titan-legions');
+    expect(fileToFaction('chaos_daemons.txt')).toBe('chaos-daemons');
+    expect(fileToFaction('space_wolves.txt')).toBe('space-wolves');
+  });
+});
+
+describe('stripPackControls', () => {
+  it('removes bell and backspace control characters injected by pdftotext', () => {
+    expect(stripPackControls('A\u0007B\u0008C')).toBe('ABC');
+  });
+});
+
+describe('parseFactionPack', () => {
+  const cards = parseFactionPack('adeptus_titanicus.txt', SAMPLE_CARD);
+
+  it('skips blank pages while preserving 1-indexed page numbers', () => {
+    expect(cards).toHaveLength(1);
+    const [card] = cards;
+    expect(card.frontPage).toBe(3);
+    expect(card.backPage).toBe(4);
+    expect(card.ref).toBe('adeptus_titanicus.txt:3');
+    expect(card.name).toBe('LAMP WARDEN');
+  });
+
+  it('parses statlines, conditional invulnerable save, weapons, wrapped tags, and abilities', () => {
+    const [card] = cards;
+    expect(card.statsClean).toBe(true);
+    expect(card.invulnerableClean).toBe(true);
+    expect(card.weaponsClean).toBe(true);
+    expect(card.keywordsClean).toBe(true);
+    expect(card.factionKeywordsClean).toBe(true);
+    expect(card.sheet.statlines).toEqual([
+      {
+        name: 'LAMP WARDEN',
+        stats: {
+          movement: '6',
+          toughness: '4',
+          save: '3',
+          wounds: '5',
+          leadership: '6',
+          objectiveControl: '1',
+        },
+        invulnerable: { value: '4', condition: 'Against melee attacks only' },
+        statesNone: false,
+      },
+    ]);
+    expect(card.sheet.weapons.map((w) => [w.name, w.kind, w.values.range, w.tags.map((t) => t.key)])).toEqual([
+      ['Lamp pistol', 'ranged', '12', ['pistol']],
+      ['Beam rifle', 'ranged', '24', ['heavy', 'precision']],
+      ['Lamp blade', 'melee', 'Melee', []],
+    ]);
+    expect(card.sheet.abilities.map((a) => [a.type, a.name])).toEqual([
+      ['core', 'Leader'],
+      ['faction', 'Light of Day'],
+      ['datasheet', 'Beacon'],
+      ['wargear', 'Glass Hood'],
+    ]);
+  });
+
+  it('splits back-page columns, drops None, and moves starting equipment out of options', () => {
+    const [card] = cards;
+    expect(card.sheet.options).toEqual(['This model’s lamp pistol can be replaced with 1 flare pistol.']);
+    expect(card.sheet.loadout).toEqual([
+      'This model is equipped with: 1 lamp pistol; 1 lamp blade.',
+      'Extra model is equipped with: 1 brass rod.',
+    ]);
+    expect(card.sheet.models).toEqual([
+      { name: 'Lamp Warden', min: 1, max: 1, line: '1 Lamp Warden' },
+    ]);
+  });
+
+  it('emits pack-line-not-read and falls back on malformed invulnerable save lines', () => {
+    const bad = SAMPLE_CARD.replace(
+      '4+ INVULNERABLE SAVE* * Against melee attacks only',
+      'INVULNERABLE SAVE bizarre'
+    );
+    const [card] = parseFactionPack('test_pack.txt', bad);
+    expect(card.invulnerableClean).toBe(false);
+    expect(card.issues.some((i) => i.detail.includes('test_pack.txt:3: INVULNERABLE SAVE bizarre'))).toBe(true);
+  });
+
+  it('does not treat lowercase prose mentioning invulnerable save as a card save', () => {
+    const prose = SAMPLE_CARD.replace(
+      '    4+ INVULNERABLE SAVE* * Against melee attacks only',
+      ''
+    ).replace(
+      'Beacon: Add 1 to Hit rolls.',
+      'Beacon: bearer has a 4+ invulnerable save.'
+    );
+    const [card] = parseFactionPack('test_pack.txt', prose);
+    expect(card.invulnerableClean).toBe(true);
+    expect(card.sheet.statlines[0].invulnerable).toBeNull();
+    expect(card.sheet.statlines[0].statesNone).toBe(true);
+  });
+
+  it('keeps trailing weapon rows when FACTION KEYWORDS sits above them', () => {
+    const shifted = [
+      'SPLIT CARD',
+      '',
+      'M   T   SV  W   LD  OC',
+      '6"  4   3+  3   6+  1',
+      '',
+      'MELEE WEAPONS            RANGE A WS S AP D      ABILITIES',
+      'First blade                                     Shield: +1 W.',
+      'Second blade             Melee 3 3+ 4 0 1       FACTION KEYWORDS:',
+      '                         Melee 4 3+ 5 -1 1      Dark Angels',
+      '',
+      'KEYWORDS: Infantry, Imperium',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('dark_angels.txt', shifted);
+    expect(card.weaponsClean).toBe(true);
+    expect(card.sheet.weapons.map((w) => w.name)).toEqual(['First blade', 'Second blade']);
+    expect(card.sheet.factionKeywords).toEqual(['Dark Angels']);
+  });
+});
+
+describe('chaosTitanPackCard', () => {
+  it('replaces Imperium with Chaos and Adeptus Titanicus with Titanicus Traitoris', () => {
+    const [loyal] = parseFactionPack('adeptus_titanicus.txt', SAMPLE_CARD);
+    const chaos = chaosTitanPackCard(loyal, 'Chaos Lamp Warden');
+    expect(chaos.name).toBe('Chaos Lamp Warden');
+    expect(chaos.sheet.keywords).toContain('Chaos');
+    expect(chaos.sheet.keywords).not.toContain('Imperium');
+    expect(chaos.sheet.factionKeywords).toEqual(['Titanicus Traitoris']);
+  });
+});
+
+describe('faction pack precedence in buildUnit', () => {
+  it('populates a single-source unit cleanly and sets sourceRefs.factionPack', () => {
+    const [card] = parseFactionPack('blood_angels.txt', SAMPLE_CARD);
+    const official = { ...officialUnit(), name: 'Lamp Warden', faction: 'blood-angels' };
+    const built = buildUnit(
+      { official, id: 'lamp-warden', pack: card, kdc: null, gdc: null, waha: null },
+      { official: [official], slugs: new Map([[official.id, 'lamp-warden']]), rulings: [] }
+    );
+    expect(built.record.sourceRefs.factionPack).toBe('blood_angels.txt:3');
+    expect(built.record.statlines[0].toughness).toBe(4);
+    expect(built.record.statlines[0].invulnerableSave).toBe(4);
+    expect(built.record.statlines[0].invulnerableSaveCondition).toBe('Against melee attacks only');
+    expect(built.record.abilities.find((a) => a.name === 'Beacon')?.textSource).toBe('faction-pack');
+    expect(built.findings.list.some((f) => f.kind === 'statline-single-source')).toBe(false);
+    expect(built.findings.list.some((f) => f.kind === 'weapon-single-source')).toBe(false);
+  });
+
+  it('outranks a 2-of-3 vote and records from official faction pack detail', () => {
+    const [card] = parseFactionPack('blood_angels.txt', SAMPLE_CARD);
+    const kdc = kdcUnit({
+      profiles: [{ name: 'Lamp Warden', M: '6"', T: 3, Sv: '3+', W: 5, Ld: '6+', OC: 1 }],
+    });
+    const official = { ...officialUnit(), name: 'Lamp Warden', faction: 'blood-angels' };
+    const built = buildUnit(
+      { official, id: 'lamp-warden', pack: card, kdc, gdc: null, waha: null },
+      { official: [official], slugs: new Map([[official.id, 'lamp-warden']]), rulings: [] }
+    );
+    expect(built.record.statlines[0].toughness).toBe(4);
+    const diff = built.findings.list.find(
+      (f) => f.category === 'disagreement' && f.path === 'statlines[lamp-warden].toughness'
+    );
+    expect(diff).toMatchObject({
+      result: '4',
+      odd: ['kdc'],
+      detail: 'from official faction pack blood_angels.txt',
+      values: { factionPack: '4', kdc: '3' },
+    });
+  });
+});

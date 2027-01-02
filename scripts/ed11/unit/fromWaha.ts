@@ -93,6 +93,14 @@ export function wahaSheet(unit: WahaUnit): Sheet {
   const loadout = plainLines(sheet.loadout);
   const composition = plainLines(unit.composition.map((row) => row.description));
   const { models, unread } = readComposition(composition, loadout);
+  // A sub-list stays inside its sentence, with each entry marked.
+  const rawOptions = unit.options
+    .map((row) =>
+      joined(row.description.replace(/<li\b[^<>]*>/gi, ' \u25ab ').replace(/<[^<>]*>/g, ''))
+    )
+    .filter(isOption);
+  const options = Array.from(new Set(rawOptions.filter((line) => !isEquipped(line))));
+  const movedLoadout = rawOptions.filter(isEquipped);
   return {
     source: 'wahapedia',
     name: cleanName(unit.name),
@@ -103,16 +111,7 @@ export function wahaSheet(unit: WahaUnit): Sheet {
     keywords: unit.keywords.filter((k) => !k.faction).map((k) => k.keyword),
     factionKeywords: unit.keywords.filter((k) => k.faction).map((k) => k.keyword),
     abilities,
-    // A sub-list stays inside its sentence, with each entry marked.
-    options: Array.from(
-      new Set(
-        unit.options
-          .map((row) =>
-            joined(row.description.replace(/<li\b[^<>]*>/gi, ' \u25ab ').replace(/<[^<>]*>/g, ''))
-          )
-          .filter(isOption)
-      )
-    ),
-    loadout: Array.from(new Set(loadout.filter(isEquipped))),
+    options,
+    loadout: Array.from(new Set([...loadout.filter(isEquipped), ...movedLoadout])),
   };
 }

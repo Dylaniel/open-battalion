@@ -6,8 +6,8 @@ import { NO_ROW } from './findings';
 import { idMaker } from './ids';
 import { commonName, looseKey, slugify } from './notation';
 import { pair, sharedNames } from './pairing';
-import type { Sheet, SheetModel } from './sheet';
-import type { Source, Statements } from './vote';
+import type { PackSheet, Sheet, SheetModel } from './sheet';
+import type { ReportStatements, Source, Statements } from './vote';
 
 export interface ModelType {
   id: string;
@@ -82,10 +82,17 @@ function claims(lead: Sheet, sheet: Sheet, shared: boolean, used: Set<SheetModel
 }
 
 /** `sheets` are in preference order for names: game-datacards, Wahapedia, 40kdc. */
-export function buildModels(sheets: Sheet[], findings: Findings): ModelType[] {
+export function buildModels(
+  sheets: Sheet[],
+  findings: Findings,
+  pack?: PackSheet
+): ModelType[] {
+  const packModels = pack?.modelsClean ? pack.sheet : undefined;
   // 40kdc's composition is what its wargear refers to, so its model list leads when present.
+  // Next prefer a clean official faction pack, then game-datacards, then Wahapedia.
   const lead =
     sheets.find((s) => s.source === 'kdc' && s.models.length) ??
+    (packModels?.models.length ? packModels : undefined) ??
     sheets.find((s) => s.models.length);
   if (!lead) {
     findings.gap('no-composition', 'models', 'no source says which models the unit has');
@@ -96,6 +103,9 @@ export function buildModels(sheets: Sheet[], findings: Findings): ModelType[] {
     // Only another source's lines can speak for 40kdc's rows together.
     sheets.map((s) => [s.source, claims(lead, s, lead.source === 'kdc' && s !== lead, used)])
   );
+  const packClaimed = packModels
+    ? claims(lead, packModels, lead.source === 'kdc', used)
+    : undefined;
   const shared = lead.source === 'kdc' ? sharedNames(lead.models) : new Map<string, number[]>();
   const nextId = idMaker();
   const models = lead.models.map((leading, index): ModelType => {
@@ -103,23 +113,39 @@ export function buildModels(sheets: Sheet[], findings: Findings): ModelType[] {
     const names: ModelType['names'] = {};
     const mins: Statements = {};
     const maxes: Statements = {};
-    const shown: Statements = {};
+    const shown: ReportStatements = {};
     const unfit: Source[] = [];
+    const packClaim = packClaimed?.[index];
+    if (packClaim && packModels?.models.length) {
+      shown.factionPack = packClaim.shown;
+    }
     for (const sheet of sheets) {
+      const src = sheet.source as Source;
       const claim = claimed.get(sheet.source)![index];
       // A source with no composition lines is not one that lacks this model.
-      if (sheet.models.length) shown[sheet.source] = claim.shown;
-      if (claim.name !== undefined) names[sheet.source] = claim.name;
-      if (claim.min !== undefined) mins[sheet.source] = claim.min;
-      if (claim.max !== undefined) maxes[sheet.source] = claim.max;
-      if (claim.unfit !== undefined) unfit.push(sheet.source);
+      if (sheet.models.length) shown[src] = claim.shown;
+      if (claim.name !== undefined) names[src] = claim.name;
+      if (claim.min !== undefined) mins[src] = claim.min;
+      if (claim.max !== undefined) maxes[src] = claim.max;
+      if (claim.unfit !== undefined) unfit.push(src);
     }
-    const name = sheets.map((s) => names[s.source]).find((n) => n !== undefined) ?? leading.name;
+    const name =
+      packClaim?.name ??
+      sheets.map((s) => names[s.source as Source]).find((n) => n !== undefined) ??
+      leading.name;
     const id = nextId(slugify(name));
     const path = `models[${id}]`;
     if (Object.values(shown).includes(NO_ROW)) findings.differ('model-missing', path, shown);
     const count = (field: 'min' | 'max', statements: Statements): number | null => {
       const at = `${path}.${field}`;
+      const packVal =
+        packModels && packClaim?.[field] !== undefined
+          ? { value: packClaim[field]!, file: pack!.file }
+          : undefined;
+      if (packVal !== undefined) {
+        const value = findings.settle('model-count', at, statements, packVal);
+        return value === null ? null : Number(value);
+      }
       if (!unfit.length) {
         const value = findings.settle('model-count', at, statements);
         return value === null ? null : Number(value);
@@ -145,7 +171,9 @@ export function buildModels(sheets: Sheet[], findings: Findings): ModelType[] {
       min,
       max,
       statlineId: null,
-      keys: Array.from(new Set(Object.values(names).map(looseKey))),
+      keys: Array.from(
+        new Set([...Object.values(names), ...(packClaim?.name ? [packClaim.name] : [])].map(looseKey))
+      ),
       ...(shared.has(common) && { common }),
       names,
       mins,
@@ -155,7 +183,7 @@ export function buildModels(sheets: Sheet[], findings: Findings): ModelType[] {
     for (const model of sheet.models) {
       if (!used.has(model))
         findings.differ('model-extra', `models[${slugify(model.name)}]`, {
-          [sheet.source]: `${model.name} ${model.min}-${model.max}`,
+          [sheet.source as Source]: `${model.name} ${model.min}-${model.max}`,
         });
     }
   }
@@ -164,7 +192,7 @@ export function buildModels(sheets: Sheet[], findings: Findings): ModelType[] {
       findings.note(
         'composition-line-not-read',
         'models',
-        `${SOURCE_NAMES[sheet.source]}: "${line}"`
+        `${SOURCE_NAMES[sheet.source as Source]}: "${line}"`
       );
     }
   }

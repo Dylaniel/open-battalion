@@ -17,12 +17,12 @@ import { netRule, readSentence, withoutBold } from './printedRules';
 import type { Cap, Rule } from './printedRules';
 import { asPrinted, readLoadout } from './printedText';
 import type { LoadoutLine } from './printedText';
-import { capLimits, describeWays, mostAt } from './swapLimits';
+import { capLimits, describeWays, mostAt, sumLimits } from './swapLimits';
 import { candidatesOf, joiner, needsOf, shape, statementOf, typesOf, unprinted } from './swapMatch';
 import type { Candidate, StructuredSwap } from './swapMatch';
-import type { Squad, Way } from './swapLimits';
-import { SOURCES, vote } from './vote';
-import type { Source, Statements } from './vote';
+import type { Squad, SwapLimit, Way } from './swapLimits';
+import { REPORT_SOURCES, SOURCES, vote } from './vote';
+import type { ReportSource, ReportStatements, Source, Statements } from './vote';
 
 /**
  * What a model keeps of its starting items (40kdc `defaults`) when it gives up `replaces`: for no
@@ -90,7 +90,7 @@ export const describeRule = (rule: Rule, shown: (key: string) => string): string
 
 /** What one text source prints. */
 export interface PrintedText {
-  source: Exclude<Source, 'kdc'>;
+  source: Exclude<ReportSource, 'kdc'>;
   sentences: string[];
   loadout: string[];
 }
@@ -124,7 +124,7 @@ interface Names {
   modelKey: (modelId: string) => string;
   shown: (key: string) => string;
   /** A printed item name key as the data's; records the hand-confirmed names it used. */
-  rename: (source: Source) => (key: string) => string;
+  rename: (source: ReportSource) => (key: string) => string;
   /** The same, recording nothing. */
   resolve: (key: string) => string;
   /** Whether a data key is one of the unit's items. */
@@ -133,13 +133,14 @@ interface Names {
   known: ReadonlySet<string>;
   /** The loose names, remarks left off, a sentence can call an item of a swap by. */
   calledBy: (key: string, spelled: string | undefined) => string[];
-  used: Map<WargearName, Set<Source>>;
+  used: Map<WargearName, Set<ReportSource>>;
   join: Join;
   /** `Unit.copies`, for reading the sentences. */
   copies: ReadonlyMap<string, number>;
 }
 
-export const SOURCE_NAMES: Record<Source, string> = {
+export const SOURCE_NAMES: Record<ReportSource, string> = {
+  factionPack: 'official faction pack',
   kdc: '40kdc',
   gdc: 'game-datacards',
   wahapedia: 'Wahapedia',
@@ -193,7 +194,7 @@ function namesOf({ wargear, models, names = [] }: Comparison): Names {
     if (common !== undefined) shown.set(common, withoutRemark(name).replace(/ with .*$/i, ''));
   }
   for (const named of [...wargear.items, ...models]) shown.set(looseKey(named.name), named.name);
-  const used = new Map<WargearName, Set<Source>>();
+  const used = new Map<WargearName, Set<ReportSource>>();
   const resolve = (key: string): string => {
     const pair = pairs.get(key);
     if (pair) return looseKey(pair.name);
@@ -232,22 +233,37 @@ function namesOf({ wargear, models, names = [] }: Comparison): Names {
 }
 
 /**
- * Some cards print one swap twice, in another spelling: the first sentence of a source that says
- * it stands for both.
+ * Verbatim-identical top-level sentences of one source are read once. Distinct sentences (and
+ * bullets expanded from a wrapper option at a different index) are kept so their limits sum.
  */
-const onceEach = (rules: PrintedRule[]): PrintedRule[] =>
+const onceVerbatim = (rules: PrintedRule[]): PrintedRule[] =>
   rules.filter(
-    ({ rule, index }, at) =>
+    ({ rule, sentence, index }, at) =>
       !rules
         .slice(0, at)
         .some(
           (first) =>
-            first.index !== index &&
+            first.index === index &&
+            wordingKey(first.sentence) === wordingKey(sentence) &&
             first.rule.model === rule.model &&
             shape(first.rule) === shape(rule) &&
             needsOf(first.rule) === needsOf(rule)
         )
   );
+
+const SELECT_ONE_WRAPPER = /^You can select one of the following options\s*:?\s*(.+)$/i;
+const SUB_BULLET = /[\u25ab\u25e6\u25a0\u2022]/;
+
+/** Splits a "You can select one of the following options:" wrapper into its bullet sentences. */
+function expandWrapper(sentence: string): string[] | null {
+  const match = SELECT_ONE_WRAPPER.exec(sentence.trim());
+  if (!match || !SUB_BULLET.test(match[1])) return null;
+  const parts = match[1]
+    .split(SUB_BULLET)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.length > 0 ? parts : null;
+}
 
 /** A sentence that was read, whose limit in words was not. */
 interface Unlimited {
@@ -273,7 +289,12 @@ function readTexts(
     const read: Read = { source, rules: [], speaks: true, unread: [], footnotes };
     // Only the first source's sentences are in the unit file, so only they have a path.
     const wording = at ? ` (${SOURCE_NAMES[source]} wording)` : '';
+    const seenTopLevel = new Set<string>();
     sentences.forEach((sentence, index) => {
+      // Verbatim-identical sentences of one source are read once.
+      const key = wordingKey(sentence);
+      if (seenTopLevel.has(key)) return;
+      seenTopLevel.add(key);
       // A hand-confirmed name counts as used only in a sentence that is read.
       const renamed: string[] = [];
       const rename = (key: string): string => {
@@ -288,6 +309,39 @@ function readTexts(
       });
       const path = at ? 'wargear.printed' : `wargear.printed.options[${index}]`;
       if (!rules) {
+        const subBullets = expandWrapper(sentence);
+        if (subBullets) {
+          let anyRead = false;
+          for (const bullet of subBullets) {
+            const subRenamed: string[] = [];
+            const subRules = readSentence(bullet, {
+              known: names.known,
+              models,
+              rename: (key: string): string => {
+                subRenamed.push(key);
+                return names.resolve(key);
+              },
+              copies: names.copies,
+            });
+            if (subRules) {
+              anyRead = true;
+              subRenamed.forEach(names.rename(source));
+              read.rules.push(...subRules.map((rule) => ({ rule, sentence: bullet, index })));
+            } else {
+              read.unread.push(bullet);
+            }
+          }
+          if (!anyRead) read.unread.push(sentence);
+          if (!noted.has(wordingKey(sentence))) {
+            noted.add(wordingKey(sentence));
+            findings.note(
+              'printed-option-not-compared',
+              path,
+              `check by hand against the structured options${wording}: "${sentence}"`
+            );
+          }
+          return;
+        }
         read.unread.push(sentence);
         if (!noted.has(wordingKey(sentence))) {
           noted.add(wordingKey(sentence));
@@ -307,7 +361,7 @@ function readTexts(
       entry.quotes.push(quoteOf(`"${sentence}"`, own, read));
       unlimited.set(wordingKey(sentence), entry);
     });
-    read.rules = onceEach(read.rules);
+    read.rules = onceVerbatim(read.rules);
     read.speaks = read.rules.length > 0 || sentences.length === 0;
     return read;
   });
@@ -395,12 +449,28 @@ function printedSays(
   });
   const unreadLimit = (parts: PrintedRule[]): boolean => parts.some((p) => p.rule.limitUnread);
   const direct = candidate.from[read.source];
-  if (direct)
+  if (direct && direct.length > 0) {
+    if (direct.length === 1) {
+      const [only] = direct;
+      return {
+        ways: [way(only.rule.model, [only])],
+        limitUnread: unreadLimit([only]),
+        quote: quoteOf(`printed: "${only.sentence}"`, [only], read),
+      };
+    }
+    const perLimit: SwapLimit[][] = direct.map((p) => capLimits(p.rule.cap));
+    const hasFree = perLimit.some((l) => l.length === 0);
+    const limits = hasFree ? [] : sumLimits(perLimit);
     return {
-      ways: [way(direct.rule.model, [direct])],
-      limitUnread: unreadLimit([direct]),
-      quote: quoteOf(`printed: "${direct.sentence}"`, [direct], read),
+      ways: [{ modelId: idsOf(direct[0].rule.model, models), limits }],
+      limitUnread: unreadLimit(direct),
+      quote: quoteOf(
+        direct.map((p) => `printed: "${p.sentence}"`).join('; '),
+        direct,
+        read
+      ),
     };
+  }
   const made = combinations(candidate.rule, read.rules, holdings, names.join);
   if (!made.length) return mayCover(read, candidate.rule, names) ? 'silent' : null;
   return {
@@ -422,7 +492,7 @@ function printedSays(
 }
 
 /** Who is outvoted, by what each statement means rather than how it is worded. */
-const oddOnes = (meanings: Statements): Source[] => vote(meanings).odd;
+const oddOnes = (meanings: ReportStatements): ReportSource[] => vote(meanings as Statements).odd;
 
 /** What every swap's comparison reads. */
 interface Context {
@@ -453,7 +523,7 @@ function compareSwap(candidate: Candidate, context: Context): void {
     const limits = [perTypeLimit(wargear, swaps, keyOf, squads, named, shared)];
     return { ways: [{ modelId: null, limits }] };
   };
-  const said = new Map<Source, Said | null>([['kdc', mine.length ? kdcSays(mine) : null]]);
+  const said = new Map<ReportSource, Said | null>([['kdc', mine.length ? kdcSays(mine) : null]]);
   // Whether a source says nothing of the swap because a sentence of it not read may cover it.
   let covered = false;
   for (const read of reads) {
@@ -465,27 +535,48 @@ function compareSwap(candidate: Candidate, context: Context): void {
     if (says === 'silent') covered = true;
     else said.set(read.source, says);
   }
-  const speaking = SOURCES.filter((s) => said.has(s));
+  const speaking = REPORT_SOURCES.filter((s) => said.has(s));
   const present = speaking.filter((s) => said.get(s));
   const { spelled } = candidate.rule;
   const description = describeRule(candidate.rule, (key) => spelled?.[key] ?? shown(key));
   const list = (
     kind: string,
-    sources: Source[],
+    sources: ReportSource[],
     text: (said: Said) => string,
     meaning: (said: Said) => string,
     detail: string | undefined
   ): void => {
-    const values: Statements = {};
-    const meanings: Statements = {};
+    const values: ReportStatements = {};
+    const meanings: ReportStatements = {};
     for (const source of sources) {
       const one = said.get(source);
       values[source] = one ? text(one) : NO_ROW;
       meanings[source] = one ? meaning(one) : NO_ROW;
     }
+    let result: unknown = values.kdc;
+    let odd: ReportSource[] = oddOnes(meanings);
+    if (kind === 'wargear-limit') {
+      const packMeaning = meanings.factionPack;
+      const textSpeak = sources.filter((s) => s !== 'kdc' && said.get(s));
+      const agreedText =
+        textSpeak.length > 0 && new Set(textSpeak.map((s) => meanings[s])).size === 1
+          ? textSpeak[0]
+          : undefined;
+      if (packMeaning !== undefined && said.get('factionPack') && meanings.kdc !== packMeaning) {
+        result = values.factionPack;
+        odd = sources.filter((s) => s !== 'factionPack' && meanings[s] !== packMeaning);
+      } else if (
+        agreedText !== undefined &&
+        meanings.kdc !== undefined &&
+        meanings.kdc !== meanings[agreedText]
+      ) {
+        result = values[agreedText];
+        odd = ['kdc'];
+      }
+    }
     findings.differ(kind, path, values, {
-      odd: oddOnes(meanings),
-      result: values.kdc,
+      odd,
+      result,
       ...(detail !== undefined && { detail }),
     });
   };
@@ -547,7 +638,7 @@ export function compareWargear(input: Comparison, findings: Findings): void {
         .map((c) => c.items.map((i) => shown(keyOf(i.itemId))).join(' + ') || 'nothing')
         .join(' or ');
     const except = words(true);
-    const values: Statements = {
+    const values: ReportStatements = {
       kdc: `all models alike: ${words(false)}${except && `, except those that take ${except}`}`,
     };
     for (const { source } of texts)
@@ -659,9 +750,9 @@ function compareDefaults(
     const mine = wargear.defaults
       .find((d) => d.modelId === model.id)
       ?.items.map((i) => ({ name: shown(keyOf(i.itemId)), count: i.count }));
-    const values: Statements = { kdc: listed(mine) };
+    const values: ReportStatements = { kdc: listed(mine) };
     const keys = (mine ?? []).map((i) => looseKey(i.name));
-    const meanings: Statements = { kdc: loose(mine, keys) };
+    const meanings: ReportStatements = { kdc: loose(mine, keys) };
     const name = shown(modelKey(model.id));
     for (const { source, lines, unread } of read) {
       const line = lineFor(model, lines);

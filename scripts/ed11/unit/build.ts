@@ -2,6 +2,7 @@
 // the report must list about it.
 
 import type { WargearName } from '../aliases';
+import type { FactionPackCard } from '../factionPack';
 import type { GdcUnit } from '../gdc';
 import { isObject, recordList, stringList } from '../json';
 import type { Discard } from '../json';
@@ -34,13 +35,17 @@ import type { CopyPointBracket, Listing, PaidWargear } from './points';
 import { officialMinimums, squadSizes } from './squads';
 import type { SquadSize } from './squads';
 import type { Ruling } from './rulings';
-import type { Sheet } from './sheet';
+import type { PackSheet, Sheet } from './sheet';
 import { buildWeapons } from './weapons';
 import type { Weapon } from './weapons';
+
+export type PrintedSource = 'faction-pack' | 'gdc' | 'wahapedia';
 
 export interface UnitInput {
   official: OfficialUnit;
   id: string;
+  /** The matched official faction pack card; null when unmatched. */
+  pack?: FactionPackCard | null;
   /** The matched record of each source; null when none is matched. */
   kdc: KdcUnit | null;
   gdc: GdcUnit | null;
@@ -84,7 +89,12 @@ export interface UnitRecord {
   addedModelWeapons?: Weapon[];
   wargear: {
     structured: StructuredWargear | null;
-    printed: { source: 'gdc' | 'wahapedia' | null; options: string[]; loadout: string[] };
+    printed: {
+      source: PrintedSource | null;
+      loadoutSource?: PrintedSource;
+      options: string[];
+      loadout: string[];
+    };
     inexpressible: Inexpressible[];
   };
   abilities: Ability[];
@@ -92,6 +102,7 @@ export interface UnitRecord {
   support: Link[];
   sourceRefs: {
     official: { page: string; section: string }[];
+    factionPack: string | null;
     kdc: string | null;
     gdc: string | null;
     wahapedia: string | null;
@@ -145,34 +156,59 @@ export function addedOnlyItems(unit: KdcUnit): Set<string> {
 }
 
 export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
-  const { official, kdc, gdc, waha } = input;
+  const { official, pack: packCard = null, kdc, gdc, waha } = input;
   const card = official.listings[0];
   const findings = new Findings(
     new Map(context.rulings.filter((r) => r.unit === official.id).map((r) => [r.field, r.value]))
   );
   const discard: Discard = (message) => findings.note('source-problem', '', message);
 
+  const pack: PackSheet | undefined = packCard
+    ? {
+        file: packCard.file,
+        ref: packCard.ref,
+        sheet: packCard.sheet,
+        statsClean: packCard.statsClean,
+        invulnerableClean: packCard.invulnerableClean,
+        weaponsClean: packCard.weaponsClean,
+        keywordsClean: packCard.keywordsClean,
+        factionKeywordsClean: packCard.factionKeywordsClean,
+        abilitiesClean: packCard.abilitiesClean,
+        modelsClean: packCard.modelsClean,
+      }
+    : undefined;
+  if (packCard) {
+    for (const issue of packCard.issues) {
+      findings.note('pack-line-not-read', issue.path, issue.detail);
+    }
+  }
+
   const kdcSheetOf = kdc ? kdcSheet(kdc, discard) : null;
-  // In the order names are preferred in.
+  // In the order names are preferred in (unofficial sources).
   const sheets: Sheet[] = [
     gdc && gdcSheet(gdc, discard),
     waha && wahaSheet(waha),
     kdcSheetOf,
   ].filter((s): s is Sheet => s !== null);
   for (const [source, record] of [
+    ['factionPack', packCard],
     ['kdc', kdc],
     ['gdc', gdc],
     ['wahapedia', waha],
   ] as const) {
     if (!record)
-      findings.gap('no-record', `sourceRefs.${source}`, `no record of this unit in ${source}`);
+      findings.gap(
+        'no-record',
+        `sourceRefs.${source}`,
+        `no record of this unit in ${source === 'factionPack' ? 'faction-pack' : source}`
+      );
   }
 
   if (input.kdcNotUsed !== undefined)
     findings.note('record-not-used', 'sourceRefs.kdc', input.kdcNotUsed);
 
   const name = displayName(official, sheets, findings);
-  const models = buildModels(sheets, findings);
+  const models = buildModels(sheets, findings, pack);
   officialMinimums(card, models, findings);
   checkRuledCounts(official.id, models, findings);
   const profileNames = new Map<string, string>();
@@ -184,10 +220,10 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
         profileNames.set(id, modelName(row.profile_name));
     });
   }
-  const statlines = buildStatlines(sheets, models, profileNames, findings);
-  const keywords = voteKeywords(sheets, 'keywords', findings);
-  const factionKeywords = voteKeywords(sheets, 'factionKeywords', findings);
-  const allWeapons = buildWeapons(sheets, findings);
+  const statlines = buildStatlines(sheets, models, profileNames, findings, pack);
+  const keywords = voteKeywords(sheets, 'keywords', findings, pack);
+  const factionKeywords = voteKeywords(sheets, 'factionKeywords', findings, pack);
+  const allWeapons = buildWeapons(sheets, findings, pack);
   const addedOnly = kdc ? addedOnlyItems(kdc) : new Set<string>();
   const isAdded = (w: Weapon): boolean =>
     w.itemIds.length > 0 && w.itemIds.every((i) => addedOnly.has(i));
@@ -205,6 +241,7 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
   const { structured, printed, rules } = wargearOf(
     input,
     sheets,
+    pack,
     models,
     allWeapons,
     sizes,
@@ -219,7 +256,7 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
     sizes,
     findings
   );
-  const abilities = buildAbilities(sheets, kdc, findings, `${official.faction}/${input.id}`);
+  const abilities = buildAbilities(sheets, kdc, findings, `${official.faction}/${input.id}`, pack);
 
   const added = (kdc ? kdcModels(kdc, 'added_models') : []).map((m) => {
     const [min, max] = [kdcCount(m.min), kdcCount(m.max)];
@@ -275,6 +312,7 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
     support: links('support', card, official.faction, context.official, context.slugs, findings),
     sourceRefs: {
       official: official.listings.map((l) => ({ page: l.page, section: l.section })),
+      factionPack: pack ? pack.ref : null,
       kdc: kdc ? `${kdc.folder}/${kdc.id}` : null,
       gdc: gdc ? `${gdc.file}:${gdc.id}` : null,
       wahapedia: waha ? waha.id : null,
@@ -319,6 +357,7 @@ function missingStructured(
 function wargearOf(
   { kdc }: UnitInput,
   sheets: Sheet[],
+  pack: PackSheet | undefined,
   models: ModelType[],
   weapons: Weapon[],
   sizes: SquadSize[],
@@ -330,14 +369,25 @@ function wargearOf(
   printed: UnitRecord['wargear']['printed'];
   rules: Inexpressible[];
 } {
-  const text =
-    sheets.find((s) => s.source === 'gdc') ?? sheets.find((s) => s.source === 'wahapedia');
-  const printed = {
-    source: (text?.source ?? null) as 'gdc' | 'wahapedia' | null,
-    options: text?.options ?? [],
-    loadout: text?.loadout ?? [],
+  // Ordered precedence: official faction pack, game-datacards, Wahapedia.
+  const ordered: Sheet[] = [
+    ...(pack ? [pack.sheet] : []),
+    ...sheets.filter((s) => s.source === 'gdc'),
+    ...sheets.filter((s) => s.source === 'wahapedia'),
+  ];
+  const optSheet = ordered.find((s) => s.options.length > 0);
+  const loadSheet = ordered.find((s) => s.loadout.length > 0);
+  const source = (optSheet?.source ?? loadSheet?.source ?? null) as PrintedSource | null;
+  const loadoutSource =
+    loadSheet && loadSheet.source !== source ? (loadSheet.source as PrintedSource) : undefined;
+  const printed: UnitRecord['wargear']['printed'] = {
+    source,
+    ...(loadoutSource !== undefined && { loadoutSource }),
+    options: optSheet?.options ?? [],
+    loadout: loadSheet?.loadout ?? [],
   };
-  if (!text) findings.gap('no-printed-wargear', 'wargear.printed.source', 'no text source');
+  if (source === null)
+    findings.gap('no-printed-wargear', 'wargear.printed.source', 'no text source');
   if (!kdc) {
     missingStructured(printed, findings);
     return { structured: null, printed, rules: [] };
@@ -349,14 +399,15 @@ function wargearOf(
   }
   const shared = new Map<object, string[]>();
   const structured = structuredWargear(kdc, models, byItem, findings, discard, shared);
-  // The text source whose sentences are written out comes first.
-  const texts = sheets
-    .filter((s) => s.source === 'gdc' || s.source === 'wahapedia')
-    .map((s) => ({
-      source: s.source as 'gdc' | 'wahapedia',
-      sentences: s.options,
-      loadout: s.loadout,
-    }));
+  // The text sources in precedence order: factionPack, gdc, wahapedia.
+  const texts = ordered.map((s) => ({
+    source: (s.source === 'faction-pack' ? 'factionPack' : s.source) as
+      | 'factionPack'
+      | 'gdc'
+      | 'wahapedia',
+    sentences: s.options,
+    loadout: s.loadout,
+  }));
   if (texts.length) {
     const squads = squadsOf(sizes);
     compareWargear({ wargear: structured, texts, models, squads, names, shared }, findings);

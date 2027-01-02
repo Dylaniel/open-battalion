@@ -49,7 +49,7 @@ describe('candidatesOf', () => {
       { source: 'wahapedia' as const, rules: [printed('keeper', 0), printed('warden', 1)] },
     ];
     expect(
-      candidatesOf(reads, [], join).map((c) => [c.from.gdc?.index, c.from.wahapedia?.index])
+      candidatesOf(reads, [], join).map((c) => [c.from.gdc?.[0]?.index, c.from.wahapedia?.[0]?.index])
     ).toEqual([
       [0, 0],
       [undefined, 1],

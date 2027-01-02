@@ -6,17 +6,19 @@ import type { Swap } from './kdcLimits';
 import type { ModelType } from './models';
 import { looseKey } from './notation';
 import type { Rule } from './printedRules';
-import type { Source } from './vote';
+import type { ReportSource } from './vote';
+
+export type TextSource = Exclude<ReportSource, 'kdc'>;
 
 /** One choice of one 40kdc option: the swap as a rule, and what its limits are read from. */
 export interface StructuredSwap extends Swap {
   rule: Rule;
 }
 
-/** One swap, and the sentence of each text source that states it outright. */
+/** One swap, and the sentences of each text source that state it outright. */
 export interface Candidate {
   rule: Rule;
-  from: Partial<Record<Source, PrintedRule>>;
+  from: Partial<Record<TextSource, PrintedRule[]>>;
 }
 
 export const shape = (rule: Rule): string => JSON.stringify([rule.replaces, rule.gives]);
@@ -95,7 +97,7 @@ export function statementOf(
 
 /** The printed swaps of every source, then 40kdc's that are none of them. */
 export function candidatesOf(
-  reads: { source: Source; rules: PrintedRule[] }[],
+  reads: { source: TextSource; rules: PrintedRule[] }[],
   structured: StructuredSwap[],
   join: Join
 ): Candidate[] {
@@ -103,15 +105,19 @@ export function candidatesOf(
   for (const { source, rules } of reads) {
     for (const printed of rules) {
       const { rule } = printed;
-      const match = out.find(
-        (c) =>
-          !c.from[source] &&
-          shape(c.rule) === shape(rule) &&
-          needsOf(c.rule) === needsOf(rule) &&
-          join(c.rule.model, rule.model) !== undefined
-      );
-      if (match) match.from[source] = printed;
-      else out.push({ rule, from: { [source]: printed } });
+      // Distinct sentences of the same source describing the same swap for the same model type
+      // accumulate together so their numeric limits sum.
+      const match = out.find((c) => {
+        if (shape(c.rule) !== shape(rule) || needsOf(c.rule) !== needsOf(rule)) return false;
+        const existing = c.from[source];
+        if (!existing) return join(c.rule.model, rule.model) !== undefined;
+        return existing[0].rule.model === rule.model;
+      });
+      if (match) {
+        match.from[source] = [...(match.from[source] ?? []), printed];
+      } else {
+        out.push({ rule, from: { [source]: [printed] } });
+      }
     }
   }
   const printedCount = out.length;

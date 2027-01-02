@@ -345,9 +345,13 @@ function readStream(stream: FlightStream, page: string): StreamResult {
   return result;
 }
 
+const FATAL_MESSAGE =
+  /^(?:no UNITS block|unknown page block:|unexpected heading:)|(?:: (?:the card has no cost block|unrecognised block:))/;
+
 /**
  * Reads both streams of one page and requires the same units from each; the page stream's
- * reading is returned and every difference is reported.
+ * reading is returned and every difference is reported. Structural errors (renamed headings,
+ * unknown blocks, missing UNITS or cost blocks) fail the run immediately, naming the file.
  */
 export function parseGwPage(html: string, page: string): GwPage {
   const file = `gw-40k-rules/html/legends-shown/${page}.html`;
@@ -355,6 +359,9 @@ export function parseGwPage(html: string, page: string): GwPage {
   const [first, second] = results;
   const messages = new Set<string>();
   for (const result of results) for (const message of result.messages) messages.add(message);
+  for (const message of Array.from(messages)) {
+    if (FATAL_MESSAGE.test(message)) throw new Error(`${file}: ${message}`);
+  }
   if (results.length !== 2) messages.add(`expected 2 data streams, found ${results.length}`);
   else {
     const listed = (units: GwUnit[]): Set<string> => new Set(units.map((u) => JSON.stringify(u)));

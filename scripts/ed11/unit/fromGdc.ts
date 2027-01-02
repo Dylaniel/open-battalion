@@ -136,7 +136,10 @@ export function gdcSheet(unit: GdcUnit, discard: Discard): Sheet {
   const loadout = plainLines(card.loadout);
   // Some cards put composition lines and their footnotes in the loadout.
   const { models, unread } = readComposition(composition, loadout);
-  const equipped = [...composition, ...loadout].filter(isEquipped);
+  const rawOptions = optionLines(card.wargear).filter(isOption);
+  const options = Array.from(new Set(rawOptions.filter((line) => !isEquipped(line))));
+  const movedLoadout = rawOptions.filter(isEquipped);
+  const equipped = [...composition, ...loadout, ...movedLoadout].filter(isEquipped);
   return {
     source: 'gdc',
     name: cleanName(unit.name),
@@ -148,7 +151,7 @@ export function gdcSheet(unit: GdcUnit, discard: Discard): Sheet {
     factionKeywords: unit.factions,
     abilities: abilities(card, groups, discard),
     // Listed once: two sentences can differ only in the spaces joined here.
-    options: Array.from(new Set(optionLines(card.wargear).filter(isOption))),
+    options,
     loadout: Array.from(new Set(equipped)),
   };
 }

@@ -8,7 +8,7 @@ import { looseKey } from './unit/notation';
 export interface Alias {
   /** Official faction slug. */
   faction: string;
-  source: 'gdc' | 'wahapedia';
+  source: 'faction-pack' | 'gdc' | 'wahapedia';
   /** The name on the official site. */
   official: string;
   /** The name the source uses. */
@@ -50,7 +50,7 @@ export function parseAliases(text: string, file: string): Alias[] {
   const top = asObject(parseJson(text, file), file);
   return asRecords(top.aliases, file).map((row) => {
     const source = requireString(row, 'source', file);
-    if (source !== 'gdc' && source !== 'wahapedia')
+    if (source !== 'faction-pack' && source !== 'gdc' && source !== 'wahapedia')
       throw new Error(`${file}: unknown alias source "${source}"`);
     return {
       faction: requireString(row, 'faction', file),

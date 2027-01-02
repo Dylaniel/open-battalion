@@ -31,7 +31,7 @@ const oneStat = (sv: string) => ({ name: 'Keeper', m: '5', t: '3', sv, w: '1', l
 describe('buildUnit', () => {
   it('has no gaps when the sources agree, whatever their notation', () => {
     const built = build();
-    expect(kinds(built, 'gap')).toEqual([]);
+    expect(kinds(built, 'gap')).toEqual(['no-record sourceRefs.factionPack']);
     expect(uncovered(built.record, built.findings.list)).toEqual([]);
   });
 
@@ -120,7 +120,11 @@ describe('buildUnit', () => {
   });
 
   it('says no swap is printed for a unit 40kdc lacks that has none', () => {
-    const { record, findings } = build({ kdc: null, gdc: gdcUnit({ wargear: [] }) });
+    const { record, findings } = build({
+      kdc: null,
+      gdc: gdcUnit({ wargear: [] }),
+      waha: wahaUnit({ options: [] }),
+    });
     expect(record.wargear.printed.options).toEqual([]);
     expect(findings.list.filter((f) => f.path === 'wargear.structured')).toEqual([
       {
@@ -312,7 +316,7 @@ describe('buildUnit', () => {
       ['o4', 'necrons'],
       [null, null],
     ]);
-    expect(kinds(built, 'gap')).toEqual(['link-target leader[2]']);
+    expect(kinds(built, 'gap')).toEqual(['no-record sourceRefs.factionPack', 'link-target leader[2]']);
     expect(kinds(built, 'note')).toContain('link-other-faction leader[1]');
   });
 });
@@ -654,5 +658,37 @@ describe('buildUnit rules about the card and the shared record', () => {
       listings: [gwCard({ leader: [] }), gwCard({ page: 'necrons', leader: ['MOTH'] })],
     };
     expect(noteKinds(build({ official }))).toContain('listing-links-differ leader');
+  });
+
+  it('falls back per field for empty options and sets loadoutSource only when different', () => {
+    const gdc = gdcUnit({
+      wargear: [],
+      loadout: ['Every Keeper is equipped with: 1 Rake.'],
+    });
+    const waha = wahaUnit({
+      options: [{ description: '1 Keeper can replace its Rake with 1 Hoe.' }],
+      sheet: { ...wahaUnit().sheet, loadout: 'Every Keeper is equipped with: 1 Bell.' },
+    });
+    const built = build({ gdc, waha });
+    expect(built.record.wargear.printed).toEqual({
+      source: 'wahapedia',
+      loadoutSource: 'gdc',
+      options: ['1 Keeper can replace its Rake with 1 Hoe.'],
+      loadout: ['Every Keeper is equipped with: 1 Rake.'],
+    });
+  });
+
+  it('moves starting equipment lines out of Wahapedia options into loadout', () => {
+    const waha = wahaUnit({
+      options: [{ description: 'Keeper is equipped with: 1 Rake.' }],
+      sheet: { ...wahaUnit().sheet, loadout: '' },
+    });
+    const built = build({ gdc: null, waha });
+    expect(built.record.wargear.printed).toEqual({
+      source: 'wahapedia',
+      options: [],
+      loadout: ['Keeper is equipped with: 1 Rake.'],
+    });
+    expect(noteKinds(built)).not.toContain('printed-option-not-compared wargear.printed.options[0]');
   });
 });

@@ -1,0 +1,862 @@
+// Reader for the official Games Workshop 11th-edition faction packs (`11th/faction-packs/*.txt`).
+// Pure: takes file names and raw UTF-8 strings. Never guesses: any line or field that cannot be
+// parsed cleanly is recorded in `issues` (`pack-line-not-read`) and falls back.
+
+import { readComposition } from './unit/composition';
+import { splitRating } from './unit/fromGdc';
+import { cleanName, modelName, nameKey, parseTag, skillValue, statValue } from './unit/notation';
+import { isEquipped, isOption, joined } from './unit/printedText';
+import type { Sheet, SheetAbility, SheetStatline, SheetWeapon } from './unit/sheet';
+
+export interface PackIssue {
+  path: string;
+  detail: string;
+}
+
+export interface FactionPackFile {
+  file: string;
+  text: string;
+}
+
+export interface FactionPackCard {
+  /** File name in `11th/faction-packs/`, e.g. `blood_angels.txt`. */
+  file: string;
+  /** Official faction slug mapped from `file`. */
+  faction: string;
+  /** 1-indexed page number of the front page (after splitting on `\f`). */
+  frontPage: number;
+  /** 1-indexed page number of the back page, or null if none follows. */
+  backPage: number | null;
+  /** `"<file>:<frontPage>"` for `sourceRefs.factionPack`. */
+  ref: string;
+  /** Unit name trimmed of any right-hand badge. */
+  name: string;
+  /** Whether the front-page header/statlines parsed cleanly. */
+  statsClean: boolean;
+  /** Whether the card's invulnerable save state (value or absence) was read cleanly. */
+  invulnerableClean: boolean;
+  /** Whether the card's weapons parsed cleanly. */
+  weaponsClean: boolean;
+  /** Whether KEYWORDS parsed cleanly. */
+  keywordsClean: boolean;
+  /** Whether FACTION KEYWORDS parsed cleanly. */
+  factionKeywordsClean: boolean;
+  /** Whether ABILITIES parsed cleanly. */
+  abilitiesClean: boolean;
+  /** Whether UNIT COMPOSITION parsed cleanly. */
+  modelsClean: boolean;
+  /** Parsed sheet data; fields whose `*Clean` flag is false are not authoritative. */
+  sheet: Sheet;
+  /** Lines that could not be parsed cleanly (`pack-line-not-read`). */
+  issues: PackIssue[];
+}
+
+const STAT_HEADER = /^\s*M\s+T\s+S ?V\s+W\s+L ?D\s+O ?C\b/;
+const STAT_ROW =
+  /^\s*(\d+[+]?"?|N\/A|-)\s+(\d+|-)\s+(\d+\+|N\/A|-)\s+(\d+|-)\s+(\d+\+|N\/A|-)\s+(\d+|-)(?:\s+(.*))?$/i;
+const BADGE_TAIL =
+  / {3,}(?:WARHAMMER(?:\s+LEGENDS)?|WA\s*R\s*HA\s*M\s*M\s*E\s*R(?:\s+L\s*E\s*G\s*E\s*N\s*D\s*S)?|LEGENDS?|\d+\+\s*\*?\s*INVULNERABLE\s+SAVE.*)$/i;
+const WEAPON_STATS_ONLY =
+  /^\s*(Melee|\d+(?:"|”|″)?|N\/A|-)\s+(\d*D\d+(?:\+\d+)?|\d+)\s+(\d+\+|N\/A|-)\s+(\d+|N\/A|-|\*)\s+(-?\d+|N\/A)\s+(\d*D\d+(?:\+\d+)?|\d+)\s*$/i;
+const FOOTER_NOTE = /^Before selecting targets for this weapon/i;
+const BULLET_LEAD = /^[\u25a0\u25e6\u25ab\u2022●◦■]\s*/;
+
+/** Maps a faction-pack file name to its official faction slug per FORMAT.md. */
+export function fileToFaction(file: string): string {
+  if (file === 'emperor_s_children.txt') return 'emperors-children';
+  if (file === 'adeptus_titanicus.txt') return 'titan-legions';
+  return file.replace(/\.txt$/i, '').replace(/_/g, '-');
+}
+
+/** Strips `\u0007` and `\u0008` control characters injected by `pdftotext`. */
+export const stripPackControls = (raw: string): string => raw.replace(/[\u0007\u0008]/g, '');
+
+/** Normalises kerning gaps inside capitalised words (e.g. `V ehicle` → `Vehicle`). */
+const fixKerning = (text: string): string =>
+  text.replace(/(^|,\s*|\s{2,})([A-Z]) ([a-z]{2,})\b/g, '$1$2$3');
+
+const cleanBadge = (line: string): string =>
+  line.replace(BADGE_TAIL, '').replace(/\s{3,}.*$/, '').trim();
+
+const isStandaloneInvLine = (line: string): boolean =>
+  /^\s*(?:\d+\+\s*\*?\s*)?(?:INVULNERABLE SAVE|INSV)\b/i.test(line);
+
+function colOf(lines: string[], pattern: RegExp, minCol = 20): number | null {
+  for (const line of lines) {
+    const match = pattern.exec(line);
+    if (match && match.index >= minCol) return match.index;
+  }
+  return null;
+}
+
+function splitAt(lines: string[], col: number): { left: string[]; right: string[] } {
+  const left: string[] = [];
+  const right: string[] = [];
+  for (const line of lines) {
+    if (line.length <= col) {
+      left.push(line.trimEnd());
+      right.push('');
+    } else {
+      left.push(line.slice(0, col).trimEnd());
+      right.push(line.slice(col).trimEnd());
+    }
+  }
+  return { left, right };
+}
+
+/**
+ * Adjusts a detected right-column heading offset left by up to 8 characters to land in the
+ * actual whitespace gutter shared across the body lines (so wrapped right-column lines that
+ * begin 1-2 spaces left of the heading do not leak stray letters into the left column).
+ */
+function snapToGutter(lines: string[], headingCol: number): number {
+  const min = Math.max(15, headingCol - 8);
+  let bestCol = headingCol;
+  let bestHits = -1;
+  for (let c = headingCol; c >= min; c -= 1) {
+    // Count body lines that have a space at `c - 1` and a word boundary right at `c`.
+    let midWord = 0;
+    let cleanEdge = 0;
+    for (const line of lines) {
+      if (line.length <= c) continue;
+      const before = line[c - 1];
+      const at = line[c];
+      if (before !== ' ' && at !== ' ') midWord += 1;
+      else if (before === ' ' && at !== ' ') cleanEdge += 1;
+    }
+    if (midWord === 0 && cleanEdge > bestHits) {
+      bestHits = cleanEdge;
+      bestCol = c;
+    }
+  }
+  return bestCol;
+}
+
+interface ParsedInv {
+  found: boolean;
+  clean: boolean;
+  value: string | null;
+  condition: string;
+}
+
+function parseInvBlock(
+  lines: string[],
+  file: string,
+  page: number,
+  issues: PackIssue[]
+): ParsedInv {
+  // Match uppercase card labels only — never lowercase prose inside ability descriptions.
+  const isHeaderInv = (l: string): boolean =>
+    /\bINVULNERABLE SAVE\b/.test(l) || /^\s*INSV\s+\d+\+/i.test(l);
+  const idx = lines.findIndex(isHeaderInv);
+  if (idx < 0) return { found: false, clean: true, value: null, condition: '' };
+
+  const line = lines[idx].trim();
+  const next = (lines[idx + 1] ?? '').trim();
+
+  // Form A: "5+ INVULNERABLE SAVE" or "5+* INVULNERABLE SAVE * Against ranged attacks only"
+  // Form B: "5+ *INVULNERABLE SAVE"
+  let m = /^(\d+)\+\s*(\*?)\s*\*?\s*INVULNERABLE SAVE\s*(\*?)(.*)$/i.exec(line);
+  if (m) {
+    let condition = m[4].trim();
+    if (!condition && (m[2] || m[3] || line.includes('*')) && next.startsWith('*')) {
+      condition = next;
+    }
+    return {
+      found: true,
+      clean: true,
+      value: m[1],
+      condition: condition.replace(/^[*\s]+|[*\s]+$/g, ''),
+    };
+  }
+
+  // Form C: "INVULNERABLE SAVE 4+" or "INVULNERABLE SAVE* 6+"
+  m = /^INVULNERABLE SAVE\s*(\*?)\s+(\d+)\+\s*(\*?)(.*)$/i.exec(line);
+  if (m) {
+    let condition = m[4].trim();
+    if (!condition && (m[1] || m[3]) && next.startsWith('*')) condition = next;
+    return {
+      found: true,
+      clean: true,
+      value: m[2],
+      condition: condition.replace(/^[*\s]+|[*\s]+$/g, ''),
+    };
+  }
+
+  // Form D: "INSV 5+"
+  m = /^INSV\s+(\d+)\+\s*(\*?)(.*)$/i.exec(line);
+  if (m) {
+    let condition = m[3].trim();
+    if (!condition && m[2] && next.startsWith('*')) condition = next;
+    return {
+      found: true,
+      clean: true,
+      value: m[1],
+      condition: condition.replace(/^[*\s]+|[*\s]+$/g, ''),
+    };
+  }
+
+  issues.push({ path: 'statlines', detail: `${file}:${page}: ${line}` });
+  return { found: true, clean: false, value: null, condition: '' };
+}
+
+function parseKeywordsFromColumn(lines: string[]): string[] {
+  const joinedLines: string[] = [];
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    joinedLines.push(trimmed);
+  }
+  const text = fixKerning(joinedLines.join(' '))
+    .replace(/\b(?:ALL MODELS|FACTION KEYWORDS|KEYWORDS)\s*:\s*/gi, '')
+    .replace(/\.$/, '');
+  return text
+    .split(',')
+    .map((part) => cleanName(fixKerning(part.trim())))
+    .filter((part) => part.length > 0);
+}
+
+function extractKeywordBand(lines: string[]): {
+  body: string[];
+  keywords: string[];
+  factionKeywords: string[];
+  foundKeywords: boolean;
+  foundFactionKeywords: boolean;
+} {
+  const kwIdx = lines.findIndex((l) => /\bKEYWORDS:/i.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
+  const fkwIdx = lines.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
+  const startCandidates = [kwIdx, fkwIdx].filter((i) => i >= 0);
+  if (!startCandidates.length) {
+    return {
+      body: lines,
+      keywords: [],
+      factionKeywords: [],
+      foundKeywords: false,
+      foundFactionKeywords: false,
+    };
+  }
+  const start = Math.min(...startCandidates);
+  const preBand = lines.slice(0, start);
+  const band = lines.slice(start);
+  const fCol = colOf(band, /\bFACTION KEYWORDS:/i, 10);
+  let leftBand: string[] = band;
+  let rightBand: string[] = [];
+  if (fCol !== null) {
+    const split = splitAt(band, fCol);
+    leftBand = split.left;
+    rightBand = split.right;
+  }
+  const kwStart = leftBand.findIndex((l) => /\bKEYWORDS:/i.test(l));
+  const fkwStart = rightBand.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
+  // When `FACTION KEYWORDS:` sits above the last weapon rows (e.g. Deathwing Command Squad,
+  // Long Fangs), keep the left side of the band before `KEYWORDS:` as part of `body`.
+  const bodyTail =
+    kwStart >= 0
+      ? leftBand.slice(0, kwStart)
+      : fCol !== null
+        ? leftBand
+        : [];
+  const body = [...preBand, ...bodyTail];
+  const keywords = kwStart >= 0 ? parseKeywordsFromColumn(leftBand.slice(kwStart)) : [];
+  const factionKeywords = fkwStart >= 0 ? parseKeywordsFromColumn(rightBand.slice(fkwStart)) : [];
+  return {
+    body,
+    keywords,
+    factionKeywords,
+    foundKeywords: kwStart >= 0 && keywords.length > 0,
+    foundFactionKeywords: fkwStart >= 0 && factionKeywords.length > 0,
+  };
+}
+
+function parseStatlines(
+  headerLines: string[],
+  defaultName: string,
+  file: string,
+  page: number,
+  issues: PackIssue[]
+): { statlines: SheetStatline[]; clean: boolean; consumedEnd: number } {
+  const hIdx = headerLines.findIndex((l) => STAT_HEADER.test(l));
+  if (hIdx < 0) return { statlines: [], clean: false, consumedEnd: 0 };
+  const statlines: SheetStatline[] = [];
+  let clean = true;
+  let i = hIdx + 1;
+  while (i < headerLines.length) {
+    const raw = headerLines[i];
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      if (statlines.length > 0) break;
+      i += 1;
+      continue;
+    }
+    if (
+      /^(?:RANGED WEAPONS|MELEE WEAPONS|ABILITIES|CORE ABILITIES|ARMY RULES|KEYWORDS:|FACTION KEYWORDS:)/i.test(
+        trimmed
+      ) ||
+      isStandaloneInvLine(trimmed) ||
+      trimmed.startsWith('*')
+    ) {
+      break;
+    }
+    const m = STAT_ROW.exec(raw);
+    if (!m) {
+      // A line beside a multi-statline block may be the model name for the next/prev row.
+      if (raw.search(/\S/) >= 20 && statlines.length > 0 && !/\d["+]/.test(trimmed)) {
+        i += 1;
+        continue;
+      }
+      issues.push({ path: 'statlines', detail: `${file}:${page}: ${trimmed}` });
+      clean = false;
+      i += 1;
+      continue;
+    }
+    const [, mv, t, sv, w, ld, oc, tail] = m;
+    const stats: SheetStatline['stats'] = {};
+    const pairs = [
+      ['movement', mv, true],
+      ['toughness', t, false],
+      ['save', sv, false],
+      ['wounds', w, false],
+      ['leadership', ld, false],
+      ['objectiveControl', oc, false],
+    ] as const;
+    for (const [key, val, isMove] of pairs) {
+      const parsed = statValue(val, isMove);
+      if (parsed !== null) stats[key] = parsed;
+    }
+    const rowName = tail
+      ? modelName(
+          tail
+            .replace(/^\d+\s+/, '')
+            .replace(/\s*\([^()]*\)\s*$/, '')
+            .trim()
+        )
+      : defaultName;
+    statlines.push({ name: rowName || defaultName, stats, invulnerable: null });
+    i += 1;
+  }
+  return { statlines, clean: clean && statlines.length > 0, consumedEnd: i };
+}
+
+function splitNameAndTags(rawName: string): { name: string; tags: string[] } {
+  const m = /^(.*?)\s*\[([^\]]+)\]\s*$/.exec(rawName.trim());
+  if (!m) return { name: cleanName(rawName), tags: [] };
+  return {
+    name: cleanName(m[1]),
+    tags: m[2]
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean),
+  };
+}
+
+function buildSheetWeapon(
+  rawName: string,
+  extraTags: string[],
+  kind: 'ranged' | 'melee',
+  tuple: string[]
+): SheetWeapon {
+  const { name, tags } = splitNameAndTags(rawName);
+  const [range, attacks, skill, strength, ap, damage] = tuple;
+  const values: SheetWeapon['values'] = {};
+  const cols = [
+    ['range', range],
+    ['attacks', attacks],
+    ['skill', skill],
+    ['strength', strength],
+    ['armourPenetration', ap],
+    ['damage', damage],
+  ] as const;
+  for (const [key, raw] of cols) {
+    const val = key === 'skill' ? skillValue(raw) : statValue(raw);
+    if (val !== null) values[key] = val;
+  }
+  return {
+    name,
+    kind,
+    values,
+    tags: [...tags, ...extraTags].map(parseTag).filter((t): t is NonNullable<typeof t> => t !== null),
+  };
+}
+
+const WEAPON_HEADER_KIND = /\bRANGE\s+A\s+(BS|WS)\s+S\s+AP\s+D\b/i;
+
+function parseWeapons(
+  leftLines: string[],
+  file: string,
+  page: number,
+  issues: PackIssue[]
+): { weapons: SheetWeapon[]; clean: boolean } {
+  const splitTags = (raw: string): string[] =>
+    raw
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+
+  // Skip inline reminder prose ("One Shot: ...", "Fortifications...", etc.) before splitting
+  // at `RANGE`, because prose spans wider than the weapon name column.
+  const bodyLines: string[] = [];
+  for (const raw of leftLines) {
+    const trimmed = raw.trim();
+    if (/^(?:KEYWORDS:|FACTION KEYWORDS:|Before selecting)/i.test(trimmed)) break;
+    if (/^(?:One Shot\s*:|Fortifications?\b)/i.test(trimmed)) continue;
+    bodyLines.push(raw);
+  }
+
+  // Locate the `RANGE` column so weapon names and stat tuples can be read independently
+  // (`pdftotext -layout` slightly shifts their Y positions when a `[TAGS]` line wraps).
+  const rangeCols = bodyLines
+    .map((l) => WEAPON_HEADER_KIND.exec(l))
+    .filter((m): m is RegExpExecArray => m !== null)
+    .map((m) => m.index);
+  const rangeCol = rangeCols.length ? Math.min(...rangeCols) : null;
+
+  if (rangeCol === null) {
+    return { weapons: [], clean: true };
+  }
+
+  // Only consider a line's right side for `Melee` offset if it actually starts with a stat token
+  // within 6 chars of `rangeCol`, never cutting into weapon names.
+  const statStart = bodyLines
+    .map((l) => {
+      const from = Math.max(0, rangeCol - 4);
+      const slice = l.slice(from);
+      if (!/^\s*(?:Melee|\d+"|\d+|N\/A|-)\s+\S/.test(slice)) return null;
+      const m = WEAPON_STATS_ONLY.exec(slice);
+      if (!m) return null;
+      return from + slice.search(/\S/);
+    })
+    .filter((c): c is number => c !== null);
+  const col = statStart.length ? Math.min(rangeCol, ...statStart) : rangeCol;
+
+  const { left: nameCol, right: statsCol } = splitAt(bodyLines, col);
+
+  // 1. Read weapon names and wrapped `[TAGS]` lines from the left sub-column.
+  const names: { name: string; tags: string[]; raw: string }[] = [];
+  let inWeapons = false;
+  for (const raw of nameCol) {
+    const line = raw.trim();
+    if (!line || FOOTER_NOTE.test(line)) continue;
+    if (/^(?:RANGED WEAPONS|MELEE WEAPONS)\b/i.test(line)) {
+      inWeapons = true;
+      continue;
+    }
+    if (!inWeapons || line.startsWith('*') || isStandaloneInvLine(line)) continue;
+    // Skip inline wargear reminder prose like "One Shot: The bearer can only shoot...".
+    if (/^One Shot\s*:/i.test(line)) continue;
+
+    // Wrapped "[TAGS]" continuation (possibly split across two lines, e.g. "[ANTI-X,\nPRECISION]").
+    if (line.startsWith('[') && line.endsWith(']')) {
+      if (names.length > 0) {
+        names[names.length - 1].tags.push(...splitTags(line.slice(1, -1)));
+      }
+      continue;
+    }
+    if (names.length > 0 && names[names.length - 1].name.includes('[') && !names[names.length - 1].name.includes(']')) {
+      names[names.length - 1].name = `${names[names.length - 1].name} ${line}`;
+      continue;
+    }
+    // Check if previous line was an unclosed tag continuation stored separately.
+    if (
+      line.endsWith(']') &&
+      names.length > 0 &&
+      /^\[/.test(names[names.length - 1].raw) &&
+      !names[names.length - 1].raw.endsWith(']')
+    ) {
+      const prev = names.pop()!;
+      const joinedTags = `${prev.raw} ${line}`.slice(1, -1);
+      if (names.length > 0) names[names.length - 1].tags.push(...splitTags(joinedTags));
+      continue;
+    }
+    // Trailing prose inside the weapons table (e.g. a second sentence ending with a period) belongs
+    // to an ability/reminder line, not a weapon name.
+    if (/^One Shot\b/i.test(line) || /\.\s*$/.test(line)) continue;
+
+    names.push({ name: line, tags: [], raw: line });
+  }
+
+  // 2. Read stat tuples and their `BS` (ranged) / `WS` (melee) header kind from the right sub-column.
+  const stats: { tuple: string[]; kind: 'ranged' | 'melee'; raw: string }[] = [];
+  let statKind: 'ranged' | 'melee' = 'ranged';
+  for (const raw of statsCol) {
+    const line = raw.trim();
+    if (!line || line.startsWith('*') || isStandaloneInvLine(line)) continue;
+    const headerMatch = WEAPON_HEADER_KIND.exec(line);
+    if (headerMatch) {
+      statKind = headerMatch[1].toUpperCase() === 'WS' ? 'melee' : 'ranged';
+      continue;
+    }
+    const tupleMatch = WEAPON_STATS_ONLY.exec(line);
+    if (tupleMatch) {
+      const tuple = tupleMatch.slice(1, 7);
+      const kind: 'ranged' | 'melee' = /^melee$/i.test(tuple[0]) ? 'melee' : statKind;
+      stats.push({ tuple, kind, raw: line });
+      continue;
+    }
+    // Unrecognised line inside the stat sub-column.
+    if (!FOOTER_NOTE.test(line)) {
+      issues.push({ path: 'weapons', detail: `${file}:${page}: ${line}` });
+      return { weapons: [], clean: false };
+    }
+  }
+
+  const count = Math.min(names.length, stats.length);
+  const weapons: SheetWeapon[] = [];
+  for (let i = 0; i < count; i += 1) {
+    weapons.push(buildSheetWeapon(names[i].name, names[i].tags, stats[i].kind, stats[i].tuple));
+  }
+  const clean = names.length === stats.length;
+  if (!clean) {
+    for (const extra of names.slice(count)) {
+      issues.push({ path: 'weapons', detail: `${file}:${page}: ${extra.raw}` });
+    }
+    for (const extra of stats.slice(count)) {
+      issues.push({ path: 'weapons', detail: `${file}:${page}: ${extra.raw}` });
+    }
+  }
+  return { weapons, clean };
+}
+
+function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargear'): SheetAbility[] {
+  const abilities: SheetAbility[] = [];
+  let current: SheetAbility | null = null;
+  let mode: 'normal' | 'wargear' = defaultType === 'wargear' ? 'wargear' : 'normal';
+
+  const commit = (): void => {
+    if (!current) return;
+    current.text = current.text ? joined(current.text) : null;
+    abilities.push(current);
+    current = null;
+  };
+
+  for (const raw of lines) {
+    const line = fixKerning(raw.trim());
+    if (!line) continue;
+    if (/^(?:ABILITIES|FACTION KEYWORDS:|KEYWORDS:)$/i.test(line)) continue;
+    if (/^WARGEAR ABILITIES\b/i.test(line)) {
+      commit();
+      mode = 'wargear';
+      continue;
+    }
+    if (/^(?:LEADER|SUPPORT|UNIT COMPOSITION|TRANSPORT)\b$/i.test(line)) {
+      commit();
+      break;
+    }
+    if (isStandaloneInvLine(line) || /^\*\s+/.test(line)) {
+      commit();
+      continue;
+    }
+    if (/^CORE ABILITIES\s+/i.test(line)) {
+      commit();
+      const rest = line.replace(/^CORE ABILITIES\s+/i, '');
+      for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
+        const rated = splitRating(cleanName(item));
+        abilities.push({ type: 'core', ...rated, name: cleanName(rated.name), text: null });
+      }
+      continue;
+    }
+    if (/^ARMY RULES\s+/i.test(line)) {
+      commit();
+      const rest = line.replace(/^ARMY RULES\s+/i, '');
+      for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
+        abilities.push({ type: 'faction', name: cleanName(item), text: null });
+      }
+      continue;
+    }
+    if (/^CORE:\s*/i.test(line)) {
+      commit();
+      const rest = line.replace(/^CORE:\s*/i, '');
+      for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
+        const rated = splitRating(cleanName(item));
+        abilities.push({ type: 'core', ...rated, name: cleanName(rated.name), text: null });
+      }
+      continue;
+    }
+    if (/^FACTION:\s*/i.test(line)) {
+      commit();
+      const rest = line.replace(/^FACTION:\s*/i, '');
+      for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
+        abilities.push({ type: 'faction', name: cleanName(item), text: null });
+      }
+      continue;
+    }
+    if (/^DAMAGED:\s*/i.test(line)) {
+      commit();
+      const range = cleanName(line.replace(/^DAMAGED:\s*/i, ''));
+      current = { type: 'damaged', name: `Damaged: ${range}`, text: '' };
+      continue;
+    }
+
+    const heading = /^([A-Z][A-Za-z0-9'’\-\s()]{1,60}?):\s*(.*)$/.exec(line);
+    if (
+      heading &&
+      !heading[1].includes('.') &&
+      !/^(?:On a|If|While|Each|When|At the|In your|Before|After|Once|Until|This|That|Select|Roll|You|For)\b/.test(
+        heading[1]
+      )
+    ) {
+      commit();
+      const name = cleanName(heading[1]);
+      if (mode === 'wargear') {
+        current = { type: 'wargear', name, wargear: name, text: heading[2] };
+      } else {
+        current = { type: 'datasheet', name, text: heading[2] };
+      }
+      continue;
+    }
+
+    if (current) {
+      current.text = current.text ? `${current.text} ${line}` : line;
+    }
+  }
+  commit();
+  return abilities;
+}
+
+/** Joins wrapped bullet lines (`■ ...` and nested `◦ ...`) from `WARGEAR OPTIONS`. */
+function parseOptions(lines: string[]): string[] {
+  const bullets: string[] = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^(?:WARGEAR OPTIONS|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i.test(line)) {
+      if (!/^WARGEAR OPTIONS$/i.test(line)) break;
+      continue;
+    }
+    if (/^[\u25a0\u2022●]/.test(line)) {
+      bullets.push(line.replace(BULLET_LEAD, '').trim());
+    } else if (/^[\u25e6\u25ab◦▪]/.test(line) && bullets.length > 0) {
+      bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} \u25ab ${line.replace(BULLET_LEAD, '').trim()}`;
+    } else if (bullets.length > 0) {
+      bullets[bullets.length - 1] = `${bullets[bullets.length - 1]} ${line}`;
+    }
+  }
+  return Array.from(new Set(bullets.map(joined).filter(isOption)));
+}
+
+/** Joins wrapped lines from `UNIT COMPOSITION` into model bullets and `is equipped with:` sentences. */
+function parseCompositionBlock(lines: string[]): { compLines: string[]; loadoutLines: string[] } {
+  const entries: string[] = [];
+  for (const raw of lines) {
+    const line = fixKerning(raw.trim());
+    if (!line) continue;
+    if (/^UNIT COMPOSITION$/i.test(line)) continue;
+    if (/^(?:LEADER|SUPPORT|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i.test(line)) {
+      break;
+    }
+    if (/^[\u25a0\u25e6\u25ab\u2022●◦■]/.test(line)) {
+      entries.push(line.replace(BULLET_LEAD, '').trim());
+    } else if (isEquipped(line) || entries.length === 0) {
+      entries.push(line);
+    } else if (entries[entries.length - 1].endsWith(';') || !/^(?:OR|or:|One of the following:)$/i.test(line)) {
+      entries[entries.length - 1] = `${entries[entries.length - 1]} ${line}`;
+    } else {
+      entries.push(line);
+    }
+  }
+  const compLines: string[] = [];
+  const loadoutLines: string[] = [];
+  for (const entry of entries.map(joined)) {
+    if (isEquipped(entry)) loadoutLines.push(entry);
+    else compLines.push(entry);
+  }
+  return { compLines, loadoutLines };
+}
+
+function sectionSlice(lines: string[], startRe: RegExp, stopRe: RegExp): string[] {
+  const start = lines.findIndex((l) => startRe.test(l.trim()));
+  if (start < 0) return [];
+  const rest = lines.slice(start);
+  const end = rest.slice(1).findIndex((l) => stopRe.test(l.trim()));
+  return end < 0 ? rest : rest.slice(0, end + 1);
+}
+
+/** Parses one faction pack `.txt` file into all 2-page datasheet cards it contains. */
+export function parseFactionPack(file: string, rawText: string): FactionPackCard[] {
+  const faction = fileToFaction(file);
+  const text = stripPackControls(rawText);
+  const nonBlank = text
+    .split('\f')
+    .map((pageText, index) => ({ page: index + 1, text: pageText }))
+    .filter((p) => p.text.trim().length > 0);
+
+  const cards: FactionPackCard[] = [];
+  for (let i = 0; i < nonBlank.length; i += 1) {
+    const front = nonBlank[i];
+    const lines = front.text.split(/\r?\n/);
+    const nonEmpty = lines.filter((l) => l.trim().length > 0);
+    const headerIdxNe = nonEmpty.slice(0, 12).findIndex((l) => STAT_HEADER.test(l));
+    if (headerIdxNe < 0) continue;
+
+    // Name is the non-empty line immediately above the header (skipping a standalone invuln line).
+    let nameIdx = headerIdxNe - 1;
+    while (nameIdx >= 0 && isStandaloneInvLine(nonEmpty[nameIdx])) nameIdx -= 1;
+    const rawName = nameIdx >= 0 ? nonEmpty[nameIdx] : '';
+    const name = cleanName(cleanBadge(rawName));
+    if (!name) continue;
+
+    const back = nonBlank[i + 1] ?? null;
+    const issues: PackIssue[] = [];
+
+    // Front page: extract keyword band first, then split body horizontally at ABILITIES.
+    const frontKw = extractKeywordBand(lines);
+    const headerLineIdx = frontKw.body.findIndex((l) => STAT_HEADER.test(l));
+    const preBody = frontKw.body.slice(0, headerLineIdx);
+    const statAndRest = frontKw.body.slice(headerLineIdx);
+    const bodyStart = statAndRest.findIndex((l, idx) => idx > 0 && /^\s*(?:RANGED WEAPONS|MELEE WEAPONS)\b/i.test(l));
+    const headerBand = bodyStart > 0 ? statAndRest.slice(0, bodyStart) : statAndRest;
+    const mainBody = bodyStart > 0 ? statAndRest.slice(bodyStart) : [];
+
+    const parsedStats = parseStatlines(headerBand, name, file, front.page, issues);
+
+    // Split mainBody at ABILITIES / CORE ABILITIES / ARMY RULES column directly (no leftward
+    // snap into weapon table columns).
+    const abCol = colOf(mainBody, /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/, 25);
+    const { left: frontLeft, right: frontRight } =
+      abCol !== null ? splitAt(mainBody, abCol) : { left: mainBody, right: [] };
+
+    const parsedWeapons = parseWeapons(frontLeft, file, front.page, issues);
+
+    // Invulnerable save: check preBody (e.g. SHADOW SPECTRES), headerBand, and frontRight.
+    let inv = parseInvBlock([...preBody, ...headerBand], file, front.page, issues);
+    if (!inv.found && frontRight.length > 0) {
+      inv = parseInvBlock(frontRight, file, front.page, issues);
+    }
+    const statlines: SheetStatline[] = parsedStats.statlines.map((row) => ({
+      ...row,
+      invulnerable:
+        inv.found && inv.clean && inv.value !== null
+          ? { value: inv.value, condition: inv.condition }
+          : null,
+      statesNone: !inv.found && inv.clean,
+    }));
+
+    const abilities = parseAbilitySection(frontRight, 'datasheet');
+
+    // Back page: split at UNIT COMPOSITION or WARGEAR ABILITIES column.
+    let options: string[] = [];
+    let loadout: string[] = [];
+    let compLines: string[] = [];
+    let backKw = {
+      keywords: [] as string[],
+      factionKeywords: [] as string[],
+      foundKeywords: false,
+      foundFactionKeywords: false,
+    };
+
+    if (back) {
+      const backLines = back.text.split(/\r?\n/);
+      const kwExtracted = extractKeywordBand(backLines);
+      backKw = kwExtracted;
+      const rightCols = [
+        colOf(kwExtracted.body, /\bUNIT COMPOSITION\b/, 20),
+        colOf(kwExtracted.body, /\bWARGEAR ABILITIES\b/, 20),
+      ].filter((c): c is number => c !== null);
+      const rawBackCol = rightCols.length ? Math.min(...rightCols) : null;
+      const backCol = rawBackCol !== null ? snapToGutter(kwExtracted.body, rawBackCol) : null;
+      const { left: backLeft, right: backRight } =
+        backCol !== null ? splitAt(kwExtracted.body, backCol) : { left: kwExtracted.body, right: [] };
+
+      const wargearOptLines = sectionSlice(
+        backLeft,
+        /^WARGEAR OPTIONS$/i,
+        /^(?:KEYWORDS:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)$/i
+      );
+      const rawOptions = parseOptions(wargearOptLines);
+      const movedFromOptions = rawOptions.filter(isEquipped);
+      options = rawOptions.filter((line) => !isEquipped(line));
+
+      const compSection = sectionSlice(
+        backRight,
+        /^UNIT COMPOSITION$/i,
+        /^(?:LEADER|SUPPORT|WARGEAR ABILITIES|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
+      );
+      const parsedComp = parseCompositionBlock(compSection);
+      compLines = parsedComp.compLines;
+      loadout = Array.from(new Set([...parsedComp.loadoutLines, ...movedFromOptions]));
+
+      const wargearAbSection = sectionSlice(
+        backRight,
+        /^WARGEAR ABILITIES$/i,
+        /^(?:UNIT COMPOSITION|LEADER|SUPPORT|KEYWORDS:|FACTION KEYWORDS:|TRANSPORT)$/i
+      );
+      if (wargearAbSection.length > 0) {
+        abilities.push(...parseAbilitySection(wargearAbSection, 'wargear'));
+      }
+    }
+
+    const { models, unread } = readComposition(compLines, loadout);
+    for (const line of unread) {
+      issues.push({
+        path: 'models',
+        detail: `${file}:${back?.page ?? front.page}: ${line}`,
+      });
+    }
+
+    const keywords = frontKw.foundKeywords ? frontKw.keywords : backKw.keywords;
+    const factionKeywords = frontKw.foundFactionKeywords
+      ? frontKw.factionKeywords
+      : backKw.factionKeywords;
+    const keywordsClean = frontKw.foundKeywords || backKw.foundKeywords;
+    const factionKeywordsClean = frontKw.foundFactionKeywords || backKw.foundFactionKeywords;
+
+    cards.push({
+      file,
+      faction,
+      frontPage: front.page,
+      backPage: back?.page ?? null,
+      ref: `${file}:${front.page}`,
+      name,
+      statsClean: parsedStats.clean,
+      invulnerableClean: inv.clean && parsedStats.clean,
+      weaponsClean: parsedWeapons.clean,
+      keywordsClean,
+      factionKeywordsClean,
+      abilitiesClean: abilities.length > 0,
+      modelsClean: models.length > 0 && unread.length === 0,
+      sheet: {
+        source: 'faction-pack',
+        name,
+        statlines,
+        weapons: parsedWeapons.weapons,
+        models,
+        unread: unread.length ? unread : undefined,
+        keywords,
+        factionKeywords,
+        abilities,
+        options,
+        loadout,
+      },
+      issues,
+    });
+  }
+  return cards;
+}
+
+/** Reads every faction pack file. */
+export function readFactionPacks(files: FactionPackFile[]): FactionPackCard[] {
+  return files.flatMap(({ file, text }) => parseFactionPack(file, text));
+}
+
+/**
+ * Applies the `TITANICUS TRAITORIS` rule from `adeptus_titanicus.txt` for a Chaos Titan matched
+ * to its loyalist card: replaces ordinary keyword `Imperium` with `Chaos` and faction keyword
+ * `Adeptus Titanicus` with `Titanicus Traitoris`.
+ */
+export function chaosTitanPackCard(card: FactionPackCard, chaosName: string): FactionPackCard {
+  const keywords = card.sheet.keywords.map((k) =>
+    nameKey(k) === 'imperium' ? 'Chaos' : k
+  );
+  const factionKeywords = card.sheet.factionKeywords.map((k) =>
+    nameKey(k) === 'adeptus titanicus' ? 'Titanicus Traitoris' : k
+  );
+  return {
+    ...card,
+    name: chaosName,
+    sheet: {
+      ...card.sheet,
+      name: chaosName,
+      keywords,
+      factionKeywords,
+    },
+  };
+}

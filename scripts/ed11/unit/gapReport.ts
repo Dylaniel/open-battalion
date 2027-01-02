@@ -7,7 +7,7 @@ import type { Factions, ReportItem } from './faction';
 import { NO_ROW, RULED } from './findings';
 import type { Category } from './findings';
 import { looseKey } from './notation';
-import { SOURCES } from './vote';
+import { REPORT_SOURCES, SOURCES } from './vote';
 
 const CATEGORIES: [Category, string, string][] = [
   [
@@ -45,6 +45,8 @@ export const KINDS: Record<string, string> = {
   keyword: 'A keyword (a label rules use to pick units)',
   'no-keywords': 'No keywords anywhere',
   'no-factionKeywords': 'No faction keywords anywhere',
+  'no-abilities': 'No abilities anywhere',
+  'pack-line-not-read': 'A line on an official faction pack card could not be read cleanly',
   'model-missing': 'A source does not list a model type the others do',
   'model-extra': 'A source lists a model type the others do not',
   'model-count': 'How many of a model the unit may have',
@@ -144,7 +146,7 @@ const words = (id: string): string => id.replace(/-/g, ' ');
 
 /** What an item is about, without its path. */
 function subject({ kind, path }: ReportItem): string {
-  const source = /^sourceRefs\.(kdc|gdc|wahapedia)$/.exec(path);
+  const source = /^sourceRefs\.(factionPack|kdc|gdc|wahapedia)$/.exec(path);
   if (source)
     return `No entry for this unit in ${SOURCE_NAMES[source[1] as keyof typeof SOURCE_NAMES]}`;
   const keyword = /^(keywords|factionKeywords)\[(.+)\]$/.exec(path);
@@ -193,13 +195,14 @@ function wargearSubject(item: ReportItem): [string, string?] {
 
 /** Which of a source's characteristics lines is this model's, and what the unit file holds. */
 function statlineParts({ values = {} }: ReportItem): string[] {
-  const sources = SOURCES.filter((s) => values[s] !== undefined);
+  const sources = REPORT_SOURCES.filter((s) => values[s] !== undefined);
   const said = sources.map((s) => {
     const line = values[s] === NO_ROW ? 'has no line for it' : `its line is named "${values[s]}"`;
     return `${SOURCE_NAMES[s]}: ${line}`;
   });
-  // A statline only one source has is written with every characteristic empty.
-  const voted = sources.filter((s) => values[s] !== NO_ROW).length >= 2;
+  // A statline only one source has is written with every characteristic empty (unless pack speaks).
+  const hasPack = values.factionPack !== undefined && values.factionPack !== NO_ROW;
+  const voted = hasPack || sources.filter((s) => values[s] !== NO_ROW).length >= 2;
   return [
     said.join('; '),
     `in the unit file: ${voted ? 'voted from the sources that have one' : 'left empty'}`,
@@ -211,8 +214,10 @@ function valueParts(item: ReportItem, wargear: boolean): string[] {
   const { kind, values, detail } = item;
   if (!values) return [];
   if (kind === 'statline-missing') return statlineParts(item);
-  // For weapon swaps all three are named, so that a silent source shows.
-  const sources = wargear ? SOURCES : SOURCES.filter((s) => values[s] !== undefined);
+  // Include factionPack only when a pack card speaks; for weapon swaps show all three unofficial.
+  const sources = wargear
+    ? [...(values.factionPack !== undefined ? ['factionPack' as const] : []), ...SOURCES]
+    : REPORT_SOURCES.filter((s) => values[s] !== undefined);
   const parts = [
     sources.map((s) => `${SOURCE_NAMES[s]}: ${said(values[s] ?? 'says nothing')}`).join('; '),
   ];

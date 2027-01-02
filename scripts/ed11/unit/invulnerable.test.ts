@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { Findings } from './findings';
+import { kdcSheet } from './fromKdc';
 import { cardSave, namedOnly, scoped, voteSave } from './invulnerable';
 import type { SaveFields } from './invulnerable';
 import { buildStatlines } from './statlines';
 import { KINDS } from './gapReport';
 import { buildModels } from './models';
 import type { Sheet, SheetStatline } from './sheet';
+import { kdcUnit } from './unitFixture';
 
 const row = (name: string, invulnerable: SheetStatline['invulnerable'] = null): SheetStatline => ({
   name,
@@ -192,7 +194,7 @@ describe('voteSave with a condition and no value', () => {
     const { out, findings } = vote({ gdc: only, kdc: row('Keeper') });
     expect(out).toEqual({ invulnerableSave: null, invulnerableSaveCondition: 'At night' });
     expect(findings[0].category).toBe('gap');
-    expect(findings[0].values).toEqual({ gdc: 'silent', kdc: 'silent' });
+    expect(findings[0].values).toEqual({ gdc: 'silent (At night)', kdc: 'silent' });
   });
 
   it('takes the value two others give', () => {
@@ -291,5 +293,72 @@ describe('a ruling for an invulnerable save', () => {
     };
     expect(detail({ gdc: save('5'), kdc: save('6') })).toBe('no two sources agree');
     expect(detail({ gdc: save('5') })).toBe('no two sources give it');
+  });
+});
+
+describe('28.00 invuln_sv_melee / invuln_sv_ranged and gdc empty-value info', () => {
+  it('reads 40kdc invuln_sv_melee and invuln_sv_ranged when invuln_sv is absent', () => {
+    const melee = kdcSheet(
+      kdcUnit({
+        profiles: [{ name: 'Judiciar', M: '6"', T: 5, Sv: '3+', W: 4, Ld: '6+', OC: 1, invuln_sv: null, invuln_sv_melee: 4 }],
+      }),
+      () => undefined
+    );
+    expect(melee.statlines[0].invulnerable).toEqual({
+      value: '4',
+      condition: 'Against melee attacks only',
+    });
+
+    const ranged = kdcSheet(
+      kdcUnit({
+        profiles: [{ name: 'Warden', M: '6"', T: 5, Sv: '3+', W: 4, Ld: '6+', OC: 1, invuln_sv_ranged: 5 }],
+      }),
+      () => undefined
+    );
+    expect(ranged.statlines[0].invulnerable).toEqual({
+      value: '5',
+      condition: 'Against ranged attacks only',
+    });
+
+    const both = kdcSheet(
+      kdcUnit({
+        profiles: [{ name: 'Both', M: '6"', T: 5, Sv: '3+', W: 4, Ld: '6+', OC: 1, invuln_sv_melee: 4, invuln_sv_ranged: 5 }],
+      }),
+      () => undefined
+    );
+    expect(both.statlines[0].invulnerable).toBeNull();
+  });
+
+  it('never parses a number from gdc info as the base save', () => {
+    const out: SaveFields = {};
+    const findings = new Findings();
+    voteSave(
+      {
+        gdc: row('Wych', cardSave({ value: null, info: '*4+ against melee attacks only*' }).invulnerable),
+        wahapedia: row('Wych', { value: '6', condition: '4+ against melee attacks' }),
+      },
+      'p',
+      out,
+      findings
+    );
+    expect(out.invulnerableSave).toBeNull();
+    expect(findings.list[0].values?.gdc).toBe('silent (4+ against melee attacks only)');
+  });
+
+  it('resolves Judiciar to 4 melee-only when 40kdc and wahapedia agree and gdc is info-only', () => {
+    const out: SaveFields = {};
+    const findings = new Findings();
+    voteSave(
+      {
+        kdc: row('Judiciar', { value: '4', condition: 'Against melee attacks only' }),
+        gdc: row('Judiciar', cardSave({ value: null, info: '*Against melee attacks only*' }).invulnerable),
+        wahapedia: row('Judiciar', { value: '4', condition: 'Against melee attacks only' }),
+      },
+      'p',
+      out,
+      findings
+    );
+    expect(out).toEqual({ invulnerableSave: 4, invulnerableSaveCondition: 'Against melee attacks only' });
+    expect(findings.list).toEqual([]);
   });
 });

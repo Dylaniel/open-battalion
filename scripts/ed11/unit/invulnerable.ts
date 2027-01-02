@@ -3,13 +3,18 @@
 
 import { isObject } from '../json';
 import type { Findings } from './findings';
-import { RULED } from './findings';
+import { fromPack, RULED } from './findings';
 import { looseKey, outputValue, statValue, wordingKey } from './notation';
 import type { SheetStatline } from './sheet';
 import { SOURCES, vote } from './vote';
-import type { Source, Statements } from './vote';
+import type { ReportStatements, Source, Statements } from './vote';
 
 export type Rows = Partial<Record<Source, SheetStatline>>;
+
+export interface PackSave {
+  file: string;
+  row: SheetStatline;
+}
 
 /** The one save of a game-datacards card. A condition with no value is kept: it still counts. */
 export function cardSave(invul: unknown): Pick<SheetStatline, 'invulnerable'> {
@@ -52,7 +57,8 @@ export const saidSave = ({ invulnerable, silent }: SheetStatline): string => {
   if (silent) return 'silent';
   if (!invulnerable) return 'none';
   const condition = invulnerable.condition ? ` (${invulnerable.condition})` : '';
-  return `${invulnerable.value ?? 'not stated'}${condition}`;
+  if (invulnerable.value === null) return `silent${condition}`;
+  return `${invulnerable.value}${condition}`;
 };
 
 export interface SaveFields {
@@ -60,27 +66,78 @@ export interface SaveFields {
   invulnerableSaveCondition?: string;
 }
 
-export function voteSave(rows: Rows, path: string, out: SaveFields, findings: Findings): void {
+export function voteSave(
+  rows: Rows,
+  path: string,
+  out: SaveFields,
+  findings: Findings,
+  pack?: PackSave
+): void {
   const speakers = SOURCES.filter((source) => rows[source]);
-  const conditions = speakers
-    .map((source) => rows[source]!.invulnerable?.condition)
-    .filter((c): c is string => Boolean(c));
+  const packCondition = pack?.row.invulnerable?.condition || '';
+  const conditions = [
+    ...(packCondition ? [packCondition] : []),
+    ...speakers
+      .map((source) => rows[source]!.invulnerable?.condition)
+      .filter((c): c is string => Boolean(c)),
+  ];
   const statements: Statements = {};
-  const shown: Statements = {};
+  const shown: ReportStatements = {};
   for (const source of speakers) {
     const row = rows[source]!;
     const stated = row.invulnerable?.value ?? null;
-    // A source with no value says nothing about a save that only holds under a condition.
+    // A source with no base value stays silent on the base save, while its condition still counts.
+    const infoOnly = row.invulnerable !== null && stated === null;
     const unsaid = stated === null && conditions.length > 0 && !row.statesNone;
-    if (row.silent || unsaid) shown[source] = 'silent';
-    else {
+    if (row.silent || infoOnly || unsaid) {
+      shown[source] = infoOnly ? saidSave(row) : 'silent';
+    } else {
       shown[source] = saidSave(row);
       statements[source] = stated ?? 'none';
     }
   }
+  const ruling = findings.ruling(path);
+
+  if (pack) {
+    const packValue = pack.row.invulnerable?.value ?? 'none';
+    shown.factionPack = packValue === 'none' ? 'none' : saidSave(pack.row);
+    const allSaid = [packValue, ...Object.values(statements)];
+    const odd: Source[] = SOURCES.filter(
+      (source) => statements[source] !== undefined && statements[source] !== packValue
+    );
+    const differentCondition =
+      conditions.length > 0 &&
+      (new Set(conditions.map(wordingKey)).size > 1 ||
+        Boolean(
+          packValue !== 'none' &&
+            speakers.some((s) => {
+              const r = rows[s]?.invulnerable;
+              return r?.value != null && wordingKey(r.condition) !== wordingKey(packCondition);
+            })
+        ));
+    const value = ruling ?? packValue;
+    if (conditions.length && value !== 'none') out.invulnerableSaveCondition = conditions[0];
+    if (ruling !== undefined) {
+      if (new Set(allSaid).size > 1 || differentCondition) {
+        findings.differ('invulnerable-save', path, shown, {
+          result: value,
+          detail: differentCondition ? `${RULED}; the condition wording differs` : RULED,
+        });
+      }
+    } else if (odd.length > 0 || differentCondition) {
+      const base = fromPack(pack.file);
+      findings.differ('invulnerable-save', path, shown, {
+        odd,
+        result: value,
+        detail: differentCondition ? `${base}; the condition wording differs` : base,
+      });
+    }
+    if (value !== 'none') out.invulnerableSave = outputValue(value);
+    return;
+  }
+
   const said = Object.values(statements);
   // A ruling applies whatever the sources say: it can add a save none of them has.
-  const ruling = findings.ruling(path);
   if (ruling === undefined && said.length > 1 && said.every((v) => v === 'none')) return;
   const result = vote(statements);
   const value = ruling ?? result.value;

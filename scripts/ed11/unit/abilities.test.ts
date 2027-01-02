@@ -319,3 +319,19 @@ describe('buildAbilities with a nameless ability', () => {
     expect(run([nameless], [nameless])).toThrow('in game-datacards and Wahapedia has no name');
   });
 });
+
+describe('28.00 no-abilities gap', () => {
+  it('emits a no-abilities gap when no source supplies any ability', () => {
+    const findings = new Findings();
+    const out = buildAbilities([sheet('gdc', []), sheet('wahapedia', [])], null, findings);
+    expect(out).toEqual([]);
+    expect(findings.list).toEqual([
+      {
+        category: 'gap',
+        kind: 'no-abilities',
+        path: 'abilities',
+        detail: 'no source lists any ability',
+      },
+    ]);
+  });
+});

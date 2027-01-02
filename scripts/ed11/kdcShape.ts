@@ -8,7 +8,7 @@ import type { Discard, FieldKinds, JsonObject } from './json';
 
 const PROFILE: FieldKinds = {
   text: ['name'],
-  value: ['M', 'T', 'Sv', 'W', 'Ld', 'OC', 'invuln_sv'],
+  value: ['M', 'T', 'Sv', 'W', 'Ld', 'OC', 'invuln_sv', 'invuln_sv_melee', 'invuln_sv_ranged'],
 };
 const MODEL: FieldKinds = { text: ['name'], numeric: ['min', 'max'] };
 

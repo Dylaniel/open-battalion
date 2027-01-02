@@ -14,7 +14,7 @@ import {
   withoutRemark,
   wordingKey,
 } from './notation';
-import type { Sheet, SheetAbility } from './sheet';
+import type { PackSheet, Sheet, SheetAbility } from './sheet';
 import type { Statements } from './vote';
 
 export interface Ability {
@@ -26,7 +26,7 @@ export interface Ability {
   /** Wargear the model must have for the ability. */
   requiresWargear?: { name: string; itemIds: string[] };
   text: string | null;
-  textSource?: 'gdc' | 'wahapedia';
+  textSource?: 'faction-pack' | 'gdc' | 'wahapedia';
 }
 
 const bare = (name: string): string => nameKey(name.replace(/\([^()]*\)/g, ''));
@@ -68,22 +68,35 @@ export function buildAbilities(
   sheets: Sheet[],
   kdc: KdcUnit | null,
   findings: Findings,
-  where = 'a unit'
+  where = 'a unit',
+  pack?: PackSheet
 ): Ability[] {
   const gdc = sheets.find((s) => s.source === 'gdc');
   const waha = sheets.find((s) => s.source === 'wahapedia');
-  const rest = [...(waha?.abilities ?? [])];
-  const pairs: { gdc?: SheetAbility; waha?: SheetAbility }[] = (gdc?.abilities ?? []).map((a) => ({
-    gdc: a,
-    waha: take(rest, a),
-  }));
-  pairs.push(...rest.map((a) => ({ waha: a })));
+  const packAbilities = pack?.abilitiesClean ? pack.sheet.abilities : [];
+  const restGdc = [...(gdc?.abilities ?? [])];
+  const restWaha = [...(waha?.abilities ?? [])];
+  const pairs: { pack?: SheetAbility; gdc?: SheetAbility; waha?: SheetAbility }[] = [];
+
+  if (packAbilities.length > 0) {
+    for (const p of packAbilities) {
+      pairs.push({ pack: p, gdc: take(restGdc, p), waha: take(restWaha, p) });
+    }
+  }
+  for (const a of restGdc) {
+    pairs.push({ gdc: a, waha: take(restWaha, a) });
+  }
+  pairs.push(...restWaha.map((a) => ({ waha: a })));
 
   const nextId = idMaker();
-  return pairs.map((pair): Ability => {
-    const main = pair.gdc ?? pair.waha!;
-    if (!pair.gdc?.name && !pair.waha?.name) {
-      const sources = [pair.gdc && 'game-datacards', pair.waha && 'Wahapedia'].filter(Boolean);
+  const built = pairs.map((pair): Ability => {
+    const main = pair.pack ?? pair.gdc ?? pair.waha!;
+    if (!pair.pack?.name && !pair.gdc?.name && !pair.waha?.name) {
+      const sources = [
+        pair.pack && 'faction pack',
+        pair.gdc && 'game-datacards',
+        pair.waha && 'Wahapedia',
+      ].filter(Boolean);
       throw new Error(`${where}: an ability in ${sources.join(' and ')} has no name`);
     }
     const id = nextId(slugify(main.name));
@@ -91,19 +104,26 @@ export function buildAbilities(
     // game-datacards repeats a Support list as an ability; the official list is in `support`.
     const attachList =
       main.type === 'special' && /^this model can be attached/i.test(main.text ?? '');
-    if (gdc && waha && (!pair.gdc || !pair.waha) && !attachList) {
+    if (!pair.pack && gdc && waha && (!pair.gdc || !pair.waha) && !attachList) {
       findings.differ('ability-presence', path, {
         gdc: pair.gdc ? pair.gdc.name : NO_ROW,
         wahapedia: pair.waha ? pair.waha.name : NO_ROW,
       });
     }
     const ruled = findings.ruling(`${path}.text`);
-    const sourced = pair.gdc?.text ? 'gdc' : pair.waha?.text ? 'wahapedia' : undefined;
+    const sourced: Ability['textSource'] = pair.pack?.text
+      ? 'faction-pack'
+      : pair.gdc?.text
+        ? 'gdc'
+        : pair.waha?.text
+          ? 'wahapedia'
+          : undefined;
     const textSource = ruled === undefined ? sourced : undefined;
-    const text = ruled ?? pair.gdc?.text ?? pair.waha?.text ?? null;
+    const text = ruled ?? pair.pack?.text ?? pair.gdc?.text ?? pair.waha?.text ?? null;
     if (text === null)
       findings.gap('ability-text', `${path}.text`, `no rules text for "${main.name}"`);
     if (
+      !pair.pack &&
       pair.gdc?.text &&
       pair.waha?.text &&
       wordingKey(pair.gdc.text) !== wordingKey(pair.waha.text)
@@ -120,12 +140,12 @@ export function buildAbilities(
     const ratings: Statements = {};
     if (pair.gdc?.value) ratings.gdc = statValue(pair.gdc.value) ?? pair.gdc.value;
     if (pair.waha?.value) ratings.wahapedia = statValue(pair.waha.value) ?? pair.waha.value;
-    if (new Set(Object.values(ratings)).size > 1) {
+    const disputed = !pair.pack?.value && new Set(Object.values(ratings)).size > 1;
+    if (disputed) {
       findings.differ('ability-value', `${path}.value`, ratings, { result: null });
       findings.gap('ability-value', `${path}.value`, 'no two sources agree', ratings);
     }
-    value ??= pair.waha?.value;
-    const disputed = new Set(Object.values(ratings)).size > 1;
+    value ??= pair.gdc?.value ?? pair.waha?.value;
 
     const kdcRef = kdc?.abilities.find(
       (a) => a.wargear !== null && itemKey(String(a.definition.name)) === itemKey(main.name)
@@ -151,4 +171,9 @@ export function buildAbilities(
       ...(textSource && { textSource }),
     };
   });
+
+  if (built.length === 0) {
+    findings.gap('no-abilities', 'abilities', 'no source lists any ability');
+  }
+  return built;
 }

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { parseAliases, parseWargearNames } from './aliases';
 import type { Alias, WargearName } from './aliases';
 import { parseTable } from './csv';
+import type { FactionPackFile } from './factionPack';
 import { FACTIONS, FACTION_SLUGS } from './factions';
 import type { GdcFile } from './gdc';
 import { parseGwPage } from './gwPage';
@@ -21,6 +22,7 @@ import type { WahaTables } from './wahapedia';
 
 export interface Sources {
   pages: GwPage[];
+  factionPacks?: FactionPackFile[];
   kdcFolders: KdcFolder[];
   kdcAbilities: KdcAbilities[];
   gdcFiles: GdcFile[];
@@ -144,9 +146,16 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
     const relative = `sources/gw-40k-rules/text/updates/${slug}.txt`;
     if (data.exists(relative)) updates[slug] = data.text(relative);
   }
+  const factionPacks: FactionPackFile[] = data.exists('faction-packs')
+    ? data
+        .list('faction-packs')
+        .filter((name) => name.endsWith('.txt'))
+        .map((file) => ({ file, text: data.text(`faction-packs/${file}`) }))
+    : [];
   const rulings = parseRulings(data.text('rulings.json'), '11th/rulings.json');
   return {
     pages,
+    factionPacks,
     kdcFolders,
     kdcAbilities,
     gdcFiles,

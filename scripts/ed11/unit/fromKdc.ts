@@ -91,10 +91,19 @@ function statline(profile: JsonObject): SheetStatline {
     if (value !== null) stats[key] = value;
   }
   const save = statValue(profile.invuln_sv);
+  const melee = statValue(profile.invuln_sv_melee);
+  const ranged = statValue(profile.invuln_sv_ranged);
+  const isNumber = (v: string | null): v is string => v !== null && /^\d+$/.test(v);
+  let invulnerable: SheetStatline['invulnerable'] = null;
+  if (save !== null) invulnerable = { value: save, condition: '' };
+  else if (isNumber(melee) && !isNumber(ranged))
+    invulnerable = { value: melee, condition: 'Against melee attacks only' };
+  else if (isNumber(ranged) && !isNumber(melee))
+    invulnerable = { value: ranged, condition: 'Against ranged attacks only' };
   return {
     name: modelName(text(profile.name)),
     stats,
-    invulnerable: save === null ? null : { value: save, condition: '' },
+    invulnerable,
   };
 }
 

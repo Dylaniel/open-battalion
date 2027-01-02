@@ -3,6 +3,8 @@
 import type { Tag } from './notation';
 import type { Source } from './vote';
 
+export type SheetSource = 'faction-pack' | Source;
+
 export const STAT_KEYS = [
   'movement',
   'toughness',
@@ -71,7 +73,7 @@ export interface SheetAbility {
 }
 
 export interface Sheet {
-  source: Source;
+  source: SheetSource;
   name: string;
   statlines: SheetStatline[];
   weapons: SheetWeapon[];
@@ -85,4 +87,18 @@ export interface Sheet {
   options: string[];
   /** Printed "is equipped with" sentences (text sources only). */
   loadout: string[];
+}
+
+/** An official faction pack card matched to a unit, with per-section cleanliness flags. */
+export interface PackSheet {
+  file: string;
+  ref: string;
+  sheet: Sheet;
+  statsClean: boolean;
+  invulnerableClean: boolean;
+  weaponsClean: boolean;
+  keywordsClean: boolean;
+  factionKeywordsClean: boolean;
+  abilitiesClean: boolean;
+  modelsClean: boolean;
 }

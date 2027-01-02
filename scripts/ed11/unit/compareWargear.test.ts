@@ -98,7 +98,7 @@ describe('compareWargear: a swap made of printed swaps', () => {
       [gdc([RAKE_LIMITED, BELL])]
     );
     expect(differences.map((d) => [d.kind, d.values, d.odd, d.result])).toEqual([
-      ['wargear-limit', { kdc: 'no limit', gdc: '1 for every 4 models' }, [], 'no limit'],
+      ['wargear-limit', { kdc: 'no limit', gdc: '1 for every 4 models' }, ['kdc'], '1 for every 4 models'],
     ]);
     expect(differences[0].detail).toBe(
       `replace Bell + Rake with Hoe + Net; printed as separate swaps: "${RAKE_LIMITED}" + "${BELL}"`
@@ -242,7 +242,7 @@ describe('compareWargear: what each source says', () => {
       kind: 'wargear-limit',
       values: { kdc: 'no limit', gdc: '1 for every 4 models', wahapedia: '1 for every 4 models' },
       odd: ['kdc'],
-      result: 'no limit',
+      result: '1 for every 4 models',
     });
   });
 
@@ -1112,5 +1112,40 @@ describe('compareWargear: the detail about a sentence not read', () => {
 
   it('is left out where the unread sentence does not', () => {
     expect(detail('A bell may ring.')).toEqual([undefined]);
+  });
+});
+
+describe('28.00 summed printed limits and printed limit precedence', () => {
+  it('sums distinct sentences of one source describing the same swap for the same model type', () => {
+    const wrapper =
+      'You can select one of the following options: \u25e6 Up to one Keeper can replace their Rake with 1 Hoe. \u25e6 Something else too complex to read.';
+    const second = 'Up to one Keeper can replace their Rake with 1 Hoe.';
+    const capped = [option(['rake'], ['hoe'], { any_number: undefined, max_count: 2 })];
+    const { differences } = compare(capped, [gdc([wrapper, second]), waha([wrapper, second])]);
+    expect(differences.filter((d) => d.kind === 'wargear-limit')).toEqual([]);
+  });
+
+  it('keeps verbatim-identical dedup so identical lines are not double-summed', () => {
+    const line = 'Up to one Keeper can replace their Rake with 1 Hoe.';
+    const capped = [option(['rake'], ['hoe'], { any_number: undefined, max_count: 2 })];
+    const { differences } = compare(capped, [gdc([line, line])]);
+    const limitDiff = differences.find((d) => d.kind === 'wargear-limit');
+    expect(limitDiff).toMatchObject({
+      result: 'at most 1',
+      odd: ['kdc'],
+      values: { kdc: 'at most 2', gdc: 'at most 1' },
+    });
+  });
+
+  it('sets wargear-limit result to the agreed printed limit and odd to kdc', () => {
+    const line = 'Up to one Keeper can replace their Rake with 1 Hoe.';
+    const unlimited = [option(['rake'], ['hoe'], { any_number: true })];
+    const { differences } = compare(unlimited, [gdc([line]), waha([line])]);
+    const limitDiff = differences.find((d) => d.kind === 'wargear-limit');
+    expect(limitDiff).toMatchObject({
+      values: { kdc: 'no limit', gdc: 'at most 1', wahapedia: 'at most 1' },
+      result: 'at most 1',
+      odd: ['kdc'],
+    });
   });
 });

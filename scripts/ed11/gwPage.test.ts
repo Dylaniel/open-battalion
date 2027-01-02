@@ -115,7 +115,7 @@ describe('parseGwPage', () => {
     expect(unit.notices).toEqual(['UPDATED']);
   });
 
-  it('keeps and reports a block it does not know, never dropping it', () => {
+  it('fails the run on unrecognised blocks, naming the file and block', () => {
     const odd = unitCard(
       'id-odd',
       'Odd Unit',
@@ -123,13 +123,37 @@ describe('parseGwPage', () => {
       div('space-y-2 new-thing', 'Surcharge 3 pts'),
       div('m-0 bg-slate-200', [span('SOMETHING ELSE')])
     );
-    const read = parseGwPage(pageHtml({ units: [odd] }), 'test-page');
-    expect(read.units[0].unknownBlocks).toEqual(['Surcharge 3 pts', 'SOMETHING ELSE']);
-    expect(read.problems.map((p) => p.message)).toEqual([
-      'Odd Unit: unrecognised block: Surcharge 3 pts',
-      'Odd Unit: unrecognised block: SOMETHING ELSE',
-      'UNITS: 2 prices printed but 1 read',
-    ]);
+    expect(() => parseGwPage(pageHtml({ units: [odd] }), 'test-page')).toThrow(
+      'gw-40k-rules/html/legends-shown/test-page.html: Odd Unit: unrecognised block: Surcharge 3 pts'
+    );
+  });
+
+  it('fails the run on missing UNITS block, unknown page block, unexpected heading, and missing cost block', () => {
+    const noCost = unitCard('id-nocost', 'No Cost Unit');
+    expect(() => parseGwPage(pageHtml({ units: [noCost] }), 'test-page')).toThrow(
+      'gw-40k-rules/html/legends-shown/test-page.html: No Cost Unit: the card has no cost block'
+    );
+    expect(() =>
+      parseGwPage(
+        pageHtml({ units: [] }).replaceAll('UNITS', 'BLOCK'),
+        'test-page'
+      )
+    ).toThrow(/unknown page block: BLOCK/);
+    expect(() =>
+      parseGwPage(
+        pageHtml({ units: [] }).replaceAll('mb-5', 'mb-4').replaceAll('UNITS', 'STUFF'),
+        'test-page'
+      )
+    ).toThrow(/unexpected heading: STUFF/);
+    expect(() =>
+      parseGwPage(pageHtml({ units: [] }).replaceAll('UNITS', 'ITEMS'), 'test-page')
+    ).toThrow(/unknown page block: ITEMS/);
+    expect(() =>
+      parseGwPage(
+        pageHtml({ units: [] }).replaceAll('mb-5 flex', 'mb-4 flex').replaceAll('UNITS', 'OTHER'),
+        'test-page'
+      )
+    ).toThrow(/unexpected heading: OTHER/);
   });
 
   it('reports an unknown price format and cost heading', () => {

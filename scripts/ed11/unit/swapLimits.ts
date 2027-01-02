@@ -62,6 +62,22 @@ export const modelsOf = ({ size, composition }: Squad, modelId: Way['modelId']):
 export const mostOfWay = ({ modelId, limits }: Way, squad: Squad): number =>
   Math.min(modelsOf(squad, modelId), ...limits.map((limit) => limit.most(squad)));
 
+/** A limit representing the sum of multiple distinct swap allowances of one source. */
+export function sumLimits(parts: SwapLimit[][]): SwapLimit[] {
+  const active = parts.filter((limits) => limits.length > 0);
+  if (active.length === 0) return [];
+  if (active.length === 1) return active[0];
+  const most = (squad: Squad): number =>
+    active.reduce(
+      (total, limits) => total + Math.min(...limits.map((limit) => limit.most(squad))),
+      0
+    );
+  const words = active
+    .map((limits) => Array.from(new Set(limits.map((l) => l.words))).join(' and '))
+    .join(' + ');
+  return [{ most, words }];
+}
+
 /** With several ways to make a swap, the largest of them. */
 export const mostAt = (ways: Way[], squad: Squad): number =>
   Math.max(...ways.map((way) => mostOfWay(way, squad)));
