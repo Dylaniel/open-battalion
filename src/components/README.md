@@ -42,8 +42,9 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
         UnitCompositionSection   units with no modelGroups
         UnitAbilitiesSection
       BattleModeTab          read-only rules by phase (`utils/battleModeRules.ts`): BattleModePhaseSelector,
-                             BattleModeRuleList, BattleModeRuleCard, BattleModeStratagems (the Reference tab's
-                             ReferenceStratagems), BattleModeNoPhaseRules
+                             BattleModeRuleList, BattleModeRuleCard (source bar, optional detachment/role/upgrade
+                             badges), BattleModeStratagems (Core and Detachment Stratagems via
+                             ReferenceStratagems, omitting blank text), BattleModeNoPhaseRules
 ```
 
 - **Shared primitives, use these first:** `SurfaceCard`, `AccordionCard` (collapsible), `ActionButton` (`primary` / `create` / `secondary` / `warning` / `danger`), `ConfirmDialog` (delete questions), `StepperButton` (counters), `PointsBadge`.
