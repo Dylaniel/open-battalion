@@ -20,8 +20,10 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
   ArmiesNotices              every notice about saved armies (DismissibleNotice); only above OpenBattalionTab
   OpenBattalionTab           the chosen edition's army list, New modal flag, UnofficialNotice footer
     ArmyNotice               above the list: what an edit from it did to the army's units; gone with that army
-    EditionToggle, ArmyCard  the toggle; one army in the list, with its edition bookmark
-    NewArmyModal             create form, inline in the list; contains ImportArmyPanel
+    EditionToggle, ArmyListCards  the toggle; filtered list of ArmyCard (edition bookmark, Port to 11th on 10th)
+                                  plus PortToEleventhModal (PortDetachmentStep, PortUnitStep)
+    NewArmyModal             create form, inline in the list; contains ImportArmyPanel (ImportArmyActions
+                             adds direct Port to 11th option on 11th tab for valid 10th JSON)
     EditArmyModal            pop-up (FormDialog); opened from a list card or from ArmyHeaderCard. A faction
                              or chapter change waits for the new roster and can be refused
                              (`utils/factionChange.ts`), then converts the units to its versions

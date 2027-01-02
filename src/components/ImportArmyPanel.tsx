@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { Army } from '../types/army';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Army, ArmyEdition } from '../types/army';
+import ImportArmyActions from './ImportArmyActions';
 import ImportFileControl from './ImportFileControl';
 import { importArmy } from '../utils/armyImport';
 import { ARMY_LIMIT_MESSAGE, isArmyListFull } from '../utils/armyLimits';
-import ActionButton from './ActionButton';
+import { isTenthArmyJson, portArmyFromJson } from '../utils/portToEleventh';
 
 interface ImportArmyPanelProps {
   /** How many armies the list holds now; at the maximum the import is refused. */
@@ -17,6 +18,10 @@ interface ImportArmyPanelProps {
    * (at the army limit both would say so), and it comes back if the form's alert goes away.
    */
   duplicateOf?: string | null;
+  /** Active Armies tab edition; when `'11th'`, valid 10th JSON offers direct porting. */
+  edition?: ArmyEdition;
+  /** Opens the guided translator for a hydrated 10th army without saving a 10th copy first. */
+  onPortFrom10th?: (army: Army) => void;
 }
 
 /**
@@ -30,6 +35,8 @@ export default function ImportArmyPanel({
   armyCount,
   onImported,
   duplicateOf = null,
+  edition,
+  onPortFrom10th,
 }: ImportArmyPanelProps) {
   const [showImport, setShowImport] = useState(false);
   const [importText, setImportText] = useState('');
@@ -50,7 +57,12 @@ export default function ImportArmyPanel({
   const armyCountRef = useRef(armyCount);
   armyCountRef.current = armyCount;
 
-  const handleImport = async () => {
+  const showPortOption = useMemo(
+    () => edition === '11th' && onPortFrom10th !== undefined && isTenthArmyJson(importText),
+    [edition, importText, onPortFrom10th]
+  );
+
+  const runAction = async (mode: 'import' | 'port') => {
     if (importingRef.current) return;
     if (isArmyListFull(armyCountRef.current)) {
       setImportError(ARMY_LIMIT_MESSAGE);
@@ -60,25 +72,20 @@ export default function ImportArmyPanel({
     setImporting(true);
     setImportError(null);
     try {
-      const result = await importArmy(importText);
-      // The card was closed while the import ran: do nothing, as if it had been cancelled.
+      const result =
+        mode === 'port' ? await portArmyFromJson(importText) : await importArmy(importText);
       if (!mountedRef.current) return;
       if (!result.ok) {
         setImportError(result.error);
         return;
       }
-      // Refuse before the warning: a full list creates nothing, so the file's caveats are moot.
       if (isArmyListFull(armyCountRef.current)) {
         setImportError(ARMY_LIMIT_MESSAGE);
         return;
       }
-      if (result.warning) {
-        // Per Task 6.7 a caveat (unknown faction, an unavailable datasheet, a choice that
-        // didn't carry over) warns but never blocks the import. window.alert guarantees the
-        // user sees it even though this card closes immediately after onImported.
-        window.alert(result.warning);
-      }
-      onImported(result.army);
+      if (result.warning) window.alert(result.warning);
+      if (mode === 'port' && onPortFrom10th !== undefined) onPortFrom10th(result.army);
+      else onImported(result.army);
       setImportText('');
       setShowImport(false);
     } catch {
@@ -136,15 +143,14 @@ export default function ImportArmyPanel({
               {importError}
             </div>
           )}
-          <ActionButton
-            type="button"
-            variant="primary"
-            fullWidth
-            onClick={() => void handleImport()}
+          <ImportArmyActions
             disabled={!importText.trim() || importing}
-          >
-            {importing ? 'Importing…' : 'Import Army'}
-          </ActionButton>
+            importing={importing}
+            importLabel={showPortOption ? 'Import as 10th & Switch' : 'Import Army'}
+            showPortOption={showPortOption}
+            onImport={() => void runAction('import')}
+            onPort={() => void runAction('port')}
+          />
         </div>
       )}
     </div>

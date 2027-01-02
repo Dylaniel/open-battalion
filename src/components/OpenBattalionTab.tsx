@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, Dispatch, SetStateAction } from 'react';
-import ArmyCard from './ArmyCard';
+import ArmyListCards from './ArmyListCards';
 import EditionToggle from './EditionToggle';
 import { useArmyViewState } from '../hooks/useArmyViewState';
 import NewArmyModal from './NewArmyModal';
@@ -10,11 +10,9 @@ import ArmyDetailTab from './ArmyDetailTab';
 import EditArmyModal from './EditArmyModal';
 import { applyRosterEdit, describeListNotice, shownListNotice } from '../utils/rosterConversion';
 import type { ListNotice } from '../utils/rosterConversion';
-import { inListOrder } from '../utils/armyDefinitions';
 import { withNewArmyId } from '../utils/armyId';
 import { describeFullList, MAX_ARMIES } from '../utils/armyLimits';
 import {
-  armiesOfEdition,
   chooseEdition,
   findArmyInEdition,
   hiddenArmiesMessages,
@@ -54,6 +52,7 @@ export default function OpenBattalionTab({
 }: OpenBattalionTabProps) {
   const { canCreate, canChange, canView } = listPermissions(readOnly);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [portingArmy, setPortingArmy] = useState<Army | null>(null);
   const { viewingArmyId, setViewingArmyId, editingArmyId, setEditingArmyId } = useArmyViewState(
     armies,
     replaceToken,
@@ -76,18 +75,30 @@ export default function OpenBattalionTab({
     setWasReadOnly(readOnly);
     if (shouldCloseScreens(wasReadOnly, readOnly)) {
       setIsModalOpen(false);
+      setPortingArmy(null);
       setViewingArmyId(null);
       setEditingArmyId(null);
     }
   }
 
-  // A New Army card or Edit modal never carries over to the other edition.
-  const [lastEdition, setLastEdition] = useState(edition);
-  if (lastEdition !== edition) {
-    setLastEdition(edition);
+  const closeListPopups = () => {
     setIsModalOpen(false);
     setEditingArmyId(null);
     setNotice(null);
+  };
+  const openWith =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      closeListPopups();
+      set(value);
+    };
+
+  // A New Army card, Edit modal, or Port modal never carries over to the other edition.
+  const [lastEdition, setLastEdition] = useState(edition);
+  if (lastEdition !== edition) {
+    setLastEdition(edition);
+    setPortingArmy(null);
+    closeListPopups();
   }
 
   const handleCreateArmy = (formData: Omit<Army, 'id'>) => {
@@ -185,32 +196,29 @@ export default function OpenBattalionTab({
             armyCount={armies.length}
             edition={edition}
             onSubmit={handleCreateArmy}
+            onPortFrom10th={(army) => {
+              setIsModalOpen(false);
+              setPortingArmy(army);
+            }}
           />
         )}
 
-        <div>
-          {inListOrder(armiesOfEdition(armies, edition)).map((army) => (
-            <ArmyCard
-              key={army.id}
-              army={army}
-              // Resolve against the army this card renders by its id, not a render-time
-              // index, so several updates queued in one tick each hit their own army.
-              onDelete={() => setArmies((prevArmies) => prevArmies.filter((a) => a.id !== army.id))}
-              onView={() => {
-                setIsModalOpen(false);
-                setEditingArmyId(null);
-                setNotice(null);
-                setViewingArmyId(army.id);
-              }}
-              onEdit={() => {
-                setIsModalOpen(false);
-                setNotice(null);
-                setEditingArmyId(army.id);
-              }}
-              readOnly={readOnly}
-            />
-          ))}
-        </div>
+        <ArmyListCards
+          armies={armies}
+          edition={edition}
+          readOnly={readOnly}
+          portingArmy={canCreate ? portingArmy : null}
+          onPortCancel={() => setPortingArmy(null)}
+          onPortSaved={(created) => {
+            handleCreateArmy(created);
+            setPortingArmy(null);
+            onNotice(`Ported "${created.armyName}" to 11th Edition.`);
+          }}
+          onDelete={(id) => setArmies((prevArmies) => prevArmies.filter((a) => a.id !== id))}
+          onView={openWith(setViewingArmyId)}
+          onEdit={openWith(setEditingArmyId)}
+          onPort={openWith(setPortingArmy)}
+        />
 
         {editingArmyId !== null && editingArmy !== undefined && (
           <EditArmyModal
