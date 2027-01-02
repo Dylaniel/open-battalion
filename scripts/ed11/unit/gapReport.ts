@@ -47,6 +47,8 @@ export const KINDS: Record<string, string> = {
   'no-factionKeywords': 'No faction keywords anywhere',
   'no-abilities': 'No abilities anywhere',
   'pack-line-not-read': 'A line on an official faction pack card could not be read cleanly',
+  'legends-not-cross-checked':
+    'A Legends unit with no official faction-pack card (not cross-checked against official print)',
   'model-missing': 'A source does not list a model type the others do',
   'model-extra': 'A source lists a model type the others do not',
   'model-count': 'How many of a model the unit may have',
@@ -108,6 +110,9 @@ export function gapJson({ items, files }: Factions): string {
       ])
     ),
     units: Object.fromEntries(files.map((f) => [f.faction, f.units.length])),
+    legendsUnits: Object.fromEntries(
+      files.map((f) => [f.faction, f.units.filter((u) => u.legends).length])
+    ),
     items,
   };
   return `${JSON.stringify(data, null, 2)}\n`;
@@ -351,7 +356,9 @@ export function gapMarkdown({ items, files }: Factions): string {
     out.push(...ownNames(mine.filter(isOwnName), single));
     let heading = '';
     for (const item of single) {
-      const unit = item.unit ? `${item.faction}: ${item.unitName}` : 'Not about one unit';
+      const unit = item.unit
+        ? `${item.faction}: ${item.unitName}${item.legends === true ? ' [Legends]' : ''}`
+        : 'Not about one unit';
       if (unit !== heading) {
         heading = unit;
         out.push('', `### ${unit}`, '');

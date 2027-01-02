@@ -44,6 +44,7 @@ export interface ReportItem extends Finding {
   faction: string;
   unit: string;
   unitName: string;
+  legends?: true;
   updatePage?: { named: boolean; lines: string[] };
 }
 
@@ -81,7 +82,7 @@ export function buildFactions(input: FactionInput, built: string[] = FACTION_SLU
   const out: Factions = { files: [], items: [] };
   const used = new Set<Ruling>();
   // Where each built unit is filed, by official id.
-  const filed = new Map<string, Pick<ReportItem, 'faction' | 'unit' | 'unitName'>>();
+  const filed = new Map<string, Pick<ReportItem, 'faction' | 'unit' | 'unitName' | 'legends'>>();
   const usedNames = new Set<object>();
 
   for (const faction of built) {
@@ -122,7 +123,12 @@ export function buildFactions(input: FactionInput, built: string[] = FACTION_SLU
             `unit's items: ${unlisted.join(', ')}`
         );
       file.units.push(record);
-      filed.set(unit.id, { faction, unit: record.id, unitName: record.name });
+      filed.set(unit.id, {
+        faction,
+        unit: record.id,
+        unitName: record.name,
+        ...(record.legends && { legends: true as const }),
+      });
       findings.namesUsed.forEach((name) => usedNames.add(name));
       for (const ruling of input.rulings) {
         if (ruling.unit === unit.id && findings.ruled.has(ruling.field)) used.add(ruling);
@@ -133,6 +139,7 @@ export function buildFactions(input: FactionInput, built: string[] = FACTION_SLU
           faction,
           unit: record.id,
           unitName: record.name,
+          ...(record.legends && { legends: true as const }),
           ...finding,
           ...(finding.category === 'disagreement' && {
             updatePage: { named: lines.length > 0, lines },

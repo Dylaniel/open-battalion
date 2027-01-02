@@ -82,6 +82,7 @@ describe('gapJson', () => {
     });
     expect(Object.keys(data.counts.gap)).toEqual(['points', 'stat']);
     expect(data.units).toEqual({ lampers: 0 });
+    expect(data.legendsUnits).toEqual({ lampers: 0 });
     expect(data.items).toEqual(factions.items);
   });
 
@@ -479,5 +480,82 @@ describe('pack-line-not-read pipe escaping', () => {
     const md = gapMarkdown({ files: [], items: [opt] });
     expect(md).toContain('A swap only some sources have: add Lamp');
     expect(md).not.toContain('undefined');
+  });
+});
+
+describe('Legends unit reporting (28.10)', () => {
+  it('counts legendsUnits per faction in gapJson', () => {
+    const unit = (id: string, legends: boolean) => ({
+      id,
+      officialId: id,
+      name: id,
+      officialName: id.toUpperCase(),
+      faction: 'lampers',
+      legends,
+      keywords: [],
+      factionKeywords: [],
+      statlines: [],
+      models: [],
+      squadSizes: [],
+      copyPointTiers: [],
+      paidWargear: [],
+      weapons: [],
+      wargear: {
+        structured: null,
+        printed: { source: null, options: [], loadout: [] },
+        inexpressible: [],
+      },
+      abilities: [],
+      leader: [],
+      support: [],
+      sourceRefs: { official: [], factionPack: null, kdc: null, gdc: null, wahapedia: null },
+    });
+    const data = JSON.parse(
+      gapJson({
+        files: [
+          {
+            formatVersion: 1,
+            faction: 'lampers',
+            name: 'Lampers',
+            units: [unit('a', true), unit('b', false), unit('c', true)],
+          },
+          { formatVersion: 1, faction: 'moths', name: 'Moths', units: [] },
+        ],
+        items: [],
+      })
+    );
+    expect(data.units).toEqual({ lampers: 3, moths: 0 });
+    expect(data.legendsUnits).toEqual({ lampers: 2, moths: 0 });
+    expect(Object.keys(data)).toEqual(['counts', 'units', 'legendsUnits', 'items']);
+  });
+
+  it('appends [Legends] to Legends unit headings only, and labels legends-not-cross-checked', () => {
+    const md = gapMarkdown({
+      files: [],
+      items: [
+        item({
+          unit: 'old-keeper',
+          unitName: 'Old Keeper',
+          legends: true,
+          category: 'note',
+          kind: 'legends-not-cross-checked',
+          path: 'sourceRefs.factionPack',
+          detail: 'Legends unit with no official faction-pack card; values come only from unofficial sources',
+        }),
+        item({
+          unit: 'keeper-watch',
+          unitName: 'Keeper Watch',
+          category: 'note',
+          kind: 'name-differs',
+          path: 'name',
+        }),
+      ],
+    });
+    expect(md).toContain('### lampers: Old Keeper [Legends]');
+    expect(md).toContain('### lampers: Keeper Watch\n');
+    expect(md).not.toContain('### lampers: Keeper Watch [Legends]');
+    expect(md).toContain(
+      `| ${KINDS['legends-not-cross-checked']} | 1 | \`legends-not-cross-checked\` |`
+    );
   });
 });
