@@ -68,6 +68,58 @@ export interface GdcData {
   problems: Problem[];
 }
 
+export interface GdcRulesData {
+  coreStratagems: JsonObject[];
+  detachments: { file: string; record: JsonObject }[];
+  enhancements: { file: string; record: JsonObject }[];
+  stratagems: { file: string; record: JsonObject }[];
+  armyRules: { file: string; record: JsonObject }[];
+  detachmentRules: { file: string; record: JsonObject }[];
+}
+
+/** Reads game-datacards rules, detachments, enhancements, stratagems, and core stratagems (English only). */
+export function readGdcRules(files: GdcFile[]): GdcRulesData {
+  const out: GdcRulesData = {
+    coreStratagems: [],
+    detachments: [],
+    enhancements: [],
+    stratagems: [],
+    armyRules: [],
+    detachmentRules: [],
+  };
+  const noop: Discard = () => undefined;
+  for (const { file, data } of files) {
+    if (file.startsWith('legends_')) continue;
+    const where = `game-datacards/11th/gdc/${file}.json`;
+    const top = asObject(data, where);
+    if (file === 'core') {
+      for (const row of recordList(top.stratagems, 'stratagems', noop)) {
+        out.coreStratagems.push(asObject(english(row), where));
+      }
+      continue;
+    }
+    if (top.datasheets === undefined) continue;
+    for (const row of recordList(top.detachments, 'detachments', noop)) {
+      out.detachments.push({ file, record: asObject(english(row), where) });
+    }
+    for (const row of recordList(top.enhancements, 'enhancements', noop)) {
+      out.enhancements.push({ file, record: asObject(english(row), where) });
+    }
+    for (const row of recordList(top.stratagems, 'stratagems', noop)) {
+      out.stratagems.push({ file, record: asObject(english(row), where) });
+    }
+    if (isObject(top.rules)) {
+      for (const row of recordList(top.rules.army, 'rules.army', noop)) {
+        out.armyRules.push({ file, record: asObject(english(row), where) });
+      }
+      for (const row of recordList(top.rules.detachment, 'rules.detachment', noop)) {
+        out.detachmentRules.push({ file, record: asObject(english(row), where) });
+      }
+    }
+  }
+  return out;
+}
+
 /** Files with no `datasheets` list (shared rules, FAQs) give no units. */
 export function readGdc(files: GdcFile[]): GdcData {
   const units: GdcUnit[] = [];

@@ -23,6 +23,8 @@ import { reportJson, reportMarkdown, summaries } from './report';
 import type { ReportInput } from './report';
 import { buildFactions } from './unit/faction';
 import { gapJson, gapMarkdown } from './unit/gapReport';
+import { buildRules } from './rules/build';
+import { rulesReportJson, rulesReportMarkdown } from './rules/report';
 import { normaliseName } from './text';
 import type { SourceRecordRef } from './types';
 import { readWahapedia } from './wahapedia';
@@ -169,6 +171,27 @@ export function run(repoRoot: string, args: string[], log: (line: string) => voi
     },
     options.factions
   );
+  const rules = sources.wahaRulesTables
+    ? buildRules(
+        {
+          pages: sources.pages,
+          kdcRulesFolders: sources.kdcRulesFolders ?? [],
+          kdcCoreStratagems: sources.kdcCoreStratagems ?? [],
+          kdcAllies: sources.kdcAllies ?? [],
+          gdcFiles: sources.gdcFiles,
+          wahaRulesTables: sources.wahaRulesTables,
+          wahaAbilities: sources.wahaTables.Abilities,
+          ruleNames: sources.ruleNames ?? [],
+          official: read.official.units,
+          match: read.match,
+          kdcUnits: read.kdc.units,
+          wahaUnits: read.waha.units,
+          factionFiles: factions.files,
+          updates: sources.updates,
+        },
+        options.factions
+      )
+    : null;
   const outputs = [
     { relative: 'reports/matching.json', content: reportJson(report) },
     { relative: 'reports/matching.md', content: reportMarkdown(report) },
@@ -178,6 +201,26 @@ export function run(repoRoot: string, args: string[], log: (line: string) => voi
     })),
     { relative: 'reports/gaps-and-conflicts.json', content: gapJson(factions) },
     { relative: 'reports/gaps-and-conflicts.md', content: gapMarkdown(factions) },
+    ...(rules
+      ? [
+          {
+            relative: 'rules/core.json',
+            content: `${JSON.stringify(rules.core, null, 2)}\n`,
+          },
+          ...rules.factions.map((file) => ({
+            relative: `rules/${file.faction}.json`,
+            content: `${JSON.stringify(file, null, 2)}\n`,
+          })),
+          {
+            relative: 'reports/rules-gaps-and-conflicts.json',
+            content: rulesReportJson(rules.report),
+          },
+          {
+            relative: 'reports/rules-gaps-and-conflicts.md',
+            content: rulesReportMarkdown(rules.report),
+          },
+        ]
+      : []),
   ];
   if (out === null) writeOutputs(dataRoot, outputs);
   else writeFolder(out, outputs);
@@ -193,4 +236,11 @@ export function run(repoRoot: string, args: string[], log: (line: string) => voi
   log(`wrote ${where}/reports/matching.json and matching.md`);
   for (const file of factions.files) log(`${file.faction}: ${file.units.length} units written`);
   log(`${factions.items.length} items in ${where}/reports/gaps-and-conflicts.json`);
+  if (rules) {
+    log(
+      `wrote ${where}/rules/core.json (${rules.core.stratagems.length} core stratagems), ` +
+        `${rules.factions.length} faction rules files, and ` +
+        `${rules.report.items.length} items in ${where}/reports/rules-gaps-and-conflicts.json`
+    );
+  }
 }

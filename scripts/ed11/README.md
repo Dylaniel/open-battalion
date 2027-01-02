@@ -12,12 +12,12 @@ Modules have no side effects on import. Readers take strings and objects, so tes
 | `load.ts`, `output.ts` | File reading (errors name the file; a missing input fails the run, and so does an empty one the format names) and writing (into the data repo only inside `warhammerEditionData/11th/`, never `warhammerEditionData/11th/sources/` or `warhammerEditionData/11th/faction-packs/`, not through a link either; else into the `--out` folder, never through a link in it). All files of a run are written to temporary files and renamed, so a failed run leaves the old set. |
 | `options.ts` | The command line, and the refusal of an `--out` folder inside any checkout of this repo or of the data repo, or where that cannot be told (a network path, a link that cannot be followed). A separate clone of either cannot be recognised this way, so never point `--out` into one. `--factions` needs `--out`. |
 | `flight.ts` | The page data of an official page: rows, the nested stream, row references, and a tree of elements. |
-| `gwPage.ts` | One official page: unit cards (prices by copy range, paid wargear, Leader and Support lists, notices) and detachment names. |
+| `gwPage.ts` | One official page: unit cards (prices by copy range, paid wargear, Leader and Support lists, notices) and detachment cards (name, DP, force dispositions, unique tags, notices, enhancements and `LEADER:`/`SUPPORT:` rows). |
 | `official.ts` | One entry per official id across pages, keeping every listing; checks a chapter page's shared section against the Space Marines page. |
-| `kdc.ts`, `gdc.ts`, `wahapedia.ts`, `csv.ts`, `factionPack.ts` | The three unofficial sources plus the official Games Workshop faction packs (`11th/faction-packs/*.txt`, 2-page datasheets, Chaos Titans swap). Each record keeps everything its source holds. |
+| `kdc.ts`, `gdc.ts`, `wahapedia.ts`, `csv.ts`, `factionPack.ts` | The three unofficial sources plus the official Games Workshop faction packs (`11th/faction-packs/*.txt`, 2-page datasheets, Chaos Titans swap). Each record keeps everything its source holds; `readKdcRules`, `readGdcRules`, and `readWahaRules` read detachments, enhancements, stratagems, army rules, and allies. |
 | `kdcShape.ts`, `gdcShape.ts` | The type of every value `unit/` takes from a record the two readers keep whole; a wrong one is reported. |
 | `factions.ts` | The 30 official factions and what each source calls them. |
-| `aliases.ts` | Reads `warhammerEditionData/11th/aliases.json` (data repo): hand-confirmed name differences, each with a reason (unit names between sources; wargear names between a printed sentence and the unit's data). |
+| `aliases.ts` | Reads `warhammerEditionData/11th/aliases.json` (data repo): hand-confirmed name differences, each with a reason (unit names between sources; wargear names between a printed sentence and the unit's data; `ruleNames` for detachments, enhancements, and stratagems). |
 | `match.ts` | The matching rules (its header comment), including which unit a 40kdc record with two official ids is used for (`describedUnit`). |
 | `report.ts` | `warhammerEditionData/11th/reports/matching.json` and `warhammerEditionData/11th/reports/matching.md`. |
 | `types.ts`, `text.ts`, `json.ts` | Shared types, name normalisation and ordering, JSON narrowing. |
@@ -44,9 +44,21 @@ Pure; `unit/unitFixture.ts` is the tests' invented unit.
 | `unit/rulings.ts`, `unit/rulingValues.ts`, `unit/updatePage.ts` | The hand-kept `warhammerEditionData/11th/rulings.json`, what each field of it can hold, and quotes from the official update pages. |
 | `unit/gapReport.ts`, `unit/nulls.ts`, `unit/ids.ts` | The report; the check that fails the run when a `null` has no gap; unique ids. `unit/faction.ts` also fails it for an item id in the structured wargear that is none of the unit's items (the places are listed once, in `unit/kdcWargear.ts`). |
 
-## Not read yet
+## `rules/`: detachments, enhancements, stratagems, army rules, and allies
 
-Of each detachment card only the id and name are kept. Detachment points, enhancements and their prices are not read until task 11.57.
+Pure builders emitting `warhammerEditionData/11th/rules/core.json`, `warhammerEditionData/11th/rules/<slug>.json`, and `warhammerEditionData/11th/reports/rules-gaps-and-conflicts.{json,md}` alongside the unit files (when Wahapedia rules tables are loaded):
+
+| File | What it does |
+|---|---|
+| `rules/types.ts` | Output shapes and report item types matching `warhammerEditionData/11th/FORMAT.md` (`## Rules files`). |
+| `rules/match.ts` | Match key, `RuleNameAliases` tracker, enhancement name helpers, Q8 `shouldCompleteFromWahapedia`, `joinGdcRuleParts`, turn/phase normalisation, and Wahapedia stratagem HTML splitting. |
+| `rules/detachments.ts` | Ownership (`space-marines` wins), chapter shared-detachment consistency checks, detachment matching, chapter lock, DP/dispositions/tags comparison, and detachment rules. |
+| `rules/enhancements.ts` | Enhancement matching (`mfm` id + name/alias check with `record-not-used`), official price precedence, Upgrade/copies, `LEADER:`/`SUPPORT:` target links, eligible `units`/`unsettledUnits` across faction + sharing chapters, and enhancement weapons. |
+| `rules/stratagems.ts` | Detachment and Core stratagems with Q10 wording priority, Q11 omission of `category`, `secondaryEffect`/`secondaryEffectCost`, and `no-stratagems` notes for the 3 empty detachments. |
+| `rules/armyRules.ts` | Union of game-datacards `rules.army[]` and unit-file `faction` abilities with Wahapedia `Abilities.csv` fallback (`rule-rows-differ`) and Q8 completion. |
+| `rules/allies.ts` | Fixed table of the 8 official ally sections (fails on unknown non-empty ally section), `EVERY MODEL HAS THE IMPERIUM KEYWORD` non-IA host rule, Q9 overrides (`q9-flag-override`), and points limits. |
+| `rules/report.ts` | Counts, deterministic sorting, JSON, and Markdown rendering for `rules-gaps-and-conflicts.{json,md}`. |
+| `rules/build.ts` | Orchestrates all 30 factions, the core stratagems file, unused `ruleNames` notes, and `updatePage` attachment for disagreements. |
 
 ## What is surprising in the sources
 

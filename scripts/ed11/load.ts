@@ -3,8 +3,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseAliases, parseWargearNames } from './aliases';
-import type { Alias, WargearName } from './aliases';
+import { parseAliases, parseRuleNames, parseWargearNames } from './aliases';
+import type { Alias, RuleName, WargearName } from './aliases';
 import { parseTable } from './csv';
 import type { FactionPackFile } from './factionPack';
 import { FACTIONS, FACTION_SLUGS } from './factions';
@@ -13,22 +13,32 @@ import { parseGwPage } from './gwPage';
 import type { GwPage } from './gwPage';
 import { asObject, asRecords, parseJson } from './json';
 import type { JsonObject } from './json';
-import type { KdcAbilities, KdcFolder } from './kdc';
+import type { KdcAbilities, KdcFolder, KdcRulesFolder } from './kdc';
 import { parseRulings } from './unit/rulings';
 import type { Ruling } from './unit/rulings';
 import { compareText, sorted } from './text';
-import { WAHAPEDIA_COLUMNS, WAHAPEDIA_TABLES } from './wahapedia';
-import type { WahaTables } from './wahapedia';
+import {
+  WAHAPEDIA_COLUMNS,
+  WAHAPEDIA_RULES_COLUMNS,
+  WAHAPEDIA_RULES_TABLES,
+  WAHAPEDIA_TABLES,
+} from './wahapedia';
+import type { WahaRulesTables, WahaTables } from './wahapedia';
 
 export interface Sources {
   pages: GwPage[];
   factionPacks?: FactionPackFile[];
   kdcFolders: KdcFolder[];
+  kdcRulesFolders?: KdcRulesFolder[];
+  kdcCoreStratagems?: JsonObject[];
+  kdcAllies?: JsonObject[];
   kdcAbilities: KdcAbilities[];
   gdcFiles: GdcFile[];
   wahaTables: WahaTables;
+  wahaRulesTables?: WahaRulesTables;
   aliases: Alias[];
   wargearNames: WargearName[];
+  ruleNames?: RuleName[];
   /** Plain text of the official update page of each faction being built that has one. */
   updates: Record<string, string>;
   rulings: Ruling[];
@@ -85,7 +95,23 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
     data.list(core).filter((name) => !name.startsWith('_') && !name.endsWith('.json'))
   );
   const kdcFolders: KdcFolder[] = [];
+  const kdcRulesFolders: KdcRulesFolder[] = [];
   for (const folder of sorted(new Set([...folders, ...Array.from(required)]))) {
+    const optionalFile = (name: string): JsonObject[] =>
+      data.exists(`${core}/${folder}/${name}.json`) ? records(`${core}/${folder}/${name}.json`) : [];
+    const hasRulesFiles =
+      data.exists(`${core}/${folder}/detachments.json`) ||
+      data.exists(`${core}/${folder}/enhancements.json`) ||
+      data.exists(`${core}/${folder}/stratagems.json`);
+    if (hasRulesFiles) {
+      kdcRulesFolders.push({
+        folder,
+        detachments: optionalFile('detachments'),
+        enhancements: optionalFile('enhancements'),
+        stratagems: optionalFile('stratagems'),
+        weapons: optionalFile('weapons'),
+      });
+    }
     // Some folders hold only detachments: they have no units to read.
     if (!required.has(folder) && !data.exists(`${core}/${folder}/units.json`)) continue;
     const file = (name: string): JsonObject[] => records(`${core}/${folder}/${name}.json`);
@@ -104,6 +130,10 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
       leaderAttachments: file('leader-attachments'),
     });
   }
+  const kdcCoreStratagems = data.exists(`${core}/stratagems.json`)
+    ? records(`${core}/stratagems.json`)
+    : [];
+  const kdcAllies = data.exists(`${core}/allies.json`) ? records(`${core}/allies.json`) : [];
 
   const enrichment = 'sources/40kdc-data/data/enrichment';
   const kdcAbilities = data
@@ -117,7 +147,7 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
   const gdcNames = new Set(
     data
       .list(gdc)
-      .filter((name) => name.endsWith('.json'))
+      .filter((name) => name.endsWith('.json') && !name.startsWith('legends_'))
       .map((name) => name.slice(0, -5))
   );
   const factionFiles = new Set(FACTIONS.flatMap((f) => (f.gdc === null ? [] : [f.gdc])));
@@ -137,10 +167,25 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
     const relative = `sources/wahapedia/${table}.csv`;
     wahaTables[table] = parseTable(data.text(relative), relative, WAHAPEDIA_COLUMNS[table]);
   }
+  const hasWahaRules = WAHAPEDIA_RULES_TABLES.some((table) =>
+    data.exists(`sources/wahapedia/${table}.csv`)
+  );
+  const wahaRulesTables = hasWahaRules ? ({} as WahaRulesTables) : undefined;
+  if (wahaRulesTables) {
+    for (const table of WAHAPEDIA_RULES_TABLES) {
+      const relative = `sources/wahapedia/${table}.csv`;
+      wahaRulesTables[table] = parseTable(
+        data.text(relative),
+        relative,
+        WAHAPEDIA_RULES_COLUMNS[table]
+      );
+    }
+  }
 
   const aliasText = data.text('aliases.json');
   const aliases = parseAliases(aliasText, '11th/aliases.json');
   const wargearNames = parseWargearNames(aliasText, '11th/aliases.json');
+  const ruleNames = parseRuleNames(aliasText, '11th/aliases.json');
   const updates: Record<string, string> = {};
   for (const slug of built) {
     const relative = `sources/gw-40k-rules/text/updates/${slug}.txt`;
@@ -157,11 +202,16 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
     pages,
     factionPacks,
     kdcFolders,
+    kdcRulesFolders,
+    kdcCoreStratagems,
+    kdcAllies,
     kdcAbilities,
     gdcFiles,
     wahaTables,
+    ...(wahaRulesTables && { wahaRulesTables }),
     aliases,
     wargearNames,
+    ruleNames,
     updates,
     rulings,
   };

@@ -80,6 +80,121 @@ export const WAHAPEDIA_TABLES = Object.keys(WAHAPEDIA_COLUMNS) as WahaTable[];
 
 export type WahaTables = Record<WahaTable, CsvRow[]>;
 
+/** Additional Wahapedia tables read for rules files (detachments, enhancements, stratagems). */
+export const WAHAPEDIA_RULES_COLUMNS = {
+  Detachments: ['id', 'faction_id', 'name', 'legend', 'type', 'dp', 'force_disposition'],
+  Detachment_abilities: [
+    'id',
+    'faction_id',
+    'name',
+    'legend',
+    'description',
+    'detachment',
+    'detachment_id',
+  ],
+  Enhancements: [
+    'faction_id',
+    'name',
+    'id',
+    'cost',
+    'detachment',
+    'detachment_id',
+    'upgrade',
+    'legend',
+    'description',
+    'support_leader',
+  ],
+  Datasheets_enhancements: ['datasheet_id', 'enhancement_id'],
+  Enhancements_wargear: [
+    'enhancement_id',
+    'line',
+    'line_in_wargear',
+    'dice',
+    'name',
+    'description',
+    'range',
+    'type',
+    'A',
+    'BS_WS',
+    'S',
+    'AP',
+    'D',
+  ],
+  Stratagems: [
+    'faction_id',
+    'name',
+    'id',
+    'type',
+    'cp_cost',
+    'legend',
+    'turn',
+    'phase',
+    'detachment',
+    'detachment_id',
+    'description',
+  ],
+} as const;
+
+export type WahaRulesTable = keyof typeof WAHAPEDIA_RULES_COLUMNS;
+
+export const WAHAPEDIA_RULES_TABLES = Object.keys(WAHAPEDIA_RULES_COLUMNS) as WahaRulesTable[];
+
+export type WahaRulesTables = Record<WahaRulesTable, CsvRow[]>;
+
+export interface WahaRulesData {
+  detachments: CsvRow[];
+  detachmentAbilities: CsvRow[];
+  enhancements: CsvRow[];
+  datasheetEnhancements: Map<string, Set<string>>;
+  enhancementWargear: Map<string, CsvRow[]>;
+  stratagems: CsvRow[];
+  coreStratagems: CsvRow[];
+  abilities: CsvRow[];
+}
+
+/** Reads Wahapedia rules tables, excluding detachments with non-empty `type` and everything linked to them. */
+export function readWahaRules(tables: WahaRulesTables, abilities: CsvRow[] = []): WahaRulesData {
+  const detachments = tables.Detachments.filter((row) => !row.type.trim());
+  const excludedDetIds = new Set(
+    tables.Detachments.filter((row) => row.type.trim()).map((row) => row.id)
+  );
+  const detachmentAbilities = tables.Detachment_abilities.filter(
+    (row) => !excludedDetIds.has(row.detachment_id)
+  );
+  const enhancements = tables.Enhancements.filter(
+    (row) => !excludedDetIds.has(row.detachment_id)
+  );
+  const validEnhIds = new Set(enhancements.map((row) => row.id));
+  const datasheetEnhancements = new Map<string, Set<string>>();
+  for (const row of tables.Datasheets_enhancements) {
+    if (!validEnhIds.has(row.enhancement_id)) continue;
+    const set = datasheetEnhancements.get(row.enhancement_id) ?? new Set<string>();
+    set.add(row.datasheet_id);
+    datasheetEnhancements.set(row.enhancement_id, set);
+  }
+  const enhancementWargear = new Map<string, CsvRow[]>();
+  for (const row of tables.Enhancements_wargear) {
+    if (!validEnhIds.has(row.enhancement_id)) continue;
+    const list = enhancementWargear.get(row.enhancement_id) ?? [];
+    list.push(row);
+    enhancementWargear.set(row.enhancement_id, list);
+  }
+  const stratagems = tables.Stratagems.filter(
+    (row) => row.detachment_id && !excludedDetIds.has(row.detachment_id)
+  );
+  const coreStratagems = tables.Stratagems.filter((row) => row.type === 'Core Stratagem');
+  return {
+    detachments,
+    detachmentAbilities,
+    enhancements,
+    datasheetEnhancements,
+    enhancementWargear,
+    stratagems,
+    coreStratagems,
+    abilities,
+  };
+}
+
 /** One priced line with the headings that apply to it. */
 export interface WahaCost {
   /**

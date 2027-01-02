@@ -91,6 +91,151 @@ export interface KdcData {
   problems: Problem[];
 }
 
+export interface KdcRulesFolder {
+  folder: string;
+  detachments: JsonObject[];
+  enhancements: JsonObject[];
+  stratagems: JsonObject[];
+  weapons: JsonObject[];
+}
+
+export interface KdcRulesDetachment {
+  folder: string;
+  id: string;
+  name: string;
+  officialIds: string[];
+  detachmentPoints: number | null;
+  forceDispositions: string[];
+  tags: string[];
+  record: JsonObject;
+}
+
+export interface KdcRulesEnhancement {
+  folder: string;
+  id: string;
+  name: string;
+  detachmentId: string;
+  officialIds: string[];
+  cost: number | null;
+  upgradeTag: boolean | null;
+  maxTargets: number | null;
+  record: JsonObject;
+}
+
+export interface KdcRulesStratagem {
+  folder: string;
+  id: string;
+  name: string;
+  detachmentId: string;
+  cpCost: number | null;
+  playerTurn: string | null;
+  phases: string[];
+  record: JsonObject;
+}
+
+export interface KdcRulesData {
+  detachments: KdcRulesDetachment[];
+  enhancements: KdcRulesEnhancement[];
+  stratagems: KdcRulesStratagem[];
+  coreStratagems: KdcRulesStratagem[];
+  allies: JsonObject[];
+  weaponsByFolder: Map<string, JsonObject[]>;
+}
+
+function hasGameModes(record: JsonObject): boolean {
+  return Array.isArray(record.game_modes) && record.game_modes.length > 0;
+}
+
+function mfmIds(record: JsonObject): string[] {
+  if (!Array.isArray(record.external_refs)) return [];
+  const out: string[] = [];
+  for (const ref of record.external_refs) {
+    if (isObject(ref) && ref.namespace === 'mfm' && typeof ref.id === 'string') out.push(ref.id);
+  }
+  return out;
+}
+
+function optionalNumber(value: unknown): number | null {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  return null;
+}
+
+function optionalStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((v): v is string => typeof v === 'string');
+}
+
+function readKdcStratagemRecord(folder: string, record: JsonObject): KdcRulesStratagem {
+  return {
+    folder,
+    id: typeof record.id === 'string' ? record.id : '',
+    name: typeof record.name === 'string' ? record.name : '',
+    detachmentId: typeof record.detachment_id === 'string' ? record.detachment_id : '',
+    cpCost: optionalNumber(record.cp_cost),
+    playerTurn: typeof record.player_turn === 'string' ? record.player_turn : null,
+    phases: optionalStringArray(record.phases),
+    record,
+  };
+}
+
+/** Reads 40kdc detachment, enhancement, stratagem, core stratagem, and ally records (excluding records with non-empty `game_modes`). */
+export function readKdcRules(
+  folders: KdcRulesFolder[],
+  coreStratagems: JsonObject[],
+  allies: JsonObject[]
+): KdcRulesData {
+  const detachments: KdcRulesDetachment[] = [];
+  const enhancements: KdcRulesEnhancement[] = [];
+  const stratagems: KdcRulesStratagem[] = [];
+  const weaponsByFolder = new Map<string, JsonObject[]>();
+
+  for (const { folder, detachments: dets, enhancements: enhs, stratagems: strs, weapons } of folders) {
+    weaponsByFolder.set(folder, weapons);
+    for (const record of dets) {
+      if (hasGameModes(record)) continue;
+      detachments.push({
+        folder,
+        id: typeof record.id === 'string' ? record.id : '',
+        name: typeof record.name === 'string' ? record.name : '',
+        officialIds: mfmIds(record),
+        detachmentPoints: optionalNumber(record.detachment_points),
+        forceDispositions: optionalStringArray(record.force_dispositions),
+        tags: optionalStringArray(record.tags),
+        record,
+      });
+    }
+    for (const record of enhs) {
+      if (hasGameModes(record)) continue;
+      enhancements.push({
+        folder,
+        id: typeof record.id === 'string' ? record.id : '',
+        name: typeof record.name === 'string' ? record.name : '',
+        detachmentId: typeof record.detachment_id === 'string' ? record.detachment_id : '',
+        officialIds: mfmIds(record),
+        cost: optionalNumber(record.cost),
+        upgradeTag: typeof record.upgrade_tag === 'boolean' ? record.upgrade_tag : null,
+        maxTargets: optionalNumber(record.max_targets),
+        record,
+      });
+    }
+    for (const record of strs) {
+      if (hasGameModes(record)) continue;
+      stratagems.push(readKdcStratagemRecord(folder, record));
+    }
+  }
+
+  return {
+    detachments,
+    enhancements,
+    stratagems,
+    coreStratagems: coreStratagems
+      .filter((record) => !hasGameModes(record))
+      .map((record) => readKdcStratagemRecord('core', record)),
+    allies: allies.filter((record) => !hasGameModes(record)),
+    weaponsByFolder,
+  };
+}
+
 export function isCombatPatrol(record: JsonObject): boolean {
   const modes = record.game_modes;
   return (
