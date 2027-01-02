@@ -678,4 +678,24 @@ describe('faction pack precedence in buildUnit', () => {
     ]);
     expect(card.issues).toEqual([]);
   });
+
+  it('Round 12: does not split defaultName containing AND into two statlines, and splits right-column ability prose off KEYWORDS', () => {
+    const doc = [
+      'ALPHA WITH GUNS AND JUMP PACKS',
+      'M  T  SV  W  LD  OC',
+      '12" 4 3+ 2 6+ 1',
+      '',
+      'MELEE WEAPONS            RANGE A WS S AP D      ABILITIES',
+      'Sword                    Melee 3 3+ 4 0 1       Rule: Works.',
+      '',
+      'KEYWORDS: Vehicle, Imperium,',
+      '          Cerastus, Alpha                       Storm of Bolts: After this model has',
+      '                                                shot, subtract 1 from Hit rolls.',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.statlines).toHaveLength(1);
+    expect(card.sheet.statlines[0].name).toBe('ALPHA WITH GUNS AND JUMP PACKS');
+    expect(card.sheet.keywords).toEqual(['Vehicle', 'Imperium', 'Cerastus', 'Alpha']);
+  });
 });

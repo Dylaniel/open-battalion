@@ -106,16 +106,11 @@ export function voteSave(
     const odd: Source[] = SOURCES.filter(
       (source) => statements[source] !== undefined && statements[source] !== packValue
     );
+    const [gdcInv, wahaInv] = [rows.gdc?.invulnerable, rows.wahapedia?.invulnerable];
     const differentCondition =
-      conditions.length > 0 &&
-      (new Set(conditions.map(wordingKey)).size > 1 ||
-        Boolean(
-          packValue !== 'none' &&
-            speakers.some((s) => {
-              const r = rows[s]?.invulnerable;
-              return r?.value != null && wordingKey(r.condition) !== wordingKey(packCondition);
-            })
-        ));
+      gdcInv?.value != null &&
+      wahaInv?.value != null &&
+      wordingKey(gdcInv.condition) !== wordingKey(wahaInv.condition);
     const value = ruling ?? packValue;
     if (conditions.length && value !== 'none') out.invulnerableSaveCondition = conditions[0];
     if (ruling !== undefined) {

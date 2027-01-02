@@ -334,4 +334,46 @@ describe('28.00 no-abilities gap', () => {
       },
     ]);
   });
+
+  it('includes factionPack in ability-wording values when pack supplies text and gdc/wahapedia differ', () => {
+    const findings = new Findings();
+    const out = buildAbilities(
+      [
+        sheet('gdc', [ability('Glow', { text: 'One two red.' })]),
+        sheet('wahapedia', [ability('Glow', { text: 'One two blue.' })]),
+      ],
+      null,
+      findings,
+      'test/unit',
+      {
+        file: 'test.txt',
+        ref: 'test.txt:1',
+        sheet: {
+          source: 'faction-pack',
+          name: 'Unit',
+          statlines: [],
+          weapons: [],
+          models: [],
+          keywords: [],
+          factionKeywords: [],
+          abilities: [ability('Glow', { text: 'One two green.' })],
+          options: [],
+          loadout: [],
+        },
+        statsClean: false,
+        invulnerableClean: false,
+        weaponsClean: false,
+        keywordsClean: false,
+        factionKeywordsClean: false,
+        abilitiesClean: true,
+        modelsClean: false,
+      }
+    );
+    expect(out[0].textSource).toBe('faction-pack');
+    expect(findings.list.find((f) => f.kind === 'ability-wording')?.values).toEqual({
+      factionPack: 'One two green.',
+      gdc: 'One two red.',
+      wahapedia: 'One two blue.',
+    });
+  });
 });

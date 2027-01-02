@@ -378,4 +378,22 @@ describe('28.00 invuln_sv_melee / invuln_sv_ranged and gdc empty-value info', ()
     expect(out).toEqual({ invulnerableSave: 5, invulnerableSaveCondition: 'Against ranged attacks only.' });
     expect(findings.list).toEqual([]);
   });
+
+  it('does not emit a condition-wording disagreement when only factionPack differs or kdc has no condition', () => {
+    const out: SaveFields = {};
+    const findings = new Findings();
+    voteSave(
+      {
+        kdc: row('Titan', { value: '4', condition: '' }),
+        gdc: row('Titan', { value: '4', condition: 'Against ranged attacks only' }),
+        wahapedia: row('Titan', { value: '4', condition: 'Against ranged attacks only' }),
+      },
+      'p',
+      out,
+      findings,
+      { file: 'aeldari.txt', row: row('Titan', { value: '4', condition: 'Against ranged attacks only' }) }
+    );
+    expect(out).toEqual({ invulnerableSave: 4, invulnerableSaveCondition: 'Against ranged attacks only' });
+    expect(findings.list).toEqual([]);
+  });
 });

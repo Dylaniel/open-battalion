@@ -128,10 +128,15 @@ export function buildAbilities(
       wordingKey(pair.gdc.text) !== wordingKey(pair.waha.text)
     ) {
       const part = firstDifference(pair.gdc.text, pair.waha.text);
+      const values = {
+        ...(pair.pack?.text ? { factionPack: pair.pack.text } : {}),
+        gdc: part.a,
+        wahapedia: part.b,
+      };
       findings.differ(
         'ability-wording',
         `${path}.text`,
-        { gdc: part.a, wahapedia: part.b },
+        values,
         { ...(ruled !== undefined && { result: ruled, detail: RULED }) }
       );
     }
