@@ -455,4 +455,64 @@ describe('faction pack precedence in buildUnit', () => {
     expect(card.sheet.options).toEqual([]);
     expect(card.issues).toEqual([]);
   });
+
+  it('Round 8: stops WARGEAR OPTIONS at ALL-CAPS headings, reads front/back left abilities, skips Designer’s Note, allows ! in headings, and strips CONTINUED (see left)', () => {
+    const doc = [
+      'ROUND EIGHT',
+      'M  T  SV  W  LD  OC',
+      '12" 8 3+ 12 6+ 5',
+      '',
+      'RANGED WEAPONS           RANGE A BS S AP D      ABILITIES',
+      'Gatling gun              24" 12 3+ 5 0 1        Cherub: Gain 1 token.',
+      '                                                Designer’s Note: Place a token',
+      'MELEE WEAPONS            RANGE A WS S AP D      next to this unit.',
+      'Hull                     Melee 3 4+ 6 0 1',
+      '                                                Rush Them!: Add 1 to Advance.',
+      'WARGEAR ABILITIES',
+      'Aquiline Prow: Roll D6 on Charge.               ATTACHED UNIT',
+      '                                                May join a squad instead.',
+      'ABILITIES (CONTINUED)',
+      'Vox-net: Orders reach 12".',
+      '',
+      'KEYWORDS: Vehicle, Imperium, Round Eight                                CONTINUED (see left)',
+      '                                                                        FACTION KEYWORDS:',
+      '                                                                        Astra Militarum',
+      '\f',
+      'ROUND EIGHT',
+      '',
+      'WARGEAR OPTIONS                                 UNIT COMPOSITION',
+      '■ None.                                         ■ 1 Round Eight',
+      '                                                This model is equipped with: gatling gun.',
+      'ORDERS',
+      'Can issue 1 Order.',
+      '',
+      'ABILITIES (CONTINUED)',
+      'Backup Order: Re-roll leadership.',
+      '',
+      'KEYWORDS: Vehicle, Imperium, Round Eight        FACTION KEYWORDS:',
+      '                                                Astra Militarum',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.options).toEqual([]);
+    expect(card.sheet.keywords).toEqual(['Vehicle', 'Imperium', 'Round Eight']);
+    expect(card.sheet.abilities.find((a) => /designer/i.test(a.name))).toBeUndefined();
+    expect(card.sheet.abilities.find((a) => a.name === 'Rush Them!')).toMatchObject({
+      type: 'datasheet',
+      text: 'Add 1 to Advance.',
+    });
+    expect(card.sheet.abilities.find((a) => a.name === 'Aquiline Prow')).toMatchObject({
+      type: 'wargear',
+      text: 'Roll D6 on Charge.',
+    });
+    expect(card.sheet.abilities.find((a) => a.name === 'Vox-net')).toMatchObject({
+      type: 'datasheet',
+      text: 'Orders reach 12".',
+    });
+    expect(card.sheet.abilities.find((a) => a.name === 'Backup Order')).toMatchObject({
+      type: 'datasheet',
+      text: 'Re-roll leadership.',
+    });
+    expect(card.issues).toEqual([]);
+  });
 });

@@ -1162,4 +1162,23 @@ describe('28.00 summed printed limits and printed limit precedence', () => {
       detail: expect.stringContaining(`printed as separate swaps: "${b}" + "${a}"`),
     });
   });
+
+  it('orders wargear-default values keys as factionPack, kdc, gdc, wahapedia', () => {
+    const packText: PrintedText = {
+      source: 'factionPack',
+      sentences: [],
+      loadout: ['Every Keeper is equipped with: 1 hoe.'],
+    };
+    const { differences } = compare(
+      [],
+      [
+        packText,
+        gdc([], ['Every Keeper is equipped with: 1 rake.']),
+        waha([], ['Every Keeper is equipped with: 1 rake.']),
+      ]
+    );
+    const def = differences.find((d) => d.kind === 'wargear-default');
+    expect(def).toBeDefined();
+    expect(Object.keys(def!.values!)).toEqual(['factionPack', 'kdc', 'gdc', 'wahapedia']);
+  });
 });

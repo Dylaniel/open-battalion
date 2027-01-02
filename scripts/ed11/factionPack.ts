@@ -233,12 +233,13 @@ function extractKeywordBand(lines: string[]): {
   foundKeywords: boolean;
   foundFactionKeywords: boolean;
 } {
-  const kwIdx = lines.findIndex((l) => KW_LABEL.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
-  const fkwIdx = lines.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
+  const cleanLines = lines.map((l) => l.replace(/\s{3,}CONTINUED\s*\([^)]*\)\s*$/i, ''));
+  const kwIdx = cleanLines.findIndex((l) => KW_LABEL.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
+  const fkwIdx = cleanLines.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
   const startCandidates = [kwIdx, fkwIdx].filter((i) => i >= 0);
   if (!startCandidates.length) {
     return {
-      body: lines,
+      body: cleanLines,
       keywords: [],
       factionKeywords: [],
       foundKeywords: false,
@@ -246,8 +247,8 @@ function extractKeywordBand(lines: string[]): {
     };
   }
   const start = Math.min(...startCandidates);
-  const preBand = lines.slice(0, start);
-  const band = lines.slice(start);
+  const preBand = cleanLines.slice(0, start);
+  const band = cleanLines.slice(start);
   const fCol = colOf(band, /\bFACTION KEYWORDS:/i, 10);
   let leftBand: string[] = band;
   let rightBand: string[] = [];
@@ -483,7 +484,7 @@ function parseWeapons(
     const trimmed = raw.trim();
     if (
       KW_LABEL_LINE.test(trimmed) ||
-      /^(?:Before selecting|DAMAGED\s*:|FORTIFICATION\b|WARGEAR OPTIONS\b|WARGEAR ABILITIES\b|UNIT COMPOSITION\b)/i.test(
+      /^(?:Before selecting|DAMAGED\s*:|FORTIFICATION\b|WARGEAR OPTIONS\b|WARGEAR ABILITIES\b|ABILITIES\s*\(CONTINUED\)|UNIT COMPOSITION\b)/i.test(
         trimmed
       )
     ) {
@@ -654,6 +655,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
   const abilities: SheetAbility[] = [];
   let current: SheetAbility | null = null;
   let mode: 'normal' | 'wargear' = defaultType === 'wargear' ? 'wargear' : 'normal';
+  let inDesignerNote = false;
 
   const commit = (): void => {
     if (!current) return;
@@ -664,23 +666,34 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
 
   for (const raw of lines) {
     const line = fixKerning(raw.trim());
-    if (!line) continue;
-    if (/^(?:ABILITIES|FACTION KEYWORDS:|KEYWORDS:)$/i.test(line)) continue;
+    if (!line) {
+      inDesignerNote = false;
+      continue;
+    }
+    if (/^(?:ABILITIES(?:\s*\(CONTINUED\))?|FACTION KEYWORDS:|KEYWORDS:)$/i.test(line)) continue;
     if (/^WARGEAR ABILITIES\b/i.test(line)) {
       commit();
+      inDesignerNote = false;
       mode = 'wargear';
       continue;
     }
-    if (/^(?:LEADER|SUPPORT|UNIT COMPOSITION|TRANSPORT)\b$/i.test(line)) {
+    if (/^(?:ATTACHED UNIT|LEADER|SUPPORT|UNIT COMPOSITION|TRANSPORT)\b$/i.test(line)) {
       commit();
       break;
     }
     if (isStandaloneInvLine(line) || /^\*\s+/.test(line)) {
       commit();
+      inDesignerNote = false;
+      continue;
+    }
+    if (/^Designer[’']s Note\s*:/i.test(line)) {
+      commit();
+      inDesignerNote = true;
       continue;
     }
     if (/^CORE ABILITIES\s+/i.test(line)) {
       commit();
+      inDesignerNote = false;
       const rest = line.replace(/^CORE ABILITIES\s+/i, '');
       for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
         const rated = splitRating(cleanName(item));
@@ -690,6 +703,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
     }
     if (/^ARMY RULES\s+/i.test(line)) {
       commit();
+      inDesignerNote = false;
       const rest = line.replace(/^ARMY RULES\s+/i, '');
       for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
         abilities.push({ type: 'faction', name: cleanName(item), text: null });
@@ -698,6 +712,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
     }
     if (/^CORE:\s*/i.test(line)) {
       commit();
+      inDesignerNote = false;
       const rest = line.replace(/^CORE:\s*/i, '');
       for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
         const rated = splitRating(cleanName(item));
@@ -707,6 +722,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
     }
     if (/^FACTION:\s*/i.test(line)) {
       commit();
+      inDesignerNote = false;
       const rest = line.replace(/^FACTION:\s*/i, '');
       for (const item of rest.split(',').map((s) => s.trim()).filter(Boolean)) {
         abilities.push({ type: 'faction', name: cleanName(item), text: null });
@@ -715,12 +731,13 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
     }
     if (/^DAMAGED:\s*/i.test(line)) {
       commit();
+      inDesignerNote = false;
       const range = cleanName(line.replace(/^DAMAGED:\s*/i, ''));
       current = { type: 'damaged', name: `Damaged: ${range}`, text: '' };
       continue;
     }
 
-    const heading = /^([A-Z][A-Za-z0-9'’\-\s(),]{1,65}?):\s*(.*)$/.exec(line);
+    const heading = /^([A-Z][A-Za-z0-9'’\-\s(),!]{1,65}?):\s*(.*)$/.exec(line);
     const continuedMidSentence =
       current !== null && !heading?.[2].trim() && Boolean(current.text && !/[.!?"”']$/.test(current.text));
     if (
@@ -732,6 +749,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
       )
     ) {
       commit();
+      inDesignerNote = false;
       const name = cleanName(heading[1]);
       if (mode === 'wargear') {
         current = { type: 'wargear', name, wargear: name, text: heading[2] };
@@ -741,6 +759,7 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
       continue;
     }
 
+    if (inDesignerNote) continue;
     if (current) {
       current.text = current.text ? `${current.text} ${line}` : line;
     }
@@ -749,13 +768,22 @@ function parseAbilitySection(lines: string[], defaultType: 'datasheet' | 'wargea
   return abilities;
 }
 
+const ALL_CAPS_RULE_HEADING =
+  /^(?!WARGEAR(?:\s+OPTIONS)?$|OR$|AND$|NONE\.?$)[A-Z][A-Z0-9'’\- ]{2,}$/;
+
 /** Joins wrapped bullet lines (`■ ...` and nested `◦ ...`) from `WARGEAR OPTIONS` or `WARGEAR`. */
 function parseOptions(lines: string[]): string[] {
   const bullets: string[] = [];
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) continue;
-    if (KW_LABEL_LINE.test(line) || /^(?:WARGEAR OPTIONS|WARGEAR|DEPLOYMENT|TRANSPORT|LEADER|SUPPORT)$/i.test(line)) {
+    if (
+      KW_LABEL_LINE.test(line) ||
+      /^(?:WARGEAR OPTIONS|WARGEAR|ATTACHED UNIT|UNIT COMPOSITION|WARGEAR ABILITIES|ABILITIES\s*\(CONTINUED\)|DEPLOYMENT|TRANSPORT|LEADER|SUPPORT)$/i.test(
+        line
+      ) ||
+      ALL_CAPS_RULE_HEADING.test(line)
+    ) {
       if (!/^(?:WARGEAR OPTIONS|WARGEAR)$/i.test(line)) break;
       continue;
     }
@@ -935,6 +963,19 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
 
     const abilities = parseAbilitySection(frontRight, 'datasheet');
 
+    // Front-page left-column WARGEAR ABILITIES and ABILITIES (CONTINUED) (e.g. SKATHACH
+    // WRAITHKNIGHT Scattershield, COMMISSAR GRAVES Aquiline Prow & Vox-net).
+    const frontExtraAbStop =
+      /^(?:WARGEAR ABILITIES|ABILITIES\s*\(CONTINUED\)|DAMAGED\s*:|FORTIFICATION\b|UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR$|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT|Before selecting)/i;
+    const frontContAb = sectionSlice(frontLeft, /^ABILITIES\s*\(CONTINUED\)$/i, frontExtraAbStop);
+    if (frontContAb.length > 0) {
+      abilities.push(...parseAbilitySection(frontContAb, 'datasheet'));
+    }
+    const frontWargearAb = sectionSlice(frontLeft, /^WARGEAR ABILITIES$/i, frontExtraAbStop);
+    if (frontWargearAb.length > 0) {
+      abilities.push(...parseAbilitySection(frontWargearAb, 'wargear'));
+    }
+
     // Back page: split at UNIT COMPOSITION or WARGEAR ABILITIES column.
     let options: string[] = [];
     let loadout: string[] = [];
@@ -969,7 +1010,7 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       const wargearOptLines = sectionSlice(
         backLeft,
         /^(?:WARGEAR OPTIONS|WARGEAR)$/i,
-        /^(?:UNIT COMPOSITION|WARGEAR ABILITIES|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)/i
+        /^(?:UNIT COMPOSITION|WARGEAR ABILITIES|ABILITIES\s*\(CONTINUED\)|ATTACHED UNIT|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT|LEADER|SUPPORT)/i
       );
       const rawOptions = parseOptions(wargearOptLines);
       const movedFromOptions = rawOptions.filter(isEquipped);
@@ -985,13 +1026,19 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
       loadout = Array.from(new Set([...parsedComp.loadoutLines, ...movedFromOptions]));
 
       const wargearAbStop =
-        /^(?:UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR$|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT)/i;
+        /^(?:UNIT COMPOSITION|ATTACHED UNIT|LEADER|SUPPORT|WARGEAR OPTIONS|WARGEAR$|ABILITIES\s*\(CONTINUED\)|DEPLOYMENT|KEYWORDS(?:\s*[\u2010-\u2015\u2212\-]\s*(?:ALL MODELS|ALL))?\s*:|FACTION KEYWORDS:|TRANSPORT)/i;
       const wargearAbRight = sectionSlice(backRight, /^WARGEAR ABILITIES$/i, wargearAbStop);
       const wargearAbLeft = back
         ? sectionSlice(backLeft, /^WARGEAR ABILITIES$/i, wargearAbStop)
         : [];
       for (const sec of [wargearAbLeft, wargearAbRight]) {
         if (sec.length > 0) abilities.push(...parseAbilitySection(sec, 'wargear'));
+      }
+      if (back) {
+        const backContAb = sectionSlice(backLeft, /^ABILITIES\s*\(CONTINUED\)$/i, wargearAbStop);
+        if (backContAb.length > 0) {
+          abilities.push(...parseAbilitySection(backContAb, 'datasheet'));
+        }
       }
     }
 

@@ -766,9 +766,13 @@ function compareDefaults(
       meanings[source] = loose(line?.items, (line?.keys ?? []).map(rename(source)));
     }
     if (new Set(Object.values(meanings)).size > 1) {
-      findings.differ('wargear-default', 'wargear.structured.defaults', values, {
+      const orderedValues: ReportStatements = {};
+      for (const s of REPORT_SOURCES) {
+        if (values[s] !== undefined) orderedValues[s] = values[s];
+      }
+      findings.differ('wargear-default', 'wargear.structured.defaults', orderedValues, {
         odd: oddOnes(meanings),
-        result: values.kdc,
+        result: orderedValues.kdc,
         detail: name,
       });
     }
