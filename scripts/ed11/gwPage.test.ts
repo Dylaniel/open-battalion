@@ -140,6 +140,16 @@ describe('parseGwPage', () => {
     ]);
   });
 
+  it('reads enhancement fragments when the nested stream uses another fragment ref ($2)', () => {
+    const nested = {
+      ...spec,
+      detachments: JSON.parse(JSON.stringify(spec.detachments).replace('"$1"', '"$2"')) as unknown[],
+    };
+    const both = parseGwPage(pageHtml(spec, nested), 'test-page');
+    expect(both.problems).toEqual([]);
+    expect(both.detachments[0].enhancements).toHaveLength(1);
+  });
+
   it('keeps squad text, copy ranges, paid wargear, links and notices', () => {
     const [unit] = page.units;
     expect(

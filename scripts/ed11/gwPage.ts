@@ -322,8 +322,9 @@ function readDetachmentCard(card: ViewElement, report: Report): GwDetachment | n
         continue;
       }
       for (const item of elements(parts[1])) {
-        const lis = item.type === 'li' ? [item] : item.type === '$1' ? elements(item) : [];
-        if (!lis.length && item.type !== '$1') {
+        const fragment = /^\$\d+$/.test(item.type);
+        const lis = item.type === 'li' ? [item] : fragment ? elements(item) : [];
+        if (!lis.length && !fragment) {
           report(`${name}: unrecognised enhancement entry: ${textOf(item).slice(0, 80)}`);
           continue;
         }
