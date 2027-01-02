@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTheme } from './ThemeContext';
 import BackupsSection from './BackupsSection';
+import DataPackSection from './DataPackSection';
 import StoragePersistenceSection from './StoragePersistenceSection';
 import { Army } from '../types/army';
 import type { StoragePersistenceStatus } from '../utils/persistentStorage';
@@ -27,6 +28,8 @@ interface ProfileTabProps {
   saveError: string | null;
   /** Whether the browser granted persistent storage protection. */
   persistenceStatus: StoragePersistenceStatus;
+  /** Called after a Data Pack is saved or cleared so display views re-read overlays. */
+  onDataPacksChanged?: () => void;
 }
 
 export default function ProfileTab(props: ProfileTabProps) {
@@ -118,6 +121,8 @@ export default function ProfileTab(props: ProfileTabProps) {
       </SurfaceCard>
 
       <StoragePersistenceSection status={props.persistenceStatus} />
+
+      <DataPackSection onChanged={props.onDataPacksChanged} />
 
       <BackupsSection refreshOn={armies} readOnly={readOnly} />
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Army, GamePhase } from '../types/army';
 import { getBattleModeRules } from '../utils/battleModeRules';
+import { getLoadedDataPack } from '../utils/dataPackStore';
 import ActionButton from './ActionButton';
 import BattleModeNoPhaseRules from './BattleModeNoPhaseRules';
 import BattleModePhaseSelector from './BattleModePhaseSelector';
@@ -14,9 +15,10 @@ interface BattleModeTabProps {
 
 export default function BattleModeTab({ army, onBack }: BattleModeTabProps) {
   const [activePhase, setActivePhase] = useState<GamePhase | 'All'>('All');
+  const dataPack = getLoadedDataPack(army.edition);
   const { forPhase, noPhase, stratagems, detachmentStratagems } = useMemo(
-    () => getBattleModeRules(army, activePhase),
-    [army, activePhase]
+    () => getBattleModeRules(army, activePhase, undefined, dataPack),
+    [army, activePhase, dataPack]
   );
 
   return (

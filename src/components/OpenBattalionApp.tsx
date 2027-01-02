@@ -28,17 +28,19 @@ import {
   requestStoragePersistence,
   type StoragePersistenceStatus,
 } from '../utils/persistentStorage';
+import { useDataPacks } from '../hooks/useDataPacks';
 import {
   INITIAL_EDITION_VIEW,
   chooseReferenceEdition,
   dismissImportNotice,
   headerPillLabel,
   revertImportEdition,
+  type AppTab,
 } from '../utils/editionView';
-import type { AppTab } from '../utils/editionView';
 
 export default function OpenBattalionApp() {
   const [activeTab, setActiveTab] = useState<AppTab>('openBattalion');
+  const dataPacks = useDataPacks();
   const [editionView, setEditionView] = useState(INITIAL_EDITION_VIEW); // never stored
   const [armies, setArmies] = useState<Army[]>([]);
   // Becomes true only after the initial load has been applied. The save effect
@@ -122,12 +124,9 @@ export default function OpenBattalionApp() {
     };
   }, []);
 
-  // Another tab changed the stored list (`armies-v2`, or storage was cleared). Ignore the event
-  // payload and re-read CURRENT storage through the safe-load path, asynchronously; the request
-  // counter makes sure a slower, older load never applies after a newer one. Loop-free: `storage`
-  // events never fire in the writing tab, and the save below writes nothing when its JSON already
-  // equals storage. Loading normalises at most once (the result is stable under a second load), so
-  // at worst one extra write/reload settles it.
+  // Another tab changed `armies-v2` (or cleared storage): ignore payload, reload asynchronously
+  // via `latestLoad` so older loads never win. Loop-free: `storage` skips the writing tab and
+  // identical saves skip writing; loading normalises at most once.
   useEffect(() => {
     const storage = getBrowserStorage(window);
     if (storage === null) return;
@@ -255,6 +254,7 @@ export default function OpenBattalionApp() {
             onImportArmies={handleImportArmies}
             saveError={saveError}
             persistenceStatus={persistenceStatus}
+            onDataPacksChanged={dataPacks.refresh}
           />
         );
       default:

@@ -16,7 +16,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
     ReferenceSectionCard     one card: ReferenceEntries, or ReferenceSearchList (search box) with
                              ReferenceStratagems / ReferenceAbilities
   ProfileTab                 theme, Clear All, About (UnofficialNotice, report link)
-    ExportAllArmiesControl, ImportAllArmiesPanel, StoragePersistenceSection, BackupsSection
+    ExportAllArmiesControl, ImportAllArmiesPanel, StoragePersistenceSection, DataPackSection (DataPackRow), BackupsSection
   ArmiesNotices              every notice about saved armies (DismissibleNotice); only above OpenBattalionTab
   OpenBattalionTab           the chosen edition's army list, New modal flag, UnofficialNotice footer
     ArmyNotice               above the list: what an edit from it did to the army's units; gone with that army
@@ -92,7 +92,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
 
 ## Before you change the unit screen (task 8.04)
 
-- **Drawn and stored unit.** Stats, weapons and abilities are drawn from `resolveUnit` (`utils/resolveUnit.ts`: a [Crucible] character's follow its picks), here, in the picker row and in Battle Mode. Over it, `drawItemEffects` (`utils/itemEffects.ts`) adds what held items change: in `UnitStatsCard`, the picker row and Battle Mode. Never hand either result to a handler.
+- **Drawn and stored unit.** Stats, weapons and abilities are drawn from `resolveUnit` (`utils/resolveUnit.ts`: a [Crucible] character's follow its picks), here, in the picker row and in Battle Mode; `UnitDetailTab` and `BattleModeTab` also overlay an optional installed Data Pack (`dataPackImport.ts` / `dataPackStore.ts`). Over it, `drawItemEffects` (`utils/itemEffects.ts`) adds what held items change: in `UnitStatsCard`, the picker row and Battle Mode. Never hand any enriched result to a handler or storage.
 - **One view per render.** `UnitDetailTab` builds `getUnitTypeView`, `getUnitGearView`, `getTypeLabels`, `getHeaderReasons` and `getUnitTypeWarnings` once (`useMemo` on the unit) and passes slices down. A view can take about 11 ms, so a block or row must never build its own.
 - **Clicks derive from `prevUnit`** inside `onUpdate((prevUnit) => ...)`, through `applyTypeCountChange`, `applyTypeItemChange`, `applyTypeWargearChange` or `applyUnitGearChange`. They set `totalPoints` themselves: a header click changes the tier, and any click can add or take a paid item.
 - **What a click took away:** the `apply...` functions report it through `onRemoved`; `CrucibleNoticeBanner` is the one place it shows (the name is from 20.20, when only [Crucible] characters had it). The line stays until it is dismissed, a newer loss replaces it or the unit is left, however the unit changes meanwhile (`nextRemovedPicks`). It also clears when the stored list is put back or replaced (`revertToken`, `replaceToken`), which may bring back what it names.
