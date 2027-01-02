@@ -170,10 +170,9 @@ describe('getChapterOverlay by edition', () => {
     (chapter) => {
       expect(getChapterOverlay(chapter, '10th')).toBeDefined();
       if (chapters11e.has(chapter)) {
-        expect(getChapterOverlay(chapter, '11th')).toEqual({
-          baseFaction: 'Space Marines',
-          excludedBaseUnitIds: [],
-        });
+        const overlay = getChapterOverlay(chapter, '11th');
+        expect(overlay?.baseFaction).toBe('Space Marines');
+        expect(overlay?.excludedBaseUnitIds.length).toBeGreaterThanOrEqual(18);
       } else {
         expect(getChapterOverlay(chapter, '11th')).toBeUndefined();
       }

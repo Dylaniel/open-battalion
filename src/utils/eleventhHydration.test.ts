@@ -200,4 +200,97 @@ describe('11th edition hydration & round-trip audit', { timeout: 60_000 }, () =>
     expect(paidShownMismatches).toEqual([]);
     expect(roundTripErrors).toEqual([]);
   });
+
+  it('produces 0 false faction-keyword warnings across all 30 rosters and still flags foreign units', async () => {
+    const ed = getEdition('11th');
+    const falseWarnings: string[] = [];
+    for (const { roster, faction, subFaction } of allRosters()) {
+      const units = await loadRoster(roster, '11th');
+      const detachments = getDetachmentOptions(faction, subFaction, '11th');
+      const army: Army = {
+        id: `kw-${getFactionDataSlug(roster)}`,
+        armyName: `KW ${roster}`,
+        edition: '11th',
+        faction,
+        ...(subFaction === undefined ? {} : { subFaction }),
+        detachment: detachments[0] ?? '',
+        detachments: detachments[0] ? [detachments[0]] : [],
+        battleSize: 'custom',
+        points: 2000,
+        characters: [],
+        battleline: [],
+        dedicatedTransports: [],
+        otherDatasheets: units.map((u) => createArmyUnit(u)),
+        alliedUnits: [],
+      };
+      const kwWarnings = ed
+        .getCompositionWarnings(army)
+        .filter((w) => w.kind === 'faction-keyword');
+      for (const w of kwWarnings) {
+        falseWarnings.push(`${roster}: ${w.message}`);
+      }
+    }
+    expect(falseWarnings).toEqual([]);
+
+    // Foreign unit inside a Space Marines army still triggers faction-keyword.
+    const orks = await loadRoster('Orks', '11th');
+    const smDets = getDetachmentOptions('Space Marines', undefined, '11th');
+    const mixedArmy: Army = {
+      id: 'kw-foreign',
+      armyName: 'Mixed',
+      edition: '11th',
+      faction: 'Space Marines',
+      detachment: smDets[0] ?? '',
+      detachments: smDets[0] ? [smDets[0]] : [],
+      battleSize: 'custom',
+      points: 2000,
+      characters: [],
+      battleline: [],
+      dedicatedTransports: [],
+      otherDatasheets: [createArmyUnit(orks[0])],
+      alliedUnits: [],
+    };
+    const foreignWarnings = ed
+      .getCompositionWarnings(mixedArmy)
+      .filter((w) => w.kind === 'faction-keyword');
+    expect(foreignWarnings).toHaveLength(1);
+    expect(foreignWarnings[0].datasheetName).toBe(orks[0].name);
+  });
+
+  it('excludes forbidden base Space Marines units from all 5 chapter rosters', async () => {
+    const codexOnly = [
+      'adrax-agatone',
+      'marneus-calgar',
+      'roboute-guilliman',
+      'chief-librarian-tigurius',
+      'wardens-of-ultramar',
+    ];
+    for (const chapter of [
+      'Black Templars',
+      'Blood Angels',
+      'Dark Angels',
+      'Deathwatch',
+      'Space Wolves',
+    ]) {
+      const units = await loadRoster(chapter, '11th');
+      const ids = new Set(units.map((u) => u.id));
+      for (const forbidden of codexOnly) {
+        expect(ids.has(forbidden), `${chapter} should exclude ${forbidden}`).toBe(false);
+      }
+      if (chapter === 'Black Templars') {
+        expect(
+          units.filter((u) => (u.keywords ?? []).some((k) => k.toUpperCase() === 'PSYKER'))
+        ).toEqual([]);
+      }
+      if (chapter === 'Deathwatch') {
+        expect(ids.has('scout-squad')).toBe(false);
+        expect(ids.has('terminator-squad')).toBe(false);
+        expect(ids.has('terminator-assault-squad')).toBe(false);
+      }
+      if (chapter === 'Space Wolves') {
+        expect(ids.has('apothecary')).toBe(false);
+        expect(ids.has('apothecary-biologis')).toBe(false);
+      }
+    }
+  });
 });

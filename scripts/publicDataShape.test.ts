@@ -481,6 +481,12 @@ describe('findProse', () => {
           },
         ],
       },
+      armyFactionKeywords: {
+        'Space Marines': ['Adeptus Astartes'],
+      },
+      chapterOverlays: {
+        'Black Templars': { baseFaction: 'Space Marines', excludedBaseUnitIds: ['librarian'] },
+      },
     });
     expect(findProse('rules11e', cleanRules())).toEqual([]);
 

@@ -541,8 +541,10 @@ describe.runIf(HAS_REAL_DATA)('batch 26 task 27.40 actionable reasons', { timeou
     expect(chainfist.selectFirst).toBeUndefined();
     expect(getGroupOptionReason(champGroup, chainfist, 'select')).toBe('At its limit');
   });
+});
 
-  it('says every model holds another item when count is 0 and no model is free (11.22)', () => {
+describe('count-0 blocked item reason (11.22)', () => {
+  it('says every model holds another item when count is 0 and no model is free', () => {
     const walkers = createArmyUnit(
       madeUp(
         [

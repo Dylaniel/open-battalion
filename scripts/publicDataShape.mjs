@@ -97,6 +97,8 @@ const RULES_11E_KEYS = new Set([
   'detachmentMeta',
   'coreStratagems',
   'allyOptions11e',
+  'armyFactionKeywords',
+  'chapterOverlays',
 ]);
 const DETACHMENT_META_11E_KEYS = new Set([
   'id',
@@ -563,6 +565,32 @@ export function findProse(kind, value) {
               add(`${atOpt}.crossChecked`, 'must be a boolean');
             }
           });
+        }
+      }
+    }
+    if (value.armyFactionKeywords !== undefined) {
+      if (!isObject(value.armyFactionKeywords)) add('$.armyFactionKeywords', 'must be an object');
+      else {
+        for (const [k, v] of Object.entries(value.armyFactionKeywords)) {
+          checkString(`$.armyFactionKeywords[${JSON.stringify(k)}]`, k, true);
+          checkStringArray(`$.armyFactionKeywords[${JSON.stringify(k)}]`, v);
+        }
+      }
+    }
+    if (value.chapterOverlays !== undefined) {
+      if (!isObject(value.chapterOverlays)) add('$.chapterOverlays', 'must be an object');
+      else {
+        for (const [chapter, entry] of Object.entries(value.chapterOverlays)) {
+          const at = `$.chapterOverlays[${JSON.stringify(chapter)}]`;
+          checkString(at, chapter, true);
+          if (!isObject(entry)) {
+            add(at, 'must be an object');
+            continue;
+          }
+          checkStrictKeys(at, entry, new Set(OVERLAY_KEYS), 'a chapter overlay');
+          if (typeof entry.baseFaction !== 'string') add(`${at}.baseFaction`, 'must be a string');
+          else checkString(`${at}.baseFaction`, entry.baseFaction, true);
+          checkStringArray(`${at}.excludedBaseUnitIds`, entry.excludedBaseUnitIds);
         }
       }
     }

@@ -15,24 +15,14 @@ interface Rules11eShape {
   detachments: Readonly<Record<string, string[]>>;
   detachmentMeta: Readonly<Record<string, readonly DetachmentMeta[]>>;
   allyOptions11e?: Readonly<Record<string, readonly AlliedOption[]>>;
+  armyFactionKeywords?: Readonly<Record<string, readonly string[]>>;
+  chapterOverlays?: Readonly<Record<string, ChapterOverlay>>;
 }
 
 const rules11e = rules11eJson as unknown as Rules11eShape;
 
 const has = (record: Record<string, unknown>, key: string): boolean =>
   Object.prototype.hasOwnProperty.call(record, key);
-
-/**
- * The five Space Marine chapters hold only their chapter-specific units (and chapter replacements
- * such as Black Templars' Gladiator Lancer), so compose them over `space-marines.json` at load
- * time, matching 10th edition.
- */
-const ELEVENTH_CHAPTER_OVERLAYS: Readonly<Record<string, ChapterOverlay>> = Object.fromEntries(
-  (rules11e.subFactions['Space Marines'] ?? []).map((chapter) => [
-    chapter,
-    { baseFaction: 'Space Marines', excludedBaseUnitIds: [] },
-  ])
-);
 
 /**
  * Static `space-marines` branch keeps Next.js client bundling working (mirrors `tenth.ts`).
@@ -54,6 +44,15 @@ const getEleventhMetaList = (army: Army): readonly DetachmentMeta[] => {
   return [...own, ...sub.filter((meta) => !own.some((item) => item.name === meta.name))];
 };
 
+const getEleventhFactionKeywords = (army: Army): readonly string[] | undefined => {
+  const table = ELEVENTH_EDITION.armyFactionKeywords;
+  if (table === undefined) return undefined;
+  if (army.subFaction !== undefined && has(table, army.subFaction)) {
+    return table[army.subFaction];
+  }
+  return has(table, army.faction) ? table[army.faction] : undefined;
+};
+
 export const ELEVENTH_EDITION: EditionDefinition = {
   id: '11th',
   shortLabel: '11th',
@@ -66,12 +65,14 @@ export const ELEVENTH_EDITION: EditionDefinition = {
   detachmentMeta: rules11e.detachmentMeta,
   explicitSubFactionDetachments: true,
   allyOptions11e: rules11e.allyOptions11e,
-  chapterOverlays: ELEVENTH_CHAPTER_OVERLAYS,
+  armyFactionKeywords: rules11e.armyFactionKeywords,
+  chapterOverlays: rules11e.chapterOverlays ?? {},
   importFactionFile,
   genericUnits: [],
   copyLimits: null,
   armyRules: null,
   allyRules: null,
   calculateArmyPoints: calculateScaledArmyPoints,
-  getCompositionWarnings: (army) => get11thCompositionWarnings(army, getEleventhMetaList(army)),
+  getCompositionWarnings: (army) =>
+    get11thCompositionWarnings(army, getEleventhMetaList(army), getEleventhFactionKeywords(army)),
 };

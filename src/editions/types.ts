@@ -109,6 +109,8 @@ export interface EditionDefinition {
   readonly allyRules: AllyRules | null;
   /** Optional 11th-edition allied options keyed by faction id/name (`warhammerEditionData/11th/rules/*.json`). */
   readonly allyOptions11e?: Readonly<Record<string, readonly AlliedOption[]>>;
+  /** Optional 11th-edition valid Army Faction keywords keyed by faction/chapter name. */
+  readonly armyFactionKeywords?: Readonly<Record<string, readonly string[]>>;
   readonly calculateArmyPoints: (army: Army) => number;
   readonly getCompositionWarnings: (army: Army) => ArmyCompositionWarning[];
 }

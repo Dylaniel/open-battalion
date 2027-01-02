@@ -167,6 +167,7 @@ interface Raw11eStructuredWargear {
 
 interface Raw11eUnit {
   id: string;
+  officialId?: string;
   name: string;
   faction?: string;
   legends?: boolean;
@@ -274,6 +275,8 @@ export interface Public11eExportInput {
   factions: Raw11eFactionFile[];
   rules: Raw11eRulesFile[];
   core: Raw11eCoreData;
+  /** Optional official chapter page unit ids (slug -> official unit ids) for `excludedBaseUnitIds`. */
+  officialChapterUnitIds?: Readonly<Record<string, readonly string[]>>;
 }
 
 export interface Public11eExportFile {
@@ -393,6 +396,11 @@ interface Public11eAllyOption {
   crossChecked?: boolean;
 }
 
+export interface Public11eChapterOverlay {
+  baseFaction: string;
+  excludedBaseUnitIds: string[];
+}
+
 export interface Public11eRulesBundle {
   factions: string[];
   subFactions: Record<string, string[]>;
@@ -400,6 +408,8 @@ export interface Public11eRulesBundle {
   detachmentMeta: Record<string, Public11eDetachmentMeta[]>;
   coreStratagems: Public11eStratagemMeta[];
   allyOptions11e: Record<string, Public11eAllyOption[]>;
+  armyFactionKeywords: Record<string, string[]>;
+  chapterOverlays: Record<string, Public11eChapterOverlay>;
 }
 
 const byCodeUnit = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -1060,6 +1070,51 @@ export const buildPublic11eExport = (
     return convertStratagem(s);
   });
 
+  const armyFactionKeywords: Record<string, string[]> = {};
+  for (const faction of sortedFactions) {
+    const name = faction.data.name;
+    if (name === 'Space Marines' || CHAPTER_SET.has(name)) {
+      armyFactionKeywords[name] = ['Adeptus Astartes'];
+      continue;
+    }
+    const keywords = new Set<string>();
+    for (const u of faction.data.units) {
+      for (const kw of u.factionKeywords ?? []) {
+        const cleaned = sanitizeString(kw);
+        if (cleaned !== '') keywords.add(cleaned);
+      }
+    }
+    armyFactionKeywords[name] = Array.from(keywords).sort(byCodeUnit);
+  }
+
+  const chapterOverlays: Record<string, Public11eChapterOverlay> = {};
+  const smFaction = input.factions.find((f) => f.slug === 'space-marines');
+  for (const ruleFile of sortedRules) {
+    const name = ruleFile.data.name;
+    if (!CHAPTER_SET.has(name)) continue;
+    const officialIds = input.officialChapterUnitIds?.[ruleFile.slug];
+    const chapterFaction = input.factions.find((f) => f.slug === ruleFile.slug);
+    const ownIds = new Set((chapterFaction?.data.units ?? []).map((u) => u.id));
+    let excludedBaseUnitIds: string[] = [];
+    if (smFaction !== undefined && officialIds !== undefined) {
+      const allowed = new Set(officialIds);
+      excludedBaseUnitIds = smFaction.data.units
+        .filter(
+          (u) =>
+            u.legends !== true &&
+            u.officialId !== undefined &&
+            !allowed.has(u.officialId) &&
+            !ownIds.has(u.id)
+        )
+        .map((u) => u.id)
+        .sort(byCodeUnit);
+    }
+    chapterOverlays[name] = {
+      baseFaction: 'Space Marines',
+      excludedBaseUnitIds,
+    };
+  }
+
   const rulesBundle: Public11eRulesBundle = {
     factions: topLevelFactions.sort(byCodeUnit),
     subFactions,
@@ -1067,6 +1122,8 @@ export const buildPublic11eExport = (
     detachmentMeta,
     coreStratagems,
     allyOptions11e,
+    armyFactionKeywords,
+    chapterOverlays,
   };
   report.factionsTopLevel = rulesBundle.factions.length;
   report.subFactions = chaptersFound.length;

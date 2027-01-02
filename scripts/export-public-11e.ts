@@ -12,8 +12,10 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
+import { parseGwPage } from './ed11/gwPage';
 import {
   buildPublic11eExport,
+  CHAPTER_NAMES_11E,
   Public11eExportError,
   type Public11eExportFile,
   type Public11eExportReport,
@@ -21,6 +23,7 @@ import {
   type Raw11eFactionData,
   type Raw11eRulesData,
 } from './ed11/publicExport11e';
+import { getFactionDataSlug } from '../src/utils/unitUtils';
 import { resolveDataSource } from './link-data.mjs';
 
 const DEFAULT_ROOT = path.resolve(__dirname, '..');
@@ -166,9 +169,25 @@ export const runExport11e = (
 
     const core = readJson<Raw11eCoreData>(path.join(sourceDir, 'rules', 'core.json'));
 
+    const officialChapterUnitIds: Record<string, string[]> = {};
+    const htmlDir = path.join(sourceDir, 'sources', 'gw-40k-rules', 'html');
+    for (const chapterName of CHAPTER_NAMES_11E) {
+      const slug = getFactionDataSlug(chapterName);
+      const htmlPath = path.join(htmlDir, `${slug}.html`);
+      if (lstatOrNull(htmlPath) !== null) {
+        const page = parseGwPage(fs.readFileSync(htmlPath, 'utf8'), slug);
+        officialChapterUnitIds[slug] = page.units.map((u) => u.id);
+      }
+    }
+
     let built: { files: Public11eExportFile[]; report: Public11eExportReport };
     try {
-      built = buildPublic11eExport({ factions: factionFiles, rules: ruleFiles, core });
+      built = buildPublic11eExport({
+        factions: factionFiles,
+        rules: ruleFiles,
+        core,
+        officialChapterUnitIds,
+      });
     } catch (err) {
       if (!(err instanceof Public11eExportError)) throw err;
       io.stderr(`Public 11th export failed; nothing was written.\n  ${err.problems.join('\n  ')}\n`);

@@ -47447,5 +47447,230 @@
         "crossChecked": true
       }
     ]
+  },
+  "armyFactionKeywords": {
+    "Adepta Sororitas": [
+      "Adepta Sororitas"
+    ],
+    "Adeptus Custodes": [
+      "Adeptus Custodes",
+      "Anathema Psykana"
+    ],
+    "Adeptus Mechanicus": [
+      "Adeptus Mechanicus"
+    ],
+    "Aeldari": [
+      "Aeldari",
+      "Asuryani",
+      "Harlequins",
+      "Ynnari"
+    ],
+    "Astra Militarum": [
+      "Astra Militarum"
+    ],
+    "Black Templars": [
+      "Adeptus Astartes"
+    ],
+    "Blood Angels": [
+      "Adeptus Astartes"
+    ],
+    "Chaos Daemons": [
+      "Legiones Daemonica"
+    ],
+    "Chaos Knights": [
+      "Chaos Knights"
+    ],
+    "Chaos Space Marines": [
+      "Heretic Astartes"
+    ],
+    "Chaos Titan Legions": [
+      "Titanicus Traitoris"
+    ],
+    "Dark Angels": [
+      "Adeptus Astartes"
+    ],
+    "Death Guard": [
+      "Death Guard",
+      "Plague Legions"
+    ],
+    "Deathwatch": [
+      "Adeptus Astartes"
+    ],
+    "Drukhari": [
+      "Drukhari"
+    ],
+    "Emperor’s Children": [
+      "Emperor’s Children",
+      "Legions of Excess"
+    ],
+    "Genestealer Cults": [
+      "Genestealer Cults"
+    ],
+    "Grey Knights": [
+      "Grey Knights"
+    ],
+    "Imperial Agents": [
+      "Agents of the Imperium"
+    ],
+    "Imperial Knights": [
+      "Imperial Knights"
+    ],
+    "Leagues of Votann": [
+      "Leagues of Votann"
+    ],
+    "Necrons": [
+      "Necrons"
+    ],
+    "Orks": [
+      "Orks"
+    ],
+    "Space Marines": [
+      "Adeptus Astartes"
+    ],
+    "Space Wolves": [
+      "Adeptus Astartes"
+    ],
+    "T’au Empire": [
+      "T’au Empire"
+    ],
+    "Thousand Sons": [
+      "Scintillating Legions",
+      "Thousand Sons"
+    ],
+    "Titan Legions": [
+      "Adeptus Titanicus"
+    ],
+    "Tyranids": [
+      "Tyranids"
+    ],
+    "World Eaters": [
+      "Blood Legions",
+      "World Eaters"
+    ]
+  },
+  "chapterOverlays": {
+    "Black Templars": {
+      "baseFaction": "Space Marines",
+      "excludedBaseUnitIds": [
+        "adrax-agatone",
+        "aethon-shaan",
+        "caanok-var",
+        "captain-titus",
+        "cato-sicarius",
+        "chief-librarian-tigurius",
+        "darnath-lysander",
+        "iron-father-feirros",
+        "kaius-konorius",
+        "kayvaan-shrike",
+        "korsarro-khan",
+        "librarian",
+        "librarian-in-phobos-armour",
+        "librarian-in-terminator-armour",
+        "marneus-calgar",
+        "roboute-guilliman",
+        "suboden-khan",
+        "tor-garadon",
+        "victrix-honour-guard",
+        "vulkan-hestan",
+        "wardens-of-ultramar"
+      ]
+    },
+    "Blood Angels": {
+      "baseFaction": "Space Marines",
+      "excludedBaseUnitIds": [
+        "adrax-agatone",
+        "aethon-shaan",
+        "caanok-var",
+        "captain-titus",
+        "cato-sicarius",
+        "chief-librarian-tigurius",
+        "darnath-lysander",
+        "iron-father-feirros",
+        "kaius-konorius",
+        "kayvaan-shrike",
+        "korsarro-khan",
+        "marneus-calgar",
+        "roboute-guilliman",
+        "suboden-khan",
+        "tor-garadon",
+        "victrix-honour-guard",
+        "vulkan-hestan",
+        "wardens-of-ultramar"
+      ]
+    },
+    "Dark Angels": {
+      "baseFaction": "Space Marines",
+      "excludedBaseUnitIds": [
+        "adrax-agatone",
+        "aethon-shaan",
+        "caanok-var",
+        "captain-titus",
+        "cato-sicarius",
+        "chief-librarian-tigurius",
+        "darnath-lysander",
+        "iron-father-feirros",
+        "kaius-konorius",
+        "kayvaan-shrike",
+        "korsarro-khan",
+        "marneus-calgar",
+        "roboute-guilliman",
+        "suboden-khan",
+        "tor-garadon",
+        "victrix-honour-guard",
+        "vulkan-hestan",
+        "wardens-of-ultramar"
+      ]
+    },
+    "Deathwatch": {
+      "baseFaction": "Space Marines",
+      "excludedBaseUnitIds": [
+        "adrax-agatone",
+        "aethon-shaan",
+        "caanok-var",
+        "captain-titus",
+        "cato-sicarius",
+        "chief-librarian-tigurius",
+        "darnath-lysander",
+        "iron-father-feirros",
+        "kaius-konorius",
+        "kayvaan-shrike",
+        "korsarro-khan",
+        "marneus-calgar",
+        "roboute-guilliman",
+        "scout-squad",
+        "suboden-khan",
+        "terminator-assault-squad",
+        "terminator-squad",
+        "tor-garadon",
+        "victrix-honour-guard",
+        "vulkan-hestan",
+        "wardens-of-ultramar"
+      ]
+    },
+    "Space Wolves": {
+      "baseFaction": "Space Marines",
+      "excludedBaseUnitIds": [
+        "adrax-agatone",
+        "aethon-shaan",
+        "apothecary",
+        "apothecary-biologis",
+        "caanok-var",
+        "captain-titus",
+        "cato-sicarius",
+        "chief-librarian-tigurius",
+        "darnath-lysander",
+        "iron-father-feirros",
+        "kaius-konorius",
+        "kayvaan-shrike",
+        "korsarro-khan",
+        "marneus-calgar",
+        "roboute-guilliman",
+        "suboden-khan",
+        "tor-garadon",
+        "victrix-honour-guard",
+        "vulkan-hestan",
+        "wardens-of-ultramar"
+      ]
+    }
   }
 }
