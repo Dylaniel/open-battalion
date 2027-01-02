@@ -5,6 +5,7 @@ import type { Unit } from '../types/army';
 import { HAS_REAL_DATA, loadRealFactionSync } from '../utils/testRealData';
 import { getHeaderReasons } from '../utils/typeReasons';
 import {
+  applyTypeCountChange,
   applyTypeItemChange,
   applyTypeWargearChange,
   getUnitTypeView,
@@ -252,5 +253,51 @@ describe.runIf(HAS_REAL_DATA)('wargear reason rendering (Notes 1b, 2c, 3, 4b, 5,
     for (const ref of refs) {
       expect(ids.has(ref), `dangling aria-describedby="${ref}"`).toBe(true);
     }
+  });
+
+  it('QA D2: Deathwatch Veterans (10 vets, 0 sgt) shows Remove another model first while Talonstrike HI stays unavailable', () => {
+    const dvBase = real('deathwatch', 'deathwatch-veterans');
+    const dv: Unit = {
+      ...dvBase,
+      composition: {
+        ...dvBase.composition,
+        'veteran-w-boltgun-and-power-weapon': 10,
+        'sgt-w-boltgun-and-power-weapon': 0,
+      },
+    };
+    const dvViews = getUnitTypeView(dv);
+    const sgt = dvViews.find((v) => v.id === 'sgt')!;
+    const dvHtml = renderToStaticMarkup(
+      React.createElement(WargearTypeBlock, {
+        view: sgt,
+        label: 'Watch Sergeant',
+        reasons: getHeaderReasons(dv, dvViews)[sgt.id],
+        onItemChange: noop,
+        onCountChange: noop,
+        onGroupChange: noop,
+      })
+    );
+    expect(dvHtml).toContain('Remove another model first');
+    expect(dvHtml).not.toContain('Not available with the current choices.');
+
+    let ts = real('deathwatch', 'talonstrike-kill-team');
+    for (let i = 0; i < 20; i += 1) {
+      const inc = getUnitTypeView(ts).find((v) => v.id === 'intercessor' && v.canIncrease);
+      if (!inc) break;
+      ts = applyTypeCountChange(ts, inc.id, 1);
+    }
+    const tsViews = getUnitTypeView(ts);
+    const heavyIntercessor = tsViews.find((v) => v.id === 'heavy-intercessor')!;
+    const tsHtml = renderToStaticMarkup(
+      React.createElement(WargearTypeBlock, {
+        view: heavyIntercessor,
+        label: 'Heavy Intercessor',
+        reasons: getHeaderReasons(ts, tsViews)[heavyIntercessor.id],
+        onItemChange: noop,
+        onCountChange: noop,
+        onGroupChange: noop,
+      })
+    );
+    expect(tsHtml).toContain('Not available with the current choices.');
   });
 });

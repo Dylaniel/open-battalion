@@ -310,13 +310,15 @@ describe('describeRemovedPicks counts and deduplication (Note 7)', () => {
     ).toBe('Removed, no longer possible: Meltagun (2).');
   });
 
-  it('Finding 3: skips items whose owned count is 0 or negative', () => {
-    expect(
-      describeRemovedPicks(['Meltagun'], [], {
-        takenOff: { meltagun: 0 },
-        withModel: {},
-      })
-    ).toBeNull();
+  it('Finding 3: skips items whose owned count is invalid (0, negative, NaN, Infinity, or non-integer)', () => {
+    for (const badCount of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, 1.5, 0.5]) {
+      expect(
+        describeRemovedPicks(['Meltagun'], [], {
+          takenOff: { meltagun: badCount },
+          withModel: {},
+        })
+      ).toBeNull();
+    }
   });
 
   it('Finding 3: ignores prototype keys when reading counts', () => {

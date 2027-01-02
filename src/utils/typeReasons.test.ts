@@ -502,4 +502,43 @@ describe.runIf(HAS_REAL_DATA)('batch 26 task 27.40 actionable reasons', { timeou
       'Add 1 Warhound plasma blastgun instead'
     );
   });
+
+  it('QA D1: disabled select options only emit Select X first when selecting X unlocks them', () => {
+    // Death Guard Helbrute: Missile launcher in Replace multi-melta is blocked by shared limit 1/1
+    // from Replace helbrute fist; Twin heavy bolter does not unlock it.
+    const helbrute = applyTypeWargearChange(
+      real(loadRealFactionSync('death-guard'), 'helbrute'),
+      'helbrute',
+      'replace-helbrute-fist-missile-launcher',
+      'select'
+    );
+    const meltaGroup = view(helbrute, 'helbrute').groups!.find(
+      (g) => g.id === 'replace-multi-melta'
+    )!;
+    const missile = meltaGroup.options.find(
+      (o) => o.id === 'replace-multi-melta-missile-launcher'
+    )!;
+    expect(missile.canAdd).toBe(false);
+    expect(missile.selectFirst).toBeUndefined();
+    expect(getGroupOptionReason(meltaGroup, missile, 'select')).toBe('At its limit');
+
+    // Chaos Terminator Squad: fill unit & chainfists to the shared limit so the champion's
+    // Chainfist is blocked; Accursed weapon does not unlock it.
+    let termies = real(loadRealFactionSync('chaos-space-marines'), 'chaos-terminator-squad');
+    for (let i = 0; i < 10; i += 1) {
+      const inc = getUnitTypeView(termies).find((v) => v.canIncrease);
+      if (!inc) break;
+      termies = applyTypeCountChange(termies, inc.id, 1);
+    }
+    for (let i = 0; i < 4; i += 1) {
+      termies = applyTypeItemChange(termies, 'chaos-terminator', 'chainfist', 'add');
+    }
+    const champGroup = view(termies, 'terminator-champion').groups!.find(
+      (g) => g.id === 'accursed-weapon'
+    )!;
+    const chainfist = champGroup.options.find((o) => o.id === 'accursed-weapon-chainfist')!;
+    expect(chainfist.canAdd).toBe(false);
+    expect(chainfist.selectFirst).toBeUndefined();
+    expect(getGroupOptionReason(champGroup, chainfist, 'select')).toBe('At its limit');
+  });
 });

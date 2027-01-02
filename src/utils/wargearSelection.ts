@@ -1103,6 +1103,8 @@ export interface WargearOptionView {
   canRemove: boolean;
   /** Another option in the same group whose `add` reduces this option's count. */
   removeInsteadAdd?: string;
+  /** Another option in the same `select` group whose `select` makes this option selectable. */
+  selectFirst?: string;
   /** The price of one copy; only on a paid item. */
   points?: number;
 }
@@ -1275,6 +1277,30 @@ export const getWargearView = (
               }
             }
           }
+          let selectFirst: string | undefined;
+          if (selecting && count === 0 && !canAdd) {
+            for (const other of options) {
+              if (other.id === option.id) continue;
+              const next = changeWargear(
+                unit,
+                composition,
+                picks,
+                modelGroupId,
+                other.id,
+                'select'
+              );
+              if (
+                !sameWargear(next, picks) &&
+                !sameWargear(
+                  changeWargear(unit, composition, next, modelGroupId, option.id, 'select'),
+                  next
+                )
+              ) {
+                selectFirst = optionName(other);
+                break;
+              }
+            }
+          }
           const price = getItemPrice(unit, itemKeyOf(optionName(option)));
           return {
             id: option.id,
@@ -1283,6 +1309,7 @@ export const getWargearView = (
             canAdd,
             canRemove,
             ...(removeInsteadAdd === undefined ? {} : { removeInsteadAdd }),
+            ...(selectFirst === undefined ? {} : { selectFirst }),
             ...(price === undefined ? {} : { points: price }),
           };
         });

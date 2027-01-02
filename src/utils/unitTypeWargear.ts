@@ -93,7 +93,7 @@ const accumulateCounts = (
       if (seenOwned.has(key)) return;
       seenOwned.add(key);
       const count = counts[key];
-      if (count <= 0) return;
+      if (!Number.isSafeInteger(count) || count <= 0) return;
       add = count;
     }
     const existing = target.get(key);

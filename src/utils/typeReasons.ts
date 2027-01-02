@@ -104,8 +104,7 @@ export const getGroupOptionReason = (
   if (group.unavailable) return 'Not available with the current choices';
   if (button === 'select') {
     if (option.count > 0 || option.canAdd) return undefined;
-    const alt = group.options.find((o) => o !== option && o.count === 0 && o.canAdd);
-    return alt !== undefined ? `Select ${alt.name} first` : 'At its limit';
+    return option.selectFirst !== undefined ? `Select ${option.selectFirst} first` : 'At its limit';
   }
   if (button === 'add') {
     return option.canAdd ? undefined : 'At its limit';

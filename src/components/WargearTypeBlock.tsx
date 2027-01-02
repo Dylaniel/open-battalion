@@ -86,7 +86,8 @@ export default function WargearTypeBlock({
   const withSign = view.kind !== 'optionalOne';
 
   // A type no click can bring a model of: name only, dimmed, no dead counter.
-  if (isUnavailableType(view)) {
+  // A missing required type at the unit ceiling stays shown so the user sees why "+" is disabled.
+  if (isUnavailableType(view) && reasons?.increase !== 'Remove another model first') {
     return (
       <section
         ref={sectionRef}
