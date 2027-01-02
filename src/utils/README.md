@@ -45,7 +45,7 @@ Business logic lives here, not in components. Components render and call these f
 | `abilityDisplay.ts` | `abilityParts`, `groupAbilitiesByChoice`, `crucibleOptionAbilityLine` (blank-text and Crucible label de-dupe) |
 | `chapterRule.ts` | `shownAbilities`: the abilities to list for a unit in an army. Of Oath of Moment and Templar Vows only the chapter's one is shown, also where a datasheet lists just the other. Every view that lists abilities goes through it, so it also leaves out the Transport and Orders lines whose number is shown and, in 10th, the invulnerable save line |
 | `unitNumbers.ts` | The line under the statlines, "Transport capacity" (of the current picks) and "Orders", and the ability lines it replaces |
-| `battleModeRules.ts`, `rulePhases.ts` | What Battle Mode lists in a phase (unit rules and detachment bonuses, the no-phase group, 11th Core Stratagems); which phases a rule's text says it is used in |
+| `battleModeRules.ts`, `rulePhases.ts` | Battle Mode phase rules (10th/11th unit, detachment, enhancement, badges, stratagems); text phase reading |
 | `editionView.ts` | The edition toggle: which armies show and can be opened, what an import does to it, the Reference tab's own choice, the header pill, the hidden-armies line |
 | `referenceData.ts` | `getReferenceGuide(edition)` (guides in `../data/editions/`), the search inside its cards, and the note shown above either guide |
 

@@ -1,6 +1,12 @@
-import { describe, it, expect } from 'vitest';
-import type { Army, DetachmentBonus, GamePhase, Unit } from '../types/army';
-import { getBattleModeRules, groupBattleModeRules, type BattleModeRule } from './battleModeRules';
+import { afterEach, describe, it, expect } from 'vitest';
+import type { Army, DetachmentBonus, DetachmentMeta, GamePhase, Unit } from '../types/army';
+import {
+  detachmentStratagems,
+  getBattleModeRules,
+  groupBattleModeRules,
+  type BattleModeRule,
+} from './battleModeRules';
+import { fakeEleventhEdition } from './testEditions';
 import { HERO, heroWith } from './testCrucibleUnit';
 import { itemGroup, itemUnit } from './testItemUnit';
 
@@ -417,5 +423,276 @@ describe('saves that items give', () => {
       },
     ]);
     expect(legacyGrouped).toHaveLength(2);
+  });
+});
+
+describe('11th edition detachment rules, stratagems, enhancements and badges', () => {
+  let restore: (() => void) | null = null;
+  afterEach(() => {
+    restore?.();
+    restore = null;
+  });
+
+  const META: readonly DetachmentMeta[] = [
+    {
+      id: 'alpha-det',
+      name: 'Alpha Detachment',
+      dpCost: 1,
+      forceDispositions: [],
+      uniqueTags: [],
+      rules: [
+        { id: 'r1', name: 'Alpha Passive' },
+        { id: 'r2', name: 'Alpha Volley', description: 'In your Shooting phase, fire twice.' },
+      ],
+      enhancements: [
+        {
+          id: 'e-blade',
+          name: 'Radiant Blade',
+          points: 20,
+          description: 'In the Fight phase, add 1 to Attacks.',
+        },
+        {
+          id: 'e-upgrade',
+          name: 'Vet Kit',
+          points: 10,
+          upgrade: true,
+        },
+      ],
+      stratagems: [
+        {
+          id: 's-free',
+          name: 'Prose Free Shot',
+          cp: 1,
+          turn: 'opponent',
+          phase: ['Shooting'],
+        },
+        {
+          id: 's-full',
+          name: 'Full Order',
+          cp: 2,
+          turn: 'yours',
+          when: 'In your Command phase.',
+          target: 'One friendly unit.',
+          effect: 'That unit gains +1 OC until the end of the phase.',
+          secondaryEffect: 'If Battleline, restore 1 model.',
+          restrictions: 'Once per turn.',
+        },
+      ],
+    },
+    {
+      id: 'beta-det',
+      name: 'Beta Detachment',
+      dpCost: 1,
+      forceDispositions: [],
+      uniqueTags: [],
+      rules: [{ id: 'r-beta', name: 'Beta Charge', phase: ['Charge'] }],
+      enhancements: [],
+      stratagems: [{ id: 's-beta', name: 'Beta Ambush', cp: 1 }],
+    },
+    {
+      id: 'unselected-det',
+      name: 'Unselected Detachment',
+      dpCost: 1,
+      forceDispositions: [],
+      uniqueTags: [],
+      rules: [{ id: 'r-nope', name: 'Should Not Show' }],
+      enhancements: [],
+      stratagems: [{ id: 's-nope', name: 'Hidden Strat', cp: 1 }],
+    },
+  ];
+
+  const installMeta = (): void => {
+    restore = fakeEleventhEdition({
+      factions: ['Space Marines'],
+      detachments: {
+        'Space Marines': ['Alpha Detachment', 'Beta Detachment', 'Unselected Detachment'],
+      },
+      detachmentMeta: { 'Space Marines': META },
+    });
+  };
+
+  it('scopes detachment rules and stratagems to multiple selected detachments only', () => {
+    installMeta();
+    const force = army([], {
+      edition: '11th',
+      faction: 'Space Marines',
+      detachment: 'Alpha Detachment',
+      detachments: ['Alpha Detachment', 'Beta Detachment'],
+    });
+
+    const all = getBattleModeRules(force, 'All');
+    expect(all.forPhase.map((r) => [r.ruleName, r.source, r.detachmentName])).toEqual([
+      ['Alpha Passive', 'Detachment Rule', 'Alpha Detachment'],
+      ['Alpha Volley', 'Detachment Rule', 'Alpha Detachment'],
+      ['Beta Charge', 'Detachment Rule', 'Beta Detachment'],
+    ]);
+    expect(all.forPhase[0]).not.toHaveProperty('description');
+    expect(all.forPhase[1].description).toBe('In your Shooting phase, fire twice.');
+    expect(all.detachmentStratagems.map((s) => s.heading)).toEqual([
+      'Prose Free Shot',
+      'Full Order',
+      'Beta Ambush',
+    ]);
+    // Core Stratagems remain separate under `stratagems`.
+    expect(all.stratagems).toHaveLength(10);
+
+    const shooting = getBattleModeRules(force, 'Shooting');
+    expect(names(shooting.forPhase)).toEqual(['Alpha Volley']);
+    expect(names(shooting.noPhase)).toEqual(['Alpha Passive']);
+    expect(shooting.detachmentStratagems.map((s) => s.heading)).toEqual([
+      'Prose Free Shot',
+      'Beta Ambush',
+    ]);
+
+    const charge = getBattleModeRules(force, 'Charge');
+    expect(names(charge.forPhase)).toEqual(['Beta Charge']);
+    expect(charge.detachmentStratagems.map((s) => s.heading)).toEqual(['Beta Ambush']);
+  });
+
+  it('maps prose-free and verbatim stratagems cleanly and normalizes turn', () => {
+    installMeta();
+    const force = army([], {
+      edition: '11th',
+      faction: 'Space Marines',
+      detachment: 'Alpha Detachment',
+      detachments: ['Alpha Detachment'],
+    });
+    const list = detachmentStratagems(force, 'All');
+    expect(list).toHaveLength(2);
+    expect(list[0]).toEqual({
+      id: 'detachment:alpha-det:s-free',
+      heading: 'Prose Free Shot',
+      cpCost: 1,
+      turn: 'enemy',
+      phases: ['Shooting'],
+      timing: '',
+      body: '',
+    });
+    expect(list[1]).toEqual({
+      id: 'detachment:alpha-det:s-full',
+      heading: 'Full Order',
+      cpCost: 2,
+      turn: 'yours',
+      phases: ['Command'],
+      timing: 'In your Command phase.',
+      body: 'That unit gains +1 OC until the end of the phase.',
+      bullets: [
+        'Target: One friendly unit.',
+        'Secondary effect: If Battleline, restore 1 model.',
+        'Restrictions: Once per turn.',
+      ],
+    });
+    expect(detachmentStratagems(force, 'Command').map((s) => s.heading)).toEqual(['Full Order']);
+    expect(detachmentStratagems(force, 'Fight')).toEqual([]);
+
+    const beta = army([], {
+      edition: '11th',
+      faction: 'Space Marines',
+      detachment: 'Beta Detachment',
+    });
+    expect(detachmentStratagems(beta, 'All')[0]).toMatchObject({
+      heading: 'Beta Ambush',
+      turn: 'either',
+      phases: 'Any',
+      timing: '',
+      body: '',
+    });
+  });
+
+  it('annotates 11th unit rules with Leader, Support, Attached to and Enhancement badges, and emits Enhancement rules', () => {
+    installMeta();
+    const bodyguard = unit('Vanguard Squad', { id: 'bg-1', abilities: ['Shield Wall'] });
+    const captain = unit('Captain', {
+      id: 'cap-1',
+      isLeader: true,
+      attachedToUnitId: 'bg-1',
+      abilities: [{ name: 'Tactics', phase: ['Command'] }],
+      enhancement: {
+        detachment: 'Alpha Detachment',
+        id: 'e-blade',
+        name: 'Radiant Blade',
+        points: 20,
+      },
+    });
+    const support = unit('Apothecary', {
+      id: 'sup-1',
+      isSupport: true,
+      abilities: ['Patch Up'],
+      enhancement: {
+        detachment: 'Alpha Detachment',
+        id: 'e-upgrade',
+        name: 'Vet Kit',
+        points: 10,
+        upgrade: true,
+      },
+    });
+    const missing = unit('Ghost Squad', { id: 'miss-1', missingDatasheet: true });
+    const orphan = unit('Orphan Leader', {
+      id: 'orp-1',
+      isLeader: true,
+      attachedToUnitId: 'miss-1',
+      abilities: ['Solo'],
+    });
+    const force = army([bodyguard, support, orphan], {
+      edition: '11th',
+      faction: 'Space Marines',
+      detachment: 'Alpha Detachment',
+      characters: [captain],
+      otherDatasheets: [missing],
+    });
+
+    const all = getBattleModeRules(force, 'All');
+    const byName = (ruleName: string): BattleModeRule | undefined =>
+      all.forPhase.find((r) => r.ruleName === ruleName);
+
+    expect(byName('Tactics')?.badges).toEqual([
+      'Leader',
+      'Attached to Vanguard Squad',
+      'Enhancement: Radiant Blade (+20 pts)',
+    ]);
+    expect(byName('Radiant Blade')).toMatchObject({
+      source: 'Enhancement',
+      unitName: 'Captain',
+      detachmentName: 'Alpha Detachment',
+      description: 'In the Fight phase, add 1 to Attacks.',
+      phases: ['Fight'],
+      badges: ['Leader', 'Attached to Vanguard Squad', '+20 pts'],
+    });
+    expect(byName('Patch Up')?.badges).toEqual(['Support', 'Enhancement: Vet Kit (+10 pts)']);
+    expect(byName('Vet Kit')).toMatchObject({
+      source: 'Enhancement',
+      unitName: 'Apothecary',
+      detachmentName: 'Alpha Detachment',
+      phases: [],
+      badges: ['Support', 'Upgrade', '+10 pts'],
+    });
+    expect(byName('Vet Kit')).not.toHaveProperty('description');
+    expect(byName('Shield Wall')).not.toHaveProperty('badges');
+    expect(byName('Solo')?.badges).toEqual(['Leader']);
+
+    const fight = getBattleModeRules(force, 'Fight');
+    expect(names(fight.forPhase)).toContain('Radiant Blade');
+    expect(names(fight.noPhase)).toContain('Vet Kit');
+  });
+
+  it('leaves 10th edition rules completely unchanged', () => {
+    installMeta();
+    const tenthUnit = unit('Veteran', {
+      isLeader: true,
+      abilities: ['Steadfast'],
+      enhancement: {
+        detachment: 'Alpha Detachment',
+        id: 'e-blade',
+        name: 'Radiant Blade',
+        points: 20,
+      },
+    });
+    const res = getBattleModeRules(army([tenthUnit]), 'All');
+    expect(res.detachmentStratagems).toEqual([]);
+    expect(res.stratagems).toEqual([]);
+    expect(res.forPhase).toHaveLength(1);
+    expect(res.forPhase[0]).not.toHaveProperty('badges');
+    expect(res.forPhase[0]).not.toHaveProperty('detachmentName');
+    expect(res.forPhase[0].source).toBe('Ability');
   });
 });

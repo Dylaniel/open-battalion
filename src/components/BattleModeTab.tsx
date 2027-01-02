@@ -14,7 +14,7 @@ interface BattleModeTabProps {
 
 export default function BattleModeTab({ army, onBack }: BattleModeTabProps) {
   const [activePhase, setActivePhase] = useState<GamePhase | 'All'>('All');
-  const { forPhase, noPhase, stratagems } = useMemo(
+  const { forPhase, noPhase, stratagems, detachmentStratagems } = useMemo(
     () => getBattleModeRules(army, activePhase),
     [army, activePhase]
   );
@@ -48,6 +48,13 @@ export default function BattleModeTab({ army, onBack }: BattleModeTabProps) {
               ? 'No rules or abilities in this army.'
               : `No unit rules are tied to the ${activePhase} phase.`}
           </p>
+        )}
+        {detachmentStratagems.length > 0 && (
+          <BattleModeStratagems
+            entries={detachmentStratagems}
+            title="Detachment Stratagems"
+            showPhases
+          />
         )}
         {stratagems.length > 0 && <BattleModeStratagems entries={stratagems} />}
         {noPhase.length > 0 && (
