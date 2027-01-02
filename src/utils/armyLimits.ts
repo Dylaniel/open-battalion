@@ -10,6 +10,7 @@ import {
   countArmyItems,
   countCrucibleUnits,
 } from './armyCompositionWarnings';
+import { get11thCopyGrowthError } from './armyCompositionWarnings11e';
 import { getCopyGrowthError } from './unitCopyLimits';
 
 export { CRUCIBLE_LIMIT_MESSAGE, MAX_CRUCIBLE_UNITS, countArmyItems, countCrucibleUnits };
@@ -121,6 +122,7 @@ export const getCrucibleLimitError = (currentArmy: Army, nextArmy: Army): string
 
 /** Error message if `nextArmy` adds a unit over its edition's limit on copies, else `null`. */
 export const getCopyLimitError = (currentArmy: Army, nextArmy: Army): string | null => {
+  if (nextArmy.edition === '11th') return get11thCopyGrowthError(currentArmy, nextArmy);
   const { copyLimits } = getEdition(nextArmy.edition);
   return copyLimits === null ? null : getCopyGrowthError(currentArmy, nextArmy, copyLimits);
 };

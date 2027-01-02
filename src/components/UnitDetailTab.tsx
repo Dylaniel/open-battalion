@@ -16,9 +16,10 @@ import {
   getUnitTypeWarnings,
   nextRemovedPicks,
   NOTHING_REMOVED,
+  type OnPicksRemoved,
 } from '../utils/unitTypeWargear';
-import type { OnPicksRemoved } from '../utils/unitTypeWargear';
 import { describePickChanges, resolveUnit } from '../utils/resolveUnit';
+import type { AvailableEnhancement } from '../utils/enhancements';
 import type { WargearAction } from '../utils/wargearSelection';
 import ActionButton from './ActionButton';
 import CrucibleChoiceSections from './CrucibleChoiceSections';
@@ -27,16 +28,18 @@ import MissingDatasheetView from './MissingDatasheetView';
 import PointsBadge from './PointsBadge';
 import UnitAbilitiesSection from './UnitAbilitiesSection';
 import UnitCompositionSection from './UnitCompositionSection';
+import UnitEnhancementSection from './UnitEnhancementSection';
 import UnitModelsSection from './UnitModelsSection';
 import UnitStatsCard from './UnitStatsCard';
 
 interface UnitDetailTabProps {
   unit: Unit;
-  /** The army holding the unit: its chapter decides which chapter rule is listed. */
-  army: Pick<Army, 'faction' | 'subFaction' | 'edition'>;
+  /** The army holding the unit: its chapter rule and 11th enhancement limits. */
+  army: Army;
   onBack: () => void;
   /** Functional updater against latest committed unit state; returns false when refused. */
   onUpdate: (update: (prevUnit: Unit) => Unit) => boolean;
+  onAssignEnhancement?: (candidate: AvailableEnhancement | null) => void;
   /** Item counts carried by all other units in the army (for [Crucible] `armyMax` checks). */
   otherArmyItemCounts?: ReadonlyMap<string, number>;
   /** Changes when the stored list was put back or replaced (`useRemovedPicks`). */
@@ -50,6 +53,7 @@ export default function UnitDetailTab({
   army,
   onBack,
   onUpdate,
+  onAssignEnhancement,
   otherArmyItemCounts,
   listVersion,
   refusal,
@@ -62,14 +66,11 @@ export default function UnitDetailTab({
   const pickChanges = useMemo(() => describePickChanges(unit), [unit]);
   const drawn = useMemo(() => resolveUnit(unit), [unit]);
   const [removed, setRemoved] = useRemovedPicks(listVersion);
-
   if (unit.missingDatasheet === true) {
     return <MissingDatasheetView name={unit.name} onBack={onBack} />;
   }
-
   const modelGroups =
     drawn.modelGroups && Object.keys(drawn.modelGroups).length > 0 ? drawn.modelGroups : null;
-
   const change = (apply: (from: Unit, onRemoved?: OnPicksRemoved) => Unit) => {
     let said = NOTHING_REMOVED;
     apply(unit, (takenOff, withModel, counts) => (said = { takenOff, withModel, counts }));
@@ -84,7 +85,6 @@ export default function UnitDetailTab({
     change((from, onRemoved) => applyTypeWargearChange(from, typeId, optionId, action, onRemoved));
   const handleUnitGearChange = (optionId: string, action: WargearAction) =>
     change((from) => applyUnitGearChange(from, optionId, action));
-
   const handleQuantityChange = (delta: number) => {
     onUpdate((prevUnit) => {
       const next = Math.max(1, (prevUnit.quantity || 1) + delta);
@@ -93,7 +93,6 @@ export default function UnitDetailTab({
       return updatedUnit;
     });
   };
-
   const unitPoints = getSafeUnitPoints(unit);
   const abilities = shownAbilities(drawn, army);
   const isCrucible = unit.crucible === true;
@@ -105,7 +104,6 @@ export default function UnitDetailTab({
         </ActionButton>
         <PointsBadge label={`${unitPoints} pts`} isZero={unitPoints === 0} size="sm" />
       </div>
-
       {/* One sticky stack: each sticking alone, the alert would cover the line. */}
       <div className="pointer-events-none sticky top-of-topbar z-30 [&>*]:pointer-events-auto">
         {refusal}
@@ -114,7 +112,6 @@ export default function UnitDetailTab({
           onDismiss={() => setRemoved(NOTHING_REMOVED)}
         />
       </div>
-
       <div className="px-4 relative z-10 space-y-4">
         <UnitStatsCard
           unit={drawn}
@@ -122,7 +119,9 @@ export default function UnitDetailTab({
           typeLabels={typeLabels}
           changes={isCrucible ? pickChanges : undefined}
         />
-
+        {army.edition === '11th' && onAssignEnhancement && (
+          <UnitEnhancementSection unit={unit} army={army} onAssign={onAssignEnhancement} />
+        )}
         {modelGroups ? (
           isCrucible ? (
             <CrucibleChoiceSections
@@ -151,7 +150,6 @@ export default function UnitDetailTab({
         ) : (
           <UnitCompositionSection unit={unit} onQuantityChange={handleQuantityChange} />
         )}
-
         {abilities.length > 0 && <UnitAbilitiesSection abilities={abilities} />}
       </div>
     </div>

@@ -159,7 +159,11 @@ describe('refusing allied units (10th edition)', () => {
       alliedUnits: [titan('a'), titan('b'), unaligned('u', LARGE + 1)],
     };
     expect(refused(eleventh, next)).toBeNull();
-    expect(eleventhEdition.getCompositionWarnings(next)).toEqual([]);
+    expect(
+      eleventhEdition
+        .getCompositionWarnings(next)
+        .filter((w) => w.kind === 'ally-limit' || w.kind === 'no-battleline')
+    ).toEqual([]);
     expect(getArmyCompositionWarnings(next).filter((w) => w.kind === 'ally-limit')).toEqual([]);
   });
 

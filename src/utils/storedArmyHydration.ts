@@ -1,19 +1,29 @@
-import type { Army, ArmyEdition, Unit, UnitRole } from '../types/army';
+import type {
+  Army,
+  ArmyEdition,
+  DetachmentMeta,
+  StoredEnhancement,
+  Unit,
+  UnitEnhancement,
+  UnitRole,
+} from '../types/army';
 import type { StoredArmy, StoredUnit } from '../types/storedArmy';
 import { ensureUniqueUnitIds } from './armyUnitIds';
 import { repriceArmyUnits } from './armyPricing';
 import { CATEGORIES } from './armyDefinitions';
 import type { UnitCategory } from './armyDefinitions';
+import { findDetachmentMeta } from './battleSize';
 import { formatRosterName, loadRoster, rosterKey } from './rosterLoader';
 import type { RosterRef } from './rosterLoader';
 import {
   KNOWN_ARMY_FIELDS,
   isValidQuantity,
   sanitizeArmyNote,
+  sanitizeEnhancement,
   sanitizeUnitWargear,
   sanitizeWargear,
 } from './storedArmyShape';
-import { getStoredRosterName } from './subFactions';
+import { getArmyDetachments, getDetachmentMetaList, getStoredRosterName } from './subFactions';
 import { normalizeStoredUnit } from './unitNormalize';
 import { compositionsMatch } from './unitUtils';
 
@@ -45,6 +55,50 @@ const toCounts = (value: unknown): Record<string, number> | undefined => {
   return counts;
 };
 
+/** Strips derived fields from an in-memory enhancement so only `{ detachment, id, name }` is stored. */
+const toStoredEnhancement = (value: unknown): StoredEnhancement | undefined => {
+  if (!isRecord(value)) return undefined;
+  return sanitizeEnhancement({
+    detachment: value.detachment,
+    id: value.id,
+    name: value.name,
+  }).enhancement;
+};
+
+/** Optional army-level detachment context used when hydrating stored 11th enhancements. */
+export interface EnhancementHydrationContext {
+  readonly detachments: readonly string[];
+  readonly metaList: readonly DetachmentMeta[];
+}
+
+const resolveStoredEnhancement = (
+  stored: StoredEnhancement | undefined,
+  context: EnhancementHydrationContext | undefined
+): UnitEnhancement | undefined => {
+  if (stored === undefined || context === undefined) return undefined;
+  const detLower = stored.detachment.toLowerCase();
+  const isSelected = context.detachments.some((name) => name.toLowerCase() === detLower);
+  if (!isSelected) return undefined;
+  const meta = findDetachmentMeta(stored.detachment, context.metaList);
+  if (meta === undefined) return undefined;
+  const enh = meta.enhancements.find((item) => item.id === stored.id);
+  if (enh === undefined) return undefined;
+  const points =
+    typeof enh.points === 'number' && Number.isFinite(enh.points) && enh.points > 0
+      ? enh.points
+      : 0;
+  return {
+    detachment: meta.name,
+    id: enh.id,
+    name: enh.name,
+    points,
+    ...(enh.upgrade === true ? { upgrade: true } : {}),
+    ...(Array.isArray(enh.grantsLeader) && enh.grantsLeader.length > 0
+      ? { grantsLeader: [...enh.grantsLeader] }
+      : {}),
+  };
+};
+
 const buildStoredUnit = (
   unit: Unit,
   datasheetId: string,
@@ -70,6 +124,8 @@ const buildStoredUnit = (
   // Same rule as `sanitizeStoredUnit`: a quantity it would drop is not stored (it reads as 1).
   if (isValidQuantity(unit.quantity) && unit.quantity !== 1) stored.quantity = unit.quantity;
   if (unit.isWarlord === true) stored.isWarlord = true;
+  const enhancement = toStoredEnhancement(unit.enhancement);
+  if (enhancement !== undefined) stored.enhancement = enhancement;
   return stored;
 };
 
@@ -236,6 +292,9 @@ const buildStub = (stored: RosteredUnit, category: UnitCategory): Unit => {
   if (stored.unitWargear !== undefined) stub.unitWargear = { ...stored.unitWargear };
   if (stored.quantity !== undefined) stub.quantity = stored.quantity;
   if (stored.isWarlord === true) stub.isWarlord = true;
+  if (stored.enhancement !== undefined) {
+    stub.enhancement = { ...stored.enhancement, points: 0 };
+  }
   return stub;
 };
 
@@ -279,7 +338,8 @@ const findCompositionShrink = (
 /** The current datasheet with the stored instance state on it, then repaired by `normalizeStoredUnit`. */
 const applyStoredState = (
   stored: RosteredUnit,
-  sheet: Unit
+  sheet: Unit,
+  enhancementContext?: EnhancementHydrationContext
 ): { unit: Unit; shrunk?: { fromModels: number; toModels: number } } => {
   // Share the cached datasheet's nested objects (no deep copy), but never inherit instance state.
   const unit: Unit = { ...sheet };
@@ -291,6 +351,7 @@ const applyStoredState = (
   delete unit.quantity;
   delete unit.isWarlord;
   delete unit.missingDatasheet;
+  delete unit.enhancement;
   unit.id = stored.instanceId;
   unit.datasheetId = sheet.id;
   unit.roster = stored.roster;
@@ -334,6 +395,8 @@ const applyStoredState = (
   const beforeComposition = unit.composition;
   unit.quantity = stored.quantity ?? 1;
   if (stored.isWarlord === true) unit.isWarlord = true;
+  const resolvedEnhancement = resolveStoredEnhancement(stored.enhancement, enhancementContext);
+  if (resolvedEnhancement !== undefined) unit.enhancement = resolvedEnhancement;
   const normalized = normalizeStoredUnit(unit);
   const shrunk = findCompositionShrink(
     beforeComposition,
@@ -352,12 +415,13 @@ const applyStoredState = (
 export const hydrateUnit = (
   stored: RosteredUnit,
   index: RosterIndex | null,
-  category: UnitCategory
+  category: UnitCategory,
+  enhancementContext?: EnhancementHydrationContext
 ): HydratedUnit => {
   if (index === null) return { unit: buildStub(stored, category), status: 'rosterFailed' };
   const found = findDatasheet(stored, index);
   if (found === null) return { unit: buildStub(stored, category), status: 'missing' };
-  const applied = applyStoredState(stored, found.sheet);
+  const applied = applyStoredState(stored, found.sheet, enhancementContext);
   return {
     unit: applied.unit,
     status: found.relinked ? 'relinked' : 'found',
@@ -428,13 +492,18 @@ export const hydrateArmyWithRosters = (
   const missing: UnitReport[] = [];
   const relinked: UnitReport[] = [];
   const shrunk: CompositionShrink[] = [];
+  const enhancementContext: EnhancementHydrationContext = {
+    detachments: getArmyDetachments(stored),
+    metaList: getDetachmentMetaList(stored.faction, stored.subFaction, stored.edition),
+  };
   const hydrateCategory = (category: UnitCategory): Unit[] =>
     stored[category].map((entry: StoredUnit): Unit => {
       const unit: RosteredUnit = withRoster(entry, stored);
       const result: HydratedUnit = hydrateUnit(
         unit,
         indexes.get(rosterKey(stored.edition, unit.roster)) ?? null,
-        category
+        category,
+        enhancementContext
       );
       const report: UnitReport = {
         armyId: stored.id,
@@ -569,6 +638,7 @@ export type ChoiceLossKind =
   | 'options'
   /** A wargear pick whose model group or option the datasheet no longer has. */
   | 'wargear'
+  | 'enhancement'
   | 'warlord';
 
 export interface ChoiceLoss {
@@ -674,6 +744,14 @@ const compareUnitChoices = (
   }
   if (chosen.isWarlord === true && hydrated.isWarlord !== true) {
     losses.push(loss('warlord', 'it is no longer the Warlord'));
+  }
+  if (chosen.enhancement !== undefined && hydrated.enhancement === undefined) {
+    losses.push(
+      loss(
+        'enhancement',
+        `enhancement "${chosen.enhancement.name}" is no longer available and was removed`
+      )
+    );
   }
   return losses;
 };

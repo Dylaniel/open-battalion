@@ -14,7 +14,7 @@ Business logic lives here, not in components. Components render and call these f
 |---|---|
 | `armyDefinitions.ts` | The unit categories (`CATEGORIES`, checked against `Army` and `StoredArmy`), `getArmyUnits`, `isValidPoints` and `inListOrder` (the card order). Imports types only, so any module may import it |
 | `unitUtils.ts` | Points, model counts, min size, `hasSizeRaisedMin`, ids, `SUPPORTED_FACTIONS` (from `data/factions.ts`), `createArmyUnit`, `copyArmyUnit`, `describeUnitComposition`, `getStartingComposition`. Imports `typeItems.ts` and `modelTypes.ts` for paid wargear, so neither may import it |
-| `armyPricing.ts` | 11th `copyPointTiers` pricing: ordinals, `repriceArmyUnits`, `calculateScaledArmyPoints`, `getArmyPickerPrice` |
+| `armyPricing.ts` | 11th `copyPointTiers` and enhancement pricing: `getEnhancementPoints`, `repriceArmyUnits`, `calculateScaledArmyPoints`, `getArmyPickerPrice` |
 | `resolveUnit.ts` | A [Crucible] character as its picks make it: `resolveUnit` (statlines, abilities, weapons), `describePickChanges`, `getStatlines`. For drawing only |
 | `itemEffects.ts` | What held items change on the statlines (`ModelGroup.itemEffects`, `Unit.itemEffects`; types in `../types/itemEffect.ts`): `drawItemEffects` (numbers, notes, marks per statline), the picker's default squad and Battle Mode's item save cards. An empty type shows what its first model would have |
 | `crucibleView.ts` | [Crucible] unit screen helpers: pick change/keyword/weapon-profile lines, companion limit notes, `weaponStep` footers, empty-section text, ordered `getCrucibleSections` |
@@ -23,19 +23,21 @@ Business logic lives here, not in components. Components render and call these f
 | `rosterLoader.ts` | `loadRoster(roster, edition)`: a faction's or chapter's units plus the generic ones, cached per edition; `isKnownRoster`; `rosterKey` and `formatRosterName` (a roster name means nothing without its edition); `loadPickerUnits` (generic units when a load fails) |
 | `chapterRoster.ts` | `composeChapterRoster`: base faction units plus a chapter's overlay; `getChapterOverlay` |
 | `subFactions.ts` | Faction/chapter rules, `getDetachmentOptions`, `getDetachmentMetaList`, `getArmyDetachments`, per edition |
-| `battleSize.ts` | 11th Battle Size presets, DP budget, `canAddDetachment` (refusals incl. 3DP Incursion), `formatDpStatus`, `formatDetachmentSummary` |
+| `battleSize.ts` | 11th Battle Size presets, DP budget, `canAddDetachment`, `formatDpStatus`, `formatDetachmentSummary` |
 | `factionChange.ts` | A change of faction or chapter: refused while the army holds a datasheet the new roster doesn't have (matched by name; one the picker hides still counts), or when that roster can't be loaded; the warning for an army that already holds one |
 | `rosterConversion.ts` | After that change every unit takes the new roster's datasheet, with the same models: picks kept by id, or by item name where there is room, the rest named in a notice; standard gear the new version only offers becomes a pick; refused if a unit can't keep its models or weapons (judged on findings) or an army limit breaks. Also the army list's notice (`shownListNotice`) |
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
 | `uniqueDatasheets.ts` | `dedupeIdenticalDatasheets`: the picker lists identical datasheets once; `withoutInPlayOnly`: it leaves out `inPlayOnly` ones |
 | `armyCategories.ts` | Category name to unit roles and army arrays, `isOfferedUnder` (allied units by `allyGroup` under Allied Units only), and the inverse: `moveUnitsToRoleSections` moves a saved or imported unit to its datasheet's section, with the message for it |
-| `armyLimits.ts` | The 4,000-point ceiling, the 10-army limit (with the per-edition counts shown when full), `getArmyTotalPoints`, and the army limits on adding (`keepWithinArmyLimits`: [Crucible], copies of a datasheet, units kept apart, allied units, `armyMax`, ceiling) |
+| `armyLimits.ts` | 4,000-pt ceiling, 10-army limit, `getArmyTotalPoints`, add/edit refusals ([Crucible], 10th/11th copies, exclusions, allies, `armyMax`, ceiling) |
 | `allyLimits.ts` | Allied unit limits (`Unit.allyGroup`, `AllyRules.factionAllyCaps`): Unaligned and faction-specific allied points caps by army points limit, Titan count, and no Titan beside an Unaligned unit. Refusals (`getAllyGrowthError`) and warnings (`getAllyBreaches`) share the same rules from the edition's `allyRules` |
 | `armyActions.ts` | What add, Duplicate (refusing `inPlayOnly`), Make Warlord and delete do to an army: the new army, why it was refused, and what else changed (the Warlord mark moved) |
 | `armyRules.ts` | Which units must be the Warlord, can't be (allied units always barred), or can't be in an army together: refusals, breaches and the automatic mark. Names come from the edition's `armyRules` |
 | `unitCopyLimits.ts` | Copies of a datasheet (3, 6, or 1 for a unique one): which names count together, which datasheets the army's Warlord makes Battleline, the counts and the refusal line. Numbers and names come from the edition's `copyLimits` |
 | `armyForm.ts` | Army form checks (11th multi-detachment), `buildNewArmy`, `applyArmyEdit` (keeps id/edition), `parsePointsText` |
-| `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, allied units (via optional `allyRules` from the edition definition, default `null`), and loaded or imported armies that break a Warlord or exclusion rule or are over a copies, [Crucible] or `armyMax` limit |
+| `armyCompositionWarnings.ts` | Non-blocking 10th warnings (optional `allyRules`/`copyLimits`/`armyRules`): Warlord, Battleline, copies, allies, [Crucible], `armyMax` |
+| `armyCompositionWarnings11e.ts` | Leaf 11th module: enhancement predicates, `(Upgrade)` cap counter, Battle Size copy caps/refusals, `get11thCompositionWarnings` (no `no-battleline`) |
+| `enhancements.ts` | 11th enhancement listing, `canAssignEnhancement`, `assignEnhancement` (reprices, enforces 4,000-pt ceiling) |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |
 | `invulnerableSave.ts` | How the invulnerable save is shown, built from the statline fields: the starred value, the lines under a statline, the picker's lines where models differ or only an extra statline has one, Battle Mode's cards, and which ability lines the number replaces. Why: `designs/21.30-names-and-numbers-shown.md` |
 | `abilityDisplay.ts` | `abilityParts`, `groupAbilitiesByChoice`, `crucibleOptionAbilityLine` (blank-text and Crucible label de-dupe) |

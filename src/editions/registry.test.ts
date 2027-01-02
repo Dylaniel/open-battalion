@@ -131,13 +131,16 @@ describe('10th edition', () => {
 });
 
 describe('11th edition', () => {
-  it('has empty tables and no warnings', () => {
+  it('has empty tables and uses 11th composition warnings without no-battleline', () => {
     expect(eleventh.factions).toEqual([]);
     expect(eleventh.subFactions).toEqual({});
     expect(eleventh.detachments).toEqual({});
     expect(eleventh.chapterOverlays).toEqual({});
     expect(eleventh.genericUnits).toEqual([]);
-    expect(eleventh.getCompositionWarnings(army)).toEqual([]);
+    const warnings = eleventh.getCompositionWarnings({ ...army, edition: '11th', battleline: [] });
+    expect(warnings.some((w) => w.kind === 'no-battleline')).toBe(false);
+    expect(warnings.some((w) => w.kind === 'no-warlord-designated')).toBe(true);
+    expect(warnings.some((w) => w.kind === 'datasheet-limit')).toBe(true);
   });
 
   it('shares no table or importer with 10th', () => {

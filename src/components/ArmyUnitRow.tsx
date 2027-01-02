@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Unit } from '../types/army';
+import { getEnhancementPoints } from '../utils/armyPricing';
 import { describeUnitComposition, getSafeUnitPoints } from '../utils/unitUtils';
 import { getUnitTypeWarnings } from '../utils/unitTypeWargear';
 import PointsBadge from './PointsBadge';
@@ -56,6 +57,11 @@ export default function ArmyUnitRow({
           {copyOrdinal !== undefined && (
             <span className="rounded border border-of-border-strong bg-of-surface px-1.5 py-0.5 text-[10px] font-semibold text-of-muted dark:border-of-border-strong-dark dark:bg-of-surface-dark dark:text-of-muted-dark">
               Copy #{copyOrdinal}
+            </span>
+          )}
+          {unit.missingDatasheet !== true && unit.enhancement !== undefined && (
+            <span className="rounded border border-of-primary/40 bg-of-nav-active-bg px-1.5 py-0.5 text-[10px] font-semibold text-of-nav-active-ink dark:border-of-primary-dark/40 dark:bg-of-nav-active-bg-dark dark:text-of-nav-active-ink-dark">
+              {unit.enhancement.name} (+{getEnhancementPoints(unit)} pts)
             </span>
           )}
         </div>
