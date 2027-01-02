@@ -246,7 +246,7 @@ function parseKeywordsFromColumn(lines: string[]): string[] {
     .filter((part) => part.length > 0);
 }
 
-function extractKeywordBand(lines: string[]): {
+function extractKeywordBand(lines: string[], rightAnchorRe?: RegExp): {
   body: string[];
   keywords: string[];
   factionKeywords: string[];
@@ -269,19 +269,38 @@ function extractKeywordBand(lines: string[]): {
   const start = Math.min(...startCandidates);
   const preBand = cleanLines.slice(0, start);
   const band = cleanLines.slice(start);
-  const fCol = colOf(band, /\bFACTION KEYWORDS:/i, 10);
-  const leftBand = fCol !== null ? splitAt(band, fCol).left : band;
+  const rawFCol = colOf(band, /\bFACTION KEYWORDS:/i, 10);
+  // Snap `fCol` left by at most 2 chars into a clean whitespace gutter (fixes `tyranids.txt:11`
+  // `Tyranids` shifted 1 char left of `FACTION KEYWORDS:` after stripping `\b`).
+  const fkwBandIdx = band.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
+  const fCol =
+    rawFCol !== null && fkwBandIdx >= 0
+      ? snapToGutter(band.slice(fkwBandIdx), rawFCol)
+      : rawFCol;
+  const rawAnchorCol = rightAnchorRe ? colOf(cleanLines, rightAnchorRe, 20) : null;
+  const anchorCol = rawAnchorCol !== null ? snapToGutter(cleanLines, rawAnchorCol) : null;
+  // When `KEYWORDS:` sits in the left column beside an ongoing right-column `ABILITIES` /
+  // `UNIT COMPOSITION` block (e.g. `blood_angels.txt:6`, `masters-of-the-maelstrom`,
+  // `quartermaster-cadre-squad`, `death-rider-commissar`, `lukas-the-trickster`,
+  // `remote-sensor-tower`, Titans, Cerastus Knights), preserve the overlapping right-column text
+  // (up to `FACTION KEYWORDS:`) in `body`.
+  const rightKeepCol =
+    anchorCol !== null && (fCol === null || anchorCol <= fCol) ? anchorCol : null;
+  const kwLeftCol = rightKeepCol !== null ? rightKeepCol : fCol;
+  const leftBand = kwLeftCol !== null ? splitAt(band, kwLeftCol).left : band;
   const rightBand = fCol !== null ? splitAt(band, fCol).right : [];
   const kwStart = leftBand.findIndex((l) => KW_LABEL.test(l) && !/\bFACTION KEYWORDS:/i.test(l));
   const fkwStart = rightBand.findIndex((l) => /\bFACTION KEYWORDS:/i.test(l));
-  // When `FACTION KEYWORDS:` sits above the last weapon rows (e.g. Deathwing Command Squad,
-  // Long Fangs), keep the left side of the band before `KEYWORDS:` as part of `body`.
-  const bodyTail =
-    kwStart >= 0
-      ? leftBand.slice(0, kwStart)
-      : fCol !== null
-        ? leftBand
-        : [];
+  const bodyTail = band.map((raw, i) => {
+    const isBeforeKw = kwStart >= 0 ? i < kwStart : fCol !== null;
+    const leftPart = isBeforeKw ? (leftBand[i] ?? '') : '';
+    const isBeforeFkw = fkwStart >= 0 ? i < fkwStart : true;
+    const rightPart =
+      rightKeepCol !== null && isBeforeFkw && raw.length > rightKeepCol
+        ? raw.slice(rightKeepCol)
+        : '';
+    return rightPart ? `${leftPart.padEnd(rightKeepCol!)}${rightPart}` : leftPart;
+  });
   const body = [...preBand, ...bodyTail];
   const keywords = kwStart >= 0 ? parseKeywordsFromColumn(leftBand.slice(kwStart)) : [];
   const factionKeywords = fkwStart >= 0 ? parseKeywordsFromColumn(rightBand.slice(fkwStart)) : [];
@@ -965,8 +984,9 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
     const back = candidateBack && !isFrontPageText(candidateBack.text) ? candidateBack : null;
     const issues: PackIssue[] = [];
 
-    // Front page: extract keyword band first, then split body horizontally at ABILITIES.
-    const frontKw = extractKeywordBand(lines);
+    // Front page: extract keyword band first (preserving overlapping right-column ABILITIES),
+    // then split body horizontally at ABILITIES.
+    const frontKw = extractKeywordBand(lines, /\b(?:CORE ABILITIES|ARMY RULES|ABILITIES)\b/);
     const headerLineIdx = frontKw.body.findIndex((l) => STAT_HEADER.test(l));
     const preBody = frontKw.body.slice(0, headerLineIdx);
     const statAndRest = frontKw.body.slice(headerLineIdx);
@@ -1067,7 +1087,9 @@ export function parseFactionPack(file: string, rawText: string): FactionPackCard
     const backPageNum = back?.page ?? front.page;
 
     if (backPageSource) {
-      const kwExtracted = back ? extractKeywordBand(backPageSource) : { body: backPageSource, keywords: [] as string[], factionKeywords: [] as string[], foundKeywords: false, foundFactionKeywords: false };
+      const kwExtracted = back
+        ? extractKeywordBand(backPageSource, /\b(?:UNIT COMPOSITION|WARGEAR ABILITIES)\b/)
+        : { body: backPageSource, keywords: [] as string[], factionKeywords: [] as string[], foundKeywords: false, foundFactionKeywords: false };
       if (back) backKw = kwExtracted;
       const rightCols = back
         ? [

@@ -698,4 +698,51 @@ describe('faction pack precedence in buildUnit', () => {
     expect(card.sheet.statlines[0].name).toBe('ALPHA WITH GUNS AND JUMP PACKS');
     expect(card.sheet.keywords).toEqual(['Vehicle', 'Imperium', 'Cerastus', 'Alpha']);
   });
+
+  it('Round 14: preserves right-column ABILITIES and UNIT COMPOSITION overlapping KEYWORDS, and snaps FACTION KEYWORDS left for shifted lines', () => {
+    const doc = [
+      'ROUND FOURTEEN',
+      'M  T  SV  W  LD  OC',
+      '8" 9 2+ 8 6+ 3',
+      '',
+      'MELEE WEAPONS            RANGE A WS S AP D      ABILITIES',
+      'Talons                   Melee 7 3+ 8 -2 3      Reprisal: Once per turn,',
+      '                                                when targeted, fight back.',
+      'KEYWORDS: Vehicle, Walker, Imperium,            Magna-grapple: Add 2 to',
+      '          Dreadnought                           Charge rolls vs Vehicles.',
+      '',
+      '                                                WARGEAR ABILITIES',
+      '                                                Smoke Launchers: Gain Smoke.',
+      '',
+      '                                                    FACTION KEYWORDS:',
+      '                                                   Adeptus Astartes',
+      '\f',
+      'ROUND FOURTEEN',
+      '',
+      'WARGEAR OPTIONS                                 UNIT COMPOSITION',
+      '■ None                                          ■ 1 Leader',
+      '                                                This model is equipped with: pistol;',
+      'KEYWORDS: Vehicle, Walker, Imperium             close combat weapon.',
+      '',
+      '                                                    FACTION KEYWORDS:',
+      '                                                   Adeptus Astartes',
+      '\f',
+    ].join('\n');
+    const [card] = parseFactionPack('test.txt', doc);
+    expect(card.sheet.keywords).toEqual(['Vehicle', 'Walker', 'Imperium', 'Dreadnought']);
+    expect(card.sheet.factionKeywords).toEqual(['Adeptus Astartes']);
+    expect(card.sheet.abilities.find((a) => a.name === 'Reprisal')?.text).toBe(
+      'Once per turn, when targeted, fight back.'
+    );
+    expect(card.sheet.abilities.find((a) => a.name === 'Magna-grapple')?.text).toBe(
+      'Add 2 to Charge rolls vs Vehicles.'
+    );
+    expect(card.sheet.abilities.find((a) => a.name === 'Smoke Launchers')).toMatchObject({
+      type: 'wargear',
+      text: 'Gain Smoke.',
+    });
+    expect(card.sheet.loadout).toEqual([
+      'This model is equipped with: pistol; close combat weapon.',
+    ]);
+  });
 });
