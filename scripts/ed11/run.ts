@@ -167,6 +167,7 @@ export function run(repoRoot: string, args: string[], log: (line: string) => voi
       waha: read.waha.units,
       updates: sources.updates,
       rulings: sources.rulings,
+      weaponNames: sources.weaponNames,
       wargearNames: sources.wargearNames,
     },
     options.factions

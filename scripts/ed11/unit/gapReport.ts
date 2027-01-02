@@ -84,6 +84,8 @@ export const KINDS: Record<string, string> = {
   'no-update-page': 'No official update page was read',
   'ruling-unused': 'A hand-made ruling that had no effect',
   'ruling-applied': 'A value set by a hand-made ruling',
+  'weapon-name': 'Two weapon names taken as the same weapon, confirmed by hand',
+  'weapon-name-unused': 'A hand-confirmed weapon name that had no effect',
   'wargear-name': 'Two names taken as the same item, confirmed by hand',
   'wargear-name-unused': 'A hand-confirmed item name that had no effect',
   'add-on-price': 'A price added to a squad rather than for a whole squad',

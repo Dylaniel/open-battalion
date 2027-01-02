@@ -652,13 +652,30 @@ export function compareWargear(input: Comparison, findings: Findings): void {
   const context = { input, structured, rest, reads, holdings, names, findings };
   for (const candidate of candidates) compareSwap(candidate, context);
 
+  const uniformByModel = new Map<
+    string | null,
+    StructuredWargear['uniform'][number]['choices']
+  >();
   for (const rule of wargear.uniform) {
+    const choices = uniformByModel.get(rule.modelId) ?? [];
+    choices.push(...rule.choices);
+    uniformByModel.set(rule.modelId, choices);
+  }
+  for (const choices of Array.from(uniformByModel.values())) {
     // The rule binds only the models that take no substitute choice.
-    const words = (substitute: boolean): string =>
-      rule.choices
-        .filter((c) => c.substitute === substitute)
-        .map((c) => c.items.map((i) => shown(keyOf(i.itemId))).join(' + ') || 'nothing')
-        .join(' or ');
+    const words = (substitute: boolean): string => {
+      const distinct: string[] = [];
+      const seen = new Set<string>();
+      for (const c of choices) {
+        if (c.substitute !== substitute) continue;
+        const label = c.items.map((i) => shown(keyOf(i.itemId))).join(' + ') || 'nothing';
+        if (!seen.has(label)) {
+          seen.add(label);
+          distinct.push(label);
+        }
+      }
+      return distinct.join(' or ');
+    };
     const except = words(true);
     const rawValues: ReportStatements = {
       kdc: `all models alike: ${words(false)}${except && `, except those that take ${except}`}`,

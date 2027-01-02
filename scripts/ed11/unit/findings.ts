@@ -33,6 +33,8 @@ export class Findings {
   readonly ruled = new Set<string>();
   /** The hand-confirmed wargear names applied. */
   readonly namesUsed = new Set<object>();
+  /** The hand-confirmed weapon names applied. */
+  readonly weaponNamesUsed = new Set<object>();
 
   /** `rulings` are this unit's, by path. */
   constructor(rulings: ReadonlyMap<string, unknown> = new Map()) {

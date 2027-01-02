@@ -1222,4 +1222,97 @@ describe('28.00 summed printed limits and printed limit precedence', () => {
       'check by hand against the structured options: "Something too complex to read."',
     ]);
   });
+
+  it('states "no such limit read from the printed sentences" for text sources on a uniform item', () => {
+    const wargear: StructuredWargear = {
+      ...structured([]),
+      uniform: [
+        {
+          modelId: 'keeper',
+          choices: [
+            { substitute: false, items: [{ itemId: 'rake', count: 1 }] },
+            { substitute: false, items: [{ itemId: 'hoe', count: 1 }] },
+          ],
+        },
+      ],
+    };
+    const findings = new Findings();
+    compareWargear({ wargear, texts: [gdc([], []), waha([], [])], models: [keeper], squads: [] }, findings);
+    const uniform = findings.list.filter((f) => f.kind === 'wargear-limit');
+    expect(uniform).toEqual([
+      {
+        category: 'disagreement',
+        kind: 'wargear-limit',
+        path: 'wargear.structured',
+        values: {
+          kdc: 'all models alike: Rake or Hoe',
+          gdc: 'no such limit read from the printed sentences',
+          wahapedia: 'no such limit read from the printed sentences',
+        },
+        odd: [],
+        result: 'all models alike: Rake or Hoe',
+      },
+    ]);
+  });
+
+  it('merges multiple uniform rules for the same modelId into one item with distinct choices in order', () => {
+    const other: ModelType = {
+      ...keeper,
+      id: 'warden',
+      name: 'Warden',
+      keys: ['warden'],
+    };
+    const wargear: StructuredWargear = {
+      ...structured([]),
+      uniform: [
+        {
+          modelId: 'keeper',
+          choices: [
+            { substitute: false, items: [{ itemId: 'rake', count: 1 }] },
+            { substitute: true, items: [{ itemId: 'flag', count: 1 }] },
+            { substitute: true, items: [{ itemId: 'net', count: 1 }] },
+          ],
+        },
+        {
+          modelId: 'keeper',
+          choices: [
+            { substitute: true, items: [{ itemId: 'flag', count: 1 }] },
+            { substitute: true, items: [{ itemId: 'bell', count: 1 }] },
+            { substitute: false, items: [{ itemId: 'hoe', count: 1 }] },
+          ],
+        },
+        {
+          modelId: 'warden',
+          choices: [{ substitute: false, items: [{ itemId: 'lamp', count: 1 }] }],
+        },
+      ],
+    };
+    const findings = new Findings();
+    compareWargear({ wargear, texts: [gdc([], [])], models: [keeper, other], squads: [] }, findings);
+    const uniform = findings.list.filter((f) => f.kind === 'wargear-limit');
+    expect(uniform).toEqual([
+      {
+        category: 'disagreement',
+        kind: 'wargear-limit',
+        path: 'wargear.structured',
+        values: {
+          kdc: 'all models alike: Rake or Hoe, except those that take Flag or Net or Bell',
+          gdc: 'no such limit read from the printed sentences',
+        },
+        odd: [],
+        result: 'all models alike: Rake or Hoe, except those that take Flag or Net or Bell',
+      },
+      {
+        category: 'disagreement',
+        kind: 'wargear-limit',
+        path: 'wargear.structured',
+        values: {
+          kdc: 'all models alike: Lamp',
+          gdc: 'no such limit read from the printed sentences',
+        },
+        odd: [],
+        result: 'all models alike: Lamp',
+      },
+    ]);
+  });
 });

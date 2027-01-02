@@ -1,7 +1,7 @@
 // Builds one unit record from its official card(s) and its matched records, and collects what
 // the report must list about it.
 
-import type { WargearName } from '../aliases';
+import type { WargearName, WeaponName } from '../aliases';
 import type { FactionPackCard } from '../factionPack';
 import type { GdcUnit } from '../gdc';
 import { isObject, recordList, stringList } from '../json';
@@ -58,6 +58,7 @@ export interface BuildContext {
   official: OfficialUnit[];
   slugs: SlugIndex;
   rulings: Ruling[];
+  weaponNames?: WeaponName[];
   wargearNames?: WargearName[];
 }
 
@@ -234,7 +235,12 @@ export function buildUnit(input: UnitInput, context: BuildContext): BuiltUnit {
   const statlines = buildStatlines(sheets, models, profileNames, findings, pack);
   const keywords = voteKeywords(sheets, 'keywords', findings, pack);
   const factionKeywords = voteKeywords(sheets, 'factionKeywords', findings, pack);
-  const allWeapons = buildWeapons(sheets, findings, pack);
+  const allWeapons = buildWeapons(
+    sheets,
+    findings,
+    pack,
+    (context.weaponNames ?? []).filter((n) => n.unit === official.id)
+  );
   const addedOnly = kdc ? addedOnlyItems(kdc) : new Set<string>();
   const isAdded = (w: Weapon): boolean =>
     w.itemIds.length > 0 && w.itemIds.every((i) => addedOnly.has(i));

@@ -3,8 +3,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseAliases, parseRuleNames, parseWargearNames } from './aliases';
-import type { Alias, RuleName, WargearName } from './aliases';
+import { parseAliases, parseRuleNames, parseWargearNames, parseWeaponNames } from './aliases';
+import type { Alias, RuleName, WargearName, WeaponName } from './aliases';
 import { parseTable } from './csv';
 import type { FactionPackFile } from './factionPack';
 import { FACTIONS, FACTION_SLUGS } from './factions';
@@ -37,6 +37,7 @@ export interface Sources {
   wahaTables: WahaTables;
   wahaRulesTables?: WahaRulesTables;
   aliases: Alias[];
+  weaponNames?: WeaponName[];
   wargearNames: WargearName[];
   ruleNames?: RuleName[];
   /** Plain text of the official update page of each faction being built that has one. */
@@ -184,6 +185,7 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
 
   const aliasText = data.text('aliases.json');
   const aliases = parseAliases(aliasText, '11th/aliases.json');
+  const weaponNames = parseWeaponNames(aliasText, '11th/aliases.json');
   const wargearNames = parseWargearNames(aliasText, '11th/aliases.json');
   const ruleNames = parseRuleNames(aliasText, '11th/aliases.json');
   const updates: Record<string, string> = {};
@@ -210,6 +212,7 @@ export function loadSources(dataRoot: string, built: string[] = FACTION_SLUGS): 
     wahaTables,
     ...(wahaRulesTables && { wahaRulesTables }),
     aliases,
+    weaponNames,
     wargearNames,
     ruleNames,
     updates,
