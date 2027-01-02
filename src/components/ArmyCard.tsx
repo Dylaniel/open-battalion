@@ -5,7 +5,8 @@ import type { Army } from '../types/army';
 import { getEdition } from '../editions/registry';
 import { getArmyTotalPoints } from '../utils/armyLimits';
 import { READ_ONLY_REASON, listPermissions } from '../utils/readOnlyList';
-import { formatFactionLabel } from '../utils/subFactions';
+import { formatDetachmentSummary } from '../utils/battleSize';
+import { formatFactionLabel, getArmyDetachments } from '../utils/subFactions';
 import ActionButton from './ActionButton';
 import ConfirmDialog from './ConfirmDialog';
 import PointsBadge from './PointsBadge';
@@ -26,6 +27,8 @@ export default function ArmyCard({ army, onDelete, onView, onEdit, readOnly }: A
   const currentPoints = getArmyTotalPoints(army);
   const isOverPoints = currentPoints > army.points;
   const [confirming, setConfirming] = useState(false);
+  const detachments = getArmyDetachments(army);
+  const detLabel = detachments.length > 1 ? 'Detachments' : 'Detachment';
   const metaCls = 'mb-1 text-sm text-of-muted dark:text-of-muted-dark';
 
   // A question that read-only takes away must not come back by itself.
@@ -48,7 +51,9 @@ export default function ArmyCard({ army, onDelete, onView, onEdit, readOnly }: A
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1 break-words">
           <div className={metaCls}>Faction: {formatFactionLabel(army)}</div>
-          <div className={metaCls}>Detachment: {army.detachment}</div>
+          <div className={`${metaCls} break-words`}>
+            {detLabel}: {formatDetachmentSummary(army)}
+          </div>
           {army.note && <div className={`${metaCls} line-clamp-3`}>Note: {army.note}</div>}
         </div>
         {/* -mr-4 cancels the card's padding, so the bookmark sits flush with its right edge. */}

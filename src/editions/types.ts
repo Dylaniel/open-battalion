@@ -1,4 +1,4 @@
-import type { Army, ArmyEdition, Unit } from '../types/army';
+import type { Army, ArmyEdition, DetachmentMeta, Unit } from '../types/army';
 import type { ArmyCompositionWarning } from '../utils/armyCompositionWarnings';
 import type { ChapterOverlay } from './chapterOverlays';
 
@@ -92,6 +92,10 @@ export interface EditionDefinition {
   readonly subFactions: Readonly<Record<string, string[]>>;
   /** Faction or sub-faction -> its own detachments. */
   readonly detachments: Readonly<Record<string, string[]>>;
+  /** Optional metadata (DP cost, Force Dispositions, UNIQUE tags, enhancements) keyed by faction/sub-faction. */
+  readonly detachmentMeta?: Readonly<Record<string, readonly DetachmentMeta[]>>;
+  /** When true, a sub-faction present in `detachments`/`detachmentMeta` replaces the parent list instead of unioning. */
+  readonly explicitSubFactionDetachments?: boolean;
   /** Chapter -> the base roster it imports. */
   readonly chapterOverlays: Readonly<Record<string, ChapterOverlay>>;
   readonly importFactionFile: FileImporter;

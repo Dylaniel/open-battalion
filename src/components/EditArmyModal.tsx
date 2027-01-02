@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { Army } from '../types/army';
+import { Army, BattleSize } from '../types/army';
 import ArmyNoteField from './ArmyNoteField';
+import ArmyPointsField from './ArmyPointsField';
 import FactionSelects from './FactionSelects';
 import FormDialog from './FormDialog';
 import { getArmyFormError, parsePointsText } from '../utils/armyForm';
 import { createFactionChangeGate } from '../utils/factionChange';
 import { submitArmyEdit, type ArmyEditOutcome } from '../utils/rosterConversion';
+import { getArmyDetachments } from '../utils/subFactions';
 import { getEdition } from '../editions/registry';
 import ActionButton from './ActionButton';
 import { FORM_FIELD_CLASS, FORM_LABEL_CLASS } from './formStyles';
@@ -25,26 +27,22 @@ interface EditArmyModalProps {
   army: Army;
 }
 
-// Form state is seeded from `army` once, on mount. Parents mount this per open and
-// key it on army.id, so a cross-tab reload (new army object, same record) keeps the
-// typed text, while opening on another army or reopening starts from stored values.
+// Form state seeds once on mount (parent keys by army.id) so unrelated reloads keep typed text.
 export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditArmyModalProps) {
   const idPrefix = useId();
+  const isEleventh = army.edition === '11th';
   const [formData, setFormData] = useState({
     armyName: army.armyName,
     faction: army.faction,
     subFaction: army.subFaction,
     detachment: army.detachment,
+    detachments: isEleventh ? getArmyDetachments(army) : undefined,
+    battleSize: isEleventh ? ((army.battleSize ?? 'custom') as BattleSize) : undefined,
     note: army.note ?? '',
   });
-  // The raw text of the points field: kept as typed and checked on save (a number state would
-  // swallow "1.5", "0" or an empty field without telling the user).
+  // Raw points text checked on save (number state would swallow "1.5", "0" or empty silently).
   const [pointsText, setPointsText] = useState(String(army.points));
-
   const [error, setError] = useState<string | null>(null);
-
-  // A change of faction or chapter waits for the new roster (`factionChange.ts`). Any further
-  // edit, and closing the pop-up, drops the waiting check.
   const [checking, setChecking] = useState(false);
   const [gate] = useState(() => createFactionChangeGate(setChecking));
   useEffect(() => () => gate.cancel(), [gate]);
@@ -56,7 +54,7 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const points = parsePointsText(pointsText);
-    const problem = getArmyFormError({ ...formData, points });
+    const problem = getArmyFormError({ ...formData, edition: army.edition, points });
     setError(problem);
     if (problem !== null) return;
     const note = formData.note.trim() || undefined;
@@ -68,12 +66,8 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
     const { name, value } = e.target;
     gate.cancel();
     setError(null);
-
-    if (name === 'points') {
-      setPointsText(value);
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
-    }
+    if (name === 'points') setPointsText(value);
+    else setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   if (!isOpen) return null;
@@ -109,10 +103,13 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
           </div>
           <FactionSelects
             edition={army.edition}
+            battleSize={formData.battleSize}
+            points={parsePointsText(pointsText)}
             value={{
               faction: formData.faction,
               subFaction: formData.subFaction,
               detachment: formData.detachment,
+              detachments: formData.detachments,
             }}
             onChange={(next) => {
               gate.cancel();
@@ -120,21 +117,20 @@ export default function EditArmyModal({ isOpen, onClose, onSubmit, army }: EditA
               setFormData((prev) => ({ ...prev, ...next, subFaction: next.subFaction }));
             }}
           />
-          <div className="flex items-center mb-2">
-            <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-points`}>
-              Points Limit
-            </label>
-            <input
-              id={`${idPrefix}-points`}
-              name="points"
-              type="text"
-              inputMode="numeric"
-              value={pointsText}
-              onChange={handleInputChange}
-              className={INPUT_CLASS}
-              required
-            />
-          </div>
+          <ArmyPointsField
+            edition={army.edition}
+            label="Points Limit"
+            pointsText={pointsText}
+            battleSize={formData.battleSize}
+            required
+            onPointsChange={handleInputChange}
+            onBattleSizeSelect={(size, nextPoints) => {
+              gate.cancel();
+              setError(null);
+              setFormData((prev) => ({ ...prev, battleSize: size }));
+              if (nextPoints !== undefined) setPointsText(nextPoints);
+            }}
+          />
           <ArmyNoteField value={formData.note} onChange={handleInputChange} />
         </div>
         {error && (

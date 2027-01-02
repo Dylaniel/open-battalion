@@ -4,11 +4,14 @@ import path from 'path';
 import { FACTION_DETACHMENTS } from '../data/detachments';
 import { SUB_FACTIONS } from '../data/subFactions';
 import {
+  getArmyDetachments,
+  getDetachmentMetaList,
   getDetachmentOptions,
   getParentFaction,
   getRosterName,
   getStoredRosterName,
   isStoredChapter,
+  changeFaction,
   changeSubFaction,
   formatFactionLabel,
   getSubFactions,
@@ -16,6 +19,7 @@ import {
   resolveFactionSelection,
   unitMatchesArmy,
 } from './subFactions';
+import { fakeEleventhEdition } from './testEditions';
 import { SUPPORTED_FACTIONS, getFactionDataSlug } from './unitUtils';
 import { HAS_REAL_DATA, REAL_DATA_DIR } from './testRealData';
 
@@ -188,5 +192,103 @@ describe('a saved army’s chapter (task 11.02)', () => {
       expect(isStoredChapter('Space Marines', blank, edition), edition).toBe(false);
       expect(getStoredRosterName('Space Marines', blank, edition), edition).toBe('Space Marines');
     }
+  });
+});
+
+describe('11th explicit sub-faction detachments and multi-detachment form helpers (task 28.51)', () => {
+  it('replaces parent detachments when explicitSubFactionDetachments is true (no BA/BT union)', () => {
+    const restore = fakeEleventhEdition({
+      explicitSubFactionDetachments: true,
+      detachments: {
+        'Space Marines': ['Gladius Task Force', 'Blade of Ultramar'],
+        'Blood Angels': ['Gladius Task Force', 'Angelic Inheritors'],
+      },
+      detachmentMeta: {
+        'Space Marines': [
+          {
+            id: 'gladius',
+            name: 'Gladius Task Force',
+            dpCost: 3,
+            forceDispositions: ['TAKE AND HOLD'],
+            uniqueTags: [],
+            enhancements: [],
+          },
+          {
+            id: 'blade',
+            name: 'Blade of Ultramar',
+            dpCost: 2,
+            forceDispositions: ['PRIORITY ASSETS'],
+            uniqueTags: [],
+            enhancements: [],
+          },
+        ],
+        'Blood Angels': [
+          {
+            id: 'gladius',
+            name: 'Gladius Task Force',
+            dpCost: 3,
+            forceDispositions: ['TAKE AND HOLD'],
+            uniqueTags: [],
+            enhancements: [],
+          },
+          {
+            id: 'angelic',
+            name: 'Angelic Inheritors',
+            dpCost: 3,
+            forceDispositions: ['PRIORITY ASSETS'],
+            uniqueTags: [],
+            enhancements: [],
+          },
+        ],
+      },
+    });
+    try {
+      expect(getDetachmentOptions('Space Marines', undefined, '11th')).toEqual([
+        'Gladius Task Force',
+        'Blade of Ultramar',
+      ]);
+      expect(getDetachmentOptions('Space Marines', 'Blood Angels', '11th')).toEqual([
+        'Gladius Task Force',
+        'Angelic Inheritors',
+      ]);
+      expect(
+        getDetachmentMetaList('Space Marines', 'Blood Angels', '11th').map((m) => m.id)
+      ).toEqual(['gladius', 'angelic']);
+
+      const changed = changeSubFaction(
+        {
+          faction: 'Space Marines',
+          subFaction: undefined,
+          detachment: 'Blade of Ultramar',
+          detachments: ['Blade of Ultramar', 'Gladius Task Force'],
+        },
+        'Blood Angels',
+        '11th'
+      );
+      expect(changed).toEqual({
+        faction: 'Space Marines',
+        subFaction: 'Blood Angels',
+        detachment: 'Gladius Task Force',
+        detachments: ['Gladius Task Force'],
+      });
+      expect(changeFaction('Orks', true)).toEqual({
+        faction: 'Orks',
+        detachment: '',
+        detachments: [],
+      });
+    } finally {
+      restore();
+    }
+  });
+
+  it('getArmyDetachments prefers non-empty detachments array and falls back to detachment', () => {
+    expect(getArmyDetachments({ detachment: 'War Horde' })).toEqual(['War Horde']);
+    expect(
+      getArmyDetachments({
+        detachment: 'Assault Brethren',
+        detachments: ['Assault Brethren', 'Ironstorm Spearhead'],
+      })
+    ).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
+    expect(getArmyDetachments({ detachment: '', detachments: [] })).toEqual([]);
   });
 });

@@ -234,7 +234,7 @@ describe('parseAndValidateArmyJson: a file with no format (task 15.01)', () => {
 
 describe('parseAndValidateArmyJson: the file format and version (task 6.19e)', () => {
   it('refuses a schemaVersion above the known one as made by a newer version', () => {
-    for (const schemaVersion of [8, 99, 2.5e9]) {
+    for (const schemaVersion of [9, 99, 2.5e9]) {
       expectRejected(
         parse(referenceFile({ schemaVersion })),
         'made by a newer version of OpenBattalion'
@@ -258,8 +258,8 @@ describe('parseAndValidateArmyJson: the file format and version (task 6.19e)', (
     expectRejected(parseAndValidateArmyJson(infinite), '"schemaVersion" must be');
   });
 
-  it('reads schemaVersion 1 to 7', () => {
-    for (const schemaVersion of [1, 2, 3, 4, 5, 6, 7]) {
+  it('reads schemaVersion 1 to 8', () => {
+    for (const schemaVersion of [1, 2, 3, 4, 5, 6, 7, 8]) {
       expect(parse(referenceFile({ schemaVersion })).ok).toBe(true);
     }
   });
@@ -576,7 +576,7 @@ describe('serializeArmy (task 6.19e)', () => {
     const text = serializeArmy(army);
     expect(text).toBe(
       JSON.stringify(
-        { format: 'openbattalion-army', schemaVersion: 7, ...toStoredArmy(army) },
+        { format: 'openbattalion-army', schemaVersion: 8, ...toStoredArmy(army) },
         null,
         2
       )
@@ -613,7 +613,7 @@ describe('serializeArmy (task 6.19e)', () => {
     const army = { ...makeArmy(), format: 'hacked', schemaVersion: 99, extra: 'x' } as Army;
     const parsed = JSON.parse(serializeArmy(army));
     expect(parsed.format).toBe('openbattalion-army');
-    expect(parsed.schemaVersion).toBe(7);
+    expect(parsed.schemaVersion).toBe(8);
     expect('extra' in parsed).toBe(false);
   });
 
@@ -683,9 +683,9 @@ describe('wargear in export and import files (task 6.9b)', () => {
       ],
     });
 
-  it('writes schemaVersion 7 and a unit’s wargear, and leaves the field out of a unit without', () => {
+  it('writes schemaVersion 8 and a unit’s wargear, and leaves the field out of a unit without', () => {
     const parsed = JSON.parse(serializeArmy(withWargear()));
-    expect(parsed.schemaVersion).toBe(7);
+    expect(parsed.schemaVersion).toBe(8);
     expect(parsed.battleline[0].wargear).toEqual({
       boss: { 'weapon-fist': 1 },
       grunt: { 'weapon-axe': 2 },
@@ -741,9 +741,9 @@ describe('wargear in export and import files (task 6.9b)', () => {
     expect(expectOk(hostile).battleline[0].wargear).toEqual({ constructor: { ok: 1 } });
   });
 
-  it('refuses version 8 as made by a newer version, so no choice is dropped silently', () => {
+  it('refuses version 9 as made by a newer version, so no choice is dropped silently', () => {
     expectRejected(
-      parse(referenceFile({ schemaVersion: 8 })),
+      parse(referenceFile({ schemaVersion: 9 })),
       'made by a newer version of OpenBattalion'
     );
   });
@@ -782,7 +782,7 @@ describe('army note in export and import (task 9.01)', () => {
     const first = serializeArmy(makeArmy({ note: 'Regional GT' }));
     const parsed = expectOk(parseAndValidateArmyJson(first));
     const reExported = JSON.stringify(
-      { format: 'openbattalion-army', schemaVersion: 7, ...parsed },
+      { format: 'openbattalion-army', schemaVersion: 8, ...parsed },
       null,
       2
     );
@@ -810,10 +810,10 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
     ...extra,
   });
 
-  it('serializeAllArmies writes openbattalion-armies header, schemaVersion 7, known fields, note and empty list', () => {
+  it('serializeAllArmies writes openbattalion-armies header, schemaVersion 8, known fields, note and empty list', () => {
     expect(JSON.parse(serializeAllArmies([]))).toEqual({
       format: ARMIES_FILE_FORMAT,
-      schemaVersion: 7,
+      schemaVersion: 8,
       armies: [],
     });
 
@@ -840,7 +840,7 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
     const text = serializeAllArmies([dirty, second]);
     const parsed = JSON.parse(text);
     expect(parsed.format).toBe('openbattalion-armies');
-    expect(parsed.schemaVersion).toBe(7);
+    expect(parsed.schemaVersion).toBe(8);
     expect(parsed.armies).toHaveLength(2);
     expect(parsed.armies[0].note).toBe('GT Heat 1');
     expect(parsed.armies[0].battleline[0].wargear).toEqual({ boss: { 'weapon-fist': 1 } });
@@ -911,7 +911,7 @@ describe('all-armies export and parseAndValidateArmiesJson (task 9.02)', () => {
 
   it('refuses newer or invalid schemaVersion and gives clear cross-format errors', () => {
     const newer = parseAndValidateArmiesJson(
-      JSON.stringify(armiesEnvelope(undefined, { schemaVersion: 8 }))
+      JSON.stringify(armiesEnvelope(undefined, { schemaVersion: 9 }))
     );
     expect(newer.ok).toBe(false);
     if (!newer.ok) expect(newer.error).toContain('made by a newer version of OpenBattalion');
@@ -1048,7 +1048,7 @@ describe('the trimmed file format (schema version 5, task 15.10)', () => {
     const first = serializeArmy(mixedArmy());
     const read = expectOk(parseAndValidateArmyJson(first));
     const second = JSON.stringify(
-      { format: ARMY_FILE_FORMAT, schemaVersion: 7, ...read, id: 'id-in-the-file' },
+      { format: ARMY_FILE_FORMAT, schemaVersion: 8, ...read, id: 'id-in-the-file' },
       null,
       2
     );
@@ -1198,7 +1198,7 @@ describe('the edition of an imported army (task 11.02)', () => {
 });
 
 describe('unitWargear in export and import files (task 21.22)', () => {
-  it('exports schemaVersion 7 with unitWargear, round-trips cleanly, and drops hostile/invalid counts', () => {
+  it('exports schemaVersion 8 with unitWargear, round-trips cleanly, and drops hostile/invalid counts', () => {
     const army = makeArmy({
       battleline: [
         squad('u-1', {
@@ -1210,17 +1210,54 @@ describe('unitWargear in export and import files (task 21.22)', () => {
     });
     const text = serializeArmy(army);
     const parsed = JSON.parse(text);
-    expect(parsed.schemaVersion).toBe(7);
+    expect(parsed.schemaVersion).toBe(8);
     expect(parsed.battleline[0].unitWargear).toEqual({ banner: 1 });
     const imported = expectOk(parseAndValidateArmyJson(text));
     expect(imported.battleline[0].unitWargear).toEqual({ banner: 1 });
 
     const hostile = parseAndValidateArmyJson(
-      '{"format":"openbattalion-army","schemaVersion":7,"armyName":"A","faction":"Orks","detachment":"","points":10,' +
+      '{"format":"openbattalion-army","schemaVersion":8,"armyName":"A","faction":"Orks","detachment":"","points":10,' +
         '"battleline":[{"instanceId":"u","datasheetId":"d","roster":"Orks","name":"U",' +
         '"unitWargear":{"__proto__":1,"constructor":2,"prototype":3,"ok":1,"bad":-1}}]}'
     );
     expect(expectOk(hostile).battleline[0].unitWargear).toEqual({ ok: 1 });
     expect(warningOf(hostile)).toContain('invalid unit wargear count');
+  });
+});
+
+describe('11th multi-detachment and battleSize export/import (task 28.51)', () => {
+  it('omits detachments and battleSize on 10th exports and preserves them on 11th round-trips', () => {
+    const tenth = JSON.parse(
+      serializeArmy(
+        makeArmy({
+          edition: '10th',
+          detachments: ['War Horde'],
+          battleSize: 'strike-force',
+        })
+      )
+    );
+    expect('detachments' in tenth).toBe(false);
+    expect('battleSize' in tenth).toBe(false);
+
+    const restore = fakeEleventhEdition({ selectable: true });
+    try {
+      const eleventhArmy = makeArmy({
+        edition: '11th',
+        faction: 'Space Marines',
+        detachment: 'Assault Brethren',
+        detachments: ['Assault Brethren', 'Ironstorm Spearhead'],
+        battleSize: 'strike-force',
+      });
+      const text = serializeArmy(eleventhArmy);
+      const parsed = JSON.parse(text);
+      expect(parsed.schemaVersion).toBe(8);
+      expect(parsed.detachments).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
+      expect(parsed.battleSize).toBe('strike-force');
+      const imported = expectOk(parseAndValidateArmyJson(text));
+      expect(imported.detachments).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
+      expect(imported.battleSize).toBe('strike-force');
+    } finally {
+      restore();
+    }
   });
 });

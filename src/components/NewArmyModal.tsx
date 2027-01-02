@@ -1,8 +1,9 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { Army, ArmyEdition } from '../types/army';
+import { Army, ArmyEdition, BattleSize } from '../types/army';
 import ArmyNoteField from './ArmyNoteField';
+import ArmyPointsField from './ArmyPointsField';
 import FactionSelects from './FactionSelects';
 import ImportArmyPanel from './ImportArmyPanel';
 import { buildNewArmy, getArmyFormError, parsePointsText } from '../utils/armyForm';
@@ -31,11 +32,14 @@ export default function NewArmyModal({
   onSubmit,
 }: NewArmyModalProps) {
   const idPrefix = useId();
+  const isEleventh = edition === '11th';
   const [formData, setFormData] = useState({
     armyName: '',
     faction: '',
     subFaction: undefined as string | undefined,
     detachment: '',
+    detachments: isEleventh ? ([] as string[]) : undefined,
+    battleSize: isEleventh ? ('strike-force' as BattleSize) : undefined,
     note: '',
   });
   // The raw text of the points field, checked on Create (see EditArmyModal).
@@ -48,11 +52,19 @@ export default function NewArmyModal({
     const points = parsePointsText(pointsText);
     const problem = isArmyListFull(armyCount)
       ? ARMY_LIMIT_MESSAGE
-      : getArmyFormError({ ...formData, points });
+      : getArmyFormError({ ...formData, edition, points });
     setFormError(problem);
     if (problem !== null) return;
     onSubmit(buildNewArmy({ ...formData, points }, edition));
-    setFormData({ armyName: '', faction: '', subFaction: undefined, detachment: '', note: '' });
+    setFormData({
+      armyName: '',
+      faction: '',
+      subFaction: undefined,
+      detachment: '',
+      detachments: isEleventh ? [] : undefined,
+      battleSize: isEleventh ? 'strike-force' : undefined,
+      note: '',
+    });
     setPointsText('2000');
   };
 
@@ -95,31 +107,31 @@ export default function NewArmyModal({
         </div>
         <FactionSelects
           edition={edition}
+          battleSize={formData.battleSize}
+          points={parsePointsText(pointsText)}
           value={{
             faction: formData.faction,
             subFaction: formData.subFaction,
             detachment: formData.detachment,
+            detachments: formData.detachments,
           }}
           onChange={(next) => {
             setFormError(null);
             setFormData((prev) => ({ ...prev, ...next, subFaction: next.subFaction }));
           }}
         />
-        <div className="flex items-center mb-2">
-          <label className={FORM_LABEL_CLASS} htmlFor={`${idPrefix}-points`}>
-            {'Points'}
-          </label>
-          <input
-            id={`${idPrefix}-points`}
-            name="points"
-            type="text"
-            inputMode="numeric"
-            value={pointsText}
-            onChange={handleInputChange}
-            className={INPUT_CLASS}
-            placeholder="2000"
-          />
-        </div>
+        <ArmyPointsField
+          edition={edition}
+          label="Points"
+          pointsText={pointsText}
+          battleSize={formData.battleSize}
+          onPointsChange={handleInputChange}
+          onBattleSizeSelect={(size, nextPoints) => {
+            setFormError(null);
+            setFormData((prev) => ({ ...prev, battleSize: size }));
+            if (nextPoints !== undefined) setPointsText(nextPoints);
+          }}
+        />
         <ArmyNoteField value={formData.note} onChange={handleInputChange} />
         {formError && (
           <div role="alert" className="text-sm text-of-danger-ink dark:text-of-danger-ink-dark">

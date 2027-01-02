@@ -171,3 +171,81 @@ describe('applyArmyEdit and the edition (task 11.02)', () => {
     expect(applyArmyEdit(baseArmy({ edition }), { edition: undefined }).edition).toBe(edition);
   });
 });
+
+describe('11th multi-detachment and battleSize form helpers (task 28.51)', () => {
+  it('builds 11th armies with synced detachment, detachments[] and battleSize, while omitting them on 10th', () => {
+    const eleventh = buildNewArmy(
+      {
+        armyName: 'Strike List',
+        faction: 'Space Marines',
+        subFaction: undefined,
+        detachment: '',
+        detachments: ['Assault Brethren', 'Ironstorm Spearhead'],
+        battleSize: 'strike-force',
+        points: 2000,
+        note: '',
+      },
+      '11th'
+    );
+    expect(eleventh.detachment).toBe('Assault Brethren');
+    expect(eleventh.detachments).toEqual(['Assault Brethren', 'Ironstorm Spearhead']);
+    expect(eleventh.battleSize).toBe('strike-force');
+
+    const tenth = buildNewArmy(
+      {
+        armyName: 'Old List',
+        faction: 'Orks',
+        subFaction: undefined,
+        detachment: 'War Horde',
+        detachments: ['War Horde'],
+        battleSize: 'strike-force',
+        points: 2000,
+        note: '',
+      },
+      '10th'
+    );
+    expect('detachments' in tenth).toBe(false);
+    expect('battleSize' in tenth).toBe(false);
+  });
+
+  it('requires at least one detachment for 11th forms and syncs edits cleanly', () => {
+    expect(
+      getArmyFormError({
+        armyName: 'Strike List',
+        faction: 'Space Marines',
+        edition: '11th',
+        detachment: '',
+        detachments: [],
+        points: 2000,
+      })
+    ).toBe('Select at least one detachment before saving.');
+    expect(
+      getArmyFormError({
+        armyName: 'Strike List',
+        faction: 'Space Marines',
+        edition: '11th',
+        detachment: '',
+        detachments: ['Assault Brethren'],
+        points: 2000,
+      })
+    ).toBeNull();
+
+    const edited = applyArmyEdit(
+      baseArmy({ edition: '11th', detachments: ['A'], battleSize: 'incursion' }),
+      {
+        detachments: ['B', 'C'],
+        battleSize: 'custom',
+      }
+    );
+    expect(edited.detachment).toBe('B');
+    expect(edited.detachments).toEqual(['B', 'C']);
+    expect(edited.battleSize).toBe('custom');
+
+    const tenthEdited = applyArmyEdit(baseArmy({ edition: '10th' }), {
+      detachments: ['War Horde'],
+      battleSize: 'incursion',
+    });
+    expect('detachments' in tenthEdited).toBe(false);
+    expect('battleSize' in tenthEdited).toBe(false);
+  });
+});

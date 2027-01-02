@@ -1,4 +1,4 @@
-import { Army, ArmyEdition } from '../types/army';
+import { Army, ArmyEdition, DetachmentMeta } from '../types/army';
 import { getEdition } from '../editions/registry';
 
 // Every helper reads the tables of the edition it is given, normally the army's own.
@@ -45,18 +45,53 @@ export const resolveFactionSelection = (
   return subFaction === undefined ? { faction } : { faction, subFaction };
 };
 
-/** Detachments offered for a faction plus, if set, its sub-faction's own (no duplicates). */
+/**
+ * Detachments offered for a faction and optional sub-faction. When the edition sets
+ * `explicitSubFactionDetachments`, a sub-faction with its own entry replaces the parent list
+ * (11th BA/BT exclude some codex-chapter detachments); otherwise parent + sub-faction are unioned.
+ */
 export const getDetachmentOptions = (
   faction: string,
   subFaction: string | undefined,
   edition: ArmyEdition
 ): string[] => {
-  const { detachments } = getEdition(edition);
+  const { detachments, explicitSubFactionDetachments } = getEdition(edition);
   const own = has(detachments, faction) ? detachments[faction] : [];
-  const sub =
-    subFaction !== undefined && has(detachments, subFaction) ? detachments[subFaction] : [];
+  const hasSub = subFaction !== undefined && has(detachments, subFaction);
+  if (explicitSubFactionDetachments === true) {
+    return hasSub ? [...detachments[subFaction]] : [...own];
+  }
+  const sub = hasSub ? detachments[subFaction] : [];
   return [...own, ...sub.filter((det) => !own.includes(det))];
 };
+
+/**
+ * Detachment metadata offered for a faction and optional sub-faction, following the same
+ * explicit sub-faction rule as `getDetachmentOptions`.
+ */
+export const getDetachmentMetaList = (
+  faction: string,
+  subFaction: string | undefined,
+  edition: ArmyEdition
+): readonly DetachmentMeta[] => {
+  const { detachmentMeta, explicitSubFactionDetachments } = getEdition(edition);
+  if (detachmentMeta === undefined) return [];
+  const own = has(detachmentMeta, faction) ? detachmentMeta[faction] : [];
+  const hasSub = subFaction !== undefined && has(detachmentMeta, subFaction);
+  if (explicitSubFactionDetachments === true) {
+    return hasSub ? detachmentMeta[subFaction] : own;
+  }
+  const sub = hasSub ? detachmentMeta[subFaction] : [];
+  return [...own, ...sub.filter((meta) => !own.some((item) => item.name === meta.name))];
+};
+
+/** An army's selected detachments: `detachments` when non-empty, else `[detachment]` if set. */
+export const getArmyDetachments = (army: Pick<Army, 'detachment' | 'detachments'>): string[] =>
+  Array.isArray(army.detachments) && army.detachments.length > 0
+    ? [...army.detachments]
+    : army.detachment
+      ? [army.detachment]
+      : [];
 
 /** Name of the roster to load: the sub-faction when valid, otherwise the faction. */
 export const getRosterName = (
@@ -108,15 +143,17 @@ export interface FactionFormValue {
   faction: string;
   subFaction?: string;
   detachment: string;
+  detachments?: string[];
 }
 
-/** Changing faction clears the sub-faction and the detachment. */
-export const changeFaction = (faction: string): FactionFormValue => ({
+/** Changing faction clears the sub-faction and the detachment(s). */
+export const changeFaction = (faction: string, multiDetachment = false): FactionFormValue => ({
   faction,
   detachment: '',
+  ...(multiDetachment ? { detachments: [] } : {}),
 });
 
-/** Changing sub-faction (empty = None) clears the detachment if it is no longer offered. */
+/** Changing sub-faction (empty = None) clears any detachment that is no longer offered. */
 export const changeSubFaction = (
   value: FactionFormValue,
   subFaction: string,
@@ -124,6 +161,15 @@ export const changeSubFaction = (
 ): FactionFormValue => {
   const next: string | undefined = subFaction === '' ? undefined : subFaction;
   const offered = getDetachmentOptions(value.faction, next, edition);
+  if (value.detachments !== undefined) {
+    const kept = value.detachments.filter((det) => offered.includes(det));
+    return {
+      faction: value.faction,
+      ...(next === undefined ? {} : { subFaction: next }),
+      detachment: kept[0] ?? '',
+      detachments: kept,
+    };
+  }
   return {
     faction: value.faction,
     ...(next === undefined ? {} : { subFaction: next }),

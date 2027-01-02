@@ -22,7 +22,8 @@ Business logic lives here, not in components. Components render and call these f
 | `unitNormalize.ts` | `normalizeStoredUnit`: repairs one unit built from storage or a file; leaves a `missingDatasheet` stub alone |
 | `rosterLoader.ts` | `loadRoster(roster, edition)`: a faction's or chapter's units plus the generic ones, cached per edition; `isKnownRoster`; `rosterKey` and `formatRosterName` (a roster name means nothing without its edition); `loadPickerUnits` (generic units when a load fails) |
 | `chapterRoster.ts` | `composeChapterRoster`: base faction units plus a chapter's overlay; `getChapterOverlay` |
-| `subFactions.ts` | Faction and chapter rules: `getRosterName`, `unitMatchesArmy`, `resolveFactionSelection`, `getDetachmentOptions`. Tables come from `../editions/`, for the edition each call passes |
+| `subFactions.ts` | Faction/chapter rules, `getDetachmentOptions`, `getDetachmentMetaList`, `getArmyDetachments`, per edition |
+| `battleSize.ts` | 11th Battle Size presets, DP budget, `canAddDetachment` (refusals incl. 3DP Incursion), `formatDpStatus`, `formatDetachmentSummary` |
 | `factionChange.ts` | A change of faction or chapter: refused while the army holds a datasheet the new roster doesn't have (matched by name; one the picker hides still counts), or when that roster can't be loaded; the warning for an army that already holds one |
 | `rosterConversion.ts` | After that change every unit takes the new roster's datasheet, with the same models: picks kept by id, or by item name where there is room, the rest named in a notice; standard gear the new version only offers becomes a pick; refused if a unit can't keep its models or weapons (judged on findings) or an army limit breaks. Also the army list's notice (`shownListNotice`) |
 | `unitChanges.ts` | `isUnitChanged`: whether an army unit differs from a freshly added one, so delete asks first |
@@ -33,7 +34,7 @@ Business logic lives here, not in components. Components render and call these f
 | `armyActions.ts` | What add, Duplicate (refusing `inPlayOnly`), Make Warlord and delete do to an army: the new army, why it was refused, and what else changed (the Warlord mark moved) |
 | `armyRules.ts` | Which units must be the Warlord, can't be (allied units always barred), or can't be in an army together: refusals, breaches and the automatic mark. Names come from the edition's `armyRules` |
 | `unitCopyLimits.ts` | Copies of a datasheet (3, 6, or 1 for a unique one): which names count together, which datasheets the army's Warlord makes Battleline, the counts and the refusal line. Numbers and names come from the edition's `copyLimits` |
-| `armyForm.ts` | Army form checks, `buildNewArmy`, `applyArmyEdit` (keeps the id and the edition), reading typed points (digits only, never rounded) |
+| `armyForm.ts` | Army form checks (11th multi-detachment), `buildNewArmy`, `applyArmyEdit` (keeps id/edition), `parsePointsText` |
 | `armyCompositionWarnings.ts` | Non-blocking 10th-edition warnings: Warlord, Battleline, allied units (via optional `allyRules` from the edition definition, default `null`), and loaded or imported armies that break a Warlord or exclusion rule or are over a copies, [Crucible] or `armyMax` limit |
 | `characteristics.ts` | How statline and weapon values are shown (`—` none, `?` unknown, inch mark, roll `+`, `N/A` for a 10th weapon with no skill), which units get the INV column, grouping of weapon profiles |
 | `invulnerableSave.ts` | How the invulnerable save is shown, built from the statline fields: the starred value, the lines under a statline, the picker's lines where models differ or only an extra statline has one, Battle Mode's cards, and which ability lines the number replaces. Why: `designs/21.30-names-and-numbers-shown.md` |
@@ -95,7 +96,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 - **Adding a unit:** `createArmyUnit` starts at the minimum size (a unit with `modelSwap` at the standard make-up, `getStartingComposition`) with the datasheet's starting picks, prices it, and gives it a fresh `id`. It records `datasheetId` (the catalogue id) and `roster` (the faction or chapter name), which storage saves as the unit's reference.
 - **In memory:** `OpenBattalionApp` holds `Army[]` with full `Unit` copies and passes `setArmies` down.
 - **Saved, exported and imported** armies are references: the player's choices only, never prices or datasheet text. A unit's `roster` is stored only when it is not the army's own, and is a roster of the army's `edition`. Loading rebuilds each unit from the current datasheet, found by id, else by an exact name that matches one unit. A unit with no datasheet becomes a 0-point stub that saves back the same choices.
-- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair and reprice (`normalizeStoredUnit`, `repriceArmyUnits`) -> compare and warn -> move units to their section (`moveUnitsToRoleSections`; after the comparison, which matches by section and position).
+- **Order on load and import:** sanitize (`storedArmyShape.ts`) -> hydrate (`storedArmyHydration.ts`) -> repair/reprice (`normalizeStoredUnit`, `repriceArmyUnits`) -> compare/warn -> move sections (`moveUnitsToRoleSections`, after compare).
 
 ## Invariants
 

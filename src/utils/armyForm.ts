@@ -1,4 +1,4 @@
-import type { Army, ArmyEdition } from '../types/army';
+import type { Army, ArmyEdition, BattleSize } from '../types/army';
 import { getPointsLimitError } from './armyLimits';
 import { sanitizeArmyNote } from './storedArmyShape';
 
@@ -6,6 +6,9 @@ export interface ArmyFormValues {
   armyName: string;
   faction: string;
   detachment: string;
+  detachments?: string[];
+  battleSize?: BattleSize;
+  edition?: ArmyEdition;
   points: number;
 }
 
@@ -17,10 +20,18 @@ export interface NewArmyValues extends ArmyFormValues {
 
 /** A new, empty army of `edition` (the toggle's) from the checked form; a blank note is left out. */
 export const buildNewArmy = (values: NewArmyValues, edition: ArmyEdition): Omit<Army, 'id'> => {
-  const { note, points, ...rest } = values;
+  const { note, points, detachments, battleSize, edition: _ignored, ...rest } = values;
+  void _ignored;
   const trimmedNote = note.trim();
+  const isEleventh = edition === '11th';
+  const nextDetachments = isEleventh && detachments !== undefined ? [...detachments] : undefined;
+  const primaryDetachment =
+    nextDetachments !== undefined ? (nextDetachments[0] ?? rest.detachment) : rest.detachment;
   return {
     ...rest,
+    detachment: primaryDetachment,
+    ...(nextDetachments === undefined ? {} : { detachments: nextDetachments }),
+    ...(isEleventh && battleSize !== undefined ? { battleSize } : {}),
     edition,
     ...(trimmedNote === '' ? {} : { note: trimmedNote }),
     points,
@@ -36,14 +47,30 @@ export const buildNewArmy = (values: NewArmyValues, edition: ArmyEdition): Omit<
  * Merges edited form fields onto `prevArmy`, keeping `prevArmy.id` and `prevArmy.edition` (the
  * units are that edition's, whatever the form data carries), normalizing `note` via
  * `sanitizeArmyNote`, and removing `note` / `subFaction` properties completely when absent.
+ * 10th armies always omit `detachments` and `battleSize`.
  */
 export const applyArmyEdit = (prevArmy: Army, updatedData: Partial<Army>): Army => {
   const merged = { ...prevArmy, ...updatedData, id: prevArmy.id, edition: prevArmy.edition };
-  const { note: rawNote, subFaction, ...rest } = merged;
+  const {
+    note: rawNote,
+    subFaction,
+    detachments: rawDetachments,
+    battleSize: rawBattleSize,
+    ...rest
+  } = merged;
   const { note } = sanitizeArmyNote(rawNote);
+  const isEleventh = prevArmy.edition === '11th';
+  const hasDetachments = isEleventh && Array.isArray(rawDetachments);
+  const detachment =
+    isEleventh && updatedData.detachments !== undefined
+      ? (updatedData.detachments[0] ?? '')
+      : rest.detachment;
   return {
     ...rest,
+    detachment,
     ...(subFaction === undefined ? {} : { subFaction }),
+    ...(hasDetachments ? { detachments: [...rawDetachments] } : {}),
+    ...(isEleventh && rawBattleSize !== undefined ? { battleSize: rawBattleSize } : {}),
     ...(note === undefined ? {} : { note }),
   };
 };
@@ -69,6 +96,14 @@ export const getPointsTextError = (text: string): string | null =>
 export const getArmyFormError = (values: ArmyFormValues): string | null => {
   if (values.armyName.trim() === '') return 'Enter an army name.';
   if (values.faction === '') return 'Select a faction.';
-  if (values.detachment === '') return 'Select a detachment before saving.';
+  if (values.edition === '11th' || values.detachments !== undefined) {
+    const selected =
+      values.detachments ?? (values.detachment.trim() === '' ? [] : [values.detachment]);
+    if (selected.length === 0 || selected.every((det) => det.trim() === '')) {
+      return 'Select at least one detachment before saving.';
+    }
+  } else if (values.detachment === '') {
+    return 'Select a detachment before saving.';
+  }
   return getPointsLimitError(values.points);
 };
