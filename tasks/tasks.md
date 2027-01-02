@@ -63,7 +63,9 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 Plan and owner decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Tasks `28.00`–`28.30` change nothing under `src/`. The 11th edition stays switched off until `28.60`.
 
-- Next up: **`28.20`** (Detachments, enhancements, stratagems, army rules, allies; move block from [`batch-8-11th-edition.md`](batch-8-11th-edition.md) when started).
+- [/] **28.20 Detachments, enhancements, stratagems, army rules, allies** *(formerly `11.57`; High tier; review + data QA; after `28.00`–`28.10`, whose unit files it leaves untouched)*
+  - Emit `11th/rules/<slug>.json` (30 factions), `11th/rules/core.json` (10 core stratagems), and `11th/reports/rules-gaps-and-conflicts.{json,md}` (256 detachments, 817 enhancements, 1,213 stratagems, army rules, allies) with zero changes under `src/` and zero diff in `11th/factions/*.json` or `11th/reports/gaps-and-conflicts.{json,md}`.
+  - Settled by lookup (Q8–Q11): Q8 Wahapedia completes partial `gdc` text (`text-completed`); Q9 override wrong `cannotTakeEnhancements` (Harlequins, Anathema Psykana) and `cannotBeWarlord` (Ynnari) flags; Q10 Wahapedia wording priority for the 9 named stratagems, `gdc` (incl. `secondaryEffect`/`secondaryEffectCost`) for the rest; Q11 omit stratagem `category` (not printed in 11th). 3 zero-stratagem detachments (`Sanctified Orators`, `Brute Bosses`, `Wurrband`) emit `stratagems: []` + note `no-stratagems`.
 
 ---
 

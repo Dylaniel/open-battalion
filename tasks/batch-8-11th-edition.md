@@ -41,10 +41,7 @@ Order: the data first (`28.00`, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50
 
 - [x] **28.00 Unit files for all 30 factions** *(archived 2027-01-01; app `a5aebf8`, data `b4c0eec`; formerly `11.56`)*
 - [x] **28.10 Legends units** *(archived 2027-01-02; app `9342a5f`, data `d5535a8`; formerly `11.58`)*
-- [ ] **28.20 Detachments, enhancements, stratagems, army rules, allies** *(formerly `11.57`; High tier; review + data QA; after `28.00`, whose files it changes)*
-  - 256 detachments, 817 enhancements, 1,213 stratagems. Survey and proposed format: "Research already done" below. Output: `11th/rules/<slug>.json` and `core.json`. Steps: (1) official cards, enhancements, chapters; (2) detachment rules and stratagems; (3) army rules, who may take an enhancement; (4) allies; (5) rulings, report, all 30, review.
-  - Settled by the lookup (Q8 to Q11): the official text first, now including the packs' detachments and rules updates; then Wahapedia for nine named stratagems and wherever game-datacards has only part of the text; then game-datacards with its `secondary_effect` fields. 40kdc's "no enhancements" for Harlequins and Anathema Psykana and "no Warlord" for Ynnari are wrong. Stratagem types aren't printed in 11th: record none.
-  - Open: 21 phase and 11 turn differences between sources, and four stratagems with no official wording found (Combat Embarkation is in the Adepta Sororitas pack).
+- [/] **28.20 Detachments, enhancements, stratagems, army rules, allies** *(in progress — moved to `tasks/tasks.md`)*
 - [ ] **28.30 Final 11th data audit** *(formerly `11.59`; High tier)*
   - 68 `weapon-missing` items (29 units): at least two are one weapon under two names (Defiler, Acolyte Hybrids). Needs hand-confirmed weapon names, like `wargearNames`, before `28.60`.
   - 170 `wargear-option` items: some differ only in what a source calls the model (Paladin Squad's banner), and about 17 are printed swaps chained together, so "(no row)" doesn't mean "not allowed". Check them against the packs.
