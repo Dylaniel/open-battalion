@@ -63,7 +63,8 @@ Tasks run in the order listed; numbering is in Process decisions.
 
 Plan and owner decisions: [`batch-8-11th-edition.md`](batch-8-11th-edition.md). Tasks `28.00`–`28.30` change nothing under `src/`. The 11th edition stays switched off until `28.60`.
 
-- Next up: **`28.10`** (Legends units; move block from [`batch-8-11th-edition.md`](batch-8-11th-edition.md) when started).
+- [/] **28.10 Legends units** *(formerly `11.58`; Standard tier; review; straight after `28.00`, to finish the unit files)*
+  - Flag them in the data (`notCrossChecked?: true` when no official pack card exists) and the report (`legendsUnits`, item `legends: true`, `[Legends]` headings, `legends-not-cross-checked` note). Add the Necrons `SENTRY PYLONS` → `SENTRY PYLON` `faction-pack` alias (`237` pack-backed Legends units including all 31 BA/DA/SW, `47` `notCrossChecked` across the 3 Codex factions without packs).
 
 ---
 

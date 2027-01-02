@@ -40,8 +40,7 @@ Order: the data first (`28.00`, `28.10`, `28.20`, `28.30`), then `28.40`, `28.50
 > **Method that works:** change `FORMAT.md` first; update parser and checker from it separately, neither seeing the other; compare over all 30 factions; then have a reviewer read real sentences. No differences doesn't prove a rule right: both sides once followed the same wrong rule.
 
 - [x] **28.00 Unit files for all 30 factions** *(archived 2027-01-01; app `a5aebf8`, data `b4c0eec`; formerly `11.56`)*
-- [ ] **28.10 Legends units** *(formerly `11.58`; Standard tier; review; straight after `28.00`, to finish the unit files)*
-  - Flag them in the data and the report. Use the packs' Legends cards; mark a unit as not cross-checked only where no official card exists. Of 284, 31 were in no source: 10 Blood Angels, 3 Dark Angels and 18 Space Wolves units. The three chapter packs supplied on 2026-12-22 hold a card for every one of them, so `28.00`'s step 2 can fill them.
+- [/] **28.10 Legends units** *(in progress — moved to `tasks/tasks.md`)*
 - [ ] **28.20 Detachments, enhancements, stratagems, army rules, allies** *(formerly `11.57`; High tier; review + data QA; after `28.00`, whose files it changes)*
   - 256 detachments, 817 enhancements, 1,213 stratagems. Survey and proposed format: "Research already done" below. Output: `11th/rules/<slug>.json` and `core.json`. Steps: (1) official cards, enhancements, chapters; (2) detachment rules and stratagems; (3) army rules, who may take an enhancement; (4) allies; (5) rulings, report, all 30, review.
   - Settled by the lookup (Q8 to Q11): the official text first, now including the packs' detachments and rules updates; then Wahapedia for nine named stratagems and wherever game-datacards has only part of the text; then game-datacards with its `secondary_effect` fields. 40kdc's "no enhancements" for Harlequins and Anathema Psykana and "no Warlord" for Ynnari are wrong. Stratagem types aren't printed in 11th: record none.
