@@ -151,25 +151,38 @@ describe('the edition argument', () => {
   const chapters: string[] = Object.values(SUB_FACTIONS).flat();
   const value = { faction: 'Space Marines', detachment: 'Gladius Task Force' };
 
-  it.each(chapters)('11th finds nothing of 10th for %s', (chapter) => {
-    expect(getSubFactions('Space Marines', '11th')).toEqual([]);
-    expect(isSubFactionOf('Space Marines', chapter, '11th')).toBe(false);
-    expect(getParentFaction(chapter, '11th')).toBeUndefined();
-    expect(resolveFactionSelection(chapter, undefined, '11th')).toEqual({ faction: chapter });
-    expect(getDetachmentOptions('Space Marines', chapter, '11th')).toEqual([]);
-    expect(getRosterName('Space Marines', chapter, '11th')).toBe('Space Marines');
-    expect(unitMatchesArmy('Space Marines', 'Space Marines', chapter, '11th')).toBe(true);
-    expect(unitMatchesArmy(chapter, 'Space Marines', chapter, '11th')).toBe(false);
-    expect(
-      formatFactionLabel({ faction: 'Space Marines', subFaction: chapter, edition: '11th' })
-    ).toBe('Space Marines');
+  it.each(chapters)('11th does not borrow 10th chapters or detachments for %s', (chapter) => {
+    const is11thChapter = [
+      'Black Templars',
+      'Blood Angels',
+      'Dark Angels',
+      'Deathwatch',
+      'Space Wolves',
+    ].includes(chapter);
+    expect(isSubFactionOf('Space Marines', chapter, '11th')).toBe(is11thChapter);
+    if (!is11thChapter) {
+      expect(getParentFaction(chapter, '11th')).toBeUndefined();
+      expect(resolveFactionSelection(chapter, undefined, '11th')).toEqual({ faction: chapter });
+      expect(getRosterName('Space Marines', chapter, '11th')).toBe('Space Marines');
+      expect(unitMatchesArmy('Space Marines', 'Space Marines', chapter, '11th')).toBe(true);
+      expect(unitMatchesArmy(chapter, 'Space Marines', chapter, '11th')).toBe(false);
+      expect(
+        formatFactionLabel({ faction: 'Space Marines', subFaction: chapter, edition: '11th' })
+      ).toBe('Space Marines');
+    } else {
+      expect(getParentFaction(chapter, '11th')).toBe('Space Marines');
+      expect(
+        formatFactionLabel({ faction: 'Space Marines', subFaction: chapter, edition: '11th' })
+      ).toBe(`Space Marines — ${chapter}`);
+    }
   });
 
-  it('11th offers no detachment for any faction, so changing sub-faction clears it', () => {
-    Object.keys(FACTION_DETACHMENTS).forEach((faction) => {
-      expect(getDetachmentOptions(faction, undefined, '11th'), faction).toEqual([]);
-    });
-    expect(changeSubFaction(value, '', '11th').detachment).toBe('');
+  it('11th uses its own detachment lists and clears unknown detachments on sub-faction change', () => {
+    expect(getDetachmentOptions('Unknown Faction', undefined, '11th')).toEqual([]);
+    expect(changeSubFaction(value, '', '11th').detachment).toBe('Gladius Task Force');
+    expect(
+      changeSubFaction({ faction: 'Orks', detachment: 'Not A Detachment' }, '', '11th').detachment
+    ).toBe('');
   });
 });
 
@@ -181,10 +194,17 @@ describe('a saved army’s chapter (task 11.02)', () => {
     expect(getStoredRosterName('Space Marines', 'Blood Angels', '10th')).toBe('Blood Angels');
   });
 
-  it('is taken as stored for an edition with no factions', () => {
-    expect(isStoredChapter('Space Marines', 'Anything', '11th')).toBe(true);
-    expect(getStoredRosterName('Space Marines', 'Anything', '11th')).toBe('Anything');
-    expect(getStoredRosterName('Space Marines', undefined, '11th')).toBe('Space Marines');
+  it('is judged by real 11th factions and taken as stored for an edition with no factions', () => {
+    expect(isStoredChapter('Space Marines', 'Blood Angels', '11th')).toBe(true);
+    expect(isStoredChapter('Space Marines', 'Anything', '11th')).toBe(false);
+    const restore = fakeEleventhEdition({ factions: [], subFactions: {} });
+    try {
+      expect(isStoredChapter('Space Marines', 'Anything', '11th')).toBe(true);
+      expect(getStoredRosterName('Space Marines', 'Anything', '11th')).toBe('Anything');
+      expect(getStoredRosterName('Space Marines', undefined, '11th')).toBe('Space Marines');
+    } finally {
+      restore();
+    }
   });
 
   it.each(['', ' ', ' \t\n'])('is never blank (%j), in any edition', (blank) => {

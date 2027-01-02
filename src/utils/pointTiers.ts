@@ -15,14 +15,20 @@ export const isCountMap = (value: unknown): value is Record<string, number> =>
 const hasPositiveModels = (composition: Record<string, number>): boolean =>
   Object.values(composition).reduce((sum, count) => sum + count, 0) > 0;
 
+/** A tier whose composition map is known and positive (usable for sizing and pricing). */
+export type UsableUnitPointTier = Omit<UnitPointTier, 'composition'> & {
+  composition: Record<string, number>;
+};
+
 /**
  * The unit's tiers that are plain objects with a usable composition (at least one model) and a
- * finite, non-negative `points` value, in data order. Malformed tiers are skipped so corrupt
- * stored data or partial fixtures cannot crash pricing or produce a 0-model minimum.
+ * finite, non-negative `points` value, in data order. Malformed tiers and 11th tiers with
+ * `composition: null` are skipped so corrupt stored data or partial fixtures cannot crash pricing
+ * or produce a 0-model minimum.
  */
-export const getUsableTiers = (unit: Unit): UnitPointTier[] =>
+export const getUsableTiers = (unit: Unit): UsableUnitPointTier[] =>
   (unit && Array.isArray(unit.pointTiers) ? unit.pointTiers : []).filter(
-    (tier): tier is UnitPointTier =>
+    (tier): tier is UsableUnitPointTier =>
       typeof tier === 'object' &&
       tier !== null &&
       !Array.isArray(tier) &&

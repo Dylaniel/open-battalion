@@ -541,4 +541,35 @@ describe.runIf(HAS_REAL_DATA)('batch 26 task 27.40 actionable reasons', { timeou
     expect(chainfist.selectFirst).toBeUndefined();
     expect(getGroupOptionReason(champGroup, chainfist, 'select')).toBe('At its limit');
   });
+
+  it('says every model holds another item when count is 0 and no model is free (11.22)', () => {
+    const walkers = createArmyUnit(
+      madeUp(
+        [
+          member('walker', 2, {
+            minQuantity: 2,
+            maxQuantity: 2,
+            wargearGroups: [
+              { id: 'gun', name: 'Gun', min: 1, max: 1, defaultOptionIds: ['laser'] },
+            ],
+            availableOptions: [
+              { ...gear('gun', 'laser'), exclusiveWith: ['cannon', 'flamer'] },
+              { ...gear('gun', 'cannon'), exclusiveWith: ['laser', 'flamer'] },
+              { ...gear('gun', 'flamer'), exclusiveWith: ['laser', 'cannon'] },
+            ],
+          }),
+        ],
+        { walker: 2 }
+      )
+    );
+    const flamer = item(view(walkers, 'squad'), 'flamer');
+    expect(flamer.count).toBe(0);
+    expect(flamer.canAdd).toBe(true);
+    let armed = applyTypeItemChange(walkers, 'squad', 'cannon', 'add');
+    armed = applyTypeItemChange(armed, 'squad', 'cannon', 'add');
+    const blocked = item(view(armed, 'squad'), 'flamer');
+    expect(blocked.count).toBe(0);
+    expect(blocked.canAdd).toBe(false);
+    expect(getItemReason(blocked, 'add')).not.toBe('At its limit');
+  });
 });

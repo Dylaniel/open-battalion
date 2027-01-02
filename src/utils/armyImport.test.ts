@@ -1658,6 +1658,7 @@ describe('importing by edition (task 11.02)', () => {
   const UNAVAILABLE = "This army is for 11th Edition, which OpenBattalion doesn't support yet.";
 
   it('refuses an unavailable edition before any roster is loaded', async () => {
+    restore = fakeEleventhEdition({ selectable: false });
     const asked: string[] = [];
     const single = await importArmy(
       serializeArmy(editionArmy('a', '11th')),

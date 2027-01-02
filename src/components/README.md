@@ -41,6 +41,7 @@ OpenBattalionApp              armies state, async load/save effects, active tab,
         CrucibleNoticeBanner     persistent `role="status"` / `aria-live="polite"` sticky line naming what the last click that took something away took, on every unit
         UnitCompositionSection   units with no modelGroups
         UnitAbilitiesSection
+        UnitUnresolvedNote    non-blocking note when 11th unresolvedAbilities/Keywords/FactionKeywords are set
       BattleModeTab          read-only rules by phase (`utils/battleModeRules.ts`): BattleModePhaseSelector,
                              BattleModeRuleList, BattleModeRuleCard (source bar, optional detachment/role/upgrade
                              badges), BattleModeStratagems (Core and Detachment Stratagems via

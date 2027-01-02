@@ -98,6 +98,22 @@ describe('words that say how long something lasts', () => {
       'In your Movement phase, this crew may cheer even if it advanced this turn.',
     ],
     [
+      'considered to have advanced this turn',
+      'In your Movement phase, this crew is considered to have advanced this turn.',
+    ],
+    [
+      'even though it advanced (with this turn)',
+      'In your Movement phase, this crew can shoot even though it advanced this turn.',
+    ],
+    [
+      'even though it advanced (without this turn)',
+      'In your Movement phase, this crew can shoot even though it advanced.',
+    ],
+    [
+      'for this battle round',
+      'In your Command phase, this crew gains +1 to hits for this battle round.',
+    ],
+    [
       'the rest of the battle',
       'In your Command phase, this crew glows for the rest of the battle.',
     ],

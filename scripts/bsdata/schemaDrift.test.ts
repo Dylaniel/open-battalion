@@ -65,9 +65,15 @@ type TenthUnit = Omit<
   | 'isEpicHero'
   | 'keywords'
   | 'factionKeywords'
+  | 'unresolvedAbilities'
+  | 'unresolvedKeywords'
+  | 'unresolvedFactionKeywords'
   | 'enhancement'
   | 'attachedToUnitId'
 >;
+type TenthPointTier = Omit<UnitPointTier, 'composition'> & {
+  composition: Record<string, number>;
+};
 type TenthWeapon = Omit<Weapon, 'profileGroup'> & Required<Pick<Weapon, 'type'>>;
 
 type AbilityEntry = Unit['abilities'][number];
@@ -129,7 +135,7 @@ interface RefTypeMap {
   condition: LimitWhen;
   limitTest: LimitTest;
   limitCount: LimitCount;
-  pointTier: UnitPointTier;
+  pointTier: TenthPointTier;
   weapon: TenthWeapon;
   ability: AbilityEntry;
   abilityObject: Ability;
@@ -346,7 +352,7 @@ const choiceGroup: Fields<WargearChoiceGroup> = {
   parentOptionId: 'optional',
   startOptionIds: 'optional',
 };
-const pointTier: Fields<UnitPointTier> = {
+const pointTier: Fields<TenthPointTier> = {
   composition: 'required',
   points: 'required',
 };
@@ -695,7 +701,7 @@ const limitTestTypes = {
 const pointTierTypes = {
   composition: sRecord(sInt),
   points: sInt,
-} as const satisfies ValueMap<UnitPointTier>;
+} as const satisfies ValueMap<TenthPointTier>;
 
 const weaponTypes = {
   id: sString,

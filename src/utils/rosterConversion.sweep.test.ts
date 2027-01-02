@@ -129,6 +129,7 @@ const sizesAndMixes = (sheet: Unit): { sizes: Unit[]; mixes: Unit[] } => {
   const base = createArmyUnit(sheet);
   const sizes = new Map<string, Unit>([[canon(compositionOf(base)), base]]);
   for (const tier of sheet.pointTiers ?? []) {
+    if (tier.composition === null) continue;
     const composition = normalizeModelGroupComposition(sheet, tier.composition);
     sizes.set(canon(composition), priced({ ...base, composition }));
   }

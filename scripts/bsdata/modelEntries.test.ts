@@ -378,9 +378,12 @@ describe('missing Unit profile fallback', () => {
 
 describe.runIf(HAS_REAL_DATA)('model bounds and profiles in src/data/factions-v3', () => {
   const dir = REAL_DATA_DIR;
-  const readFaction = (file: string): Unit[] =>
-    JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Unit[];
-  const findUnit = (file: string, id: string): Unit => {
+  type BsdataUnit = Omit<Unit, 'pointTiers'> & {
+    pointTiers?: { composition: Record<string, number>; points: number }[];
+  };
+  const readFaction = (file: string): BsdataUnit[] =>
+    JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as BsdataUnit[];
+  const findUnit = (file: string, id: string): BsdataUnit => {
     const u = readFaction(file).find((x) => x.id === id);
     if (u === undefined) throw new Error('missing unit ' + file + ' / ' + id);
     return u;

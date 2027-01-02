@@ -92,7 +92,7 @@ The screen works by model type; the per-group modules underneath judge every lim
 | `hooks/useFactionUnits.ts`, `hooks/factionUnitsDecision.ts` | The unit picker's list, over `loadRoster`; which roster it wants, the load (and whether it failed), and whether the loaded units are current. The whole roster comes beside the list (`rosterUnits`) |
 | `hooks/useArmyViewState.ts`, `hooks/armyViewDecision.ts` | Which army is open or being edited, by id; when a view must close |
 | `hooks/useRemovedPicks.ts` | The unit screen's "Removed" line: cleared when the stored list is put back or replaced |
-| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testWargearFindings.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts` | Tests only: fake `Storage`; `HAS_REAL_DATA` (`src/data/public/`) and `HAS_PRIVATE_DATA` (optional private link); 11th registry helper; findings helper; synthetic unit builders (`testCrucibleUnit.ts`, `testItemUnit.ts`); oracle for `typeRemoval.sweep.test.ts` |
+| `fakeStorage.ts`, `testRealData.ts`, `testEditions.ts`, `testWargearFindings.ts`, `testPaidUnit.ts`, `testSharedUnit.ts`, `testMakeupUnits.ts`, `testRemovalOracle.ts`, `src/utils/eleventhHydration.test.ts` | Tests only: fake `Storage`; `HAS_REAL_DATA` (`src/data/public/`) and `HAS_PRIVATE_DATA` (optional private link); 11th registry helper; findings helper; synthetic unit builders (`testCrucibleUnit.ts`, `testItemUnit.ts`); oracle for `typeRemoval.sweep.test.ts`; full 30-faction 11th hydration/paid-item/round-trip audit |
 
 ## Data flow
 

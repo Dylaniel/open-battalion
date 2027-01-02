@@ -64,7 +64,7 @@ describe('registry', () => {
     expect([tenth.shortLabel, tenth.pillLabel]).toEqual(['10th', '10th Ed']);
     expect([eleventh.shortLabel, eleventh.pillLabel]).toEqual(['11th', '11th Ed']);
     expect(tenth.selectable).toBe(true);
-    expect(eleventh.selectable).toBe(false);
+    expect(eleventh.selectable).toBe(true);
   });
 
   it('defaults to 10th for missing and new editions', () => {
@@ -131,11 +131,23 @@ describe('10th edition', () => {
 });
 
 describe('11th edition', () => {
-  it('has empty tables and uses 11th composition warnings without no-battleline', () => {
-    expect(eleventh.factions).toEqual([]);
-    expect(eleventh.subFactions).toEqual({});
-    expect(eleventh.detachments).toEqual({});
-    expect(eleventh.chapterOverlays).toEqual({});
+  it('has hydrated 11th tables and uses 11th composition warnings without no-battleline', () => {
+    expect(eleventh.factions).toHaveLength(25);
+    expect(eleventh.subFactions['Space Marines']).toEqual([
+      'Black Templars',
+      'Blood Angels',
+      'Dark Angels',
+      'Deathwatch',
+      'Space Wolves',
+    ]);
+    expect(Object.keys(eleventh.detachments).length).toBe(30);
+    expect(Object.keys(eleventh.chapterOverlays)).toEqual([
+      'Black Templars',
+      'Blood Angels',
+      'Dark Angels',
+      'Deathwatch',
+      'Space Wolves',
+    ]);
     expect(eleventh.genericUnits).toEqual([]);
     const warnings = eleventh.getCompositionWarnings({ ...army, edition: '11th', battleline: [] });
     expect(warnings.some((w) => w.kind === 'no-battleline')).toBe(false);
@@ -153,10 +165,11 @@ describe('11th edition', () => {
     expect(eleventh.getCompositionWarnings).not.toBe(tenth.getCompositionWarnings);
   });
 
-  it.each(['space-marines', 'orks', 'blood-angels'])('refuses to import %s', async (slug) => {
-    await expect(eleventh.importFactionFile(slug)).rejects.toThrow(
-      '11th edition faction data is not available yet.'
-    );
+  it('imports real 11th faction JSON files', async () => {
+    const sm = await eleventh.importFactionFile('space-marines');
+    const orks = await eleventh.importFactionFile('orks');
+    expect(Array.isArray((sm as { default?: unknown }).default ?? sm)).toBe(true);
+    expect(Array.isArray((orks as { default?: unknown }).default ?? orks)).toBe(true);
   });
 
   it('totals an army as the sum of its units', () => {

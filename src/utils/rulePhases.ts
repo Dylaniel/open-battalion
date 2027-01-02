@@ -89,8 +89,10 @@ const TURN =
 /** The words before "this turn" when it only says what already happened. */
 const DONE =
   /\b(?:if|provided|that|which|unless|how many)\b[^,;:]*\b(?:disembarked(?: from [\w' -]+)?|remained stationary|moved|advanced|charged|fell back|shot|fought|arrived|issued) $/;
-/** ... unless they grant something: "counts as having advanced", "even if it advanced". */
-const GRANTED = /\b(?:counts? as|having|even if)\b[^,;:]*$/;
+/** ... unless they grant something: "counts as having advanced", "considered to have advanced", "even though it advanced". */
+const GRANTED = /\b(?:counts? as|considered(?: to have)?|having|even (?:if|though))\b[^,;:]*$/;
+/** An effect granting an action even though the unit advanced/fell back/moved (even without "this turn"). */
+const EVEN_THOUGH_PAST = /\beven though\b[^.!?]*\b(?:advanced|fell back|moved)\b/;
 /** Not a time: the way something is done. */
 const AS_IF = /\bas if it (?:were|was) (?:(?:your|the) )?$/;
 /** "... and the X phase": a further phase of the same list, read as the one before it. */
@@ -157,6 +159,7 @@ const readSentence = (sentence: string): Sentence => {
     sentence.search(OUTLASTS) !== -1 ||
     HELD.test(sentence) ||
     CHARGE_BAN.test(sentence) ||
+    EVEN_THOUGH_PAST.test(sentence) ||
     lastsThroughTurn(sentence);
   let previous: { kind: Mention; end: number; lead: string } | null = null;
   for (const match of Array.from(sentence.matchAll(PHASE_MENTION))) {

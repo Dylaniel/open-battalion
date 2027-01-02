@@ -57,7 +57,7 @@ export interface DetachmentRuleMeta {
 export interface DetachmentStratagemMeta {
   id: string;
   name: string;
-  cp: number;
+  cp: number | null;
   turn?: 'either' | 'yours' | 'opponent';
   phase?: GamePhase[];
   when?: string;
@@ -380,7 +380,7 @@ export interface ModelSwap {
  * by total composition, never computed per-model.
  */
 export interface UnitPointTier {
-  composition: Record<string, number>; // Maps modelGroup id to count
+  composition: Record<string, number> | null; // Maps modelGroup id to count; null when 11th tier composition is unresolved
   points: number; // Total points for this exact configuration
 }
 
@@ -561,6 +561,9 @@ interface Unit {
   isEpicHero?: boolean; // Datasheet flag for 11th copy/enhancement limits
   keywords?: readonly string[]; // Optional unit keywords (e.g. CHARACTER, EPIC HERO)
   factionKeywords?: readonly string[]; // Optional faction keywords for Army Faction check
+  unresolvedAbilities?: string[]; // 11th: ability names the sources could not settle
+  unresolvedKeywords?: string[]; // 11th: keywords the sources could not settle
+  unresolvedFactionKeywords?: string[]; // 11th: faction keywords the sources could not settle
   /** Army units only (11th): assigned enhancement; stored as `StoredEnhancement` (no price/prose). */
   enhancement?: UnitEnhancement;
   /** Army units only (11th): instance id of the Bodyguard this Leader/Support is attached to. */

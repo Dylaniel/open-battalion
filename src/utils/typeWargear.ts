@@ -1260,6 +1260,13 @@ const heldByOthers = (
     }
     if (steps >= HELD_BY_STEPS) return undefined;
   }
+  const hasModels = type.members.some((m) => modelsOf(state.composition, m.id) > 0);
+  const currentCount = countItem(
+    item,
+    state.composition,
+    effectiveWargear(unit, state.composition, state.wargear)
+  );
+  if (hasModels && currentCount === 0) return {};
   return undefined;
 };
 
